@@ -3,9 +3,9 @@
 	"id": "minecraft-redux",
 	"version": "${version}",
 	"name": "Minecraft Redux",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "Minecraft as it should be.",
 	"authors": [
-		"Me!"
+		"Haugenic"
 	],
 	"contact": {
 		"homepage": "https://fabricmc.net/",
