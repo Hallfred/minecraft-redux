@@ -10,30 +10,32 @@ import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
 
 public final class PalmFoliagePlacer extends FoliagePlacer {
-    public static final MapCodec<PalmFoliagePlacer> CODEC = MapCodec.unit(PalmFoliagePlacer::new);
-
-    public PalmFoliagePlacer() { super(ConstantInt.of(4), ConstantInt.of(0)); }
-
+    public static final MapCodec<PalmFoliagePlacer> CODEC = PalmTrunkPlacer.VARIANT_CODEC
+            .optionalFieldOf("variant", "original")
+            .xmap(PalmFoliagePlacer::new, placer -> placer.variant);
+    private final String variant;
+    private final PalmShape.Layout layout;
+    public PalmFoliagePlacer() { this("original"); }
+    public PalmFoliagePlacer(String variant) {
+        super(ConstantInt.of(4), ConstantInt.of(0));
+        this.variant = variant;
+        this.layout = PalmShape.layout(variant);
+    }
     @Override
     protected FoliagePlacerType<?> type() { return ReduxTreePlacers.PALM_FOLIAGE; }
-
     @Override
     protected void createFoliage(LevelSimulatedReader level, FoliageSetter setter,
             RandomSource random, TreeConfiguration config, int treeHeight,
             FoliageAttachment attachment, int foliageHeight, int foliageRadius, int offset) {
-        for (BlockPos pos : PalmShape.leaves(attachment.pos())) {
-            tryPlaceLeaf(level, setter, random, config, pos);
+        for (BlockPos leaf : layout.leaves()) {
+            tryPlaceLeaf(level, setter, random, config,
+                    PalmShape.transform(attachment.pos(), leaf, attachment.radiusOffset()));
         }
     }
-
     @Override
-    public int foliageHeight(RandomSource random, int height, TreeConfiguration config) {
-        return 3;
-    }
-
+    public int foliageHeight(RandomSource random, int height, TreeConfiguration config) { return 3; }
     @Override
-    protected boolean shouldSkipLocation(RandomSource random, int localX, int localY,
-            int localZ, int range, boolean large) {
-        return false; // Explicit positions above; vanilla foliage-row helpers are not used.
+    protected boolean shouldSkipLocation(RandomSource random, int x, int y, int z, int range, boolean large) {
+        return false;
     }
 }

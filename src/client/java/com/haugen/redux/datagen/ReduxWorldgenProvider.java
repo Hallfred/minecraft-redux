@@ -8,18 +8,14 @@ import net.minecraft.core.registries.Registries;
 import java.util.concurrent.CompletableFuture;
 
 public final class ReduxWorldgenProvider extends FabricDynamicRegistryProvider {
-    public ReduxWorldgenProvider(FabricDataOutput output,
-            CompletableFuture<HolderLookup.Provider> registriesFuture) {
-        super(output, registriesFuture);
+    public ReduxWorldgenProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> future) {
+        super(output, future);
     }
-
     @Override
     protected void configure(HolderLookup.Provider registries, Entries entries) {
-        entries.add(ReduxConfiguredFeatures.PALM,
-                registries.lookupOrThrow(Registries.CONFIGURED_FEATURE)
-                        .getOrThrow(ReduxConfiguredFeatures.PALM).value());
+        var lookup = registries.lookupOrThrow(Registries.CONFIGURED_FEATURE);
+        for (var key : ReduxConfiguredFeatures.ALL) entries.add(key, lookup.getOrThrow(key).value());
     }
-
     @Override
     public String getName() { return "Minecraft Redux world generation"; }
 }
