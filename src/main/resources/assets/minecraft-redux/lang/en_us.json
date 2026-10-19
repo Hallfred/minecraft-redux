@@ -1,1 +1,4 @@
-{ "entity.minecraft-redux.alligator": "Alligator" }
+{
+  "entity.minecraft-redux.alligator": "Alligator",
+  "item.minecraft-redux.alligator_spawn_egg": "Alligator Spawn Egg"
+}

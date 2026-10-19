@@ -11,8 +11,8 @@ import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
- * Entity registration. v0.5 adds natural spawning without modifying
- * AlligatorEntity's working v0.4.3 behavior.
+ * Entity registration and natural spawning.
+ * v0.6 adds the Creative spawn egg without altering entity behavior.
  */
 public final class ReduxEntities {
     public static final EntityType<AlligatorEntity> ALLIGATOR = Registry.register(
@@ -37,5 +37,6 @@ public final class ReduxEntities {
     public static void register() {
         FabricDefaultAttributeRegistry.register(ALLIGATOR, AlligatorEntity.createAttributes());
         AlligatorSpawning.registerBiomeSpawns();
+        com.haugen.redux.item.AlligatorItems.register();
     }
 }
