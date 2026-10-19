@@ -1,6 +1,7 @@
 package com.haugen.redux.block;
 
 import com.haugen.redux.MinecraftRedux;
+import com.haugen.redux.worldgen.ReduxConfiguredFeatures;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -30,7 +31,12 @@ public final class ReduxBlocks {
     public static final Block PALM_LEAVES = registerLeaves("palm_leaves", Blocks.OAK_LEAVES);
     // Passing Optional.EMPTY for now until you create your configured Palm Tree feature
     public static final Block PALM_SAPLING = registerSapling("palm_sapling", Blocks.OAK_SAPLING,
-            new TreeGrower("palm", Optional.empty(), Optional.empty(), Optional.empty()));
+            new TreeGrower(
+                    "minecraft-redux:palm",
+                    Optional.empty(),
+                    Optional.of(ReduxConfiguredFeatures.PALM),
+                    Optional.empty()
+            ));
 
     // --- REUSABLE HELPERS ---
     private static Block registerPlanks(String name, Block vanillaCopy) {

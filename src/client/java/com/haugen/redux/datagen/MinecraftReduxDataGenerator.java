@@ -2,6 +2,10 @@ package com.haugen.redux.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
+import com.haugen.redux.datagen.ReduxWorldgenProvider;
+import com.haugen.redux.worldgen.ReduxConfiguredFeatures;
+import net.minecraft.core.RegistrySetBuilder;
+import net.minecraft.core.registries.Registries;
 
 public class MinecraftReduxDataGenerator implements DataGeneratorEntrypoint {
 	@Override
@@ -14,5 +18,14 @@ public class MinecraftReduxDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(ReduxItemTagProvider::new);
 		pack.addProvider(ReduxLootTableProvider::new);
 		pack.addProvider(ReduxRecipeProvider::new);
+		pack.addProvider(ReduxWorldgenProvider::new);
+	}
+
+	@Override
+	public void buildRegistry(RegistrySetBuilder registryBuilder) {
+		registryBuilder.add(
+				Registries.CONFIGURED_FEATURE,
+				ReduxConfiguredFeatures::bootstrap
+		);
 	}
 }
