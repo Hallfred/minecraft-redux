@@ -7,6 +7,8 @@ import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -38,8 +40,8 @@ import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
- * Redux alligator v0.4.4: shore-aware ambush pathing, voluntary bank exits,
- * and return-to-water recovery after short hunts.
+ * Redux alligator v0.5.1: player awareness and bounded territorial defense,
+ * retaining shore-aware ambush pathing and voluntary bank exits.
  */
 // Minecraft owns the borrowed Level instances; this entity must never close them.
 @SuppressWarnings("resource")
@@ -79,6 +81,7 @@ public class AlligatorEntity extends PathfinderMob implements GeoEntity {
     private boolean huntingShore;
     private boolean returnToWaterAfterHunt;
     private int huntCooldownTicks;
+    private int territorialCooldownTicks;
 
     private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
 
@@ -109,14 +112,16 @@ public class AlligatorEntity extends PathfinderMob implements GeoEntity {
 
     @Override
     protected void registerGoals() {
-        // The vanilla melee goal is reserved for targets that have attacked us.
+        // Retaliation takes priority over territorial defense and prey hunting.
         this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0, true));
-        this.goalSelector.addGoal(3, new AmbushHuntGoal(this));
+        this.goalSelector.addGoal(3, new AmbushHuntGoal(this, true));
+        this.goalSelector.addGoal(4, new AmbushHuntGoal(this, false));
         this.goalSelector.addGoal(5, new ShoreTransitionGoal(this));
         this.goalSelector.addGoal(6, new BaskingGoal(this));
         this.goalSelector.addGoal(7, new WaterRoamGoal(this));
         this.goalSelector.addGoal(8, new ShallowWaterRoamGoal(this));
         this.goalSelector.addGoal(9, new LandRoamGoal(this));
+        this.goalSelector.addGoal(9, new WatchNearbyPlayerGoal(this));
         this.goalSelector.addGoal(10, new RandomLookAroundGoal(this));
 
         // Persistent combat targets are used only for retaliation; hunting has its own goal.
@@ -127,6 +132,7 @@ public class AlligatorEntity extends PathfinderMob implements GeoEntity {
     public void aiStep() {
         super.aiStep();
         if (!this.level().isClientSide()) {
+            if (this.territorialCooldownTicks > 0) this.territorialCooldownTicks--;
             if (this.shoreHopTicks > 0) this.shoreHopTicks--;
             if (this.huntCooldownTicks > 0) {
                 this.huntCooldownTicks--;
@@ -292,6 +298,60 @@ public class AlligatorEntity extends PathfinderMob implements GeoEntity {
         return false;
     }
 
+    private boolean isTerritorialPlayer(Player player) {
+        return this.level().getDifficulty() != Difficulty.PEACEFUL
+                && player.isAlive() && !player.isCreative() && !player.isSpectator();
+    }
+
+    /** Watch visible nearby players without interrupting shoreline movement. */
+    private static final class WatchNearbyPlayerGoal extends Goal {
+        private final AlligatorEntity alligator;
+        private Player watchedPlayer;
+
+        private WatchNearbyPlayerGoal(AlligatorEntity alligator) {
+            this.alligator = alligator;
+            this.setFlags(EnumSet.of(Flag.LOOK));
+        }
+
+        @Override
+        public boolean canUse() {
+            if (this.alligator.getTarget() != null || this.alligator.hunting) return false;
+            this.watchedPlayer = null;
+            double bestDistance = 8.0D * 8.0D;
+            for (Player player : this.alligator.level().getEntitiesOfClass(
+                    Player.class, this.alligator.getBoundingBox().inflate(8.0D),
+                    this.alligator::isTerritorialPlayer)) {
+                double distance = this.alligator.distanceToSqr(player);
+                if (distance <= bestDistance && this.alligator.hasLineOfSight(player)) {
+                    bestDistance = distance;
+                    this.watchedPlayer = player;
+                }
+            }
+            return this.watchedPlayer != null;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return this.watchedPlayer != null && !this.alligator.hunting
+                    && this.alligator.getTarget() == null
+                    && this.alligator.isTerritorialPlayer(this.watchedPlayer)
+                    && this.alligator.distanceToSqr(this.watchedPlayer) <= 64.0D
+                    && this.alligator.hasLineOfSight(this.watchedPlayer);
+        }
+
+        @Override
+        public void tick() {
+            if (this.watchedPlayer != null) {
+                this.alligator.getLookControl().setLookAt(this.watchedPlayer, 35.0F, 30.0F);
+            }
+        }
+
+        @Override
+        public void stop() {
+            this.watchedPlayer = null;
+        }
+    }
+
     /**
      * Describe a contiguous vertical column of water. A 2-block-deep pool has
      * enough space for our 0.75-block-tall alligator to hide its back under water.
@@ -355,6 +415,15 @@ public class AlligatorEntity extends PathfinderMob implements GeoEntity {
     private static final class AmbushHuntGoal extends Goal {
         private static final double DETECTION_DISTANCE = 12.0D;
         private final AlligatorEntity alligator;
+        // Allow time to surface and clear a bank before abandoning defense.
+        // Separate acquisition (3 blocks) from disengagement to avoid flicker.
+        private static final int TERRITORIAL_MAX_TICKS = 280; // 14 seconds
+        private static final int TERRITORIAL_UNSEEN_TICKS = 60; // 3 seconds
+        private static final double TERRITORIAL_BREAK_DISTANCE_SQR = 100.0D;
+        private static final double TERRITORIAL_RADIUS_SQR = 144.0D;
+        private final boolean territorial;
+        private Vec3 territoryOrigin = Vec3.ZERO;
+        private int unseenTicks;
         private LivingEntity prey;
         private boolean landPrey;
         private int huntTicks;
@@ -362,13 +431,15 @@ public class AlligatorEntity extends PathfinderMob implements GeoEntity {
         private int biteCooldown;
         private boolean lunging;
 
-        private AmbushHuntGoal(AlligatorEntity alligator) {
+        private AmbushHuntGoal(AlligatorEntity alligator, boolean territorial) {
             this.alligator = alligator;
+            this.territorial = territorial;
             this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
         }
 
         @Override
         public boolean canUse() {
+            if (this.territorial) return this.findTerritorialPlayer();
             if (!this.alligator.isInWater() || this.alligator.isPassenger()
                     || this.alligator.getTarget() != null
                     || !this.alligator.submergedPhase
@@ -396,8 +467,33 @@ public class AlligatorEntity extends PathfinderMob implements GeoEntity {
             return this.prey != null;
         }
 
+        private boolean findTerritorialPlayer() {
+            if (this.alligator.isPassenger() || this.alligator.getTarget() != null
+                    || this.alligator.returnToWaterAfterHunt
+                    || this.alligator.territorialCooldownTicks > 0) return false;
+            this.prey = null;
+            double closest = 3.0D * 3.0D;
+            for (Player player : this.alligator.level().getEntitiesOfClass(
+                    Player.class, this.alligator.getBoundingBox().inflate(3.0D),
+                    this.alligator::isTerritorialPlayer)) {
+                double distance = this.alligator.distanceToSqr(player);
+                if (distance <= closest && this.alligator.hasLineOfSight(player)) {
+                    closest = distance;
+                    this.prey = player;
+                }
+            }
+            return this.prey != null;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return this.territorial;
+        }
+
         @Override
         public void start() {
+            this.territoryOrigin = this.alligator.position();
+            this.unseenTicks = 0;
             this.huntTicks = 0;
             this.repathTicks = 0;
             this.biteCooldown = 0;
@@ -411,6 +507,17 @@ public class AlligatorEntity extends PathfinderMob implements GeoEntity {
 
         @Override
         public boolean canContinueToUse() {
+            if (this.territorial) {
+                return this.prey instanceof Player player
+                        && this.alligator.isTerritorialPlayer(player)
+                        && this.alligator.getTarget() == null
+                        && !this.alligator.isPassenger()
+                        && this.huntTicks < TERRITORIAL_MAX_TICKS
+                        && this.unseenTicks < TERRITORIAL_UNSEEN_TICKS
+                        && this.alligator.distanceToSqr(player) <= TERRITORIAL_BREAK_DISTANCE_SQR
+                        && this.alligator.position().distanceToSqr(this.territoryOrigin) <= TERRITORIAL_RADIUS_SQR
+                        && player.position().distanceToSqr(this.territoryOrigin) <= TERRITORIAL_RADIUS_SQR;
+            }
             if (this.prey == null || !this.prey.isAlive()
                     || this.alligator.getTarget() != null
                     || this.huntTicks >= 220
@@ -425,6 +532,10 @@ public class AlligatorEntity extends PathfinderMob implements GeoEntity {
         public void tick() {
             if (this.prey == null) return;
             this.huntTicks++;
+            if (this.territorial) {
+                this.unseenTicks = this.alligator.hasLineOfSight(this.prey)
+                        ? 0 : this.unseenTicks + 1;
+            }
             if (this.biteCooldown > 0) this.biteCooldown--;
             if (this.repathTicks > 0) this.repathTicks--;
 
@@ -552,8 +663,12 @@ public class AlligatorEntity extends PathfinderMob implements GeoEntity {
             if (!this.alligator.isInWater()) {
                 this.alligator.returnToWaterAfterHunt = true;
             }
-            this.alligator.huntCooldownTicks = 260
-                    + this.alligator.getRandom().nextInt(240);
+            if (this.territorial) {
+                this.alligator.territorialCooldownTicks = 100; // 5 seconds to retreat
+            } else {
+                this.alligator.huntCooldownTicks = 260
+                        + this.alligator.getRandom().nextInt(240);
+            }
             if (this.alligator.isInWater()) {
                 this.alligator.beginSubmergedPhase();
             }
