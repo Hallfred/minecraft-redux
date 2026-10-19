@@ -13,5 +13,6 @@ public class MinecraftReduxDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(ReduxBlockTagProvider::new);
 		pack.addProvider(ReduxItemTagProvider::new);
 		pack.addProvider(ReduxLootTableProvider::new);
+		pack.addProvider(ReduxRecipeProvider::new);
 	}
 }
