@@ -1,0 +1,63 @@
+package com.haugen.redux.block;
+
+import com.haugen.redux.MinecraftRedux;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.SaplingBlock;
+import net.minecraft.world.level.block.grower.TreeGrower; // Adjust path if using a version where TreeGrower moved
+import net.minecraft.world.level.block.state.BlockBehaviour;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+public final class ReduxBlocks {
+    private static final List<Block> BLOCKS_TO_TAB = new ArrayList<>();
+
+    // --- REGISTRATIONS ---
+    public static final Block PALM_PLANKS = registerPlanks("palm_planks", Blocks.OAK_PLANKS);
+    public static final Block PALM_LOG = registerLog("palm_log", Blocks.OAK_LOG);
+
+    // New Blocks
+    public static final Block PALM_LEAVES = registerLeaves("palm_leaves", Blocks.OAK_LEAVES);
+    // Passing Optional.EMPTY for now until you create your configured Palm Tree feature
+    public static final Block PALM_SAPLING = registerSapling("palm_sapling", Blocks.OAK_SAPLING,
+            new TreeGrower("palm", Optional.empty(), Optional.empty(), Optional.empty()));
+
+    // --- REUSABLE HELPERS ---
+    private static Block registerPlanks(String name, Block vanillaCopy) {
+        return register(name, new Block(BlockBehaviour.Properties.ofFullCopy(vanillaCopy)));
+    }
+
+    private static Block registerLog(String name, Block vanillaCopy) {
+        return register(name, new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(vanillaCopy)));
+    }
+
+    private static Block registerLeaves(String name, Block vanillaCopy) {
+        return register(name, new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(vanillaCopy).noOcclusion()));
+    }
+
+    private static Block registerSapling(String name, Block vanillaCopy, TreeGrower grower) {
+        return register(name, new SaplingBlock(grower, BlockBehaviour.Properties.ofFullCopy(vanillaCopy)));
+    }
+
+    private static Block register(String name, Block block) {
+        Registry.register(BuiltInRegistries.BLOCK, MinecraftRedux.id(name), block);
+        Registry.register(BuiltInRegistries.ITEM, MinecraftRedux.id(name), new BlockItem(block, new Item.Properties()));
+        BLOCKS_TO_TAB.add(block);
+        return block;
+    }
+
+    public static void register() {
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS)
+                .register(entries -> BLOCKS_TO_TAB.forEach(entries::accept));
+    }
+}

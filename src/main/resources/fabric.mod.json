@@ -22,7 +22,7 @@
 			"com.haugen.redux.client.MinecraftReduxClient"
 		],
 		"fabric-datagen": [
-			"com.haugen.redux.client.MinecraftReduxDataGenerator"
+			"com.haugen.redux.datagen.MinecraftReduxDataGenerator"
 		]
 	},
 	"mixins": [

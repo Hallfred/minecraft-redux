@@ -7,6 +7,8 @@ import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.haugen.redux.block.ReduxBlocks;
+
 public class MinecraftRedux implements ModInitializer {
 	public static final String MOD_ID = "minecraft-redux";
 
@@ -22,6 +24,7 @@ public class MinecraftRedux implements ModInitializer {
 		// Proceed with mild caution.
 
 		LOGGER.info("Hello Fabric world!");
+		ReduxBlocks.register();
 	}
 
 	public static ResourceLocation id(String path) {
