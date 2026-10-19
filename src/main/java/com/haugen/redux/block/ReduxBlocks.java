@@ -30,7 +30,7 @@ public final class ReduxBlocks {
     // New Blocks
     public static final Block PALM_LEAVES = registerLeaves("palm_leaves", Blocks.OAK_LEAVES);
     // Passing Optional.EMPTY for now until you create your configured Palm Tree feature
-    public static final Block PALM_SAPLING = registerSapling("palm_sapling", Blocks.OAK_SAPLING,
+    public static final Block PALM_SAPLING = registerPalmSapling("palm_sapling", Blocks.OAK_SAPLING,
             new TreeGrower(
                     "minecraft-redux:palm",
                     Optional.empty(),
@@ -51,8 +51,9 @@ public final class ReduxBlocks {
         return register(name, new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(vanillaCopy).noOcclusion()));
     }
 
-    private static Block registerSapling(String name, Block vanillaCopy, TreeGrower grower) {
-        return register(name, new SaplingBlock(grower, BlockBehaviour.Properties.ofFullCopy(vanillaCopy)));
+    private static Block registerPalmSapling(String name, Block vanillaCopy, TreeGrower grower) {
+        return register(name, new PalmSaplingBlock(
+                grower, BlockBehaviour.Properties.ofFullCopy(vanillaCopy)));
     }
 
     private static Block register(String name, Block block) {

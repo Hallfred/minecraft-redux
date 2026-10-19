@@ -30,9 +30,10 @@ public final class PalmTrunkPlacer extends TrunkPlacer {
     public List<FoliagePlacer.FoliageAttachment> placeTrunk(
             LevelSimulatedReader level, BiConsumer<BlockPos, BlockState> setter,
             RandomSource random, int height, BlockPos origin, TreeConfiguration config) {
-        // This prototype uses normal sapling soil; sand support is a separate addition.
+        // Accept normal sapling soil plus all blocks in the vanilla sand tag.
         if (!level.isStateAtPosition(origin.below(),
-                state -> state.is(BlockTags.DIRT) || state.is(Blocks.FARMLAND))) {
+                state -> state.is(BlockTags.DIRT) || state.is(Blocks.FARMLAND)
+                        || state.is(BlockTags.SAND))) {
             return List.of();
         }
         Direction bend = Direction.Plane.HORIZONTAL.getRandomDirection(random);
@@ -49,7 +50,10 @@ public final class PalmTrunkPlacer extends TrunkPlacer {
         for (BlockPos pos : PalmShape.leaves(crown)) {
             if (!TreeFeature.validTreePos(level, pos)) return List.of();
         }
-        setDirtAt(level, setter, random, origin.below(), config);
+        // Preserve sand/red sand rather than replacing it with the dirt provider.
+        if (!level.isStateAtPosition(origin.below(), state -> state.is(BlockTags.SAND))) {
+            setDirtAt(level, setter, random, origin.below(), config);
+        }
         for (BlockPos pos : logs) placeLog(level, setter, random, pos, config);
         return List.of(new FoliagePlacer.FoliageAttachment(crown, 0, false));
     }
