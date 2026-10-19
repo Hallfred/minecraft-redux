@@ -9,6 +9,7 @@ import org.slf4j.LoggerFactory;
 
 import com.haugen.redux.block.ReduxBlocks;
 import com.haugen.redux.worldgen.tree.ReduxTreePlacers;
+import com.haugen.redux.worldgen.ReduxWorldGeneration;
 
 public class MinecraftRedux implements ModInitializer {
 	public static final String MOD_ID = "minecraft-redux";
@@ -27,6 +28,7 @@ public class MinecraftRedux implements ModInitializer {
 		LOGGER.info("Hello Fabric world!");
 		ReduxTreePlacers.register();
 		ReduxBlocks.register();
+		ReduxWorldGeneration.register();
 	}
 
 	public static ResourceLocation id(String path) {

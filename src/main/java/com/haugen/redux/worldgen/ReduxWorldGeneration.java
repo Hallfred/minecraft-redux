@@ -1,0 +1,20 @@
+package com.haugen.redux.worldgen;
+
+import com.haugen.redux.worldgen.placement.ReduxPlacementModifiers;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.levelgen.GenerationStep;
+
+public final class ReduxWorldGeneration {
+    private ReduxWorldGeneration() {}
+
+    /** Call once from the common mod initializer, after block registration. */
+    public static void register() {
+        ReduxPlacementModifiers.register();
+        BiomeModifications.addFeature(
+                BiomeSelectors.includeByKey(Biomes.DESERT),
+                GenerationStep.Decoration.VEGETAL_DECORATION,
+                ReduxPlacedFeatures.PALM_NEAR_WATER);
+    }
+}

@@ -1,43 +1,72 @@
-# Palm variants — Fabric 1.21.1, Mojang mappings
+# Natural palm generation — Fabric 1.21.1 / Mojang mappings
 
-Incremental update for the WORKING palm-tree + sand-support implementation.
-Copy this package's src directory into your project root, replacing the five
-matching Java files. Keep your existing PalmSaplingBlock, ReduxBlocks,
-ReduxTreePlacers, constructor invoker mixins, and initialization calls.
+Apply on top of the working four-variant palm implementation and sand support.
+This package adds four common classes and updates ReduxWorldgenProvider.
 
-## What this changes
+## Behavior
 
-- Adds straight, wrought and messy tree patterns recovered from your NBT exports.
-- Retains the original working two-segment palm as a fourth variant.
-- minecraft-redux:palm now selects one of the four paired designs with equal probability.
-- Each tree is rotated randomly by 0, 90, 180 or 270 degrees.
-- Trunk and canopy always use the same variant and rotation for clearance and placement.
-- Keeps sand/red-sand support and preserves sand under all ground-level logs.
-- The wrought tree's extra base log is retained. Both base logs require suitable
-  ground beneath them. Uneven ground may prevent this variant from growing.
-- Full geometry and ground checks happen before writing any tree blocks.
-- Existing generated trees are not modified; new growth uses the new patterns.
-- No biome spawning is added. Trunks/canopies are paired as exported, not mixed
-  into every possible combination yet.
+- Natural generation is enabled only in minecraft:desert.
+- Two candidate positions per desert chunk, not two guaranteed trees.
+- Uses the world's surface height, then checks palm-sapling ground suitability.
+- Requires exposed SOURCE water within a circular horizontal radius of six blocks.
+- Water surface block must be 1–3 blocks below the bottom log position. A bank
+  with its ground block level with the water block has a difference of 1.
+- Only the top block in each searched column is considered; underground pools,
+  covered water, flowing water and lava do not qualify.
+- Rivers, ponds and coastal water can qualify. The palm's base must still be in
+  the desert biome: this does not add palms to the river or beach biomes themselves.
+- The existing palm selector chooses between all four variants with equal chances.
+- Existing full-shape clearance checks and wrought-base ground checks still apply.
+- Saplings and direct /place feature minecraft-redux:palm commands remain usable
+  away from water. The proximity rule belongs to natural placement only.
+- Generation happens once as new chunks are decorated. This does not periodically
+  spawn trees, scan existing chunks, retrofit old terrain or create oases.
 
-## Exact source changes
+## Installation
 
-Replace:
-- src/main/java/com/haugen/redux/worldgen/tree/PalmShape.java
-- src/main/java/com/haugen/redux/worldgen/tree/PalmTrunkPlacer.java
-- src/main/java/com/haugen/redux/worldgen/tree/PalmFoliagePlacer.java
-- src/main/java/com/haugen/redux/worldgen/ReduxConfiguredFeatures.java
-- src/client/java/com/haugen/redux/datagen/ReduxWorldgenProvider.java
+1. Copy the included src directory into your project root. Replace the existing
+   ReduxWorldgenProvider with the included version. Do not leave duplicate classes
+   if you previously moved that provider to a different source directory.
 
-If you moved ReduxWorldgenProvider elsewhere, replace its contents there instead
-of leaving two copies of the same fully qualified class.
+2. In MinecraftRedux.java add this import:
 
-No changes to your existing sapling TreeGrower, mixin JSON, or datagen registration
-are needed: they continue to use ReduxConfiguredFeatures.PALM and the same providers.
+```java
+import com.haugen.redux.worldgen.ReduxWorldGeneration;
+```
 
-## Generate and run
+Inside your existing onInitialize(), AFTER block registration:
 
-Windows:
+```java
+ReduxTreePlacers.register(); // existing: keep once
+ReduxBlocks.register();     // existing: keep once
+ReduxWorldGeneration.register(); // new
+```
+
+Keep your other initialization calls. Call ReduxWorldGeneration.register() once
+from the common initializer, not MinecraftReduxClient. It registers the placement
+modifier type and attaches the placed feature to deserts. No mixins are added.
+
+3. In MinecraftReduxDataGenerator.java add:
+
+```java
+import com.haugen.redux.worldgen.ReduxPlacedFeatures;
+```
+
+Extend the existing buildRegistry() method to include BOTH registrations:
+
+```java
+@Override
+public void buildRegistry(RegistrySetBuilder registryBuilder) {
+    registryBuilder.add(Registries.CONFIGURED_FEATURE, ReduxConfiguredFeatures::bootstrap);
+    registryBuilder.add(Registries.PLACED_FEATURE, ReduxPlacedFeatures::bootstrap);
+}
+```
+
+Retain any other bootstrap registrations you already have. RegistrySetBuilder,
+Registries, and ReduxConfiguredFeatures were imported for your earlier setup.
+The existing pack.addProvider(ReduxWorldgenProvider::new) stays unchanged.
+
+4. Run datagen, build and launch:
 
 ```powershell
 .\gradlew.bat runDatagen
@@ -47,73 +76,54 @@ Windows:
 
 Use ./gradlew on Linux/macOS.
 
-The configured_feature directory should now contain palm.json (selector),
-palm_original.json, palm_straight.json, palm_wrought.json, and palm_messy.json.
-Commit these generated files and the Java changes together.
+Confirm the new generated file exists:
 
-## Test commands
+`src/main/generated/data/minecraft-redux/worldgen/placed_feature/palm_near_water.json`
 
-On clear flat grass or sand, use one command per location (move between tests):
+Keep the existing five configured features as well. Commit the new Java files,
+integration edits, and generated JSON together.
 
-```mcfunction
-/place feature minecraft-redux:palm_original ~ ~ ~
-/place feature minecraft-redux:palm_straight ~ ~ ~
-/place feature minecraft-redux:palm_wrought ~ ~ ~
-/place feature minecraft-redux:palm_messy ~ ~ ~
-```
+## Verification in Minecraft
 
-To test random selection:
+Use a new test world, or travel into genuinely ungenerated terrain. A new world
+is easier for repeatable testing. You can locate a desert with:
 
 ```mcfunction
-/place feature minecraft-redux:palm ~ ~ ~
+/locate biome minecraft:desert
 ```
 
-Existing palm saplings also select randomly through this same feature. Selection
-is one attempt: an obstructed variant/rotation can fail even when another could
-fit. Bonemeal can be tried again. No automatic retry is performed in one attempt.
-Leave at least six blocks horizontally clear around the base and eleven vertically.
+Explore desert banks beside rivers, ponds or the coast. Palms are intentionally
+sparse; not every eligible bank or chunk gets one. Use F3 to check the biome at
+an expected base location, especially along river/beach boundaries.
 
-## Design adjustments
+Check:
+- Palms appear near surface water on suitable desert ground.
+- Dry desert interiors and non-desert terrain do not receive these palms.
+- The four variants appear over a sufficiently large area, with normal decay.
+- Grass/dirt/sand/red-sand sapling growth still works away from water.
+- Previously generated chunks remain unchanged.
 
-The exact exported logs, their vertical orientation, and relative positions are
-preserved. The three exports determine dimensions; they are not forced to eight
-logs tall. Air and persistent leaf states from the NBT are NOT imported.
+The existing /place feature minecraft-redux:palm command tests tree shapes ONLY;
+it bypasses the new placed-feature filters and cannot verify natural generation.
 
-| Pattern | Logs | Leaves | Adjustment |
-| --- | ---: | ---: | --- |
-| Original | 8 | 30 | Existing working shape |
-| Straight | 7 | 29 | 4 leaf connections added |
-| Wrought | 10 | 40 | 11 leaf connections added |
-| Messy | 7 | 92 | 6 leaves moved inward; 15 connections added |
+If the registry reports an unknown near_surface_water type, verify the new
+common initialization call. If palm_near_water is missing, verify buildRegistry's
+PLACED_FEATURE registration, rerun datagen, and confirm generated resources are
+included in the build (as for your existing tree features).
 
-Six leaves in the messy export were more than six Manhattan steps from ANY log.
-Connecting leaves alone could not keep them supported. Those six were moved one
-to three blocks inward before adding support paths. This changes the outer shape
-slightly; please review it in-game before accepting the design. No extra logs were
-added. The support additions also make parts of the canopies thicker.
+## Tuning after the first in-game pass
 
-geometry-report.json records every adjustment in the ORIGINAL export coordinates.
-patterns.json records the finished coordinates relative to each tree base.
-Java's PalmShape is the runtime definition; these two JSON files are documentation,
-not Minecraft resources. They need not be placed under src/resources.
+Edit ReduxPlacedFeatures.java, then rerun datagen:
+- CountPlacement.of(2): change the number of attempts per chunk.
+- new NearSurfaceWaterFilter(6, 3): horizontal radius and maximum base-to-water
+  height difference. Codec limits are radius 1–12, height difference 1–8.
 
-## Verification
+Keep two attempts initially. Obstructions, terrain and biome boundaries all affect
+successful density; evaluate a real shoreline before increasing it.
 
-Run `python3 verify_geometry.py` to reproduce geometry checks for all 16
-variant/rotation combinations. All leaves have a face-connected path of at most
-six steps from a log, and no leaf overlaps a log. The configured foliage provider
-uses normal nonpersistent leaf states; runtime TreeFeature handles support updates.
+## Validation status
 
-In Minecraft check:
-- Each command produces the intended shape in multiple rotations.
-- Saplings produce all four variants over repeated growth attempts.
-- Leaves remain intact before chopping and decay after ALL logs are removed.
-- Sand/red sand remains beneath every base log.
-- Removing support beneath the wrought tree's secondary base location prevents
-  that placement attempt without partial writes.
-- Blocking a trunk or canopy position prevents that attempt without overwriting
-  the obstacle; saplings are restored after failed growth.
-
-Java compilation/datagen/runtime tests have NOT run in the creation environment,
-which has no working Java 21 runtime. Geometry tests passed; run the Gradle tasks
-and in-game checks above before merging.
+Source and integration reviewed against the current project and Fabric worldgen
+architecture. No Java compilation, datagen execution or Minecraft world-generation
+test could be run here because a working Java 21 runtime is unavailable. Actual
+spawn density needs your in-game test before committing to release balance.
