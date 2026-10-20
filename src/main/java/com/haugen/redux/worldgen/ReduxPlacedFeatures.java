@@ -33,7 +33,7 @@ public final class ReduxPlacedFeatures {
                         BiomeFilter.biome(),
                         BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(
                                 ReduxBlocks.PALM_SAPLING.defaultBlockState(), BlockPos.ZERO)),
-                        new NearSurfaceWaterFilter(6, 3)
+                        new NearSurfaceWaterFilter(5, 4)
                 )));
     }
 }

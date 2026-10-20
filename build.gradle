@@ -3,7 +3,10 @@ plugins {
 	id 'maven-publish'
 }
 
+evaluationDependsOn(':friends-and-foes')
+
 repositories {
+    maven { url = 'https://maven.resourcefulbees.com/repository/maven-public/' }
 	// Add repositories to retrieve artifacts from in here.
 	// You should only use this when depending on other mods because
 	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
@@ -15,6 +18,9 @@ loom {
 	splitEnvironmentSourceSets()
 
 	mods {
+        friendsandfoes {
+            sourceSet project(':friends-and-foes').sourceSets.main
+        }
 		"minecraft-redux" {
 			sourceSet sourceSets.main
 			sourceSet sourceSets.client
@@ -30,6 +36,11 @@ fabricApi {
 }
 
 dependencies {
+    // Compile against the bundled source module and package its remapped jar.
+    implementation project(path: ':friends-and-foes', configuration: 'namedElements')
+    include project(':friends-and-foes')
+    modRuntimeOnly 'com.teamresourceful.resourcefullib:resourcefullib-fabric-1.21:3.0.12'
+
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	mappings loom.officialMojangMappings()

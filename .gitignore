@@ -41,3 +41,7 @@ replay_*.log
 
 # datagen
 src/main/generated/.cache/
+
+mobs/build/
+mobs/run/
+mobs/blockbench/
