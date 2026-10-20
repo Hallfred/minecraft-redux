@@ -1,0 +1,18 @@
+{
+  "entities": [
+    "minecraft:glow_squid",
+    "minecraft:glow_item_frame"
+  ],
+  "items": [
+    "minecraft:glow_ink_sac",
+    "minecraft:glow_item_frame"
+  ],
+  "blocks": [],
+  "recipes": [
+    "minecraft:glow_item_frame"
+  ],
+  "loot_tables": [
+    "minecraft:entities/glow_squid"
+  ],
+  "disable_recipes_using_removed_items": true
+}

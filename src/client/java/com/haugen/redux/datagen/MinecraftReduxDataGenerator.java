@@ -12,6 +12,7 @@ public class MinecraftReduxDataGenerator implements DataGeneratorEntrypoint {
 	@Override
 	public void onInitializeDataGenerator(FabricDataGenerator fabricDataGenerator) {
 		FabricDataGenerator.Pack pack = fabricDataGenerator.createPack();
+		pack.addProvider((net.fabricmc.fabric.api.datagen.v1.FabricDataOutput purgeOutput) -> new com.haugen.redux.datagen.ReduxContentPurgeProvider(purgeOutput));
 
 		pack.addProvider(ReduxModelProvider::new);
 		pack.addProvider(ReduxLanguageProvider::new);

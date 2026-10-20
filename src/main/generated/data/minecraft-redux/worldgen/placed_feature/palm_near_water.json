@@ -3,7 +3,7 @@
   "placement": [
     {
       "type": "minecraft:count",
-      "count": 2
+      "count": 1
     },
     {
       "type": "minecraft:in_square"
@@ -29,8 +29,8 @@
     },
     {
       "type": "minecraft-redux:near_surface_water",
-      "max_bank_height": 3,
-      "radius": 6
+      "max_bank_height": 4,
+      "radius": 5
     }
   ]
 }
