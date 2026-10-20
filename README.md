@@ -1,151 +1,150 @@
-# Redux content-removal DataGen
+# Redux: structures, biome families, and acacia/jungle removal
 
-Minecraft 1.21.1 / Fabric / official Mojang mappings / Java 21.
-This patch adds new files and three metadata entries. It does not replace your
-existing Redux classes, Friends & Foes module, build files, or existing DataGen
-providers. No Python installation is needed.
+Minecraft 1.21.1, Fabric API 0.116.17+1.21.1, Mojang mappings, Java 21.
+This is a small update for the content-purge patch AFTER the palm DataGen repair.
+It keeps the single existing DataGen entrypoint and the existing palm providers.
 
-## Install with PowerShell
+## Install
 
-Extract this small patch somewhere outside your project, for example:
-
-`C:\Downloads\Redux-Content-Purge`
-
-Open PowerShell in that extracted folder. Preview the installation:
+Extract this patch and open PowerShell in the extracted folder:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install-ReduxContentPurge.ps1 -Project 'C:\Projects\Minecraft Redux'
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install-WorldgenRemovals.ps1 -Project 'C:\Projects\Minecraft Redux' -Apply
 ```
 
-Then install it:
+Omit `-Apply` for a dry run. The installer backs up replaced files under
+`redux-worldgen-backups`, merges additions with your current removal lists, and
+does not delete generated files or modify saves. Existing biome replacement
+choices are retained if you already have a worldgen-removal configuration.
+No Python installation is required.
+
+Then, from your Redux project folder:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install-ReduxContentPurge.ps1 -Project 'C:\Projects\Minecraft Redux' -Apply
-```
-
-The installer copies the new `src` files, merges entrypoints and the new mixin
-configuration into your existing `fabric.mod.json`, and backs up replaced files
-under `redux-purge-backups`. It preserves unrelated metadata and an existing
-`content-removal.json`. Re-running it does not duplicate registrations.
-
-From your Redux project folder, run:
-
-```powershell
-.\gradlew.bat runDatagen
-.\gradlew.bat build
+.\gradlew.bat runDatagen --rerun-tasks
+.\gradlew.bat clean build
 .\gradlew.bat runClient
 ```
 
-The existing Fabric DataGen configuration writes to `src/main/generated` and
-includes those generated resources in the mod. Commit the new source files and
-the generated resource files, following your usual DataGen workflow.
+The clean build clears old processed resource copies under `build`; it does
+not delete `src/main/generated` or your saves. Do not run the original,
+superseded content-purge installer that added a second DataGen entrypoint.
 
-## Choose removed content
+## Removed structures
 
-Edit this one file in your project:
-
-`src/main/resources/redux/content-removal.json`
-
-The included defaults are:
-
-```json
-{
-  "entities": ["minecraft:glow_squid", "minecraft:glow_item_frame"],
-  "items": ["minecraft:glow_ink_sac", "minecraft:glow_item_frame"],
-  "blocks": [],
-  "recipes": ["minecraft:glow_item_frame"],
-  "loot_tables": ["minecraft:entities/glow_squid"],
-  "disable_recipes_using_removed_items": true
-}
-```
-
-Use full registry/resource IDs, not translated names. Modded IDs are supported.
-For example, adding `minecraft:stone` to `blocks` hides its item, blocks player
-placement/use, filters recipes producing it, and empties its normal block loot
-table. This does not rewrite terrain containing stone.
-
-After editing the list, run `runDatagen`, rebuild, and restart Minecraft.
-This is a build-time resource file, not a live file under the game's `config`
-folder. `/reload` reapplies the already-built policy to recipes and loot; it
-does not reread changes made in the source checkout.
-
-Entities automatically contribute their spawn eggs. Blocks automatically
-contribute their block items. Normal `entities/<id>` and `blocks/<id>` loot
-table IDs are derived too. Use `loot_tables` for additional or nonstandard IDs.
-The explicit Glow Squid loot-table entry is retained as a readable example.
-
-## What happens in gameplay
-
-| Content | Enforcement |
+| Name | Structure ID |
 | --- | --- |
-| Entities | Removed from biome spawn lists; new entity additions rejected, including summons, spawn eggs, spawners and worldgen entities |
-| Items | Hidden from creative tabs/search; player use blocked; removed from loot-table outputs |
-| Blocks | Block items receive the item rules; player placement and right-click interaction blocked; normal block loot emptied |
-| Recipes | Explicit recipe IDs removed; recipes producing removed items/blocks also removed |
-| Recipe inputs | When enabled, a recipe is removed if a required ingredient has no surviving option; mixed alternatives remain usable |
-| Loot tables | Listed/derived tables become empty; unrelated tables retain their other drops |
+| Trail ruins | `minecraft:trail_ruins` |
+| Trial chambers | `minecraft:trial_chambers` |
+| Igloo | `minecraft:igloo` |
+| Woodland mansion | `minecraft:mansion` |
+| Pillager outpost | `minecraft:pillager_outpost` |
+| Ocean monument | `minecraft:monument` |
+| Shipwreck, including beached variant | `minecraft:shipwreck`, `minecraft:shipwreck_beached` |
 
-Glow lichen, normal squids, normal ink sacs, normal item frames, and your
-replacement ordinary-squid model are preserved. Glow ink from an old inventory
-cannot be used to make signs glow.
+DataGen copies each original structure definition and clears its allowed biome
+set. Structure IDs remain registered, while normal biome-based generation is
+disabled. Their structure sets and registry references remain valid. Commands
+that force-place structures are outside this normal-generation filter.
 
-## DataGen outputs
+## Biome replacements
 
-- Disabled overrides under `data/<namespace>/recipe/<id>.json`, using a false
-  Fabric resource condition. The original recipe is retained when available;
-  missing datapack-only recipes use a valid condition-disabled carrier.
-- Empty tables under `data/<namespace>/loot_table/<path>.json`.
-- Reference tags `minecraft-redux:removed` for `entity_type`, `item`, and `block`.
-  They record the effective list; adding entries to those generated tags alone
-  does not change the policy. Edit the source list instead.
+| Removed biome | Replacement |
+| --- | --- |
+| `minecraft:savanna` | `minecraft:plains` |
+| `minecraft:savanna_plateau` | `minecraft:plains` |
+| `minecraft:windswept_savanna` | `minecraft:windswept_hills` |
+| `minecraft:jungle` | `minecraft:forest` |
+| `minecraft:sparse_jungle` | `minecraft:forest` |
+| `minecraft:bamboo_jungle` | `minecraft:forest` |
+| `minecraft:dark_forest` | `minecraft:forest` |
 
-Generated paths use Minecraft 1.21.1's singular `recipe`, `loot_table`, `item`,
-and `entity_type` directory names. The provider has its own cache identity;
-normal DataGen cleans up its stale generated outputs after subsequent list
-changes. Do not move its generated overrides into handwritten resources.
+Bamboo jungle is included as part of removing the jungle family and its trees.
+Bamboo blocks/items themselves remain available. There are no additional dark
+forest hill variants in Minecraft 1.21.1.
 
-## Scope
+These replacements apply to vanilla multi-noise Overworld generation, including
+normal, large-biome and amplified worlds. All original climate points are kept;
+their selected biome holders change. The remapped search index is built once
+per biome source, lazily after registry holders are available.
 
-DataGen cannot unregister vanilla Java entities, items, or blocks. Registry IDs
-remain available for save compatibility and operator tools. `/give` can still
-create removed items and `/setblock` can still place removed blocks.
+The original possible-biome catalogue remains available for feature ordering at
+old/new chunk borders. It does not cause removed biomes to be sampled for new
+chunks. Removed biome registry entries also remain valid for existing saves.
+The Nether and End remain unchanged. Flat/single-biome worlds explicitly
+configured to use a removed biome are not covered by the multi-noise hook.
+Custom multi-noise sources need their configured replacement biomes to exist
+in that source; an absent replacement produces a descriptive configuration error.
 
-Existing saved mobs, item frames, inventory stacks, placed blocks, and glowing
-signs are preserved. Their relevant future drops/crafting/use are filtered.
-This patch does not delete world data, scrub inventories, edit textures, remove
-vanilla class files, rewrite terrain/structures, or filter villager trades.
-Blocks that generate naturally need a matching worldgen change if you also
-want to remove them from terrain. Nonstandard recipes that hide their output
-or ingredients behind custom code should be listed explicitly by recipe ID.
+## Acacia and jungle families
 
-The current defaults close the ordinary Glow Squid/glow-ink/glow-frame gameplay
-paths. Additional content families can have other acquisition or use paths
-that need corresponding hooks, such as trades or worldgen.
+The patch adds 40 block IDs and four boat-item IDs to your existing content
+policy. They cover each family's logs, wood, stripped forms, planks, slabs,
+stairs, fences/gates, doors/trapdoors, buttons/pressure plates, signs and hanging
+signs (including wall blocks), saplings, potted saplings, leaves, boats and chest
+boats. Block items are derived by the existing policy.
 
-## Manual installation instead
+It also adds 30 vanilla recipe IDs to the explicit recipe-removal list. The
+existing runtime recipe filter covers recipes with other IDs that produce
+removed items. Shared recipes with surviving ingredients, such as sticks made
+from other planks, remain available.
 
-Merge the patch's `src` folder into your project. If you already have a removal
-list, retain it. In your existing `src/main/resources/fabric.mod.json`:
+Creative entries, player use/placement, crafting, and loot use the existing
+removal hooks. A new hook removes villager/wandering-trader offers whose input
+or output requires removed items. Unrelated offers remain available. Previously
+saved offers involving removed items are filtered too.
 
-1. Append `com.haugen.redux.content.ReduxContentPurge` to `entrypoints.main`.
-2. Append `com.haugen.redux.datagen.ReduxContentPurgeDataGenerator` to
-   `entrypoints.fabric-datagen`.
-3. Append `minecraft-redux.purge.mixins.json` to `mixins`.
+These configured tree features become `minecraft:no_op`:
 
-Keep all existing entries. These new DataGen classes belong in `src/main/java`
-even if your older providers still live in `src/client/java`.
+- `minecraft:acacia`
+- `minecraft:jungle_tree`
+- `minecraft:jungle_tree_no_vine`
+- `minecraft:mega_jungle_tree`
+- `minecraft:jungle_bush`
 
-## Quick in-game check
+This disables their natural tree generation and normal sapling-growth feature
+paths without leaving dangling feature references.
 
-Use a creative test world after rebuilding:
+Desert village templates also contain the removed wood. During generation,
+`WorldGenRegion` replaces acacia/jungle block placements with corresponding oak
+blocks, preserving compatible properties such as door facing, open state and
+log axis. This covers surviving vanilla structures and other feature placement
+through that worldgen region. It does not scan or rewrite existing terrain.
 
-- Search creative inventory for glow ink, glow item frames and Glow Squid eggs:
-  none should appear. Normal squid eggs, ink and glow lichen should still appear.
-- `/summon minecraft:glow_squid ~ ~ ~` should fail to add the entity;
-  `/summon minecraft:squid ~ ~ ~` should work.
-- `/recipe give @s minecraft:glow_item_frame` should report it unavailable.
-- Glow item frames should not craft. Glow ink obtained via `/give` should not
-  make a sign glow.
-- Repeat the recipe/loot checks after `/reload`.
+Dark oak wood, bamboo wood, other tree families, ordinary squid content, and
+Redux palms remain available. Your previous Glow Squid removal is retained.
 
-See `VALIDATION.txt` for completed checks and their limits.
+## Configure later
+
+- `src/main/resources/redux/content-removal.json`: gameplay content lists.
+- `src/main/resources/redux/worldgen-removal.json`: structures, biome replacement
+  map, configured/placed feature IDs, and worldgen block replacements.
+
+Biome entries map removed IDs to replacements, rather than being a bare list.
+`configured_features` become no-op features; `placed_features` become inert
+placements. Listed structure definitions must be available on the DataGen
+classpath so their valid original settings can be retained.
+
+After changes, regenerate data, clean-build, and restart. Keep all providers in
+one DataGen entrypoint. Higher-priority datapacks can override generated structure
+or feature resources; the runtime biome and wood-placement hooks still apply.
+
+## Existing worlds and checks
+
+Existing chunks, structures, trees, placed blocks and inventory stacks are not
+deleted. Worldgen changes affect new generation; existing forbidden wood also
+receives the gameplay restrictions when used/dropped/traded. Registry IDs remain
+available for save loading and operator tools.
+
+Check in a new creative test world first:
+
+- Acacia/jungle blocks and boats should be absent from creative search; oak,
+  dark oak, bamboo and palms should remain.
+- The listed structures should not generate in new areas.
+- New multi-noise terrain should use the replacement biomes.
+- Desert villages should use oak replacements instead of removed wood.
+- Wandering traders should not sell the removed saplings.
+- Rerun DataGen and confirm palm models/worldgen JSONs remain present.
+
+See `VALIDATION.txt` for completed automated checks. A full Redux client launch
+and end-to-end world generation are still unverified.

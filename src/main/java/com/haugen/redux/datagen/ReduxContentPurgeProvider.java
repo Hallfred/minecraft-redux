@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.haugen.redux.content.ReduxContentRemovalPolicy;
+import com.haugen.redux.content.ReduxWorldgenRemovalPolicy;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
@@ -50,6 +51,21 @@ public final class ReduxContentPurgeProvider implements DataProvider {
         writes.add(writeTag(cache, "entity_type", policy.entities()));
         writes.add(writeTag(cache, "item", policy.effectiveItems()));
         writes.add(writeTag(cache, "block", policy.blocks()));
+        ReduxWorldgenRemovalPolicy worldgen = ReduxWorldgenRemovalPolicy.INSTANCE;
+        for (ResourceLocation id : worldgen.structures()) {
+            JsonObject structure = readRequiredJson(id, "worldgen/structure");
+            structure.add("biomes", new JsonArray());
+            writes.add(DataProvider.saveStable(cache, structure, dataPath(id, "worldgen/structure")));
+        }
+        for (ResourceLocation id : worldgen.configuredFeatures()) {
+            writes.add(DataProvider.saveStable(cache, noOpFeature(), dataPath(id, "worldgen/configured_feature")));
+        }
+        for (ResourceLocation id : worldgen.placedFeatures()) {
+            JsonObject placed = new JsonObject();
+            placed.add("feature", noOpFeature());
+            placed.add("placement", new JsonArray());
+            writes.add(DataProvider.saveStable(cache, placed, dataPath(id, "worldgen/placed_feature")));
+        }
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
     }
 
@@ -88,6 +104,23 @@ public final class ReduxContentPurgeProvider implements DataProvider {
         placeholder.addProperty("type", "minecraft:crafting_special_repairitem");
         placeholder.addProperty("category", "misc");
         return placeholder;
+    }
+
+    private static JsonObject noOpFeature() {
+        JsonObject result = new JsonObject();
+        result.addProperty("type", "minecraft:no_op");
+        result.add("config", new JsonObject());
+        return result;
+    }
+
+    private static JsonObject readRequiredJson(ResourceLocation id, String directory) {
+        String path = "/data/" + id.getNamespace() + "/" + directory + "/" + id.getPath() + ".json";
+        try (InputStream stream = ReduxContentPurgeProvider.class.getResourceAsStream(path)) {
+            if (stream == null) throw new IllegalStateException("Cannot find " + path + " on the DataGen classpath");
+            return JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
+        } catch (Exception exception) {
+            throw new IllegalStateException("Cannot override removed worldgen resource " + id, exception);
+        }
     }
 
     @Override
