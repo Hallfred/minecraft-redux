@@ -29,6 +29,7 @@ public class MinecraftRedux implements ModInitializer {
 		ReduxTreePlacers.register();
 		ReduxBlocks.register();
 		ReduxWorldGeneration.register();
+
 	}
 
 	public static ResourceLocation id(String path) {
