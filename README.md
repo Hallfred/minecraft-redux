@@ -26,4 +26,14 @@ Copper, iron, gold, and diamond Nautilus armor can be found in buried treasure,
 ocean ruins, and shipwreck chests. Upgrade diamond armor with a netherite ingot
 and upgrade template in a smithing table. Shears remove equipped armor.
 
-Run `./gradlew build` to compile, package, and run the five server GameTests.
+Zombie Nautiluses can spawn as mounts for adult, trident-wielding Drowned
+outside river biomes (50% chance for qualifying natural/structure spawns).
+Warm oceans select the coral variant. They share taming, riding, saddle, armor,
+and breathing protection with normal Nautiluses, but cannot breed or become
+babies. They survive on land and burn in sunlight unless wearing body armor.
+
+Use `/summon minecraft-redux:zombie_nautilus`, its Creative spawn egg, or
+`/summon minecraft-redux:zombie_nautilus ~ ~ ~ {variant:"minecraft:warm"}`
+for the coral variant.
+
+Run `./gradlew build` to compile, package, and run the server GameTests.

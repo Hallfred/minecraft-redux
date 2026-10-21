@@ -15,6 +15,7 @@ public class MinecraftReduxClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		com.haugen.redux.client.nautilus.NautilusLayers.register();
 		EntityRendererRegistry.register(ReduxEntities.NAUTILUS, com.haugen.redux.client.nautilus.NautilusRenderer::new);
+		EntityRendererRegistry.register(ReduxEntities.ZOMBIE_NAUTILUS, com.haugen.redux.client.nautilus.ZombieNautilusRenderer::new);
 		net.minecraft.client.gui.screens.MenuScreens.register(com.haugen.redux.nautilus.NautilusContent.MENU,
 				com.haugen.redux.client.nautilus.NautilusInventoryScreen::new);
 		EntityRendererRegistry.register(ReduxEntities.ALLIGATOR,

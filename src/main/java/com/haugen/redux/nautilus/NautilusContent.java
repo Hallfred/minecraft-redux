@@ -30,6 +30,10 @@ import java.util.function.Supplier;
 
 /** Nautilus-only content, kept independent of VanillaBackport's platform library. */
 public final class NautilusContent {
+    public static final TagKey<net.minecraft.world.level.biome.Biome> CORAL_ZOMBIE_NAUTILUS_BIOMES =
+            TagKey.create(Registries.BIOME, MinecraftRedux.id("spawns_coral_variant_zombie_nautilus"));
+    public static final Item ZOMBIE_SPAWN_EGG = Registry.register(BuiltInRegistries.ITEM, MinecraftRedux.id("zombie_nautilus_spawn_egg"),
+            new SpawnEggItem(ReduxEntities.ZOMBIE_NAUTILUS, 14277311, 3622707, new Item.Properties()));
     public static final TagKey<Item> NAUTILUS_FOOD = itemTag("nautilus_food");
     public static final TagKey<Item> NAUTILUS_BUCKET_FOOD = itemTag("nautilus_bucket_food");
     public static final TagKey<Item> NAUTILUS_TAMING_ITEMS = itemTag("nautilus_taming_items");
@@ -86,6 +90,19 @@ public final class NautilusContent {
     public static final Supplier<SoundEvent> ARMOR_EQUIP_NAUTILUS = sound("item.armor.equip_nautilus");
     public static final Supplier<SoundEvent> ARMOR_UNEQUIP_NAUTILUS = sound("item.armor.unequip_nautilus");
 
+    public static final Supplier<SoundEvent> ZOMBIE_NAUTILUS_AMBIENT = sound("entity.zombie_nautilus.ambient");
+    public static final Supplier<SoundEvent> ZOMBIE_NAUTILUS_AMBIENT_ON_LAND = sound("entity.zombie_nautilus.ambient_land");
+    public static final Supplier<SoundEvent> ZOMBIE_NAUTILUS_DASH = sound("entity.zombie_nautilus.dash");
+    public static final Supplier<SoundEvent> ZOMBIE_NAUTILUS_DASH_ON_LAND = sound("entity.zombie_nautilus.dash_land");
+    public static final Supplier<SoundEvent> ZOMBIE_NAUTILUS_DASH_READY = sound("entity.zombie_nautilus.dash_ready");
+    public static final Supplier<SoundEvent> ZOMBIE_NAUTILUS_DASH_READY_ON_LAND = sound("entity.zombie_nautilus.dash_ready_land");
+    public static final Supplier<SoundEvent> ZOMBIE_NAUTILUS_DEATH = sound("entity.zombie_nautilus.death");
+    public static final Supplier<SoundEvent> ZOMBIE_NAUTILUS_DEATH_ON_LAND = sound("entity.zombie_nautilus.death_land");
+    public static final Supplier<SoundEvent> ZOMBIE_NAUTILUS_EAT = sound("entity.zombie_nautilus.eat");
+    public static final Supplier<SoundEvent> ZOMBIE_NAUTILUS_HURT = sound("entity.zombie_nautilus.hurt");
+    public static final Supplier<SoundEvent> ZOMBIE_NAUTILUS_HURT_ON_LAND = sound("entity.zombie_nautilus.hurt_land");
+    public static final Supplier<SoundEvent> ZOMBIE_NAUTILUS_SWIM = sound("entity.zombie_nautilus.swim");
+
     private NautilusContent() {}
 
     private static TagKey<Item> itemTag(String name) {
@@ -117,7 +134,10 @@ public final class NautilusContent {
 
     public static void register() {
         NautilusLoot.register();
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register(entries -> entries.accept(SPAWN_EGG));
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register(entries -> {
+            entries.accept(SPAWN_EGG);
+            entries.accept(ZOMBIE_SPAWN_EGG);
+        });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(entries -> {
             entries.accept(COPPER_ARMOR); entries.accept(IRON_ARMOR); entries.accept(GOLDEN_ARMOR); entries.accept(DIAMOND_ARMOR); entries.accept(NETHERITE_ARMOR);
         });

@@ -4,7 +4,8 @@
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
 		"ExampleMixin",
-		"NautilusWaterBreathingMixin"
+		"NautilusWaterBreathingMixin",
+		"DrownedNautilusMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

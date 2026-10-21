@@ -211,5 +211,112 @@
                                                        "minecraft:item/armor/unequip_wolf2"
                                                    ],
                                         "subtitle":  "subtitles.minecraft-redux.item.armor.unequip_nautilus"
+                                    },
+    "entity.zombie_nautilus.ambient":  {
+                                           "sounds":  [
+                                                          "minecraft-redux:mob/zombie_nautilus/ambient1",
+                                                          "minecraft-redux:mob/zombie_nautilus/ambient2",
+                                                          "minecraft-redux:mob/zombie_nautilus/ambient3",
+                                                          "minecraft-redux:mob/zombie_nautilus/ambient4",
+                                                          "minecraft-redux:mob/zombie_nautilus/ambient5"
+                                                      ],
+                                           "subtitle":  "subtitles.minecraft-redux.entity.zombie_nautilus.ambient"
+                                       },
+    "entity.zombie_nautilus.ambient_land":  {
+                                                "sounds":  [
+                                                               "minecraft-redux:mob/zombie_nautilus/ambient_land1",
+                                                               "minecraft-redux:mob/zombie_nautilus/ambient_land2",
+                                                               "minecraft-redux:mob/zombie_nautilus/ambient_land3",
+                                                               "minecraft-redux:mob/zombie_nautilus/ambient_land4",
+                                                               "minecraft-redux:mob/zombie_nautilus/ambient_land5",
+                                                               "minecraft-redux:mob/zombie_nautilus/ambient_land6"
+                                                           ],
+                                                "subtitle":  "subtitles.minecraft-redux.entity.zombie_nautilus.ambient_land"
+                                            },
+    "entity.zombie_nautilus.dash":  {
+                                        "sounds":  [
+                                                       {
+                                                           "name":  "minecraft-redux:entity.nautilus.dash",
+                                                           "type":  "event"
+                                                       }
+                                                   ],
+                                        "subtitle":  "subtitles.minecraft-redux.entity.zombie_nautilus.dash"
+                                    },
+    "entity.zombie_nautilus.dash_land":  {
+                                             "sounds":  [
+                                                            "minecraft-redux:mob/zombie_nautilus/dash_land1",
+                                                            "minecraft-redux:mob/zombie_nautilus/dash_land2",
+                                                            "minecraft-redux:mob/zombie_nautilus/dash_land3",
+                                                            "minecraft-redux:mob/zombie_nautilus/dash_land4"
+                                                        ],
+                                             "subtitle":  "subtitles.minecraft-redux.entity.zombie_nautilus.dash_land"
+                                         },
+    "entity.zombie_nautilus.dash_ready":  {
+                                              "sounds":  [
+                                                             "minecraft-redux:mob/zombie_nautilus/dash_ready1",
+                                                             "minecraft-redux:mob/zombie_nautilus/dash_ready2",
+                                                             "minecraft-redux:mob/zombie_nautilus/dash_ready3"
+                                                         ],
+                                              "subtitle":  "subtitles.minecraft-redux.entity.zombie_nautilus.dash_ready"
+                                          },
+    "entity.zombie_nautilus.dash_ready_land":  {
+                                                   "sounds":  [
+                                                                  "minecraft-redux:mob/zombie_nautilus/dash_ready_land1",
+                                                                  "minecraft-redux:mob/zombie_nautilus/dash_ready_land2",
+                                                                  "minecraft-redux:mob/zombie_nautilus/dash_ready_land3",
+                                                                  "minecraft-redux:mob/zombie_nautilus/dash_ready_land4"
+                                                              ],
+                                                   "subtitle":  "subtitles.minecraft-redux.entity.zombie_nautilus.dash_ready_land"
+                                               },
+    "entity.zombie_nautilus.death":  {
+                                         "sounds":  [
+                                                        "minecraft-redux:mob/zombie_nautilus/death"
+                                                    ],
+                                         "subtitle":  "subtitles.minecraft-redux.entity.zombie_nautilus.death"
+                                     },
+    "entity.zombie_nautilus.death_land":  {
+                                              "sounds":  [
+                                                             "minecraft-redux:mob/zombie_nautilus/death_land"
+                                                         ],
+                                              "subtitle":  "subtitles.minecraft-redux.entity.zombie_nautilus.death_land"
+                                          },
+    "entity.zombie_nautilus.eat":  {
+                                       "sounds":  [
+                                                      "minecraft-redux:mob/zombie_nautilus/eat1",
+                                                      "minecraft-redux:mob/zombie_nautilus/eat2"
+                                                  ],
+                                       "subtitle":  "subtitles.minecraft-redux.entity.zombie_nautilus.eat"
+                                   },
+    "entity.zombie_nautilus.hurt":  {
+                                        "sounds":  [
+                                                       "minecraft-redux:mob/zombie_nautilus/hurt1",
+                                                       "minecraft-redux:mob/zombie_nautilus/hurt2",
+                                                       "minecraft-redux:mob/zombie_nautilus/hurt3",
+                                                       "minecraft-redux:mob/zombie_nautilus/hurt4"
+                                                   ],
+                                        "subtitle":  "subtitles.minecraft-redux.entity.zombie_nautilus.hurt"
+                                    },
+    "entity.zombie_nautilus.hurt_land":  {
+                                             "sounds":  [
+                                                            "minecraft-redux:mob/zombie_nautilus/hurt_land1",
+                                                            "minecraft-redux:mob/zombie_nautilus/hurt_land2",
+                                                            "minecraft-redux:mob/zombie_nautilus/hurt_land3",
+                                                            "minecraft-redux:mob/zombie_nautilus/hurt_land4"
+                                                        ],
+                                             "subtitle":  "subtitles.minecraft-redux.entity.zombie_nautilus.hurt_land"
+                                         },
+    "entity.zombie_nautilus.swim":  {
+                                        "sounds":  [
+                                                       "minecraft-redux:mob/nautilus/swim1",
+                                                       "minecraft-redux:mob/nautilus/swim2",
+                                                       "minecraft-redux:mob/nautilus/swim3",
+                                                       "minecraft-redux:mob/nautilus/swim4",
+                                                       "minecraft-redux:mob/nautilus/swim5",
+                                                       "minecraft-redux:mob/nautilus/swim6",
+                                                       "minecraft-redux:mob/nautilus/swim7",
+                                                       "minecraft-redux:mob/nautilus/swim8",
+                                                       "minecraft-redux:mob/nautilus/swim9"
+                                                   ],
+                                        "subtitle":  "subtitles.minecraft-redux.entity.zombie_nautilus.swim"
                                     }
 }

@@ -5,6 +5,6 @@
   "name": "Minecraft Redux Game Tests",
   "environment": "*",
   "entrypoints": {
-    "fabric-gametest": ["com.haugen.redux.NautilusGameTests"]
+    "fabric-gametest": ["com.haugen.redux.NautilusGameTests", "com.haugen.redux.ZombieNautilusGameTests"]
   }
 }

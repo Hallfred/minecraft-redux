@@ -16,6 +16,11 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * v0.6 adds the Creative spawn egg without altering entity behavior.
  */
 public final class ReduxEntities {
+    public static final EntityType<com.haugen.redux.nautilus.ZombieNautilus> ZOMBIE_NAUTILUS = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE, MinecraftRedux.id("zombie_nautilus"),
+            EntityType.Builder.of(com.haugen.redux.nautilus.ZombieNautilus::new, MobCategory.MONSTER)
+                    .sized(0.875F, 0.95F).passengerAttachments(1.1375F).eyeHeight(0.2751F).clientTrackingRange(10)
+                    .build(MinecraftRedux.id("zombie_nautilus").toString()));
     public static final EntityType<com.haugen.redux.nautilus.Nautilus> NAUTILUS = Registry.register(
             BuiltInRegistries.ENTITY_TYPE, MinecraftRedux.id("nautilus"),
             FabricEntityType.Builder.createMob(com.haugen.redux.nautilus.Nautilus::new, MobCategory.WATER_CREATURE,
@@ -59,6 +64,7 @@ public final class ReduxEntities {
     private ReduxEntities() { }
 
     public static void register() {
+        FabricDefaultAttributeRegistry.register(ZOMBIE_NAUTILUS, com.haugen.redux.nautilus.ZombieNautilus.createAttributes());
         FabricDefaultAttributeRegistry.register(NAUTILUS, com.haugen.redux.nautilus.AbstractNautilus.createAttributes());
         com.haugen.redux.nautilus.NautilusContent.register();
         FabricDefaultAttributeRegistry.register(ALLIGATOR, AlligatorEntity.createAttributes());

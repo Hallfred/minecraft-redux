@@ -1,1 +1,7 @@
-{"replace":false,"values":["minecraft-redux:nautilus"]}
+{
+    "replace":  false,
+    "values":  [
+                   "minecraft-redux:nautilus",
+                   "minecraft-redux:zombie_nautilus"
+               ]
+}

@@ -35,5 +35,19 @@
     "subtitles.minecraft-redux.item.nautilus_saddle_underwater_equip":  "Saddle equips",
     "tag.item.minecraft-redux.nautilus_food":  "Nautilus Food",
     "tag.item.minecraft-redux.nautilus_bucket_food":  "Nautilus Fish Buckets",
-    "tag.item.minecraft-redux.nautilus_taming_items":  "Nautilus Taming Food"
+    "tag.item.minecraft-redux.nautilus_taming_items":  "Nautilus Taming Food",
+    "entity.minecraft-redux.zombie_nautilus":  "Zombie Nautilus",
+    "item.minecraft-redux.zombie_nautilus_spawn_egg":  "Zombie Nautilus Spawn Egg",
+    "subtitles.minecraft-redux.entity.zombie_nautilus.ambient":  "Zombie Nautilus clacks",
+    "subtitles.minecraft-redux.entity.zombie_nautilus.ambient_land":  "Zombie Nautilus clacks",
+    "subtitles.minecraft-redux.entity.zombie_nautilus.dash":  "Zombie Nautilus jets",
+    "subtitles.minecraft-redux.entity.zombie_nautilus.dash_land":  "Zombie Nautilus jets",
+    "subtitles.minecraft-redux.entity.zombie_nautilus.dash_ready":  "Zombie Nautilus recovers",
+    "subtitles.minecraft-redux.entity.zombie_nautilus.dash_ready_land":  "Zombie Nautilus recovers",
+    "subtitles.minecraft-redux.entity.zombie_nautilus.death":  "Zombie Nautilus dies",
+    "subtitles.minecraft-redux.entity.zombie_nautilus.death_land":  "Zombie Nautilus dies",
+    "subtitles.minecraft-redux.entity.zombie_nautilus.eat":  "Zombie Nautilus eats",
+    "subtitles.minecraft-redux.entity.zombie_nautilus.hurt":  "Zombie Nautilus hurts",
+    "subtitles.minecraft-redux.entity.zombie_nautilus.hurt_land":  "Zombie Nautilus hurts",
+    "subtitles.minecraft-redux.entity.zombie_nautilus.swim":  "Zombie Nautilus swims"
 }
