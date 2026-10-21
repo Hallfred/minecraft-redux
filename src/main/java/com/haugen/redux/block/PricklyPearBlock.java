@@ -42,11 +42,6 @@ public final class PricklyPearBlock extends BushBlock implements BonemealableBlo
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
         return defaultBlockState().setValue(VARIANT, context.getLevel().random.nextInt(2));
     }
-    @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        double scale = new double[] {0.5, 0.7, 0.85, 1.0}[state.getValue(AGE)];
-        double height = this == ReduxPlants.FLOWERING_CACTUS ? 12 : (state.getValue(VARIANT) == 0 ? 23 : 26);
-        return box(2, 0, 2, 14, height * scale, 14);
-    }
     @Override protected boolean isRandomlyTicking(BlockState state) { return state.getValue(AGE) < 3; }
     @Override protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (state.getValue(AGE) < 3 && level.getRawBrightness(pos.above(), 0) >= 9 && random.nextInt(8) == 0) grow(level, pos, state);

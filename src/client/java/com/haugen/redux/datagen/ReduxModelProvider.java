@@ -41,10 +41,9 @@ public class ReduxModelProvider extends FabricModelProvider {
         }
         gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(ReduxBlocks.COCONUT_CROP).with(coconut));
         gen.skipAutoItemBlock(ReduxBlocks.COCONUT_CROP);
-        simple(gen, ReduxPlants.GOLDEN_GRASS, "golden_grass");
+        gen.createCrossBlock(ReduxPlants.GOLDEN_GRASS, BlockModelGenerators.TintState.NOT_TINTED);
         simple(gen, ReduxPlants.TUMBLEWEED, "tumbleweed");
         cactus(gen, ReduxPlants.PRICKLY_PEAR, "prickly_pear");
-        cactus(gen, ReduxPlants.FLOWERING_CACTUS, "flowering_cactus");
         var grapes = PropertyDispatch.property(CropBlock.AGE);
         for (int age = 0; age < 8; age++) grapes.select(age, variant("grapevine_age" + age));
         gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(ReduxPlants.GRAPEVINE).with(grapes));
@@ -59,7 +58,7 @@ public class ReduxModelProvider extends FabricModelProvider {
         for (int age = 0; age < 4; age++) for (int type = 0; type < 2; type++)
             states.select(age, type, variant(name + "_" + type + "_age" + age));
         gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(block).with(states));
-        gen.delegateItemModel(block, model(name + "_0_age3"));
+        gen.delegateItemModel(block, model(name + "_0_age0"));
     }
     @Override public void generateItemModels(ItemModelGenerators gen) {
         gen.generateFlatItem(ReduxBlocks.COCONUT_CROP.asItem(), ModelTemplates.FLAT_ITEM);

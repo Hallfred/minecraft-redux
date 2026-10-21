@@ -56,7 +56,6 @@ public class ReduxLootTableProvider extends FabricBlockLootTableProvider {
                 )
         );
         dropSelf(com.haugen.redux.plant.ReduxPlants.PRICKLY_PEAR);
-        dropSelf(com.haugen.redux.plant.ReduxPlants.FLOWERING_CACTUS);
         add(com.haugen.redux.plant.ReduxPlants.GOLDEN_GRASS, block -> createShearsOnlyDrop(block).withPool(
                 LootPool.lootPool().add(LootItem.lootTableItem(com.haugen.redux.plant.ReduxPlants.GRAPE_SEEDS))
                 .when(net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition.randomChance(0.125F))));

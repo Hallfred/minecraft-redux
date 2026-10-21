@@ -19,7 +19,6 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(com.haugen.redux.plant.ReduxPlants.GOLDEN_GRASS, "Golden Grass");
         translationBuilder.add(com.haugen.redux.plant.ReduxPlants.TUMBLEWEED, "Tumbleweed");
         translationBuilder.add(com.haugen.redux.plant.ReduxPlants.PRICKLY_PEAR, "Prickly Pear Cactus");
-        translationBuilder.add(com.haugen.redux.plant.ReduxPlants.FLOWERING_CACTUS, "Flowering Cactus");
         translationBuilder.add(com.haugen.redux.plant.ReduxPlants.GRAPEVINE, "Grapevine");
         translationBuilder.add(com.haugen.redux.plant.ReduxPlants.GRAPES, "Grapes");
         translationBuilder.add(com.haugen.redux.plant.ReduxPlants.GRAPE_SEEDS, "Grape Seeds");

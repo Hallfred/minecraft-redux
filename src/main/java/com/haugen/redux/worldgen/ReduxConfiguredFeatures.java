@@ -27,7 +27,7 @@ public final class ReduxConfiguredFeatures {
     public static final List<ResourceKey<ConfiguredFeature<?, ?>>> ALL = List.of(
             PALM_ORIGINAL, PALM_STRAIGHT, PALM_WROUGHT, PALM_MESSY, PALM,
             com.haugen.redux.plant.ReduxPlantFeatures.GOLDEN, com.haugen.redux.plant.ReduxPlantFeatures.TUMBLE,
-            com.haugen.redux.plant.ReduxPlantFeatures.PEAR, com.haugen.redux.plant.ReduxPlantFeatures.FLOWER);
+            com.haugen.redux.plant.ReduxPlantFeatures.PEAR);
     private ReduxConfiguredFeatures() {}
     private static ResourceKey<ConfiguredFeature<?, ?>> key(String name) {
         return ResourceKey.create(Registries.CONFIGURED_FEATURE, MinecraftRedux.id(name));
