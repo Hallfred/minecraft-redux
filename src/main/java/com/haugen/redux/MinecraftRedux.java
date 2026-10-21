@@ -28,6 +28,7 @@ public class MinecraftRedux implements ModInitializer {
 		LOGGER.info("Hello Fabric world!");
 		ReduxTreePlacers.register();
 		ReduxBlocks.register();
+        com.haugen.redux.plant.ReduxPlants.register();
 		ReduxWorldGeneration.register();
 
 	}

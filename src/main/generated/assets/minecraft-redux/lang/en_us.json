@@ -1,6 +1,15 @@
 {
+  "block.minecraft-redux.coconut": "Coconut",
+  "block.minecraft-redux.flowering_cactus": "Flowering Cactus",
+  "block.minecraft-redux.golden_grass": "Golden Grass",
+  "block.minecraft-redux.grapevine": "Grapevine",
   "block.minecraft-redux.palm_leaves": "Palm Leaves",
   "block.minecraft-redux.palm_log": "Palm Log",
   "block.minecraft-redux.palm_planks": "Palm Planks",
-  "block.minecraft-redux.palm_sapling": "Palm Sapling"
+  "block.minecraft-redux.palm_sapling": "Palm Sapling",
+  "block.minecraft-redux.prickly_pear": "Prickly Pear Cactus",
+  "block.minecraft-redux.tumbleweed": "Tumbleweed",
+  "item.minecraft-redux.grape_seeds": "Grape Seeds",
+  "item.minecraft-redux.grapes": "Grapes",
+  "item.minecraft-redux.prickly_pear_fruit": "Prickly Pear"
 }

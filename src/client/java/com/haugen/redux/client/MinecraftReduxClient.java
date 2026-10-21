@@ -19,5 +19,15 @@ public class MinecraftReduxClient implements ClientModInitializer {
 				RenderType.cutout()
 		);
 		ReduxSquidRenderer.register();
+        for (var block : java.util.List.of(ReduxBlocks.COCONUT_CROP,
+                com.haugen.redux.plant.ReduxPlants.GOLDEN_GRASS, com.haugen.redux.plant.ReduxPlants.TUMBLEWEED,
+                com.haugen.redux.plant.ReduxPlants.PRICKLY_PEAR, com.haugen.redux.plant.ReduxPlants.FLOWERING_CACTUS,
+                com.haugen.redux.plant.ReduxPlants.GRAPEVINE)) BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout());
+        net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry.BLOCK.register(
+                (state, world, pos, index) -> 0xD6B85A, com.haugen.redux.plant.ReduxPlants.GOLDEN_GRASS);
+        net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry.BLOCK.register(
+                (state, world, pos, index) -> 0x5C8F40, com.haugen.redux.plant.ReduxPlants.GRAPEVINE);
+        net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry.ITEM.register(
+                (stack, index) -> 0xD6B85A, com.haugen.redux.plant.ReduxPlants.GOLDEN_GRASS.asItem());
 	}
 }

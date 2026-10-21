@@ -8,7 +8,6 @@ import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Palm saplings retain normal sapling soils and also accept sand/red sand. */
 public final class PalmSaplingBlock extends SaplingBlock {
     public PalmSaplingBlock(TreeGrower grower, BlockBehaviour.Properties properties) {
         super(grower, properties);

@@ -15,6 +15,7 @@ public class ReduxBlockTagProvider extends FabricTagProvider.BlockTagProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider wrapperLookup) {
+        getOrCreateTagBuilder(BlockTags.CROPS).add(com.haugen.redux.plant.ReduxPlants.GRAPEVINE);
         // Assign blocks that are mineable with an axe
         getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_AXE)
                 .add(ReduxBlocks.PALM_LOG)
@@ -39,5 +40,9 @@ public class ReduxBlockTagProvider extends FabricTagProvider.BlockTagProvider {
 
         getOrCreateTagBuilder(BlockTags.LOGS_THAT_BURN)
                 .add(ReduxBlocks.PALM_LOG);
+
+        getOrCreateTagBuilder(ReduxBlocks.COCOA_LOGS)
+                .add(ReduxBlocks.PALM_LOG);
+
     }
 }

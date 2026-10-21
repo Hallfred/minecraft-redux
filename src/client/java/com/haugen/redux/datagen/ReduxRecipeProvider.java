@@ -30,5 +30,9 @@ public class ReduxRecipeProvider extends FabricRecipeProvider {
                 .group("planks")
                 .unlockedBy("has_palm_log", has(ReduxBlocks.PALM_LOG))
                 .save(output, MinecraftRedux.id("palm_planks"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, com.haugen.redux.plant.ReduxPlants.GRAPE_SEEDS)
+                .requires(com.haugen.redux.plant.ReduxPlants.GRAPES)
+                .unlockedBy("has_grapes", has(com.haugen.redux.plant.ReduxPlants.GRAPES))
+                .save(output, MinecraftRedux.id("grape_seeds"));
     }
 }

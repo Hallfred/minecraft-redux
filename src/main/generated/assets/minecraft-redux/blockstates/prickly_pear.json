@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0,variant=0": {
+      "model": "minecraft-redux:block/prickly_pear_0_age0"
+    },
+    "age=0,variant=1": {
+      "model": "minecraft-redux:block/prickly_pear_1_age0"
+    },
+    "age=1,variant=0": {
+      "model": "minecraft-redux:block/prickly_pear_0_age1"
+    },
+    "age=1,variant=1": {
+      "model": "minecraft-redux:block/prickly_pear_1_age1"
+    },
+    "age=2,variant=0": {
+      "model": "minecraft-redux:block/prickly_pear_0_age2"
+    },
+    "age=2,variant=1": {
+      "model": "minecraft-redux:block/prickly_pear_1_age2"
+    },
+    "age=3,variant=0": {
+      "model": "minecraft-redux:block/prickly_pear_0_age3"
+    },
+    "age=3,variant=1": {
+      "model": "minecraft-redux:block/prickly_pear_1_age3"
+    }
+  }
+}

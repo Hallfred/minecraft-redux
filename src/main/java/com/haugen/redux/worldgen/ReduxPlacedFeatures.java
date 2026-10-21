@@ -23,6 +23,7 @@ public final class ReduxPlacedFeatures {
     private ReduxPlacedFeatures() {}
 
     public static void bootstrap(BootstrapContext<PlacedFeature> context) {
+        com.haugen.redux.plant.ReduxPlantFeatures.bootstrapPlaced(context);
         var configured = context.lookup(Registries.CONFIGURED_FEATURE);
         context.register(PALM_NEAR_WATER, new PlacedFeature(
                 configured.getOrThrow(ReduxConfiguredFeatures.PALM),
