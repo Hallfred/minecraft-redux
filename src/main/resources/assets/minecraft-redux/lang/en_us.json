@@ -49,5 +49,6 @@
     "subtitles.minecraft-redux.entity.zombie_nautilus.eat":  "Zombie Nautilus eats",
     "subtitles.minecraft-redux.entity.zombie_nautilus.hurt":  "Zombie Nautilus hurts",
     "subtitles.minecraft-redux.entity.zombie_nautilus.hurt_land":  "Zombie Nautilus hurts",
-    "subtitles.minecraft-redux.entity.zombie_nautilus.swim":  "Zombie Nautilus swims"
+    "subtitles.minecraft-redux.entity.zombie_nautilus.swim":  "Zombie Nautilus swims",
+    "block.minecraft-redux.dried_ghast":  "Dried Ghast"
 }

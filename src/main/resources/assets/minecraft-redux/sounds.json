@@ -318,5 +318,43 @@
                                                        "minecraft-redux:mob/nautilus/swim9"
                                                    ],
                                         "subtitle":  "subtitles.minecraft-redux.entity.zombie_nautilus.swim"
-                                    }
+                                    },
+    "block.dried_ghast.break":  {
+                                    "sounds":  [
+                                                   "minecraft-redux:block/dried_ghast/break"
+                                               ],
+                                    "subtitle":  "subtitles.block.generic.break"
+                                },
+    "block.dried_ghast.step":  {
+                                   "sounds":  [
+                                                  "minecraft-redux:block/dried_ghast/step1",
+                                                  "minecraft-redux:block/dried_ghast/step2",
+                                                  "minecraft-redux:block/dried_ghast/step3",
+                                                  "minecraft-redux:block/dried_ghast/step4",
+                                                  "minecraft-redux:block/dried_ghast/step5",
+                                                  "minecraft-redux:block/dried_ghast/step6"
+                                              ],
+                                   "subtitle":  "subtitles.block.generic.footsteps"
+                               },
+    "block.dried_ghast.place":  {
+                                    "sounds":  [
+                                                   "minecraft-redux:block/dried_ghast/place1",
+                                                   "minecraft-redux:block/dried_ghast/place2",
+                                                   "minecraft-redux:block/dried_ghast/place3",
+                                                   "minecraft-redux:block/dried_ghast/place4",
+                                                   "minecraft-redux:block/dried_ghast/place5",
+                                                   "minecraft-redux:block/dried_ghast/place6"
+                                               ],
+                                    "subtitle":  "subtitles.block.generic.place"
+                                },
+    "block.dried_ghast.fall":  {
+                                   "sounds":  [
+                                                  "minecraft-redux:block/dried_ghast/step1",
+                                                  "minecraft-redux:block/dried_ghast/step2",
+                                                  "minecraft-redux:block/dried_ghast/step3",
+                                                  "minecraft-redux:block/dried_ghast/step4",
+                                                  "minecraft-redux:block/dried_ghast/step5",
+                                                  "minecraft-redux:block/dried_ghast/step6"
+                                              ]
+                               }
 }

@@ -13,6 +13,8 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class MinecraftReduxClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap.INSTANCE.putBlock(
+				com.haugen.redux.block.ReduxBlocks.DRIED_GHAST, net.minecraft.client.renderer.RenderType.cutout());
 		com.haugen.redux.client.nautilus.NautilusLayers.register();
 		EntityRendererRegistry.register(ReduxEntities.NAUTILUS, com.haugen.redux.client.nautilus.NautilusRenderer::new);
 		EntityRendererRegistry.register(ReduxEntities.ZOMBIE_NAUTILUS, com.haugen.redux.client.nautilus.ZombieNautilusRenderer::new);
