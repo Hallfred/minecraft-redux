@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "minecraft-redux-gametest",
+  "version": "1.0.0",
+  "name": "Minecraft Redux Game Tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": ["com.haugen.redux.NautilusGameTests"]
+  }
+}

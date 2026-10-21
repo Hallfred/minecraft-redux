@@ -13,6 +13,10 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class MinecraftReduxClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		com.haugen.redux.client.nautilus.NautilusLayers.register();
+		EntityRendererRegistry.register(ReduxEntities.NAUTILUS, com.haugen.redux.client.nautilus.NautilusRenderer::new);
+		net.minecraft.client.gui.screens.MenuScreens.register(com.haugen.redux.nautilus.NautilusContent.MENU,
+				com.haugen.redux.client.nautilus.NautilusInventoryScreen::new);
 		EntityRendererRegistry.register(ReduxEntities.ALLIGATOR,
 				context -> new GeoEntityRenderer<AlligatorEntity>(
 						context, new DefaultedEntityGeoModel<>(MinecraftRedux.id("alligator"))));

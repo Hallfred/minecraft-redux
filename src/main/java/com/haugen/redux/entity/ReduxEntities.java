@@ -16,6 +16,13 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * v0.6 adds the Creative spawn egg without altering entity behavior.
  */
 public final class ReduxEntities {
+    public static final EntityType<com.haugen.redux.nautilus.Nautilus> NAUTILUS = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE, MinecraftRedux.id("nautilus"),
+            FabricEntityType.Builder.createMob(com.haugen.redux.nautilus.Nautilus::new, MobCategory.WATER_CREATURE,
+                    builder -> builder.spawnRestriction(SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                            com.haugen.redux.nautilus.AbstractNautilus::checkNautilusSpawnRules))
+                    .sized(0.875F, 0.95F).passengerAttachments(1.1375F).eyeHeight(0.2751F).clientTrackingRange(10)
+                    .build(MinecraftRedux.id("nautilus").toString()));
     public static final EntityType<AlligatorEntity> ALLIGATOR = Registry.register(
             BuiltInRegistries.ENTITY_TYPE,
             MinecraftRedux.id("alligator"),
@@ -52,6 +59,8 @@ public final class ReduxEntities {
     private ReduxEntities() { }
 
     public static void register() {
+        FabricDefaultAttributeRegistry.register(NAUTILUS, com.haugen.redux.nautilus.AbstractNautilus.createAttributes());
+        com.haugen.redux.nautilus.NautilusContent.register();
         FabricDefaultAttributeRegistry.register(ALLIGATOR, AlligatorEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(END_ENDERMAN, EndEnderman.createAttributes());
         AlligatorSpawning.registerBiomeSpawns();

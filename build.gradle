@@ -12,6 +12,7 @@ repositories {
 }
 
 loom {
+	accessWidenerPath = file('src/main/resources/minecraft-redux.accesswidener')
 	splitEnvironmentSourceSets()
 
 	mods {
@@ -23,6 +24,11 @@ loom {
 }
 
 fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'minecraft-redux-gametest'
+		enableClientGameTests = false
+	}
 	configureDataGeneration {
 		client = true
 		modId = "minecraft-redux"
@@ -70,6 +76,7 @@ jar {
 	from("LICENSE") {
 		rename { "${it}_$projectName"}
 	}
+	from('VANILLABACKPORT-LICENSE.txt', 'THIRD_PARTY_NOTICES.md')
 }
 
 // configure the maven publication
