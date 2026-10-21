@@ -1,5 +1,6 @@
 package com.haugen.redux.client;
 
+import com.haugen.redux.entity.EndEnderman;
 import net.fabricmc.api.ClientModInitializer;
 
 import com.haugen.redux.MinecraftRedux;
@@ -15,5 +16,8 @@ public class MinecraftReduxClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ReduxEntities.ALLIGATOR,
 				context -> new GeoEntityRenderer<AlligatorEntity>(
 						context, new DefaultedEntityGeoModel<>(MinecraftRedux.id("alligator"))));
+		EntityRendererRegistry.register(ReduxEntities.END_ENDERMAN,
+				context -> new GeoEntityRenderer<EndEnderman>(
+						context, new DefaultedEntityGeoModel<>(MinecraftRedux.id("end_enderman"))));
 	}
 }

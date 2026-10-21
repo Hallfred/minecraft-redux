@@ -1,9 +1,8 @@
 {
-	"required": true,
-	"package": "com.haugen.redux.client.mixin",
+	"required": false,
+	"package": "com.haugen.redux.client",
 	"compatibilityLevel": "JAVA_21",
 	"client": [
-		"ExampleClientMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
