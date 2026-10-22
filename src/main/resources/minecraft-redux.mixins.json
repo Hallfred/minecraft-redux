@@ -1,19 +1,21 @@
 {
-	"required": true,
-	"package": "com.haugen.redux.mixin",
-	"compatibilityLevel": "JAVA_21",
-	"mixins": [
-		"ExampleMixin",
-		"NautilusWaterBreathingMixin",
-		"DrownedNautilusMixin",
-		"NetherFossilDriedGhastMixin",
-		"SpearMotionMixin",
-		"SpearPlayerAttackMixin"
-	],
-	"injectors": {
-		"defaultRequire": 1
-	},
-	"overwrites": {
-		"requireAnnotations": true
-	}
+    "required":  true,
+    "package":  "com.haugen.redux.mixin",
+    "compatibilityLevel":  "JAVA_21",
+    "mixins":  [
+                   "ExampleMixin",
+                   "NautilusWaterBreathingMixin",
+                   "DrownedNautilusMixin",
+                   "NetherFossilDriedGhastMixin",
+                   "SpearMotionMixin",
+                   "SpearPlayerAttackMixin",
+                   "TrunkPlacerTypeInvoker",
+                   "FoliagePlacerTypeInvoker"
+               ],
+    "injectors":  {
+                      "defaultRequire":  1
+                  },
+    "overwrites":  {
+                       "requireAnnotations":  true
+                   }
 }

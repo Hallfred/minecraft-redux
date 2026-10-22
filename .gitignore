@@ -38,5 +38,11 @@ hs_err_*.log
 replay_*.log
 *.hprof
 *.jfr
-/mobs/blockbench/
-/src/main/generated/.cache/
+
+# datagen
+src/main/generated/.cache/
+
+mobs/build/
+mobs/run/
+mobs/blockbench/
+/redux-purge-backups/

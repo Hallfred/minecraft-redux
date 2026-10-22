@@ -35,7 +35,7 @@ Sneak-interact with your tamed adult to open its saddle and armor inventory.
 Interact to mount, steer with movement controls and your view, and hold/release
 jump to dash. Riding grants Breath of the Nautilus, which prevents drowning.
 
-Copper, iron, gold, and diamond Nautilus armor can be found in buried treasure,
+Iron, gold, and diamond Nautilus armor can be found in buried treasure,
 ocean ruins, and shipwreck chests. Upgrade diamond armor with a netherite ingot
 and upgrade template in a smithing table. Shears remove equipped armor.
 
@@ -68,7 +68,7 @@ water and never hydrates, hatches, or spawns a Happy Ghast.
 
 ## Spears and Lunge
 
-Wooden, stone, copper, iron, golden, diamond, and netherite spears are available
+Wooden, stone, iron, golden, diamond, and netherite spears are available
 in the Combat Creative tab. Craft a spear with two sticks diagonally from the
 bottom left to the center and the tip material in the top right. Upgrade a
 diamond spear with a netherite ingot and upgrade template in a smithing table.
@@ -89,3 +89,36 @@ exhaustion per level.
 
 Try `/give @s minecraft-redux:iron_spear`, then
 `/enchant @s minecraft-redux:lunge 3`.
+
+## Palm trees and plants
+
+Palm trees grow on sand and generate near desert water. The bundled Friends & Foes
+module supplies additional mobs. Content-removal policies are defined in
+`src/main/resources/redux/`.
+
+### Plant behavior
+
+| Plant | Behavior and survival access |
+| --- | --- |
+| Golden grass | Generates in new plains, sunflower plains, and windswept hills terrain. Shears collect the shrub; breaking has a 1/8 chance of dropping grape seeds. Plant on dirt, sand, farmland, terracotta, or red sandstone. |
+| Coconut | Place the existing coconut item on a palm trunk. Three growth stages; bonemeal supported. Right-click mature fruit to collect 1-3 coconuts and reset growth. Coconuts are edible. Newly generated palms can have mature fruit below the crown. Existing palms can be planted manually. |
+| Tumbleweed | Generates in new desert/badlands terrain. Decorative stationary shrub using your model. Shears collect it; other tools yield 1-2 sticks. It does not roll or animate. |
+| Prickly pear | Generates in new desert/badlands terrain, using your two paddle models. Four growth stages and bonemeal support. Right-click mature plants for 1-2 edible fruit, leaving the plant to regrow. Break to collect the plant. Place on sand or cactus. It damages living entities touching it. |
+| Grapevine | Plant grape seeds on farmland; eight growth stages, vanilla crop light/water rules, and bonemeal support. Right-click mature vines for 2-3 grapes and reset to age 3. Breaking mature vines drops grapes and seeds. Craft one grape into one seed. |
+
+World generation additions affect newly generated chunks. Crop growth follows normal random-tick rules. Golden grass and grapevines use vanilla textures; mature grape bunches and prickly pear fruit use simple native cuboid models with vanilla colored textures. Replace these individual models/textures later if desired. Coconut item artwork retains your existing item icon.
+
+## Code and asset layout
+
+- `src/main/java/com/haugen/redux/plant/ReduxPlants.java`: block/item registration and creative tabs.
+- `src/main/java/com/haugen/redux/plant/ReduxPlantFeatures.java`: plant patches and biome placement.
+- `src/main/java/com/haugen/redux/block/`: CoconutBlock, DryShrubBlock, GrapevineBlock, PricklyPearBlock.
+- `src/main/java/com/haugen/redux/worldgen/tree/PalmFoliagePlacer.java`: coconut clusters on generated palms.
+- `src/client/java/com/haugen/redux/client/MinecraftReduxClient.java`: cutout rendering and plant colors.
+- Existing `src/client/java/com/haugen/redux/datagen/` providers: blockstates, loot, recipes, translations, tags, worldgen export.
+- `src/main/resources/assets/minecraft-redux/models/block/`: hand-authored/converted plant geometry. DataGen references these models rather than overwriting them.
+- `src/main/resources/assets/minecraft-redux/textures/block/desert_plants/`: your cactus/tumbleweed textures.
+- `src/main/resources/assets/minecraft-redux/textures/block/coconut.png`: your coconut model atlas.
+- `src/main/generated/`: generated resources, included for installation.
+
+The existing `minecraft-redux:coconut` ID and its `age`/`facing` properties are retained. Coconut quarter-turn rotations were baked into Java cuboids with remapped face UVs because 1.21.1 does not support the Blockbench file's newer multi-axis element rotations.

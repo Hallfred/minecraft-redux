@@ -1,0 +1,73 @@
+{
+    "structures":  [
+                       "minecraft:trail_ruins",
+                       "minecraft:trial_chambers",
+                       "minecraft:igloo",
+                       "minecraft:mansion",
+                       "minecraft:pillager_outpost",
+                       "minecraft:monument",
+                       "minecraft:shipwreck",
+                       "minecraft:shipwreck_beached"
+                   ],
+    "biomes":  {
+                   "minecraft:savanna":  "minecraft:plains",
+                   "minecraft:savanna_plateau":  "minecraft:plains",
+                   "minecraft:windswept_savanna":  "minecraft:windswept_hills",
+                   "minecraft:jungle":  "minecraft:forest",
+                   "minecraft:sparse_jungle":  "minecraft:forest",
+                   "minecraft:bamboo_jungle":  "minecraft:forest",
+                   "minecraft:dark_forest":  "minecraft:forest"
+               },
+    "configured_features":  [
+                                "minecraft:acacia",
+                                "minecraft:jungle_tree",
+                                "minecraft:jungle_tree_no_vine",
+                                "minecraft:mega_jungle_tree",
+                                "minecraft:jungle_bush"
+                            ],
+    "placed_features":  [
+
+                        ],
+    "block_replacements":  {
+                               "minecraft:acacia_log":  "minecraft:oak_log",
+                               "minecraft:acacia_wood":  "minecraft:oak_wood",
+                               "minecraft:acacia_planks":  "minecraft:oak_planks",
+                               "minecraft:acacia_stairs":  "minecraft:oak_stairs",
+                               "minecraft:acacia_slab":  "minecraft:oak_slab",
+                               "minecraft:acacia_fence":  "minecraft:oak_fence",
+                               "minecraft:acacia_fence_gate":  "minecraft:oak_fence_gate",
+                               "minecraft:acacia_door":  "minecraft:oak_door",
+                               "minecraft:acacia_trapdoor":  "minecraft:oak_trapdoor",
+                               "minecraft:acacia_button":  "minecraft:oak_button",
+                               "minecraft:acacia_pressure_plate":  "minecraft:oak_pressure_plate",
+                               "minecraft:acacia_sign":  "minecraft:oak_sign",
+                               "minecraft:acacia_wall_sign":  "minecraft:oak_wall_sign",
+                               "minecraft:acacia_hanging_sign":  "minecraft:oak_hanging_sign",
+                               "minecraft:acacia_wall_hanging_sign":  "minecraft:oak_wall_hanging_sign",
+                               "minecraft:acacia_sapling":  "minecraft:oak_sapling",
+                               "minecraft:acacia_leaves":  "minecraft:oak_leaves",
+                               "minecraft:stripped_acacia_log":  "minecraft:stripped_oak_log",
+                               "minecraft:stripped_acacia_wood":  "minecraft:stripped_oak_wood",
+                               "minecraft:potted_acacia_sapling":  "minecraft:potted_oak_sapling",
+                               "minecraft:jungle_log":  "minecraft:oak_log",
+                               "minecraft:jungle_wood":  "minecraft:oak_wood",
+                               "minecraft:jungle_planks":  "minecraft:oak_planks",
+                               "minecraft:jungle_stairs":  "minecraft:oak_stairs",
+                               "minecraft:jungle_slab":  "minecraft:oak_slab",
+                               "minecraft:jungle_fence":  "minecraft:oak_fence",
+                               "minecraft:jungle_fence_gate":  "minecraft:oak_fence_gate",
+                               "minecraft:jungle_door":  "minecraft:oak_door",
+                               "minecraft:jungle_trapdoor":  "minecraft:oak_trapdoor",
+                               "minecraft:jungle_button":  "minecraft:oak_button",
+                               "minecraft:jungle_pressure_plate":  "minecraft:oak_pressure_plate",
+                               "minecraft:jungle_sign":  "minecraft:oak_sign",
+                               "minecraft:jungle_wall_sign":  "minecraft:oak_wall_sign",
+                               "minecraft:jungle_hanging_sign":  "minecraft:oak_hanging_sign",
+                               "minecraft:jungle_wall_hanging_sign":  "minecraft:oak_wall_hanging_sign",
+                               "minecraft:jungle_sapling":  "minecraft:oak_sapling",
+                               "minecraft:jungle_leaves":  "minecraft:oak_leaves",
+                               "minecraft:stripped_jungle_log":  "minecraft:stripped_oak_log",
+                               "minecraft:stripped_jungle_wood":  "minecraft:stripped_oak_wood",
+                               "minecraft:potted_jungle_sapling":  "minecraft:potted_oak_sapling"
+                           }
+}

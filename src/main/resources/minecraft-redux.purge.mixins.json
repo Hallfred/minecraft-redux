@@ -1,0 +1,16 @@
+{
+    "required":  true,
+    "package":  "com.haugen.redux.mixin.purge",
+    "compatibilityLevel":  "JAVA_21",
+    "injectors":  {
+                      "defaultRequire":  1
+                  },
+    "mixins":  [
+                   "RemovedEntityMixin",
+                   "RemovedRecipesMixin",
+                   "RemovedLootItemsMixin",
+                   "RemovedBiomesMixin",
+                   "RemovedTradesMixin",
+                   "RemovedWorldgenBlocksMixin"
+               ]
+}

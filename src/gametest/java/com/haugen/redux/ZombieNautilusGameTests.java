@@ -7,6 +7,7 @@ import com.haugen.redux.nautilus.ZombieNautilusSpawning;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.commands.FillBiomeCommand;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -19,21 +20,23 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
 
 public class ZombieNautilusGameTests implements FabricGameTest {
-    @GameTest(template = EMPTY_STRUCTURE, batch = "warm_ocean")
-    public void warmVariantAndEquipmentSurviveLoading(GameTestHelper helper) {
-        // BiomeManager samples neighboring quart cells. Include a margin around
-        // the structure so the result does not depend on its randomized origin.
-        // A separate batch prevents other tests from overwriting this margin.
+    /** Fill neighboring biome cells as well, including terrain reused by earlier batches. */
+    private static void setTestBiome(GameTestHelper helper, ResourceKey<Biome> biome) {
         var bounds = helper.getBounds().inflate(8);
         var result = FillBiomeCommand.fill(helper.getLevel(),
                 BlockPos.containing(bounds.minX, bounds.minY, bounds.minZ),
                 BlockPos.containing(bounds.maxX, bounds.maxY, bounds.maxZ),
-                helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME)
-                        .getHolderOrThrow(Biomes.WARM_OCEAN));
-        helper.assertTrue(result.left().isPresent(), "Warm ocean fixture must be filled successfully");
+                helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(biome));
+        helper.assertTrue(result.left().isPresent(), "Test biome fixture must be filled successfully");
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, batch = "warm_ocean")
+    public void warmVariantAndEquipmentSurviveLoading(GameTestHelper helper) {
+        setTestBiome(helper, Biomes.WARM_OCEAN);
         ZombieNautilus mob = helper.spawn(ReduxEntities.ZOMBIE_NAUTILUS, new BlockPos(2, 1, 2));
         mob.finalizeSpawn(helper.getLevel(), helper.getLevel().getCurrentDifficultyAt(mob.blockPosition()), MobSpawnType.COMMAND, null);
         helper.assertTrue(mob.isCoralVariant(), "Warm oceans must select the coral variant");
@@ -54,9 +57,9 @@ public class ZombieNautilusGameTests implements FabricGameTest {
         helper.succeed();
     }
 
-    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 80)
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 80, batch = "temperate_ocean")
     public void temperateZombieSurvivesOnLandWithoutBreeding(GameTestHelper helper) {
-        helper.setBiome(Biomes.OCEAN);
+        setTestBiome(helper, Biomes.OCEAN);
         helper.setBlock(new BlockPos(2, 4, 2), Blocks.STONE);
         ZombieNautilus mob = helper.spawn(ReduxEntities.ZOMBIE_NAUTILUS, new BlockPos(2, 1, 2));
         // Keep the mob under the roof: sunlight damage is independent of drying out.
@@ -77,9 +80,9 @@ public class ZombieNautilusGameTests implements FabricGameTest {
         });
     }
 
-    @GameTest(template = EMPTY_STRUCTURE)
+    @GameTest(template = EMPTY_STRUCTURE, batch = "temperate_ocean")
     public void drownedMountSpawningRespectsSpawnReason(GameTestHelper helper) {
-        helper.setBiome(Biomes.OCEAN);
+        setTestBiome(helper, Biomes.OCEAN);
         Drowned drowned = helper.spawn(EntityType.DROWNED, new BlockPos(2, 1, 2));
         drowned.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.TRIDENT));
         var level = helper.getLevel();

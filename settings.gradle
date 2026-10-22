@@ -11,3 +11,6 @@ pluginManagement {
 
 // Should match your modid
 rootProject.name = 'minecraft-redux'
+
+include 'friends-and-foes'
+project(':friends-and-foes').projectDir = file('mobs')
