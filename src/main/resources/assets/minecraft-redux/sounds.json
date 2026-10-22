@@ -419,4 +419,44 @@
                                            ],
                                 "subtitle":  "subtitles.minecraft-redux.item.spear_wood.use"
                             }
+,
+
+    "entity.ocean_creeper.death":  {
+                                       "sounds":  [
+                                                      "minecraft-redux:mob/ocean_creeper/ocean_creeper_death",
+                                                      "minecraft-redux:mob/ocean_creeper/ocean_creeper_death_2"
+                                                  ],
+                                       "subtitle":  "subtitles.minecraft-redux.entity.ocean_creeper.death"
+                                   },
+    "entity.ocean_creeper.hurt":  {
+                                      "sounds":  [
+                                                     "minecraft-redux:mob/ocean_creeper/ocean_creeper_hurt",
+                                                     "minecraft-redux:mob/ocean_creeper/ocean_creeper_hurt_2",
+                                                     "minecraft-redux:mob/ocean_creeper/ocean_creeper_hurt_3",
+                                                     "minecraft-redux:mob/ocean_creeper/ocean_creeper_hurt_4"
+                                                 ],
+                                      "subtitle":  "subtitles.minecraft-redux.entity.ocean_creeper.hurt"
+                                  },
+    "entity.ocean_creeper.hurt_inflated":  {
+                                               "sounds":  [
+                                                              "minecraft-redux:mob/ocean_creeper/ocean_creeper_hurt_inflated",
+                                                              "minecraft-redux:mob/ocean_creeper/ocean_creeper_hurt_inflated_2",
+                                                              "minecraft-redux:mob/ocean_creeper/ocean_creeper_hurt_inflated_3",
+                                                              "minecraft-redux:mob/ocean_creeper/ocean_creeper_hurt_inflated_4"
+                                                          ],
+                                               "subtitle":  "subtitles.minecraft-redux.entity.ocean_creeper.hurt_inflated"
+                                           },
+    "entity.ocean_creeper.inflate":  {
+                                         "sounds":  [
+                                                        "minecraft-redux:mob/ocean_creeper/ocean_creeper_inflate"
+                                                    ],
+                                         "subtitle":  "subtitles.minecraft-redux.entity.ocean_creeper.inflate"
+                                     },
+    "entity.ocean_creeper.deflate":  {
+                                         "sounds":  [
+                                                        "minecraft-redux:mob/ocean_creeper/ocean_creeper_deflate"
+                                                    ],
+                                         "subtitle":  "subtitles.minecraft-redux.entity.ocean_creeper.deflate"
+                                     }
+
 }

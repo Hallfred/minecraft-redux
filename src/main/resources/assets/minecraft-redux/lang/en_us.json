@@ -65,4 +65,14 @@
     "subtitles.minecraft-redux.item.spear_wood.hit":  "Spear hits",
     "subtitles.minecraft-redux.item.spear_wood.use":  "Charges with Spear",
     "tag.item.minecraft-redux.spears":  "Spears"
+,
+
+    "entity.minecraft-redux.ocean_creeper":  "Ocean Creeper",
+    "item.minecraft-redux.ocean_creeper_spawn_egg":  "Ocean Creeper Spawn Egg",
+    "subtitles.minecraft-redux.entity.ocean_creeper.death":  "Ocean Creeper dies",
+    "subtitles.minecraft-redux.entity.ocean_creeper.hurt":  "Ocean Creeper hurts",
+    "subtitles.minecraft-redux.entity.ocean_creeper.hurt_inflated":  "Ocean Creeper hurts",
+    "subtitles.minecraft-redux.entity.ocean_creeper.inflate":  "Ocean Creeper inflates",
+    "subtitles.minecraft-redux.entity.ocean_creeper.deflate":  "Ocean Creeper deflates"
+
 }

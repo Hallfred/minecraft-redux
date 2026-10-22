@@ -14,7 +14,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
@@ -43,7 +42,7 @@ import software.bernie.geckolib.animation.AnimatableManager;
 import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
-import com.haugen.redux.constants.ConstantAnimations;
+import com.haugen.redux.constants.EndermanConstantAnimations;
 
 import java.util.EnumSet;
 import java.util.function.Predicate;
@@ -67,10 +66,10 @@ public abstract class BaseEnderman extends EnderMan implements GeoEntity {
         controllers.add(new AnimationController<>(this, 5, state -> {
             if (state.isMoving()) {
                 state.getController().setAnimation(isCreepy() && playRunAnimWhenAngry() ?
-                        ConstantAnimations.RUN :
-                        ConstantAnimations.WALK);
+                        EndermanConstantAnimations.RUN :
+                        EndermanConstantAnimations.WALK);
             } else {
-                state.getController().setAnimation(ConstantAnimations.IDLE);
+                state.getController().setAnimation(EndermanConstantAnimations.IDLE);
             }
             return PlayState.CONTINUE;
         }));
@@ -78,21 +77,21 @@ public abstract class BaseEnderman extends EnderMan implements GeoEntity {
         controllers.add(new AnimationController<>(this, "creepy_controller", 5, state -> {
             if (!canOpenMouth()) return PlayState.STOP;
             if (!isCreepy()) return PlayState.STOP;
-            state.getController().setAnimation(ConstantAnimations.ANGRY);
+            state.getController().setAnimation(EndermanConstantAnimations.ANGRY);
             return PlayState.CONTINUE;
         }));
 
         controllers.add(new AnimationController<>(this, "hold_controller", 5, state -> {
             if (!canPickupBlocks()) return PlayState.STOP;
             if (getCarriedBlock() == null) return PlayState.STOP;
-            state.getController().setAnimation(ConstantAnimations.HOLDING);
+            state.getController().setAnimation(EndermanConstantAnimations.HOLDING);
             return PlayState.CONTINUE;
         }));
 
         controllers.add(new AnimationController<>(this, "attack_controller", 5, state -> {
             if (!playArmSwingAnimWhenAttacking()) return PlayState.STOP;
             if (getAttackAnim(state.getPartialTick()) == 0) return PlayState.STOP;
-            state.getController().setAnimation(ConstantAnimations.ATTACK);
+            state.getController().setAnimation(EndermanConstantAnimations.ATTACK);
             return PlayState.CONTINUE;
         }));
     }

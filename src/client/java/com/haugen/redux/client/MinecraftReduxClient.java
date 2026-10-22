@@ -1,6 +1,7 @@
 package com.haugen.redux.client;
 
 import com.haugen.redux.entity.EndEnderman;
+import com.haugen.redux.client.entity.base.BaseCreeperRenderer;
 import net.fabricmc.api.ClientModInitializer;
 
 import com.haugen.redux.MinecraftRedux;
@@ -27,5 +28,7 @@ public class MinecraftReduxClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ReduxEntities.END_ENDERMAN,
 				context -> new GeoEntityRenderer<EndEnderman>(
 						context, new DefaultedEntityGeoModel<>(MinecraftRedux.id("end_enderman"))));
+		EntityRendererRegistry.register(ReduxEntities.OCEAN_CREEPER,
+				BaseCreeperRenderer::new);
 	}
 }

@@ -1,6 +1,8 @@
 package com.haugen.redux.entity;
 
 import com.haugen.redux.MinecraftRedux;
+import com.haugen.redux.entity.base.WaterCreeper;
+import com.haugen.redux.entity.custom.PufferfishCreeper;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType;
 import net.minecraft.core.Registry;
@@ -8,7 +10,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
-import net.minecraft.world.level.NaturalSpawner;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
@@ -60,6 +61,20 @@ public final class ReduxEntities {
             .eyeHeight(2.35f)
             .build(MinecraftRedux.id("end_enderman").toString())
     );
+    public static final EntityType<PufferfishCreeper> OCEAN_CREEPER = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            MinecraftRedux.id("ocean_creeper"),
+            FabricEntityType.Builder.createMob(PufferfishCreeper.ofPufferfish(OceanCreeper.OCEAN),
+                            MobCategory.MONSTER,
+                            builder -> builder.spawnRestriction(
+                                    SpawnPlacementTypes.IN_WATER,
+                                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                                    WaterCreeper::checkWaterSpawnRules
+                            )
+                    )
+                    .sized(0.7F, 1.7F)
+                    .build(MinecraftRedux.id("ocean_creeper").toString())
+    );
 
     private ReduxEntities() { }
 
@@ -69,6 +84,8 @@ public final class ReduxEntities {
         com.haugen.redux.nautilus.NautilusContent.register();
         FabricDefaultAttributeRegistry.register(ALLIGATOR, AlligatorEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(END_ENDERMAN, EndEnderman.createAttributes());
+        FabricDefaultAttributeRegistry.register(OCEAN_CREEPER, com.haugen.redux.entity.base.BaseCreeper.createAttributes(OceanCreeper.OCEAN));
+        OceanCreeperContent.register();
         AlligatorSpawning.registerBiomeSpawns();
         com.haugen.redux.item.AlligatorItems.register();
     }

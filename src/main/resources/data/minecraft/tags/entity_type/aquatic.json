@@ -1,6 +1,7 @@
 {
     "replace":  false,
     "values":  [
+                   "minecraft-redux:ocean_creeper",
                    "minecraft-redux:nautilus",
                    "minecraft-redux:zombie_nautilus"
                ]

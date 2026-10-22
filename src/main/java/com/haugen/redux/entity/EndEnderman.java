@@ -4,13 +4,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -22,7 +19,7 @@ import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animation.AnimatableManager;
 import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.PlayState;
-import com.haugen.redux.constants.ConstantAnimations;
+import com.haugen.redux.constants.EndermanConstantAnimations;
 import com.haugen.redux.entity.base.BaseEnderman;
 
 public class EndEnderman extends BaseEnderman {
@@ -51,7 +48,7 @@ public class EndEnderman extends BaseEnderman {
         super.registerControllers(controllers);
         controllers.add(new AnimationController<>(this, "bite_controller", 5, state -> {
             if (entityData.get(DATA_BITING_TICKS) <= 0) return PlayState.STOP;
-            state.getController().setAnimation(ConstantAnimations.BITE);
+            state.getController().setAnimation(EndermanConstantAnimations.BITE);
             return PlayState.CONTINUE;
         }));
     }
