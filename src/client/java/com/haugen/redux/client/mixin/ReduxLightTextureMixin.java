@@ -37,7 +37,7 @@ public abstract class ReduxLightTextureMixin {
                 || living.hasEffect(MobEffects.BLINDNESS) || living.hasEffect(MobEffects.CONDUIT_POWER))) return;
         // The inherited no-argument value is not the client's rendered daylight.
         // ClientLevel's float overload tracks the actual time/weather brightness.
-        int skyDarken = BetaLightCurve.skyDarken(minecraft.level.getSkyDarken(partialTick));
+        float skyDarken = BetaLightCurve.skyDarken(minecraft.level.getSkyDarken(partialTick));
         float gamma = minecraft.options.gamma().get().floatValue() * config.gammaInfluence;
         for (int sky = 0; sky < 16; sky++) {
             for (int block = 0; block < 16; block++) {

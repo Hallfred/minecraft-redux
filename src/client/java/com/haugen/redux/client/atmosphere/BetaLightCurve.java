@@ -5,12 +5,13 @@ public final class BetaLightCurve {
     private BetaLightCurve() { }
 
     /** Client daylight is about 1 at noon and 0.2 at midnight. */
-    public static int skyDarken(float daylight) {
+    public static float skyDarken(float daylight) {
         float clamped = Math.max(0.0F, Math.min(1.0F, daylight));
-        return Math.round((1.0F - clamped) * 15.0F);
+        // Keep fractional levels so dusk and dawn do not jump between whole light levels.
+        return (1.0F - clamped) * 15.0F;
     }
 
-    public static float brightness(int block, int sky, int skyDarken, float floor, float gamma) {
+    public static float brightness(int block, int sky, float skyDarken, float floor, float gamma) {
         float level = Math.max(block, Math.max(0, sky - skyDarken)) / 15.0F;
         float curved = level / (4.0F - 3.0F * level);
         float value = floor + (1.0F - floor) * curved;

@@ -1,6 +1,7 @@
 package com.haugen.redux.client.mixin;
 
 import com.haugen.redux.client.atmosphere.AtmosphereConfig;
+import com.haugen.redux.client.atmosphere.FogDistanceCurve;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -21,16 +22,21 @@ public abstract class ReduxFogMixin {
                                          boolean thickFog, float partialTick, CallbackInfo ci) {
         AtmosphereConfig config = AtmosphereConfig.INSTANCE;
         Minecraft client = Minecraft.getInstance();
+        FogType fluid = camera.getFluidInCamera();
         if (!config.enabled || !config.fog || client.level == null
             || !client.level.dimension().equals(Level.OVERWORLD)
-            || camera.getFluidInCamera() != FogType.NONE || thickFog) return;
+            || (fluid != FogType.NONE && fluid != FogType.WATER) || thickFog) return;
         if (camera.getEntity() instanceof LivingEntity living
             && (living.hasEffect(MobEffects.BLINDNESS) || living.hasEffect(MobEffects.DARKNESS))) return;
         float rain = client.level.getRainLevel(partialTick);
-        float cap = config.fogDistance + rain * (config.rainFogDistance - config.fogDistance);
-        // Never reveal terrain beyond vanilla's available distance or weaken environmental fog.
+        boolean underwater = fluid == FogType.WATER;
+        float cap = underwater ? config.underwaterFogDistance
+            : FogDistanceCurve.surfaceDistance(client.level.getTimeOfDay(partialTick), rain,
+                config.fogDistance, config.nightFogDistance, config.rainFogDistance);
+        // Keep vanilla's shorter visibility limits, including water adaptation and biome limits.
         float end = Math.min(RenderSystem.getShaderFogEnd(), Math.min(renderDistance, cap));
         float start = mode == FogRenderer.FogMode.FOG_SKY ? 0.0F
+            : underwater ? end * config.fogStartFraction
             : Math.min(RenderSystem.getShaderFogStart(), end * config.fogStartFraction);
         RenderSystem.setShaderFogStart(start);
         RenderSystem.setShaderFogEnd(end);

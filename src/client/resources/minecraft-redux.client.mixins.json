@@ -5,7 +5,8 @@
   "client": [
     "ExampleClientMixin",
     "ReduxLightTextureMixin",
-    "ReduxFogMixin"
+    "ReduxFogMixin",
+    "ReduxSkyMixin"
   ],
   "injectors": {
     "defaultRequire": 1
