@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft-redux:item/spear_in_hand",
-  "textures": {
-    "layer0": "minecraft-redux:item/copper_spear_in_hand"
-  }
-}

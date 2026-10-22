@@ -20,7 +20,6 @@ public final class NautilusLoot {
             if (source.isBuiltin() && tables.contains(key)) {
                 table.pool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
                         .add(EmptyLootItem.emptyItem().setWeight(148))
-                        .add(LootItem.lootTableItem(NautilusContent.COPPER_ARMOR).setWeight(20))
                         .add(LootItem.lootTableItem(NautilusContent.IRON_ARMOR).setWeight(10))
                         .add(LootItem.lootTableItem(NautilusContent.GOLDEN_ARMOR).setWeight(5))
                         .add(LootItem.lootTableItem(NautilusContent.DIAMOND_ARMOR).setWeight(2)).build());

@@ -54,12 +54,6 @@ public final class NautilusContent {
     public static final Item SPAWN_EGG = Registry.register(BuiltInRegistries.ITEM, MinecraftRedux.id("nautilus_spawn_egg"),
             new SpawnEggItem(ReduxEntities.NAUTILUS, 0xD6BBA0, 0xA35336, new Item.Properties()));
     public static final Item IRON_ARMOR = armor("iron", ArmorMaterials.IRON);
-    public static final Holder<ArmorMaterial> COPPER_MATERIAL = Registry.registerForHolder(BuiltInRegistries.ARMOR_MATERIAL,
-            MinecraftRedux.id("copper"), new ArmorMaterial(java.util.Map.of(ArmorItem.Type.BODY, 4), 8,
-                    net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_IRON,
-                    () -> net.minecraft.world.item.crafting.Ingredient.of(Items.COPPER_INGOT),
-                    java.util.List.of(new ArmorMaterial.Layer(MinecraftRedux.id("copper"))), 0.0F, 0.0F));
-    public static final Item COPPER_ARMOR = armor("copper", COPPER_MATERIAL);
     public static final Item GOLDEN_ARMOR = armor("golden", ArmorMaterials.GOLD);
     public static final Item DIAMOND_ARMOR = armor("diamond", ArmorMaterials.DIAMOND);
     public static final Item NETHERITE_ARMOR = armor("netherite", ArmorMaterials.NETHERITE);
@@ -139,7 +133,7 @@ public final class NautilusContent {
             entries.accept(ZOMBIE_SPAWN_EGG);
         });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(entries -> {
-            entries.accept(COPPER_ARMOR); entries.accept(IRON_ARMOR); entries.accept(GOLDEN_ARMOR); entries.accept(DIAMOND_ARMOR); entries.accept(NETHERITE_ARMOR);
+            entries.accept(IRON_ARMOR); entries.accept(GOLDEN_ARMOR); entries.accept(DIAMOND_ARMOR); entries.accept(NETHERITE_ARMOR);
         });
         BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.OCEAN, Biomes.DEEP_OCEAN, Biomes.LUKEWARM_OCEAN,
                 Biomes.DEEP_LUKEWARM_OCEAN, Biomes.WARM_OCEAN), MobCategory.WATER_CREATURE, ReduxEntities.NAUTILUS, 5, 1, 3);
