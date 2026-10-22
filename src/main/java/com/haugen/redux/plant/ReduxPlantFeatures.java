@@ -21,13 +21,11 @@ import java.util.List;
 
 public final class ReduxPlantFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> GOLDEN = configured("golden_grass_patch");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> TUMBLE = configured("tumbleweed_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PEAR = configured("prickly_pear_patch");
-    public static final List<ResourceKey<ConfiguredFeature<?, ?>>> ALL_CONFIGURED = List.of(GOLDEN, TUMBLE, PEAR);
+    public static final List<ResourceKey<ConfiguredFeature<?, ?>>> ALL_CONFIGURED = List.of(GOLDEN, PEAR);
     public static final ResourceKey<PlacedFeature> GOLDEN_PLACED = placed("golden_grass_patch");
-    public static final ResourceKey<PlacedFeature> TUMBLE_PLACED = placed("tumbleweed_patch");
     public static final ResourceKey<PlacedFeature> PEAR_PLACED = placed("prickly_pear_patch");
-    public static final List<ResourceKey<PlacedFeature>> ALL_PLACED = List.of(GOLDEN_PLACED, TUMBLE_PLACED, PEAR_PLACED);
+    public static final List<ResourceKey<PlacedFeature>> ALL_PLACED = List.of(GOLDEN_PLACED, PEAR_PLACED);
     private ReduxPlantFeatures() {}
     private static ResourceKey<ConfiguredFeature<?, ?>> configured(String name) { return ResourceKey.create(Registries.CONFIGURED_FEATURE, MinecraftRedux.id(name)); }
     private static ResourceKey<PlacedFeature> placed(String name) { return ResourceKey.create(Registries.PLACED_FEATURE, MinecraftRedux.id(name)); }
@@ -40,7 +38,6 @@ public final class ReduxPlantFeatures {
     }
     public static void bootstrapConfigured(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         patch(context, GOLDEN, ReduxPlants.GOLDEN_GRASS.defaultBlockState(), 32);
-        patch(context, TUMBLE, ReduxPlants.TUMBLEWEED.defaultBlockState(), 12);
         patch(context, PEAR, ReduxPlants.PRICKLY_PEAR.defaultBlockState().setValue(PricklyPearBlock.AGE, 3), 8);
     }
     public static void bootstrapPlaced(BootstrapContext<PlacedFeature> context) {
@@ -52,7 +49,7 @@ public final class ReduxPlantFeatures {
     public static void registerBiomes() {
         BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.WINDSWEPT_HILLS),
                 GenerationStep.Decoration.VEGETAL_DECORATION, GOLDEN_PLACED);
-        for (var key : List.of(TUMBLE_PLACED, PEAR_PLACED))
+        for (var key : List.of(PEAR_PLACED))
             BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.DESERT, Biomes.BADLANDS, Biomes.ERODED_BADLANDS),
                     GenerationStep.Decoration.VEGETAL_DECORATION, key);
     }

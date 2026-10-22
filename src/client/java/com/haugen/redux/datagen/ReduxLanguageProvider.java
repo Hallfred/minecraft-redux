@@ -15,6 +15,7 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
 
     @Override
     public void generateTranslations(HolderLookup.Provider registryLookup, TranslationBuilder translationBuilder) {
+        ReduxMobTranslations.addTranslations(translationBuilder);
         translationBuilder.add("entity.minecraft-redux.alligator", "Alligator");
         translationBuilder.add("item.minecraft-redux.alligator_spawn_egg", "Alligator Spawn Egg");
         translationBuilder.add("effect.minecraft-redux.breath_of_the_nautilus", "Breath of the Nautilus");
@@ -90,7 +91,6 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("subtitles.minecraft-redux.entity.ocean_creeper.deflate", "Ocean Creeper deflates");
         translationBuilder.add(ReduxBlocks.COCONUT_CROP, "Coconut");
         translationBuilder.add(com.haugen.redux.plant.ReduxPlants.GOLDEN_GRASS, "Golden Grass");
-        translationBuilder.add(com.haugen.redux.plant.ReduxPlants.TUMBLEWEED, "Tumbleweed");
         translationBuilder.add(com.haugen.redux.plant.ReduxPlants.PRICKLY_PEAR, "Prickly Pear Cactus");
         translationBuilder.add(com.haugen.redux.plant.ReduxPlants.GRAPEVINE, "Grapevine");
         translationBuilder.add(com.haugen.redux.plant.ReduxPlants.GRAPES, "Grapes");

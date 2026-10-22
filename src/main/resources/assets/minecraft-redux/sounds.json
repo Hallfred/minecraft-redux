@@ -1,462 +1,1111 @@
 {
-    "entity.nautilus.ambient":  {
-                                    "sounds":  [
-                                                   "minecraft-redux:mob/nautilus/ambient1",
-                                                   "minecraft-redux:mob/nautilus/ambient2",
-                                                   "minecraft-redux:mob/nautilus/ambient3",
-                                                   "minecraft-redux:mob/nautilus/ambient4",
-                                                   "minecraft-redux:mob/nautilus/ambient5",
-                                                   "minecraft-redux:mob/nautilus/ambient6",
-                                                   "minecraft-redux:mob/nautilus/ambient7",
-                                                   "minecraft-redux:mob/nautilus/ambient8"
-                                               ],
-                                    "subtitle":  "subtitles.minecraft-redux.entity.nautilus.ambient"
-                                },
-    "entity.nautilus.ambient_land":  {
-                                         "sounds":  [
-                                                        "minecraft-redux:mob/nautilus/ambient_land1",
-                                                        "minecraft-redux:mob/nautilus/ambient_land2",
-                                                        "minecraft-redux:mob/nautilus/ambient_land3",
-                                                        "minecraft-redux:mob/nautilus/ambient_land4",
-                                                        "minecraft-redux:mob/nautilus/ambient_land5",
-                                                        "minecraft-redux:mob/nautilus/ambient_land6",
-                                                        "minecraft-redux:mob/nautilus/ambient_land7"
-                                                    ],
-                                         "subtitle":  "subtitles.minecraft-redux.entity.nautilus.ambient_land"
-                                     },
-    "entity.nautilus.dash":  {
-                                 "sounds":  [
-                                                "minecraft-redux:mob/nautilus/dash1",
-                                                "minecraft-redux:mob/nautilus/dash2",
-                                                "minecraft-redux:mob/nautilus/dash3",
-                                                "minecraft-redux:mob/nautilus/dash4"
-                                            ],
-                                 "subtitle":  "subtitles.minecraft-redux.entity.nautilus.dash"
-                             },
-    "entity.nautilus.dash_land":  {
-                                      "sounds":  [
-                                                     "minecraft-redux:mob/nautilus/dash_land1",
-                                                     "minecraft-redux:mob/nautilus/dash_land2",
-                                                     "minecraft-redux:mob/nautilus/dash_land3",
-                                                     "minecraft-redux:mob/nautilus/dash_land4"
-                                                 ],
-                                      "subtitle":  "subtitles.minecraft-redux.entity.nautilus.dash_land"
-                                  },
-    "entity.nautilus.dash_ready":  {
-                                       "sounds":  [
-                                                      "minecraft-redux:mob/nautilus/dash_ready1",
-                                                      "minecraft-redux:mob/nautilus/dash_ready2",
-                                                      "minecraft-redux:mob/nautilus/dash_ready3"
-                                                  ],
-                                       "subtitle":  "subtitles.minecraft-redux.entity.nautilus.dash_ready"
-                                   },
-    "entity.nautilus.dash_ready_land":  {
-                                            "sounds":  [
-                                                           "minecraft-redux:mob/nautilus/dash_ready_land1",
-                                                           "minecraft-redux:mob/nautilus/dash_ready_land2",
-                                                           "minecraft-redux:mob/nautilus/dash_ready_land3",
-                                                           "minecraft-redux:mob/nautilus/dash_ready_land4"
-                                                       ],
-                                            "subtitle":  "subtitles.minecraft-redux.entity.nautilus.dash_ready_land"
-                                        },
-    "entity.nautilus.death":  {
-                                  "sounds":  [
-                                                 "minecraft-redux:mob/nautilus/death"
-                                             ],
-                                  "subtitle":  "subtitles.minecraft-redux.entity.nautilus.death"
-                              },
-    "entity.nautilus.death_land":  {
-                                       "sounds":  [
-                                                      "minecraft-redux:mob/nautilus/death_land"
-                                                  ],
-                                       "subtitle":  "subtitles.minecraft-redux.entity.nautilus.death_land"
-                                   },
-    "entity.nautilus.eat":  {
-                                "sounds":  [
-                                               "minecraft-redux:mob/nautilus/eat1",
-                                               "minecraft-redux:mob/nautilus/eat2"
-                                           ],
-                                "subtitle":  "subtitles.minecraft-redux.entity.nautilus.eat"
-                            },
-    "entity.nautilus.hurt":  {
-                                 "sounds":  [
-                                                "minecraft-redux:mob/nautilus/hurt1",
-                                                "minecraft-redux:mob/nautilus/hurt2",
-                                                "minecraft-redux:mob/nautilus/hurt3",
-                                                "minecraft-redux:mob/nautilus/hurt4"
-                                            ],
-                                 "subtitle":  "subtitles.minecraft-redux.entity.nautilus.hurt"
-                             },
-    "entity.nautilus.hurt_land":  {
-                                      "sounds":  [
-                                                     "minecraft-redux:mob/nautilus/hurt_land1",
-                                                     "minecraft-redux:mob/nautilus/hurt_land2",
-                                                     "minecraft-redux:mob/nautilus/hurt_land3",
-                                                     "minecraft-redux:mob/nautilus/hurt_land4"
-                                                 ],
-                                      "subtitle":  "subtitles.minecraft-redux.entity.nautilus.hurt_land"
-                                  },
-    "entity.nautilus.swim":  {
-                                 "sounds":  [
-                                                "minecraft-redux:mob/nautilus/swim1",
-                                                "minecraft-redux:mob/nautilus/swim2",
-                                                "minecraft-redux:mob/nautilus/swim3",
-                                                "minecraft-redux:mob/nautilus/swim4",
-                                                "minecraft-redux:mob/nautilus/swim5",
-                                                "minecraft-redux:mob/nautilus/swim6",
-                                                "minecraft-redux:mob/nautilus/swim7",
-                                                "minecraft-redux:mob/nautilus/swim8",
-                                                "minecraft-redux:mob/nautilus/swim9"
-                                            ],
-                                 "subtitle":  "subtitles.minecraft-redux.entity.nautilus.swim"
-                             },
-    "entity.nautilus.riding":  {
-                                   "sounds":  [
-                                                  "minecraft-redux:mob/nautilus/ride"
-                                              ]
-                               },
-    "entity.baby_nautilus.ambient":  {
-                                         "sounds":  [
-                                                        "minecraft-redux:mob/baby_nautilus/ambient1",
-                                                        "minecraft-redux:mob/baby_nautilus/ambient2",
-                                                        "minecraft-redux:mob/baby_nautilus/ambient3",
-                                                        "minecraft-redux:mob/baby_nautilus/ambient4",
-                                                        "minecraft-redux:mob/baby_nautilus/ambient5",
-                                                        "minecraft-redux:mob/baby_nautilus/ambient6"
-                                                    ],
-                                         "subtitle":  "subtitles.minecraft-redux.entity.baby_nautilus.ambient"
-                                     },
-    "entity.baby_nautilus.ambient_land":  {
-                                              "sounds":  [
-                                                             "minecraft-redux:mob/baby_nautilus/ambient_land1",
-                                                             "minecraft-redux:mob/baby_nautilus/ambient_land2",
-                                                             "minecraft-redux:mob/baby_nautilus/ambient_land3",
-                                                             "minecraft-redux:mob/baby_nautilus/ambient_land4"
-                                                         ],
-                                              "subtitle":  "subtitles.minecraft-redux.entity.baby_nautilus.ambient_land"
-                                          },
-    "entity.baby_nautilus.death":  {
-                                       "sounds":  [
-                                                      "minecraft-redux:mob/baby_nautilus/death"
-                                                  ],
-                                       "subtitle":  "subtitles.minecraft-redux.entity.baby_nautilus.death"
-                                   },
-    "entity.baby_nautilus.death_land":  {
-                                            "sounds":  [
-                                                           "minecraft-redux:mob/baby_nautilus/death_land"
-                                                       ],
-                                            "subtitle":  "subtitles.minecraft-redux.entity.baby_nautilus.death_land"
-                                        },
-    "entity.baby_nautilus.eat":  {
-                                     "sounds":  [
-                                                    "minecraft-redux:mob/baby_nautilus/eat1",
-                                                    "minecraft-redux:mob/baby_nautilus/eat2"
-                                                ],
-                                     "subtitle":  "subtitles.minecraft-redux.entity.baby_nautilus.eat"
-                                 },
-    "entity.baby_nautilus.hurt":  {
-                                      "sounds":  [
-                                                     "minecraft-redux:mob/baby_nautilus/hurt1",
-                                                     "minecraft-redux:mob/baby_nautilus/hurt2",
-                                                     "minecraft-redux:mob/baby_nautilus/hurt3",
-                                                     "minecraft-redux:mob/baby_nautilus/hurt4"
-                                                 ],
-                                      "subtitle":  "subtitles.minecraft-redux.entity.baby_nautilus.hurt"
-                                  },
-    "entity.baby_nautilus.hurt_land":  {
-                                           "sounds":  [
-                                                          "minecraft-redux:mob/baby_nautilus/hurt_land1",
-                                                          "minecraft-redux:mob/baby_nautilus/hurt_land2",
-                                                          "minecraft-redux:mob/baby_nautilus/hurt_land3",
-                                                          "minecraft-redux:mob/baby_nautilus/hurt_land4"
-                                                      ],
-                                           "subtitle":  "subtitles.minecraft-redux.entity.baby_nautilus.hurt_land"
-                                       },
-    "entity.baby_nautilus.swim":  {
-                                      "sounds":  [
-                                                     "minecraft-redux:mob/nautilus/swim1",
-                                                     "minecraft-redux:mob/nautilus/swim2",
-                                                     "minecraft-redux:mob/nautilus/swim3",
-                                                     "minecraft-redux:mob/nautilus/swim4",
-                                                     "minecraft-redux:mob/nautilus/swim5",
-                                                     "minecraft-redux:mob/nautilus/swim6",
-                                                     "minecraft-redux:mob/nautilus/swim7",
-                                                     "minecraft-redux:mob/nautilus/swim8",
-                                                     "minecraft-redux:mob/nautilus/swim9"
-                                                 ],
-                                      "subtitle":  "subtitles.minecraft-redux.entity.baby_nautilus.swim"
-                                  },
-    "item.nautilus_saddle_underwater_equip":  {
-                                                  "sounds":  [
-                                                                 "minecraft-redux:mob/nautilus/nautilus_saddle_underwater_equip"
-                                                             ],
-                                                  "subtitle":  "subtitles.minecraft-redux.item.nautilus_saddle_underwater_equip"
-                                              },
-    "item.nautilus_saddle_equip":  {
-                                       "sounds":  [
-                                                      "minecraft-redux:mob/nautilus/nautilus_saddle_equip"
-                                                  ],
-                                       "subtitle":  "subtitles.minecraft-redux.item.nautilus_saddle_equip"
-                                   },
-    "item.armor.equip_nautilus":  {
-                                      "sounds":  [
-                                                     "minecraft:item/armor/equip_wolf1",
-                                                     "minecraft:item/armor/equip_wolf2"
-                                                 ],
-                                      "subtitle":  "subtitles.minecraft-redux.item.armor.equip_nautilus"
-                                  },
-    "item.armor.unequip_nautilus":  {
-                                        "sounds":  [
-                                                       "minecraft:item/armor/unequip_wolf1",
-                                                       "minecraft:item/armor/unequip_wolf2"
-                                                   ],
-                                        "subtitle":  "subtitles.minecraft-redux.item.armor.unequip_nautilus"
-                                    },
-    "entity.zombie_nautilus.ambient":  {
-                                           "sounds":  [
-                                                          "minecraft-redux:mob/zombie_nautilus/ambient1",
-                                                          "minecraft-redux:mob/zombie_nautilus/ambient2",
-                                                          "minecraft-redux:mob/zombie_nautilus/ambient3",
-                                                          "minecraft-redux:mob/zombie_nautilus/ambient4",
-                                                          "minecraft-redux:mob/zombie_nautilus/ambient5"
-                                                      ],
-                                           "subtitle":  "subtitles.minecraft-redux.entity.zombie_nautilus.ambient"
-                                       },
-    "entity.zombie_nautilus.ambient_land":  {
-                                                "sounds":  [
-                                                               "minecraft-redux:mob/zombie_nautilus/ambient_land1",
-                                                               "minecraft-redux:mob/zombie_nautilus/ambient_land2",
-                                                               "minecraft-redux:mob/zombie_nautilus/ambient_land3",
-                                                               "minecraft-redux:mob/zombie_nautilus/ambient_land4",
-                                                               "minecraft-redux:mob/zombie_nautilus/ambient_land5",
-                                                               "minecraft-redux:mob/zombie_nautilus/ambient_land6"
-                                                           ],
-                                                "subtitle":  "subtitles.minecraft-redux.entity.zombie_nautilus.ambient_land"
-                                            },
-    "entity.zombie_nautilus.dash":  {
-                                        "sounds":  [
-                                                       {
-                                                           "name":  "minecraft-redux:entity.nautilus.dash",
-                                                           "type":  "event"
-                                                       }
-                                                   ],
-                                        "subtitle":  "subtitles.minecraft-redux.entity.zombie_nautilus.dash"
-                                    },
-    "entity.zombie_nautilus.dash_land":  {
-                                             "sounds":  [
-                                                            "minecraft-redux:mob/zombie_nautilus/dash_land1",
-                                                            "minecraft-redux:mob/zombie_nautilus/dash_land2",
-                                                            "minecraft-redux:mob/zombie_nautilus/dash_land3",
-                                                            "minecraft-redux:mob/zombie_nautilus/dash_land4"
-                                                        ],
-                                             "subtitle":  "subtitles.minecraft-redux.entity.zombie_nautilus.dash_land"
-                                         },
-    "entity.zombie_nautilus.dash_ready":  {
-                                              "sounds":  [
-                                                             "minecraft-redux:mob/zombie_nautilus/dash_ready1",
-                                                             "minecraft-redux:mob/zombie_nautilus/dash_ready2",
-                                                             "minecraft-redux:mob/zombie_nautilus/dash_ready3"
-                                                         ],
-                                              "subtitle":  "subtitles.minecraft-redux.entity.zombie_nautilus.dash_ready"
-                                          },
-    "entity.zombie_nautilus.dash_ready_land":  {
-                                                   "sounds":  [
-                                                                  "minecraft-redux:mob/zombie_nautilus/dash_ready_land1",
-                                                                  "minecraft-redux:mob/zombie_nautilus/dash_ready_land2",
-                                                                  "minecraft-redux:mob/zombie_nautilus/dash_ready_land3",
-                                                                  "minecraft-redux:mob/zombie_nautilus/dash_ready_land4"
-                                                              ],
-                                                   "subtitle":  "subtitles.minecraft-redux.entity.zombie_nautilus.dash_ready_land"
-                                               },
-    "entity.zombie_nautilus.death":  {
-                                         "sounds":  [
-                                                        "minecraft-redux:mob/zombie_nautilus/death"
-                                                    ],
-                                         "subtitle":  "subtitles.minecraft-redux.entity.zombie_nautilus.death"
-                                     },
-    "entity.zombie_nautilus.death_land":  {
-                                              "sounds":  [
-                                                             "minecraft-redux:mob/zombie_nautilus/death_land"
-                                                         ],
-                                              "subtitle":  "subtitles.minecraft-redux.entity.zombie_nautilus.death_land"
-                                          },
-    "entity.zombie_nautilus.eat":  {
-                                       "sounds":  [
-                                                      "minecraft-redux:mob/zombie_nautilus/eat1",
-                                                      "minecraft-redux:mob/zombie_nautilus/eat2"
-                                                  ],
-                                       "subtitle":  "subtitles.minecraft-redux.entity.zombie_nautilus.eat"
-                                   },
-    "entity.zombie_nautilus.hurt":  {
-                                        "sounds":  [
-                                                       "minecraft-redux:mob/zombie_nautilus/hurt1",
-                                                       "minecraft-redux:mob/zombie_nautilus/hurt2",
-                                                       "minecraft-redux:mob/zombie_nautilus/hurt3",
-                                                       "minecraft-redux:mob/zombie_nautilus/hurt4"
-                                                   ],
-                                        "subtitle":  "subtitles.minecraft-redux.entity.zombie_nautilus.hurt"
-                                    },
-    "entity.zombie_nautilus.hurt_land":  {
-                                             "sounds":  [
-                                                            "minecraft-redux:mob/zombie_nautilus/hurt_land1",
-                                                            "minecraft-redux:mob/zombie_nautilus/hurt_land2",
-                                                            "minecraft-redux:mob/zombie_nautilus/hurt_land3",
-                                                            "minecraft-redux:mob/zombie_nautilus/hurt_land4"
-                                                        ],
-                                             "subtitle":  "subtitles.minecraft-redux.entity.zombie_nautilus.hurt_land"
-                                         },
-    "entity.zombie_nautilus.swim":  {
-                                        "sounds":  [
-                                                       "minecraft-redux:mob/nautilus/swim1",
-                                                       "minecraft-redux:mob/nautilus/swim2",
-                                                       "minecraft-redux:mob/nautilus/swim3",
-                                                       "minecraft-redux:mob/nautilus/swim4",
-                                                       "minecraft-redux:mob/nautilus/swim5",
-                                                       "minecraft-redux:mob/nautilus/swim6",
-                                                       "minecraft-redux:mob/nautilus/swim7",
-                                                       "minecraft-redux:mob/nautilus/swim8",
-                                                       "minecraft-redux:mob/nautilus/swim9"
-                                                   ],
-                                        "subtitle":  "subtitles.minecraft-redux.entity.zombie_nautilus.swim"
-                                    },
-    "block.dried_ghast.break":  {
-                                    "sounds":  [
-                                                   "minecraft-redux:block/dried_ghast/break"
-                                               ],
-                                    "subtitle":  "subtitles.block.generic.break"
-                                },
-    "block.dried_ghast.step":  {
-                                   "sounds":  [
-                                                  "minecraft-redux:block/dried_ghast/step1",
-                                                  "minecraft-redux:block/dried_ghast/step2",
-                                                  "minecraft-redux:block/dried_ghast/step3",
-                                                  "minecraft-redux:block/dried_ghast/step4",
-                                                  "minecraft-redux:block/dried_ghast/step5",
-                                                  "minecraft-redux:block/dried_ghast/step6"
-                                              ],
-                                   "subtitle":  "subtitles.block.generic.footsteps"
-                               },
-    "block.dried_ghast.place":  {
-                                    "sounds":  [
-                                                   "minecraft-redux:block/dried_ghast/place1",
-                                                   "minecraft-redux:block/dried_ghast/place2",
-                                                   "minecraft-redux:block/dried_ghast/place3",
-                                                   "minecraft-redux:block/dried_ghast/place4",
-                                                   "minecraft-redux:block/dried_ghast/place5",
-                                                   "minecraft-redux:block/dried_ghast/place6"
-                                               ],
-                                    "subtitle":  "subtitles.block.generic.place"
-                                },
-    "block.dried_ghast.fall":  {
-                                   "sounds":  [
-                                                  "minecraft-redux:block/dried_ghast/step1",
-                                                  "minecraft-redux:block/dried_ghast/step2",
-                                                  "minecraft-redux:block/dried_ghast/step3",
-                                                  "minecraft-redux:block/dried_ghast/step4",
-                                                  "minecraft-redux:block/dried_ghast/step5",
-                                                  "minecraft-redux:block/dried_ghast/step6"
-                                              ]
-                               },
-    "item.spear.attack":  {
-                              "sounds":  [
-                                             "minecraft-redux:item/spear/attack1",
-                                             "minecraft-redux:item/spear/attack2",
-                                             "minecraft-redux:item/spear/attack3"
-                                         ],
-                              "subtitle":  "subtitles.minecraft-redux.item.spear.attack"
-                          },
-    "item.spear.hit":  {
-                           "sounds":  [
-                                          "minecraft-redux:item/spear/hit1",
-                                          "minecraft-redux:item/spear/hit2",
-                                          "minecraft-redux:item/spear/hit3"
-                                      ],
-                           "subtitle":  "subtitles.minecraft-redux.item.spear.hit"
-                       },
-    "item.spear.lunge_1":  {
-                               "sounds":  [
-                                              "minecraft-redux:item/spear/lunge1"
-                                          ],
-                               "subtitle":  "subtitles.minecraft-redux.item.spear.lunge"
-                           },
-    "item.spear.lunge_2":  {
-                               "sounds":  [
-                                              "minecraft-redux:item/spear/lunge2"
-                                          ],
-                               "subtitle":  "subtitles.minecraft-redux.item.spear.lunge"
-                           },
-    "item.spear.lunge_3":  {
-                               "sounds":  [
-                                              "minecraft-redux:item/spear/lunge3"
-                                          ],
-                               "subtitle":  "subtitles.minecraft-redux.item.spear.lunge"
-                           },
-    "item.spear.use":  {
-                           "sounds":  [
-                                          "minecraft-redux:item/spear/use"
-                                      ],
-                           "subtitle":  "subtitles.minecraft-redux.item.spear.use"
-                       },
-    "item.spear_wood.attack":  {
-                                   "sounds":  [
-                                                  "minecraft-redux:item/spear/wood/attack1",
-                                                  "minecraft-redux:item/spear/wood/attack2",
-                                                  "minecraft-redux:item/spear/wood/attack3"
-                                              ],
-                                   "subtitle":  "subtitles.minecraft-redux.item.spear_wood.attack"
-                               },
-    "item.spear_wood.hit":  {
-                                "sounds":  [
-                                               "minecraft-redux:item/spear/wood/hit1",
-                                               "minecraft-redux:item/spear/wood/hit2",
-                                               "minecraft-redux:item/spear/wood/hit3"
-                                           ],
-                                "subtitle":  "subtitles.minecraft-redux.item.spear_wood.hit"
-                            },
-    "item.spear_wood.use":  {
-                                "sounds":  [
-                                               "minecraft-redux:item/spear/wood/use"
-                                           ],
-                                "subtitle":  "subtitles.minecraft-redux.item.spear_wood.use"
-                            }
-,
-
-    "entity.ocean_creeper.death":  {
-                                       "sounds":  [
-                                                      "minecraft-redux:mob/ocean_creeper/ocean_creeper_death",
-                                                      "minecraft-redux:mob/ocean_creeper/ocean_creeper_death_2"
-                                                  ],
-                                       "subtitle":  "subtitles.minecraft-redux.entity.ocean_creeper.death"
-                                   },
-    "entity.ocean_creeper.hurt":  {
-                                      "sounds":  [
-                                                     "minecraft-redux:mob/ocean_creeper/ocean_creeper_hurt",
-                                                     "minecraft-redux:mob/ocean_creeper/ocean_creeper_hurt_2",
-                                                     "minecraft-redux:mob/ocean_creeper/ocean_creeper_hurt_3",
-                                                     "minecraft-redux:mob/ocean_creeper/ocean_creeper_hurt_4"
-                                                 ],
-                                      "subtitle":  "subtitles.minecraft-redux.entity.ocean_creeper.hurt"
-                                  },
-    "entity.ocean_creeper.hurt_inflated":  {
-                                               "sounds":  [
-                                                              "minecraft-redux:mob/ocean_creeper/ocean_creeper_hurt_inflated",
-                                                              "minecraft-redux:mob/ocean_creeper/ocean_creeper_hurt_inflated_2",
-                                                              "minecraft-redux:mob/ocean_creeper/ocean_creeper_hurt_inflated_3",
-                                                              "minecraft-redux:mob/ocean_creeper/ocean_creeper_hurt_inflated_4"
-                                                          ],
-                                               "subtitle":  "subtitles.minecraft-redux.entity.ocean_creeper.hurt_inflated"
-                                           },
-    "entity.ocean_creeper.inflate":  {
-                                         "sounds":  [
-                                                        "minecraft-redux:mob/ocean_creeper/ocean_creeper_inflate"
-                                                    ],
-                                         "subtitle":  "subtitles.minecraft-redux.entity.ocean_creeper.inflate"
-                                     },
-    "entity.ocean_creeper.deflate":  {
-                                         "sounds":  [
-                                                        "minecraft-redux:mob/ocean_creeper/ocean_creeper_deflate"
-                                                    ],
-                                         "subtitle":  "subtitles.minecraft-redux.entity.ocean_creeper.deflate"
-                                     }
-
+  "entity.nautilus.ambient": {
+    "sounds": [
+      "minecraft-redux:mob/nautilus/ambient1",
+      "minecraft-redux:mob/nautilus/ambient2",
+      "minecraft-redux:mob/nautilus/ambient3",
+      "minecraft-redux:mob/nautilus/ambient4",
+      "minecraft-redux:mob/nautilus/ambient5",
+      "minecraft-redux:mob/nautilus/ambient6",
+      "minecraft-redux:mob/nautilus/ambient7",
+      "minecraft-redux:mob/nautilus/ambient8"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.nautilus.ambient"
+  },
+  "entity.nautilus.ambient_land": {
+    "sounds": [
+      "minecraft-redux:mob/nautilus/ambient_land1",
+      "minecraft-redux:mob/nautilus/ambient_land2",
+      "minecraft-redux:mob/nautilus/ambient_land3",
+      "minecraft-redux:mob/nautilus/ambient_land4",
+      "minecraft-redux:mob/nautilus/ambient_land5",
+      "minecraft-redux:mob/nautilus/ambient_land6",
+      "minecraft-redux:mob/nautilus/ambient_land7"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.nautilus.ambient_land"
+  },
+  "entity.nautilus.dash": {
+    "sounds": [
+      "minecraft-redux:mob/nautilus/dash1",
+      "minecraft-redux:mob/nautilus/dash2",
+      "minecraft-redux:mob/nautilus/dash3",
+      "minecraft-redux:mob/nautilus/dash4"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.nautilus.dash"
+  },
+  "entity.nautilus.dash_land": {
+    "sounds": [
+      "minecraft-redux:mob/nautilus/dash_land1",
+      "minecraft-redux:mob/nautilus/dash_land2",
+      "minecraft-redux:mob/nautilus/dash_land3",
+      "minecraft-redux:mob/nautilus/dash_land4"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.nautilus.dash_land"
+  },
+  "entity.nautilus.dash_ready": {
+    "sounds": [
+      "minecraft-redux:mob/nautilus/dash_ready1",
+      "minecraft-redux:mob/nautilus/dash_ready2",
+      "minecraft-redux:mob/nautilus/dash_ready3"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.nautilus.dash_ready"
+  },
+  "entity.nautilus.dash_ready_land": {
+    "sounds": [
+      "minecraft-redux:mob/nautilus/dash_ready_land1",
+      "minecraft-redux:mob/nautilus/dash_ready_land2",
+      "minecraft-redux:mob/nautilus/dash_ready_land3",
+      "minecraft-redux:mob/nautilus/dash_ready_land4"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.nautilus.dash_ready_land"
+  },
+  "entity.nautilus.death": {
+    "sounds": [
+      "minecraft-redux:mob/nautilus/death"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.nautilus.death"
+  },
+  "entity.nautilus.death_land": {
+    "sounds": [
+      "minecraft-redux:mob/nautilus/death_land"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.nautilus.death_land"
+  },
+  "entity.nautilus.eat": {
+    "sounds": [
+      "minecraft-redux:mob/nautilus/eat1",
+      "minecraft-redux:mob/nautilus/eat2"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.nautilus.eat"
+  },
+  "entity.nautilus.hurt": {
+    "sounds": [
+      "minecraft-redux:mob/nautilus/hurt1",
+      "minecraft-redux:mob/nautilus/hurt2",
+      "minecraft-redux:mob/nautilus/hurt3",
+      "minecraft-redux:mob/nautilus/hurt4"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.nautilus.hurt"
+  },
+  "entity.nautilus.hurt_land": {
+    "sounds": [
+      "minecraft-redux:mob/nautilus/hurt_land1",
+      "minecraft-redux:mob/nautilus/hurt_land2",
+      "minecraft-redux:mob/nautilus/hurt_land3",
+      "minecraft-redux:mob/nautilus/hurt_land4"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.nautilus.hurt_land"
+  },
+  "entity.nautilus.swim": {
+    "sounds": [
+      "minecraft-redux:mob/nautilus/swim1",
+      "minecraft-redux:mob/nautilus/swim2",
+      "minecraft-redux:mob/nautilus/swim3",
+      "minecraft-redux:mob/nautilus/swim4",
+      "minecraft-redux:mob/nautilus/swim5",
+      "minecraft-redux:mob/nautilus/swim6",
+      "minecraft-redux:mob/nautilus/swim7",
+      "minecraft-redux:mob/nautilus/swim8",
+      "minecraft-redux:mob/nautilus/swim9"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.nautilus.swim"
+  },
+  "entity.nautilus.riding": {
+    "sounds": [
+      "minecraft-redux:mob/nautilus/ride"
+    ]
+  },
+  "entity.baby_nautilus.ambient": {
+    "sounds": [
+      "minecraft-redux:mob/baby_nautilus/ambient1",
+      "minecraft-redux:mob/baby_nautilus/ambient2",
+      "minecraft-redux:mob/baby_nautilus/ambient3",
+      "minecraft-redux:mob/baby_nautilus/ambient4",
+      "minecraft-redux:mob/baby_nautilus/ambient5",
+      "minecraft-redux:mob/baby_nautilus/ambient6"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.baby_nautilus.ambient"
+  },
+  "entity.baby_nautilus.ambient_land": {
+    "sounds": [
+      "minecraft-redux:mob/baby_nautilus/ambient_land1",
+      "minecraft-redux:mob/baby_nautilus/ambient_land2",
+      "minecraft-redux:mob/baby_nautilus/ambient_land3",
+      "minecraft-redux:mob/baby_nautilus/ambient_land4"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.baby_nautilus.ambient_land"
+  },
+  "entity.baby_nautilus.death": {
+    "sounds": [
+      "minecraft-redux:mob/baby_nautilus/death"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.baby_nautilus.death"
+  },
+  "entity.baby_nautilus.death_land": {
+    "sounds": [
+      "minecraft-redux:mob/baby_nautilus/death_land"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.baby_nautilus.death_land"
+  },
+  "entity.baby_nautilus.eat": {
+    "sounds": [
+      "minecraft-redux:mob/baby_nautilus/eat1",
+      "minecraft-redux:mob/baby_nautilus/eat2"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.baby_nautilus.eat"
+  },
+  "entity.baby_nautilus.hurt": {
+    "sounds": [
+      "minecraft-redux:mob/baby_nautilus/hurt1",
+      "minecraft-redux:mob/baby_nautilus/hurt2",
+      "minecraft-redux:mob/baby_nautilus/hurt3",
+      "minecraft-redux:mob/baby_nautilus/hurt4"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.baby_nautilus.hurt"
+  },
+  "entity.baby_nautilus.hurt_land": {
+    "sounds": [
+      "minecraft-redux:mob/baby_nautilus/hurt_land1",
+      "minecraft-redux:mob/baby_nautilus/hurt_land2",
+      "minecraft-redux:mob/baby_nautilus/hurt_land3",
+      "minecraft-redux:mob/baby_nautilus/hurt_land4"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.baby_nautilus.hurt_land"
+  },
+  "entity.baby_nautilus.swim": {
+    "sounds": [
+      "minecraft-redux:mob/nautilus/swim1",
+      "minecraft-redux:mob/nautilus/swim2",
+      "minecraft-redux:mob/nautilus/swim3",
+      "minecraft-redux:mob/nautilus/swim4",
+      "minecraft-redux:mob/nautilus/swim5",
+      "minecraft-redux:mob/nautilus/swim6",
+      "minecraft-redux:mob/nautilus/swim7",
+      "minecraft-redux:mob/nautilus/swim8",
+      "minecraft-redux:mob/nautilus/swim9"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.baby_nautilus.swim"
+  },
+  "item.nautilus_saddle_underwater_equip": {
+    "sounds": [
+      "minecraft-redux:mob/nautilus/nautilus_saddle_underwater_equip"
+    ],
+    "subtitle": "subtitles.minecraft-redux.item.nautilus_saddle_underwater_equip"
+  },
+  "item.nautilus_saddle_equip": {
+    "sounds": [
+      "minecraft-redux:mob/nautilus/nautilus_saddle_equip"
+    ],
+    "subtitle": "subtitles.minecraft-redux.item.nautilus_saddle_equip"
+  },
+  "item.armor.equip_nautilus": {
+    "sounds": [
+      "minecraft:item/armor/equip_wolf1",
+      "minecraft:item/armor/equip_wolf2"
+    ],
+    "subtitle": "subtitles.minecraft-redux.item.armor.equip_nautilus"
+  },
+  "item.armor.unequip_nautilus": {
+    "sounds": [
+      "minecraft:item/armor/unequip_wolf1",
+      "minecraft:item/armor/unequip_wolf2"
+    ],
+    "subtitle": "subtitles.minecraft-redux.item.armor.unequip_nautilus"
+  },
+  "entity.zombie_nautilus.ambient": {
+    "sounds": [
+      "minecraft-redux:mob/zombie_nautilus/ambient1",
+      "minecraft-redux:mob/zombie_nautilus/ambient2",
+      "minecraft-redux:mob/zombie_nautilus/ambient3",
+      "minecraft-redux:mob/zombie_nautilus/ambient4",
+      "minecraft-redux:mob/zombie_nautilus/ambient5"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.zombie_nautilus.ambient"
+  },
+  "entity.zombie_nautilus.ambient_land": {
+    "sounds": [
+      "minecraft-redux:mob/zombie_nautilus/ambient_land1",
+      "minecraft-redux:mob/zombie_nautilus/ambient_land2",
+      "minecraft-redux:mob/zombie_nautilus/ambient_land3",
+      "minecraft-redux:mob/zombie_nautilus/ambient_land4",
+      "minecraft-redux:mob/zombie_nautilus/ambient_land5",
+      "minecraft-redux:mob/zombie_nautilus/ambient_land6"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.zombie_nautilus.ambient_land"
+  },
+  "entity.zombie_nautilus.dash": {
+    "sounds": [
+      {
+        "name": "minecraft-redux:entity.nautilus.dash",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.zombie_nautilus.dash"
+  },
+  "entity.zombie_nautilus.dash_land": {
+    "sounds": [
+      "minecraft-redux:mob/zombie_nautilus/dash_land1",
+      "minecraft-redux:mob/zombie_nautilus/dash_land2",
+      "minecraft-redux:mob/zombie_nautilus/dash_land3",
+      "minecraft-redux:mob/zombie_nautilus/dash_land4"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.zombie_nautilus.dash_land"
+  },
+  "entity.zombie_nautilus.dash_ready": {
+    "sounds": [
+      "minecraft-redux:mob/zombie_nautilus/dash_ready1",
+      "minecraft-redux:mob/zombie_nautilus/dash_ready2",
+      "minecraft-redux:mob/zombie_nautilus/dash_ready3"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.zombie_nautilus.dash_ready"
+  },
+  "entity.zombie_nautilus.dash_ready_land": {
+    "sounds": [
+      "minecraft-redux:mob/zombie_nautilus/dash_ready_land1",
+      "minecraft-redux:mob/zombie_nautilus/dash_ready_land2",
+      "minecraft-redux:mob/zombie_nautilus/dash_ready_land3",
+      "minecraft-redux:mob/zombie_nautilus/dash_ready_land4"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.zombie_nautilus.dash_ready_land"
+  },
+  "entity.zombie_nautilus.death": {
+    "sounds": [
+      "minecraft-redux:mob/zombie_nautilus/death"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.zombie_nautilus.death"
+  },
+  "entity.zombie_nautilus.death_land": {
+    "sounds": [
+      "minecraft-redux:mob/zombie_nautilus/death_land"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.zombie_nautilus.death_land"
+  },
+  "entity.zombie_nautilus.eat": {
+    "sounds": [
+      "minecraft-redux:mob/zombie_nautilus/eat1",
+      "minecraft-redux:mob/zombie_nautilus/eat2"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.zombie_nautilus.eat"
+  },
+  "entity.zombie_nautilus.hurt": {
+    "sounds": [
+      "minecraft-redux:mob/zombie_nautilus/hurt1",
+      "minecraft-redux:mob/zombie_nautilus/hurt2",
+      "minecraft-redux:mob/zombie_nautilus/hurt3",
+      "minecraft-redux:mob/zombie_nautilus/hurt4"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.zombie_nautilus.hurt"
+  },
+  "entity.zombie_nautilus.hurt_land": {
+    "sounds": [
+      "minecraft-redux:mob/zombie_nautilus/hurt_land1",
+      "minecraft-redux:mob/zombie_nautilus/hurt_land2",
+      "minecraft-redux:mob/zombie_nautilus/hurt_land3",
+      "minecraft-redux:mob/zombie_nautilus/hurt_land4"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.zombie_nautilus.hurt_land"
+  },
+  "entity.zombie_nautilus.swim": {
+    "sounds": [
+      "minecraft-redux:mob/nautilus/swim1",
+      "minecraft-redux:mob/nautilus/swim2",
+      "minecraft-redux:mob/nautilus/swim3",
+      "minecraft-redux:mob/nautilus/swim4",
+      "minecraft-redux:mob/nautilus/swim5",
+      "minecraft-redux:mob/nautilus/swim6",
+      "minecraft-redux:mob/nautilus/swim7",
+      "minecraft-redux:mob/nautilus/swim8",
+      "minecraft-redux:mob/nautilus/swim9"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.zombie_nautilus.swim"
+  },
+  "block.dried_ghast.break": {
+    "sounds": [
+      "minecraft-redux:block/dried_ghast/break"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.dried_ghast.step": {
+    "sounds": [
+      "minecraft-redux:block/dried_ghast/step1",
+      "minecraft-redux:block/dried_ghast/step2",
+      "minecraft-redux:block/dried_ghast/step3",
+      "minecraft-redux:block/dried_ghast/step4",
+      "minecraft-redux:block/dried_ghast/step5",
+      "minecraft-redux:block/dried_ghast/step6"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.dried_ghast.place": {
+    "sounds": [
+      "minecraft-redux:block/dried_ghast/place1",
+      "minecraft-redux:block/dried_ghast/place2",
+      "minecraft-redux:block/dried_ghast/place3",
+      "minecraft-redux:block/dried_ghast/place4",
+      "minecraft-redux:block/dried_ghast/place5",
+      "minecraft-redux:block/dried_ghast/place6"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.dried_ghast.fall": {
+    "sounds": [
+      "minecraft-redux:block/dried_ghast/step1",
+      "minecraft-redux:block/dried_ghast/step2",
+      "minecraft-redux:block/dried_ghast/step3",
+      "minecraft-redux:block/dried_ghast/step4",
+      "minecraft-redux:block/dried_ghast/step5",
+      "minecraft-redux:block/dried_ghast/step6"
+    ]
+  },
+  "item.spear.attack": {
+    "sounds": [
+      "minecraft-redux:item/spear/attack1",
+      "minecraft-redux:item/spear/attack2",
+      "minecraft-redux:item/spear/attack3"
+    ],
+    "subtitle": "subtitles.minecraft-redux.item.spear.attack"
+  },
+  "item.spear.hit": {
+    "sounds": [
+      "minecraft-redux:item/spear/hit1",
+      "minecraft-redux:item/spear/hit2",
+      "minecraft-redux:item/spear/hit3"
+    ],
+    "subtitle": "subtitles.minecraft-redux.item.spear.hit"
+  },
+  "item.spear.lunge_1": {
+    "sounds": [
+      "minecraft-redux:item/spear/lunge1"
+    ],
+    "subtitle": "subtitles.minecraft-redux.item.spear.lunge"
+  },
+  "item.spear.lunge_2": {
+    "sounds": [
+      "minecraft-redux:item/spear/lunge2"
+    ],
+    "subtitle": "subtitles.minecraft-redux.item.spear.lunge"
+  },
+  "item.spear.lunge_3": {
+    "sounds": [
+      "minecraft-redux:item/spear/lunge3"
+    ],
+    "subtitle": "subtitles.minecraft-redux.item.spear.lunge"
+  },
+  "item.spear.use": {
+    "sounds": [
+      "minecraft-redux:item/spear/use"
+    ],
+    "subtitle": "subtitles.minecraft-redux.item.spear.use"
+  },
+  "item.spear_wood.attack": {
+    "sounds": [
+      "minecraft-redux:item/spear/wood/attack1",
+      "minecraft-redux:item/spear/wood/attack2",
+      "minecraft-redux:item/spear/wood/attack3"
+    ],
+    "subtitle": "subtitles.minecraft-redux.item.spear_wood.attack"
+  },
+  "item.spear_wood.hit": {
+    "sounds": [
+      "minecraft-redux:item/spear/wood/hit1",
+      "minecraft-redux:item/spear/wood/hit2",
+      "minecraft-redux:item/spear/wood/hit3"
+    ],
+    "subtitle": "subtitles.minecraft-redux.item.spear_wood.hit"
+  },
+  "item.spear_wood.use": {
+    "sounds": [
+      "minecraft-redux:item/spear/wood/use"
+    ],
+    "subtitle": "subtitles.minecraft-redux.item.spear_wood.use"
+  },
+  "entity.ocean_creeper.death": {
+    "sounds": [
+      "minecraft-redux:mob/ocean_creeper/ocean_creeper_death",
+      "minecraft-redux:mob/ocean_creeper/ocean_creeper_death_2"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.ocean_creeper.death"
+  },
+  "entity.ocean_creeper.hurt": {
+    "sounds": [
+      "minecraft-redux:mob/ocean_creeper/ocean_creeper_hurt",
+      "minecraft-redux:mob/ocean_creeper/ocean_creeper_hurt_2",
+      "minecraft-redux:mob/ocean_creeper/ocean_creeper_hurt_3",
+      "minecraft-redux:mob/ocean_creeper/ocean_creeper_hurt_4"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.ocean_creeper.hurt"
+  },
+  "entity.ocean_creeper.hurt_inflated": {
+    "sounds": [
+      "minecraft-redux:mob/ocean_creeper/ocean_creeper_hurt_inflated",
+      "minecraft-redux:mob/ocean_creeper/ocean_creeper_hurt_inflated_2",
+      "minecraft-redux:mob/ocean_creeper/ocean_creeper_hurt_inflated_3",
+      "minecraft-redux:mob/ocean_creeper/ocean_creeper_hurt_inflated_4"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.ocean_creeper.hurt_inflated"
+  },
+  "entity.ocean_creeper.inflate": {
+    "sounds": [
+      "minecraft-redux:mob/ocean_creeper/ocean_creeper_inflate"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.ocean_creeper.inflate"
+  },
+  "entity.ocean_creeper.deflate": {
+    "sounds": [
+      "minecraft-redux:mob/ocean_creeper/ocean_creeper_deflate"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.ocean_creeper.deflate"
+  },
+  "entity.copper_golem.oxidation": {
+    "sounds": [
+      "minecraft-redux:entity/copper_golem/oxidation1",
+      "minecraft-redux:entity/copper_golem/oxidation2",
+      "minecraft-redux:entity/copper_golem/oxidation3",
+      "minecraft-redux:entity/copper_golem/oxidation4"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.copper_golem.oxidation"
+  },
+  "entity.copper_golem.repair": {
+    "sounds": [
+      "minecraft-redux:entity/copper_golem/repair"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.copper_golem.repair"
+  },
+  "entity.copper_golem.spawn": {
+    "sounds": [
+      "minecraft-redux:entity/copper_golem/spawn"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.copper_golem.spawn"
+  },
+  "entity.copper_golem.death": {
+    "sounds": [
+      "minecraft-redux:entity/copper_golem/regular/death"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.copper_golem.death"
+  },
+  "entity.copper_golem.hurt": {
+    "sounds": [
+      "minecraft-redux:entity/copper_golem/regular/hurt1",
+      "minecraft-redux:entity/copper_golem/regular/hurt2",
+      "minecraft-redux:entity/copper_golem/regular/hurt3",
+      "minecraft-redux:entity/copper_golem/regular/hurt4"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.copper_golem.hurt"
+  },
+  "entity.copper_golem.spin": {
+    "sounds": [
+      "minecraft-redux:entity/copper_golem/regular/spin1",
+      "minecraft-redux:entity/copper_golem/regular/spin2",
+      "minecraft-redux:entity/copper_golem/regular/spin3",
+      "minecraft-redux:entity/copper_golem/regular/spin4"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.copper_golem.head_spin"
+  },
+  "entity.copper_golem.step": {
+    "sounds": [
+      "minecraft-redux:entity/copper_golem/regular/step1",
+      "minecraft-redux:entity/copper_golem/regular/step2",
+      "minecraft-redux:entity/copper_golem/regular/step3",
+      "minecraft-redux:entity/copper_golem/regular/step4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "entity.copper_golem_oxidized.death": {
+    "sounds": [
+      "minecraft-redux:entity/copper_golem/oxidized/death"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.copper_golem.death"
+  },
+  "entity.copper_golem_oxidized.hurt": {
+    "sounds": [
+      "minecraft-redux:entity/copper_golem/oxidized/hurt1",
+      "minecraft-redux:entity/copper_golem/oxidized/hurt2",
+      "minecraft-redux:entity/copper_golem/oxidized/hurt3",
+      "minecraft-redux:entity/copper_golem/oxidized/hurt4"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.copper_golem.hurt"
+  },
+  "entity.copper_golem_oxidized.spin": {
+    "sounds": [
+      "minecraft-redux:entity/copper_golem/oxidized/spin1",
+      "minecraft-redux:entity/copper_golem/oxidized/spin2",
+      "minecraft-redux:entity/copper_golem/oxidized/spin3",
+      "minecraft-redux:entity/copper_golem/oxidized/spin4"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.copper_golem.head_spin"
+  },
+  "entity.copper_golem_oxidized.step": {
+    "sounds": [
+      "minecraft-redux:entity/copper_golem/oxidized/step1",
+      "minecraft-redux:entity/copper_golem/oxidized/step2",
+      "minecraft-redux:entity/copper_golem/oxidized/step3",
+      "minecraft-redux:entity/copper_golem/oxidized/step4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "entity.copper_golem_weathered.death": {
+    "sounds": [
+      "minecraft-redux:entity/copper_golem/weathered/death"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.copper_golem.death"
+  },
+  "entity.copper_golem_weathered.hurt": {
+    "sounds": [
+      "minecraft-redux:entity/copper_golem/weathered/hurt1",
+      "minecraft-redux:entity/copper_golem/weathered/hurt2",
+      "minecraft-redux:entity/copper_golem/weathered/hurt3",
+      "minecraft-redux:entity/copper_golem/weathered/hurt4"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.copper_golem.hurt"
+  },
+  "entity.copper_golem_weathered.spin": {
+    "sounds": [
+      "minecraft-redux:entity/copper_golem/weathered/spin1",
+      "minecraft-redux:entity/copper_golem/weathered/spin2",
+      "minecraft-redux:entity/copper_golem/weathered/spin3",
+      "minecraft-redux:entity/copper_golem/weathered/spin4"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.copper_golem.head_spin"
+  },
+  "entity.copper_golem_weathered.step": {
+    "sounds": [
+      "minecraft-redux:entity/copper_golem/weathered/step1",
+      "minecraft-redux:entity/copper_golem/weathered/step2",
+      "minecraft-redux:entity/copper_golem/weathered/step3",
+      "minecraft-redux:entity/copper_golem/weathered/step4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "entity.crab.death": {
+    "sounds": [
+      "minecraft-redux:entity/crab/death1",
+      "minecraft-redux:entity/crab/death2",
+      "minecraft-redux:entity/crab/death3"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.crab.death"
+  },
+  "entity.crab.hurt": {
+    "sounds": [
+      "minecraft-redux:entity/crab/hurt1",
+      "minecraft-redux:entity/crab/hurt2",
+      "minecraft-redux:entity/crab/hurt3"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.crab.hurt"
+  },
+  "entity.crab.lay_egg": {
+    "sounds": [
+      "minecraft-redux:entity/crab/lay_egg1",
+      "minecraft-redux:entity/crab/lay_egg2"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.crab.lay_egg"
+  },
+  "entity.crab.step": {
+    "sounds": [
+      "minecraft-redux:entity/crab/step1",
+      "minecraft-redux:entity/crab/step2",
+      "minecraft-redux:entity/crab/step3",
+      "minecraft-redux:entity/crab/step4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "entity.crab.egg_break": {
+    "sounds": [
+      "minecraft-redux:entity/crab/egg_break1",
+      "minecraft-redux:entity/crab/egg_break2"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.crab.egg_break"
+  },
+  "entity.crab.egg_crack": {
+    "sounds": [
+      "minecraft-redux:entity/crab/egg_crack1",
+      "minecraft-redux:entity/crab/egg_crack2",
+      "minecraft-redux:entity/crab/egg_crack3",
+      "minecraft-redux:entity/crab/egg_crack4"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.crab.egg_crack"
+  },
+  "entity.crab.egg_hatch": {
+    "sounds": [
+      "minecraft-redux:entity/crab/egg_hatch1"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.crab.egg_hatch"
+  },
+  "entity.glare.ambient": {
+    "sounds": [
+      "minecraft-redux:entity/glare/ambient1",
+      "minecraft-redux:entity/glare/ambient2"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.glare.ambient"
+  },
+  "entity.glare.death": {
+    "sounds": [
+      "minecraft-redux:entity/glare/death"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.glare.death"
+  },
+  "entity.glare.eat": {
+    "sounds": [
+      "minecraft-redux:entity/glare/eat"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.glare.eat"
+  },
+  "entity.glare.grumpiness": {
+    "sounds": [
+      "minecraft-redux:entity/glare/grumpiness"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.glare.grumpiness"
+  },
+  "entity.glare.grumpiness_short": {
+    "sounds": [
+      "minecraft-redux:entity/glare/grumpiness_short"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.glare.grumpiness_short"
+  },
+  "entity.glare.hurt": {
+    "sounds": [
+      "minecraft-redux:entity/glare/hurt1",
+      "minecraft-redux:entity/glare/hurt2"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.glare.hurt"
+  },
+  "entity.glare.rustle": {
+    "sounds": [
+      "minecraft-redux:entity/glare/rustle1",
+      "minecraft-redux:entity/glare/rustle2",
+      "minecraft-redux:entity/glare/rustle3"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.glare.rustle"
+  },
+  "entity.glare.shake": {
+    "sounds": [
+      "minecraft-redux:entity/glare/shake1",
+      "minecraft-redux:entity/glare/shake2",
+      "minecraft-redux:entity/glare/shake3"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.glare.shake"
+  },
+  "entity.ice_chunk.ambient": {
+    "sounds": [
+      "minecraft-redux:entity/ice_chunk/ambient"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.ice_chunk.ambient"
+  },
+  "entity.ice_chunk.hit": {
+    "sounds": [
+      "minecraft-redux:entity/ice_chunk/hit"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.ice_chunk.hit"
+  },
+  "entity.ice_chunk.summon": {
+    "sounds": [
+      "minecraft-redux:entity/ice_chunk/summon"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.ice_chunk.summon"
+  },
+  "entity.iceologer.ambient": {
+    "sounds": [
+      "minecraft-redux:entity/iceologer/ambient1",
+      "minecraft-redux:entity/iceologer/ambient2",
+      "minecraft-redux:entity/iceologer/ambient3"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.iceologer.ambient"
+  },
+  "entity.iceologer.cast_spell": {
+    "sounds": [
+      "minecraft-redux:entity/iceologer/cast_spell1",
+      "minecraft-redux:entity/iceologer/cast_spell2"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.iceologer.cast_spell"
+  },
+  "entity.iceologer.death": {
+    "sounds": [
+      "minecraft-redux:entity/iceologer/death1",
+      "minecraft-redux:entity/iceologer/death2",
+      "minecraft-redux:entity/iceologer/death3"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.iceologer.death"
+  },
+  "entity.iceologer.hurt": {
+    "sounds": [
+      "minecraft-redux:entity/iceologer/hurt1",
+      "minecraft-redux:entity/iceologer/hurt2",
+      "minecraft-redux:entity/iceologer/hurt3"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.iceologer.hurt"
+  },
+  "entity.iceologer.prepare_slowness": {
+    "sounds": [
+      "minecraft-redux:entity/iceologer/prepare_slowness"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.iceologer.prepare_slowness"
+  },
+  "entity.iceologer.prepare_summon": {
+    "sounds": [
+      "minecraft-redux:entity/iceologer/prepare_summon"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.iceologer.prepare_summon"
+  },
+  "entity.mauler.bite": {
+    "sounds": [
+      "minecraft-redux:entity/mauler/bite"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.mauler.bite"
+  },
+  "entity.mauler.death": {
+    "sounds": [
+      "minecraft-redux:entity/mauler/death"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.mauler.death"
+  },
+  "entity.mauler.growl": {
+    "sounds": [
+      "minecraft-redux:entity/mauler/growl1",
+      "minecraft-redux:entity/mauler/growl2",
+      "minecraft-redux:entity/mauler/growl3"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.mauler.growl"
+  },
+  "entity.mauler.hurt": {
+    "sounds": [
+      "minecraft-redux:entity/mauler/hurt"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.mauler.hurt"
+  },
+  "entity.moobloom.convert": {
+    "sounds": [
+      "minecraft-redux:entity/moobloom/convert1",
+      "minecraft-redux:entity/moobloom/convert2"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.moobloom.convert"
+  },
+  "entity.moobloom.shear": {
+    "sounds": [
+      "minecraft-redux:entity/moobloom/shear"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.moobloom.shear"
+  },
+  "entity.player.mirror_move": {
+    "sounds": [
+      "minecraft-redux:entity/player/mirror_move1",
+      "minecraft-redux:entity/player/mirror_move2"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.player.mirror_move"
+  },
+  "entity.rascal.ambient": {
+    "sounds": [
+      "minecraft-redux:entity/rascal/ambient1",
+      "minecraft-redux:entity/rascal/ambient2",
+      "minecraft-redux:entity/rascal/ambient3",
+      "minecraft-redux:entity/rascal/ambient4",
+      "minecraft-redux:entity/rascal/ambient5"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.rascal.ambient"
+  },
+  "entity.rascal.disappear": {
+    "sounds": [
+      "minecraft-redux:entity/rascal/disappear1",
+      "minecraft-redux:entity/rascal/disappear2"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.rascal.disappear"
+  },
+  "entity.rascal.hurt": {
+    "sounds": [
+      "minecraft-redux:entity/rascal/hurt1",
+      "minecraft-redux:entity/rascal/hurt2",
+      "minecraft-redux:entity/rascal/hurt3",
+      "minecraft-redux:entity/rascal/hurt4"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.rascal.hurt"
+  },
+  "entity.rascal.nod": {
+    "sounds": [
+      "minecraft-redux:entity/rascal/nod1",
+      "minecraft-redux:entity/rascal/nod2",
+      "minecraft-redux:entity/rascal/nod3",
+      "minecraft-redux:entity/rascal/nod4"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.rascal.nod"
+  },
+  "entity.rascal.reappear": {
+    "sounds": [
+      "minecraft-redux:entity/rascal/reappear1",
+      "minecraft-redux:entity/rascal/reappear2"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.rascal.reappear"
+  },
+  "entity.rascal.reward": {
+    "sounds": [
+      "minecraft-redux:entity/rascal/reward1",
+      "minecraft-redux:entity/rascal/reward2"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.rascal.reward"
+  },
+  "entity.rascal.reward_bad": {
+    "sounds": [
+      "minecraft-redux:entity/rascal/reward_bad1",
+      "minecraft-redux:entity/rascal/reward_bad2",
+      "minecraft-redux:entity/rascal/reward_bad3"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.rascal.reward_bad"
+  },
+  "entity.tuff_golem.glue_on": {
+    "sounds": [
+      "minecraft-redux:entity/tuff_golem/glue_on"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.tuff_golem.glue_on"
+  },
+  "entity.tuff_golem.glue_off": {
+    "sounds": [
+      "minecraft-redux:entity/tuff_golem/glue_off"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.tuff_golem.glue_off"
+  },
+  "entity.tuff_golem.hurt": {
+    "sounds": [
+      "minecraft-redux:entity/tuff_golem/hurt1",
+      "minecraft-redux:entity/tuff_golem/hurt2",
+      "minecraft-redux:entity/tuff_golem/hurt3"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.tuff_golem.hurt"
+  },
+  "entity.tuff_golem.move": {
+    "sounds": [
+      "minecraft-redux:entity/tuff_golem/move1",
+      "minecraft-redux:entity/tuff_golem/move2"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.tuff_golem.move"
+  },
+  "entity.tuff_golem.hold_item": {
+    "sounds": [
+      "minecraft-redux:entity/tuff_golem/move1",
+      "minecraft-redux:entity/tuff_golem/move2"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.tuff_golem.hold_item"
+  },
+  "entity.tuff_golem.drop_item": {
+    "sounds": [
+      "minecraft-redux:entity/tuff_golem/move1",
+      "minecraft-redux:entity/tuff_golem/move2"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.tuff_golem.drop_item"
+  },
+  "entity.tuff_golem.repair": {
+    "sounds": [
+      "minecraft-redux:entity/tuff_golem/repair"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.tuff_golem.repair"
+  },
+  "entity.tuff_golem.sleep": {
+    "sounds": [
+      "minecraft-redux:entity/tuff_golem/sleep"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.tuff_golem.sleep"
+  },
+  "entity.tuff_golem.step": {
+    "sounds": [
+      "minecraft-redux:entity/tuff_golem/step1",
+      "minecraft-redux:entity/tuff_golem/step2",
+      "minecraft-redux:entity/tuff_golem/step3",
+      "minecraft-redux:entity/tuff_golem/step4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "entity.tuff_golem.wake": {
+    "sounds": [
+      "minecraft-redux:entity/tuff_golem/wake"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.tuff_golem.wake"
+  },
+  "entity.shield_debris.impact": {
+    "sounds": [
+      "minecraft-redux:entity/shield_debris/impact1",
+      "minecraft-redux:entity/shield_debris/impact2",
+      "minecraft-redux:entity/shield_debris/impact3",
+      "minecraft-redux:entity/shield_debris/impact4"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.shield_debris.impact"
+  },
+  "entity.wildfire.ambient": {
+    "sounds": [
+      "minecraft-redux:entity/wildfire/ambient1",
+      "minecraft-redux:entity/wildfire/ambient2",
+      "minecraft-redux:entity/wildfire/ambient3",
+      "minecraft-redux:entity/wildfire/ambient4"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.wildfire.ambient"
+  },
+  "entity.wildfire.death": {
+    "sounds": [
+      "minecraft-redux:entity/wildfire/death1",
+      "minecraft-redux:entity/wildfire/death2",
+      "minecraft-redux:entity/wildfire/death3"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.wildfire.death"
+  },
+  "entity.wildfire.hurt": {
+    "sounds": [
+      "minecraft-redux:entity/wildfire/hurt1",
+      "minecraft-redux:entity/wildfire/hurt2",
+      "minecraft-redux:entity/wildfire/hurt3"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.wildfire.hurt"
+  },
+  "entity.wildfire.shield_break": {
+    "sounds": [
+      "minecraft-redux:entity/wildfire/shield_break1",
+      "minecraft-redux:entity/wildfire/shield_break2",
+      "minecraft-redux:entity/wildfire/shield_break3"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.wildfire.shield_break"
+  },
+  "entity.wildfire.shockwave": {
+    "sounds": [
+      "minecraft-redux:entity/wildfire/shockwave1",
+      "minecraft-redux:entity/wildfire/shockwave2",
+      "minecraft-redux:entity/wildfire/shockwave3"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.wildfire.shoot"
+  },
+  "entity.wildfire.shoot": {
+    "sounds": [
+      "minecraft-redux:entity/wildfire/shoot1",
+      "minecraft-redux:entity/wildfire/shoot2",
+      "minecraft-redux:entity/wildfire/shoot3",
+      "minecraft-redux:entity/wildfire/shoot4"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.wildfire.shoot"
+  },
+  "entity.wildfire.step": {
+    "sounds": [
+      "minecraft-redux:entity/wildfire/step1",
+      "minecraft-redux:entity/wildfire/step2",
+      "minecraft-redux:entity/wildfire/step3",
+      "minecraft-redux:entity/wildfire/step4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "entity.wildfire.summon_blaze": {
+    "sounds": [
+      "minecraft-redux:entity/wildfire/summon_blaze1",
+      "minecraft-redux:entity/wildfire/summon_blaze2",
+      "minecraft-redux:entity/wildfire/summon_blaze3"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.wildfire.summon_blaze"
+  },
+  "item.armor.equip_wildfire_crown": {
+    "sounds": [
+      "minecraft-redux:item/wildfire_crown/equip1",
+      "minecraft-redux:item/wildfire_crown/equip2",
+      "minecraft-redux:item/wildfire_crown/equip3"
+    ],
+    "subtitle": "subtitle.item.minecraft-redux.armor.equip_wildfire_crown"
+  },
+  "entity.barnacle.ambient": {
+    "sounds": [
+      {
+        "name": "minecraft-redux:entity/barnacle/ambient1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "minecraft-redux:entity/barnacle/ambient2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "minecraft-redux:entity/barnacle/ambient3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "minecraft-redux:entity/barnacle/ambient4",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.barnacle.ambient"
+  },
+  "entity.barnacle.attack": {
+    "sounds": [
+      "minecraft-redux:entity/barnacle/attack1",
+      "minecraft-redux:entity/barnacle/attack2",
+      "minecraft-redux:entity/barnacle/attack3"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.barnacle.attack"
+  },
+  "entity.barnacle.death": {
+    "sounds": [
+      "minecraft-redux:entity/barnacle/hurt1",
+      "minecraft-redux:entity/barnacle/hurt2",
+      "minecraft-redux:entity/barnacle/hurt3",
+      "minecraft-redux:entity/barnacle/hurt4"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.barnacle.death"
+  },
+  "entity.barnacle.hurt": {
+    "sounds": [
+      "minecraft-redux:entity/barnacle/hurt1",
+      "minecraft-redux:entity/barnacle/hurt2",
+      "minecraft-redux:entity/barnacle/hurt3",
+      "minecraft-redux:entity/barnacle/hurt4"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.barnacle.hurt"
+  },
+  "entity.penguin.ambient": {
+    "sounds": [
+      "minecraft-redux:entity/penguin/ambient1",
+      "minecraft-redux:entity/penguin/ambient2",
+      "minecraft-redux:entity/penguin/ambient3"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.penguin.ambient"
+  },
+  "entity.penguin.death": {
+    "sounds": [
+      "minecraft-redux:entity/penguin/hurt1"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.penguin.death"
+  },
+  "entity.penguin.hurt": {
+    "sounds": [
+      "minecraft-redux:entity/penguin/hurt1"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.penguin.hurt"
+  },
+  "entity.penguin.step": {
+    "sounds": [
+      "minecraft-redux:entity/penguin/step1",
+      "minecraft-redux:entity/penguin/step2",
+      "minecraft-redux:entity/penguin/step3",
+      "minecraft-redux:entity/penguin/step4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "entity.penguin.wing_flap": {
+    "sounds": [
+      "minecraft-redux:entity/penguin/wing_flap1",
+      "minecraft-redux:entity/penguin/wing_flap2",
+      "minecraft-redux:entity/penguin/wing_flap3",
+      "minecraft-redux:entity/penguin/wing_flap4"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.penguin.wing_flap"
+  },
+  "entity.penguin.lay_egg": {
+    "sounds": [
+      "minecraft:mob/turtle/egg/drop_egg1",
+      "minecraft:mob/turtle/egg/drop_egg2"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.penguin.lay_egg"
+  },
+  "entity.penguin.egg_crack": {
+    "sounds": [
+      "minecraft:mob/turtle/egg/egg_crack1",
+      "minecraft:mob/turtle/egg/egg_crack2",
+      "minecraft:mob/turtle/egg/egg_crack3",
+      "minecraft:mob/turtle/egg/egg_crack4",
+      "minecraft:mob/turtle/egg/egg_crack5"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.penguin.egg_crack"
+  },
+  "entity.penguin.egg_hatch": {
+    "sounds": [
+      "minecraft:mob/turtle/egg/jump_egg4"
+    ],
+    "subtitle": "subtitle.entity.minecraft-redux.penguin.egg_hatch"
+  }
 }

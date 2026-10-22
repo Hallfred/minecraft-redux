@@ -59,10 +59,6 @@ public class ReduxLootTableProvider extends FabricBlockLootTableProvider {
         add(com.haugen.redux.plant.ReduxPlants.GOLDEN_GRASS, block -> createShearsOnlyDrop(block).withPool(
                 LootPool.lootPool().add(LootItem.lootTableItem(com.haugen.redux.plant.ReduxPlants.GRAPE_SEEDS))
                 .when(net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition.randomChance(0.125F))));
-        add(com.haugen.redux.plant.ReduxPlants.TUMBLEWEED, block -> createShearsOnlyDrop(block).withPool(
-                LootPool.lootPool().add(LootItem.lootTableItem(net.minecraft.world.item.Items.STICK)
-                .apply(SetItemCountFunction.setCount(net.minecraft.world.level.storage.loot.providers.number.UniformGenerator.between(1, 2))))
-                .when(HAS_SHEARS.invert())));
         add(com.haugen.redux.plant.ReduxPlants.GRAPEVINE, block -> createCropDrops(block,
                 com.haugen.redux.plant.ReduxPlants.GRAPES, com.haugen.redux.plant.ReduxPlants.GRAPE_SEEDS,
                 LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(

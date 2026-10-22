@@ -1,10 +1,17 @@
 {
     "entities":  [
                      "minecraft:glow_squid",
-                     "minecraft:glow_item_frame"
-                 ],
+                     "minecraft:glow_item_frame",
+                     "minecraft:wandering_trader",
+                     "minecraft:endermite",
+                     "minecraft:guardian",
+                     "minecraft:elder_guardian",
+                     "minecraft:camel"
+    ],
     "loot_tables":  [
-                        "minecraft:entities/glow_squid"
+                        "minecraft:entities/glow_squid",
+                        "minecraft:entities/guardian",
+                        "minecraft:entities/elder_guardian"
                     ],
     "disable_recipes_using_removed_items":  true,
     "blocks":  [

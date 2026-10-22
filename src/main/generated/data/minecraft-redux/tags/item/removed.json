@@ -70,6 +70,18 @@
       "required": false
     },
     {
+      "id": "minecraft:camel_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minecraft:elder_guardian_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minecraft:endermite_spawn_egg",
+      "required": false
+    },
+    {
       "id": "minecraft:glow_ink_sac",
       "required": false
     },
@@ -79,6 +91,10 @@
     },
     {
       "id": "minecraft:glow_squid_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minecraft:guardian_spawn_egg",
       "required": false
     },
     {
@@ -163,6 +179,10 @@
     },
     {
       "id": "minecraft:stripped_jungle_wood",
+      "required": false
+    },
+    {
+      "id": "minecraft:wandering_trader_spawn_egg",
       "required": false
     }
   ]
