@@ -4,11 +4,6 @@
 
 For setup instructions, please see the [Fabric Documentation page](https://docs.fabricmc.net/develop/getting-started/creating-a-project#setting-up) related to the IDE that you are using.
 
-## License
-
-The original project template is available under CC0. The Nautilus port and its
-assets have separate, restrictive terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
 ## Nautilus
 
 Nautiluses spawn in oceans, 5–25 blocks below sea level. Use the Creative spawn
