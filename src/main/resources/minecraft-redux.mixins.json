@@ -3,7 +3,8 @@
 	"package": "com.haugen.redux.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
-		"ExampleMixin"
+		"ExampleMixin",
+		"StrongholdStructureMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

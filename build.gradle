@@ -22,6 +22,8 @@ loom {
 	}
 }
 
+sourceSets.main.resources.srcDir 'src/main/generated'
+
 fabricApi {
 	configureDataGeneration {
 		client = true
