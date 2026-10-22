@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft-redux:block/penguin_egg_template",
+  "textures": {
+    "all": "minecraft-redux:block/penguin_egg_very_cracked"
+  }
+}

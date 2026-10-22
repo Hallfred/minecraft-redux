@@ -1,6 +1,7 @@
 package com.haugen.redux.datagen;
 
 import com.haugen.redux.block.ReduxBlocks;
+import com.haugen.redux.mobs.init.FriendsAndFoesBlocks;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.minecraft.core.HolderLookup;
@@ -23,7 +24,8 @@ public class ReduxBlockTagProvider extends FabricTagProvider.BlockTagProvider {
 
         // Assign blocks that are mineable with a hoe (standard for leaves)
         getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_HOE)
-                .add(ReduxBlocks.PALM_LEAVES);
+                .add(ReduxBlocks.PALM_LEAVES)
+                .add(FriendsAndFoesBlocks.BUTTERCUP.get());
 
         // Add blocks to vanilla material categorizations
         getOrCreateTagBuilder(BlockTags.LOGS)

@@ -4,6 +4,51 @@
 
 For setup instructions, please see the [Fabric Documentation page](https://docs.fabricmc.net/develop/getting-started/creating-a-project#setting-up) related to the IDE that you are using.
 
+## Project structure
+
+Minecraft Redux is a single Fabric mod and Gradle project. Friends & Foes content
+is compiled and packaged directly into Redux; there is no separate `mobs`
+subproject or nested Friends & Foes JAR.
+
+| Location | Purpose |
+| --- | --- |
+| `src/main/java/com/haugen/redux/` | Common gameplay code, grouped by feature or Minecraft system. |
+| `src/main/java/com/haugen/redux/mobs/` | Integrated Friends & Foes gameplay, registries, networking, and platform services. |
+| `src/client/java/com/haugen/redux/client/` | Client rendering, models, particles, and client mixins. Integrated mob visuals live in `client/mobs/`. |
+| `src/client/java/com/haugen/redux/datagen/` | Resource generation providers. |
+| `src/main/resources/` | Hand-authored assets, datapacks, common mixins, service descriptors, and the single mod manifest/access widener. |
+| `src/client/resources/` | Client mixin configurations. |
+| `src/main/generated/` | Checked-in generated resources. Update the corresponding provider when changing these files. |
+| `src/gametest/` | Server integration tests and their test-mod manifest. |
+| `blockbench/` | Editable models and artwork; integrated mob originals are in `blockbench/mobs/`. |
+
+`MinecraftRedux` calls `MobsContent.register()` during common initialization;
+`MinecraftReduxClient` calls `MobsRendering.register()` for client registration.
+Common source files must not depend on client classes. Shared animation state
+belongs with common entities; rendering and animation models belong in the client
+source set.
+
+The integrated content uses `minecraft-redux:*` IDs and the same resource
+namespace as the rest of Redux. Assets live in `assets/minecraft-redux/` and data
+in `data/minecraft-redux/`, including structure NBT and `animations/entity/`.
+Sounds are merged into Redux's sound definitions; `ReduxMobTranslations` adds
+mob translations to the generated Redux language file. Existing settings remain
+in `config/friendsandfoes.json`.
+
+The namespace migration changes the old `friendsandfoes:*` content IDs; existing
+saves and resource packs using those IDs need migration. Added lightning rod
+variants and their oxidation/waxing behavior have been removed. Copper golems
+can be built with the vanilla lightning rod and inherit their oxidation and wax
+state from their copper body. Integrated items appear in vanilla Creative tabs;
+there is no dedicated Friends & Foes tab.
+
+Resourceful Lib is bundled as a dependency; Fabric API and GeckoLib remain
+runtime requirements. Dependency versions live in `gradle.properties`.
+
+Use `./gradlew build` to compile both source sets, validate the combined access
+widener, package the mod, and run server GameTests. `./gradlew runClient` launches
+the development client; `./gradlew runDatagen` regenerates resources.
+
 ## Adding content and preparing merges
 
 `MinecraftRedux.onInitialize()` lists common initialization in dependency order.
@@ -92,8 +137,7 @@ Try `/give @s minecraft-redux:iron_spear`, then
 
 ## Palm trees and plants
 
-Palm trees grow on sand and generate near desert water. The bundled Friends & Foes
-module supplies additional mobs. Content-removal policies are defined in
+Palm trees grow on sand and generate near desert water. Content-removal policies are defined in
 `src/main/resources/redux/`.
 
 ### Plant behavior
@@ -108,7 +152,7 @@ module supplies additional mobs. Content-removal policies are defined in
 
 World generation additions affect newly generated chunks. Crop growth follows normal random-tick rules. Golden grass and grapevines use vanilla textures; mature grape bunches and prickly pear fruit use simple native cuboid models with vanilla colored textures. Replace these individual models/textures later if desired. Coconut item artwork retains your existing item icon.
 
-## Code and asset layout
+## Plant code and assets
 
 - `src/main/java/com/haugen/redux/plant/ReduxPlants.java`: block/item registration and creative tabs.
 - `src/main/java/com/haugen/redux/plant/ReduxPlantFeatures.java`: plant patches and biome placement.

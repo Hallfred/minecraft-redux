@@ -1,0 +1,13 @@
+{
+	"replace": false,
+	"values": [
+		"minecraft-redux:copper_button",
+		"minecraft-redux:exposed_copper_button",
+		"minecraft-redux:oxidized_copper_button",
+		"minecraft-redux:waxed_copper_button",
+		"minecraft-redux:waxed_exposed_copper_button",
+		"minecraft-redux:waxed_oxidized_copper_button",
+		"minecraft-redux:waxed_weathered_copper_button",
+		"minecraft-redux:weathered_copper_button"
+	]
+}

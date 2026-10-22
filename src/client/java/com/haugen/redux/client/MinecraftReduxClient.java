@@ -1,6 +1,7 @@
 package com.haugen.redux.client;
 
 import com.haugen.redux.MinecraftRedux;
+import com.haugen.redux.client.mobs.MobsRendering;
 import com.haugen.redux.block.ReduxBlocks;
 import com.haugen.redux.client.entity.base.BaseCreeperRenderer;
 import com.haugen.redux.client.nautilus.NautilusRendering;
@@ -21,12 +22,15 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class MinecraftReduxClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		MobsRendering.register();
         BlockRenderLayerMap.INSTANCE.putBlock(ReduxBlocks.PALM_LEAVES, RenderType.cutoutMipped());
         BlockRenderLayerMap.INSTANCE.putBlock(ReduxBlocks.PALM_SAPLING, RenderType.cutout());
         ReduxSquidRenderer.register();
         for (var block : java.util.List.of(ReduxBlocks.COCONUT_CROP,
-                ReduxPlants.GOLDEN_GRASS, ReduxPlants.TUMBLEWEED,
-                ReduxPlants.PRICKLY_PEAR, ReduxPlants.GRAPEVINE)) {
+                ReduxPlants.GOLDEN_GRASS,
+                ReduxPlants.PRICKLY_PEAR,
+				ReduxPlants.GRAPEVINE
+			)) {
             BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout());
         }
         ColorProviderRegistry.BLOCK.register(

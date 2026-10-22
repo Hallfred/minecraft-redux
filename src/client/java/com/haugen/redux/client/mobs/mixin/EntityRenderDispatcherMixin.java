@@ -1,0 +1,61 @@
+package com.haugen.redux.client.mobs.mixin;
+
+import org.spongepowered.asm.mixin.Mixin;
+import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
+
+import com.haugen.redux.mobs.entity.PlayerIllusionEntity;
+import com.haugen.redux.client.mobs.init.FriendsAndFoesEntityRenderers;
+import com.haugen.redux.client.mobs.util.PlayerSkinProvider;
+import com.google.common.collect.ImmutableMap;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import java.util.Map;
+
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.resources.PlayerSkin;
+import net.minecraft.world.entity.Entity;
+
+@Mixin(EntityRenderDispatcher.class)
+@SuppressWarnings({"unchecked"})
+public abstract class EntityRenderDispatcherMixin
+{
+	@Unique
+	private Map<PlayerSkin.Model, EntityRenderer<? extends PlayerIllusionEntity>> friendsandfoes$illusionModelRenderers = ImmutableMap.of();
+
+	@Inject(
+		method = "getRenderer(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/client/renderer/entity/EntityRenderer;",
+		at = @At("HEAD"),
+		cancellable = true
+	)
+	public <T extends Entity> void friendsandfoes$getRenderer(
+		T entity,
+		CallbackInfoReturnable<EntityRenderer<? super T>> cir
+	) {
+		if (entity instanceof PlayerIllusionEntity) {
+			PlayerIllusionEntity playerIllusion = (PlayerIllusionEntity) entity;
+			PlayerSkin.Model model = PlayerSkinProvider.getSkinTextures(playerIllusion).model();
+			EntityRenderer<? extends PlayerIllusionEntity> entityRenderer = this.friendsandfoes$illusionModelRenderers.get(model);
+			entityRenderer = entityRenderer != null ? entityRenderer : this.friendsandfoes$illusionModelRenderers.get(PlayerSkin.Model.WIDE);
+			cir.setReturnValue((EntityRenderer<? super T>) entityRenderer);
+		}
+	}
+
+	@ModifyVariable(
+		method = "onResourceManagerReload",
+		ordinal = 0,
+		at = @At(
+			value = "LOAD"
+		)
+	)
+	public EntityRendererProvider.Context friendsandfoes$reload(
+		EntityRendererProvider.Context context
+	) {
+		this.friendsandfoes$illusionModelRenderers = FriendsAndFoesEntityRenderers.reloadPlayerIllusionRenderers(context);
+		return context;
+	}
+}

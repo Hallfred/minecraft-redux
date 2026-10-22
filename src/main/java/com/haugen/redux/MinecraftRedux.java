@@ -5,6 +5,7 @@ import com.haugen.redux.entity.AlligatorSpawning;
 import com.haugen.redux.entity.OceanCreeperContent;
 import com.haugen.redux.entity.ReduxEntities;
 import com.haugen.redux.item.AlligatorItems;
+import com.haugen.redux.mobs.MobsContent;
 import com.haugen.redux.nautilus.NautilusContent;
 import com.haugen.redux.spear.SpearContent;
 import com.haugen.redux.plant.ReduxPlants;
@@ -22,6 +23,7 @@ public class MinecraftRedux implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		MobsContent.register();
 		// Entity types and attributes must exist before feature content uses them.
 		ReduxEntities.register();
 		NautilusContent.register();

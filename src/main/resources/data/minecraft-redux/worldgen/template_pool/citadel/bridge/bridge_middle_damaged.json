@@ -1,0 +1,33 @@
+{
+	"name": "minecraft-redux:citadel/bridge/bridge_middle_damaged",
+	"fallback": "minecraft:empty",
+	"elements": [
+		{
+			"weight": 5,
+			"element": {
+				"location": "minecraft-redux:citadel/bridge/bridge_end_damaged",
+				"processors": "minecraft-redux:citadel/citadel",
+				"projection": "rigid",
+				"element_type": "minecraft:single_pool_element"
+			}
+		},
+		{
+			"weight": 3,
+			"element": {
+				"location": "minecraft-redux:citadel/bridge/bridge_middle_damaged",
+				"processors": "minecraft-redux:citadel/citadel",
+				"projection": "rigid",
+				"element_type": "minecraft:single_pool_element"
+			}
+		},
+		{
+			"weight": 1,
+			"element": {
+				"location": "minecraft-redux:citadel/bridge/bridge_end_broken",
+				"processors": "minecraft-redux:citadel/citadel",
+				"projection": "rigid",
+				"element_type": "minecraft:single_pool_element"
+			}
+		}
+	]
+}

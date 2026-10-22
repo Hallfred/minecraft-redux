@@ -1,0 +1,16 @@
+{
+    "required":  true,
+    "package":  "com.haugen.redux.client.mobs.mixin",
+    "compatibilityLevel":  "JAVA_21",
+    "minVersion":  "0.8",
+    "plugin":  "com.haugen.redux.mobs.mixin.plugin.FriendsAndFoesMixinPlugin",
+    "injectors":  {
+                      "defaultRequire":  1
+                  },
+    "client":  [
+                   "EntityRenderDispatcherMixin",
+                   "IntegratedServerLoaderMixin",
+                   "ModelPartAccessor",
+                   "fabric.ParticleResourcesMixin"
+               ]
+}

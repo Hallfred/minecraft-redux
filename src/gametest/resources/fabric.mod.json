@@ -5,6 +5,6 @@
   "name": "Minecraft Redux Game Tests",
   "environment": "*",
   "entrypoints": {
-    "fabric-gametest": ["com.haugen.redux.NautilusGameTests", "com.haugen.redux.ZombieNautilusGameTests", "com.haugen.redux.DriedGhastGameTests", "com.haugen.redux.SpearGameTests", "com.haugen.redux.OceanCreeperGameTests"]
+    "fabric-gametest": ["com.haugen.redux.NautilusGameTests", "com.haugen.redux.ZombieNautilusGameTests", "com.haugen.redux.DriedGhastGameTests", "com.haugen.redux.SpearGameTests", "com.haugen.redux.OceanCreeperGameTests", "com.haugen.redux.MobsIntegrationGameTests"]
   }
 }
