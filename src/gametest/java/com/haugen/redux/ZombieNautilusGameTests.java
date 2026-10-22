@@ -48,6 +48,8 @@ public class ZombieNautilusGameTests implements FabricGameTest {
         helper.setBiome(Biomes.OCEAN);
         helper.setBlock(new BlockPos(2, 4, 2), Blocks.STONE);
         ZombieNautilus mob = helper.spawn(ReduxEntities.ZOMBIE_NAUTILUS, new BlockPos(2, 1, 2));
+        // Keep the mob under the roof: sunlight damage is independent of drying out.
+        mob.setNoAi(true);
         mob.setNoGravity(true);
         mob.finalizeSpawn(helper.getLevel(), helper.getLevel().getCurrentDifficultyAt(mob.blockPosition()), MobSpawnType.COMMAND, null);
         mob.setAirSupply(0);
@@ -56,7 +58,9 @@ public class ZombieNautilusGameTests implements FabricGameTest {
         helper.assertTrue(!mob.isBaby() && !mob.canFallInLove(), "Zombie Nautilus must remain adult and unable to breed");
         helper.assertTrue(mob.getBreedOffspring(helper.getLevel(), mob) == null, "Zombie Nautilus must not produce offspring");
         helper.runAfterDelay(40, () -> {
-            helper.assertTrue(mob.isAlive() && mob.getHealth() == mob.getMaxHealth(), "Zombie Nautilus must not dry out on land");
+            helper.assertTrue(mob.isAlive() && mob.getHealth() == mob.getMaxHealth(),
+                    "Zombie Nautilus must not dry out on land: health=" + mob.getHealth()
+                            + ", air=" + mob.getAirSupply() + ", damage=" + mob.getLastDamageSource());
             helper.assertTrue(mob.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD), "Zombie Nautilus must be classified as undead");
             helper.succeed();
         });
