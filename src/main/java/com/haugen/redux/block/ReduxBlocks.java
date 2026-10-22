@@ -23,7 +23,6 @@ import java.util.List;
 import java.util.Optional;
 
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 
 public final class ReduxBlocks {
@@ -44,7 +43,7 @@ public final class ReduxBlocks {
 
     public static final TagKey<Block> COCOA_LOGS = TagKey.create(
             Registries.BLOCK,
-            ResourceLocation.fromNamespaceAndPath("redux", "cocoa_logs")
+            MinecraftRedux.id("cocoa_logs")
     );
 
     private static final List<Block> BLOCKS_TO_TAB = new ArrayList<>();

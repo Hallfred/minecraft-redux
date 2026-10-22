@@ -49,6 +49,13 @@ Use `./gradlew build` to compile both source sets, validate the combined access
 widener, package the mod, and run server GameTests. `./gradlew runClient` launches
 the development client; `./gradlew runDatagen` regenerates resources.
 
+All datagen providers belong in `src/client/java/com/haugen/redux/datagen/`.
+Use `MinecraftRedux.id(path)` for Redux-owned resource and tag IDs so generated
+files land under `data/minecraft-redux/` or `assets/minecraft-redux/`. Files that
+extend vanilla tags or override vanilla content intentionally use `minecraft`.
+Update the ID declaration and provider before regenerating; moving generated
+JSON alone does not change its next output location.
+
 ## Adding content and preparing merges
 
 `MinecraftRedux.onInitialize()` lists common initialization in dependency order.

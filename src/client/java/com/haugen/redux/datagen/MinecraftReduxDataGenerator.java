@@ -2,7 +2,6 @@ package com.haugen.redux.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
-import com.haugen.redux.datagen.ReduxWorldgenProvider;
 import com.haugen.redux.worldgen.ReduxConfiguredFeatures;
 import com.haugen.redux.worldgen.ReduxPlacedFeatures;
 import net.minecraft.core.RegistrySetBuilder;
@@ -12,7 +11,7 @@ public class MinecraftReduxDataGenerator implements DataGeneratorEntrypoint {
 	@Override
 	public void onInitializeDataGenerator(FabricDataGenerator fabricDataGenerator) {
 		FabricDataGenerator.Pack pack = fabricDataGenerator.createPack();
-		pack.addProvider((net.fabricmc.fabric.api.datagen.v1.FabricDataOutput purgeOutput) -> new com.haugen.redux.datagen.ReduxContentPurgeProvider(purgeOutput));
+		pack.addProvider(ReduxContentPurgeProvider::new);
 
 		pack.addProvider(ReduxModelProvider::new);
 		pack.addProvider(ReduxLanguageProvider::new);

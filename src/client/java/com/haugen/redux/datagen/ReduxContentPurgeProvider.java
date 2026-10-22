@@ -3,8 +3,10 @@ package com.haugen.redux.datagen;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.content.ReduxContentRemovalPolicy;
 import com.haugen.redux.content.ReduxWorldgenRemovalPolicy;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
@@ -22,7 +24,7 @@ import java.util.concurrent.CompletableFuture;
 public final class ReduxContentPurgeProvider implements DataProvider {
     private final PackOutput output;
 
-    public ReduxContentPurgeProvider(PackOutput output) {
+    public ReduxContentPurgeProvider(FabricDataOutput output) {
         this.output = output;
     }
 
@@ -81,7 +83,7 @@ public final class ReduxContentPurgeProvider implements DataProvider {
         });
         tag.add("values", values);
         return DataProvider.saveStable(cache, tag, dataPath(
-                ResourceLocation.fromNamespaceAndPath("minecraft-redux", "removed"), "tags/" + type));
+                MinecraftRedux.id("removed"), "tags/" + type));
     }
 
     private Path dataPath(ResourceLocation id, String directory) {
