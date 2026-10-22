@@ -26,6 +26,7 @@ public class MinecraftRedux implements ModInitializer {
 		LOGGER.info("Hello Fabric world!");
 		ReduxEntities.register();
 		com.haugen.redux.block.ReduxBlocks.register();
+		com.haugen.redux.spear.SpearContent.register();
 	}
 
 	public static ResourceLocation id(String path) {

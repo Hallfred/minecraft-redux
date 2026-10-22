@@ -50,5 +50,21 @@
     "subtitles.minecraft-redux.entity.zombie_nautilus.hurt":  "Zombie Nautilus hurts",
     "subtitles.minecraft-redux.entity.zombie_nautilus.hurt_land":  "Zombie Nautilus hurts",
     "subtitles.minecraft-redux.entity.zombie_nautilus.swim":  "Zombie Nautilus swims",
-    "block.minecraft-redux.dried_ghast":  "Dried Ghast"
+    "block.minecraft-redux.dried_ghast":  "Dried Ghast",
+    "enchantment.minecraft-redux.lunge":  "Lunge",
+    "item.minecraft-redux.copper_spear":  "Copper Spear",
+    "item.minecraft-redux.diamond_spear":  "Diamond Spear",
+    "item.minecraft-redux.golden_spear":  "Golden Spear",
+    "item.minecraft-redux.iron_spear":  "Iron Spear",
+    "item.minecraft-redux.netherite_spear":  "Netherite Spear",
+    "item.minecraft-redux.stone_spear":  "Stone Spear",
+    "item.minecraft-redux.wooden_spear":  "Wooden Spear",
+    "subtitles.minecraft-redux.item.spear.attack":  "Spear jabs",
+    "subtitles.minecraft-redux.item.spear.hit":  "Spear hits",
+    "subtitles.minecraft-redux.item.spear.lunge":  "Spear lunges",
+    "subtitles.minecraft-redux.item.spear.use":  "Charges with Spear",
+    "subtitles.minecraft-redux.item.spear_wood.attack":  "Spear jabs",
+    "subtitles.minecraft-redux.item.spear_wood.hit":  "Spear hits",
+    "subtitles.minecraft-redux.item.spear_wood.use":  "Charges with Spear",
+    "tag.item.minecraft-redux.spears":  "Spears"
 }

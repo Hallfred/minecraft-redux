@@ -6,7 +6,9 @@
 		"ExampleMixin",
 		"NautilusWaterBreathingMixin",
 		"DrownedNautilusMixin",
-		"NetherFossilDriedGhastMixin"
+		"NetherFossilDriedGhastMixin",
+		"SpearMotionMixin",
+		"SpearPlayerAttackMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

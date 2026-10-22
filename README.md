@@ -52,3 +52,27 @@ tears surrounding soul sand.
 
 This is a decorative, waterloggable block. It retains its dry appearance in
 water and never hydrates, hatches, or spawns a Happy Ghast.
+
+## Spears and Lunge
+
+Wooden, stone, copper, iron, golden, diamond, and netherite spears are available
+in the Combat Creative tab. Craft a spear with two sticks diagonally from the
+bottom left to the center and the tip material in the top right. Upgrade a
+diamond spear with a netherite ingot and upgrade template in a smithing table.
+Each tier uses its material's durability, repair ingredient, and enchantability.
+
+Left-click to jab through targets in a line, with a minimum reach of two blocks
+and a maximum of 4.5 blocks (6.5 in Creative). Wait for the attack cooldown
+between jabs. Hold use to brace the spear, then sprint, fall, or ride into a
+target for movement-based charge damage. Faster charges can knock back and
+dismount targets; the charge weakens after holding it for too long. Spears do
+not mine blocks or hit through walls.
+
+Lunge I–III is available through enchanting, enchanted books, loot, and trades.
+A jab with Lunge propels the player horizontally forward, including on a miss.
+It requires at least seven hunger points and cannot activate while riding,
+flying, or gliding. Each activation consumes one extra durability and four
+exhaustion per level.
+
+Try `/give @s minecraft-redux:iron_spear`, then
+`/enchant @s minecraft-redux:lunge 3`.

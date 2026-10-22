@@ -356,5 +356,67 @@
                                                   "minecraft-redux:block/dried_ghast/step5",
                                                   "minecraft-redux:block/dried_ghast/step6"
                                               ]
-                               }
+                               },
+    "item.spear.attack":  {
+                              "sounds":  [
+                                             "minecraft-redux:item/spear/attack1",
+                                             "minecraft-redux:item/spear/attack2",
+                                             "minecraft-redux:item/spear/attack3"
+                                         ],
+                              "subtitle":  "subtitles.minecraft-redux.item.spear.attack"
+                          },
+    "item.spear.hit":  {
+                           "sounds":  [
+                                          "minecraft-redux:item/spear/hit1",
+                                          "minecraft-redux:item/spear/hit2",
+                                          "minecraft-redux:item/spear/hit3"
+                                      ],
+                           "subtitle":  "subtitles.minecraft-redux.item.spear.hit"
+                       },
+    "item.spear.lunge_1":  {
+                               "sounds":  [
+                                              "minecraft-redux:item/spear/lunge1"
+                                          ],
+                               "subtitle":  "subtitles.minecraft-redux.item.spear.lunge"
+                           },
+    "item.spear.lunge_2":  {
+                               "sounds":  [
+                                              "minecraft-redux:item/spear/lunge2"
+                                          ],
+                               "subtitle":  "subtitles.minecraft-redux.item.spear.lunge"
+                           },
+    "item.spear.lunge_3":  {
+                               "sounds":  [
+                                              "minecraft-redux:item/spear/lunge3"
+                                          ],
+                               "subtitle":  "subtitles.minecraft-redux.item.spear.lunge"
+                           },
+    "item.spear.use":  {
+                           "sounds":  [
+                                          "minecraft-redux:item/spear/use"
+                                      ],
+                           "subtitle":  "subtitles.minecraft-redux.item.spear.use"
+                       },
+    "item.spear_wood.attack":  {
+                                   "sounds":  [
+                                                  "minecraft-redux:item/spear/wood/attack1",
+                                                  "minecraft-redux:item/spear/wood/attack2",
+                                                  "minecraft-redux:item/spear/wood/attack3"
+                                              ],
+                                   "subtitle":  "subtitles.minecraft-redux.item.spear_wood.attack"
+                               },
+    "item.spear_wood.hit":  {
+                                "sounds":  [
+                                               "minecraft-redux:item/spear/wood/hit1",
+                                               "minecraft-redux:item/spear/wood/hit2",
+                                               "minecraft-redux:item/spear/wood/hit3"
+                                           ],
+                                "subtitle":  "subtitles.minecraft-redux.item.spear_wood.hit"
+                            },
+    "item.spear_wood.use":  {
+                                "sounds":  [
+                                               "minecraft-redux:item/spear/wood/use"
+                                           ],
+                                "subtitle":  "subtitles.minecraft-redux.item.spear_wood.use"
+                            }
 }
