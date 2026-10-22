@@ -6,6 +6,8 @@ import com.haugen.redux.nautilus.ZombieNautilus;
 import com.haugen.redux.nautilus.ZombieNautilusSpawning;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.commands.FillBiomeCommand;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
@@ -20,9 +22,18 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 
 public class ZombieNautilusGameTests implements FabricGameTest {
-    @GameTest(template = EMPTY_STRUCTURE)
+    @GameTest(template = EMPTY_STRUCTURE, batch = "warm_ocean")
     public void warmVariantAndEquipmentSurviveLoading(GameTestHelper helper) {
-        helper.setBiome(Biomes.WARM_OCEAN);
+        // BiomeManager samples neighboring quart cells. Include a margin around
+        // the structure so the result does not depend on its randomized origin.
+        // A separate batch prevents other tests from overwriting this margin.
+        var bounds = helper.getBounds().inflate(8);
+        var result = FillBiomeCommand.fill(helper.getLevel(),
+                BlockPos.containing(bounds.minX, bounds.minY, bounds.minZ),
+                BlockPos.containing(bounds.maxX, bounds.maxY, bounds.maxZ),
+                helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME)
+                        .getHolderOrThrow(Biomes.WARM_OCEAN));
+        helper.assertTrue(result.left().isPresent(), "Warm ocean fixture must be filled successfully");
         ZombieNautilus mob = helper.spawn(ReduxEntities.ZOMBIE_NAUTILUS, new BlockPos(2, 1, 2));
         mob.finalizeSpawn(helper.getLevel(), helper.getLevel().getCurrentDifficultyAt(mob.blockPosition()), MobSpawnType.COMMAND, null);
         helper.assertTrue(mob.isCoralVariant(), "Warm oceans must select the coral variant");

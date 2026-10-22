@@ -20,7 +20,7 @@ public final class AlligatorItems {
 
     private AlligatorItems() { }
 
-    /** Called once from ReduxEntities.register(), after the entity is registered. */
+    /** Called once during common initialization, after entity registration. */
     public static void register() {
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS)
                 .register(entries -> entries.accept(ALLIGATOR_SPAWN_EGG));

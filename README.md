@@ -4,6 +4,24 @@
 
 For setup instructions, please see the [Fabric Documentation page](https://docs.fabricmc.net/develop/getting-started/creating-a-project#setting-up) related to the IDE that you are using.
 
+## Adding content and preparing merges
+
+`MinecraftRedux.onInitialize()` lists common initialization in dependency order.
+`ReduxEntities` owns entity types, spawn placement restrictions, and attributes;
+feature content classes own items, Creative entries, loot hooks, and biome spawns.
+Register entity types and attributes before initializing content that uses them.
+Keep feature registration calls in the entry point so dependencies are visible.
+
+Client code belongs in `src/client/java`. Keep feature renderers, model layers,
+and screens together, following `NautilusRendering` and `SpearRendering`, and
+call their registration methods from `MinecraftReduxClient`.
+
+Preserve existing registry IDs when refactoring so saved worlds remain compatible.
+Before merging, run `./gradlew build`; it compiles both environments, packages the
+mod, validates the access widener, and runs server GameTests. Register new GameTest
+classes in `src/gametest/resources/fabric.mod.json`. Biome-sensitive fixtures need
+room for neighboring biome samples and separate batches when their areas overlap.
+
 ## Nautilus
 
 Nautiluses spawn in oceans, 5–25 blocks below sea level. Use the Creative spawn

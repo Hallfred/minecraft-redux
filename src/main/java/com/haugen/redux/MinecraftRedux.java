@@ -1,32 +1,33 @@
 package com.haugen.redux;
 
+import com.haugen.redux.block.ReduxBlocks;
+import com.haugen.redux.entity.AlligatorSpawning;
+import com.haugen.redux.entity.OceanCreeperContent;
+import com.haugen.redux.entity.ReduxEntities;
+import com.haugen.redux.item.AlligatorItems;
+import com.haugen.redux.nautilus.NautilusContent;
+import com.haugen.redux.spear.SpearContent;
 import net.fabricmc.api.ModInitializer;
-
 import net.minecraft.resources.ResourceLocation;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import com.haugen.redux.entity.ReduxEntities;
 
 public class MinecraftRedux implements ModInitializer {
 	public static final String MOD_ID = "minecraft-redux";
 
-	// This logger is used to write text to the console and the log file.
-	// It is considered best practice to use your mod id as the logger's name.
-	// That way, it's clear which mod wrote info, warnings, and errors.
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	@Override
 	public void onInitialize() {
-		// This code runs as soon as Minecraft is in a mod-load-ready state.
-		// However, some things (like resources) may still be uninitialized.
-		// Proceed with mild caution.
-
-		LOGGER.info("Hello Fabric world!");
+		// Entity types and attributes must exist before feature content uses them.
 		ReduxEntities.register();
-		com.haugen.redux.block.ReduxBlocks.register();
-		com.haugen.redux.spear.SpearContent.register();
+		NautilusContent.register();
+		OceanCreeperContent.register();
+		AlligatorSpawning.registerBiomeSpawns();
+		AlligatorItems.register();
+		ReduxBlocks.register();
+		SpearContent.register();
+		LOGGER.info("Initialized {}", MOD_ID);
 	}
 
 	public static ResourceLocation id(String path) {
