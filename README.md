@@ -174,6 +174,8 @@ Palm trees grow on sand and generate near desert water. Content-removal policies
 | Prickly pear | Generates in new desert/badlands terrain, using your two paddle models. Four growth stages and bonemeal support. Right-click mature plants for 1-2 edible fruit, leaving the plant to regrow. Break to collect the plant. Place on sand or cactus. It damages living entities touching it. |
 | Grapevine | Plant grape seeds on farmland; eight growth stages, vanilla crop light/water rules, and bonemeal support. Right-click mature vines for 2-3 grapes and reset to age 3. Breaking mature vines drops grapes and seeds. Craft one grape into one seed. |
 
+Golden grass uses a flat item icon with the same texture as its placed model. Prickly pear uses its own paddle model in the inventory and hand, with vanilla cactus viewing angles and item transforms adjusted to center and size the shorter plant. Its world geometry retains closed undersides. Placed prickly pears face the player; naturally generated plants vary their model and horizontal rotation. Growth and harvesting preserve their orientation.
+
 World generation additions affect newly generated chunks. Crop growth follows normal random-tick rules. Golden grass and grapevines use vanilla textures; mature grape bunches and prickly pear fruit use simple native cuboid models with vanilla colored textures. Replace these individual models/textures later if desired. Coconut item artwork retains your existing item icon.
 
 ## Plant code and assets

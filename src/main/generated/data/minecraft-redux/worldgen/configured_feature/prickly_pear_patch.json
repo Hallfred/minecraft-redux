@@ -6,14 +6,97 @@
         "type": "minecraft:simple_block",
         "config": {
           "to_place": {
-            "type": "minecraft:simple_state_provider",
-            "state": {
-              "Name": "minecraft-redux:prickly_pear",
-              "Properties": {
-                "age": "3",
-                "variant": "0"
+            "type": "minecraft:weighted_state_provider",
+            "entries": [
+              {
+                "data": {
+                  "Name": "minecraft-redux:prickly_pear",
+                  "Properties": {
+                    "age": "3",
+                    "facing": "north",
+                    "variant": "0"
+                  }
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "minecraft-redux:prickly_pear",
+                  "Properties": {
+                    "age": "3",
+                    "facing": "east",
+                    "variant": "0"
+                  }
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "minecraft-redux:prickly_pear",
+                  "Properties": {
+                    "age": "3",
+                    "facing": "south",
+                    "variant": "0"
+                  }
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "minecraft-redux:prickly_pear",
+                  "Properties": {
+                    "age": "3",
+                    "facing": "west",
+                    "variant": "0"
+                  }
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "minecraft-redux:prickly_pear",
+                  "Properties": {
+                    "age": "3",
+                    "facing": "north",
+                    "variant": "1"
+                  }
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "minecraft-redux:prickly_pear",
+                  "Properties": {
+                    "age": "3",
+                    "facing": "east",
+                    "variant": "1"
+                  }
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "minecraft-redux:prickly_pear",
+                  "Properties": {
+                    "age": "3",
+                    "facing": "south",
+                    "variant": "1"
+                  }
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "minecraft-redux:prickly_pear",
+                  "Properties": {
+                    "age": "3",
+                    "facing": "west",
+                    "variant": "1"
+                  }
+                },
+                "weight": 1
               }
-            }
+            ]
           }
         }
       },

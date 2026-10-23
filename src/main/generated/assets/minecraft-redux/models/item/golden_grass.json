@@ -1,3 +1,6 @@
 {
-  "parent": "minecraft-redux:block/golden_grass"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft-redux:block/golden_grass"
+  }
 }

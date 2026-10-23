@@ -14,6 +14,8 @@ import net.minecraft.data.models.blockstates.PropertyDispatch;
 import net.minecraft.data.models.blockstates.Variant;
 import net.minecraft.data.models.blockstates.VariantProperties;
 import net.minecraft.data.models.model.ModelTemplates;
+import net.minecraft.data.models.model.ModelLocationUtils;
+import net.minecraft.data.models.model.TextureMapping;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CocoaBlock;
@@ -42,6 +44,7 @@ public class ReduxModelProvider extends FabricModelProvider {
         gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(ReduxBlocks.COCONUT_CROP).with(coconut));
         gen.skipAutoItemBlock(ReduxBlocks.COCONUT_CROP);
         gen.createCrossBlock(ReduxPlants.GOLDEN_GRASS, BlockModelGenerators.TintState.NOT_TINTED);
+        gen.skipAutoItemBlock(ReduxPlants.GOLDEN_GRASS);
         cactus(gen, ReduxPlants.PRICKLY_PEAR, "prickly_pear");
         var grapes = PropertyDispatch.property(CropBlock.AGE);
         for (int age = 0; age < 8; age++) grapes.select(age, variant("grapevine_age" + age));
@@ -53,13 +56,25 @@ public class ReduxModelProvider extends FabricModelProvider {
         gen.delegateItemModel(block, model(name));
     }
     private static void cactus(BlockModelGenerators gen, Block block, String name) {
-        var states = PropertyDispatch.properties(PricklyPearBlock.AGE, PricklyPearBlock.VARIANT);
-        for (int age = 0; age < 4; age++) for (int type = 0; type < 2; type++)
-            states.select(age, type, variant(name + "_" + type + "_age" + age));
+        var states = PropertyDispatch.properties(PricklyPearBlock.AGE, PricklyPearBlock.VARIANT, PricklyPearBlock.FACING);
+        for (int age = 0; age < 4; age++) for (int type = 0; type < 2; type++) {
+            for (Direction facing : Direction.Plane.HORIZONTAL) {
+                var rotation = switch (facing) {
+                    case EAST -> VariantProperties.Rotation.R90;
+                    case SOUTH -> VariantProperties.Rotation.R180;
+                    case WEST -> VariantProperties.Rotation.R270;
+                    default -> VariantProperties.Rotation.R0;
+                };
+                states.select(age, type, facing, variant(name + "_" + type + "_age" + age)
+                        .with(VariantProperties.Y_ROT, rotation));
+            }
+        }
         gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(block).with(states));
-        gen.delegateItemModel(block, model(name + "_0_age0"));
+        gen.delegateItemModel(block, MinecraftRedux.id("item/prickly_pear_inventory"));
     }
     @Override public void generateItemModels(ItemModelGenerators gen) {
         gen.generateFlatItem(ReduxBlocks.COCONUT_CROP.asItem(), ModelTemplates.FLAT_ITEM);
+        ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(ReduxPlants.GOLDEN_GRASS.asItem()),
+                TextureMapping.layer0(MinecraftRedux.id("block/golden_grass")), gen.output);
     }
 }
