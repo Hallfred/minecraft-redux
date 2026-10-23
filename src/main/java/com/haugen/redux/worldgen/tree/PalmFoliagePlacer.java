@@ -37,9 +37,9 @@ public final class PalmFoliagePlacer extends FoliagePlacer {
             if (random.nextFloat() > 0.45F) continue;
             BlockPos log = attachment.pos().below(1 + random.nextInt(2));
             BlockPos fruit = log.relative(direction);
-            if (level.isStateAtPosition(log, state -> state.is(com.haugen.redux.block.ReduxBlocks.PALM_LOG))
+            if (level.isStateAtPosition(log, state -> state.is(com.haugen.redux.registry.ReduxBlocks.PALM_LOG))
                     && level.isStateAtPosition(fruit, net.minecraft.world.level.block.state.BlockState::isAir)) {
-                setter.set(fruit, com.haugen.redux.block.ReduxBlocks.COCONUT_CROP.defaultBlockState()
+                setter.set(fruit, com.haugen.redux.registry.ReduxBlocks.COCONUT_CROP.defaultBlockState()
                         .setValue(net.minecraft.world.level.block.CocoaBlock.FACING, direction.getOpposite())
                         .setValue(net.minecraft.world.level.block.CocoaBlock.AGE, 2));
             }

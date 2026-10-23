@@ -1,6 +1,6 @@
 package com.haugen.redux.mixin;
 
-import com.haugen.redux.nautilus.ZombieNautilusSpawning;
+import com.haugen.redux.content.ocean.ZombieNautilusSpawning;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;

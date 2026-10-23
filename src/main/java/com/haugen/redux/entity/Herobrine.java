@@ -59,10 +59,11 @@ public final class Herobrine extends Mob {
         }
         face(player);
         // Other players cannot walk up to an apparition intended for somebody else either.
-        if (level.players().stream().anyMatch(other -> other.isAlive() && !other.isSpectator()
-                && distanceToSqr(other) < 24 * 24)) {
-            discard();
-            return;
+        for (Player other : level.players()) {
+            if (other.isAlive() && !other.isSpectator() && distanceToSqr(other) < 24 * 24) {
+                discard();
+                return;
+            }
         }
         boolean visible = player.hasLineOfSight(this);
         hiddenTicks = visible ? 0 : hiddenTicks + 1;

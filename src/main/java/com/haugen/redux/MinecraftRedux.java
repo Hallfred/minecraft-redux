@@ -1,15 +1,18 @@
 package com.haugen.redux;
 
-import com.haugen.redux.block.ReduxBlocks;
-import com.haugen.redux.entity.AlligatorSpawning;
-import com.haugen.redux.entity.HerobrineSightings;
-import com.haugen.redux.entity.OceanCreeperContent;
-import com.haugen.redux.entity.ReduxEntities;
-import com.haugen.redux.item.AlligatorItems;
-import com.haugen.redux.mobs.MobsContent;
-import com.haugen.redux.nautilus.NautilusContent;
-import com.haugen.redux.spear.SpearContent;
-import com.haugen.redux.plant.ReduxPlants;
+import com.haugen.redux.registry.ReduxBlocks;
+import com.haugen.redux.content.wood.WoodContent;
+import com.haugen.redux.content.stone.StoneContent;
+import com.haugen.redux.item.ReduxItemGroups;
+import com.haugen.redux.content.ocean.AlligatorSpawning;
+import com.haugen.redux.content.sightings.HerobrineSightings;
+import com.haugen.redux.content.ocean.OceanCreeperContent;
+import com.haugen.redux.registry.ReduxEntities;
+import com.haugen.redux.registry.AlligatorItems;
+import com.haugen.redux.content.mobs.MobsContent;
+import com.haugen.redux.content.ocean.NautilusContent;
+import com.haugen.redux.content.spear.SpearContent;
+import com.haugen.redux.content.plant.ReduxPlants;
 import com.haugen.redux.worldgen.ReduxWorldGeneration;
 import com.haugen.redux.worldgen.tree.ReduxTreePlacers;
 import net.fabricmc.api.ModInitializer;
@@ -34,6 +37,9 @@ public class MinecraftRedux implements ModInitializer {
 		AlligatorItems.register();
 		ReduxTreePlacers.register();
 		ReduxBlocks.register();
+		WoodContent.register();
+		StoneContent.register();
+		ReduxItemGroups.register();
 		ReduxPlants.register();
 		ReduxWorldGeneration.register();
 		SpearContent.register();

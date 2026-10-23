@@ -1,6 +1,6 @@
 package com.haugen.redux.mixin.purge;
 
-import com.haugen.redux.content.ReduxWorldgenRemovalPolicy;
+import com.haugen.redux.content.removal.ReduxWorldgenRemovalPolicy;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Climate;

@@ -1,7 +1,7 @@
 package com.haugen.redux.worldgen;
 
 import com.haugen.redux.MinecraftRedux;
-import com.haugen.redux.block.ReduxBlocks;
+import com.haugen.redux.registry.ReduxBlocks;
 import com.haugen.redux.worldgen.placement.NearSurfaceWaterFilter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -23,7 +23,7 @@ public final class ReduxPlacedFeatures {
     private ReduxPlacedFeatures() {}
 
     public static void bootstrap(BootstrapContext<PlacedFeature> context) {
-        com.haugen.redux.plant.ReduxPlantFeatures.bootstrapPlaced(context);
+        com.haugen.redux.worldgen.plant.ReduxPlantFeatures.bootstrapPlaced(context);
         var configured = context.lookup(Registries.CONFIGURED_FEATURE);
         context.register(PALM_NEAR_WATER, new PlacedFeature(
                 configured.getOrThrow(ReduxConfiguredFeatures.PALM),

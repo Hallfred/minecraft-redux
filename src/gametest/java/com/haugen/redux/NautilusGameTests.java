@@ -1,7 +1,10 @@
 package com.haugen.redux;
 
-import com.haugen.redux.entity.ReduxEntities;
-import com.haugen.redux.nautilus.*;
+import com.haugen.redux.content.ocean.NautilusContent;
+import com.haugen.redux.screen.NautilusInventoryMenu;
+
+import com.haugen.redux.registry.ReduxEntities;
+import com.haugen.redux.entity.nautilus.*;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;

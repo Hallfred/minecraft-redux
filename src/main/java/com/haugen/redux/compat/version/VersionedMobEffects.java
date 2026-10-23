@@ -1,0 +1,13 @@
+package com.haugen.redux.compat.version;
+
+import net.minecraft.core.Holder;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffects;
+
+public final class VersionedMobEffects
+{
+
+	public static final Holder<MobEffect> MOVEMENT_SPEED = MobEffects.MOVEMENT_SPEED;
+	public static final Holder<MobEffect> MOVEMENT_SLOWNESS = MobEffects.MOVEMENT_SLOWDOWN;
+
+}

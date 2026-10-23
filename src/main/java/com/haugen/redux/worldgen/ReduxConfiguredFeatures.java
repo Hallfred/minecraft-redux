@@ -1,7 +1,7 @@
 package com.haugen.redux.worldgen;
 
 import com.haugen.redux.MinecraftRedux;
-import com.haugen.redux.block.ReduxBlocks;
+import com.haugen.redux.registry.ReduxBlocks;
 import com.haugen.redux.worldgen.tree.PalmTrunkPlacer;
 import com.haugen.redux.worldgen.tree.PalmFoliagePlacer;
 import net.minecraft.core.Holder;
@@ -26,8 +26,8 @@ public final class ReduxConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> PALM_MESSY = key("palm_messy");
     public static final List<ResourceKey<ConfiguredFeature<?, ?>>> ALL = List.of(
             PALM_ORIGINAL, PALM_STRAIGHT, PALM_WROUGHT, PALM_MESSY, PALM,
-            com.haugen.redux.plant.ReduxPlantFeatures.GOLDEN,
-            com.haugen.redux.plant.ReduxPlantFeatures.PEAR);
+            com.haugen.redux.worldgen.plant.ReduxPlantFeatures.GOLDEN,
+            com.haugen.redux.worldgen.plant.ReduxPlantFeatures.PEAR);
     private ReduxConfiguredFeatures() {}
     private static ResourceKey<ConfiguredFeature<?, ?>> key(String name) {
         return ResourceKey.create(Registries.CONFIGURED_FEATURE, MinecraftRedux.id(name));
@@ -41,7 +41,7 @@ public final class ReduxConfiguredFeatures {
                         new TwoLayersFeatureSize(0, 0, 0)).ignoreVines().build()));
     }
     public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
-        com.haugen.redux.plant.ReduxPlantFeatures.bootstrapConfigured(context);
+        com.haugen.redux.worldgen.plant.ReduxPlantFeatures.bootstrapConfigured(context);
         tree(context, PALM_ORIGINAL, "original");
         tree(context, PALM_STRAIGHT, "straight");
         tree(context, PALM_WROUGHT, "wrought");

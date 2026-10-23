@@ -22,8 +22,11 @@ subproject or nested Friends & Foes JAR.
 | Location | Purpose |
 | --- | --- |
 | `src/main/java/com/haugen/redux/` | Common gameplay code, grouped by feature or Minecraft system. |
-| `src/main/java/com/haugen/redux/mobs/` | Integrated Friends & Foes gameplay, registries, networking, and platform services. |
-| `src/client/java/com/haugen/redux/client/` | Client rendering, models, particles, and client mixins. Integrated mob visuals live in `client/mobs/`. |
+| `src/main/java/com/haugen/redux/block/`, `item/`, `entity/` | Block/item behaviors and unified entity implementations, including integrated mobs. |
+| `src/main/java/com/haugen/redux/registry/` | Shared registries and block/item registration helpers. |
+| `src/main/java/com/haugen/redux/content/` | Wood/stone catalogs and themed ocean, plant, spear, mob-integration, sighting, and removal setup. |
+| `src/main/java/com/haugen/redux/compat/` | Integrated platform services and version adapters. |
+| `src/client/java/com/haugen/redux/client/` | Client rendering, entity models, screens, particles, and client mixins. |
 | `src/client/java/com/haugen/redux/datagen/` | Resource generation providers. |
 | `src/main/resources/` | Hand-authored assets, datapacks, common mixins, service descriptors, and the single mod manifest/access widener. |
 | `src/client/resources/` | Client mixin configurations. |
@@ -36,6 +39,9 @@ subproject or nested Friends & Foes JAR.
 Common source files must not depend on client classes. Shared animation state
 belongs with common entities; rendering and animation models belong in the client
 source set.
+
+See [the architecture and content guide](docs/ARCHITECTURE.md) for the package
+tree, one-line wood/stone declarations, generated assets, and initialization rules.
 
 The integrated content uses `minecraft-redux:*` IDs and the same resource
 namespace as the rest of Redux. Assets live in `assets/minecraft-redux/` and data
@@ -189,8 +195,8 @@ World generation additions affect newly generated chunks. Crop growth follows no
 
 ## Plant code and assets
 
-- `src/main/java/com/haugen/redux/plant/ReduxPlants.java`: block/item registration and creative tabs.
-- `src/main/java/com/haugen/redux/plant/ReduxPlantFeatures.java`: plant patches and biome placement.
+- `src/main/java/com/haugen/redux/content/plant/ReduxPlants.java`: block/item registration and creative tabs.
+- `src/main/java/com/haugen/redux/worldgen/plant/ReduxPlantFeatures.java`: plant patches and biome placement.
 - `src/main/java/com/haugen/redux/block/`: CoconutBlock, DryShrubBlock, GrapevineBlock, PricklyPearBlock.
 - `src/main/java/com/haugen/redux/worldgen/tree/PalmFoliagePlacer.java`: coconut clusters on generated palms.
 - `src/client/java/com/haugen/redux/client/MinecraftReduxClient.java`: cutout rendering and plant colors.

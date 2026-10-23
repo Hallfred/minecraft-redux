@@ -1,6 +1,6 @@
 package com.haugen.redux.client.mixin;
 
-import com.haugen.redux.spear.SpearItem;
+import com.haugen.redux.item.SpearItem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.player.AbstractClientPlayer;

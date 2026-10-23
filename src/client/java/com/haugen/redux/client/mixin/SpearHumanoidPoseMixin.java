@@ -1,6 +1,6 @@
 package com.haugen.redux.client.mixin;
 
-import com.haugen.redux.spear.SpearItem;
+import com.haugen.redux.item.SpearItem;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;

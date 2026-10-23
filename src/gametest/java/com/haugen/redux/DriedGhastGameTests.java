@@ -1,7 +1,7 @@
 package com.haugen.redux;
 
 import com.haugen.redux.block.DriedGhastBlock;
-import com.haugen.redux.block.ReduxBlocks;
+import com.haugen.redux.registry.ReduxBlocks;
 import com.haugen.redux.worldgen.DriedGhastGeneration;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.BlockPos;

@@ -1,6 +1,6 @@
 package com.haugen.redux;
 
-import com.haugen.redux.spear.*;
+import com.haugen.redux.content.spear.*;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;

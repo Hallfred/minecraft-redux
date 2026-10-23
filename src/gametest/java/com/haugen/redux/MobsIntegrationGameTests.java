@@ -1,10 +1,10 @@
 package com.haugen.redux;
 
-import com.haugen.redux.block.ReduxBlocks;
-import com.haugen.redux.mobs.FriendsAndFoes;
-import com.haugen.redux.mobs.entity.animation.animator.loader.json.AnimationLoader;
-import com.haugen.redux.mobs.init.FriendsAndFoesBlocks;
-import com.haugen.redux.mobs.entity.CopperGolemEntity;
+import com.haugen.redux.registry.ReduxBlocks;
+import com.haugen.redux.content.mobs.FriendsAndFoes;
+import com.haugen.redux.entity.animation.animator.loader.json.AnimationLoader;
+import com.haugen.redux.registry.FriendsAndFoesBlocks;
+import com.haugen.redux.entity.CopperGolemEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;

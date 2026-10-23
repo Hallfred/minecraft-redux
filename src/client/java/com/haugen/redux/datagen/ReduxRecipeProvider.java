@@ -1,7 +1,8 @@
 package com.haugen.redux.datagen;
 
 import com.haugen.redux.MinecraftRedux;
-import com.haugen.redux.block.ReduxBlocks;
+import com.haugen.redux.content.wood.WoodContent;
+import com.haugen.redux.content.stone.StoneContent;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.core.HolderLookup;
@@ -9,6 +10,9 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import net.minecraft.data.recipes.SingleItemRecipeBuilder;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -28,18 +32,22 @@ public class ReduxRecipeProvider extends FabricRecipeProvider {
 
     @Override
     public void buildRecipes(RecipeOutput output) {
-        ShapelessRecipeBuilder.shapeless(
-                        RecipeCategory.BUILDING_BLOCKS,
-                        ReduxBlocks.PALM_PLANKS,
-                        4
-                )
-                .requires(ReduxBlocks.PALM_LOG)
-                .group("planks")
-                .unlockedBy("has_palm_log", has(ReduxBlocks.PALM_LOG))
-                .save(output, MinecraftRedux.id("palm_planks"));
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, com.haugen.redux.plant.ReduxPlants.GRAPE_SEEDS)
-                .requires(com.haugen.redux.plant.ReduxPlants.GRAPES)
-                .unlockedBy("has_grapes", has(com.haugen.redux.plant.ReduxPlants.GRAPES))
+        for (var set : WoodContent.sets()) {
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, set.planks(), 4)
+                    .requires(set.log()).group("planks")
+                    .unlockedBy("has_" + set.name() + "_log", has(set.log()))
+                    .save(output, MinecraftRedux.id(set.name() + "_planks"));
+            generateRecipes(output, MaterialFamilies.wood(set), net.minecraft.world.flag.FeatureFlags.VANILLA_SET);
+        }
+        for (var set : StoneContent.sets()) {
+            generateRecipes(output, MaterialFamilies.stone(set), net.minecraft.world.flag.FeatureFlags.VANILLA_SET);
+            stonecutting(output, RecipeCategory.BUILDING_BLOCKS, set.stairs(), set.base(), 1);
+            stonecutting(output, RecipeCategory.BUILDING_BLOCKS, set.slab(), set.base(), 2);
+            stonecutting(output, RecipeCategory.DECORATIONS, set.wall(), set.base(), 1);
+        }
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, com.haugen.redux.content.plant.ReduxPlants.GRAPE_SEEDS)
+                .requires(com.haugen.redux.content.plant.ReduxPlants.GRAPES)
+                .unlockedBy("has_grapes", has(com.haugen.redux.content.plant.ReduxPlants.GRAPES))
                 .save(output, MinecraftRedux.id("grape_seeds"));
 
         hangingSign(output, Items.OAK_HANGING_SIGN, Blocks.OAK_LOG);
@@ -51,6 +59,12 @@ public class ReduxRecipeProvider extends FabricRecipeProvider {
         hangingSign(output, Items.CRIMSON_HANGING_SIGN, Blocks.CRIMSON_STEM);
         hangingSign(output, Items.WARPED_HANGING_SIGN, Blocks.WARPED_STEM);
         hangingSign(output, Items.BAMBOO_HANGING_SIGN, Blocks.BAMBOO_BLOCK);
+    }
+
+    private static void stonecutting(RecipeOutput output, RecipeCategory category, ItemLike result, Block base, int count) {
+        SingleItemRecipeBuilder.stonecutting(Ingredient.of(base), category, result, count)
+                .unlockedBy(getHasName(base), has(base))
+                .save(output, MinecraftRedux.id(getConversionRecipeName(result, base) + "_stonecutting"));
     }
 
     private static void hangingSign(RecipeOutput output, Item sign, Block log) {

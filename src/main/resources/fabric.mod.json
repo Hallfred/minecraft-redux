@@ -11,7 +11,7 @@
   "entrypoints": {
     "main": [
       "com.haugen.redux.MinecraftRedux",
-      "com.haugen.redux.content.ReduxContentPurge"
+      "com.haugen.redux.content.removal.ReduxContentPurge"
     ],
     "client": [
       "com.haugen.redux.client.MinecraftReduxClient"

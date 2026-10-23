@@ -12,7 +12,7 @@ public final class ReduxWorldGeneration {
     /** Call once from the common mod initializer, after block registration. */
     public static void register() {
         ReduxPlacementModifiers.register();
-        com.haugen.redux.plant.ReduxPlantFeatures.registerBiomes();
+        com.haugen.redux.worldgen.plant.ReduxPlantFeatures.registerBiomes();
         BiomeModifications.addFeature(
                 BiomeSelectors.includeByKey(Biomes.DESERT),
                 GenerationStep.Decoration.VEGETAL_DECORATION,

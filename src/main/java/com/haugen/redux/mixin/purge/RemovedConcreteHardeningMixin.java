@@ -1,6 +1,6 @@
 package com.haugen.redux.mixin.purge;
 
-import com.haugen.redux.content.ReduxContentRemovalPolicy;
+import com.haugen.redux.content.removal.ReduxContentRemovalPolicy;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ConcretePowderBlock;

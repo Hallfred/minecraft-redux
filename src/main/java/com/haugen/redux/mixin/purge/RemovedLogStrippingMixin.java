@@ -1,6 +1,6 @@
 package com.haugen.redux.mixin.purge;
 
-import com.haugen.redux.content.ReduxContentRemovalPolicy;
+import com.haugen.redux.content.removal.ReduxContentRemovalPolicy;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;

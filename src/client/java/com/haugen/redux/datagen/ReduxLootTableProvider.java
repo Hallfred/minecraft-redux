@@ -1,6 +1,8 @@
 package com.haugen.redux.datagen;
 
-import com.haugen.redux.block.ReduxBlocks;
+import com.haugen.redux.registry.ReduxBlocks;
+import com.haugen.redux.content.wood.WoodContent;
+import com.haugen.redux.content.stone.StoneContent;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
@@ -22,8 +24,23 @@ public class ReduxLootTableProvider extends FabricBlockLootTableProvider {
 
     @Override
     public void generate() {
-        dropSelf(ReduxBlocks.PALM_PLANKS);
-        dropSelf(ReduxBlocks.PALM_LOG);
+        for (var set : WoodContent.sets()) {
+            dropSelf(set.planks());
+            dropSelf(set.log());
+            set.shapes().forEach((shape, block) -> {
+                switch (shape) {
+                    case SLAB -> add(block, this::createSlabItemTable);
+                    case DOOR -> add(block, this::createDoorTable);
+                    default -> dropSelf(block);
+                }
+            });
+        }
+        for (var set : StoneContent.sets()) {
+            dropSelf(set.base());
+            dropSelf(set.stairs());
+            add(set.slab(), this::createSlabItemTable);
+            dropSelf(set.wall());
+        }
         dropSelf(ReduxBlocks.PALM_SAPLING);
 
         // Specialized leaves drop behavior:
@@ -55,12 +72,12 @@ public class ReduxLootTableProvider extends FabricBlockLootTableProvider {
                                 )
                 )
         );
-        dropSelf(com.haugen.redux.plant.ReduxPlants.PRICKLY_PEAR);
-        add(com.haugen.redux.plant.ReduxPlants.GOLDEN_GRASS, block -> createShearsOnlyDrop(block).withPool(
-                LootPool.lootPool().add(LootItem.lootTableItem(com.haugen.redux.plant.ReduxPlants.GRAPE_SEEDS))
+        dropSelf(com.haugen.redux.content.plant.ReduxPlants.PRICKLY_PEAR);
+        add(com.haugen.redux.content.plant.ReduxPlants.GOLDEN_GRASS, block -> createShearsOnlyDrop(block).withPool(
+                LootPool.lootPool().add(LootItem.lootTableItem(com.haugen.redux.content.plant.ReduxPlants.GRAPE_SEEDS))
                 .when(net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition.randomChance(0.125F))));
-        add(com.haugen.redux.plant.ReduxPlants.GRAPEVINE, block -> createCropDrops(block,
-                com.haugen.redux.plant.ReduxPlants.GRAPES, com.haugen.redux.plant.ReduxPlants.GRAPE_SEEDS,
+        add(com.haugen.redux.content.plant.ReduxPlants.GRAPEVINE, block -> createCropDrops(block,
+                com.haugen.redux.content.plant.ReduxPlants.GRAPES, com.haugen.redux.content.plant.ReduxPlants.GRAPE_SEEDS,
                 LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(
                 StatePropertiesPredicate.Builder.properties().hasProperty(net.minecraft.world.level.block.CropBlock.AGE, 7))));
     }

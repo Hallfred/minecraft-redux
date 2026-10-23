@@ -1,7 +1,7 @@
 // Adapted from VanillaBackport's NetherFossilPieceMixin. See THIRD_PARTY_NOTICES.md.
 package com.haugen.redux.worldgen;
 
-import com.haugen.redux.block.ReduxBlocks;
+import com.haugen.redux.registry.ReduxBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;

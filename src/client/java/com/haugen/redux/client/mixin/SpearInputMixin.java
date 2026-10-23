@@ -1,7 +1,7 @@
 package com.haugen.redux.client.mixin;
 
-import com.haugen.redux.spear.SpearItem;
-import com.haugen.redux.spear.SpearJabPayload;
+import com.haugen.redux.item.SpearItem;
+import com.haugen.redux.network.SpearJabPayload;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;

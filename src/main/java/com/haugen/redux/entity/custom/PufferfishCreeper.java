@@ -20,8 +20,8 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import com.haugen.redux.entity.base.CreeperType;
 import com.haugen.redux.entity.base.WaterCreeper;
-import com.haugen.redux.entity.goals.CreeperMeleeAttackGoal;
-import com.haugen.redux.entity.OceanCreeperContent;
+import com.haugen.redux.entity.ai.goal.creeper.CreeperMeleeAttackGoal;
+import com.haugen.redux.content.ocean.OceanCreeperContent;
 
 import java.util.List;
 

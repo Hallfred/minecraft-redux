@@ -1,6 +1,6 @@
 package com.haugen.redux.mixin.purge;
 
-import com.haugen.redux.content.ReduxWorldgenRemovalPolicy;
+import com.haugen.redux.content.removal.ReduxWorldgenRemovalPolicy;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;

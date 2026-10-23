@@ -1,6 +1,6 @@
 package com.haugen.redux.block;
 
-import com.haugen.redux.plant.ReduxPlants;
+import com.haugen.redux.content.plant.ReduxPlants;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

@@ -32,9 +32,12 @@ public final class NearSurfaceWaterFilter extends PlacementFilter {
     @Override
     protected boolean shouldPlace(PlacementContext context, RandomSource random, BlockPos pos) {
         var level = context.getLevel();
+        var water = new BlockPos.MutableBlockPos();
+        var aboveWater = new BlockPos.MutableBlockPos();
+        int radiusSquared = radius * radius;
         for (int dx = -radius; dx <= radius; dx++) {
             for (int dz = -radius; dz <= radius; dz++) {
-                if (dx * dx + dz * dz > radius * radius) continue;
+                if (dx * dx + dz * dz > radiusSquared) continue;
                 int x = pos.getX() + dx;
                 int z = pos.getZ() + dz;
                 // WORLD_SURFACE includes fluids: the block below this height must
@@ -42,10 +45,10 @@ public final class NearSurfaceWaterFilter extends PlacementFilter {
                 int waterY = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1;
                 int bankHeight = pos.getY() - waterY;
                 if (bankHeight < 1 || bankHeight > maxBankHeight) continue;
-                BlockPos water = new BlockPos(x, waterY, z);
+                water.set(x, waterY, z);
                 var fluid = level.getFluidState(water);
                 if (fluid.is(FluidTags.WATER) && fluid.isSource()
-                        && level.getBlockState(water.above()).isAir()) return true;
+                        && level.getBlockState(aboveWater.set(x, waterY + 1, z)).isAir()) return true;
             }
         }
         return false;

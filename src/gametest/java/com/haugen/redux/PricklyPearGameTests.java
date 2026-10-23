@@ -1,7 +1,7 @@
 package com.haugen.redux;
 
 import com.haugen.redux.block.PricklyPearBlock;
-import com.haugen.redux.plant.ReduxPlants;
+import com.haugen.redux.content.plant.ReduxPlants;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

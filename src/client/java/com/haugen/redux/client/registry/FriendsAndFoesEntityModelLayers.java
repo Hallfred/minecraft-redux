@@ -1,0 +1,55 @@
+package com.haugen.redux.client.registry;
+
+import com.haugen.redux.content.mobs.FriendsAndFoes;
+import com.haugen.redux.client.entity.model.*;
+import com.haugen.redux.client.event.RegisterEntityLayersEvent;
+import net.minecraft.client.model.CowModel;
+import net.minecraft.client.model.IllagerModel;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.geom.ModelLayers;
+
+/**
+ * @see ModelLayers
+ */
+public final class FriendsAndFoesEntityModelLayers
+{
+
+	public static final ModelLayerLocation BARNACLE_LAYER = new ModelLayerLocation(FriendsAndFoes.makeID("barnacle"), "main");
+	public static final ModelLayerLocation PENGUIN_LAYER = new ModelLayerLocation(FriendsAndFoes.makeID("penguin"), "main");
+	public static final ModelLayerLocation COPPER_GOLEM_LAYER = new ModelLayerLocation(FriendsAndFoes.makeID("copper_golem"), "main");
+
+	public static final ModelLayerLocation CRAB_LAYER = new ModelLayerLocation(FriendsAndFoes.makeID("crab"), "main");
+	public static final ModelLayerLocation GLARE_LAYER = new ModelLayerLocation(FriendsAndFoes.makeID("glare"), "main");
+	public static final ModelLayerLocation ICEOLOGER_LAYER = new ModelLayerLocation(FriendsAndFoes.makeID("iceologer"), "main");
+	public static final ModelLayerLocation ICEOLOGER_ICE_CHUNK_LAYER = new ModelLayerLocation(FriendsAndFoes.makeID("iceologer_ice_chunk"), "main");
+	public static final ModelLayerLocation ILLUSIONER_LAYER = new ModelLayerLocation(FriendsAndFoes.makeID("illusioner"), "main");
+	public static final ModelLayerLocation MAULER_LAYER = new ModelLayerLocation(FriendsAndFoes.makeID("mauler"), "main");
+	public static final ModelLayerLocation MOOBLOOM_LAYER = new ModelLayerLocation(FriendsAndFoes.makeID("moobloom"), "main");
+	public static final ModelLayerLocation RASCAL_LAYER = new ModelLayerLocation(FriendsAndFoes.makeID("rascal"), "main");
+	public static final ModelLayerLocation TUFF_GOLEM_LAYER = new ModelLayerLocation(FriendsAndFoes.makeID("tuff_golem"), "main");
+	public static final ModelLayerLocation WILDFIRE_CROWN_LAYER = new ModelLayerLocation(FriendsAndFoes.makeID("wildfire_crown"), "main");
+
+	public static void registerEntityLayers(RegisterEntityLayersEvent event) {
+		event.register(BARNACLE_LAYER, BarnacleEntityModel::getTexturedModelData);
+		event.register(PENGUIN_LAYER, PenguinEntityModel::getTexturedModelData);
+
+		event.register(COPPER_GOLEM_LAYER, CopperGolemEntityModel::getTexturedModelData);
+
+		event.register(CRAB_LAYER, CrabEntityModel::getTexturedModelData);
+
+		event.register(GLARE_LAYER, GlareEntityModel::getTexturedModelData);
+
+		event.register(ICEOLOGER_LAYER, IllagerModel::createBodyLayer);
+		event.register(ICEOLOGER_ICE_CHUNK_LAYER, IceologerIceChunkModel::getTexturedModelData);
+		event.register(ILLUSIONER_LAYER, IllagerModel::createBodyLayer);
+		event.register(MAULER_LAYER, MaulerEntityModel::getTexturedModelData);
+		event.register(MOOBLOOM_LAYER, CowModel::createBodyLayer);
+		event.register(RASCAL_LAYER, RascalEntityModel::getTexturedModelData);
+		event.register(TUFF_GOLEM_LAYER, TuffGolemEntityModel::getTexturedModelData);
+		event.register(WILDFIRE_CROWN_LAYER, WildfireEntityModel::getTexturedModelData);
+
+	}
+
+	private FriendsAndFoesEntityModelLayers() {
+	}
+}

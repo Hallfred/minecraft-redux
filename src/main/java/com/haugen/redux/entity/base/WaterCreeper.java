@@ -17,7 +17,7 @@ import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.AnimationProcessor;
 import software.bernie.geckolib.animation.AnimationState;
 import software.bernie.geckolib.animation.PlayState;
-import com.haugen.redux.entity.goals.WaterCreeperMoveControl;
+import com.haugen.redux.entity.ai.goal.creeper.WaterCreeperMoveControl;
 import com.haugen.redux.constants.CreeperAnimationConstants;
 
 public class WaterCreeper extends BaseCreeper {

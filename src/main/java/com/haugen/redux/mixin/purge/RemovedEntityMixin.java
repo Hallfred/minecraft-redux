@@ -1,6 +1,6 @@
 package com.haugen.redux.mixin.purge;
 
-import com.haugen.redux.content.ReduxContentRemovalPolicy;
+import com.haugen.redux.content.removal.ReduxContentRemovalPolicy;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.entity.EntityAccess;
 import net.minecraft.world.level.entity.PersistentEntitySectionManager;

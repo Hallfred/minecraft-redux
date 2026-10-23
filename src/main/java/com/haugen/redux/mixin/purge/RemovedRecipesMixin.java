@@ -1,7 +1,7 @@
 package com.haugen.redux.mixin.purge;
 
 import com.google.gson.JsonElement;
-import com.haugen.redux.content.ReduxContentRemovalPolicy;
+import com.haugen.redux.content.removal.ReduxContentRemovalPolicy;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.profiling.ProfilerFiller;

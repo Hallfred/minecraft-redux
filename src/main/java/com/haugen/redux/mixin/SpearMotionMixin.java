@@ -1,6 +1,6 @@
 package com.haugen.redux.mixin;
 
-import com.haugen.redux.spear.SpearMotion;
+import com.haugen.redux.content.spear.SpearMotion;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;

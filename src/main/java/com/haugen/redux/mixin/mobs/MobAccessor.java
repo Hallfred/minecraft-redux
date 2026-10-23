@@ -1,0 +1,16 @@
+package com.haugen.redux.mixin.mobs;
+
+import org.spongepowered.asm.mixin.Mixin;
+import net.minecraft.world.entity.Mob;
+
+import net.minecraft.world.entity.EquipmentSlot;
+import org.spongepowered.asm.mixin.gen.Invoker;
+
+@Mixin(Mob.class)
+public interface MobAccessor
+{
+
+	@Invoker("getEquipmentDropChance")
+	float friendsandfoes$getEquipmentDropChance(EquipmentSlot slot);
+
+}

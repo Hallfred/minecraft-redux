@@ -1,7 +1,7 @@
 package com.haugen.redux.client.mixin;
 
-import com.haugen.redux.client.spear.SpearRendering;
-import com.haugen.redux.spear.SpearItem;
+import com.haugen.redux.client.content.spear.SpearRendering;
+import com.haugen.redux.item.SpearItem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.ItemRenderer;

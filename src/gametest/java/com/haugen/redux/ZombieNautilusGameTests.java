@@ -1,9 +1,9 @@
 package com.haugen.redux;
 
-import com.haugen.redux.entity.ReduxEntities;
-import com.haugen.redux.nautilus.NautilusContent;
-import com.haugen.redux.nautilus.ZombieNautilus;
-import com.haugen.redux.nautilus.ZombieNautilusSpawning;
+import com.haugen.redux.registry.ReduxEntities;
+import com.haugen.redux.content.ocean.NautilusContent;
+import com.haugen.redux.entity.nautilus.ZombieNautilus;
+import com.haugen.redux.content.ocean.ZombieNautilusSpawning;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;

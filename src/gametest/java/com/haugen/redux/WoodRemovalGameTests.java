@@ -1,7 +1,7 @@
 package com.haugen.redux;
 
-import com.haugen.redux.content.ReduxContentRemovalPolicy;
-import com.haugen.redux.content.ReduxWorldgenRemovalPolicy;
+import com.haugen.redux.content.removal.ReduxContentRemovalPolicy;
+import com.haugen.redux.content.removal.ReduxWorldgenRemovalPolicy;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

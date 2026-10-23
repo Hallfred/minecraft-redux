@@ -1,6 +1,8 @@
 package com.haugen.redux.datagen;
 
-import com.haugen.redux.block.ReduxBlocks;
+import com.haugen.redux.registry.ReduxBlocks;
+import com.haugen.redux.content.wood.WoodContent;
+import com.haugen.redux.content.stone.StoneContent;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;
@@ -91,14 +93,23 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("subtitles.minecraft-redux.entity.ocean_creeper.inflate", "Ocean Creeper inflates");
         translationBuilder.add("subtitles.minecraft-redux.entity.ocean_creeper.deflate", "Ocean Creeper deflates");
         translationBuilder.add(ReduxBlocks.COCONUT_CROP, "Coconut");
-        translationBuilder.add(com.haugen.redux.plant.ReduxPlants.GOLDEN_GRASS, "Golden Grass");
-        translationBuilder.add(com.haugen.redux.plant.ReduxPlants.PRICKLY_PEAR, "Prickly Pear Cactus");
-        translationBuilder.add(com.haugen.redux.plant.ReduxPlants.GRAPEVINE, "Grapevine");
-        translationBuilder.add(com.haugen.redux.plant.ReduxPlants.GRAPES, "Grapes");
-        translationBuilder.add(com.haugen.redux.plant.ReduxPlants.GRAPE_SEEDS, "Grape Seeds");
-        translationBuilder.add(com.haugen.redux.plant.ReduxPlants.PRICKLY_PEAR_FRUIT, "Prickly Pear");
-        translationBuilder.add(ReduxBlocks.PALM_PLANKS, "Palm Planks");
-        translationBuilder.add(ReduxBlocks.PALM_LOG, "Palm Log");
+        translationBuilder.add(com.haugen.redux.content.plant.ReduxPlants.GOLDEN_GRASS, "Golden Grass");
+        translationBuilder.add(com.haugen.redux.content.plant.ReduxPlants.PRICKLY_PEAR, "Prickly Pear Cactus");
+        translationBuilder.add(com.haugen.redux.content.plant.ReduxPlants.GRAPEVINE, "Grapevine");
+        translationBuilder.add(com.haugen.redux.content.plant.ReduxPlants.GRAPES, "Grapes");
+        translationBuilder.add(com.haugen.redux.content.plant.ReduxPlants.GRAPE_SEEDS, "Grape Seeds");
+        translationBuilder.add(com.haugen.redux.content.plant.ReduxPlants.PRICKLY_PEAR_FRUIT, "Prickly Pear");
+        for (var set : WoodContent.sets()) {
+            translationBuilder.add(set.planks(), set.displayName() + " Planks");
+            translationBuilder.add(set.log(), set.displayName() + " Log");
+            set.shapes().forEach((shape, block) -> translationBuilder.add(block, set.displayName() + " " + shape.displayName));
+        }
+        for (var set : StoneContent.sets()) {
+            translationBuilder.add(set.base(), set.displayName());
+            translationBuilder.add(set.stairs(), set.displayName() + " Stairs");
+            translationBuilder.add(set.slab(), set.displayName() + " Slab");
+            translationBuilder.add(set.wall(), set.displayName() + " Wall");
+        }
         translationBuilder.add(ReduxBlocks.PALM_LEAVES, "Palm Leaves");
         translationBuilder.add(ReduxBlocks.PALM_SAPLING, "Palm Sapling");
     }

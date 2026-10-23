@@ -1,9 +1,11 @@
 package com.haugen.redux.datagen;
 
 import com.haugen.redux.MinecraftRedux;
-import com.haugen.redux.block.ReduxBlocks;
+import com.haugen.redux.content.wood.WoodContent;
+import com.haugen.redux.content.stone.StoneContent;
+import com.haugen.redux.registry.ReduxBlocks;
 import com.haugen.redux.block.PricklyPearBlock;
-import com.haugen.redux.plant.ReduxPlants;
+import com.haugen.redux.content.plant.ReduxPlants;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.core.Direction;
@@ -26,8 +28,11 @@ public class ReduxModelProvider extends FabricModelProvider {
     private static ResourceLocation model(String name) { return MinecraftRedux.id("block/" + name); }
     private static Variant variant(String name) { return Variant.variant().with(VariantProperties.MODEL, model(name)); }
     @Override public void generateBlockStateModels(BlockModelGenerators gen) {
-        gen.woodProvider(ReduxBlocks.PALM_LOG).log(ReduxBlocks.PALM_LOG);
-        gen.createTrivialCube(ReduxBlocks.PALM_PLANKS);
+        for (var set : WoodContent.sets()) {
+            gen.woodProvider(set.log()).log(set.log());
+            gen.family(set.planks()).generateFor(MaterialFamilies.wood(set));
+        }
+        for (var set : StoneContent.sets()) gen.family(set.base()).generateFor(MaterialFamilies.stone(set));
         gen.createTrivialCube(ReduxBlocks.PALM_LEAVES);
         gen.createCrossBlock(ReduxBlocks.PALM_SAPLING, BlockModelGenerators.TintState.NOT_TINTED);
         var coconut = PropertyDispatch.properties(CocoaBlock.FACING, CocoaBlock.AGE);

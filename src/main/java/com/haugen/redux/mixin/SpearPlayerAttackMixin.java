@@ -1,7 +1,7 @@
 package com.haugen.redux.mixin;
 
-import com.haugen.redux.spear.SpearCombat;
-import com.haugen.redux.spear.SpearItem;
+import com.haugen.redux.content.spear.SpearCombat;
+import com.haugen.redux.item.SpearItem;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;

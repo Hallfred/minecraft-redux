@@ -1,17 +1,19 @@
 package com.haugen.redux.client;
 
 import com.haugen.redux.MinecraftRedux;
-import com.haugen.redux.client.mobs.MobsRendering;
-import com.haugen.redux.block.ReduxBlocks;
+import com.haugen.redux.content.wood.WoodContent;
+import com.haugen.redux.content.wood.WoodSet;
+import com.haugen.redux.client.content.mobs.MobsRendering;
+import com.haugen.redux.registry.ReduxBlocks;
 import com.haugen.redux.client.entity.base.BaseCreeperRenderer;
-import com.haugen.redux.client.nautilus.NautilusRendering;
-import com.haugen.redux.client.spear.SpearRendering;
+import com.haugen.redux.client.entity.nautilus.NautilusRendering;
+import com.haugen.redux.client.content.spear.SpearRendering;
 import com.haugen.redux.entity.AlligatorEntity;
 import com.haugen.redux.entity.EndEnderman;
-import com.haugen.redux.entity.ReduxEntities;
-import com.haugen.redux.client.mob.ReduxSquidRenderer;
-import com.haugen.redux.client.mob.HerobrineRenderer;
-import com.haugen.redux.plant.ReduxPlants;
+import com.haugen.redux.registry.ReduxEntities;
+import com.haugen.redux.client.entity.renderer.ReduxSquidRenderer;
+import com.haugen.redux.client.entity.renderer.HerobrineRenderer;
+import com.haugen.redux.content.plant.ReduxPlants;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
@@ -27,6 +29,13 @@ public class MinecraftReduxClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ReduxEntities.HEROBRINE, HerobrineRenderer::new);
         BlockRenderLayerMap.INSTANCE.putBlock(ReduxBlocks.PALM_LEAVES, RenderType.cutoutMipped());
         BlockRenderLayerMap.INSTANCE.putBlock(ReduxBlocks.PALM_SAPLING, RenderType.cutout());
+        for (var set : WoodContent.sets()) {
+            set.shapes().forEach((shape, block) -> {
+                if (shape == WoodSet.Shape.DOOR || shape == WoodSet.Shape.TRAPDOOR) {
+                    BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout());
+                }
+            });
+        }
         ReduxSquidRenderer.register();
         for (var block : java.util.List.of(ReduxBlocks.COCONUT_CROP,
                 ReduxPlants.GOLDEN_GRASS,

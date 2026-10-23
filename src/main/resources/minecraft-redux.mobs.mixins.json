@@ -1,6 +1,6 @@
 {
   "required": true,
-  "package": "com.haugen.redux.mobs.mixin",
+  "package": "com.haugen.redux.mixin.mobs",
   "compatibilityLevel": "JAVA_21",
   "minVersion": "0.8",
   "mixinextras": {
