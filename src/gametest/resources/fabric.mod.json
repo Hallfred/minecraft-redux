@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "minecraft-redux-test",
+  "version": "1.0.0",
+  "name": "Minecraft Redux Game Tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": ["com.haugen.redux.test.GrapevineGameTests"]
+  },
+  "depends": {
+    "minecraft-redux": "*",
+    "fabric-gametest-api-v1": "*"
+  }
+}

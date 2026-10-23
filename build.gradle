@@ -29,6 +29,11 @@ fabricApi {
 		client = true
 		modId = "minecraft-redux"
 	}
+	configureTests {
+		createSourceSet = true
+		modId = "minecraft-redux-test"
+		enableClientGameTests = false
+	}
 }
 
 dependencies {

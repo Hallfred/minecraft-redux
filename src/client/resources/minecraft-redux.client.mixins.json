@@ -3,7 +3,8 @@
 	"package": "com.haugen.redux.client.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"client": [
-		"ExampleClientMixin"
+		"ExampleClientMixin",
+		"GoatRendererMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

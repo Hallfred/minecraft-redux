@@ -1,6 +1,8 @@
 package com.haugen.redux;
 
 import net.fabricmc.api.ModInitializer;
+import com.haugen.redux.block.ReduxBlocks;
+import com.haugen.redux.worldgen.ReduxFeatures;
 
 import net.minecraft.resources.ResourceLocation;
 
@@ -17,11 +19,8 @@ public class MinecraftRedux implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		// This code runs as soon as Minecraft is in a mod-load-ready state.
-		// However, some things (like resources) may still be uninitialized.
-		// Proceed with mild caution.
-
-		LOGGER.info("Hello Fabric world!");
+		ReduxBlocks.initialize();
+		ReduxFeatures.initialize();
 	}
 
 	public static ResourceLocation id(String path) {
