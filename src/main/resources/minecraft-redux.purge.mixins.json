@@ -13,6 +13,7 @@
                    "RemovedBiomesMixin",
                    "RemovedTradesMixin",
                    "RemovedWorldgenBlocksMixin",
-                   "RemovedLogStrippingMixin"
+                   "RemovedLogStrippingMixin",
+                   "RemovedConcreteHardeningMixin"
                ]
 }

@@ -68,6 +68,11 @@ Generated variants become ordinary logs/stems with their axis preserved;
 removed acacia/jungle variants become oak logs. Hanging signs use ordinary
 logs/stems or bamboo blocks in their recipes.
 
+Concrete and concrete powder are removed in all 16 colors, including powder
+recipes and block drops. Existing powder cannot harden into concrete. Structure
+processors retain their concrete marker definitions; any concrete/powder left
+after processing becomes stone/sand during world generation.
+
 ## Adding content and preparing merges
 
 `MinecraftRedux.onInitialize()` lists common initialization in dependency order.
