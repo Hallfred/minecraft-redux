@@ -8,9 +8,11 @@
     "mixins":  [
                    "RemovedEntityMixin",
                    "RemovedRecipesMixin",
+                   "RemovedRecipeInputsMixin",
                    "RemovedLootItemsMixin",
                    "RemovedBiomesMixin",
                    "RemovedTradesMixin",
-                   "RemovedWorldgenBlocksMixin"
+                   "RemovedWorldgenBlocksMixin",
+                   "RemovedLogStrippingMixin"
                ]
 }

@@ -62,6 +62,12 @@ disabled. In newly generated chunks, their ore deposits leave ordinary stone
 in place. Generated structures use stone blocks, stairs, and slabs instead;
 walls use cobblestone walls. Existing chunks are not rewritten.
 
+All stripped logs/stems, all-bark wood/hyphae, stripped wood/hyphae, and stripped
+bamboo blocks are removed. Axes no longer strip logs, stems, or bamboo blocks.
+Generated variants become ordinary logs/stems with their axis preserved;
+removed acacia/jungle variants become oak logs. Hanging signs use ordinary
+logs/stems or bamboo blocks in their recipes.
+
 ## Adding content and preparing merges
 
 `MinecraftRedux.onInitialize()` lists common initialization in dependency order.
