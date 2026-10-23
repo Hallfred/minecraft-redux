@@ -16,6 +16,7 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
     @Override
     public void generateTranslations(HolderLookup.Provider registryLookup, TranslationBuilder translationBuilder) {
         ReduxMobTranslations.addTranslations(translationBuilder);
+        translationBuilder.add("entity.minecraft-redux.herobrine", "Herobrine");
         translationBuilder.add("entity.minecraft-redux.alligator", "Alligator");
         translationBuilder.add("item.minecraft-redux.alligator_spawn_egg", "Alligator Spawn Egg");
         translationBuilder.add("effect.minecraft-redux.breath_of_the_nautilus", "Breath of the Nautilus");

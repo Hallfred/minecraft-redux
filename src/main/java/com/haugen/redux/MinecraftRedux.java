@@ -2,6 +2,7 @@ package com.haugen.redux;
 
 import com.haugen.redux.block.ReduxBlocks;
 import com.haugen.redux.entity.AlligatorSpawning;
+import com.haugen.redux.entity.HerobrineSightings;
 import com.haugen.redux.entity.OceanCreeperContent;
 import com.haugen.redux.entity.ReduxEntities;
 import com.haugen.redux.item.AlligatorItems;
@@ -26,6 +27,7 @@ public class MinecraftRedux implements ModInitializer {
 		MobsContent.register();
 		// Entity types and attributes must exist before feature content uses them.
 		ReduxEntities.register();
+		HerobrineSightings.register();
 		NautilusContent.register();
 		OceanCreeperContent.register();
 		AlligatorSpawning.registerBiomeSpawns();

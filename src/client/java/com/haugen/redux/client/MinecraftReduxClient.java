@@ -10,6 +10,7 @@ import com.haugen.redux.entity.AlligatorEntity;
 import com.haugen.redux.entity.EndEnderman;
 import com.haugen.redux.entity.ReduxEntities;
 import com.haugen.redux.client.mob.ReduxSquidRenderer;
+import com.haugen.redux.client.mob.HerobrineRenderer;
 import com.haugen.redux.plant.ReduxPlants;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 import net.fabricmc.api.ClientModInitializer;
@@ -23,6 +24,7 @@ public class MinecraftReduxClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		MobsRendering.register();
+		EntityRendererRegistry.register(ReduxEntities.HEROBRINE, HerobrineRenderer::new);
         BlockRenderLayerMap.INSTANCE.putBlock(ReduxBlocks.PALM_LEAVES, RenderType.cutoutMipped());
         BlockRenderLayerMap.INSTANCE.putBlock(ReduxBlocks.PALM_SAPLING, RenderType.cutout());
         ReduxSquidRenderer.register();

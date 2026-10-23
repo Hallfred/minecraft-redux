@@ -19,6 +19,10 @@ import net.minecraft.world.level.levelgen.Heightmap;
 
 /** Shared entity types and default attributes. Feature content is initialized by MinecraftRedux. */
 public final class ReduxEntities {
+    public static final EntityType<Herobrine> HEROBRINE = register("herobrine",
+            EntityType.Builder.of(Herobrine::new, MobCategory.MISC)
+                    .sized(0.6F, 1.8F).eyeHeight(1.62F).clientTrackingRange(8)
+                    .fireImmune().noSave());
     public static final EntityType<ZombieNautilus> ZOMBIE_NAUTILUS = register("zombie_nautilus",
             EntityType.Builder.of(ZombieNautilus::new, MobCategory.MONSTER)
                     .sized(0.875F, 0.95F).passengerAttachments(1.1375F).eyeHeight(0.2751F).clientTrackingRange(10));
@@ -52,6 +56,7 @@ public final class ReduxEntities {
     }
 
     public static void register() {
+        FabricDefaultAttributeRegistry.register(HEROBRINE, Herobrine.createAttributes());
         FabricDefaultAttributeRegistry.register(ZOMBIE_NAUTILUS, ZombieNautilus.createAttributes());
         FabricDefaultAttributeRegistry.register(NAUTILUS, AbstractNautilus.createAttributes());
         FabricDefaultAttributeRegistry.register(ALLIGATOR, AlligatorEntity.createAttributes());

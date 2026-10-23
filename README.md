@@ -6,6 +6,15 @@ For setup instructions, please see the [Fabric Documentation page](https://docs.
 
 ## Project structure
 
+Herobrine very rarely appears in the Overworld, silently watching from 48–72 blocks
+away. Each survival/adventure player has a saved 4–8 hour cooldown of active
+Overworld play before a sighting is attempted. Sightings need visible, unobstructed
+surface ground in loaded chunks and start in the player's peripheral view. He
+vanishes after two seconds of direct attention, one second hidden from view,
+any player approaching within 24 blocks, or twelve seconds total. There are no
+sounds, attacks, drops, terrain changes, or spawn eggs. For a manual preview,
+use `/summon minecraft-redux:herobrine ~ ~ ~48` in an open area and face him.
+
 Minecraft Redux is a single Fabric mod and Gradle project. Friends & Foes content
 is compiled and packaged directly into Redux; there is no separate `mobs`
 subproject or nested Friends & Foes JAR.
