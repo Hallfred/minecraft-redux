@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft-redux:olive_log",
+    "minecraft-redux:olive_wood",
+    "minecraft-redux:stripped_olive_log",
+    "minecraft-redux:stripped_olive_wood"
+  ]
+}

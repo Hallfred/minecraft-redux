@@ -20,6 +20,8 @@ public class MinecraftRedux implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ReduxBlocks.initialize();
+		com.haugen.redux.registry.ReduxWorldGen.bootstrap();
+		ReduxCommonContent.bootstrap();
 		ReduxFeatures.initialize();
 	}
 

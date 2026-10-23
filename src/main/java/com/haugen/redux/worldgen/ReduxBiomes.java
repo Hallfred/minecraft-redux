@@ -1,18 +1,12 @@
 package com.haugen.redux.worldgen;
 
-import com.haugen.redux.MinecraftRedux;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 
+/** Compatibility aliases; new biome keys belong in registry.ReduxBiomes. */
+@Deprecated
 public final class ReduxBiomes {
-	public static final ResourceKey<Biome> GRAPEVINE_FIELDS = key("grapevine_fields");
-	public static final ResourceKey<Biome> GRAPEVINE_SHRUBLANDS = key("grapevine_shrublands");
-
-	private ReduxBiomes() {
-	}
-
-	private static ResourceKey<Biome> key(String name) {
-		return ResourceKey.create(Registries.BIOME, MinecraftRedux.id(name));
-	}
+    public static final ResourceKey<Biome> GRAPEVINE_FIELDS = com.haugen.redux.registry.ReduxBiomes.GRAPEVINE_FIELDS;
+    public static final ResourceKey<Biome> GRAPEVINE_SHRUBLANDS = com.haugen.redux.registry.ReduxBiomes.GRAPEVINE_SHRUBLANDS;
+    private ReduxBiomes() {}
 }

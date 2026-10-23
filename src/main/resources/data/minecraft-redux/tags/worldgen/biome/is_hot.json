@@ -1,0 +1,15 @@
+{
+    "replace":  false,
+    "values":  [
+                   "#minecraft-redux:is_desert",
+                   "#minecraft-redux:is_tropical_woods",
+                   {
+                       "id":  "minecraft-redux:wooded_drylands",
+                       "required":  false
+                   },
+                   {
+                       "id":  "minecraft-redux:arid_savanna",
+                       "required":  false
+                   }
+               ]
+}

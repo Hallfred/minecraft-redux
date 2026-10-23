@@ -1,6 +1,7 @@
 package com.haugen.redux.worldgen;
 
 import com.haugen.redux.MinecraftRedux;
+import com.haugen.redux.registry.ReduxBiomes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -24,7 +25,7 @@ public final class OliveGroveFeature extends Feature<NoneFeatureConfiguration> {
 		var random = context.random();
 		var tree = level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE)
 				.getHolderOrThrow(ResourceKey.create(Registries.CONFIGURED_FEATURE,
-						MinecraftRedux.id("olive_tree_placeholder")));
+						MinecraftRedux.id("olive_tree")));
 		int startX = context.origin().getX() & ~15;
 		int startZ = context.origin().getZ() & ~15;
 		int target = 2 + random.nextInt(3);

@@ -1,6 +1,7 @@
 package com.haugen.redux.worldgen;
 
 import com.haugen.redux.block.ReduxBlocks;
+import com.haugen.redux.registry.ReduxBiomes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -44,9 +45,18 @@ public final class GrapevineVegetationFeature extends Feature<NoneFeatureConfigu
 			if (!belongsToBiome(level, pos) || !isSoil(level.getBlockState(pos.below())) || !level.isEmptyBlock(pos)) continue;
 			boolean waterside = hasSurfaceWater(level, pos);
 			if (!(waterside && random.nextBoolean()) && !(shrublands && random.nextInt(40) == 0)) continue;
-			String tree = shrublands ? "pine" : (random.nextInt(4) == 0 ? "birch" : "oak");
+			String tree = shrublands ? switch (random.nextInt(4)) {
+				case 0 -> "minecraft-redux:olive_tree";
+				case 1, 2 -> "minecraft-redux:cypress_tree";
+				default -> "minecraft:pine";
+			} : switch (random.nextInt(6)) {
+				case 0 -> "minecraft-redux:olive_tree";
+				case 1 -> "minecraft-redux:cypress_tree";
+				case 2 -> "minecraft:birch";
+				default -> "minecraft:oak";
+			};
 			var configured = level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE)
-					.get(ResourceLocation.withDefaultNamespace(tree));
+					.get(ResourceLocation.parse(tree));
 			if (configured != null) placed |= configured.place(level, context.chunkGenerator(), random, pos);
 		}
 
@@ -61,14 +71,19 @@ public final class GrapevineVegetationFeature extends Feature<NoneFeatureConfigu
 		for (int x = startX; x < startX + 16; x++) {
 			for (int z = startZ; z < startZ + 16; z++) {
 				BlockPos pos = surface(level, x, z);
-				if (!belongsToBiome(level, pos) || !level.isEmptyBlock(pos) || !isSoil(level.getBlockState(pos.below()))) continue;
+				if (!belongsToBiome(level, pos) || !level.isEmptyBlock(pos)) continue;
+				if (!isSoil(level.getBlockState(pos.below()))) continue;
 				double cover = shrubCover(noise, x, z);
-				// Substitute lavender for some ground cover instead of increasing overall density.
-				if (random.nextInt(cover > 0 ? 90 : 160) == 0
-						&& ReduxBlocks.LAVENDER_BUSH.defaultBlockState().canSurvive(level, pos)) {
-					level.setBlock(pos, ReduxBlocks.LAVENDER_BUSH.defaultBlockState(), 2);
-					placed = true;
-					continue;
+				// Share the existing sparse flower slots among the new plants.
+				if (random.nextInt(cover > 0 ? 90 : 160) == 0) {
+					var plant = random.nextInt(3) == 0 ? ReduxBlocks.SAGE_SUCCULENT.get() : ReduxBlocks.LAVENDER.get();
+					if (plant.defaultBlockState().canSurvive(level, pos)
+							&& (!(plant instanceof DoublePlantBlock) || level.isEmptyBlock(pos.above()))) {
+						if (plant instanceof DoublePlantBlock) DoublePlantBlock.placeAt(level, plant.defaultBlockState(), pos, 2);
+						else level.setBlock(pos, plant.defaultBlockState(), 2);
+						placed = true;
+						continue;
+					}
 				}
 				if (cover > (shrublands ? 0.03 : -0.08)) {
 					if (random.nextInt(shrublands ? 18 : 10) == 0) {

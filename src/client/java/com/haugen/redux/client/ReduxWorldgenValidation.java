@@ -48,12 +48,14 @@ final class ReduxWorldgenValidation {
 	}
 
 	static void verify(Path generated) {
+		ReduxContentValidation.verifyAssets(generated);
 		var info = new PackLocationInfo("redux-validation", Component.literal("Redux validation"), PackSource.BUILT_IN, Optional.empty());
 		try (var resources = new MultiPackResourceManager(PackType.SERVER_DATA, List.of(
-				ServerPacksSource.createVanillaPackSource(), new PathPackResources(info, generated)))) {
+				ServerPacksSource.createVanillaPackSource(), new PathPackResources(info, generated.resolveSibling("resources")), new PathPackResources(info, generated)))) {
 			var registries = RegistryDataLoader.load(resources,
 					RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY), RegistryDataLoader.WORLDGEN_REGISTRIES);
 			ReduxGrapevineValidation.verify(resources, registries);
+			ReduxContentValidation.verify(registries);
 			verifyStructureRarity(registries);
 			verifyStrongholds(registries);
 			verifyOceanSlopes(resources, registries);

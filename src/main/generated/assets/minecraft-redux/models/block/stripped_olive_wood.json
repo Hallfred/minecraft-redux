@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "minecraft-redux:block/olive_planks",
+    "side": "minecraft-redux:block/olive_planks"
+  }
+}

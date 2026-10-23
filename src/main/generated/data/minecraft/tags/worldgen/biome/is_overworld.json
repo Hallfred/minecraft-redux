@@ -1,7 +1,20 @@
 {
   "replace": false,
   "values": [
+    "minecraft-redux:alpine_clearings",
+    "minecraft-redux:alpine_highlands",
+    "minecraft-redux:bamboo_wetlands",
+    "minecraft-redux:blooming_dunes",
+    "minecraft-redux:cypress_fields",
+    "minecraft-redux:golden_wilds",
     "minecraft-redux:grapevine_fields",
-    "minecraft-redux:grapevine_shrublands"
+    "minecraft-redux:grapevine_shrublands",
+    "minecraft-redux:marsh",
+    "minecraft-redux:prairie",
+    "minecraft-redux:scorched_dunes",
+    "minecraft-redux:tropical_basin",
+    "minecraft-redux:tropical_shores",
+    "minecraft-redux:tropical_woods",
+    "minecraft-redux:white_cliffs"
   ]
 }

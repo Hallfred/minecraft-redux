@@ -3,7 +3,7 @@ package com.haugen.redux.client;
 import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.block.ReduxBlocks;
 import com.haugen.redux.worldgen.GrapevineVegetationFeature;
-import com.haugen.redux.worldgen.ReduxBiomes;
+import com.haugen.redux.registry.ReduxBiomes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
@@ -46,6 +46,7 @@ final class ReduxGrapevineValidation {
 
 		for (boolean shrublands : new boolean[]{false, true}) {
 			long grass = 0, bushes = 0, lavender = 0, cacti = 0, rocks = 0, terracotta = 0, sandstone = 0, dryTrees = 0, wetTrees = 0;
+			long snapdragons = 0, olives = 0, cypresses = 0;
 			for (int index = 0; index < 96; index++) {
 				var dry = new Terrain(registries, shrublands, false, index);
 				var wet = new Terrain(registries, shrublands, true, index);
@@ -54,7 +55,10 @@ final class ReduxGrapevineValidation {
 				feature.place(NoneFeatureConfiguration.INSTANCE, wet.level, null, RandomSource.create(index), wet.origin);
 				grass += dry.count(ReduxBlocks.GOLDEN_GRASS);
 				bushes += dry.count(Blocks.OAK_LEAVES);
-				lavender += dry.count(ReduxBlocks.LAVENDER_BUSH);
+				lavender += dry.count(ReduxBlocks.LAVENDER.get());
+				snapdragons += dry.count(ReduxBlocks.SNAPDRAGON.get());
+				olives += dry.count(ReduxBlocks.OLIVE.log) + wet.count(ReduxBlocks.OLIVE.log);
+				cypresses += dry.count(ReduxBlocks.CYPRESS.log) + wet.count(ReduxBlocks.CYPRESS.log);
 				cacti += dry.count(Blocks.CACTUS);
 				rocks += dry.count(Blocks.STONE) + dry.count(Blocks.ANDESITE);
 				terracotta += dry.count(Blocks.TERRACOTTA);
@@ -67,6 +71,7 @@ final class ReduxGrapevineValidation {
 				wet.verifyDryPatch();
 			}
 			if (grass < 1000 || bushes < 1000 || lavender == 0 || cacti == 0 || rocks == 0 || terracotta == 0 || sandstone == 0
+					|| snapdragons == 0 || olives == 0 || cypresses == 0
 					|| wetTrees < dryTrees + 100
 					|| (!shrublands && dryTrees != 0) || (shrublands && (dryTrees == 0 || rocks == 0))) {
 				throw new IllegalStateException("Grapevine vegetation coverage failed: shrublands=" + shrublands
@@ -76,6 +81,7 @@ final class ReduxGrapevineValidation {
 			MinecraftRedux.LOGGER.info("Validated 192 {} feature placements: {} grass halves, {} bush leaves, {} lavender, {} cactus blocks, {} rocks, dry/wet tree logs={}/{}",
 					shrublands ? "shrublands" : "fields", grass, bushes, lavender, cacti, rocks, dryTrees, wetTrees);
 			MinecraftRedux.LOGGER.info("Validated warm terrain accents: {} terracotta and {} sandstone blocks", terracotta, sandstone);
+			MinecraftRedux.LOGGER.info("Validated Grapevine snapdragons: {} halves; olive/cypress logs={}/{}", snapdragons, olives, cypresses);
 		}
 		var dry = new Terrain(registries, false, false, 0);
 		dry.blocks.put(new BlockPos(8, 50, 8), Blocks.WATER.defaultBlockState());
@@ -94,9 +100,9 @@ final class ReduxGrapevineValidation {
 					throw new IllegalStateException("Olive grove failed on open soil");
 				}
 				long trunks = terrain.blocks.entrySet().stream()
-						.filter(entry -> entry.getKey().getY() == 64 && entry.getValue().is(Blocks.SPRUCE_LOG)).count();
-				if (trunks < 2 || trunks > 4 || terrain.count(Blocks.SPRUCE_LEAVES) == 0) {
-					throw new IllegalStateException("Olive grove must contain 2-4 leafy placeholder spruce trees: " + trunks);
+						.filter(entry -> entry.getKey().getY() == 64 && entry.getValue().is(ReduxBlocks.OLIVE.log)).count();
+				if (trunks < 8 || terrain.count(ReduxBlocks.OLIVE.leaves) == 0) {
+					throw new IllegalStateException("Olive grove must contain multiple leafy olive trees: " + trunks);
 				}
 				trees += (int)trunks;
 			}
@@ -113,7 +119,7 @@ final class ReduxGrapevineValidation {
 		if (grove.place(otherBiome.level, null, RandomSource.create(0), otherBiome.origin)) {
 			throw new IllegalStateException("Olive grove grew outside Grapevine biomes");
 		}
-		MinecraftRedux.LOGGER.info("Validated 64 olive groves with {} placeholder trees; sand and other biomes excluded", trees);
+		MinecraftRedux.LOGGER.info("Validated 64 olive groves with {} olive trunk base blocks; sand and other biomes excluded", trees);
 	}
 
 	private static void verifyClimate(RegistryAccess registries) {
@@ -217,15 +223,15 @@ final class ReduxGrapevineValidation {
 		void verifyPlants() {
 			for (var entry : blocks.entrySet()) {
 				BlockState state = entry.getValue();
-				if (state.is(ReduxBlocks.GOLDEN_GRASS)) {
+				if (state.is(ReduxBlocks.GOLDEN_GRASS) || state.is(ReduxBlocks.SNAPDRAGON.get())) {
 					boolean lower = state.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.LOWER;
 					BlockState other = state(lower ? entry.getKey().above() : entry.getKey().below());
-					if (!state.canSurvive(level, entry.getKey()) || !other.is(ReduxBlocks.GOLDEN_GRASS)
+					if (!state.canSurvive(level, entry.getKey()) || !other.is(state.getBlock())
 							|| other.getValue(DoublePlantBlock.HALF) == state.getValue(DoublePlantBlock.HALF)) {
-						throw new IllegalStateException("Broken golden grass pair at " + entry.getKey());
+						throw new IllegalStateException("Broken double plant pair at " + entry.getKey());
 					}
-				} else if (state.is(ReduxBlocks.LAVENDER_BUSH) && !state.canSurvive(level, entry.getKey())) {
-					throw new IllegalStateException("Lavender bush cannot survive at " + entry.getKey());
+				} else if (state.is(ReduxBlocks.LAVENDER.get()) && !state.canSurvive(level, entry.getKey())) {
+					throw new IllegalStateException("Ground cover cannot survive at " + entry.getKey());
 				} else if (state.is(Blocks.CACTUS)) {
 					if (!state.canSurvive(level, entry.getKey())) {
 						throw new IllegalStateException("Cactus cannot survive at " + entry.getKey());

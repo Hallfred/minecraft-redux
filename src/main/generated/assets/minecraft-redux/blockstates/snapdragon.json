@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "minecraft-redux:block/snapdragon_bottom"
+    },
+    "half=upper": {
+      "model": "minecraft-redux:block/snapdragon_top"
+    }
+  }
+}

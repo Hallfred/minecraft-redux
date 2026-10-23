@@ -34,6 +34,7 @@ public final class ReduxWorldgenProvider implements DataProvider {
 		try (var vanilla = new ZipFile(Path.of(SharedConstants.class.getProtectionDomain()
 				.getCodeSource().getLocation().toURI()).toFile())) {
 			ReduxGrapevineProvider.generate(output, cache, saves, vanilla);
+			ReduxContentProvider.generate(output, cache, saves, vanilla);
 			for (var entry : vanilla.stream().filter(entry -> entry.getName().startsWith("data/minecraft/worldgen/structure_set/")
 					&& entry.getName().endsWith(".json")).toList()) {
 				String path = entry.getName().substring("data/minecraft/worldgen/".length(), entry.getName().length() - 5);
@@ -119,6 +120,12 @@ public final class ReduxWorldgenProvider implements DataProvider {
 				save(saves, cache, "minecraft-redux", "density_function/river/wet_" + preset, wet);
 
 				JsonObject settings = read(vanilla, "noise_settings/" + preset);
+				var surfaceRules = new com.google.gson.JsonArray();
+				surfaceRules.add(net.minecraft.world.level.levelgen.SurfaceRules.RuleSource.CODEC.encodeStart(com.mojang.serialization.JsonOps.INSTANCE,
+						com.haugen.redux.world.ReduxSurfaceRules.makeRules()).getOrThrow());
+				surfaceRules.add(settings.get("surface_rule"));
+				var surfaces = new JsonObject(); surfaces.addProperty("type", "minecraft:sequence"); surfaces.add("sequence", surfaceRules);
+				settings.add("surface_rule", surfaces);
 				JsonObject router = settings.getAsJsonObject("noise_router");
 				router.add("final_density", binary("min", router.get("final_density"),
 						binary("min", riverId, PREFIX + "lava/tunnel")));

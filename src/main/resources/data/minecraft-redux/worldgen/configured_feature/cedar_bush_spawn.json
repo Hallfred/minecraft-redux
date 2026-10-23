@@ -1,0 +1,12 @@
+{
+    "type":  "minecraft:random_selector",
+    "config":  {
+                   "default":  "minecraft-redux:cedar_bush_checked",
+                   "features":  [
+                                    {
+                                        "chance":  0.325,
+                                        "feature":  "minecraft-redux:cedar_bush_checked"
+                                    }
+                                ]
+               }
+}

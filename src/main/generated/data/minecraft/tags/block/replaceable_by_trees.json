@@ -1,7 +1,18 @@
 {
   "replace": false,
   "values": [
+    "minecraft-redux:desert_grass",
+    "minecraft-redux:scorched_grass",
+    "minecraft-redux:lavender",
+    "minecraft-redux:ornate_succulent",
+    "minecraft-redux:drowsy_succulent",
+    "minecraft-redux:aureate_succulent",
+    "minecraft-redux:sage_succulent",
+    "minecraft-redux:foamy_succulent",
+    "minecraft-redux:imperial_succulent",
+    "minecraft-redux:regal_succulent",
     "minecraft-redux:golden_grass",
-    "minecraft-redux:lavender_bush"
+    "minecraft-redux:snapdragon",
+    "minecraft-redux:cattail"
   ]
 }

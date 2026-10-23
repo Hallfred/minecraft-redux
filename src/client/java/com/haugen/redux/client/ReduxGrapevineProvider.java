@@ -23,13 +23,6 @@ final class ReduxGrapevineProvider {
 	private static final String PREFIX = "minecraft-redux:";
 
 	static void generate(FabricDataOutput output, CachedOutput cache, ArrayList<CompletableFuture<?>> saves, ZipFile vanilla) throws IOException {
-		// Keep the placeholder separate so a future olive tree can replace it without changing grove placement.
-		JsonObject oliveTree = read(vanilla, "data/minecraft/worldgen/configured_feature/spruce.json");
-		JsonObject trunk = oliveTree.getAsJsonObject("config").getAsJsonObject("trunk_placer");
-		trunk.addProperty("base_height", 4);
-		trunk.addProperty("height_rand_a", 2);
-		trunk.addProperty("height_rand_b", 0);
-		save(output, cache, saves, "data/minecraft-redux/worldgen/configured_feature/olive_tree_placeholder.json", oliveTree);
 		save(output, cache, saves, "data/minecraft-redux/worldgen/configured_feature/olive_grove.json",
 				json("{ 'type': 'minecraft-redux:olive_grove', 'config': {} }"));
 		save(output, cache, saves, "data/minecraft-redux/worldgen/placed_feature/olive_grove.json", json("""
@@ -53,9 +46,9 @@ final class ReduxGrapevineProvider {
 			effects.addProperty("sky_color", 0x78A7FF);
 			JsonArray vegetation = new JsonArray();
 			vegetation.add("minecraft:glow_lichen");
+			vegetation.add("minecraft:patch_sugar_cane");
 			vegetation.add(PREFIX + "olive_grove");
 			vegetation.add(PREFIX + name + "_vegetation");
-			vegetation.add("minecraft:patch_sugar_cane");
 			biome.getAsJsonArray("features").set(9, vegetation);
 			save(output, cache, saves, "data/minecraft-redux/worldgen/biome/" + name + ".json", biome);
 			save(output, cache, saves, "data/minecraft-redux/worldgen/configured_feature/" + name + "_vegetation.json",
@@ -65,33 +58,12 @@ final class ReduxGrapevineProvider {
 					json("{ 'feature': '" + PREFIX + name + "_vegetation', 'placement': [] }"));
 		}
 
-		for (String tag : new String[]{"is_overworld", "is_savanna", "has_structure/mineshaft", "has_structure/stronghold",
-				"has_structure/ruined_portal_standard", "has_structure/village_savanna", "has_structure/pillager_outpost"}) {
-			save(output, cache, saves, "data/minecraft/tags/worldgen/biome/" + tag + ".json",
-					json("{ 'replace': false, 'values': ['minecraft-redux:grapevine_fields', 'minecraft-redux:grapevine_shrublands'] }"));
-		}
-		save(output, cache, saves, "data/minecraft/tags/block/replaceable.json", blockTag());
-		save(output, cache, saves, "data/minecraft/tags/block/replaceable_by_trees.json", blockTag());
+
+
 		save(output, cache, saves, "data/minecraft/tags/block/sword_efficient.json", blockTag());
 		save(output, cache, saves, "data/minecraft/tags/block/maintains_farmland.json", blockTag());
-		for (String registry : new String[]{"block", "item"}) {
-			save(output, cache, saves, "data/minecraft/tags/" + registry + "/flowers.json",
-					json("{ 'replace': false, 'values': ['minecraft-redux:lavender_bush'] }"));
-		}
 		save(output, cache, saves, "data/minecraft-redux/tags/worldgen/biome/spawns_warm_goats.json",
 				json("{ 'replace': false, 'values': ['minecraft-redux:grapevine_fields', 'minecraft-redux:grapevine_shrublands'] }"));
-		save(output, cache, saves, "assets/minecraft-redux/blockstates/lavender_bush.json",
-				json("{ 'variants': { '': { 'model': 'minecraft-redux:block/lavender_bush' } } }"));
-		save(output, cache, saves, "assets/minecraft-redux/models/block/lavender_bush.json",
-				json("{ 'parent': 'minecraft:block/cross', 'textures': { 'cross': 'minecraft-redux:block/lavender_bush' } }"));
-		save(output, cache, saves, "assets/minecraft-redux/models/item/lavender_bush.json",
-				json("{ 'parent': 'minecraft:item/generated', 'textures': { 'layer0': 'minecraft-redux:block/lavender_bush' } }"));
-		save(output, cache, saves, "data/minecraft-redux/loot_table/blocks/lavender_bush.json", json("""
-				{ "type": "minecraft:block", "pools": [ { "rolls": 1,
-				  "conditions": [ { "condition": "minecraft:survives_explosion" } ],
-				  "entries": [ { "type": "minecraft:item", "name": "minecraft-redux:lavender_bush" } ]
-				} ] }
-				"""));
 		ReduxGrapevineAssets.generate(output, cache);
 
 		JsonObject loot = read(vanilla, "data/minecraft/loot_table/blocks/tall_grass.json");
@@ -139,16 +111,11 @@ final class ReduxGrapevineProvider {
 		save(output, cache, saves, "assets/minecraft-redux/models/item/golden_grass.json", json("""
 				{ "parent": "minecraft:item/generated", "textures": { "layer0": "minecraft-redux:block/golden_grass_top" } }
 				"""));
-		save(output, cache, saves, "assets/minecraft-redux/lang/en_us.json", json("""
-				{ "block.minecraft-redux.golden_grass": "Golden Grass",
-				  "block.minecraft-redux.lavender_bush": "Lavender Bush",
-				  "biome.minecraft-redux.grapevine_fields": "Grapevine Fields",
-				  "biome.minecraft-redux.grapevine_shrublands": "Grapevine Shrublands" }
-				"""));
+
 	}
 
 	private static JsonObject blockTag() {
-		return json("{ 'replace': false, 'values': ['minecraft-redux:golden_grass', 'minecraft-redux:lavender_bush'] }");
+		return json("{ 'replace': false, 'values': ['minecraft-redux:golden_grass', 'minecraft-redux:lavender'] }");
 	}
 
 	private static JsonObject json(String text) {

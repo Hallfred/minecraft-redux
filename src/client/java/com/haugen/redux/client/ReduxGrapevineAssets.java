@@ -8,38 +8,10 @@ import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.util.Random;
 
 /** Pixel textures generated in the same style and resolution as the vanilla assets. */
 final class ReduxGrapevineAssets {
 	static void generate(FabricDataOutput output, CachedOutput cache) throws IOException {
-		var lavender = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
-		var random = new Random(4751);
-		int[] greens = {0x637647, 0x798552, 0x88945C, 0x55663C};
-		// A broad woody base, narrow leaves, and several upright purple flower spikes.
-		for (int y = 10; y < 16; y++) {
-			for (int x = 1; x < 15; x++) {
-				if (Math.abs(x - 7.5) + (15 - y) * 0.5 < 7 && random.nextInt(5) != 0) {
-					lavender.setRGB(x, y, 0xFF000000 | greens[random.nextInt(greens.length)]);
-				}
-			}
-		}
-		int[] stalks = {2, 4, 6, 9, 11, 13};
-		int[] tops = {5, 2, 0, 1, 3, 6};
-		int[] flowers = {0x8761AD, 0xA180C5, 0xB59AD8, 0x704A94};
-		for (int i = 0; i < stalks.length; i++) {
-			int x = stalks[i], top = tops[i];
-			for (int y = top + 2; y < 15; y++) lavender.setRGB(x, y, 0xFF637647);
-			for (int y = top; y < top + 5; y++) {
-				lavender.setRGB(x, y, 0xFF000000 | flowers[random.nextInt(flowers.length)]);
-				if (y > top && y < top + 4) {
-					int side = y % 2 == 0 ? -1 : 1;
-					lavender.setRGB(x + side, y, 0xFF000000 | flowers[random.nextInt(flowers.length)]);
-				}
-			}
-		}
-		write(output, cache, "textures/block/lavender_bush.png", lavender);
-
 		try (var input = ReduxGrapevineAssets.class.getResourceAsStream("/assets/minecraft/textures/entity/goat/goat.png")) {
 			if (input == null) throw new IOException("Missing vanilla goat texture");
 			var source = ImageIO.read(input);

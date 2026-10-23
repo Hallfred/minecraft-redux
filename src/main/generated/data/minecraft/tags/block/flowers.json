@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:lavender_bush"
+    "minecraft-redux:lavender",
+    "minecraft-redux:snapdragon"
   ]
 }
