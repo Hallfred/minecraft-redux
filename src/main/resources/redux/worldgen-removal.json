@@ -14,9 +14,7 @@
                    "minecraft:savanna_plateau":  "minecraft:plains",
                    "minecraft:windswept_savanna":  "minecraft:windswept_hills",
                    "minecraft:jungle":  "minecraft:forest",
-                   "minecraft:sparse_jungle":  "minecraft:forest",
-                   "minecraft:bamboo_jungle":  "minecraft:forest",
-                   "minecraft:dark_forest":  "minecraft:forest"
+                   "minecraft:sparse_jungle":  "minecraft:forest"
                },
     "configured_features":  [
                                 "minecraft:acacia",
