@@ -1107,5 +1107,247 @@
       "minecraft:mob/turtle/egg/jump_egg4"
     ],
     "subtitle": "subtitle.entity.minecraft-redux.penguin.egg_hatch"
+  },
+  "entity.tortoise.hide": {
+    "sounds": [
+      "minecraft-redux:mob/tortoise/hide1",
+      "minecraft-redux:mob/tortoise/hide2"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.tortoise.hide"
+  },
+  "entity.tortoise.thud": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.turtle.shamble",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.tortoise.thud"
+  },
+  "entity.tortoise.shell_block": {
+    "sounds": [
+      "item/shield/block1",
+      "item/shield/block2",
+      "item/shield/block3",
+      "item/shield/block4",
+      "item/shield/block5"
+    ],
+    "subtitle": "subtitles.entity.minecraft-redux.tortoise.shell_block"
+  },
+  "entity.tortoise.egg_break": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.turtle.egg_break",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.tortoise.egg_break"
+  },
+  "entity.tortoise.egg_crack": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.turtle.egg_crack",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.tortoise.egg_crack"
+  },
+  "entity.tortoise.egg_hatch": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.turtle.egg_hatch",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.tortoise.egg_hatch"
+  },
+  "entity.tortoise.hurt": {
+    "sounds": [
+      "minecraft-redux:mob/tortoise/hurt1",
+      "minecraft-redux:mob/tortoise/hurt2",
+      "minecraft-redux:mob/tortoise/hurt3"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.tortoise.hurt"
+  },
+  "entity.tortoise.death": {
+    "sounds": [
+      "minecraft-redux:mob/tortoise/death1",
+      "minecraft-redux:mob/tortoise/death2"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.tortoise.death"
+  },
+  "entity.tortoise.ambient": {
+    "sounds": [
+      "minecraft-redux:mob/tortoise/idle1",
+      "minecraft-redux:mob/tortoise/idle2",
+      "minecraft-redux:mob/tortoise/idle3"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.tortoise.ambient"
+  },
+  "entity.tortoise.ambient_baby": {
+    "sounds": [
+      "minecraft-redux:mob/tortoise/baby_idle1",
+      "minecraft-redux:mob/tortoise/baby_idle2",
+      "minecraft-redux:mob/tortoise/baby_idle3"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.tortoise.ambient"
+  },
+  "entity.tortoise.hurt_baby": {
+    "sounds": [
+      "minecraft-redux:mob/tortoise/baby_hurt1",
+      "minecraft-redux:mob/tortoise/baby_hurt2",
+      "minecraft-redux:mob/tortoise/baby_hurt3"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.tortoise.hurt"
+  },
+  "entity.tortoise.death_baby": {
+    "sounds": [
+      "minecraft-redux:mob/tortoise/baby_death1",
+      "minecraft-redux:mob/tortoise/baby_death2",
+      "minecraft-redux:mob/tortoise/baby_death3"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.tortoise.death"
+  },
+  "entity.alligator.egg_break": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.turtle.egg_break",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.alligator.egg_break"
+  },
+  "entity.alligator.egg_crack": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.turtle.egg_crack",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.alligator.egg_crack"
+  },
+  "entity.alligator.egg_hatch": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.turtle.egg_hatch",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.alligator.egg_hatch"
+  },
+  "entity.vulture.ambient": {
+    "sounds": [
+      "minecraft-redux:mob/vulture/idle",
+      "minecraft-redux:mob/vulture/idle1",
+      "minecraft-redux:mob/vulture/idle2",
+      "minecraft-redux:mob/vulture/idle3"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.vulture.ambient"
+  },
+  "entity.vulture.hurt": {
+    "sounds": [
+      "minecraft-redux:mob/vulture/hurt",
+      "minecraft-redux:mob/vulture/hurt1",
+      "minecraft-redux:mob/vulture/hurt2",
+      "minecraft-redux:mob/vulture/hurt3"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.vulture.hurt"
+  },
+  "entity.vulture.death": {
+    "sounds": [
+      "minecraft-redux:mob/vulture/death",
+      "minecraft-redux:mob/vulture/death1",
+      "minecraft-redux:mob/vulture/death2",
+      "minecraft-redux:mob/vulture/death3"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.vulture.death"
+  },
+  "entity.alligator.hurt": {
+    "sounds": [
+      "minecraft-redux:mob/alligator/hurt1",
+      "minecraft-redux:mob/alligator/hurt2",
+      "minecraft-redux:mob/alligator/hurt3"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.alligator.hurt"
+  },
+  "entity.alligator.death": {
+    "sounds": [
+      "minecraft-redux:mob/alligator/death"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.alligator.death"
+  },
+  "entity.alligator.ambient": {
+    "sounds": [
+      "minecraft-redux:mob/alligator/idle1",
+      "minecraft-redux:mob/alligator/idle2"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.alligator.ambient"
+  },
+  "entity.alligator.ambient_baby": {
+    "sounds": [
+      "minecraft-redux:mob/alligator/baby_idle",
+      "minecraft-redux:mob/alligator/baby_idle1",
+      "minecraft-redux:mob/alligator/baby_idle2",
+      "minecraft-redux:mob/alligator/baby_idle3",
+      "minecraft-redux:mob/alligator/baby_idle4"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.alligator.ambient"
+  },
+  "entity.alligator.hurt_baby": {
+    "sounds": [
+      "minecraft-redux:mob/alligator/baby_hurt1",
+      "minecraft-redux:mob/alligator/baby_hurt2",
+      "minecraft-redux:mob/alligator/baby_hurt3"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.alligator.hurt"
+  },
+  "entity.alligator.death_baby": {
+    "sounds": [
+      "minecraft-redux:mob/alligator/baby_death1",
+      "minecraft-redux:mob/alligator/baby_death2",
+      "minecraft-redux:mob/alligator/baby_death3"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.alligator.death"
+  },
+  "entity.catfish.flop": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.flop",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.catfish.flop"
+  },
+  "entity.bass.flop": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.flop",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.bass.flop"
+  },
+  "entity.lizard.ambient": {
+    "sounds": [
+      "minecraft-redux:mob/lizard/idle1",
+      "minecraft-redux:mob/lizard/idle2",
+      "minecraft-redux:mob/lizard/idle3"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.lizard.ambient"
+  },
+  "entity.lizard.hurt": {
+    "sounds": [
+      "minecraft-redux:mob/lizard/hurt1",
+      "minecraft-redux:mob/lizard/hurt2",
+      "minecraft-redux:mob/lizard/hurt3"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.lizard.hurt"
+  },
+  "entity.lizard.death": {
+    "sounds": [
+      "minecraft-redux:mob/lizard/death1",
+      "minecraft-redux:mob/lizard/death2"
+    ],
+    "subtitle": "subtitles.minecraft-redux.entity.lizard.death"
   }
 }

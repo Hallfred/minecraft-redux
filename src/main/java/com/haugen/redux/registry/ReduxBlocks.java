@@ -22,6 +22,10 @@ import net.minecraft.world.level.material.MapColor;
 
 /** Shared block declarations. Repeated material definitions live in content.wood/content.stone. */
 public final class ReduxBlocks {
+    public static final Block ALLIGATOR_EGG = BlockRegistration.withItem("alligator_egg",
+            new com.haugen.redux.block.AlligatorEggBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TURTLE_EGG)));
+    public static final Block TORTOISE_EGG = BlockRegistration.withItem("tortoise_egg",
+            new com.haugen.redux.block.TortoiseEggBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TURTLE_EGG)));
     private static final SoundType DRIED_GHAST_SOUNDS = new SoundType(1, 1,
             sound("break"), sound("step"), sound("place"), SoundEvents.EMPTY, sound("fall"));
     public static final DriedGhastBlock DRIED_GHAST = BlockRegistration.withItem("dried_ghast",

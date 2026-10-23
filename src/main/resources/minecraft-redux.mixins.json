@@ -3,7 +3,7 @@
     "package":  "com.haugen.redux.mixin",
     "compatibilityLevel":  "JAVA_21",
     "mixins":  [
-                   "ExampleMixin",
+                   "CreeperMixin",
                    "NautilusWaterBreathingMixin",
                    "DrownedNautilusMixin",
                    "NetherFossilDriedGhastMixin",

@@ -2,7 +2,7 @@ package com.haugen.redux.block;
 
 import com.haugen.redux.entity.PenguinEntity;
 import com.haugen.redux.registry.FriendsAndFoesEntityTypes;
-import com.haugen.redux.registry.FriendsAndFoesSoundEvents;
+import com.haugen.redux.registry.ReduxSoundEvents;
 import com.haugen.redux.compat.version.VersionedEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -55,7 +55,7 @@ public final class PenguinEggBlock extends Block
 		int hatchProgress = state.getValue(HATCH);
 
 		if (hatchProgress < 2) {
-			world.playSound(null, pos, FriendsAndFoesSoundEvents.ENTITY_PENGUIN_EGG_CRACK.get(), SoundSource.BLOCKS, 0.7F, 0.9F + random.nextFloat() * 0.2F);
+			world.playSound(null, pos, ReduxSoundEvents.ENTITY_PENGUIN_EGG_CRACK.get(), SoundSource.BLOCKS, 0.7F, 0.9F + random.nextFloat() * 0.2F);
 			world.setBlock(pos, state.setValue(HATCH, hatchProgress + 1), 2);
 		} else {
 			PenguinEntity penguin = FriendsAndFoesEntityTypes.PENGUIN.get().create(world);
@@ -69,7 +69,7 @@ public final class PenguinEggBlock extends Block
 			VersionedEntity.moveTo(penguin, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0.0F, 0.0F);
 			world.addFreshEntity(penguin);
 
-			world.playSound(null, pos, FriendsAndFoesSoundEvents.ENTITY_PENGUIN_EGG_HATCH.get(), SoundSource.BLOCKS, 0.7F, 0.9F + random.nextFloat() * 0.2F);
+			world.playSound(null, pos, ReduxSoundEvents.ENTITY_PENGUIN_EGG_HATCH.get(), SoundSource.BLOCKS, 0.7F, 0.9F + random.nextFloat() * 0.2F);
 			world.removeBlock(pos, false);
 		}
 	}

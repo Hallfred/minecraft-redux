@@ -5,7 +5,7 @@ import com.haugen.redux.registry.FriendsAndFoesBlocks;
 import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
 import java.util.Map;
 
-import com.haugen.redux.registry.FriendsAndFoesSoundEvents;
+import com.haugen.redux.registry.ReduxSoundEvents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.ai.behavior.Behavior;
@@ -67,7 +67,7 @@ public final class CrabLayEggTask extends Behavior<CrabEntity>
 		var burrowSpotPos = crab.getBurrowSpotPos();
 
 		if (burrowSpotPos != null) {
-			world.playSound(null, burrowSpotPos.pos(), FriendsAndFoesSoundEvents.ENTITY_CRAB_LAY_EGG.get(), SoundSource.BLOCKS, 0.3f, 0.9f + world.getRandom().nextFloat() * 0.2f);
+			world.playSound(null, burrowSpotPos.pos(), ReduxSoundEvents.ENTITY_CRAB_LAY_EGG.get(), SoundSource.BLOCKS, 0.3f, 0.9f + world.getRandom().nextFloat() * 0.2f);
 			world.setBlock(burrowSpotPos.pos(), FriendsAndFoesBlocks.CRAB_EGG.get().defaultBlockState().setValue(TurtleEggBlock.EGGS, crab.getRandom().nextInt(4) + 1), Block.UPDATE_ALL);
 		}
 

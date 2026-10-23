@@ -6,7 +6,7 @@ import com.haugen.redux.entity.pose.FriendsAndFoesEntityPose;
 import com.haugen.redux.registry.FriendsAndFoesEntityDataSerializers;
 import com.haugen.redux.registry.FriendsAndFoesEntityTypes;
 import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
-import com.haugen.redux.registry.FriendsAndFoesSoundEvents;
+import com.haugen.redux.registry.ReduxSoundEvents;
 import com.haugen.redux.registry.tag.FriendsAndFoesTags;
 import com.haugen.redux.util.RandomGenerator;
 import com.haugen.redux.compat.version.VersionedGameRulesProvider;
@@ -350,7 +350,7 @@ public final class PenguinEntity extends Animal {
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return FriendsAndFoesSoundEvents.ENTITY_PENGUIN_AMBIENT.get();
+		return ReduxSoundEvents.ENTITY_PENGUIN_AMBIENT.get();
 	}
 
 	@Override
@@ -365,12 +365,12 @@ public final class PenguinEntity extends Animal {
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return FriendsAndFoesSoundEvents.ENTITY_PENGUIN_HURT.get();
+		return ReduxSoundEvents.ENTITY_PENGUIN_HURT.get();
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return FriendsAndFoesSoundEvents.ENTITY_PENGUIN_DEATH.get();
+		return ReduxSoundEvents.ENTITY_PENGUIN_DEATH.get();
 	}
 
 	@Override
@@ -382,11 +382,11 @@ public final class PenguinEntity extends Animal {
 			return;
 		}
 
-		this.playSound(FriendsAndFoesSoundEvents.ENTITY_PENGUIN_STEP.get(), 0.1f, 1.0f + this.random.nextFloat() * 0.2f);
+		this.playSound(ReduxSoundEvents.ENTITY_PENGUIN_STEP.get(), 0.1f, 1.0f + this.random.nextFloat() * 0.2f);
 	}
 
 	public SoundEvent getWingFlapSound() {
-		return FriendsAndFoesSoundEvents.ENTITY_PENGUIN_WING_FLAP.get();
+		return ReduxSoundEvents.ENTITY_PENGUIN_WING_FLAP.get();
 	}
 
 	public void playWingFlapSound() {

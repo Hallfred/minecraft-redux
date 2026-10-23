@@ -3,7 +3,7 @@ package com.haugen.redux.entity.ai.brain.task.penguin;
 import com.haugen.redux.entity.PenguinEntity;
 import com.haugen.redux.registry.FriendsAndFoesBlocks;
 import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
-import com.haugen.redux.registry.FriendsAndFoesSoundEvents;
+import com.haugen.redux.registry.ReduxSoundEvents;
 import java.util.Map;
 
 import net.minecraft.core.GlobalPos;
@@ -62,7 +62,7 @@ public final class PenguinLayEggTask extends Behavior<PenguinEntity>
 
 		if (eggSpotPos != null) {
 			world.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, eggSpotPos.pos(), Block.getId(world.getBlockState(eggSpotPos.pos().below())));
-			world.playSound(null, eggSpotPos.pos(), FriendsAndFoesSoundEvents.ENTITY_PENGUIN_LAY_EGG.get(), SoundSource.BLOCKS, 0.3f, 0.9f + world.getRandom().nextFloat() * 0.2f);
+			world.playSound(null, eggSpotPos.pos(), ReduxSoundEvents.ENTITY_PENGUIN_LAY_EGG.get(), SoundSource.BLOCKS, 0.3f, 0.9f + world.getRandom().nextFloat() * 0.2f);
 			world.setBlock(eggSpotPos.pos(), FriendsAndFoesBlocks.PENGUIN_EGG.get().defaultBlockState(), Block.UPDATE_ALL);
 		}
 

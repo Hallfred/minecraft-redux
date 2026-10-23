@@ -8,7 +8,7 @@ import com.haugen.redux.entity.animation.AnimatedEntity;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationHolder;
 import com.haugen.redux.entity.pose.FriendsAndFoesEntityPose;
 import com.haugen.redux.registry.FriendsAndFoesEntityDataSerializers;
-import com.haugen.redux.registry.FriendsAndFoesSoundEvents;
+import com.haugen.redux.registry.ReduxSoundEvents;
 import com.haugen.redux.util.RandomGenerator;
 import com.haugen.redux.util.particle.ParticleSpawner;
 import com.haugen.redux.compat.version.VersionedEntitySpawnReason;
@@ -347,7 +347,7 @@ public final class RascalEntity extends AgeableMob implements AnimatedEntity
 	}
 
 	public SoundEvent getNodSound() {
-		return FriendsAndFoesSoundEvents.ENTITY_RASCAL_NOD.get();
+		return ReduxSoundEvents.ENTITY_RASCAL_NOD.get();
 	}
 
 	public void playNodSound() {
@@ -355,7 +355,7 @@ public final class RascalEntity extends AgeableMob implements AnimatedEntity
 	}
 
 	public SoundEvent getRewardSound() {
-		return FriendsAndFoesSoundEvents.ENTITY_RASCAL_REWARD.get();
+		return ReduxSoundEvents.ENTITY_RASCAL_REWARD.get();
 	}
 
 	public void playRewardSound() {
@@ -363,7 +363,7 @@ public final class RascalEntity extends AgeableMob implements AnimatedEntity
 	}
 
 	public SoundEvent getBadRewardSound() {
-		return FriendsAndFoesSoundEvents.ENTITY_RASCAL_REWARD_BAD.get();
+		return ReduxSoundEvents.ENTITY_RASCAL_REWARD_BAD.get();
 	}
 
 	public void playBadRewardSound() {
@@ -372,7 +372,7 @@ public final class RascalEntity extends AgeableMob implements AnimatedEntity
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return FriendsAndFoesSoundEvents.ENTITY_RASCAL_AMBIENT.get();
+		return ReduxSoundEvents.ENTITY_RASCAL_AMBIENT.get();
 	}
 
 	@Override
@@ -387,7 +387,7 @@ public final class RascalEntity extends AgeableMob implements AnimatedEntity
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return FriendsAndFoesSoundEvents.ENTITY_RASCAL_HURT.get();
+		return ReduxSoundEvents.ENTITY_RASCAL_HURT.get();
 	}
 
 	@Override
@@ -397,7 +397,7 @@ public final class RascalEntity extends AgeableMob implements AnimatedEntity
 	}
 
 	public SoundEvent getDisappearSound() {
-		return FriendsAndFoesSoundEvents.ENTITY_RASCAL_DISAPPEAR.get();
+		return ReduxSoundEvents.ENTITY_RASCAL_DISAPPEAR.get();
 	}
 
 	public void playDisappearSound() {
@@ -406,7 +406,7 @@ public final class RascalEntity extends AgeableMob implements AnimatedEntity
 	}
 
 	public SoundEvent getReappearSound() {
-		return FriendsAndFoesSoundEvents.ENTITY_RASCAL_REAPPEAR.get();
+		return ReduxSoundEvents.ENTITY_RASCAL_REAPPEAR.get();
 	}
 
 	public void playReappearSound() {

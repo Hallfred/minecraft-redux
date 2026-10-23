@@ -8,7 +8,7 @@ import com.haugen.redux.entity.animation.AnimatedEntity;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationHolder;
 import com.haugen.redux.entity.pose.FriendsAndFoesEntityPose;
 import com.haugen.redux.registry.FriendsAndFoesEntityDataSerializers;
-import com.haugen.redux.registry.FriendsAndFoesSoundEvents;
+import com.haugen.redux.registry.ReduxSoundEvents;
 import com.haugen.redux.registry.tag.FriendsAndFoesTags;
 import com.haugen.redux.compat.version.VersionedEntity;
 import com.haugen.redux.compat.version.VersionedNbt;
@@ -213,12 +213,12 @@ public final class WildfireEntity extends Monster implements AnimatedEntity
 
 		BlockState blockState = this.level().getBlockState(pos.above());
 		SoundType blockSoundGroup = blockState.is(BlockTags.INSIDE_STEP_SOUND_BLOCKS) ? blockState.getSoundType():state.getSoundType();
-		this.playSound(FriendsAndFoesSoundEvents.ENTITY_WILDFIRE_STEP.get(), blockSoundGroup.getVolume() * 0.15F, blockSoundGroup.getPitch());
+		this.playSound(ReduxSoundEvents.ENTITY_WILDFIRE_STEP.get(), blockSoundGroup.getVolume() * 0.15F, blockSoundGroup.getPitch());
 
 	}
 
 	public SoundEvent getShootSound() {
-		return FriendsAndFoesSoundEvents.ENTITY_WILDFIRE_SHOOT.get();
+		return ReduxSoundEvents.ENTITY_WILDFIRE_SHOOT.get();
 	}
 
 	public void playShootSound() {
@@ -226,7 +226,7 @@ public final class WildfireEntity extends Monster implements AnimatedEntity
 	}
 
 	public SoundEvent getShockwaveSound() {
-		return FriendsAndFoesSoundEvents.ENTITY_WILDFIRE_SHOCKWAVE.get();
+		return ReduxSoundEvents.ENTITY_WILDFIRE_SHOCKWAVE.get();
 	}
 
 	public void playShockwaveSound() {
@@ -282,7 +282,7 @@ public final class WildfireEntity extends Monster implements AnimatedEntity
 	}
 
 	public SoundEvent getShieldBreakSound() {
-		return FriendsAndFoesSoundEvents.ENTITY_WILDFIRE_SHIELD_BREAK.get();
+		return ReduxSoundEvents.ENTITY_WILDFIRE_SHIELD_BREAK.get();
 	}
 
 	public void playShieldBreakSound() {
@@ -290,19 +290,19 @@ public final class WildfireEntity extends Monster implements AnimatedEntity
 	}
 
 	protected SoundEvent getAmbientSound() {
-		return FriendsAndFoesSoundEvents.ENTITY_WILDFIRE_AMBIENT.get();
+		return ReduxSoundEvents.ENTITY_WILDFIRE_AMBIENT.get();
 	}
 
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return FriendsAndFoesSoundEvents.ENTITY_WILDFIRE_HURT.get();
+		return ReduxSoundEvents.ENTITY_WILDFIRE_HURT.get();
 	}
 
 	protected SoundEvent getDeathSound() {
-		return FriendsAndFoesSoundEvents.ENTITY_WILDFIRE_DEATH.get();
+		return ReduxSoundEvents.ENTITY_WILDFIRE_DEATH.get();
 	}
 
 	public SoundEvent getSummonBlazeSound() {
-		return FriendsAndFoesSoundEvents.ENTITY_WILDFIRE_SUMMON_BLAZE.get();
+		return ReduxSoundEvents.ENTITY_WILDFIRE_SUMMON_BLAZE.get();
 	}
 
 	public void playSummonBlazeSound() {

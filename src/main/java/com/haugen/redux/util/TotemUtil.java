@@ -1,6 +1,6 @@
 package com.haugen.redux.util;
 
-import com.haugen.redux.registry.FriendsAndFoesSoundEvents;
+import com.haugen.redux.registry.ReduxSoundEvents;
 import com.haugen.redux.util.particle.ParticleSpawner;
 import com.haugen.redux.compat.version.VersionedMobEffects;
 import net.minecraft.core.particles.ParticleTypes;
@@ -43,8 +43,7 @@ public final class TotemUtil
 	}
 
 	public static void createIllusions(Player player, ServerLevel level) {
-		player.playSound(
-			FriendsAndFoesSoundEvents.ENTITY_PLAYER_MIRROR_MOVE.get(),
+		player.playSound(ReduxSoundEvents.ENTITY_PLAYER_MIRROR_MOVE.get(),
 			1.0F,
 			player.getVoicePitch()
 		);

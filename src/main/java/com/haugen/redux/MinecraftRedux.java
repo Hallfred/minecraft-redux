@@ -30,6 +30,7 @@ public class MinecraftRedux implements ModInitializer {
 		MobsContent.register();
 		// Entity types and attributes must exist before feature content uses them.
 		ReduxEntities.register();
+        com.haugen.redux.content.mobs.WildlifeContent.register();
 		HerobrineSightings.register();
 		NautilusContent.register();
 		OceanCreeperContent.register();

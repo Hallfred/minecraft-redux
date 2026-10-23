@@ -3,7 +3,7 @@ package com.haugen.redux.block;
 import com.haugen.redux.entity.CrabEntity;
 import com.haugen.redux.registry.FriendsAndFoesBlocks;
 import com.haugen.redux.registry.FriendsAndFoesEntityTypes;
-import com.haugen.redux.registry.FriendsAndFoesSoundEvents;
+import com.haugen.redux.registry.ReduxSoundEvents;
 import com.haugen.redux.registry.tag.FriendsAndFoesTags;
 import com.haugen.redux.compat.version.VersionedEntity;
 import com.haugen.redux.compat.version.VersionedGameRulesProvider;
@@ -68,7 +68,7 @@ public final class CrabEggBlock extends Block
 	}
 
 	private void breakEgg(Level world, BlockPos pos, BlockState state) {
-		world.playSound(null, pos, FriendsAndFoesSoundEvents.ENTITY_CRAB_EGG_BREAK.get(), SoundSource.BLOCKS, 0.7F, 0.9F + world.getRandom().nextFloat() * 0.2F);
+		world.playSound(null, pos, ReduxSoundEvents.ENTITY_CRAB_EGG_BREAK.get(), SoundSource.BLOCKS, 0.7F, 0.9F + world.getRandom().nextFloat() * 0.2F);
 		int i = state.getValue(EGGS);
 
 		if (i <= 1) {
@@ -85,10 +85,10 @@ public final class CrabEggBlock extends Block
 		if (this.shouldHatchProgress(world, pos) && isSuitableBelow(world, pos)) {
 			int i = state.getValue(HATCH);
 			if (i < 2) {
-				world.playSound(null, pos, FriendsAndFoesSoundEvents.ENTITY_CRAB_EGG_CRACK.get(), SoundSource.BLOCKS, 0.7F, 0.9F + random.nextFloat() * 0.2F);
+				world.playSound(null, pos, ReduxSoundEvents.ENTITY_CRAB_EGG_CRACK.get(), SoundSource.BLOCKS, 0.7F, 0.9F + random.nextFloat() * 0.2F);
 				world.setBlock(pos, state.setValue(HATCH, i + 1), 2);
 			} else {
-				world.playSound(null, pos, FriendsAndFoesSoundEvents.ENTITY_CRAB_EGG_HATCH.get(), SoundSource.BLOCKS, 0.7F, 0.9F + random.nextFloat() * 0.2F);
+				world.playSound(null, pos, ReduxSoundEvents.ENTITY_CRAB_EGG_HATCH.get(), SoundSource.BLOCKS, 0.7F, 0.9F + random.nextFloat() * 0.2F);
 				world.removeBlock(pos, false);
 
 				for (int j = 0; j < state.getValue(EGGS); ++j) {

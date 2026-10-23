@@ -1,7 +1,7 @@
 package com.haugen.redux.entity;
 
 import com.haugen.redux.content.mobs.FriendsAndFoes;
-import com.haugen.redux.registry.FriendsAndFoesSoundEvents;
+import com.haugen.redux.registry.ReduxSoundEvents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
@@ -63,7 +63,7 @@ public final class IceologerEntity extends SpellcasterIllager
 	}
 
 	public SoundEvent getCelebrateSound() {
-		return FriendsAndFoesSoundEvents.ENTITY_ICEOLOGER_AMBIENT.get();
+		return ReduxSoundEvents.ENTITY_ICEOLOGER_AMBIENT.get();
 	}
 
 	public void applyRaidBuffs(ServerLevel world, int wave, boolean unused) {
@@ -79,19 +79,19 @@ public final class IceologerEntity extends SpellcasterIllager
 	}
 
 	protected SoundEvent getAmbientSound() {
-		return FriendsAndFoesSoundEvents.ENTITY_ICEOLOGER_AMBIENT.get();
+		return ReduxSoundEvents.ENTITY_ICEOLOGER_AMBIENT.get();
 	}
 
 	protected SoundEvent getDeathSound() {
-		return FriendsAndFoesSoundEvents.ENTITY_ICEOLOGER_DEATH.get();
+		return ReduxSoundEvents.ENTITY_ICEOLOGER_DEATH.get();
 	}
 
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return FriendsAndFoesSoundEvents.ENTITY_ICEOLOGER_HURT.get();
+		return ReduxSoundEvents.ENTITY_ICEOLOGER_HURT.get();
 	}
 
 	protected SoundEvent getCastingSoundEvent() {
-		return FriendsAndFoesSoundEvents.ENTITY_ICEOLOGER_CAST_SPELL.get();
+		return ReduxSoundEvents.ENTITY_ICEOLOGER_CAST_SPELL.get();
 	}
 
 	public void addBonusForWave(int wave, boolean unused) {
@@ -117,7 +117,7 @@ public final class IceologerEntity extends SpellcasterIllager
 
 		@Override
 		protected SoundEvent getSpellPrepareSound() {
-			return FriendsAndFoesSoundEvents.ENTITY_ICEOLOGER_PREPARE_SUMMON.get();
+			return ReduxSoundEvents.ENTITY_ICEOLOGER_PREPARE_SUMMON.get();
 		}
 
 		@Override
@@ -166,7 +166,7 @@ public final class IceologerEntity extends SpellcasterIllager
 
 		@Override
 		protected SoundEvent getSpellPrepareSound() {
-			return FriendsAndFoesSoundEvents.ENTITY_ICEOLOGER_PREPARE_SLOWNESS.get();
+			return ReduxSoundEvents.ENTITY_ICEOLOGER_PREPARE_SLOWNESS.get();
 		}
 
 		@Override

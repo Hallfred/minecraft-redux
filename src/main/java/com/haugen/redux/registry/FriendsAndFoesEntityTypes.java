@@ -29,7 +29,6 @@ public final class FriendsAndFoesEntityTypes
 	public static final RegistryEntry<EntityType<BarnacleEntity>> BARNACLE;
 	public static final RegistryEntry<EntityType<PenguinEntity>> PENGUIN;
 	public static final RegistryEntry<EntityType<CopperGolemEntity>> COPPER_GOLEM;
-
 	public static final RegistryEntry<EntityType<CrabEntity>> CRAB;
 	public static final RegistryEntry<EntityType<GlareEntity>> GLARE;
 	public static final RegistryEntry<EntityType<IceologerEntity>> ICEOLOGER;

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": {
+    "item": "minecraft-redux:bass"
+  },
+  "result": {
+    "id": "minecraft-redux:cooked_bass"
+  },
+  "experience": 0.35,
+  "cookingtime": 200
+}

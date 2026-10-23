@@ -1,7 +1,9 @@
 {
-    "replace":  false,
-    "values":  [
-                   "minecraft-redux:nautilus",
-                   "minecraft-redux:zombie_nautilus"
-               ]
+  "replace": false,
+  "values": [
+    "minecraft-redux:nautilus",
+    "minecraft-redux:zombie_nautilus",
+    "minecraft-redux:bass",
+    "minecraft-redux:catfish"
+  ]
 }

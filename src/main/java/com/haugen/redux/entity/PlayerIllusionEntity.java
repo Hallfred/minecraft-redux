@@ -1,7 +1,7 @@
 
 package com.haugen.redux.entity;
 
-import com.haugen.redux.registry.FriendsAndFoesSoundEvents;
+import com.haugen.redux.registry.ReduxSoundEvents;
 import com.haugen.redux.util.particle.ParticleSpawner;
 import com.haugen.redux.compat.version.VersionedEntitySpawnReason;
 import com.haugen.redux.compat.version.VersionedNbt;
@@ -209,7 +209,7 @@ public final class PlayerIllusionEntity extends Mob
 
 	private void playMirrorSound() {
 		this.playSound(
-			FriendsAndFoesSoundEvents.ENTITY_PLAYER_MIRROR_MOVE.get(),
+				ReduxSoundEvents.ENTITY_PLAYER_MIRROR_MOVE.get(),
 			this.getSoundVolume(),
 			this.getVoicePitch()
 		);

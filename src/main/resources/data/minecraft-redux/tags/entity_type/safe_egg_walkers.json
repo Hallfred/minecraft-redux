@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:bat",
+    "minecraft:bee",
+    "minecraft:chicken",
+    "minecraft:parrot",
+    "minecraft:turtle",
+    "minecraft-redux:alligator",
+    "minecraft-redux:tortoise"
+  ]
+}

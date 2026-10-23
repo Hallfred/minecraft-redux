@@ -8,7 +8,7 @@ import com.haugen.redux.entity.animation.AnimatedEntity;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationHolder;
 import com.haugen.redux.entity.pose.FriendsAndFoesEntityPose;
 import com.haugen.redux.registry.FriendsAndFoesEntityDataSerializers;
-import com.haugen.redux.registry.FriendsAndFoesSoundEvents;
+import com.haugen.redux.registry.ReduxSoundEvents;
 import com.haugen.redux.registry.tag.FriendsAndFoesTags;
 import com.haugen.redux.util.RandomGenerator;
 import com.haugen.redux.compat.version.VersionedEntity;
@@ -398,7 +398,7 @@ public final class MaulerEntity extends Animal implements NeutralMob, AnimatedEn
 				}
 			}
 
-			this.playSound(FriendsAndFoesSoundEvents.ENTITY_MAULER_BITE.get(), 0.2F, RandomGenerator.generateFloat(0.9F, 0.95F));
+			this.playSound(ReduxSoundEvents.ENTITY_MAULER_BITE.get(), 0.2F, RandomGenerator.generateFloat(0.9F, 0.95F));
 			this.spawnParticles(ParticleTypes.ENCHANT, 7);
 		}
 
@@ -481,7 +481,7 @@ public final class MaulerEntity extends Animal implements NeutralMob, AnimatedEn
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return FriendsAndFoesSoundEvents.ENTITY_MAULER_GROWL.get();
+		return ReduxSoundEvents.ENTITY_MAULER_GROWL.get();
 	}
 
 	@Override
@@ -495,7 +495,7 @@ public final class MaulerEntity extends Animal implements NeutralMob, AnimatedEn
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return FriendsAndFoesSoundEvents.ENTITY_MAULER_HURT.get();
+		return ReduxSoundEvents.ENTITY_MAULER_HURT.get();
 	}
 
 	@Override
@@ -506,7 +506,7 @@ public final class MaulerEntity extends Animal implements NeutralMob, AnimatedEn
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return FriendsAndFoesSoundEvents.ENTITY_MAULER_DEATH.get();
+		return ReduxSoundEvents.ENTITY_MAULER_DEATH.get();
 	}
 
 	@Override
@@ -514,7 +514,7 @@ public final class MaulerEntity extends Animal implements NeutralMob, AnimatedEn
 		super.playStepSound(pos, state);
 
 		if (this.isAngry() && this.isMoving() && this.onGround() && this.getDeltaMovement().y() <= 0.0001) {
-			this.playSound(FriendsAndFoesSoundEvents.ENTITY_MAULER_BITE.get(), 0.2F, RandomGenerator.generateFloat(0.9F, 0.95F));
+			this.playSound(ReduxSoundEvents.ENTITY_MAULER_BITE.get(), 0.2F, RandomGenerator.generateFloat(0.9F, 0.95F));
 		}
 	}
 

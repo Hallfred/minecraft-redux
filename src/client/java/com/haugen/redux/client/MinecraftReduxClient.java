@@ -26,6 +26,12 @@ public class MinecraftReduxClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		MobsRendering.register();
+        EntityRendererRegistry.register(ReduxEntities.BASS, com.haugen.redux.client.entity.renderer.BassRenderer::new);
+        EntityRendererRegistry.register(ReduxEntities.CATFISH, com.haugen.redux.client.entity.renderer.CatfishRenderer::new);
+        EntityRendererRegistry.register(ReduxEntities.LIZARD, com.haugen.redux.client.entity.renderer.LizardRenderer::new);
+        EntityRendererRegistry.register(ReduxEntities.LIZARD_TAIL, com.haugen.redux.client.entity.renderer.LizardTailRenderer::new);
+        EntityRendererRegistry.register(ReduxEntities.TORTOISE, com.haugen.redux.client.entity.renderer.TortoiseRenderer::new);
+        EntityRendererRegistry.register(ReduxEntities.VULTURE, com.haugen.redux.client.entity.renderer.VultureRenderer::new);
 		EntityRendererRegistry.register(ReduxEntities.HEROBRINE, HerobrineRenderer::new);
         BlockRenderLayerMap.INSTANCE.putBlock(ReduxBlocks.PALM_LEAVES, RenderType.cutoutMipped());
         BlockRenderLayerMap.INSTANCE.putBlock(ReduxBlocks.PALM_SAPLING, RenderType.cutout());

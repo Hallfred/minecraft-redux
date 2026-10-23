@@ -12,6 +12,7 @@
       "com.haugen.redux.SpearGameTests",
       "com.haugen.redux.OceanCreeperGameTests",
       "com.haugen.redux.MobsIntegrationGameTests",
+      "com.haugen.redux.WildlifeGameTests",
       "com.haugen.redux.StoneRemovalGameTests",
       "com.haugen.redux.WoodRemovalGameTests",
       "com.haugen.redux.ConcreteRemovalGameTests",

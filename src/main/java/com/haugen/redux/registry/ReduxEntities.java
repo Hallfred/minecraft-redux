@@ -1,10 +1,7 @@
 package com.haugen.redux.registry;
 
-import com.haugen.redux.entity.AlligatorEntity;
+import com.haugen.redux.entity.*;
 import com.haugen.redux.content.ocean.AlligatorSpawning;
-import com.haugen.redux.entity.EndEnderman;
-import com.haugen.redux.entity.Herobrine;
-import com.haugen.redux.entity.OceanCreeper;
 
 import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.entity.base.BaseCreeper;
@@ -53,6 +50,12 @@ public final class ReduxEntities {
                     builder -> builder.spawnRestriction(SpawnPlacementTypes.IN_WATER,
                             Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WaterCreeper::checkWaterSpawnRules))
                     .sized(0.7F, 1.7F));
+    public static final EntityType<Bass> BASS = register("bass", EntityType.Builder.of(Bass::new, MobCategory.WATER_AMBIENT).sized(0.7F, 0.4F).clientTrackingRange(4));
+    public static final EntityType<Catfish> CATFISH = register("catfish", EntityType.Builder.of(Catfish::new, MobCategory.WATER_AMBIENT).sized(0.7F, 0.4F).clientTrackingRange(4));
+    public static final EntityType<Lizard> LIZARD = register("lizard", EntityType.Builder.of(Lizard::new, MobCategory.CREATURE).sized(0.8F, 0.5F).clientTrackingRange(10));
+    public static final EntityType<LizardTail> LIZARD_TAIL = register("lizard_tail", EntityType.Builder.of(LizardTail::new, MobCategory.CREATURE).sized(0.7F, 0.5F).clientTrackingRange(10));
+    public static final EntityType<Tortoise> TORTOISE = register("tortoise", EntityType.Builder.of(Tortoise::new, MobCategory.CREATURE).sized(1.2F, 0.875F).clientTrackingRange(10));
+    public static final EntityType<Vulture> VULTURE = register("vulture", EntityType.Builder.of(Vulture::new, MobCategory.CREATURE).sized(0.9F, 0.5F).clientTrackingRange(10));
 
     private ReduxEntities() { }
 
@@ -68,5 +71,11 @@ public final class ReduxEntities {
         FabricDefaultAttributeRegistry.register(ALLIGATOR, AlligatorEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(END_ENDERMAN, EndEnderman.createAttributes());
         FabricDefaultAttributeRegistry.register(OCEAN_CREEPER, BaseCreeper.createAttributes(OceanCreeper.OCEAN));
+        FabricDefaultAttributeRegistry.register(BASS, Bass.createAttributes());
+        FabricDefaultAttributeRegistry.register(CATFISH, Catfish.createAttributes());
+        FabricDefaultAttributeRegistry.register(LIZARD, Lizard.createAttributes());
+        FabricDefaultAttributeRegistry.register(LIZARD_TAIL, LizardTail.createAttributes());
+        FabricDefaultAttributeRegistry.register(TORTOISE, Tortoise.createAttributes());
+        FabricDefaultAttributeRegistry.register(VULTURE, Vulture.createAttributes());
     }
 }

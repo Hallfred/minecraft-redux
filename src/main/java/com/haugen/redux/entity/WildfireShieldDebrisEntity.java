@@ -1,6 +1,6 @@
 package com.haugen.redux.entity;
 
-import com.haugen.redux.registry.FriendsAndFoesSoundEvents;
+import com.haugen.redux.registry.ReduxSoundEvents;
 import com.haugen.redux.registry.tag.FriendsAndFoesTags;
 import com.haugen.redux.util.RandomGenerator;
 import com.haugen.redux.compat.version.VersionedEntity;
@@ -103,7 +103,7 @@ public final class WildfireShieldDebrisEntity extends Fireball
 	}
 
 	private SoundEvent getImpactSound() {
-		return FriendsAndFoesSoundEvents.ENTITY_WILDFIRE_SHIELD_DEBRIS_IMPACT.get();
+		return ReduxSoundEvents.ENTITY_WILDFIRE_SHIELD_DEBRIS_IMPACT.get();
 	}
 
 	private void playImpactSound() {

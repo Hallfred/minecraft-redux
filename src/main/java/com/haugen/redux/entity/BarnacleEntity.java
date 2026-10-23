@@ -5,7 +5,7 @@ import com.haugen.redux.entity.ai.brain.BarnacleBrain;
 import com.haugen.redux.entity.pose.FriendsAndFoesEntityPose;
 import com.haugen.redux.registry.FriendsAndFoesEntityDataSerializers;
 import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
-import com.haugen.redux.registry.FriendsAndFoesSoundEvents;
+import com.haugen.redux.registry.ReduxSoundEvents;
 import com.haugen.redux.registry.tag.FriendsAndFoesTags;
 import com.haugen.redux.util.RandomGenerator;
 import com.haugen.redux.util.animation.AnimationMath;
@@ -368,7 +368,7 @@ public final class BarnacleEntity extends Monster
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return FriendsAndFoesSoundEvents.ENTITY_BARNACLE_AMBIENT.get();
+		return ReduxSoundEvents.ENTITY_BARNACLE_AMBIENT.get();
 	}
 
 	@Override
@@ -379,7 +379,7 @@ public final class BarnacleEntity extends Monster
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return FriendsAndFoesSoundEvents.ENTITY_BARNACLE_HURT.get();
+		return ReduxSoundEvents.ENTITY_BARNACLE_HURT.get();
 	}
 
 	@Override
@@ -390,14 +390,14 @@ public final class BarnacleEntity extends Monster
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return FriendsAndFoesSoundEvents.ENTITY_BARNACLE_DEATH.get();
+		return ReduxSoundEvents.ENTITY_BARNACLE_DEATH.get();
 	}
 
 	
 	@Override
 	
 	protected void playAttackSound() {
-		this.playSound(FriendsAndFoesSoundEvents.ENTITY_BARNACLE_ATTACK.get(), 0.5F, RandomGenerator.generateFloat(1.45F, 1.55F));
+		this.playSound(ReduxSoundEvents.ENTITY_BARNACLE_ATTACK.get(), 0.5F, RandomGenerator.generateFloat(1.45F, 1.55F));
 	}
 
 	public void startTentacleAttackAnimation() {
