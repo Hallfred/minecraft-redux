@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 public abstract class RemovedWorldgenBlocksMixin {
     @ModifyVariable(method = "setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)Z",
             at = @At("HEAD"), argsOnly = true)
-    private BlockState redux$replaceRemovedGeneratedWood(BlockState state) {
+    private BlockState redux$replaceRemovedGeneratedBlocks(BlockState state) {
         return ReduxWorldgenRemovalPolicy.INSTANCE.replaceGeneratedBlock(state);
     }
 }

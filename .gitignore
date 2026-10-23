@@ -41,5 +41,3 @@ replay_*.log
 
 # datagen
 src/main/generated/.cache/
-
-/redux-purge-backups/

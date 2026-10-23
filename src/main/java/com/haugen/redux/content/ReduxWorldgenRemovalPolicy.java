@@ -102,7 +102,7 @@ public final class ReduxWorldgenRemovalPolicy {
     public Map<ResourceLocation, ResourceLocation> biomes() { return biomes; }
     public Map<ResourceLocation, ResourceLocation> blockReplacements() { return blocks; }
 
-    /** Keep surviving structures, such as desert villages, free of removed wood. */
+    /** Replace removed blocks in generated structures and features, preserving compatible properties. */
     public BlockState replaceGeneratedBlock(BlockState state) {
         ResourceLocation replacement = blocks.get(BuiltInRegistries.BLOCK.getKey(state.getBlock()));
         if (replacement == null) return state;

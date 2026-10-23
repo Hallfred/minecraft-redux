@@ -23,7 +23,10 @@
                                 "minecraft:jungle_tree",
                                 "minecraft:jungle_tree_no_vine",
                                 "minecraft:mega_jungle_tree",
-                                "minecraft:jungle_bush"
+                                "minecraft:jungle_bush",
+                                "minecraft:ore_diorite",
+                                "minecraft:ore_andesite",
+                                "minecraft:ore_granite"
                             ],
     "placed_features":  [
 
@@ -68,6 +71,27 @@
                                "minecraft:jungle_leaves":  "minecraft:oak_leaves",
                                "minecraft:stripped_jungle_log":  "minecraft:stripped_oak_log",
                                "minecraft:stripped_jungle_wood":  "minecraft:stripped_oak_wood",
-                               "minecraft:potted_jungle_sapling":  "minecraft:potted_oak_sapling"
+                               "minecraft:potted_jungle_sapling":  "minecraft:potted_oak_sapling",
+                               "minecraft:diorite": "minecraft:stone",
+                               "minecraft:diorite_stairs": "minecraft:stone_stairs",
+                               "minecraft:diorite_slab": "minecraft:stone_slab",
+                               "minecraft:diorite_wall": "minecraft:cobblestone_wall",
+                               "minecraft:polished_diorite": "minecraft:stone",
+                               "minecraft:polished_diorite_stairs": "minecraft:stone_stairs",
+                               "minecraft:polished_diorite_slab": "minecraft:stone_slab",
+                               "minecraft:andesite": "minecraft:stone",
+                               "minecraft:andesite_stairs": "minecraft:stone_stairs",
+                               "minecraft:andesite_slab": "minecraft:stone_slab",
+                               "minecraft:andesite_wall": "minecraft:cobblestone_wall",
+                               "minecraft:polished_andesite": "minecraft:stone",
+                               "minecraft:polished_andesite_stairs": "minecraft:stone_stairs",
+                               "minecraft:polished_andesite_slab": "minecraft:stone_slab",
+                               "minecraft:granite": "minecraft:stone",
+                               "minecraft:granite_stairs": "minecraft:stone_stairs",
+                               "minecraft:granite_slab": "minecraft:stone_slab",
+                               "minecraft:granite_wall": "minecraft:cobblestone_wall",
+                               "minecraft:polished_granite": "minecraft:stone",
+                               "minecraft:polished_granite_stairs": "minecraft:stone_stairs",
+                               "minecraft:polished_granite_slab": "minecraft:stone_slab"
                            }
 }

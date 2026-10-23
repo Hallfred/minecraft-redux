@@ -56,6 +56,12 @@ extend vanilla tags or override vanilla content intentionally use `minecraft`.
 Update the ID declaration and provider before regenerating; moving generated
 JSON alone does not change its next output location.
 
+Diorite, andesite, and granite are removed along with their polished blocks,
+stairs, slabs, and walls. Their crafting/stonecutting recipes and block drops are
+disabled. In newly generated chunks, their ore deposits leave ordinary stone
+in place. Generated structures use stone blocks, stairs, and slabs instead;
+walls use cobblestone walls. Existing chunks are not rewritten.
+
 ## Adding content and preparing merges
 
 `MinecraftRedux.onInitialize()` lists common initialization in dependency order.
