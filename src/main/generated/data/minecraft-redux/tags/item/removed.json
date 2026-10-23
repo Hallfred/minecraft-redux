@@ -326,6 +326,14 @@
       "required": false
     },
     {
+      "id": "minecraft:phantom_membrane",
+      "required": false
+    },
+    {
+      "id": "minecraft:phantom_spawn_egg",
+      "required": false
+    },
+    {
       "id": "minecraft:pink_concrete",
       "required": false
     },

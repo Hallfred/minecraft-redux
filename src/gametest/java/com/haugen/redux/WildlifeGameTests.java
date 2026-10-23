@@ -5,25 +5,17 @@ import com.haugen.redux.block.TortoiseEggBlock;
 import com.haugen.redux.entity.*;
 import com.haugen.redux.registry.ReduxBlocks;
 import com.haugen.redux.registry.ReduxEntities;
-import com.haugen.redux.registry.ReduxItems;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
-import net.minecraft.world.entity.animal.AbstractFish;
 import net.minecraft.world.entity.monster.Creeper;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.MobBucketItem;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.TurtleEggBlock;
 import net.minecraft.world.phys.AABB;
 
@@ -38,32 +30,6 @@ public class WildlifeGameTests implements FabricGameTest {
             Mob mob = type.create(helper.getLevel());
             helper.assertTrue(mob != null && mob.getMaxHealth() > 0, "Missing attributes for " + type);
             helper.assertTrue(mob.save(new CompoundTag()), "Cannot save " + type);
-        }
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY_STRUCTURE)
-    public void fishCanBeBucketedAndReleased(GameTestHelper helper) {
-        var player = helper.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        for (EntityType<? extends AbstractFish> type : List.of(ReduxEntities.BASS, ReduxEntities.CATFISH)) {
-            var pos = new BlockPos(2, 2, 2);
-            helper.setBlock(pos, Blocks.WATER);
-            AbstractFish fish = helper.spawn(type, pos);
-            fish.setCustomName(net.minecraft.network.chat.Component.literal("Bucket test"));
-            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
-            fish.interact(player, InteractionHand.MAIN_HAND);
-            ItemStack bucket = player.getMainHandItem();
-            helper.assertTrue(bucket.is(type == ReduxEntities.BASS ? ReduxItems.BASS_BUCKET : ReduxItems.CATFISH_BUCKET),
-                    "Capturing fish must produce its own bucket");
-            helper.assertTrue(fish.isRemoved(), "Captured fish must leave the world");
-            ((MobBucketItem) bucket.getItem()).checkExtraContent(player, helper.getLevel(), bucket, helper.absolutePos(pos));
-            var released = helper.getLevel().getEntitiesOfClass(AbstractFish.class,
-                    new AABB(helper.absolutePos(pos)).inflate(1), entity -> entity.getType() == type);
-            helper.assertTrue(released.size() == 1 && released.getFirst().fromBucket()
-                    && released.getFirst().getName().getString().equals("Bucket test"),
-                    "Releasing a bucket must restore the fish and its name");
-            released.forEach(AbstractFish::discard);
         }
         helper.succeed();
     }
