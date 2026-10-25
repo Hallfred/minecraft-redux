@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft-redux:wooden_spear",
+    "minecraft-redux:stone_spear",
+    "minecraft-redux:iron_spear",
+    "minecraft-redux:golden_spear",
+    "minecraft-redux:diamond_spear",
+    "minecraft-redux:netherite_spear"
+  ]
+}

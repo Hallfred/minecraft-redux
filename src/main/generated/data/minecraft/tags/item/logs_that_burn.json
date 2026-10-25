@@ -1,13 +1,14 @@
 {
-  "replace": false,
-  "values": [
-    "minecraft-redux:olive_log",
-    "minecraft-redux:olive_wood",
-    "minecraft-redux:stripped_olive_log",
-    "minecraft-redux:stripped_olive_wood",
-    "minecraft-redux:cypress_log",
-    "minecraft-redux:cypress_wood",
-    "minecraft-redux:stripped_cypress_log",
-    "minecraft-redux:stripped_cypress_wood"
-  ]
+    "replace":  false,
+    "values":  [
+                   "minecraft-redux:olive_log",
+                   "minecraft-redux:olive_wood",
+                   "minecraft-redux:stripped_olive_log",
+                   "minecraft-redux:stripped_olive_wood",
+                   "minecraft-redux:cypress_log",
+                   "minecraft-redux:cypress_wood",
+                   "minecraft-redux:stripped_cypress_log",
+                   "minecraft-redux:stripped_cypress_wood",
+                   "minecraft-redux:palm_log"
+               ]
 }

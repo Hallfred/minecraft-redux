@@ -38,5 +38,7 @@ hs_err_*.log
 replay_*.log
 *.hprof
 *.jfr
+
+# datagen
+src/main/generated/.cache/
 /mobs/
-/src/main/generated/.cache/

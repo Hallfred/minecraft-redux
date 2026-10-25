@@ -1,16 +1,26 @@
 {
-	"required": true,
-	"package": "com.haugen.redux.mixin",
-	"compatibilityLevel": "JAVA_21",
-	"mixins": [
-		"GoatMixin",
-		"OverworldBiomeBuilderMixin",
-		"StrongholdStructureMixin"
-	],
-	"injectors": {
-		"defaultRequire": 1
-	},
-	"overwrites": {
-		"requireAnnotations": true
-	}
+    "required":  true,
+    "package":  "com.haugen.redux.mixin",
+    "compatibilityLevel":  "JAVA_21",
+    "mixins":  [
+                   "CocoaBlockMixin",
+                   "CreeperMixin",
+                   "DrownedNautilusMixin",
+                   "EnderManMixin",
+                   "FoliagePlacerTypeInvoker",
+                   "NautilusWaterBreathingMixin",
+                   "NetherFossilDriedGhastMixin",
+                   "SpearMotionMixin",
+                   "SpearPlayerAttackMixin",
+                   "TrunkPlacerTypeInvoker",
+                   "GoatMixin",
+                   "OverworldBiomeBuilderMixin",
+                   "StrongholdStructureMixin"
+               ],
+    "injectors":  {
+                      "defaultRequire":  1
+                  },
+    "overwrites":  {
+                       "requireAnnotations":  true
+                   }
 }

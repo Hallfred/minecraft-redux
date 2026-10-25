@@ -1,14 +1,20 @@
 {
-  "schemaVersion": 1,
-  "id": "minecraft-redux-test",
-  "version": "1.0.0",
-  "name": "Minecraft Redux Game Tests",
-  "environment": "*",
-  "entrypoints": {
-    "fabric-gametest": ["com.haugen.redux.test.GrapevineGameTests"]
-  },
-  "depends": {
-    "minecraft-redux": "*",
-    "fabric-gametest-api-v1": "*"
-  }
+    "schemaVersion":  1,
+    "id":  "minecraft-redux-gametest",
+    "version":  "1.0.0",
+    "name":  "Minecraft Redux Game Tests",
+    "environment":  "*",
+    "entrypoints":  {
+                        "fabric-gametest":  [
+                                                "com.haugen.redux.NautilusGameTests",
+                                                "com.haugen.redux.ZombieNautilusGameTests",
+                                                "com.haugen.redux.SpearGameTests",
+                                                "com.haugen.redux.MobsIntegrationGameTests",
+                                                "com.haugen.redux.WildlifeGameTests",
+                                                "com.haugen.redux.StoneRemovalGameTests",
+                                                "com.haugen.redux.WoodRemovalGameTests",
+                                                "com.haugen.redux.ConcreteRemovalGameTests",
+                                                "com.haugen.redux.test.GrapevineGameTests"
+                                            ]
+                    }
 }

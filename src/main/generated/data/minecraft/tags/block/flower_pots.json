@@ -1,17 +1,18 @@
 {
-  "replace": false,
-  "values": [
-    "minecraft-redux:potted_desert_grass",
-    "minecraft-redux:potted_scorched_grass",
-    "minecraft-redux:potted_lavender",
-    "minecraft-redux:potted_ornate_succulent",
-    "minecraft-redux:potted_drowsy_succulent",
-    "minecraft-redux:potted_aureate_succulent",
-    "minecraft-redux:potted_sage_succulent",
-    "minecraft-redux:potted_foamy_succulent",
-    "minecraft-redux:potted_imperial_succulent",
-    "minecraft-redux:potted_regal_succulent",
-    "minecraft-redux:potted_olive_sapling",
-    "minecraft-redux:potted_cypress_sapling"
-  ]
+    "replace":  false,
+    "values":  [
+                   "minecraft-redux:potted_desert_grass",
+                   "minecraft-redux:potted_scorched_grass",
+                   "minecraft-redux:potted_lavender",
+                   "minecraft-redux:potted_ornate_succulent",
+                   "minecraft-redux:potted_drowsy_succulent",
+                   "minecraft-redux:potted_aureate_succulent",
+                   "minecraft-redux:potted_sage_succulent",
+                   "minecraft-redux:potted_foamy_succulent",
+                   "minecraft-redux:potted_imperial_succulent",
+                   "minecraft-redux:potted_regal_succulent",
+                   "minecraft-redux:potted_olive_sapling",
+                   "minecraft-redux:potted_cypress_sapling",
+                   "minecraft-redux:potted_buttercup"
+               ]
 }

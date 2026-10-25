@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": {
+    "item": "minecraft-redux:lizard_tail"
+  },
+  "result": {
+    "id": "minecraft-redux:cooked_lizard_tail"
+  },
+  "experience": 0.35,
+  "cookingtime": 100
+}
