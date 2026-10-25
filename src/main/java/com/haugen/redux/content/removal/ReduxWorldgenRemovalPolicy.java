@@ -5,23 +5,20 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Climate;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
-/** Worldgen selection changes; registry entries stay present for saved worlds. */
+/**
+ * Worldgen selection changes; registry entries stay present for saved worlds.
+ */
 public final class ReduxWorldgenRemovalPolicy {
     public static final ReduxWorldgenRemovalPolicy INSTANCE = load();
     private final Set<ResourceLocation> structures;
@@ -47,7 +44,8 @@ public final class ReduxWorldgenRemovalPolicy {
         for (ResourceLocation removed : biomes.keySet()) terminalReplacement(removed);
         Map<ResourceLocation, ResourceLocation> blockMap = new LinkedHashMap<>();
         if (json.has("block_replacements")) {
-            if (!json.get("block_replacements").isJsonObject()) throw new IllegalArgumentException("block_replacements must be an object");
+            if (!json.get("block_replacements").isJsonObject())
+                throw new IllegalArgumentException("block_replacements must be an object");
             json.getAsJsonObject("block_replacements").entrySet().forEach(entry ->
                     blockMap.put(id(entry.getKey()), stringId(entry.getValue())));
         }
@@ -68,7 +66,8 @@ public final class ReduxWorldgenRemovalPolicy {
         if (!value.contains(":")) throw new IllegalArgumentException("Use a full namespaced ID: " + value);
         ResourceLocation id = ResourceLocation.parse(value);
         for (String segment : id.getPath().split("/")) {
-            if (segment.equals(".") || segment.equals("..")) throw new IllegalArgumentException("Invalid relative ID: " + value);
+            if (segment.equals(".") || segment.equals(".."))
+                throw new IllegalArgumentException("Invalid relative ID: " + value);
         }
         return id;
     }
@@ -80,7 +79,8 @@ public final class ReduxWorldgenRemovalPolicy {
     }
 
     private static Set<ResourceLocation> ids(JsonObject json, String key) {
-        if (!json.has(key) || !json.get(key).isJsonArray()) throw new IllegalArgumentException(key + " must be an array");
+        if (!json.has(key) || !json.get(key).isJsonArray())
+            throw new IllegalArgumentException(key + " must be an array");
         Set<ResourceLocation> result = new LinkedHashSet<>();
         json.getAsJsonArray(key).forEach(value -> result.add(stringId(value)));
         return Collections.unmodifiableSet(result);
@@ -96,13 +96,29 @@ public final class ReduxWorldgenRemovalPolicy {
         return result;
     }
 
-    public Set<ResourceLocation> structures() { return structures; }
-    public Set<ResourceLocation> configuredFeatures() { return configuredFeatures; }
-    public Set<ResourceLocation> placedFeatures() { return placedFeatures; }
-    public Map<ResourceLocation, ResourceLocation> biomes() { return biomes; }
-    public Map<ResourceLocation, ResourceLocation> blockReplacements() { return blocks; }
+    public Set<ResourceLocation> structures() {
+        return structures;
+    }
 
-    /** Replace removed blocks in generated structures and features, preserving compatible properties. */
+    public Set<ResourceLocation> configuredFeatures() {
+        return configuredFeatures;
+    }
+
+    public Set<ResourceLocation> placedFeatures() {
+        return placedFeatures;
+    }
+
+    public Map<ResourceLocation, ResourceLocation> biomes() {
+        return biomes;
+    }
+
+    public Map<ResourceLocation, ResourceLocation> blockReplacements() {
+        return blocks;
+    }
+
+    /**
+     * Replace removed blocks in generated structures and features, preserving compatible properties.
+     */
     public BlockState replaceGeneratedBlock(BlockState state) {
         ResourceLocation replacement = blocks.get(BuiltInRegistries.BLOCK.getKey(state.getBlock()));
         if (replacement == null) return state;
@@ -111,7 +127,9 @@ public final class ReduxWorldgenRemovalPolicy {
         return block.withPropertiesOf(state);
     }
 
-    /** Rebuild once per biome source, retaining every original climate point. */
+    /**
+     * Rebuild once per biome source, retaining every original climate point.
+     */
     public Climate.ParameterList<Holder<Biome>> replaceBiomes(Climate.ParameterList<Holder<Biome>> original) {
         Map<ResourceLocation, Holder<Biome>> available = new LinkedHashMap<>();
         boolean changed = false;

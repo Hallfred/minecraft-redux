@@ -1,7 +1,6 @@
 package com.haugen.redux.entity.base;
 
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
@@ -9,6 +8,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -77,6 +77,12 @@ public record CreeperType(
     }
 
     public static class Builder {
+        private final List<EntityType<?>> afraidOf = new ArrayList<>();
+        private final List<MobEffectInstance> inflictingPotions = new ArrayList<>();
+        private final List<MobEffectInstance> potionsWhenDying = new ArrayList<>();
+        private final List<Class<? extends LivingEntity>> attackingEntities = new ArrayList<>();
+        private final List<DamageSource> immunities = new ArrayList<>();
+        private final Map<Predicate<BlockState>, Function<RandomSource, BlockState>> replacer = new HashMap<>();
         private Function<BaseCreeper, ResourceLocation> texture;
         private Function<BaseCreeper, ResourceLocation> glowingTexture;
         private Function<BaseCreeper, ResourceLocation> chargedTexture;
@@ -84,13 +90,8 @@ public record CreeperType(
         private Function<BaseCreeper, ResourceLocation> shearedModel;
         private Function<BaseCreeper, ResourceLocation> animation;
         private int melee = 0;
-        private final List<EntityType<?>> afraidOf = new ArrayList<>();
-        private final List<MobEffectInstance> inflictingPotions = new ArrayList<>();
-        private final List<MobEffectInstance> potionsWhenDying = new ArrayList<>();
-        private final List<Class<? extends LivingEntity>> attackingEntities = new ArrayList<>();
-        private final List<DamageSource> immunities = new ArrayList<>();
-        private final Map<Predicate<BlockState>, Function<RandomSource, BlockState>> replacer = new HashMap<>();
-        private Consumer<AttributeSupplier.Builder> attributes = builder -> {};
+        private Consumer<AttributeSupplier.Builder> attributes = builder -> {
+        };
         private Supplier<ItemStack> shearable = null;
 
         private Function<BaseCreeper, SoundEvent> deathSound = creeper -> SoundEvents.CREEPER_DEATH;

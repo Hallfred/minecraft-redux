@@ -3,10 +3,6 @@ package com.haugen.redux.entity.ai.brain.task.glare;
 import com.haugen.redux.entity.GlareEntity;
 import com.haugen.redux.entity.ai.brain.GlareBrain;
 import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.ArrayList;
-import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.resources.ResourceKey;
@@ -16,103 +12,100 @@ import net.minecraft.world.entity.ai.behavior.Behavior;
 import net.minecraft.world.entity.ai.memory.MemoryStatus;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
+import org.jetbrains.annotations.Nullable;
 
-public final class GlareLocateDarkSpotTask extends Behavior<GlareEntity>
-{
-	public GlareLocateDarkSpotTask() {
-		super(Map.of(
-			FriendsAndFoesMemoryModuleTypes.GLARE_DARK_SPOT_LOCATING_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT,
-			FriendsAndFoesMemoryModuleTypes.GLARE_DARK_SPOT_POS.get(), MemoryStatus.VALUE_ABSENT
-		), 1);
-	}
+import java.util.ArrayList;
+import java.util.Map;
 
-	@Override
-	protected boolean checkExtraStartConditions(ServerLevel world, GlareEntity glare) {
-		return GlareLocateDarkSpotTask.canLocateDarkSpot(glare);
-	}
+public final class GlareLocateDarkSpotTask extends Behavior<GlareEntity> {
+    public GlareLocateDarkSpotTask() {
+        super(Map.of(
+                FriendsAndFoesMemoryModuleTypes.GLARE_DARK_SPOT_LOCATING_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT,
+                FriendsAndFoesMemoryModuleTypes.GLARE_DARK_SPOT_POS.get(), MemoryStatus.VALUE_ABSENT
+        ), 1);
+    }
 
-	@Override
-	protected void start(ServerLevel world, GlareEntity glare, long time) {
-		BlockPos darkSpotPos = this.findRandomDarkSpot(glare);
+    public static boolean canLocateDarkSpot(GlareEntity glare) {
+        var level = glare.level();
 
-		if (darkSpotPos == null) {
-			GlareBrain.setDarkSpotLocatingCooldown(glare, TimeUtil.rangeOfSeconds(10, 10));
-			return;
-		}
+        var isDay = level.isDay();
 
-		ResourceKey<Level> registryKey = glare.level().dimension();
-		glare.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.GLARE_DARK_SPOT_POS.get(), GlobalPos.of(registryKey, darkSpotPos));
-	}
+        var canSeeSky = level.canSeeSky(glare.blockPosition());
 
-	private ArrayList<BlockPos> findDarkSpots(GlareEntity glare) {
-		ServerLevel serverWorld = (ServerLevel) glare.level();
-		BlockPos blockPos = glare.blockPosition();
-		ArrayList<BlockPos> darkSpots = new ArrayList<>();
-		int searchDistance = 16;
+        return !glare.isLeashed()
+                && !glare.isOrderedToSit()
+                && !glare.isPassenger()
+                && !glare.isBaby()
+                && glare.isTame()
+                && (!isDay || !canSeeSky);
+    }
 
-		for (int i = 0; (double) i <= searchDistance; i = i > 0 ? -i:1 - i) {
-			for (int j = 0; (double) j < searchDistance; ++j) {
-				for (int k = 0; k <= j; k = k > 0 ? -k:1 - k) {
-					for (int l = k < j && k > -j ? j:0; l <= j; l = l > 0 ? -l:1 - l) {
-						BlockPos.MutableBlockPos possibleDarkSpotBlockPos = new BlockPos.MutableBlockPos();
-						possibleDarkSpotBlockPos.setWithOffset(blockPos, k, i - 1, l);
+    @Override
+    protected boolean checkExtraStartConditions(ServerLevel world, GlareEntity glare) {
+        return GlareLocateDarkSpotTask.canLocateDarkSpot(glare);
+    }
 
-						boolean isBlockWithinDistance = blockPos.closerThan(
-							possibleDarkSpotBlockPos,
-							searchDistance
-						);
-						boolean isSpotDarkEnough = glare.level().getBrightness(LightLayer.BLOCK, possibleDarkSpotBlockPos) == 0;
-						boolean isBlockSolidSurface = serverWorld.getBlockState(possibleDarkSpotBlockPos.below()).entityCanStandOn(serverWorld,
-							possibleDarkSpotBlockPos,
-							glare
-						);
-						boolean isBlockAccessible = serverWorld.isEmptyBlock(possibleDarkSpotBlockPos) && serverWorld.isEmptyBlock(possibleDarkSpotBlockPos.above());
+    @Override
+    protected void start(ServerLevel world, GlareEntity glare, long time) {
+        BlockPos darkSpotPos = this.findRandomDarkSpot(glare);
 
-						if (
-							isBlockWithinDistance
-							&& isBlockSolidSurface
-							&& isBlockAccessible
-							&& isSpotDarkEnough
-						) {
-							darkSpots.add(possibleDarkSpotBlockPos);
-						}
-					}
-				}
-			}
-		}
+        if (darkSpotPos == null) {
+            GlareBrain.setDarkSpotLocatingCooldown(glare, TimeUtil.rangeOfSeconds(10, 10));
+            return;
+        }
 
-		return darkSpots;
-	}
+        ResourceKey<Level> registryKey = glare.level().dimension();
+        glare.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.GLARE_DARK_SPOT_POS.get(), GlobalPos.of(registryKey, darkSpotPos));
+    }
 
-	@Nullable
-	private BlockPos findRandomDarkSpot(GlareEntity glare) {
-		ArrayList<BlockPos> darkSpots = this.findDarkSpots(glare);
+    private ArrayList<BlockPos> findDarkSpots(GlareEntity glare) {
+        ServerLevel serverWorld = (ServerLevel) glare.level();
+        BlockPos blockPos = glare.blockPosition();
+        ArrayList<BlockPos> darkSpots = new ArrayList<>();
+        int searchDistance = 16;
 
-		if (darkSpots.isEmpty()) {
-			return null;
-		}
+        for (int i = 0; (double) i <= searchDistance; i = i > 0 ? -i : 1 - i) {
+            for (int j = 0; (double) j < searchDistance; ++j) {
+                for (int k = 0; k <= j; k = k > 0 ? -k : 1 - k) {
+                    for (int l = k < j && k > -j ? j : 0; l <= j; l = l > 0 ? -l : 1 - l) {
+                        BlockPos.MutableBlockPos possibleDarkSpotBlockPos = new BlockPos.MutableBlockPos();
+                        possibleDarkSpotBlockPos.setWithOffset(blockPos, k, i - 1, l);
 
-		return darkSpots.get(glare.getRandom().nextInt(darkSpots.size()));
-	}
+                        boolean isBlockWithinDistance = blockPos.closerThan(
+                                possibleDarkSpotBlockPos,
+                                searchDistance
+                        );
+                        boolean isSpotDarkEnough = glare.level().getBrightness(LightLayer.BLOCK, possibleDarkSpotBlockPos) == 0;
+                        boolean isBlockSolidSurface = serverWorld.getBlockState(possibleDarkSpotBlockPos.below()).entityCanStandOn(serverWorld,
+                                possibleDarkSpotBlockPos,
+                                glare
+                        );
+                        boolean isBlockAccessible = serverWorld.isEmptyBlock(possibleDarkSpotBlockPos) && serverWorld.isEmptyBlock(possibleDarkSpotBlockPos.above());
 
-	public static boolean canLocateDarkSpot(GlareEntity glare) {
-		var level = glare.level();
+                        if (
+                                isBlockWithinDistance
+                                        && isBlockSolidSurface
+                                        && isBlockAccessible
+                                        && isSpotDarkEnough
+                        ) {
+                            darkSpots.add(possibleDarkSpotBlockPos);
+                        }
+                    }
+                }
+            }
+        }
 
-		var isDay = level.isDay();
+        return darkSpots;
+    }
 
-		var canSeeSky = level.canSeeSky(glare.blockPosition());
+    @Nullable
+    private BlockPos findRandomDarkSpot(GlareEntity glare) {
+        ArrayList<BlockPos> darkSpots = this.findDarkSpots(glare);
 
-		if(
-			glare.isLeashed()
-			|| glare.isOrderedToSit()
-			|| glare.isPassenger()
-			|| glare.isBaby()
-			|| !glare.isTame()
-			|| (isDay && canSeeSky)
-		) {
-			return false;
-		}
+        if (darkSpots.isEmpty()) {
+            return null;
+        }
 
-		return true;
-	}
+        return darkSpots.get(glare.getRandom().nextInt(darkSpots.size()));
+    }
 }

@@ -7,17 +7,17 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 
 public class NautilusArmorItem extends ArmorItem {
-	private final ResourceLocation textureLocation;
+    private final ResourceLocation textureLocation;
 
-	public NautilusArmorItem(Holder<ArmorMaterial> material, Properties properties) {
-		super(material, Type.BODY, properties);
-		this.textureLocation = com.haugen.redux.MinecraftRedux.id("textures/entity/nautilus/armor/"
+    public NautilusArmorItem(Holder<ArmorMaterial> material, Properties properties) {
+        super(material, Type.BODY, properties);
+        this.textureLocation = com.haugen.redux.MinecraftRedux.id("textures/entity/nautilus/armor/"
                 + material.unwrapKey().orElseThrow().location().getPath() + ".png");
-	}
+    }
 
-	public ResourceLocation getTexture() {
-		return this.textureLocation;
-	}
+    public ResourceLocation getTexture() {
+        return this.textureLocation;
+    }
 
     @Override
     public net.minecraft.world.item.component.ItemAttributeModifiers getDefaultAttributeModifiers() {

@@ -1,6 +1,6 @@
 {
-	"parent": "minecraft:item/generated",
-	"textures": {
-		"layer0": "minecraft-redux:item/totem_of_freezing"
-	}
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft-redux:item/totem_of_freezing"
+  }
 }

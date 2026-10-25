@@ -4,8 +4,6 @@ import com.haugen.redux.entity.GlareEntity;
 import com.haugen.redux.entity.ai.brain.GlareBrain;
 import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
 import com.haugen.redux.util.particle.ParticleSpawner;
-import java.util.List;
-import java.util.Map;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
@@ -20,107 +18,93 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 
-public final class GlareBeGrumpyAtDarkSpotTask extends Behavior<GlareEntity>
-{
-	private static final int MAX_GRUMPY_TICKS = 200;
-	private final static float WITHING_DISTANCE = 2.0F;
-	private int grumpyTicks;
-	private final ParticleOptions particleEffect = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.AZALEA.defaultBlockState());
+import java.util.List;
+import java.util.Map;
 
-	public GlareBeGrumpyAtDarkSpotTask() {
-		super(
-			Map.of(
-				FriendsAndFoesMemoryModuleTypes.GLARE_DARK_SPOT_POS.get(), MemoryStatus.VALUE_PRESENT
-			), MAX_GRUMPY_TICKS
-		);
-	}
+public final class GlareBeGrumpyAtDarkSpotTask extends Behavior<GlareEntity> {
+    private static final int MAX_GRUMPY_TICKS = 200;
+    private final static float WITHING_DISTANCE = 2.0F;
+    private final ParticleOptions particleEffect = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.AZALEA.defaultBlockState());
+    private int grumpyTicks;
 
-	@Override
-	protected boolean checkExtraStartConditions(ServerLevel world, GlareEntity glare) {
-		GlobalPos darkSpotPos = glare.getDarkSpotPos();
+    public GlareBeGrumpyAtDarkSpotTask() {
+        super(
+                Map.of(
+                        FriendsAndFoesMemoryModuleTypes.GLARE_DARK_SPOT_POS.get(), MemoryStatus.VALUE_PRESENT
+                ), MAX_GRUMPY_TICKS
+        );
+    }
 
-		if (
-			GlareBeGrumpyAtDarkSpotTask.canBeGrumpyAtDarkSpot(glare) == false
-			|| darkSpotPos.pos().closerToCenterThan(glare.position(), WITHING_DISTANCE) == false
-		) {
-			return false;
-		}
+    public static boolean canBeGrumpyAtDarkSpot(GlareEntity glare) {
+        return GlareTravelToDarkSpotTask.canTravelToDarkSpot(glare)
+                && glare.getOwner() != null;
+    }
 
-		return true;
-	}
+    @Override
+    protected boolean checkExtraStartConditions(ServerLevel world, GlareEntity glare) {
+        GlobalPos darkSpotPos = glare.getDarkSpotPos();
 
-	@Override
-	protected void start(ServerLevel world, GlareEntity glare, long time) {
-		this.grumpyTicks = 0;
-		glare.setGrumpy(true);
-		BehaviorUtils.lookAtEntity(glare, glare.getOwner());
-		this.applyGlowToHostileEntities(glare);
-	}
+        if (!GlareBeGrumpyAtDarkSpotTask.canBeGrumpyAtDarkSpot(glare)) return false;
+        assert darkSpotPos != null;
+        return darkSpotPos.pos().closerToCenterThan(glare.position(), WITHING_DISTANCE);
+    }
 
-	@Override
-	protected boolean canStillUse(ServerLevel world, GlareEntity glare, long time) {
-		GlobalPos darkSpotPos = glare.getDarkSpotPos();
+    @Override
+    protected void start(ServerLevel world, GlareEntity glare, long time) {
+        this.grumpyTicks = 0;
+        glare.setGrumpy(true);
+        BehaviorUtils.lookAtEntity(glare, glare.getOwner());
+        this.applyGlowToHostileEntities(glare);
+    }
 
-		if (
-			GlareBeGrumpyAtDarkSpotTask.canBeGrumpyAtDarkSpot(glare) == false
-			|| darkSpotPos.pos().closerToCenterThan(glare.position(), WITHING_DISTANCE) == false
-		) {
-			return false;
-		}
+    @Override
+    protected boolean canStillUse(ServerLevel world, GlareEntity glare, long time) {
+        GlobalPos darkSpotPos = glare.getDarkSpotPos();
 
-		return true;
-	}
+        if (!GlareBeGrumpyAtDarkSpotTask.canBeGrumpyAtDarkSpot(glare)) return false;
+        assert darkSpotPos != null;
+        return darkSpotPos.pos().closerToCenterThan(glare.position(), WITHING_DISTANCE);
+    }
 
-	protected void tick(ServerLevel world, GlareEntity glare, long time) {
-		this.grumpyTicks++;
-		BehaviorUtils.lookAtEntity(glare, glare.getOwner());
+    protected void tick(ServerLevel world, GlareEntity glare, long time) {
+        this.grumpyTicks++;
+        BehaviorUtils.lookAtEntity(glare, glare.getOwner());
 
-		if (glare.isGrumpy() == false) {
-			glare.setGrumpy(true);
-		}
+        if (!glare.isGrumpy()) {
+            glare.setGrumpy(true);
+        }
 
-		if (grumpyTicks == 10) {
-			glare.playGrumpinessSound();
-		}
+        if (grumpyTicks == 10) {
+            glare.playGrumpinessSound();
+        }
 
-		if (grumpyTicks % 3 == 0 && glare.getRandom().nextBoolean()) {
-			glare.playRustleSound();
-		}
+        if (grumpyTicks % 3 == 0 && glare.getRandom().nextBoolean()) {
+            glare.playRustleSound();
+        }
 
-		if (grumpyTicks % 2 == 0 && glare.getRandom().nextBoolean()) {
-			ParticleOptions particleEffect = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.AZALEA.defaultBlockState());
-			ParticleSpawner.spawnParticles(glare, particleEffect, glare.getRandom().nextIntBetweenInclusive(4, 10), 0.1D);
-		}
-	}
+        if (grumpyTicks % 2 == 0 && glare.getRandom().nextBoolean()) {
+            ParticleOptions particleEffect = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.AZALEA.defaultBlockState());
+            ParticleSpawner.spawnParticles(glare, particleEffect, glare.getRandom().nextIntBetweenInclusive(4, 10), 0.1D);
+        }
+    }
 
-	@Override
-	protected void stop(ServerLevel world, GlareEntity glare, long time) {
-		glare.setGrumpy(false);
-		glare.getBrain().eraseMemory(FriendsAndFoesMemoryModuleTypes.GLARE_DARK_SPOT_POS.get());
-		GlareBrain.setDarkSpotLocatingCooldown(glare);
-	}
+    @Override
+    protected void stop(ServerLevel world, GlareEntity glare, long time) {
+        glare.setGrumpy(false);
+        glare.getBrain().eraseMemory(FriendsAndFoesMemoryModuleTypes.GLARE_DARK_SPOT_POS.get());
+        GlareBrain.setDarkSpotLocatingCooldown(glare);
+    }
 
-	private void applyGlowToHostileEntities(GlareEntity glare) {
-		AABB box = (new AABB(glare.blockPosition())).inflate(24.0);
-		List<Monster> hostileEntities = glare.level().getEntitiesOfClass(Monster.class, box);
+    private void applyGlowToHostileEntities(GlareEntity glare) {
+        AABB box = (new AABB(glare.blockPosition())).inflate(24.0);
+        List<Monster> hostileEntities = glare.level().getEntitiesOfClass(Monster.class, box);
 
-		for (Monster hostileEntity : hostileEntities) {
-			applyGlowToEntity(hostileEntity);
-		}
-	}
+        for (Monster hostileEntity : hostileEntities) {
+            applyGlowToEntity(hostileEntity);
+        }
+    }
 
-	private void applyGlowToEntity(Monster entity) {
-		entity.addEffect(new MobEffectInstance(MobEffects.GLOWING, MAX_GRUMPY_TICKS));
-	}
-
-	public static boolean canBeGrumpyAtDarkSpot(GlareEntity glare) {
-		if (
-			GlareTravelToDarkSpotTask.canTravelToDarkSpot(glare) == false
-			|| glare.getOwner() == null
-		) {
-			return false;
-		}
-
-		return true;
-	}
+    private void applyGlowToEntity(Monster entity) {
+        entity.addEffect(new MobEffectInstance(MobEffects.GLOWING, MAX_GRUMPY_TICKS));
+    }
 }

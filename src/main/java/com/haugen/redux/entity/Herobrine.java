@@ -1,6 +1,5 @@
 package com.haugen.redux.entity;
 
-import java.util.UUID;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
@@ -11,7 +10,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-/** A temporary, silent observer. Never participates in combat or ordinary mob spawning. */
+import java.util.UUID;
+
+/**
+ * A temporary, silent observer. Never participates in combat or ordinary mob spawning.
+ */
 public final class Herobrine extends Mob {
     private UUID observer;
     private int watchedTicks;
@@ -80,8 +83,12 @@ public final class Herobrine extends Mob {
     }
 
     @Override
-    public boolean isPushable() { return false; }
+    public boolean isPushable() {
+        return false;
+    }
 
     @Override
-    public boolean canBeLeashed() { return false; }
+    public boolean canBeLeashed() {
+        return false;
+    }
 }

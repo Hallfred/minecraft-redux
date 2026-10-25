@@ -36,174 +36,172 @@ import java.util.Optional;
  * YUNGNICKYOUNG (<a href="https://github.com/YUNG-GANG/">YUNGs-API</a>)
  */
 @Mixin(StructureTemplate.class)
-public final class StructureEntityProcessorMixin
-{
-	@Shadow
-	@Final
-	private List<StructureEntityInfo> entityInfoList;
+public final class StructureEntityProcessorMixin {
+    @Unique
+    private static final ThreadLocal<StructureProcessingContext> friendsandfoes_context = new ThreadLocal<>();
+    @Shadow
+    @Final
+    private List<StructureEntityInfo> entityInfoList;
 
-	@Unique
-	private static final ThreadLocal<StructureProcessingContext> friendsandfoes_context = new ThreadLocal<>();
+    @Unique
+    private static Optional<Entity> friendsandfoes_tryCreateEntity(
+            ServerLevelAccessor serverLevelAccessor,
+            CompoundTag compoundTag
+    ) {
+        try {
 
-	@Inject(
-		method = "placeInWorld",
-		at = @At(
-			value = "INVOKE",
+            return EntityType.create(compoundTag, serverLevelAccessor.getLevel());
 
-			target = "Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate;placeEntities(Lnet/minecraft/world/level/ServerLevelAccessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Mirror;Lnet/minecraft/world/level/block/Rotation;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/levelgen/structure/BoundingBox;Z)V"
+        } catch (Exception exception) {
+            return Optional.empty();
+        }
+    }
 
-		)
-	)
-	private void friendsandfoes_captureContext(
-		ServerLevelAccessor world,
-		BlockPos pos,
-		BlockPos pivot,
-		StructurePlaceSettings placementData,
-		RandomSource random,
-		int flags,
-		CallbackInfoReturnable<Boolean> cir
-	) {
-		friendsandfoes_context.set(new StructureProcessingContext(
-			world,
-			placementData,
-			pos,
-			pivot,
-			entityInfoList
-		));
-	}
+    @Inject(
+            method = "placeInWorld",
+            at = @At(
+                    value = "INVOKE",
 
-	@Inject(
-		method = "placeInWorld",
-		at = @At(
-			value = "INVOKE",
-			shift = At.Shift.AFTER,
+                    target = "Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate;placeEntities(Lnet/minecraft/world/level/ServerLevelAccessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Mirror;Lnet/minecraft/world/level/block/Rotation;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/levelgen/structure/BoundingBox;Z)V"
 
-			target = "Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate;placeEntities(Lnet/minecraft/world/level/ServerLevelAccessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Mirror;Lnet/minecraft/world/level/block/Rotation;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/levelgen/structure/BoundingBox;Z)V"
+            )
+    )
+    private void friendsandfoes_captureContext(
+            ServerLevelAccessor world,
+            BlockPos pos,
+            BlockPos pivot,
+            StructurePlaceSettings placementData,
+            RandomSource random,
+            int flags,
+            CallbackInfoReturnable<Boolean> cir
+    ) {
+        friendsandfoes_context.set(new StructureProcessingContext(
+                world,
+                placementData,
+                pos,
+                pivot,
+                entityInfoList
+        ));
+    }
 
-		)
-	)
-	private void friendsandfoes_clearContext(
-		ServerLevelAccessor serverLevelAccessor,
-		BlockPos structurePiecePos,
-		BlockPos structurePiecePivotPos,
-		StructurePlaceSettings structurePlaceSettings,
-		RandomSource randomSource,
-		int i,
-		CallbackInfoReturnable<Boolean> cir
-	) {
-		friendsandfoes_context.remove();
-	}
+    @Inject(
+            method = "placeInWorld",
+            at = @At(
+                    value = "INVOKE",
+                    shift = At.Shift.AFTER,
 
-	@Inject(
-		method = "placeInWorld",
-		at = @At(
-			value = "INVOKE",
+                    target = "Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate;placeEntities(Lnet/minecraft/world/level/ServerLevelAccessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Mirror;Lnet/minecraft/world/level/block/Rotation;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/levelgen/structure/BoundingBox;Z)V"
 
-			target = "Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate;placeEntities(Lnet/minecraft/world/level/ServerLevelAccessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Mirror;Lnet/minecraft/world/level/block/Rotation;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/levelgen/structure/BoundingBox;Z)V"
+            )
+    )
+    private void friendsandfoes_clearContext(
+            ServerLevelAccessor serverLevelAccessor,
+            BlockPos structurePiecePos,
+            BlockPos structurePiecePivotPos,
+            StructurePlaceSettings structurePlaceSettings,
+            RandomSource randomSource,
+            int i,
+            CallbackInfoReturnable<Boolean> cir
+    ) {
+        friendsandfoes_context.remove();
+    }
 
-		),
-		cancellable = true
-	)
-	private void friendsandfoes_processEntities(
-		ServerLevelAccessor serverWorldAccess,
-		BlockPos structurePiecePos,
-		BlockPos structurePieceBottomCenterPos,
-		StructurePlaceSettings structurePlacementData,
-		RandomSource random,
-		int flags,
-		CallbackInfoReturnable<Boolean> cir
-	) {
-		StructureProcessingContext ctx = friendsandfoes_context.get();
+    @Inject(
+            method = "placeInWorld",
+            at = @At(
+                    value = "INVOKE",
 
-		if (ctx.structurePlacementData().getProcessors().stream().noneMatch(p -> p instanceof StructureEntityProcessor)) {
-			return;
-		}
+                    target = "Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate;placeEntities(Lnet/minecraft/world/level/ServerLevelAccessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Mirror;Lnet/minecraft/world/level/block/Rotation;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/levelgen/structure/BoundingBox;Z)V"
 
-		List<StructureTemplate.StructureEntityInfo> processedEntities = friendsandfoes_processEntityInfoList(ctx);
+            ),
+            cancellable = true
+    )
+    private void friendsandfoes_processEntities(
+            ServerLevelAccessor serverWorldAccess,
+            BlockPos structurePiecePos,
+            BlockPos structurePieceBottomCenterPos,
+            StructurePlaceSettings structurePlacementData,
+            RandomSource random,
+            int flags,
+            CallbackInfoReturnable<Boolean> cir
+    ) {
+        StructureProcessingContext ctx = friendsandfoes_context.get();
 
-		for (StructureTemplate.StructureEntityInfo entityInfo : processedEntities) {
-			BlockPos entityBlockPos = entityInfo.blockPos;
-			if (ctx.structurePlacementData().getBoundingBox() == null || ctx.structurePlacementData().getBoundingBox().isInside(entityBlockPos)) {
-				CompoundTag entityNbt = entityInfo.nbt.copy();
-				Vec3 entityPos = entityInfo.pos;
-				ListTag listTag = new ListTag();
-				listTag.add(DoubleTag.valueOf(entityPos.x));
-				listTag.add(DoubleTag.valueOf(entityPos.y));
-				listTag.add(DoubleTag.valueOf(entityPos.z));
-				entityNbt.put("Pos", listTag);
-				entityNbt.remove("UUID");
-				friendsandfoes_tryCreateEntity(serverWorldAccess, entityNbt).ifPresent((entity) -> {
-					float f = entity.mirror(ctx.structurePlacementData().getMirror());
-					f += entity.getYRot() - entity.rotate(ctx.structurePlacementData().getRotation());
-					VersionedEntity.moveTo(entity, entityPos.x, entityPos.y, entityPos.z, f, entity.getXRot());
-					if (ctx.structurePlacementData().shouldFinalizeEntities() && entity instanceof Mob) {
-						((Mob) entity).finalizeSpawn(
-							serverWorldAccess,
-							serverWorldAccess.getCurrentDifficultyAt(BlockPos.containing(entityPos)),
-							VersionedEntitySpawnReason.STRUCTURE,
-							null
-						);
-					}
+        if (ctx.structurePlacementData().getProcessors().stream().noneMatch(p -> p instanceof StructureEntityProcessor)) {
+            return;
+        }
 
-					serverWorldAccess.addFreshEntityWithPassengers(entity);
-				});
-			}
-		}
+        List<StructureTemplate.StructureEntityInfo> processedEntities = friendsandfoes_processEntityInfoList(ctx);
 
-		cir.cancel();
-	}
+        for (StructureTemplate.StructureEntityInfo entityInfo : processedEntities) {
+            BlockPos entityBlockPos = entityInfo.blockPos;
+            if (ctx.structurePlacementData().getBoundingBox() == null || ctx.structurePlacementData().getBoundingBox().isInside(entityBlockPos)) {
+                CompoundTag entityNbt = entityInfo.nbt.copy();
+                Vec3 entityPos = entityInfo.pos;
+                ListTag listTag = new ListTag();
+                listTag.add(DoubleTag.valueOf(entityPos.x));
+                listTag.add(DoubleTag.valueOf(entityPos.y));
+                listTag.add(DoubleTag.valueOf(entityPos.z));
+                entityNbt.put("Pos", listTag);
+                entityNbt.remove("UUID");
+                friendsandfoes_tryCreateEntity(serverWorldAccess, entityNbt).ifPresent((entity) -> {
+                    float f = entity.mirror(ctx.structurePlacementData().getMirror());
+                    f += entity.getYRot() - entity.rotate(ctx.structurePlacementData().getRotation());
+                    VersionedEntity.moveTo(entity, entityPos.x, entityPos.y, entityPos.z, f, entity.getXRot());
+                    if (ctx.structurePlacementData().shouldFinalizeEntities() && entity instanceof Mob) {
+                        ((Mob) entity).finalizeSpawn(
+                                serverWorldAccess,
+                                serverWorldAccess.getCurrentDifficultyAt(BlockPos.containing(entityPos)),
+                                VersionedEntitySpawnReason.STRUCTURE,
+                                null
+                        );
+                    }
 
-	@Unique
-	private List<StructureTemplate.StructureEntityInfo> friendsandfoes_processEntityInfoList(StructureProcessingContext ctx) {
-		List<StructureTemplate.StructureEntityInfo> processedEntities = new ArrayList<>();
+                    serverWorldAccess.addFreshEntityWithPassengers(entity);
+                });
+            }
+        }
 
-		ServerLevelAccessor serverLevelAccessor = ctx.serverWorldAccess();
-		BlockPos structurePiecePos = ctx.structurePiecePos();
-		BlockPos structurePiecePivotPos = ctx.structurePiecePivotPos();
-		StructurePlaceSettings structurePlaceSettings = ctx.structurePlacementData();
-		List<StructureTemplate.StructureEntityInfo> rawEntityInfos = ctx.rawEntityInfos();
+        cir.cancel();
+    }
 
-		for (StructureTemplate.StructureEntityInfo rawEntityInfo : rawEntityInfos) {
-			Vec3 globalPos = StructureTemplate
-				.transform(rawEntityInfo.pos,
-					structurePlaceSettings.getMirror(),
-					structurePlaceSettings.getRotation(),
-					structurePlaceSettings.getRotationPivot())
-				.add(Vec3.atLowerCornerOf(structurePiecePos));
-			BlockPos globalBlockPos = StructureTemplate
-				.transform(rawEntityInfo.blockPos,
-					structurePlaceSettings.getMirror(),
-					structurePlaceSettings.getRotation(),
-					structurePlaceSettings.getRotationPivot())
-				.offset(structurePiecePos);
-			StructureTemplate.StructureEntityInfo globalEntityInfo = new StructureTemplate.StructureEntityInfo(globalPos, globalBlockPos, rawEntityInfo.nbt);
+    @Unique
+    private List<StructureTemplate.StructureEntityInfo> friendsandfoes_processEntityInfoList(StructureProcessingContext ctx) {
+        List<StructureTemplate.StructureEntityInfo> processedEntities = new ArrayList<>();
 
-			for (StructureProcessor processor : structurePlaceSettings.getProcessors()) {
-				if (processor instanceof StructureEntityProcessor) {
-					globalEntityInfo = ((StructureEntityProcessor) processor).processEntity(serverLevelAccessor, structurePiecePos, structurePiecePivotPos, rawEntityInfo, globalEntityInfo, structurePlaceSettings);
-					if (globalEntityInfo == null) break;
-				}
-			}
+        ServerLevelAccessor serverLevelAccessor = ctx.serverWorldAccess();
+        BlockPos structurePiecePos = ctx.structurePiecePos();
+        BlockPos structurePiecePivotPos = ctx.structurePiecePivotPos();
+        StructurePlaceSettings structurePlaceSettings = ctx.structurePlacementData();
+        List<StructureTemplate.StructureEntityInfo> rawEntityInfos = ctx.rawEntityInfos();
 
-			if (globalEntityInfo != null) {
-				processedEntities.add(globalEntityInfo);
-			}
-		}
+        for (StructureTemplate.StructureEntityInfo rawEntityInfo : rawEntityInfos) {
+            Vec3 globalPos = StructureTemplate
+                    .transform(rawEntityInfo.pos,
+                            structurePlaceSettings.getMirror(),
+                            structurePlaceSettings.getRotation(),
+                            structurePlaceSettings.getRotationPivot())
+                    .add(Vec3.atLowerCornerOf(structurePiecePos));
+            BlockPos globalBlockPos = StructureTemplate
+                    .transform(rawEntityInfo.blockPos,
+                            structurePlaceSettings.getMirror(),
+                            structurePlaceSettings.getRotation(),
+                            structurePlaceSettings.getRotationPivot())
+                    .offset(structurePiecePos);
+            StructureTemplate.StructureEntityInfo globalEntityInfo = new StructureTemplate.StructureEntityInfo(globalPos, globalBlockPos, rawEntityInfo.nbt);
 
-		return processedEntities;
-	}
+            for (StructureProcessor processor : structurePlaceSettings.getProcessors()) {
+                if (processor instanceof StructureEntityProcessor) {
+                    globalEntityInfo = ((StructureEntityProcessor) processor).processEntity(serverLevelAccessor, structurePiecePos, structurePiecePivotPos, rawEntityInfo, globalEntityInfo, structurePlaceSettings);
+                    if (globalEntityInfo == null) break;
+                }
+            }
 
-	@Unique
-	private static Optional<Entity> friendsandfoes_tryCreateEntity(
-		ServerLevelAccessor serverLevelAccessor,
-		CompoundTag compoundTag
-	) {
-		try {
+            if (globalEntityInfo != null) {
+                processedEntities.add(globalEntityInfo);
+            }
+        }
 
-			return EntityType.create(compoundTag, serverLevelAccessor.getLevel());
-
-		} catch (Exception exception) {
-			return Optional.empty();
-		}
-	}
+        return processedEntities;
+    }
 }

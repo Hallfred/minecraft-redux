@@ -7,11 +7,10 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
 @Mixin(AnimalMakeLove.class)
-public interface AnimalMakeLoveAccessor
-{
-	@Invoker("getBreedTarget")
-	Animal friendsandfoes$getBreedTarget(Animal animal);
+public interface AnimalMakeLoveAccessor {
+    @Invoker("getBreedTarget")
+    Animal friendsandfoes$getBreedTarget(Animal animal);
 
-	@Accessor("spawnChildAtTime")
-	long friendsandfoes$getSpawnChildAtTime();
+    @Accessor("spawnChildAtTime")
+    long friendsandfoes$getSpawnChildAtTime();
 }

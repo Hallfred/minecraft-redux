@@ -4,9 +4,12 @@ import com.haugen.redux.content.stone.StoneSet;
 import com.haugen.redux.content.wood.WoodSet;
 import net.minecraft.data.BlockFamily;
 
-/** Adapt common content definitions to vanilla's model and recipe family generators. */
+/**
+ * Adapt common content definitions to vanilla's model and recipe family generators.
+ */
 final class MaterialFamilies {
-    private MaterialFamilies() {}
+    private MaterialFamilies() {
+    }
 
     static BlockFamily wood(WoodSet set) {
         var builder = new BlockFamily.Builder(set.planks()).recipeGroupPrefix("wooden");

@@ -15,6 +15,8 @@ import net.minecraft.world.level.levelgen.feature.configurations.TreeConfigurati
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
+import org.jetbrains.annotations.NotNull;
+
 import java.util.List;
 import java.util.function.BiConsumer;
 
@@ -28,39 +30,45 @@ public final class PalmTrunkPlacer extends TrunkPlacer {
     private final String variant;
     private final PalmShape.Layout layout;
 
-    public PalmTrunkPlacer() { this("original"); }
+    public PalmTrunkPlacer() {
+        this("original");
+    }
+
     public PalmTrunkPlacer(String variant) {
         super(PalmShape.layout(variant).height(), 0, 0);
         this.variant = variant;
         this.layout = PalmShape.layout(variant);
     }
 
-    @Override
-    protected TrunkPlacerType<?> type() { return ReduxTreePlacers.PALM_TRUNK; }
-
     private static boolean soil(BlockState state) {
         return state.is(BlockTags.DIRT) || state.is(Blocks.FARMLAND) || state.is(BlockTags.SAND);
     }
+
     private static boolean clear(LevelSimulatedReader level, BlockPos pos) {
-        if (level instanceof LevelHeightAccessor heights && heights.isOutsideBuildHeight(pos)) return false;
-        return TreeFeature.validTreePos(level, pos);
+        if (level instanceof LevelHeightAccessor heights && heights.isOutsideBuildHeight(pos)) return true;
+        return !TreeFeature.validTreePos(level, pos);
     }
 
     @Override
-    public List<FoliagePlacer.FoliageAttachment> placeTrunk(
+    protected @NotNull TrunkPlacerType<?> type() {
+        return ReduxTreePlacers.PALM_TRUNK;
+    }
+
+    @Override
+    public @NotNull List<FoliagePlacer.FoliageAttachment> placeTrunk(
             LevelSimulatedReader level, BiConsumer<BlockPos, BlockState> setter,
             RandomSource random, int height, BlockPos origin, TreeConfiguration config) {
         int rotation = random.nextInt(4);
         // Check every log, leaf and ground-level support before making any changes.
         for (BlockPos offset : layout.logs()) {
             BlockPos pos = PalmShape.transform(origin, offset, rotation);
-            if (!clear(level, pos)) return List.of();
+            if (clear(level, pos)) return List.of();
             if (offset.getY() == 0 && !level.isStateAtPosition(pos.below(), PalmTrunkPlacer::soil)) {
                 return List.of();
             }
         }
         for (BlockPos offset : layout.leaves()) {
-            if (!clear(level, PalmShape.transform(origin, offset, rotation))) return List.of();
+            if (clear(level, PalmShape.transform(origin, offset, rotation))) return List.of();
         }
         for (BlockPos offset : layout.logs()) {
             BlockPos pos = PalmShape.transform(origin, offset, rotation);

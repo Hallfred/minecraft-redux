@@ -1,9 +1,8 @@
 // Adapted from ItsBlackGear/VanillaBackport, branch 1.21.1. See THIRD_PARTY_NOTICES.md.
 package com.haugen.redux.screen;
 
-import com.haugen.redux.entity.nautilus.AbstractNautilus;
 import com.haugen.redux.content.ocean.NautilusContent;
-
+import com.haugen.redux.entity.nautilus.AbstractNautilus;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
@@ -15,68 +14,75 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 public class NautilusInventoryMenu extends AbstractContainerMenu {
-    public AbstractNautilus getNautilus() { return this.nautilus; }
-	private final Container horseContainer;
-	private final Container armorContainer;
-	private final AbstractNautilus nautilus;
+    private final Container horseContainer;
+    private final Container armorContainer;
+    private final AbstractNautilus nautilus;
+    public NautilusInventoryMenu(int containerId, Inventory inventory, Container container, AbstractNautilus nautilus) {
+        super(NautilusContent.MENU, containerId);
+        this.horseContainer = container;
+        this.armorContainer = nautilus.getBodyArmorAccess();
+        this.nautilus = nautilus;
 
-	public NautilusInventoryMenu(int containerId, Inventory inventory, Container container, AbstractNautilus nautilus) {
-		super(NautilusContent.MENU, containerId);
-		this.horseContainer = container;
-		this.armorContainer = nautilus.getBodyArmorAccess();
-		this.nautilus = nautilus;
-		
-		container.startOpen(inventory.player);
-		
-		this.addSlot(new Slot(container, 0, 8, 18) {
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return stack.is(Items.SADDLE) && !this.hasItem() && nautilus.isSaddleable();
-			}
+        container.startOpen(inventory.player);
 
-			@Override
-			public int getMaxStackSize() { return 1; }
+        this.addSlot(new Slot(container, 0, 8, 18) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return stack.is(Items.SADDLE) && !this.hasItem() && nautilus.isSaddleable();
+            }
+
+            @Override
+            public int getMaxStackSize() {
+                return 1;
+            }
 
             @Override
             public boolean isActive() {
-				return nautilus.isSaddleable();
-			}
-		});
-		
-		this.addSlot(new ArmorSlot(this.armorContainer, nautilus, EquipmentSlot.BODY, 0, 8, 36, null) {
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return nautilus.isBodyArmorItem(stack);
-			}
+                return nautilus.isSaddleable();
+            }
+        });
 
-			@Override
-			public int getMaxStackSize() { return 1; }
+        this.addSlot(new ArmorSlot(this.armorContainer, nautilus, EquipmentSlot.BODY, 0, 8, 36, null) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return nautilus.isBodyArmorItem(stack);
+            }
+
+            @Override
+            public int getMaxStackSize() {
+                return 1;
+            }
 
             @Override
             public boolean isActive() {
-				return nautilus.canUseSlot(EquipmentSlot.BODY);
-			}
-		});
+                return nautilus.canUseSlot(EquipmentSlot.BODY);
+            }
+        });
 
-		for (int row = 0; row < 3; row++) {
-			for (int col = 0; col < 9; col++) {
-				this.addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 102 + row * 18 + -18));
-			}
-		}
+        for (int row = 0; row < 3; row++) {
+            for (int col = 0; col < 9; col++) {
+                this.addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 102 + row * 18 - 18));
+            }
+        }
 
-		for (int col = 0; col < 9; col++) {
-			this.addSlot(new Slot(inventory, col, 8 + col * 18, 142));
-		}
-	}
+        for (int col = 0; col < 9; col++) {
+            this.addSlot(new Slot(inventory, col, 8 + col * 18, 142));
+        }
+    }
 
-	@Override
-	public boolean stillValid(Player player) {
-		return !this.nautilus.hasInventoryChanged(this.horseContainer)
-			&& this.horseContainer.stillValid(player)
-			&& this.armorContainer.stillValid(player)
-			&& this.nautilus.isAlive() && this.nautilus.isOwnedBy(player)
-			&& player.canInteractWithEntity(this.nautilus, 4.0);
-	}
+    public AbstractNautilus getNautilus() {
+        return this.nautilus;
+    }
+
+    @Override
+    public boolean stillValid(Player player) {
+        return !this.nautilus.hasInventoryChanged(this.horseContainer)
+                && this.horseContainer.stillValid(player)
+                && this.armorContainer.stillValid(player)
+                && this.nautilus.isAlive() && this.nautilus.isOwnedBy(player)
+                && player.canInteractWithEntity(this.nautilus, 4.0);
+    }
+
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
         if (index < 0 || index >= this.slots.size()) return ItemStack.EMPTY;
@@ -105,7 +111,7 @@ public class NautilusInventoryMenu extends AbstractContainerMenu {
 
     @Override
     public void removed(Player player) {
-		super.removed(player);
-		this.horseContainer.stopOpen(player);
-	}
+        super.removed(player);
+        this.horseContainer.stopOpen(player);
+    }
 }

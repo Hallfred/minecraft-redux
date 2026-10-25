@@ -14,9 +14,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(MultiNoiseBiomeSource.class)
 public abstract class RemovedBiomesMixin {
-    @Unique private volatile Climate.ParameterList<Holder<Biome>> redux$allowedBiomes;
+    @Unique
+    private volatile Climate.ParameterList<Holder<Biome>> redux$allowedBiomes;
 
-    @Shadow private Climate.ParameterList<Holder<Biome>> parameters() { throw new AssertionError(); }
+    @Shadow
+    private Climate.ParameterList<Holder<Biome>> parameters() {
+        throw new AssertionError();
+    }
 
     @Inject(method = "getNoiseBiome(Lnet/minecraft/world/level/biome/Climate$TargetPoint;)Lnet/minecraft/core/Holder;",
             at = @At("HEAD"), cancellable = true)

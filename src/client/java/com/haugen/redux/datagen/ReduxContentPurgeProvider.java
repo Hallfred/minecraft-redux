@@ -20,12 +20,48 @@ import java.util.ArrayList;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
-/** Writes normal 1.21.1 data paths; it never deletes source files or registry entries. */
+/**
+ * Writes normal 1.21.1 data paths; it never deletes source files or registry entries.
+ */
 public final class ReduxContentPurgeProvider implements DataProvider {
     private final PackOutput output;
 
     public ReduxContentPurgeProvider(FabricDataOutput output) {
         this.output = output;
+    }
+
+    private static JsonObject originalRecipeOrPlaceholder(ResourceLocation id) {
+        String path = "/data/" + id.getNamespace() + "/recipe/" + id.getPath() + ".json";
+        try (InputStream stream = ReduxContentPurgeProvider.class.getResourceAsStream(path)) {
+            if (stream != null) {
+                return JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
+            }
+        } catch (Exception exception) {
+            throw new IllegalStateException("Cannot read recipe " + id, exception);
+        }
+        // A valid inert carrier for a datapack-only recipe not on the classpath.
+        // The false Fabric condition prevents this serializer from ever loading.
+        JsonObject placeholder = new JsonObject();
+        placeholder.addProperty("type", "minecraft:crafting_special_repairitem");
+        placeholder.addProperty("category", "misc");
+        return placeholder;
+    }
+
+    private static JsonObject noOpFeature() {
+        JsonObject result = new JsonObject();
+        result.addProperty("type", "minecraft:no_op");
+        result.add("config", new JsonObject());
+        return result;
+    }
+
+    private static JsonObject readRequiredJson(ResourceLocation id, String directory) {
+        String path = "/data/" + id.getNamespace() + "/" + directory + "/" + id.getPath() + ".json";
+        try (InputStream stream = ReduxContentPurgeProvider.class.getResourceAsStream(path)) {
+            if (stream == null) throw new IllegalStateException("Cannot find " + path + " on the DataGen classpath");
+            return JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
+        } catch (Exception exception) {
+            throw new IllegalStateException("Cannot override removed worldgen resource " + id, exception);
+        }
     }
 
     @Override
@@ -89,40 +125,6 @@ public final class ReduxContentPurgeProvider implements DataProvider {
     private Path dataPath(ResourceLocation id, String directory) {
         return output.getOutputFolder(PackOutput.Target.DATA_PACK).resolve(id.getNamespace())
                 .resolve(directory).resolve(id.getPath() + ".json");
-    }
-
-    private static JsonObject originalRecipeOrPlaceholder(ResourceLocation id) {
-        String path = "/data/" + id.getNamespace() + "/recipe/" + id.getPath() + ".json";
-        try (InputStream stream = ReduxContentPurgeProvider.class.getResourceAsStream(path)) {
-            if (stream != null) {
-                return JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
-            }
-        } catch (Exception exception) {
-            throw new IllegalStateException("Cannot read recipe " + id, exception);
-        }
-        // A valid inert carrier for a datapack-only recipe not on the classpath.
-        // The false Fabric condition prevents this serializer from ever loading.
-        JsonObject placeholder = new JsonObject();
-        placeholder.addProperty("type", "minecraft:crafting_special_repairitem");
-        placeholder.addProperty("category", "misc");
-        return placeholder;
-    }
-
-    private static JsonObject noOpFeature() {
-        JsonObject result = new JsonObject();
-        result.addProperty("type", "minecraft:no_op");
-        result.add("config", new JsonObject());
-        return result;
-    }
-
-    private static JsonObject readRequiredJson(ResourceLocation id, String directory) {
-        String path = "/data/" + id.getNamespace() + "/" + directory + "/" + id.getPath() + ".json";
-        try (InputStream stream = ReduxContentPurgeProvider.class.getResourceAsStream(path)) {
-            if (stream == null) throw new IllegalStateException("Cannot find " + path + " on the DataGen classpath");
-            return JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
-        } catch (Exception exception) {
-            throw new IllegalStateException("Cannot override removed worldgen resource " + id, exception);
-        }
     }
 
     @Override

@@ -1,19 +1,10 @@
 package com.haugen.redux.mixin.mobs;
 
-import com.haugen.redux.registry.FriendsAndFoesItems;
+import com.haugen.redux.compat.version.VersionedMobEffects;
 import com.haugen.redux.network.packet.TotemEffectPacket;
+import com.haugen.redux.registry.FriendsAndFoesItems;
 import com.haugen.redux.registry.tag.FriendsAndFoesTags;
 import com.haugen.redux.util.TotemUtil;
-import com.haugen.redux.compat.version.VersionedMobEffects;
-import org.jetbrains.annotations.Nullable;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import java.util.Arrays;
-import java.util.Objects;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -32,114 +23,125 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import java.util.Arrays;
+import java.util.Objects;
 
 @Mixin(Player.class)
-public abstract class PlayerEntityMixin extends LivingEntity
-{
-	protected PlayerEntityMixin(EntityType<? extends LivingEntity> entityType, Level world) {
-		super(entityType, world);
-	}
+public abstract class PlayerEntityMixin extends LivingEntity {
+    protected PlayerEntityMixin(EntityType<? extends LivingEntity> entityType, Level world) {
+        super(entityType, world);
+    }
 
-	@Shadow
-	public abstract ItemStack getItemBySlot(EquipmentSlot slot);
+    @Unique
+    @Nullable
+    private static ItemStack friendsandfoes$getTotem(ItemStack... itemStacks) {
+        return Arrays.stream(itemStacks).filter(Objects::nonNull).toList().stream().findFirst().orElse(null);
+    }
 
-	@Inject(
-		at = @At("TAIL"),
-		method = "tick"
-	)
-	private void friendsandfoes$addToTick(CallbackInfo ci) {
-		this.friendsandfoes$updateWildfireCrown();
-	}
+    @Unique
+    @Nullable
+    private static ItemStack friendsandfoes$getTotemFromHands(Player player) {
+        for (InteractionHand hand : InteractionHand.values()) {
+            ItemStack itemStack = player.getItemInHand(hand);
 
-	private void friendsandfoes$updateWildfireCrown() {
-		ItemStack itemStack = this.getItemBySlot(EquipmentSlot.HEAD);
+            if (friendsandfoes$isTotem(itemStack)) {
+                return itemStack;
+            }
+        }
 
-		if (itemStack.is(FriendsAndFoesItems.WILDFIRE_CROWN.get()) && (!this.isEyeInFluid(FluidTags.LAVA) && !this.isOnFire())) {
-			this.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 160, 0, false, false, true));
-		}
-	}
+        return null;
+    }
 
-	@Inject(
-		at = @At("HEAD"),
+    @Unique
+    private static boolean friendsandfoes$isTotem(ItemStack itemStack) {
+        return itemStack.is(FriendsAndFoesTags.TOTEMS);
+    }
 
-		method = "hurt",
+    @Shadow
+    public abstract @NotNull ItemStack getItemBySlot(EquipmentSlot slot);
 
-		cancellable = true
-	)
-	public void friendsandfoes_tryUseTotems(
+    @Inject(
+            at = @At("TAIL"),
+            method = "tick"
+    )
+    private void friendsandfoes$addToTick(CallbackInfo ci) {
+        this.friendsandfoes$updateWildfireCrown();
+    }
 
-		DamageSource damageSource,
-		float amount,
-		CallbackInfoReturnable<Boolean> cir
-	)
-	{
-		PlayerEntityMixin entity = this;
-		Player player = (Player) (Object) this;
+    @Unique
+    private void friendsandfoes$updateWildfireCrown() {
+        ItemStack itemStack = this.getItemBySlot(EquipmentSlot.HEAD);
 
-		if (
-			player.level() instanceof ServerLevel serverLevel
-			&& player.isAlive()
-			&& !damageSource.is(DamageTypes.IN_FIRE)
-			&& !damageSource.is(DamageTypes.ON_FIRE)
-			&& !damageSource.is(DamageTypes.FALL)
-			&& !damageSource.is(DamageTypes.FALLING_BLOCK)
-			&& damageSource.getEntity() != null
-			&& !player.isDeadOrDying()
-			&& this.getHealth() <= (this.getMaxHealth() / 2.0F)
-		) {
-			ItemStack totemItemStack = friendsandfoes$getTotem(
-				friendsandfoes$getTotemFromHands(player)
-			);
+        if (itemStack.is(FriendsAndFoesItems.WILDFIRE_CROWN.get()) && (!this.isEyeInFluid(FluidTags.LAVA) && !this.isOnFire())) {
+            this.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 160, 0, false, false, true));
+        }
+    }
 
-			if (totemItemStack != null) {
-				if ((Object) this instanceof ServerPlayer) {
-					ServerPlayer serverPlayerEntity = (ServerPlayer) (Entity) this;
+    @Inject(
+            at = @At("HEAD"),
 
-					if (totemItemStack.getItem() == FriendsAndFoesItems.TOTEM_OF_FREEZING.get()) {
-						serverPlayerEntity.awardStat(Stats.ITEM_USED.get(FriendsAndFoesItems.TOTEM_OF_FREEZING.get()));
-					} else if (totemItemStack.getItem() == FriendsAndFoesItems.TOTEM_OF_ILLUSION.get()) {
-						serverPlayerEntity.awardStat(Stats.ITEM_USED.get(FriendsAndFoesItems.TOTEM_OF_ILLUSION.get()));
-					}
+            method = "hurt"
 
-					CriteriaTriggers.USED_TOTEM.trigger(serverPlayerEntity, totemItemStack);
-				}
+    )
+    public void friendsandfoes_tryUseTotems(
 
-				Item totemItem = totemItemStack.getItem();
-				this.removeAllEffects();
-				TotemEffectPacket.sendToClient(((Player) (Object) entity), totemItem);
-				totemItemStack.shrink(1);
+            DamageSource damageSource,
+            float amount,
+            CallbackInfoReturnable<Boolean> cir
+    ) {
+        PlayerEntityMixin entity = this;
+        Player player = (Player) (Object) this;
 
-				if (totemItem == FriendsAndFoesItems.TOTEM_OF_FREEZING.get()) {
-					TotemUtil.freezeEntities(player, serverLevel);
-					this.addEffect(new MobEffectInstance(VersionedMobEffects.MOVEMENT_SPEED, TotemUtil.POSITIVE_EFFECT_TICKS, 1));
-				} else if (totemItem == FriendsAndFoesItems.TOTEM_OF_ILLUSION.get()) {
-					TotemUtil.createIllusions(player, serverLevel);
-				}
-			}
-		}
-	}
+        if (
+                player.level() instanceof ServerLevel serverLevel
+                        && player.isAlive()
+                        && !damageSource.is(DamageTypes.IN_FIRE)
+                        && !damageSource.is(DamageTypes.ON_FIRE)
+                        && !damageSource.is(DamageTypes.FALL)
+                        && !damageSource.is(DamageTypes.FALLING_BLOCK)
+                        && damageSource.getEntity() != null
+                        && !player.isDeadOrDying()
+                        && this.getHealth() <= (this.getMaxHealth() / 2.0F)
+        ) {
+            ItemStack totemItemStack = friendsandfoes$getTotem(
+                    friendsandfoes$getTotemFromHands(player)
+            );
 
-	@Nullable
-	private static ItemStack friendsandfoes$getTotem(ItemStack... itemStacks) {
-		return Arrays.stream(itemStacks).filter(Objects::nonNull).toList().stream().findFirst().orElse(null);
-	}
+            if (totemItemStack != null) {
+                if ((Object) this instanceof ServerPlayer) {
+                    ServerPlayer serverPlayerEntity = (ServerPlayer) (Entity) this;
 
-	@Nullable
-	private static ItemStack friendsandfoes$getTotemFromHands(Player player) {
-		for (InteractionHand hand : InteractionHand.values()) {
-			ItemStack itemStack = player.getItemInHand(hand);
+                    if (totemItemStack.getItem() == FriendsAndFoesItems.TOTEM_OF_FREEZING.get()) {
+                        serverPlayerEntity.awardStat(Stats.ITEM_USED.get(FriendsAndFoesItems.TOTEM_OF_FREEZING.get()));
+                    } else if (totemItemStack.getItem() == FriendsAndFoesItems.TOTEM_OF_ILLUSION.get()) {
+                        serverPlayerEntity.awardStat(Stats.ITEM_USED.get(FriendsAndFoesItems.TOTEM_OF_ILLUSION.get()));
+                    }
 
-			if (friendsandfoes$isTotem(itemStack)) {
-				return itemStack;
-			}
-		}
+                    CriteriaTriggers.USED_TOTEM.trigger(serverPlayerEntity, totemItemStack);
+                }
 
-		return null;
-	}
+                Item totemItem = totemItemStack.getItem();
+                this.removeAllEffects();
+                TotemEffectPacket.sendToClient(player, totemItem);
+                totemItemStack.shrink(1);
 
-	private static boolean friendsandfoes$isTotem(ItemStack itemStack) {
-		return itemStack.is(FriendsAndFoesTags.TOTEMS);
-	}
+                if (totemItem == FriendsAndFoesItems.TOTEM_OF_FREEZING.get()) {
+                    TotemUtil.freezeEntities(player, serverLevel);
+                    this.addEffect(new MobEffectInstance(VersionedMobEffects.MOVEMENT_SPEED, TotemUtil.POSITIVE_EFFECT_TICKS, 1));
+                } else if (totemItem == FriendsAndFoesItems.TOTEM_OF_ILLUSION.get()) {
+                    TotemUtil.createIllusions(player, serverLevel);
+                }
+            }
+        }
+    }
 }

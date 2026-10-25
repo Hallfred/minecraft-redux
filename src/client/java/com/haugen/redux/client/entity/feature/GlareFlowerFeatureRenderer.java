@@ -1,55 +1,49 @@
 package com.haugen.redux.client.entity.feature;
 
-import com.haugen.redux.content.mobs.FriendsAndFoes;
 import com.haugen.redux.client.entity.model.GlareEntityModel;
+import com.haugen.redux.content.mobs.FriendsAndFoes;
+import com.haugen.redux.entity.GlareEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.resources.ResourceLocation;
 
-import net.minecraft.client.renderer.MultiBufferSource;
+public final class GlareFlowerFeatureRenderer extends RenderLayer<GlareEntity, GlareEntityModel<GlareEntity>> {
+    private static final ResourceLocation FLOWERING_TEXTURE = FriendsAndFoes.makeID("textures/entity/glare/flowering_glare.png");
 
-import com.haugen.redux.entity.GlareEntity;
+    public GlareFlowerFeatureRenderer(RenderLayerParent<GlareEntity, GlareEntityModel<GlareEntity>> featureRendererContext) {
+        super(featureRendererContext);
+    }
 
-public final class GlareFlowerFeatureRenderer extends RenderLayer<GlareEntity, GlareEntityModel<GlareEntity>>
+    public void render(PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, GlareEntity glare, float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks, float yRot, float xRot) {
 
-{
-	private static final ResourceLocation FLOWERING_TEXTURE = FriendsAndFoes.makeID("textures/entity/glare/flowering_glare.png");
+        if (glare.isInvisible()) {
+            return;
+        }
 
-	public GlareFlowerFeatureRenderer(RenderLayerParent<GlareEntity, GlareEntityModel<GlareEntity>> featureRendererContext) {
-		super(featureRendererContext);
-	}
+        String string = ChatFormatting.stripFormatting(glare.getName().getString());
 
-	public void render(PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, GlareEntity glare, float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks, float yRot, float xRot)
+        if (
+                "Anna".equals(string)
+                        || glare.isTame()
+        ) {
+            renderColoredCutoutModel(
+                    this.getParentModel(),
+                    FLOWERING_TEXTURE,
+                    poseStack,
 
-	{
+                    bufferSource,
 
-		if (glare.isInvisible()) {
-			return;
-		}
+                    packedLight,
 
-		String string = ChatFormatting.stripFormatting(glare.getName().getString());
+                    glare,
 
-		if (
-			"Anna".equals(string)
-			|| glare.isTame()
-		) {
-			renderColoredCutoutModel(
-				this.getParentModel(),
-				FLOWERING_TEXTURE,
-				poseStack,
+                    -1
 
-				bufferSource,
-
-				packedLight,
-
-				glare,
-
-				-1
-
-			);
-		}
-	}
+            );
+        }
+    }
 }
 

@@ -15,69 +15,68 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public record MoobloomVariantsSyncPacket(
-	List<MoobloomVariant> moobloomVariants) implements Packet<MoobloomVariantsSyncPacket>
-{
-	public static final ResourceLocation ID = FriendsAndFoes.makeID("moobloom_variants_sync_packet");
-	public static final ClientboundPacketType<MoobloomVariantsSyncPacket> TYPE = new MoobloomVariantsSyncPacket.Handler();
+        List<MoobloomVariant> moobloomVariants) implements Packet<MoobloomVariantsSyncPacket> {
+    public static final ResourceLocation ID = FriendsAndFoes.makeID("moobloom_variants_sync_packet");
+    public static final ClientboundPacketType<MoobloomVariantsSyncPacket> TYPE = new MoobloomVariantsSyncPacket.Handler();
 
-	public static void sendToClient(DatapackSyncEvent event) {
-		MessageHandler.DEFAULT_CHANNEL.sendToPlayer(new MoobloomVariantsSyncPacket(MoobloomVariantManager.MOOBLOOM_VARIANT_MANAGER.getMoobloomVariants()), event.player());
-	}
+    public static void sendToClient(DatapackSyncEvent event) {
+        MessageHandler.DEFAULT_CHANNEL.sendToPlayer(new MoobloomVariantsSyncPacket(MoobloomVariantManager.MOOBLOOM_VARIANT_MANAGER.getMoobloomVariants()), event.player());
+    }
 
-	@Override
-	public PacketType<MoobloomVariantsSyncPacket> type() {
-		return TYPE;
-	}
+    @Override
+    public PacketType<MoobloomVariantsSyncPacket> type() {
+        return TYPE;
+    }
 
-	public static class Handler implements ClientboundPacketType<MoobloomVariantsSyncPacket>
-	{
-		@Override
-		public ResourceLocation id() {
-			return ID;
-		}
+    public static class Handler implements ClientboundPacketType<MoobloomVariantsSyncPacket> {
+        @Override
+        public ResourceLocation id() {
+            return ID;
+        }
 
-		@Override
-		public Runnable handle(final MoobloomVariantsSyncPacket packet) {
-			return () -> MoobloomVariantManager.MOOBLOOM_VARIANT_MANAGER.setMoobloomVariants(packet.moobloomVariants());
-		}
+        @Override
+        public Runnable handle(final MoobloomVariantsSyncPacket packet) {
+            return () -> MoobloomVariantManager.MOOBLOOM_VARIANT_MANAGER.setMoobloomVariants(packet.moobloomVariants());
+        }
 
-		public MoobloomVariantsSyncPacket decode(final RegistryFriendlyByteBuf buf) {
-			List<MoobloomVariant> parsedMoobloomVariants = new ArrayList<>();
+        public MoobloomVariantsSyncPacket decode(final RegistryFriendlyByteBuf buf) {
+            List<MoobloomVariant> parsedMoobloomVariants = new ArrayList<>();
 
-			CompoundTag data = buf.readNbt();
+            CompoundTag data = buf.readNbt();
 
-			if (data == null) {
-				FriendsAndFoes.getLogger().error("Moobloom Variant packet is empty");
-				return new MoobloomVariantsSyncPacket(parsedMoobloomVariants);
-			}
+            if (data == null) {
+                FriendsAndFoes.getLogger().error("Moobloom Variant packet is empty");
+                return new MoobloomVariantsSyncPacket(parsedMoobloomVariants);
+            }
 
-			ListTag moobloomVariants = data.getList("moobloom_variants", Tag.TAG_COMPOUND);
+            ListTag moobloomVariants = data.getList("moobloom_variants", Tag.TAG_COMPOUND);
 
-			for (Tag moobloomVariant : moobloomVariants) {
-				DataResult<MoobloomVariant> parsedMoobloomVariant = MoobloomVariant.CODEC.parse(NbtOps.INSTANCE, moobloomVariant);
-				parsedMoobloomVariant.error().ifPresent(error -> FriendsAndFoes.getLogger().error("Failed to parse Moobloom Variant packet entry: {}", error));
-				parsedMoobloomVariant.result().ifPresent(parsedMoobloomVariants::add);
-			}
+            for (Tag moobloomVariant : moobloomVariants) {
+                DataResult<MoobloomVariant> parsedMoobloomVariant = MoobloomVariant.CODEC.parse(NbtOps.INSTANCE, moobloomVariant);
+                parsedMoobloomVariant.error().ifPresent(error -> FriendsAndFoes.getLogger().error("Failed to parse Moobloom Variant packet entry: {}", error));
+                parsedMoobloomVariant.result().ifPresent(parsedMoobloomVariants::add);
+            }
 
-			return new MoobloomVariantsSyncPacket(parsedMoobloomVariants);
-		}
+            return new MoobloomVariantsSyncPacket(parsedMoobloomVariants);
+        }
 
-		public void encode(final MoobloomVariantsSyncPacket packet, final RegistryFriendlyByteBuf buf) {
-			CompoundTag data = new CompoundTag();
-			ListTag parsedMoobloomVariants = new ListTag();
+        public void encode(final MoobloomVariantsSyncPacket packet, final RegistryFriendlyByteBuf buf) {
+            CompoundTag data = new CompoundTag();
+            ListTag parsedMoobloomVariants = new ListTag();
 
-			for (MoobloomVariant moobloomVariant : packet.moobloomVariants()) {
-				DataResult<Tag> parsedMoobloomVariant = MoobloomVariant.CODEC.encodeStart(NbtOps.INSTANCE, moobloomVariant);
-				parsedMoobloomVariant.error().ifPresent(error -> FriendsAndFoes.getLogger().error("Failed to encode Moobloom Variant packet entry: {}", error));
-				parsedMoobloomVariant.result().ifPresent(parsedMoobloomVariants::add);
-			}
+            for (MoobloomVariant moobloomVariant : packet.moobloomVariants()) {
+                DataResult<Tag> parsedMoobloomVariant = MoobloomVariant.CODEC.encodeStart(NbtOps.INSTANCE, moobloomVariant);
+                parsedMoobloomVariant.error().ifPresent(error -> FriendsAndFoes.getLogger().error("Failed to encode Moobloom Variant packet entry: {}", error));
+                parsedMoobloomVariant.result().ifPresent(parsedMoobloomVariants::add);
+            }
 
-			data.put("moobloom_variants", parsedMoobloomVariants);
-			buf.writeNbt(data);
-		}
-	}
+            data.put("moobloom_variants", parsedMoobloomVariants);
+            buf.writeNbt(data);
+        }
+    }
 }

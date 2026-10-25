@@ -7,10 +7,12 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.entries.EmptyLootItem;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+
 import java.util.Set;
 
 public final class NautilusLoot {
-    private NautilusLoot() {}
+    private NautilusLoot() {
+    }
 
     public static void register() {
         var tables = Set.of(BuiltInLootTables.BURIED_TREASURE, BuiltInLootTables.UNDERWATER_RUIN_BIG,

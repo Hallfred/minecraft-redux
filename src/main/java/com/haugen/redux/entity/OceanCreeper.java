@@ -1,13 +1,11 @@
 package com.haugen.redux.entity;
 
-import com.haugen.redux.content.ocean.OceanCreeperContent;
-
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import com.haugen.redux.MinecraftRedux;
+import com.haugen.redux.content.ocean.OceanCreeperContent;
 import com.haugen.redux.entity.base.CreeperType;
 import com.haugen.redux.entity.custom.PufferfishCreeper;
-
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 
 import java.util.Locale;
 

@@ -14,92 +14,89 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
+public final class CitadelBottomProcessor extends StructureProcessor {
+    public static final MapCodec<CitadelBottomProcessor> CODEC = RecordCodecBuilder.mapCodec(instance -> instance
+            .group(
+                    BlockState.CODEC.fieldOf("target_block").forGetter(config -> config.targetBlock),
+                    BlockState.CODEC.fieldOf("target_block_output").forGetter(config -> config.targetBlockOutput),
+                    Direction.CODEC.optionalFieldOf("direction", Direction.DOWN).forGetter(processor -> processor.direction),
+                    Codec.INT.optionalFieldOf("pillar_length", -1).forGetter(config -> config.length))
+            .apply(instance, instance.stable(CitadelBottomProcessor::new)));
 
-public final class CitadelBottomProcessor extends StructureProcessor
+    public final BlockState targetBlock;
+    public final BlockState targetBlockOutput;
+    public final Direction direction;
+    public final int length;
 
-{
-	public static final MapCodec<CitadelBottomProcessor> CODEC = RecordCodecBuilder.mapCodec(instance -> instance
-		.group(
-			BlockState.CODEC.fieldOf("target_block").forGetter(config -> config.targetBlock),
-			BlockState.CODEC.fieldOf("target_block_output").forGetter(config -> config.targetBlockOutput),
-			Direction.CODEC.optionalFieldOf("direction", Direction.DOWN).forGetter(processor -> processor.direction),
-			Codec.INT.optionalFieldOf("pillar_length", -1).forGetter(config -> config.length))
-		.apply(instance, instance.stable(CitadelBottomProcessor::new)));
+    private CitadelBottomProcessor(
+            BlockState targetBlock,
+            BlockState targetBlockOutput,
+            Direction direction,
+            int length
+    ) {
+        this.targetBlock = targetBlock;
+        this.targetBlockOutput = targetBlockOutput;
+        this.direction = direction;
+        this.length = length;
+    }
 
-	public final BlockState targetBlock;
-	public final BlockState targetBlockOutput;
-	public final Direction direction;
-	public final int length;
+    @Override
+    public StructureTemplate.StructureBlockInfo processBlock(
+            LevelReader world,
+            BlockPos pos,
+            BlockPos pivot,
 
-	private CitadelBottomProcessor(
-		BlockState targetBlock,
-		BlockState targetBlockOutput,
-		Direction direction,
-		int length
-	) {
-		this.targetBlock = targetBlock;
-		this.targetBlockOutput = targetBlockOutput;
-		this.direction = direction;
-		this.length = length;
-	}
+            StructureTemplate.StructureBlockInfo originalBlockInfo,
 
-	@Override
-	public StructureTemplate.StructureBlockInfo processBlock(
-		LevelReader world,
-		BlockPos pos,
-		BlockPos pivot,
+            StructureTemplate.StructureBlockInfo currentBlockInfo,
+            StructurePlaceSettings structurePlacementData
+    ) {
+        if (currentBlockInfo.state().is(this.targetBlock.getBlock())) {
+            if (
+                    world instanceof WorldGenRegion chunkRegion
+                            && !chunkRegion.getCenter().equals(new ChunkPos(SectionPos.blockToSectionCoord(currentBlockInfo.pos().getX()), SectionPos.blockToSectionCoord(currentBlockInfo.pos().getZ())))
+            ) {
+                return currentBlockInfo;
+            }
 
-		StructureTemplate.StructureBlockInfo originalBlockInfo,
+            currentBlockInfo = new StructureTemplate.StructureBlockInfo(
+                    currentBlockInfo.pos(),
+                    targetBlockOutput,
+                    currentBlockInfo.nbt()
+            );
+            BlockPos.MutableBlockPos mutable = currentBlockInfo.pos().mutable().move(Direction.DOWN);
+            BlockState currentBlockState = world.getBlockState(mutable);
+            RandomSource random = structurePlacementData.getRandom(currentBlockInfo.pos());
 
-		StructureTemplate.StructureBlockInfo currentBlockInfo,
-		StructurePlaceSettings structurePlacementData
-	) {
-		if (currentBlockInfo.state().is(this.targetBlock.getBlock())) {
-			if (
-				world instanceof WorldGenRegion chunkRegion
-				&& !chunkRegion.getCenter().equals(new ChunkPos(SectionPos.blockToSectionCoord(currentBlockInfo.pos().getX()), SectionPos.blockToSectionCoord(currentBlockInfo.pos().getZ())))
-			) {
-				return currentBlockInfo;
-			}
+            int worldBottomY;
+            int worldTopY;
 
-			currentBlockInfo = new StructureTemplate.StructureBlockInfo(
-				currentBlockInfo.pos(),
-				targetBlockOutput,
-				currentBlockInfo.nbt()
-			);
-			BlockPos.MutableBlockPos mutable = currentBlockInfo.pos().mutable().move(Direction.DOWN);
-			BlockState currentBlockState = world.getBlockState(mutable);
-			RandomSource random = structurePlacementData.getRandom(currentBlockInfo.pos());
+            worldBottomY = world.getMinBuildHeight();
+            worldTopY = world.getMaxBuildHeight();
 
-			int worldBottomY;
-			int worldTopY;
+            while (
+                    mutable.getY() > worldBottomY
+                            && mutable.getY() < worldTopY
+                            && (currentBlockState.isAir() || !world.getFluidState(mutable).isEmpty())
+            ) {
 
-			worldBottomY = world.getMinBuildHeight();
-			worldTopY = world.getMaxBuildHeight();
+                world.getChunk(mutable).setBlockState(mutable, targetBlockOutput, false);
 
-			while (
-				mutable.getY() > worldBottomY
-				&& mutable.getY() < worldTopY
-				&& (currentBlockState.isAir() || !world.getFluidState(mutable).isEmpty())
-			) {
+                mutable.move(Direction.DOWN);
+                currentBlockState = world.getBlockState(mutable);
+            }
+        }
 
-				world.getChunk(mutable).setBlockState(mutable, targetBlockOutput, false);
+        return currentBlockInfo;
+    }
 
-				mutable.move(Direction.DOWN);
-				currentBlockState = world.getBlockState(mutable);
-			}
-		}
+    @Override
 
-		return currentBlockInfo;
-	}
-
-	@Override
-
-	protected StructureProcessorType<?> getType() {
-		return FriendsAndFoesStructureProcessorTypes.CITADEL_BOTTOM_PROCESSOR.get();
-	}
+    protected StructureProcessorType<?> getType() {
+        return FriendsAndFoesStructureProcessorTypes.CITADEL_BOTTOM_PROCESSOR.get();
+    }
 
 }

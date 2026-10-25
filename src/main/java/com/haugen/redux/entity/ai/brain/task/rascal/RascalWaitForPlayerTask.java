@@ -1,5 +1,6 @@
 package com.haugen.redux.entity.ai.brain.task.rascal;
 
+import com.google.common.collect.ImmutableMap;
 import com.haugen.redux.content.mobs.FriendsAndFoes;
 import com.haugen.redux.entity.RascalEntity;
 import com.haugen.redux.entity.ai.brain.RascalBrain;
@@ -7,7 +8,6 @@ import com.haugen.redux.entity.pose.FriendsAndFoesEntityPose;
 import com.haugen.redux.registry.FriendsAndFoesCriterias;
 import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
 import com.haugen.redux.util.MovementUtil;
-import com.google.common.collect.ImmutableMap;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -35,167 +35,165 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 
-public final class RascalWaitForPlayerTask extends Behavior<RascalEntity>
-{
-	private final static int NOD_DURATION = 90;
-	public final static float NOD_RANGE = 5.0F;
+public final class RascalWaitForPlayerTask extends Behavior<RascalEntity> {
+    public final static float NOD_RANGE = 5.0F;
+    private final static int NOD_DURATION = 90;
+    private int nodTicks;
+    private LivingEntity nearestTarget;
 
-	private int nodTicks;
-	private LivingEntity nearestTarget;
+    public RascalWaitForPlayerTask() {
+        super(ImmutableMap.of(
+                MemoryModuleType.NEAREST_VISIBLE_ATTACKABLE_PLAYER, MemoryStatus.REGISTERED,
+                MemoryModuleType.INTERACTION_TARGET, MemoryStatus.VALUE_PRESENT,
+                FriendsAndFoesMemoryModuleTypes.RASCAL_NOD_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT
+        ), NOD_DURATION);
+    }
 
-	public RascalWaitForPlayerTask() {
-		super(ImmutableMap.of(
-			MemoryModuleType.NEAREST_VISIBLE_ATTACKABLE_PLAYER, MemoryStatus.REGISTERED,
-			MemoryModuleType.INTERACTION_TARGET, MemoryStatus.VALUE_PRESENT,
-			FriendsAndFoesMemoryModuleTypes.RASCAL_NOD_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT
-		), NOD_DURATION);
-	}
+    @Override
+    protected boolean checkExtraStartConditions(ServerLevel world, RascalEntity rascal) {
+        if (rascal.hasCustomName()) {
+            return false;
+        }
 
-	@Override
-	protected boolean checkExtraStartConditions(ServerLevel world, RascalEntity rascal) {
-		if (rascal.hasCustomName()) {
-			return false;
-		}
+        LivingEntity nearestTarget = rascal.getBrain().getMemory(MemoryModuleType.NEAREST_VISIBLE_ATTACKABLE_PLAYER).orElse(null);
 
-		LivingEntity nearestTarget = rascal.getBrain().getMemory(MemoryModuleType.NEAREST_VISIBLE_ATTACKABLE_PLAYER).orElse(null);
+        if (nearestTarget == null) {
+            nearestTarget = rascal.getBrain().getMemory(MemoryModuleType.INTERACTION_TARGET).orElse(null);
+        }
 
-		if (nearestTarget == null) {
-			nearestTarget = rascal.getBrain().getMemory(MemoryModuleType.INTERACTION_TARGET).orElse(null);
-		}
+        if (
+                nearestTarget == null
+                        || rascal.distanceTo(nearestTarget) > NOD_RANGE
+                        || !nearestTarget.isAlive()
+                        || (
+                        nearestTarget instanceof Player
+                                && (
+                                nearestTarget.isSpectator()
+                                        || ((Player) nearestTarget).isCreative()
+                        )
+                )
+        ) {
+            return false;
+        }
 
-		if (
-			nearestTarget == null
-			|| rascal.distanceTo(nearestTarget) > NOD_RANGE
-			|| !nearestTarget.isAlive()
-			|| (
-				nearestTarget instanceof Player
-				&& (
-					nearestTarget.isSpectator()
-					|| ((Player) nearestTarget).isCreative()
-				)
-			)
-		) {
-			return false;
-		}
+        this.nearestTarget = nearestTarget;
 
-		this.nearestTarget = nearestTarget;
+        return true;
+    }
 
-		return true;
-	}
+    @Override
+    protected void start(ServerLevel world, RascalEntity rascal, long time) {
+        MovementUtil.stopMovement(rascal);
+        BehaviorUtils.lookAtEntity(rascal, this.nearestTarget);
+        rascal.getLookControl().setLookAt(this.nearestTarget);
+        rascal.getLookControl().tick();
 
-	@Override
-	protected void start(ServerLevel world, RascalEntity rascal, long time) {
-		MovementUtil.stopMovement(rascal);
-		BehaviorUtils.lookAtEntity(rascal, this.nearestTarget);
-		rascal.getLookControl().setLookAt(this.nearestTarget);
-		rascal.getLookControl().tick();
+        this.nodTicks = 0;
+        rascal.addToCaughtCount();
+        rascal.disableAmbientSounds();
+    }
 
-		this.nodTicks = 0;
-		rascal.addToCaughtCount();
-		rascal.disableAmbientSounds();
-	}
+    @Override
+    protected boolean canStillUse(ServerLevel world, RascalEntity rascal, long time) {
+        return this.nodTicks <= NOD_DURATION;
+    }
 
-	@Override
-	protected boolean canStillUse(ServerLevel world, RascalEntity rascal, long time) {
-		return this.nodTicks <= NOD_DURATION;
-	}
+    @Override
+    protected void tick(ServerLevel world, RascalEntity rascal, long time) {
+        if (nodTicks == 20) {
+            rascal.spawnHappyParticles();
+            rascal.startNodAnimation();
+            rascal.getLookControl().setLookAt(this.nearestTarget);
+        }
 
-	@Override
-	protected void tick(ServerLevel world, RascalEntity rascal, long time) {
-		if (nodTicks == 20) {
-			rascal.spawnHappyParticles();
-			rascal.startNodAnimation();
-			rascal.getLookControl().setLookAt(this.nearestTarget);
-		}
+        if (nodTicks == 40 && rascal.shouldGiveReward()) {
+            rascal.startGiveRewardAnimation();
+        }
 
-		if (nodTicks == 40 && rascal.shouldGiveReward()) {
-			rascal.startGiveRewardAnimation();
-		}
+        if (nodTicks == 62 && rascal.shouldGiveReward()) {
+            Vec3 targetPos = nearestTarget.position().add(0.0, 1.0, 0.0);
+            LootTable rascalGoodItemsLootTable = world.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, FriendsAndFoes.makeID("rewards/rascal_good_reward")));
+            LootParams lootContextParameterSet = new LootParams.Builder(world)
+                    .withParameter(LootContextParams.ORIGIN, targetPos)
+                    .withParameter(LootContextParams.THIS_ENTITY, this.nearestTarget)
+                    .create(LootContextParamSets.GIFT);
+            ObjectArrayList<ItemStack> rascalGoodRewards = rascalGoodItemsLootTable.getRandomItems(lootContextParameterSet);
 
-		if (nodTicks == 62 && rascal.shouldGiveReward()) {
-			Vec3 targetPos = nearestTarget.position().add(0.0, 1.0, 0.0);
-			LootTable rascalGoodItemsLootTable = world.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, FriendsAndFoes.makeID("rewards/rascal_good_reward")));
-			LootParams lootContextParameterSet = new LootParams.Builder(world)
-				.withParameter(LootContextParams.ORIGIN, targetPos)
-				.withParameter(LootContextParams.THIS_ENTITY, this.nearestTarget)
-				.create(LootContextParamSets.GIFT);
-			ObjectArrayList<ItemStack> rascalGoodRewards = rascalGoodItemsLootTable.getRandomItems(lootContextParameterSet);
+            for (ItemStack rascalReward : rascalGoodRewards) {
+                ItemStack thrownStack;
 
-			for (ItemStack rascalReward : rascalGoodRewards) {
-				ItemStack thrownStack;
+                if (FriendsAndFoes.getConfig().rascalGiveRewardInBundle) {
+                    ItemStack bundleItemStack = Items.BUNDLE.getDefaultInstance();
+                    BundleContents bundleContentsComponent = bundleItemStack.get(DataComponents.BUNDLE_CONTENTS);
 
-				if (FriendsAndFoes.getConfig().rascalGiveRewardInBundle) {
-					ItemStack bundleItemStack = Items.BUNDLE.getDefaultInstance();
-					BundleContents bundleContentsComponent = bundleItemStack.get(DataComponents.BUNDLE_CONTENTS);
+                    if (bundleContentsComponent == null) {
+                        break;
+                    }
 
-					if (bundleContentsComponent == null) {
-						break;
-					}
+                    BundleContents.Mutable builder = new BundleContents.Mutable(bundleContentsComponent);
+                    builder.tryInsert(rascalReward);
+                    bundleItemStack.set(DataComponents.BUNDLE_CONTENTS, builder.toImmutable());
+                    thrownStack = bundleItemStack;
+                } else {
+                    thrownStack = rascalReward;
+                }
 
-					BundleContents.Mutable builder = new BundleContents.Mutable(bundleContentsComponent);
-					builder.tryInsert(rascalReward);
-					bundleItemStack.set(DataComponents.BUNDLE_CONTENTS, builder.toImmutable());
-					thrownStack = bundleItemStack;
-				} else {
-					thrownStack = rascalReward;
-				}
+                BehaviorUtils.throwItem(rascal, thrownStack, nearestTarget.position().add(0.0, 1.0, 0.0));
+                FriendsAndFoesCriterias.COMPLETE_HIDE_AND_SEEK_GAME.get().trigger((ServerPlayer) this.nearestTarget, rascal, thrownStack);
+            }
+        }
 
-				BehaviorUtils.throwItem(rascal, thrownStack, nearestTarget.position().add(0.0, 1.0, 0.0));
-				FriendsAndFoesCriterias.COMPLETE_HIDE_AND_SEEK_GAME.get().trigger((ServerPlayer) this.nearestTarget, rascal, thrownStack);
-			}
-		}
+        this.nodTicks++;
+    }
 
-		this.nodTicks++;
-	}
+    @Override
+    protected void stop(ServerLevel world, RascalEntity rascal, long time) {
+        if (!rascal.hasCustomName()) {
+            rascal.spawnCloudParticles();
+            rascal.playDisappearSound();
 
-	@Override
-	protected void stop(ServerLevel world, RascalEntity rascal, long time) {
-		if (!rascal.hasCustomName()) {
-			rascal.spawnCloudParticles();
-			rascal.playDisappearSound();
+            if (rascal.shouldGiveReward()) {
+                rascal.discard();
+                return;
+            }
 
-			if (rascal.shouldGiveReward()) {
-				rascal.discard();
-				return;
-			}
+            rascal.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, RascalBrain.NOD_COOLDOWN * 20));
+            this.tryToTeleport(world, rascal);
+        }
 
-			rascal.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, RascalBrain.NOD_COOLDOWN * 20));
-			this.tryToTeleport(world, rascal);
-		}
+        rascal.setEntityPose(FriendsAndFoesEntityPose.IDLE);
+        RascalBrain.setNodCooldown(rascal);
+        rascal.enableAmbientSounds();
+    }
 
-		rascal.setEntityPose(FriendsAndFoesEntityPose.IDLE);
-		RascalBrain.setNodCooldown(rascal);
-		rascal.enableAmbientSounds();
-	}
+    private void tryToTeleport(ServerLevel world, RascalEntity rascal) {
+        StructureManager structureAccessor = world.structureManager();
 
-	private void tryToTeleport(ServerLevel world, RascalEntity rascal) {
-		StructureManager structureAccessor = world.structureManager();
+        int worldBottomY = world.getMinBuildHeight();
 
-		int worldBottomY = world.getMinBuildHeight();
+        int logicalHeight = world.getLogicalHeight();
 
-		int logicalHeight = world.getLogicalHeight();
+        for (int i = 0; i < 64; ++i) {
+            double x = rascal.getX() + (rascal.getRandom().nextDouble() - 0.5) * 16.0;
+            double y = Mth.clamp(rascal.getY() + (double) (rascal.getRandom().nextInt(8) - 4), worldBottomY, worldBottomY + logicalHeight - 1);
+            double z = rascal.getZ() + (rascal.getRandom().nextDouble() - 0.5) * 16.0;
 
-		for (int i = 0; i < 64; ++i) {
-			double x = rascal.getX() + (rascal.getRandom().nextDouble() - 0.5) * 16.0;
-			double y = Mth.clamp(rascal.getY() + (double) (rascal.getRandom().nextInt(8) - 4), worldBottomY, worldBottomY + logicalHeight - 1);
-			double z = rascal.getZ() + (rascal.getRandom().nextDouble() - 0.5) * 16.0;
+            if (!structureAccessor.getStructureWithPieceAt(
+                    new BlockPos((int) x, (int) y, (int) z),
+                    StructureTags.MINESHAFT
+            ).isValid()) {
+                continue;
+            }
 
-			if (!structureAccessor.getStructureWithPieceAt(
-				new BlockPos((int) x, (int) y, (int) z),
-				StructureTags.MINESHAFT
-			).isValid()) {
-				continue;
-			}
+            if (rascal.isPassenger()) {
+                rascal.stopRiding();
+            }
 
-			if (rascal.isPassenger()) {
-				rascal.stopRiding();
-			}
+            boolean teleportResult = rascal.randomTeleport(x, y, z, false);
 
-			boolean teleportResult = rascal.randomTeleport(x, y, z, false);
-
-			if (teleportResult && rascal.distanceTo(this.nearestTarget) > 10.0) {
-				return;
-			}
-		}
-	}
+            if (teleportResult && rascal.distanceTo(this.nearestTarget) > 10.0) {
+                return;
+            }
+        }
+    }
 }

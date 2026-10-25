@@ -11,51 +11,48 @@ import net.minecraft.world.level.block.Block;
 
 import net.minecraft.world.level.block.BushBlock;
 
-public final class MoobloomVariant
-{
-	public static final Codec<MoobloomVariant> CODEC = RecordCodecBuilder.create((instance) -> instance.group(
-		Codec.STRING.fieldOf("name").forGetter(MoobloomVariant::getName),
-		BuiltInRegistries.BLOCK.byNameCodec().fieldOf("flower_block").forGetter(MoobloomVariant::getFlower),
-		TagKey.hashedCodec(Registries.BIOME).fieldOf("biomes").forGetter(MoobloomVariant::getBiomes)
-	).apply(instance, instance.stable(MoobloomVariant::new)));
+public final class MoobloomVariant {
+    public static final Codec<MoobloomVariant> CODEC = RecordCodecBuilder.create((instance) -> instance.group(
+            Codec.STRING.fieldOf("name").forGetter(MoobloomVariant::getName),
+            BuiltInRegistries.BLOCK.byNameCodec().fieldOf("flower_block").forGetter(MoobloomVariant::getFlower),
+            TagKey.hashedCodec(Registries.BIOME).fieldOf("biomes").forGetter(MoobloomVariant::getBiomes)
+    ).apply(instance, instance.stable(MoobloomVariant::new)));
 
-	private final String name;
+    private final String name;
 
-	private final BushBlock flower;
+    private final BushBlock flower;
 
-	private final TagKey<Biome> biomes;
+    private final TagKey<Biome> biomes;
 
-	MoobloomVariant(
-		String name,
-		Block flower,
-		TagKey<Biome> biomes
-	) {
-		this.name = name;
+    MoobloomVariant(
+            String name,
+            Block flower,
+            TagKey<Biome> biomes
+    ) {
+        this.name = name;
 
-		this.flower = (BushBlock) flower;
+        this.flower = (BushBlock) flower;
 
-		this.biomes = biomes;
-	}
+        this.biomes = biomes;
+    }
 
-	public String getName() {
-		return this.name;
-	}
+    public String getName() {
+        return this.name;
+    }
 
-	public String getFlowerName() {
-		return this.getFlower().getName().toString();
-	}
+    public String getFlowerName() {
+        return this.getFlower().getName().toString();
+    }
 
-	public BushBlock getFlower()
+    public BushBlock getFlower() {
+        return this.flower;
+    }
 
-	{
-		return this.flower;
-	}
+    public Item getFlowerAsItem() {
+        return this.flower.asItem();
+    }
 
-	public Item getFlowerAsItem() {
-		return this.flower.asItem();
-	}
-
-	public TagKey<Biome> getBiomes() {
-		return this.biomes;
-	}
+    public TagKey<Biome> getBiomes() {
+        return this.biomes;
+    }
 }

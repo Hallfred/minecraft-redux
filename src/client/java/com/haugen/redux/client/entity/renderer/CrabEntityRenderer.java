@@ -1,58 +1,51 @@
 package com.haugen.redux.client.entity.renderer;
 
-import com.haugen.redux.content.mobs.FriendsAndFoes;
 import com.haugen.redux.client.entity.model.CrabEntityModel;
-import com.haugen.redux.entity.CrabEntity;
 import com.haugen.redux.client.registry.FriendsAndFoesEntityModelLayers;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.resources.ResourceLocation;
-
-import net.minecraft.client.renderer.entity.MobRenderer;
+import com.haugen.redux.content.mobs.FriendsAndFoes;
+import com.haugen.redux.entity.CrabEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.resources.ResourceLocation;
 
 @SuppressWarnings({"all"})
 
-public final class CrabEntityRenderer extends MobRenderer<CrabEntity, CrabEntityModel<CrabEntity>>
+public final class CrabEntityRenderer extends MobRenderer<CrabEntity, CrabEntityModel<CrabEntity>> {
+    private static final ResourceLocation TEXTURE = FriendsAndFoes.makeID("textures/entity/crab/crab.png");
 
-{
-	private static final ResourceLocation TEXTURE = FriendsAndFoes.makeID("textures/entity/crab/crab.png");
+    public CrabEntityRenderer(EntityRendererProvider.Context context) {
 
-	public CrabEntityRenderer(EntityRendererProvider.Context context) {
+        super(context, new CrabEntityModel(context.bakeLayer(FriendsAndFoesEntityModelLayers.CRAB_LAYER)), 0.5F);
 
-		super(context, new CrabEntityModel(context.bakeLayer(FriendsAndFoesEntityModelLayers.CRAB_LAYER)), 0.5F);
+    }
 
-	}
+    @Override
 
-	@Override
+    protected float getShadowRadius(CrabEntity crab) {
 
-	protected float getShadowRadius(CrabEntity crab)
+        var shadowRadius = super.getShadowRadius(crab);
 
-	{
+        var isBaby = crab.isBaby();
 
-		var shadowRadius = super.getShadowRadius(crab);
+        shadowRadius = shadowRadius * crab.getSize().getScaleModifier();
 
-		var isBaby = crab.isBaby();
+        if (isBaby) {
+            shadowRadius = shadowRadius * 0.5F;
+        }
 
-		shadowRadius = shadowRadius * crab.getSize().getScaleModifier();
+        return shadowRadius;
+    }
 
-		if(isBaby) {
-			shadowRadius = shadowRadius * 0.5F;
-		}
+    @Override
+    protected void scale(CrabEntity crab, PoseStack poseStack, float partialTickTime) {
+        float scale = crab.getAgeScale();
+        poseStack.scale(scale, scale, scale);
+    }
 
-		return shadowRadius;
-	}
+    @Override
 
-	@Override
-	protected void scale(CrabEntity crab, PoseStack poseStack, float partialTickTime) {
-		float scale = crab.getAgeScale();
-		poseStack.scale(scale, scale, scale);
-	}
-
-	@Override
-
-		public ResourceLocation getTextureLocation(CrabEntity crab)
-
-	{
-		return TEXTURE;
-	}
+    public ResourceLocation getTextureLocation(CrabEntity crab) {
+        return TEXTURE;
+    }
 }

@@ -6,84 +6,70 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.UUID;
 
-public final class VersionedNbt
-{
+public final class VersionedNbt {
 
-	public static String getString(CompoundTag nbt, String key, String defaultValue)
+    public static String getString(CompoundTag nbt, String key, String defaultValue) {
 
-	{
+        return nbt.contains(key) ? nbt.getString(key) : defaultValue;
 
-		return nbt.contains(key) ? nbt.getString(key) : defaultValue;
+    }
 
-	}
+    public static int getInt(CompoundTag nbt, String key, int defaultValue) {
 
-	public static int getInt(CompoundTag nbt, String key, int defaultValue)
-	{
+        return nbt.contains(key) ? nbt.getInt(key) : defaultValue;
 
-		return nbt.contains(key) ? nbt.getInt(key) : defaultValue;
+    }
 
-	}
+    public static float getFloat(CompoundTag nbt, String key, float defaultValue) {
 
-	public static float getFloat(CompoundTag nbt, String key, float defaultValue)
-	{
+        return nbt.contains(key) ? nbt.getFloat(key) : defaultValue;
 
-		return nbt.contains(key) ? nbt.getFloat(key) : defaultValue;
+    }
 
-	}
+    public static double getDouble(CompoundTag nbt, String key, double defaultValue) {
 
-	public static double getDouble(CompoundTag nbt, String key, double defaultValue)
-	{
+        return nbt.contains(key) ? nbt.getDouble(key) : defaultValue;
 
-		return nbt.contains(key) ? nbt.getDouble(key) : defaultValue;
+    }
 
-	}
+    public static boolean getBoolean(CompoundTag nbt, String key, boolean defaultValue) {
 
-	public static boolean getBoolean(CompoundTag nbt, String key, boolean defaultValue)
+        return nbt.contains(key) ? nbt.getBoolean(key) : defaultValue;
 
-	{
+    }
 
-		return nbt.contains(key) ? nbt.getBoolean(key) : defaultValue;
+    public static CompoundTag getCompound(CompoundTag nbt, String key) {
 
-	}
+        return nbt.contains(key) ? nbt.getCompound(key) : new CompoundTag();
 
-	public static CompoundTag getCompound(CompoundTag nbt, String key)
+    }
 
-	{
+    public static ListTag getList(CompoundTag nbt, String key) {
 
-		return nbt.contains(key) ? nbt.getCompound(key) : new CompoundTag();
+        return nbt.getList(key, 10);
 
-	}
+    }
 
-	public static ListTag getList(CompoundTag nbt, String key) {
+    public static void putUUID(CompoundTag saveData, String key, @Nullable UUID uuid) {
+        if (uuid == null) {
+            return;
+        }
 
-		return nbt.getList(key, 10);
+        saveData.putUUID(key, uuid);
 
-	}
+    }
 
-	public static void putUUID(CompoundTag saveData, String key, @Nullable UUID uuid)
+    @Nullable
 
-	{
-		if(uuid == null) {
-			return;
-		}
+    public static UUID getUUID(CompoundTag saveData, String key) {
 
-		saveData.putUUID(key, uuid);
+        if (saveData.contains(key)) {
 
-	}
+            return saveData.getUUID(key);
 
-	@Nullable
+        }
 
-	public static UUID getUUID(CompoundTag saveData, String key)
+        return null;
 
-	{
-
-		if(saveData.contains(key)) {
-
-			return saveData.getUUID(key);
-
-		}
-
-		return null;
-
-	}
+    }
 }

@@ -1,5 +1,6 @@
 package com.haugen.redux.entity;
 
+import com.haugen.redux.entity.base.ReduxGeoEntity;
 import com.haugen.redux.registry.ReduxEntities;
 import com.haugen.redux.registry.ReduxSoundEvents;
 import com.haugen.redux.registry.ReduxTags;
@@ -22,7 +23,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -30,30 +31,25 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import com.haugen.redux.entity.base.ReduxGeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimatableManager;
-import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.*;
 import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.RawAnimation;
-import software.bernie.geckolib.animation.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.Objects;
 
 @SuppressWarnings("unused")
 public class Lizard extends TamableAnimal implements ReduxGeoEntity {
-    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
-    private static final EntityDataAccessor<Integer> VARIANT_ID = SynchedEntityData.defineId(Lizard.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Boolean> HAS_TAIL = SynchedEntityData.defineId(Lizard.class, EntityDataSerializers.BOOLEAN);
-    private static final Ingredient TEMPT_INGREDIENT = Ingredient.of(ReduxTags.ItemTags.LIZARD_TEMPT_ITEMS);
-    private LizardAvoidEntityGoal<Player> avoidPlayersGoal;
-    private int tailRegrowCooldown = 0;
-
     protected static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.sf_nba.lizard.idle");
     protected static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.sf_nba.lizard.walk");
     protected static final RawAnimation SIT = RawAnimation.begin().thenLoop("animation.sf_nba.lizard.sit");
     protected static final RawAnimation SLEEP = RawAnimation.begin().thenLoop("animation.sf_nba.lizard.sleep");
+    private static final EntityDataAccessor<Integer> VARIANT_ID = SynchedEntityData.defineId(Lizard.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> HAS_TAIL = SynchedEntityData.defineId(Lizard.class, EntityDataSerializers.BOOLEAN);
+    private static final Ingredient TEMPT_INGREDIENT = Ingredient.of(ReduxTags.ItemTags.LIZARD_TEMPT_ITEMS);
+    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+    private LizardAvoidEntityGoal<Player> avoidPlayersGoal;
+    private int tailRegrowCooldown = 0;
 
     public Lizard(EntityType<? extends TamableAnimal> entityType, Level level) {
         super(entityType, level);
@@ -111,7 +107,8 @@ public class Lizard extends TamableAnimal implements ReduxGeoEntity {
                 return InteractionResult.SUCCESS;
             }
             InteractionResult interactionResult = super.mobInteract(player, hand);
-            if (interactionResult.consumesAction() && !this.isBaby() || !this.isOwnedBy(player)) return interactionResult;
+            if (interactionResult.consumesAction() && !this.isBaby() || !this.isOwnedBy(player))
+                return interactionResult;
             this.setOrderedToSit(!this.isOrderedToSit());
             this.jumping = false;
             this.navigation.stop();
@@ -127,10 +124,10 @@ public class Lizard extends TamableAnimal implements ReduxGeoEntity {
             this.navigation.stop();
             this.setTarget(null);
             this.setOrderedToSit(true);
-            this.level().broadcastEntityEvent(this, (byte)7);
+            this.level().broadcastEntityEvent(this, (byte) 7);
             return InteractionResult.SUCCESS;
         } else {
-            this.level().broadcastEntityEvent(this, (byte)6);
+            this.level().broadcastEntityEvent(this, (byte) 6);
         }
         return InteractionResult.SUCCESS;
     }
@@ -270,9 +267,9 @@ public class Lizard extends TamableAnimal implements ReduxGeoEntity {
     }
 
     static class LizardTemptGoal extends TemptGoal {
+        private final Lizard lizard;
         @Nullable
         private Player selectedPlayer;
-        private final Lizard lizard;
 
         public LizardTemptGoal(Lizard lizard, double speedModifier, Ingredient ingredient, boolean canScare) {
             super(lizard, speedModifier, ingredient, canScare);

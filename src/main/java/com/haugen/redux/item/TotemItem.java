@@ -8,15 +8,14 @@ import net.minecraft.world.item.TooltipFlag;
 
 import java.util.List;
 
-public class TotemItem extends Item
-{
-	public TotemItem(Properties properties) {
-		super(properties);
-	}
+public class TotemItem extends Item {
+    public TotemItem(Properties properties) {
+        super(properties);
+    }
 
-	@Override
-	public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-		super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
-		tooltipComponents.add(Component.translatable("minecraft-redux.totem_trigger_tooltip").withStyle(ChatFormatting.GRAY));
-	}
+    @Override
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
+        tooltipComponents.add(Component.translatable("minecraft-redux.totem_trigger_tooltip").withStyle(ChatFormatting.GRAY));
+    }
 }

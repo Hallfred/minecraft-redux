@@ -2,8 +2,8 @@ package com.haugen.redux.worldgen;
 
 import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.registry.ReduxBlocks;
-import com.haugen.redux.worldgen.tree.PalmTrunkPlacer;
 import com.haugen.redux.worldgen.tree.PalmFoliagePlacer;
+import com.haugen.redux.worldgen.tree.PalmTrunkPlacer;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
@@ -16,6 +16,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.TreeConfigurati
 import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+
 import java.util.List;
 
 public final class ReduxConfiguredFeatures {
@@ -28,18 +29,23 @@ public final class ReduxConfiguredFeatures {
             PALM_ORIGINAL, PALM_STRAIGHT, PALM_WROUGHT, PALM_MESSY, PALM,
             com.haugen.redux.worldgen.plant.ReduxPlantFeatures.GOLDEN,
             com.haugen.redux.worldgen.plant.ReduxPlantFeatures.PEAR);
-    private ReduxConfiguredFeatures() {}
+
+    private ReduxConfiguredFeatures() {
+    }
+
     private static ResourceKey<ConfiguredFeature<?, ?>> key(String name) {
         return ResourceKey.create(Registries.CONFIGURED_FEATURE, MinecraftRedux.id(name));
     }
+
     private static void tree(BootstrapContext<ConfiguredFeature<?, ?>> context,
-            ResourceKey<ConfiguredFeature<?, ?>> key, String variant) {
+                             ResourceKey<ConfiguredFeature<?, ?>> key, String variant) {
         context.register(key, new ConfiguredFeature<>(Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         BlockStateProvider.simple(ReduxBlocks.PALM_LOG), new PalmTrunkPlacer(variant),
                         BlockStateProvider.simple(ReduxBlocks.PALM_LEAVES), new PalmFoliagePlacer(variant),
                         new TwoLayersFeatureSize(0, 0, 0)).ignoreVines().build()));
     }
+
     public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         com.haugen.redux.worldgen.plant.ReduxPlantFeatures.bootstrapConfigured(context);
         tree(context, PALM_ORIGINAL, "original");

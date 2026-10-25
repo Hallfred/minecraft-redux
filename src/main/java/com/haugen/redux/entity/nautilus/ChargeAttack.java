@@ -1,9 +1,8 @@
 // Adapted from ItsBlackGear/VanillaBackport, branch 1.21.1. See THIRD_PARTY_NOTICES.md.
 package com.haugen.redux.entity.nautilus;
 
-import com.haugen.redux.content.ocean.NautilusContent;
-
 import com.google.common.collect.ImmutableMap;
+import com.haugen.redux.content.ocean.NautilusContent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
@@ -24,6 +23,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 public class ChargeAttack extends Behavior<Animal> {
@@ -36,19 +36,19 @@ public class ChargeAttack extends Behavior<Animal> {
     private final SoundEvent chargeSound;
     private Vec3 chargeVelocityVector;
     private Vec3 startPosition;
-    
+
     public ChargeAttack(
-        int timeBetweenAttacks,
-        TargetingConditions chargeTargeting,
-        float speed,
-        float knockbackForce,
-        double maxTargetDetectionDistance,
-        double maxChargeDistance,
-        SoundEvent chargeSound
+            int timeBetweenAttacks,
+            TargetingConditions chargeTargeting,
+            float speed,
+            float knockbackForce,
+            double maxTargetDetectionDistance,
+            double maxChargeDistance,
+            SoundEvent chargeSound
     ) {
         super(ImmutableMap.of(
-            NautilusContent.CHARGE_COOLDOWN_TICKS.get(), MemoryStatus.VALUE_ABSENT,
-            MemoryModuleType.ATTACK_TARGET, MemoryStatus.VALUE_PRESENT
+                NautilusContent.CHARGE_COOLDOWN_TICKS.get(), MemoryStatus.VALUE_ABSENT,
+                MemoryModuleType.ATTACK_TARGET, MemoryStatus.VALUE_PRESENT
         ));
         this.timeBetweenAttacks = timeBetweenAttacks;
         this.chargeTargeting = chargeTargeting;
@@ -60,12 +60,12 @@ public class ChargeAttack extends Behavior<Animal> {
         this.chargeVelocityVector = Vec3.ZERO;
         this.startPosition = Vec3.ZERO;
     }
-    
+
     @Override
     protected boolean checkExtraStartConditions(ServerLevel level, Animal owner) {
         return owner.getBrain().hasMemoryValue(MemoryModuleType.ATTACK_TARGET);
     }
-    
+
     @Override
     protected boolean canStillUse(ServerLevel level, Animal entity, long gameTime) {
         Brain<?> brain = entity.getBrain();
@@ -85,7 +85,7 @@ public class ChargeAttack extends Behavior<Animal> {
             }
         }
     }
-    
+
     @Override
     protected void start(ServerLevel level, Animal entity, long gameTime) {
         Brain<?> brain = entity.getBrain();
@@ -97,7 +97,7 @@ public class ChargeAttack extends Behavior<Animal> {
             entity.playSound(this.chargeSound);
         }
     }
-    
+
     @Override
     protected void tick(ServerLevel level, Animal entity, long gameTime) {
         Brain<?> brain = entity.getBrain();
@@ -107,17 +107,17 @@ public class ChargeAttack extends Behavior<Animal> {
         List<LivingEntity> collidingEntities = new ArrayList<>(1);
         level.getEntities(EntityTypeTest.forClass(LivingEntity.class), entity.getBoundingBox(), target -> this.chargeTargeting.test(entity, target), collidingEntities, 1);
         if (!collidingEntities.isEmpty()) {
-            LivingEntity closestAttackTarget = collidingEntities.get(0);
+            LivingEntity closestAttackTarget = collidingEntities.getFirst();
             if (entity.hasPassenger(closestAttackTarget)) {
                 return;
             }
-            
+
             this.dealDamageToTarget(level, entity, closestAttackTarget);
-            this.dealKnockback(level, entity, closestAttackTarget);
+            this.dealKnockback(entity, closestAttackTarget);
             this.stop(level, entity, gameTime);
         }
     }
-    
+
     private void dealDamageToTarget(ServerLevel level, Animal entity, LivingEntity target) {
         DamageSource source = level.damageSources().mobAttack(entity);
         float damage = (float) entity.getAttributeValue(Attributes.ATTACK_DAMAGE);
@@ -125,10 +125,10 @@ public class ChargeAttack extends Behavior<Animal> {
             EnchantmentHelper.doPostAttackEffects(level, target, source);
         }
     }
-    
-    private void dealKnockback(ServerLevel level, Animal entity, LivingEntity target) {
-        int movementSpeedLevel = entity.hasEffect(MobEffects.MOVEMENT_SPEED) ? entity.getEffect(MobEffects.MOVEMENT_SPEED).getAmplifier() + 1 : 0;
-        int movementSlowdownLevel = entity.hasEffect(MobEffects.MOVEMENT_SLOWDOWN) ? entity.getEffect(MobEffects.MOVEMENT_SLOWDOWN).getAmplifier() + 1 : 0;
+
+    private void dealKnockback(Animal entity, LivingEntity target) {
+        int movementSpeedLevel = entity.hasEffect(MobEffects.MOVEMENT_SPEED) ? Objects.requireNonNull(entity.getEffect(MobEffects.MOVEMENT_SPEED)).getAmplifier() + 1 : 0;
+        int movementSlowdownLevel = entity.hasEffect(MobEffects.MOVEMENT_SLOWDOWN) ? Objects.requireNonNull(entity.getEffect(MobEffects.MOVEMENT_SLOWDOWN)).getAmplifier() + 1 : 0;
         float speedBoostPower = 0.25F * (movementSpeedLevel - movementSlowdownLevel);
         float speedFactor = Mth.clamp(this.speed * (float) entity.getAttributeValue(Attributes.MOVEMENT_SPEED), 0.2F, 2.0F) + speedBoostPower;
         float knockback = speedFactor * this.knockbackForce;
@@ -137,7 +137,7 @@ public class ChargeAttack extends Behavior<Animal> {
             entity.setDeltaMovement(entity.getDeltaMovement().multiply(0.6, 4.0, 0.6));
         }
     }
-    
+
     @Override
     protected void stop(ServerLevel level, Animal entity, long gameTime) {
         entity.getBrain().setMemory(NautilusContent.CHARGE_COOLDOWN_TICKS.get(), this.timeBetweenAttacks);

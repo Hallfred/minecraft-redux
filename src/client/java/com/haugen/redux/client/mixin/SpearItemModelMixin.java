@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 public class SpearItemModelMixin {
     @ModifyVariable(method = "render", at = @At("HEAD"), argsOnly = true)
     private BakedModel redux$heldSpear(BakedModel original, ItemStack stack, ItemDisplayContext context,
-                                     boolean leftHand, PoseStack pose, MultiBufferSource buffers, int light, int overlay, BakedModel model) {
+                                       boolean leftHand, PoseStack pose, MultiBufferSource buffers, int light, int overlay, BakedModel model) {
         if (stack.getItem() instanceof SpearItem && (context.firstPerson()
                 || context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND || context == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND)) {
             return SpearRendering.heldModel(stack);

@@ -1,9 +1,13 @@
 package com.haugen.redux.entity;
 
+import com.haugen.redux.entity.ai.goal.*;
 import com.haugen.redux.entity.base.EggLayingAnimal;
 import com.haugen.redux.entity.base.ReduxAnimal;
-import com.haugen.redux.entity.ai.goal.*;
-import com.haugen.redux.registry.*;
+import com.haugen.redux.entity.base.ReduxGeoEntity;
+import com.haugen.redux.registry.ReduxBlocks;
+import com.haugen.redux.registry.ReduxEntities;
+import com.haugen.redux.registry.ReduxSoundEvents;
+import com.haugen.redux.registry.ReduxTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -27,32 +31,23 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.pathfinder.PathType;
-import com.haugen.redux.entity.base.ReduxGeoEntity;
-import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimatableManager;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.RawAnimation;
-import software.bernie.geckolib.animation.PlayState;
-import software.bernie.geckolib.util.GeckoLibUtil;
-
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-@SuppressWarnings("resource")
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.*;
+import software.bernie.geckolib.animation.AnimationState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 public class AlligatorEntity extends ReduxAnimal implements ReduxGeoEntity, EggLayingAnimal {
 
-    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private static final Ingredient FOOD_ITEMS = Ingredient.of(ReduxTags.ItemTags.ALLIGATOR_FOOD_ITEMS);
     private static final EntityDataAccessor<Boolean> HAS_EGG = SynchedEntityData.defineId(AlligatorEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> LAYING_EGG = SynchedEntityData.defineId(AlligatorEntity.class, EntityDataSerializers.BOOLEAN);
-
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.alligator.idle");
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.alligator.walk");
     private static final RawAnimation SWIM = RawAnimation.begin().thenLoop("animation.alligator.swim");
     private static final RawAnimation BITE = RawAnimation.begin().thenPlay("animation.alligator.bite");
-
+    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     int layEggCounter;
 
     public AlligatorEntity(EntityType<? extends ReduxAnimal> entityType, Level level) {
@@ -62,6 +57,15 @@ public class AlligatorEntity extends ReduxAnimal implements ReduxGeoEntity, EggL
 
     public static boolean checkAlligatorSpawnRules(EntityType<? extends AlligatorEntity> type, LevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random) {
         return level.getBlockState(pos.below()).is(BlockTags.DIRT) && level.getRawBrightness(pos, 0) > 8;
+    }
+
+    public static AttributeSupplier.@NotNull Builder createAttributes() {
+        return Mob.createMobAttributes()
+                .add(Attributes.MOVEMENT_SPEED, 0.2)
+                .add(Attributes.MAX_HEALTH, 30.0)
+                .add(Attributes.ATTACK_DAMAGE, 6.0)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.60)
+                .add(Attributes.STEP_HEIGHT, 1.0);
     }
 
     @Nullable
@@ -76,7 +80,6 @@ public class AlligatorEntity extends ReduxAnimal implements ReduxGeoEntity, EggL
         return this.isBaby() ? ReduxSoundEvents.GATOR_DEATH_BABY.get() : ReduxSoundEvents.GATOR_DEATH.get();
     }
 
-
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {
@@ -87,15 +90,6 @@ public class AlligatorEntity extends ReduxAnimal implements ReduxGeoEntity, EggL
     @Override
     public AgeableMob getBreedOffspring(@NotNull ServerLevel serverLevel, @NotNull AgeableMob ageableMob) {
         return ReduxEntities.ALLIGATOR.create(serverLevel);
-    }
-
-    public static AttributeSupplier.@NotNull Builder createAttributes() {
-        return Mob.createMobAttributes()
-                .add(Attributes.MOVEMENT_SPEED, 0.2)
-                .add(Attributes.MAX_HEALTH, 30.0)
-                .add(Attributes.ATTACK_DAMAGE, 6.0)
-                .add(Attributes.KNOCKBACK_RESISTANCE, 0.60)
-                .add(Attributes.STEP_HEIGHT, 1.0);
     }
 
     @Override
@@ -114,7 +108,7 @@ public class AlligatorEntity extends ReduxAnimal implements ReduxGeoEntity, EggL
         this.targetSelector.addGoal(1, new BabyHurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, (entity) -> !this.isBaby() && entity.isInWater()));
         this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 10, true, false, (entity) -> {
-            if(entity instanceof AlligatorEntity) return false;
+            if (entity instanceof AlligatorEntity) return false;
             Iterable<BlockPos> list = BlockPos.betweenClosed(entity.blockPosition().offset(-2, -2, -2), entity.blockPosition().offset(2, 2, 2));
             boolean isEntityNearAlligatorEggs = false;
             for (BlockPos pos : list) {

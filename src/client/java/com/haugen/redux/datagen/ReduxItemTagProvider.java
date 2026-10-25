@@ -1,8 +1,8 @@
 package com.haugen.redux.datagen;
 
-import com.haugen.redux.registry.ReduxBlocks;
-import com.haugen.redux.content.wood.WoodContent;
 import com.haugen.redux.content.stone.StoneContent;
+import com.haugen.redux.content.wood.WoodContent;
+import com.haugen.redux.registry.ReduxBlocks;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.minecraft.core.HolderLookup;
@@ -34,7 +34,8 @@ public class ReduxItemTagProvider extends FabricTagProvider.ItemTagProvider {
                     case TRAPDOOR -> getOrCreateTagBuilder(ItemTags.WOODEN_TRAPDOORS).add(block.asItem());
                     case PRESSURE_PLATE -> getOrCreateTagBuilder(ItemTags.WOODEN_PRESSURE_PLATES).add(block.asItem());
                     case BUTTON -> getOrCreateTagBuilder(ItemTags.WOODEN_BUTTONS).add(block.asItem());
-                    case FENCE_GATE -> { }
+                    case FENCE_GATE -> {
+                    }
                 }
             });
         }

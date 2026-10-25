@@ -3,21 +3,20 @@ package com.haugen.redux.entity.ai.goal.mauler;
 import com.haugen.redux.entity.MaulerEntity;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 
-public final class MaulerLookAroundGoal extends RandomLookAroundGoal
-{
-	private final MaulerEntity mauler;
+public final class MaulerLookAroundGoal extends RandomLookAroundGoal {
+    private final MaulerEntity mauler;
 
-	public MaulerLookAroundGoal(MaulerEntity mauler) {
-		super(mauler);
-		this.mauler = mauler;
-	}
+    public MaulerLookAroundGoal(MaulerEntity mauler) {
+        super(mauler);
+        this.mauler = mauler;
+    }
 
-	@Override
-	public boolean canUse() {
-		if (this.mauler.isBurrowedDown()) {
-			return false;
-		}
+    @Override
+    public boolean canUse() {
+        if (this.mauler.isBurrowedDown()) {
+            return false;
+        }
 
-		return super.canUse();
-	}
+        return super.canUse();
+    }
 }

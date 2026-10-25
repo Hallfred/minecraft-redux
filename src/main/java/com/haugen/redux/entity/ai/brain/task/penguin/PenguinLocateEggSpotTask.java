@@ -2,10 +2,6 @@ package com.haugen.redux.entity.ai.brain.task.penguin;
 
 import com.haugen.redux.entity.PenguinEntity;
 import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.ArrayList;
-import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.resources.ResourceKey;
@@ -13,68 +9,71 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.behavior.Behavior;
 import net.minecraft.world.entity.ai.memory.MemoryStatus;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 
-public final class PenguinLocateEggSpotTask extends Behavior<PenguinEntity>
-{
-	private static final int SEARCH_DISTANCE = 16;
+import java.util.ArrayList;
+import java.util.Map;
 
-	public PenguinLocateEggSpotTask() {
-		super(Map.of(
-			FriendsAndFoesMemoryModuleTypes.PENGUIN_HAS_EGG.get(), MemoryStatus.VALUE_PRESENT,
-			FriendsAndFoesMemoryModuleTypes.PENGUIN_EGG_POS.get(), MemoryStatus.VALUE_ABSENT
-		));
-	}
+public final class PenguinLocateEggSpotTask extends Behavior<PenguinEntity> {
+    private static final int SEARCH_DISTANCE = 16;
 
-	@Override
-	protected void start(ServerLevel world, PenguinEntity penguin, long time) {
-		BlockPos eggSpotPos = this.findRandomEggSpot(penguin);
+    public PenguinLocateEggSpotTask() {
+        super(Map.of(
+                FriendsAndFoesMemoryModuleTypes.PENGUIN_HAS_EGG.get(), MemoryStatus.VALUE_PRESENT,
+                FriendsAndFoesMemoryModuleTypes.PENGUIN_EGG_POS.get(), MemoryStatus.VALUE_ABSENT
+        ));
+    }
 
-		if (eggSpotPos == null) {
-			penguin.setHasEgg(false);
-			penguin.setInLoveTime(600);
-			return;
-		}
+    @Override
+    protected void start(ServerLevel world, PenguinEntity penguin, long time) {
+        BlockPos eggSpotPos = this.findRandomEggSpot(penguin);
 
-		ResourceKey<Level> registryKey = penguin.level().dimension();
-		penguin.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.PENGUIN_EGG_POS.get(), GlobalPos.of(registryKey, eggSpotPos));
-	}
+        if (eggSpotPos == null) {
+            penguin.setHasEgg(false);
+            penguin.setInLoveTime(600);
+            return;
+        }
 
-	private ArrayList<BlockPos> findEggSpots(PenguinEntity penguin) {
-		BlockPos blockPos = penguin.blockPosition();
-		ArrayList<BlockPos> eggSpots = new ArrayList<>();
+        ResourceKey<Level> registryKey = penguin.level().dimension();
+        penguin.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.PENGUIN_EGG_POS.get(), GlobalPos.of(registryKey, eggSpotPos));
+    }
 
-		for (int y = 0; y <= SEARCH_DISTANCE; y = y > 0 ? -y:1 - y) {
-			for (int radius = 0; radius < SEARCH_DISTANCE; ++radius) {
-				for (int x = 0; x <= radius; x = x > 0 ? -x:1 - x) {
-					for (int z = x < radius && x > -radius ? radius:0; z <= radius; z = z > 0 ? -z:1 - z) {
-						BlockPos.MutableBlockPos possibleEggSpotBlockPos = new BlockPos.MutableBlockPos();
-						possibleEggSpotBlockPos.setWithOffset(blockPos, x, y - 1, z);
+    private ArrayList<BlockPos> findEggSpots(PenguinEntity penguin) {
+        BlockPos blockPos = penguin.blockPosition();
+        ArrayList<BlockPos> eggSpots = new ArrayList<>();
 
-						if (!blockPos.closerThan(possibleEggSpotBlockPos, SEARCH_DISTANCE)) {
-							continue;
-						}
+        for (int y = 0; y <= SEARCH_DISTANCE; y = y > 0 ? -y : 1 - y) {
+            for (int radius = 0; radius < SEARCH_DISTANCE; ++radius) {
+                for (int x = 0; x <= radius; x = x > 0 ? -x : 1 - x) {
+                    for (int z = x < radius && x > -radius ? radius : 0; z <= radius; z = z > 0 ? -z : 1 - z) {
+                        BlockPos.MutableBlockPos possibleEggSpotBlockPos = new BlockPos.MutableBlockPos();
+                        possibleEggSpotBlockPos.setWithOffset(blockPos, x, y - 1, z);
 
-						if (!penguin.isEggSpotAccessible(possibleEggSpotBlockPos)) {
-							continue;
-						}
+                        if (!blockPos.closerThan(possibleEggSpotBlockPos, SEARCH_DISTANCE)) {
+                            continue;
+                        }
 
-						eggSpots.add(possibleEggSpotBlockPos);
-					}
-				}
-			}
-		}
+                        if (!penguin.isEggSpotAccessible(possibleEggSpotBlockPos)) {
+                            continue;
+                        }
 
-		return eggSpots;
-	}
+                        eggSpots.add(possibleEggSpotBlockPos);
+                    }
+                }
+            }
+        }
 
-	@Nullable
-	private BlockPos findRandomEggSpot(PenguinEntity penguin) {
-		ArrayList<BlockPos> eggSpots = this.findEggSpots(penguin);
+        return eggSpots;
+    }
 
-		if (eggSpots.isEmpty()) {
-			return null;
-		}
+    @Nullable
+    private BlockPos findRandomEggSpot(PenguinEntity penguin) {
+        ArrayList<BlockPos> eggSpots = this.findEggSpots(penguin);
 
-		return eggSpots.get(penguin.getRandom().nextInt(eggSpots.size()));
-	}
+        if (eggSpots.isEmpty()) {
+            return null;
+        }
+
+        return eggSpots.get(penguin.getRandom().nextInt(eggSpots.size()));
+    }
 }

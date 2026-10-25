@@ -1,11 +1,9 @@
 package com.haugen.redux.mixin.mobs;
 
+import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
 
-import net.minecraft.world.entity.LivingEntity;
-
 @Mixin(LivingEntity.class)
-public interface MannequinAccessor
-{
+public interface MannequinAccessor {
 }
 

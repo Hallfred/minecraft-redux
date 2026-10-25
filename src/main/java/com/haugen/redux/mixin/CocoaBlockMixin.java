@@ -2,7 +2,6 @@ package com.haugen.redux.mixin;
 
 import com.haugen.redux.registry.ReduxBlocks;
 import net.minecraft.core.BlockPos;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.CocoaBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;

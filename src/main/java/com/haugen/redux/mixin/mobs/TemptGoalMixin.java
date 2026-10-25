@@ -4,6 +4,7 @@ import com.haugen.redux.entity.TuffGolemEntity;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import org.jetbrains.annotations.Nullable;
@@ -13,151 +14,139 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
-import net.minecraft.world.entity.PathfinderMob;
-
 @Mixin(TemptGoal.class)
-public abstract class TemptGoalMixin
-{
-	@Shadow
-	@Final
-	protected double speedModifier;
+public abstract class TemptGoalMixin {
+    @Final
+    @Shadow
 
-	@Shadow
-	private boolean isRunning;
+    protected PathfinderMob mob;
+    @Shadow
+    @Final
+    private double speedModifier;
+    @Shadow
+    private boolean isRunning;
+    @Final
+    @Shadow
+    private TargetingConditions targetingConditions;
+    @Unique
+    @Nullable
+    private TuffGolemEntity friendsandfoes$closestTuffGolem;
+    @Unique
+    private double friendsandfoes$lastTuffGolemX;
+    @Unique
+    private double friendsandfoes$lastTuffGolemY;
+    @Unique
+    private double friendsandfoes$lastTuffGolemZ;
+    @Unique
+    private double friendsandfoes$lastTuffGolemPitch;
+    @Unique
+    private double friendsandfoes$lastTuffGolemYaw;
 
-	@Final
-	@Shadow
+    @Final
+    @Shadow
+    protected abstract boolean canScare();
 
-	protected PathfinderMob mob;
+    @Unique
+    private boolean friendsandfoes$canStartWithReturn() {
+        this.friendsandfoes$closestTuffGolem = (this.mob.level()).getNearestEntity(
+                TuffGolemEntity.class,
+                this.targetingConditions,
+                this.mob,
+                this.mob.getX(),
+                this.mob.getY(),
+                this.mob.getZ(),
+                this.mob.getBoundingBox().inflate(16.0F, 3.0D, 16.0F)
+        );
 
-	@Final
-	@Shadow
-	private TargetingConditions targetingConditions;
+        return this.friendsandfoes$closestTuffGolem != null;
+    }
 
-	@Final
-	@Shadow
-	protected abstract boolean canScare();
+    @ModifyReturnValue(
+            method = "canUse",
+            at = @At("RETURN")
+    )
+    private boolean friendsandfoes$canStart(
+            boolean original
+    ) {
+        if (original) {
+            return true;
+        }
 
-	@Unique
-	@Nullable
-	private TuffGolemEntity friendsandfoes$closestTuffGolem;
+        return this.friendsandfoes$canStartWithReturn();
+    }
 
-	@Unique
-	private double friendsandfoes$lastTuffGolemX;
+    @ModifyReturnValue(
+            method = "canContinueToUse",
+            at = @At("RETURN")
+    )
+    private boolean friendsandfoes$canContinueToUse(
+            boolean original
+    ) {
+        if (original || this.friendsandfoes$closestTuffGolem == null || !this.canScare()) {
+            return original;
+        }
 
-	@Unique
-	private double friendsandfoes$lastTuffGolemY;
+        if (this.mob.distanceToSqr(this.friendsandfoes$closestTuffGolem) < 36.0) {
+            if (this.friendsandfoes$closestTuffGolem.distanceToSqr(this.friendsandfoes$lastTuffGolemX, this.friendsandfoes$lastTuffGolemY, this.friendsandfoes$lastTuffGolemZ) > 0.010000000000000002) {
+                return false;
+            }
 
-	@Unique
-	private double friendsandfoes$lastTuffGolemZ;
+            if (Math.abs((double) this.friendsandfoes$closestTuffGolem.getXRot() - this.friendsandfoes$lastTuffGolemPitch) > 5.0 || Math.abs((double) this.friendsandfoes$closestTuffGolem.getYRot() - this.friendsandfoes$lastTuffGolemYaw) > 5.0) {
+                return false;
+            }
+        } else {
+            this.friendsandfoes$lastTuffGolemX = this.friendsandfoes$closestTuffGolem.getX();
+            this.friendsandfoes$lastTuffGolemY = this.friendsandfoes$closestTuffGolem.getY();
+            this.friendsandfoes$lastTuffGolemZ = this.friendsandfoes$closestTuffGolem.getZ();
+        }
 
-	@Unique
-	private double friendsandfoes$lastTuffGolemPitch;
+        this.friendsandfoes$lastTuffGolemPitch = this.friendsandfoes$closestTuffGolem.getXRot();
+        this.friendsandfoes$lastTuffGolemYaw = this.friendsandfoes$closestTuffGolem.getYRot();
 
-	@Unique
-	private double friendsandfoes$lastTuffGolemYaw;
+        return friendsandfoes$canStartWithReturn();
+    }
 
-	@Unique
-	private boolean friendsandfoes$canStartWithReturn() {
-		this.friendsandfoes$closestTuffGolem = (this.mob.level()).getNearestEntity(
-			TuffGolemEntity.class,
-			this.targetingConditions,
-			this.mob,
-			this.mob.getX(),
-			this.mob.getY(),
-			this.mob.getZ(),
-			this.mob.getBoundingBox().inflate(16.0F, 3.0D, 16.0F)
-		);
+    @WrapMethod(
+            method = "start"
+    )
+    public void friendsandfoes$start(Operation<Void> original) {
+        if (this.friendsandfoes$closestTuffGolem == null) {
+            original.call();
+            return;
+        }
 
-		return this.friendsandfoes$closestTuffGolem != null;
-	}
+        this.friendsandfoes$lastTuffGolemX = this.friendsandfoes$closestTuffGolem.getX();
+        this.friendsandfoes$lastTuffGolemY = this.friendsandfoes$closestTuffGolem.getY();
+        this.friendsandfoes$lastTuffGolemZ = this.friendsandfoes$closestTuffGolem.getZ();
+        this.isRunning = true;
+    }
 
-	@ModifyReturnValue(
-		method = "canUse",
-		at = @At("RETURN")
-	)
-	private boolean friendsandfoes$canStart(
-		boolean original
-	) {
-		if(original) {
-			return original;
-		}
+    @WrapMethod(
+            method = "stop"
+    )
+    private void friendsandfoes$stop(
+            Operation<Void> original
+    ) {
+        original.call();
 
-		return this.friendsandfoes$canStartWithReturn();
-	}
+        this.friendsandfoes$closestTuffGolem = null;
+    }
 
-	@ModifyReturnValue(
-		method = "canContinueToUse",
-		at = @At("RETURN")
-	)
-	private boolean friendsandfoes$canContinueToUse(
-		boolean original
-	) {
-		if(original || this.friendsandfoes$closestTuffGolem == null || !this.canScare()) {
-			return original;
-		}
+    @WrapMethod(
+            method = "tick"
+    )
+    public void friendsandfoes$tick(Operation<Void> original) {
+        if (this.friendsandfoes$closestTuffGolem == null) {
+            original.call();
+            return;
+        }
 
-		if (this.mob.distanceToSqr(this.friendsandfoes$closestTuffGolem) < 36.0) {
-			if (this.friendsandfoes$closestTuffGolem.distanceToSqr(this.friendsandfoes$lastTuffGolemX, this.friendsandfoes$lastTuffGolemY, this.friendsandfoes$lastTuffGolemZ) > 0.010000000000000002) {
-				return false;
-			}
+        this.mob.getLookControl().setLookAt(this.friendsandfoes$closestTuffGolem, (float) (this.mob.getMaxHeadYRot() + 20), (float) this.mob.getMaxHeadXRot());
 
-			if (Math.abs((double) this.friendsandfoes$closestTuffGolem.getXRot() - this.friendsandfoes$lastTuffGolemPitch) > 5.0 || Math.abs((double) this.friendsandfoes$closestTuffGolem.getYRot() - this.friendsandfoes$lastTuffGolemYaw) > 5.0) {
-				return false;
-			}
-		} else {
-			this.friendsandfoes$lastTuffGolemX = this.friendsandfoes$closestTuffGolem.getX();
-			this.friendsandfoes$lastTuffGolemY = this.friendsandfoes$closestTuffGolem.getY();
-			this.friendsandfoes$lastTuffGolemZ = this.friendsandfoes$closestTuffGolem.getZ();
-		}
-
-		this.friendsandfoes$lastTuffGolemPitch = this.friendsandfoes$closestTuffGolem.getXRot();
-		this.friendsandfoes$lastTuffGolemYaw = this.friendsandfoes$closestTuffGolem.getYRot();
-
-		return friendsandfoes$canStartWithReturn();
-	}
-
-	@WrapMethod(
-		method = "start"
-	)
-	public void friendsandfoes$start(Operation<Void> original) {
-		if (this.friendsandfoes$closestTuffGolem == null) {
-			original.call();
-			return;
-		}
-
-		this.friendsandfoes$lastTuffGolemX = this.friendsandfoes$closestTuffGolem.getX();
-		this.friendsandfoes$lastTuffGolemY = this.friendsandfoes$closestTuffGolem.getY();
-		this.friendsandfoes$lastTuffGolemZ = this.friendsandfoes$closestTuffGolem.getZ();
-		this.isRunning = true;
-	}
-
-	@WrapMethod(
-		method = "stop"
-	)
-	private void friendsandfoes$stop(
-		Operation<Void> original
-	) {
-		original.call();
-
-		this.friendsandfoes$closestTuffGolem = null;
-	}
-
-	@WrapMethod(
-		method = "tick"
-	)
-	public void friendsandfoes$tick(Operation<Void> original) {
-		if (this.friendsandfoes$closestTuffGolem == null) {
-			original.call();
-			return;
-		}
-
-		this.mob.getLookControl().setLookAt(this.friendsandfoes$closestTuffGolem, (float) (this.mob.getMaxHeadYRot() + 20), (float) this.mob.getMaxHeadXRot());
-
-		if (this.mob.distanceToSqr(this.friendsandfoes$closestTuffGolem) < 6.25) {
-			this.mob.getNavigation().stop();
-		} else {
-			this.mob.getNavigation().moveTo(this.friendsandfoes$closestTuffGolem, this.speedModifier);
-		}
-	}
+        if (this.mob.distanceToSqr(this.friendsandfoes$closestTuffGolem) < 6.25) {
+            this.mob.getNavigation().stop();
+        } else {
+            this.mob.getNavigation().moveTo(this.friendsandfoes$closestTuffGolem, this.speedModifier);
+        }
+    }
 }

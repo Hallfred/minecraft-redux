@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class DrownedNautilusMixin {
     @Inject(method = "finalizeSpawn", at = @At("RETURN"))
     private void redux$spawnNautilus(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason,
-                                   SpawnGroupData data, CallbackInfoReturnable<SpawnGroupData> cir) {
+                                     SpawnGroupData data, CallbackInfoReturnable<SpawnGroupData> cir) {
         ZombieNautilusSpawning.trySpawnMount((Drowned) (Object) this, level, difficulty, reason);
     }
 }

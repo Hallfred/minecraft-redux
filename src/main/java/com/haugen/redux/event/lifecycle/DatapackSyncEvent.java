@@ -11,7 +11,6 @@ import net.minecraft.server.level.ServerPlayer;
  * @author ThatGravyBoat
  * <a href="https://github.com/Team-Resourceful/ResourcefulLib">https://github.com/Team-Resourceful/ResourcefulLib</a>
  */
-public record DatapackSyncEvent(ServerPlayer player)
-{
-	public static final EventHandler<DatapackSyncEvent> EVENT = new EventHandler<>();
+public record DatapackSyncEvent(ServerPlayer player) {
+    public static final EventHandler<DatapackSyncEvent> EVENT = new EventHandler<>();
 }

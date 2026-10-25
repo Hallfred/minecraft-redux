@@ -1,7 +1,7 @@
 package com.haugen.redux.worldgen.placement;
 
-import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
@@ -11,7 +11,9 @@ import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementFilter;
 import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 
-/** Accepts dry banks near exposed surface water, not underground pools. */
+/**
+ * Accepts dry banks near exposed surface water, not underground pools.
+ */
 public final class NearSurfaceWaterFilter extends PlacementFilter {
     public static final MapCodec<NearSurfaceWaterFilter> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
@@ -55,5 +57,7 @@ public final class NearSurfaceWaterFilter extends PlacementFilter {
     }
 
     @Override
-    public PlacementModifierType<?> type() { return ReduxPlacementModifiers.NEAR_SURFACE_WATER; }
+    public PlacementModifierType<?> type() {
+        return ReduxPlacementModifiers.NEAR_SURFACE_WATER;
+    }
 }

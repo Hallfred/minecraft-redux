@@ -19,13 +19,23 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Palm-trunk fruit. Keeps the original coconut ID, age and facing properties. */
+/**
+ * Palm-trunk fruit. Keeps the original coconut ID, age and facing properties.
+ */
 public final class CoconutBlock extends ModCocoaBlock {
     public static final MapCodec<CocoaBlock> CODEC = simpleCodec(CoconutBlock::new);
-    public CoconutBlock(Properties properties) { super(ReduxBlocks.COCOA_LOGS, properties); }
-    @Override public MapCodec<CocoaBlock> codec() { return CODEC; }
 
-    @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
+    public CoconutBlock(Properties properties) {
+        super(ReduxBlocks.COCOA_LOGS, properties);
+    }
+
+    @Override
+    public MapCodec<CocoaBlock> codec() {
+        return CODEC;
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
         for (Direction direction : context.getNearestLookingDirections()) {
             if (direction.getAxis().isHorizontal()) {
                 BlockState state = defaultBlockState().setValue(FACING, direction);
@@ -35,7 +45,8 @@ public final class CoconutBlock extends ModCocoaBlock {
         return null;
     }
 
-    @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         int size = 4 + state.getValue(AGE) * 2;
         double low = 8 - size / 2.0, high = 8 + size / 2.0;
         return switch (state.getValue(FACING)) {
@@ -46,7 +57,8 @@ public final class CoconutBlock extends ModCocoaBlock {
         };
     }
 
-    @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (state.getValue(AGE) < 2) return InteractionResult.PASS;
         if (!level.isClientSide) {
             popResource(level, pos, new ItemStack(asItem(), 1 + level.random.nextInt(3)));

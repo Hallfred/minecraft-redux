@@ -1,5 +1,9 @@
 package com.haugen.redux.entity.custom;
 
+import com.haugen.redux.content.ocean.OceanCreeperContent;
+import com.haugen.redux.entity.ai.goal.creeper.CreeperMeleeAttackGoal;
+import com.haugen.redux.entity.base.CreeperType;
+import com.haugen.redux.entity.base.WaterCreeper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -18,10 +22,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import com.haugen.redux.entity.base.CreeperType;
-import com.haugen.redux.entity.base.WaterCreeper;
-import com.haugen.redux.entity.ai.goal.creeper.CreeperMeleeAttackGoal;
-import com.haugen.redux.content.ocean.OceanCreeperContent;
 
 import java.util.List;
 
@@ -66,8 +66,7 @@ public class PufferfishCreeper extends WaterCreeper {
 
     @Override
     protected void registerAttackGoals() {
-        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true, entity ->
-                EntitySelector.NO_CREATIVE_OR_SPECTATOR.test(entity)
+        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true, EntitySelector.NO_CREATIVE_OR_SPECTATOR::test
         ));
         this.goalSelector.addGoal(4, new CreeperMeleeAttackGoal(this, 3.0, false));
     }
@@ -106,7 +105,7 @@ public class PufferfishCreeper extends WaterCreeper {
     }
 
     public void setPuffState(int puffState) {
-        this.entityData.set(PUFF_STATE, (byte)Math.max(0, Math.min(2, puffState)));
+        this.entityData.set(PUFF_STATE, (byte) Math.clamp(puffState, 0, 2));
     }
 
     public Variant getVariant() {

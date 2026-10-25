@@ -29,6 +29,7 @@ public class WildlifeGameTests implements FabricGameTest {
                 ReduxEntities.ALLIGATOR)) {
             Mob mob = type.create(helper.getLevel());
             helper.assertTrue(mob != null && mob.getMaxHealth() > 0, "Missing attributes for " + type);
+            assert mob != null;
             helper.assertTrue(mob.save(new CompoundTag()), "Cannot save " + type);
         }
         helper.succeed();
@@ -101,7 +102,9 @@ public class WildlifeGameTests implements FabricGameTest {
     }
 
     private static final class InspectableCreeper extends Creeper {
-        private InspectableCreeper(Level level) { super(EntityType.CREEPER, level); }
+        private InspectableCreeper(Level level) {
+            super(EntityType.CREEPER, level);
+        }
 
         private long avoidanceGoalCount() {
             return goalSelector.getAvailableGoals().stream()

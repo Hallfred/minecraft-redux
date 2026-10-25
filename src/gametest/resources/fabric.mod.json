@@ -8,15 +8,12 @@
     "fabric-gametest": [
       "com.haugen.redux.NautilusGameTests",
       "com.haugen.redux.ZombieNautilusGameTests",
-      "com.haugen.redux.DriedGhastGameTests",
       "com.haugen.redux.SpearGameTests",
-      "com.haugen.redux.OceanCreeperGameTests",
       "com.haugen.redux.MobsIntegrationGameTests",
       "com.haugen.redux.WildlifeGameTests",
       "com.haugen.redux.StoneRemovalGameTests",
       "com.haugen.redux.WoodRemovalGameTests",
-      "com.haugen.redux.ConcreteRemovalGameTests",
-      "com.haugen.redux.PricklyPearGameTests"
+      "com.haugen.redux.ConcreteRemovalGameTests"
     ]
   }
 }

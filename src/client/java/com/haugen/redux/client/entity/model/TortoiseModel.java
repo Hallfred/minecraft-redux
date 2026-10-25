@@ -5,9 +5,9 @@ import com.haugen.redux.entity.Tortoise;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
-import software.bernie.geckolib.constant.DataTickets;
-import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.animation.AnimationState;
+import software.bernie.geckolib.cache.object.GeoBone;
+import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.model.data.EntityModelData;
 
@@ -28,15 +28,21 @@ public class TortoiseModel extends GeoModel<Tortoise> {
     public ResourceLocation getTextureResource(@NotNull Tortoise tortoise) {
         if (tortoise.isBaby()) {
             return switch (tortoise.getVariant()) {
-                case 1 -> ResourceLocation.fromNamespaceAndPath(MinecraftRedux.MOD_ID, "textures/entity/tortoise/green_baby.png");
-                case 2 -> ResourceLocation.fromNamespaceAndPath(MinecraftRedux.MOD_ID, "textures/entity/tortoise/black_baby.png");
-                default -> ResourceLocation.fromNamespaceAndPath(MinecraftRedux.MOD_ID, "textures/entity/tortoise/brown_baby.png");
+                case 1 ->
+                        ResourceLocation.fromNamespaceAndPath(MinecraftRedux.MOD_ID, "textures/entity/tortoise/green_baby.png");
+                case 2 ->
+                        ResourceLocation.fromNamespaceAndPath(MinecraftRedux.MOD_ID, "textures/entity/tortoise/black_baby.png");
+                default ->
+                        ResourceLocation.fromNamespaceAndPath(MinecraftRedux.MOD_ID, "textures/entity/tortoise/brown_baby.png");
             };
         }
         return switch (tortoise.getVariant()) {
-            case 1 -> ResourceLocation.fromNamespaceAndPath(MinecraftRedux.MOD_ID, "textures/entity/tortoise/green.png");
-            case 2 -> ResourceLocation.fromNamespaceAndPath(MinecraftRedux.MOD_ID, "textures/entity/tortoise/black.png");
-            default -> ResourceLocation.fromNamespaceAndPath(MinecraftRedux.MOD_ID, "textures/entity/tortoise/brown.png");
+            case 1 ->
+                    ResourceLocation.fromNamespaceAndPath(MinecraftRedux.MOD_ID, "textures/entity/tortoise/green.png");
+            case 2 ->
+                    ResourceLocation.fromNamespaceAndPath(MinecraftRedux.MOD_ID, "textures/entity/tortoise/black.png");
+            default ->
+                    ResourceLocation.fromNamespaceAndPath(MinecraftRedux.MOD_ID, "textures/entity/tortoise/brown.png");
         };
     }
 
@@ -63,7 +69,6 @@ public class TortoiseModel extends GeoModel<Tortoise> {
             head.resetStateChanges();
         }
 
-        GeoBone asleep = this.getBone("asleep").orElse(null);
-        if (asleep != null) asleep.setHidden(true);
+        this.getBone("asleep").ifPresent(asleep -> asleep.setHidden(true));
     }
 }

@@ -20,7 +20,9 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Decorative dried ghast: waterlogging never hydrates or converts the block. */
+/**
+ * Decorative dried ghast: waterlogging never hydrates or converts the block.
+ */
 public class DriedGhastBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock {
     public static final MapCodec<DriedGhastBlock> CODEC = simpleCodec(DriedGhastBlock::new);
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
@@ -32,7 +34,9 @@ public class DriedGhastBlock extends HorizontalDirectionalBlock implements Simpl
     }
 
     @Override
-    protected MapCodec<DriedGhastBlock> codec() { return CODEC; }
+    protected MapCodec<DriedGhastBlock> codec() {
+        return CODEC;
+    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -63,5 +67,7 @@ public class DriedGhastBlock extends HorizontalDirectionalBlock implements Simpl
     }
 
     @Override
-    protected boolean isPathfindable(BlockState state, PathComputationType type) { return false; }
+    protected boolean isPathfindable(BlockState state, PathComputationType type) {
+        return false;
+    }
 }

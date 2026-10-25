@@ -15,30 +15,27 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * @author ThatGravyBoat
  * <a href="https://github.com/Team-Resourceful/ResourcefulLib">https://github.com/Team-Resourceful/ResourcefulLib</a>
  */
-public record RegisterEntitySpawnRestrictionsEvent(Registrar registrar)
-{
-	public static final EventHandler<RegisterEntitySpawnRestrictionsEvent> EVENT = new EventHandler<>();
+public record RegisterEntitySpawnRestrictionsEvent(Registrar registrar) {
+    public static final EventHandler<RegisterEntitySpawnRestrictionsEvent> EVENT = new EventHandler<>();
 
-	public <T extends Mob> void register(
-		EntityType<T> entityType,
-		SpawnPlacementType location,
-		Heightmap.Types heightmap,
-		SpawnPlacements.SpawnPredicate<T> predicate
-	) {
-		registrar.register(entityType, new Placement<>(predicate, location, heightmap));
-	}
+    public <T extends Mob> void register(
+            EntityType<T> entityType,
+            SpawnPlacementType location,
+            Heightmap.Types heightmap,
+            SpawnPlacements.SpawnPredicate<T> predicate
+    ) {
+        registrar.register(entityType, new Placement<>(predicate, location, heightmap));
+    }
 
-	public record Placement<T extends Mob>(
-		SpawnPlacements.SpawnPredicate<T> predicate,
-		SpawnPlacementType location,
-		Heightmap.Types heightmap
-	)
-	{
-	}
+    @FunctionalInterface
+    public interface Registrar {
+        <T extends Mob> void register(EntityType<T> type, Placement<T> placement);
+    }
 
-	@FunctionalInterface
-	public interface Registrar
-	{
-		<T extends Mob> void register(EntityType<T> type, Placement<T> placement);
-	}
+    public record Placement<T extends Mob>(
+            SpawnPlacements.SpawnPredicate<T> predicate,
+            SpawnPlacementType location,
+            Heightmap.Types heightmap
+    ) {
+    }
 }

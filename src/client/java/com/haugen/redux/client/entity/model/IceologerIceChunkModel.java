@@ -1,5 +1,7 @@
 package com.haugen.redux.client.entity.model;
 
+import com.haugen.redux.entity.IceologerIceChunkEntity;
+import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
@@ -7,58 +9,47 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 
-import net.minecraft.client.model.HierarchicalModel;
-import com.haugen.redux.entity.IceologerIceChunkEntity;
+public final class IceologerIceChunkModel<T extends IceologerIceChunkEntity> extends HierarchicalModel<T> {
+    private static final String MODEL_PART_FIRST_FULL_BLOCK = "firstFullBlock";
+    private static final String MODEL_PART_SECOND_FULL_BLOCK = "secondFullBlock";
+    private static final String MODEL_PART_THIRD_FULL_BLOCK = "thirdFullBlock";
+    private static final String MODEL_PART_FIRST_VERTICAL_SLAB = "firstVerticalSlab";
+    private static final String MODEL_PART_SECOND_VERTICAL_SLAB = "secondVerticalSlab";
 
-public final class IceologerIceChunkModel<T extends IceologerIceChunkEntity> extends HierarchicalModel<T>
+    private final ModelPart root;
+    private final ModelPart secondVerticalSlab;
 
-{
-	private static final String MODEL_PART_FIRST_FULL_BLOCK = "firstFullBlock";
-	private static final String MODEL_PART_SECOND_FULL_BLOCK = "secondFullBlock";
-	private static final String MODEL_PART_THIRD_FULL_BLOCK = "thirdFullBlock";
-	private static final String MODEL_PART_FIRST_VERTICAL_SLAB = "firstVerticalSlab";
-	private static final String MODEL_PART_SECOND_VERTICAL_SLAB = "secondVerticalSlab";
+    public IceologerIceChunkModel(ModelPart root) {
 
-	private final ModelPart root;
-	private final ModelPart firstFullBlock;
-	private final ModelPart secondFullBlock;
-	private final ModelPart thirdFullBlock;
-	private final ModelPart firstVerticalSlab;
-	private final ModelPart secondVerticalSlab;
+        this.root = root;
+        ModelPart firstFullBlock = this.root.getChild(MODEL_PART_FIRST_FULL_BLOCK);
+        ModelPart secondFullBlock = this.root.getChild(MODEL_PART_SECOND_FULL_BLOCK);
+        ModelPart thirdFullBlock = this.root.getChild(MODEL_PART_THIRD_FULL_BLOCK);
+        ModelPart firstVerticalSlab = this.root.getChild(MODEL_PART_FIRST_VERTICAL_SLAB);
+        this.secondVerticalSlab = this.root.getChild(MODEL_PART_SECOND_VERTICAL_SLAB);
+    }
 
-	public IceologerIceChunkModel(ModelPart root) {
+    public static LayerDefinition getTexturedModelData() {
+        MeshDefinition modelData = new MeshDefinition();
+        PartDefinition root = modelData.getRoot();
 
-		this.root = root;
-		this.firstFullBlock = this.root.getChild(MODEL_PART_FIRST_FULL_BLOCK);
-		this.secondFullBlock = this.root.getChild(MODEL_PART_SECOND_FULL_BLOCK);
-		this.thirdFullBlock = this.root.getChild(MODEL_PART_THIRD_FULL_BLOCK);
-		this.firstVerticalSlab = this.root.getChild(MODEL_PART_FIRST_VERTICAL_SLAB);
-		this.secondVerticalSlab = this.root.getChild(MODEL_PART_SECOND_VERTICAL_SLAB);
-	}
+        root.addOrReplaceChild(MODEL_PART_FIRST_FULL_BLOCK, CubeListBuilder.create().texOffs(0, 0).addBox(-16.0F, 0.0F, -4.0F, 16.0F, 16.0F, 16.0F), PartPose.offset(0.0F, 0.0F, 0.0F));
+        root.addOrReplaceChild(MODEL_PART_SECOND_FULL_BLOCK, CubeListBuilder.create().texOffs(0, 0).addBox(0.0F, 0.0F, -4.0F, 16.0F, 16.0F, 16.0F), PartPose.offset(0.0F, 0.0F, 0.0F));
+        root.addOrReplaceChild(MODEL_PART_THIRD_FULL_BLOCK, CubeListBuilder.create().texOffs(0, 0).addBox(-16.0F, 0.0F, -20.0F, 16.0F, 16.0F, 16.0F), PartPose.offset(0.0F, 0.0F, 0.0F));
+        root.addOrReplaceChild(MODEL_PART_FIRST_VERTICAL_SLAB, CubeListBuilder.create().texOffs(0, 32).addBox(-16.0F, 0.0F, 12.0F, 16.0F, 16.0F, 8.0F), PartPose.offset(0.0F, 0.0F, 0.0F));
+        root.addOrReplaceChild(MODEL_PART_SECOND_VERTICAL_SLAB, CubeListBuilder.create().texOffs(0, 32).addBox(-20.0F, 0.0F, -8.0F, 16.0F, 16.0F, 8.0F), PartPose.offset(0.0F, 0.0F, 0.0F));
 
-	public static LayerDefinition getTexturedModelData() {
-		MeshDefinition modelData = new MeshDefinition();
-		PartDefinition root = modelData.getRoot();
+        return LayerDefinition.create(modelData, 64, 64);
+    }
 
-		root.addOrReplaceChild(MODEL_PART_FIRST_FULL_BLOCK, CubeListBuilder.create().texOffs(0, 0).addBox(-16.0F, 0.0F, -4.0F, 16.0F, 16.0F, 16.0F), PartPose.offset(0.0F, 0.0F, 0.0F));
-		root.addOrReplaceChild(MODEL_PART_SECOND_FULL_BLOCK, CubeListBuilder.create().texOffs(0, 0).addBox(0.0F, 0.0F, -4.0F, 16.0F, 16.0F, 16.0F), PartPose.offset(0.0F, 0.0F, 0.0F));
-		root.addOrReplaceChild(MODEL_PART_THIRD_FULL_BLOCK, CubeListBuilder.create().texOffs(0, 0).addBox(-16.0F, 0.0F, -20.0F, 16.0F, 16.0F, 16.0F), PartPose.offset(0.0F, 0.0F, 0.0F));
-		root.addOrReplaceChild(MODEL_PART_FIRST_VERTICAL_SLAB, CubeListBuilder.create().texOffs(0, 32).addBox(-16.0F, 0.0F, 12.0F, 16.0F, 16.0F, 8.0F), PartPose.offset(0.0F, 0.0F, 0.0F));
-		root.addOrReplaceChild(MODEL_PART_SECOND_VERTICAL_SLAB, CubeListBuilder.create().texOffs(0, 32).addBox(-20.0F, 0.0F, -8.0F, 16.0F, 16.0F, 8.0F), PartPose.offset(0.0F, 0.0F, 0.0F));
+    @Override
+    public ModelPart root() {
+        return this.root;
+    }
 
-		return LayerDefinition.create(modelData, 64, 64);
-	}
+    @Override
 
-	@Override
-	public ModelPart root() {
-		return this.root;
-	}
-
-	@Override
-
-	public void setupAnim(T glare, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch)
-
-	{
-		this.secondVerticalSlab.setRotation(0.0F, -1.5708F, 0.0F);
-	}
+    public void setupAnim(T glare, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
+        this.secondVerticalSlab.setRotation(0.0F, -1.5708F, 0.0F);
+    }
 }

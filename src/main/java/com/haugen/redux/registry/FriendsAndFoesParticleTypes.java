@@ -12,14 +12,13 @@ import net.minecraft.core.registries.BuiltInRegistries;
 /**
  * @see ParticleTypes
  */
-public final class FriendsAndFoesParticleTypes
-{
-	public static final ResourcefulRegistry<ParticleType<?>> PARTICLE_TYPES = ResourcefulRegistries.create(BuiltInRegistries.PARTICLE_TYPE, FriendsAndFoes.MOD_ID);
+public final class FriendsAndFoesParticleTypes {
+    public static final ResourcefulRegistry<ParticleType<?>> PARTICLE_TYPES = ResourcefulRegistries.create(BuiltInRegistries.PARTICLE_TYPE, FriendsAndFoes.MOD_ID);
 
-	public static final RegistryEntry<SimpleParticleType> TOTEM_OF_FREEZING = PARTICLE_TYPES.register("totem_of_freezing", () -> new SimpleParticleType(false));
-	public static final RegistryEntry<SimpleParticleType> TOTEM_OF_ILLUSION = PARTICLE_TYPES.register("totem_of_illusion", () -> new SimpleParticleType(false));
+    public static final RegistryEntry<SimpleParticleType> TOTEM_OF_FREEZING = PARTICLE_TYPES.register("totem_of_freezing", () -> new SimpleParticleType(false));
+    public static final RegistryEntry<SimpleParticleType> TOTEM_OF_ILLUSION = PARTICLE_TYPES.register("totem_of_illusion", () -> new SimpleParticleType(false));
 
 
-	private FriendsAndFoesParticleTypes() {
-	}
+    private FriendsAndFoesParticleTypes() {
+    }
 }

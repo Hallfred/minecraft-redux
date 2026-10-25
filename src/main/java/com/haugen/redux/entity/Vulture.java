@@ -1,13 +1,14 @@
 package com.haugen.redux.entity;
 
+import com.haugen.redux.entity.ai.goal.FlyingWanderGoal;
+import com.haugen.redux.entity.base.ReduxGeoEntity;
+import com.haugen.redux.registry.ReduxSoundEvents;
 import com.haugen.redux.registry.ReduxTags.BlockTags;
 import com.haugen.redux.registry.ReduxTags.EntityTypes;
-import com.haugen.redux.entity.ai.goal.FlyingWanderGoal;
-import com.haugen.redux.registry.ReduxSoundEvents;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -39,13 +40,12 @@ import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import com.haugen.redux.entity.base.ReduxGeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
 import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.animation.PlayState;
+import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.EnumSet;
@@ -53,11 +53,10 @@ import java.util.List;
 
 @SuppressWarnings("unused")
 public class Vulture extends PathfinderMob implements ReduxGeoEntity, FlyingAnimal {
-    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
-    private static final Ingredient FOOD_ITEMS = Ingredient.of(Items.ROTTEN_FLESH);
-    private int ticksSinceEaten;
-
     protected static final RawAnimation FLY = RawAnimation.begin().thenLoop("animation.sf_nba.vulture.fly");
+    private static final Ingredient FOOD_ITEMS = Ingredient.of(Items.ROTTEN_FLESH);
+    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+    private int ticksSinceEaten;
 
     public Vulture(EntityType<? extends PathfinderMob> entityType, Level level) {
         super(entityType, level);
@@ -76,6 +75,10 @@ public class Vulture extends PathfinderMob implements ReduxGeoEntity, FlyingAnim
         return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 10.0F).add(Attributes.FLYING_SPEED, 0.6F).add(Attributes.MOVEMENT_SPEED, 0.3F).add(Attributes.ATTACK_DAMAGE, 4.0F);
     }
 
+    public static boolean checkVultureSpawnRules(EntityType<Vulture> entityType, LevelAccessor state, MobSpawnType type, @NotNull BlockPos pos, RandomSource random) {
+        return state.getBlockState(pos.below()).is(BlockTags.VULTURES_SPAWNABLE_ON) && state.getRawBrightness(pos, 0) > 8;
+    }
+
     @Override
     protected void registerGoals() {
         super.registerGoals();
@@ -87,10 +90,6 @@ public class Vulture extends PathfinderMob implements ReduxGeoEntity, FlyingAnim
         this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));
         this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Monster.class, 10, false, false, entity -> entity.getType().is(EntityTypes.VULTURE_HOSTILES) && !FOOD_ITEMS.test(this.getMainHandItem())));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, false, false, entity -> entity.getHealth() <= 6 && !entity.getMainHandItem().isEmpty() && !FOOD_ITEMS.test(this.getMainHandItem())));
-    }
-
-    public static boolean checkVultureSpawnRules(EntityType<Vulture> entityType, LevelAccessor state, MobSpawnType type, @NotNull BlockPos pos, RandomSource random) {
-        return state.getBlockState(pos.below()).is(BlockTags.VULTURES_SPAWNABLE_ON) && state.getRawBrightness(pos, 0) > 8;
     }
 
     @Override
@@ -158,11 +157,11 @@ public class Vulture extends PathfinderMob implements ReduxGeoEntity, FlyingAnim
     @Override
     public boolean doHurtTarget(Entity target) {
         boolean shouldHurt = true;
-        float damage = (float)this.getAttributeValue(Attributes.ATTACK_DAMAGE);
-        float knockback = (float)this.getAttributeValue(Attributes.ATTACK_KNOCKBACK);
+        float damage = (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        float knockback = (float) this.getAttributeValue(Attributes.ATTACK_KNOCKBACK);
         if (shouldHurt == target.hurt(target.damageSources().mobAttack(this), damage)) {
             if (knockback > 0.0f && target instanceof LivingEntity) {
-                ((LivingEntity)target).knockback(knockback * 0.5f, Mth.sin(this.getYRot() * ((float)Math.PI / 180)), -Mth.cos(this.getYRot() * ((float)Math.PI / 180)));
+                ((LivingEntity) target).knockback(knockback * 0.5f, Mth.sin(this.getYRot() * ((float) Math.PI / 180)), -Mth.cos(this.getYRot() * ((float) Math.PI / 180)));
                 this.setDeltaMovement(this.getDeltaMovement().multiply(0.6, 1.0, 0.6));
             }
             this.setLastHurtMob(target);
@@ -175,7 +174,7 @@ public class Vulture extends PathfinderMob implements ReduxGeoEntity, FlyingAnim
         super.aiStep();
         this.level().getProfiler().push("looting");
         if (!this.level().isClientSide && this.canPickUpLoot() && this.isAlive() && !this.dead && this.level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
-            for(ItemEntity itementity : this.level().getEntitiesOfClass(ItemEntity.class, this.getBoundingBox().inflate(1.0D, 1.0D, 1.0D))) {
+            for (ItemEntity itementity : this.level().getEntitiesOfClass(ItemEntity.class, this.getBoundingBox().inflate(1.0D, 1.0D, 1.0D))) {
                 if (!itementity.isRemoved() && !itementity.getItem().isEmpty() && this.wantsToPickUp(itementity.getItem())) {
                     this.pickUpItem(itementity);
                 }
@@ -194,7 +193,7 @@ public class Vulture extends PathfinderMob implements ReduxGeoEntity, FlyingAnim
                     this.ticksSinceEaten = 0;
                 } else if (this.ticksSinceEaten > 560 && this.random.nextFloat() < 0.1f) {
                     this.playSound(this.getEatingSound(stack), 1.0f, 1.0f);
-                    this.level().broadcastEntityEvent(this, (byte)45);
+                    this.level().broadcastEntityEvent(this, (byte) 45);
                 }
             }
         }
@@ -207,7 +206,7 @@ public class Vulture extends PathfinderMob implements ReduxGeoEntity, FlyingAnim
             ItemStack itemStack = this.getItemBySlot(EquipmentSlot.MAINHAND);
             if (!itemStack.isEmpty()) {
                 for (int i = 0; i < 8; ++i) {
-                    Vec3 vec3 = new Vec3(((double)this.random.nextFloat() - 0.5) * 0.1, Math.random() * 0.1 + 0.1, 0.0).xRot(-this.getXRot() * ((float)Math.PI / 180)).yRot(-this.getYRot() * ((float)Math.PI / 180));
+                    Vec3 vec3 = new Vec3(((double) this.random.nextFloat() - 0.5) * 0.1, Math.random() * 0.1 + 0.1, 0.0).xRot(-this.getXRot() * ((float) Math.PI / 180)).yRot(-this.getYRot() * ((float) Math.PI / 180));
                     this.level().addParticle(new ItemParticleOption(ParticleTypes.ITEM, itemStack), this.getX() + this.getLookAngle().x / 2.0, this.getY(), this.getZ() + this.getLookAngle().z / 2.0, vec3.x, vec3.y + 0.05, vec3.z);
                 }
             }
@@ -293,7 +292,7 @@ public class Vulture extends PathfinderMob implements ReduxGeoEntity, FlyingAnim
         public boolean canUse() {
             LivingEntity target = this.mob.getTarget();
             if (target instanceof Player player) {
-                if (player.getHealth() > 6 || player.getMainHandItem().isEmpty())  {
+                if (player.getHealth() > 6 || player.getMainHandItem().isEmpty()) {
                     return false;
                 }
             }
@@ -304,7 +303,7 @@ public class Vulture extends PathfinderMob implements ReduxGeoEntity, FlyingAnim
         public boolean canContinueToUse() {
             LivingEntity target = this.mob.getTarget();
             if (target instanceof Player player) {
-                if (player.getHealth() > 6 || player.getMainHandItem().isEmpty())  {
+                if (player.getHealth() > 6 || player.getMainHandItem().isEmpty()) {
                     return false;
                 }
             }
@@ -375,16 +374,13 @@ public class Vulture extends PathfinderMob implements ReduxGeoEntity, FlyingAnim
 
     static class HighAltitudeFlyingWanderGoal extends FlyingWanderGoal {
 
-        private int preferredAltitude = -1;
-
         private static final int MIN_ALTITUDE_ABOVE_GROUND = 8;
         private static final int MAX_ALTITUDE_ABOVE_GROUND = 20;
-
         private static final int ALTITUDE_MARGIN_FROM_BUILD_LIMIT = 32;
-
-        private int wanderAttemptsUntilAltitudeChange = 0;
         private static final int ALTITUDE_CHANGE_INTERVAL_MIN = 16;
         private static final int ALTITUDE_CHANGE_INTERVAL_RANGE = 16;
+        private int preferredAltitude = -1;
+        private int wanderAttemptsUntilAltitudeChange = 0;
 
         public HighAltitudeFlyingWanderGoal(Vulture mob) {
             super(mob);

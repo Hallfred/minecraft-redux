@@ -4,31 +4,30 @@ import com.haugen.redux.entity.MaulerEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 
-public final class MaulerMeeleAttackGoal extends MeleeAttackGoal
-{
-	public MaulerMeeleAttackGoal(PathfinderMob mob, double speed, boolean pauseWhenMobIdle) {
-		super(mob, speed, pauseWhenMobIdle);
-	}
+public final class MaulerMeeleAttackGoal extends MeleeAttackGoal {
+    public MaulerMeeleAttackGoal(PathfinderMob mob, double speed, boolean pauseWhenMobIdle) {
+        super(mob, speed, pauseWhenMobIdle);
+    }
 
-	@Override
-	public void start() {
-		MaulerEntity mauler = ((MaulerEntity) this.mob);
+    @Override
+    public void start() {
+        MaulerEntity mauler = ((MaulerEntity) this.mob);
 
-		if (mauler.isBurrowedDown()) {
-			mauler.burrowDownGoal.stop();
-		}
+        if (mauler.isBurrowedDown()) {
+            mauler.burrowDownGoal.stop();
+        }
 
-		super.start();
-	}
+        super.start();
+    }
 
-	@Override
-	public void tick() {
-		MaulerEntity mauler = ((MaulerEntity) this.mob);
+    @Override
+    public void tick() {
+        MaulerEntity mauler = ((MaulerEntity) this.mob);
 
-		if (mauler.getBurrowingDownAnimationProgress() > 0.0F) {
-			return;
-		}
+        if (mauler.getBurrowingDownAnimationProgress() > 0.0F) {
+            return;
+        }
 
-		super.tick();
-	}
+        super.tick();
+    }
 }

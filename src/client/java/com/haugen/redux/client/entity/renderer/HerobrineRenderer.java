@@ -3,7 +3,6 @@ package com.haugen.redux.client.entity.renderer;
 import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.entity.Herobrine;
 import com.mojang.blaze3d.vertex.PoseStack;
-import java.util.Set;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -11,17 +10,21 @@ import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
 
-/** Renders the classic 64x32 Herobrine skin with emissive eyes. */
+import java.util.Set;
+
+/**
+ * Renders the classic 64x32 Herobrine skin with emissive eyes.
+ */
 public final class HerobrineRenderer extends LivingEntityRenderer<Herobrine, HumanoidModel<Herobrine>> {
     private static final ResourceLocation SKIN = MinecraftRedux.id("textures/entity/herobrine.png");
     private static final RenderType EYES = RenderType.eyes(SKIN);
@@ -34,10 +37,14 @@ public final class HerobrineRenderer extends LivingEntityRenderer<Herobrine, Hum
     }
 
     @Override
-    public ResourceLocation getTextureLocation(Herobrine entity) { return SKIN; }
+    public ResourceLocation getTextureLocation(Herobrine entity) {
+        return SKIN;
+    }
 
     @Override
-    protected boolean shouldShowName(Herobrine entity) { return false; }
+    protected boolean shouldShowName(Herobrine entity) {
+        return false;
+    }
 
     private static final class GlowingEyes extends RenderLayer<Herobrine, HumanoidModel<Herobrine>> {
         private final ModelPart eyes;
@@ -54,7 +61,7 @@ public final class HerobrineRenderer extends LivingEntityRenderer<Herobrine, Hum
 
         @Override
         public void render(PoseStack poses, MultiBufferSource buffers, int light, Herobrine entity,
-                float limbSwing, float limbAmount, float partialTick, float age, float yaw, float pitch) {
+                           float limbSwing, float limbAmount, float partialTick, float age, float yaw, float pitch) {
             if (entity.isInvisible()) return;
             poses.pushPose();
             getParentModel().head.translateAndRotate(poses);

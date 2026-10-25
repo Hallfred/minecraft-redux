@@ -7,11 +7,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.block.Block;
@@ -23,7 +19,9 @@ import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
-/** One source of truth for DataGen and runtime. Does not unregister vanilla content. */
+/**
+ * One source of truth for DataGen and runtime. Does not unregister vanilla content.
+ */
 public final class ReduxContentRemovalPolicy {
     public static final String RESOURCE = "/redux/content-removal.json";
     public static final ReduxContentRemovalPolicy INSTANCE = load();
@@ -79,11 +77,25 @@ public final class ReduxContentRemovalPolicy {
         return Collections.unmodifiableSet(result);
     }
 
-    public Set<ResourceLocation> entities() { return entities; }
-    public Set<ResourceLocation> items() { return items; }
-    public Set<ResourceLocation> blocks() { return blocks; }
-    public Set<ResourceLocation> recipes() { return recipes; }
-    public boolean disablesRecipeInputs() { return disableRecipesUsingRemovedItems; }
+    public Set<ResourceLocation> entities() {
+        return entities;
+    }
+
+    public Set<ResourceLocation> items() {
+        return items;
+    }
+
+    public Set<ResourceLocation> blocks() {
+        return blocks;
+    }
+
+    public Set<ResourceLocation> recipes() {
+        return recipes;
+    }
+
+    public boolean disablesRecipeInputs() {
+        return disableRecipesUsingRemovedItems;
+    }
 
     public boolean removesEntity(EntityType<?> type) {
         return entities.contains(BuiltInRegistries.ENTITY_TYPE.getKey(type));
@@ -109,7 +121,7 @@ public final class ReduxContentRemovalPolicy {
     }
 
     public boolean removesRecipe(ResourceLocation id, Recipe<?> recipe, HolderLookup.Provider registries) {
-        if (recipes.contains(id) || removesItem(recipe.getResultItem(registries))) return true;
+        if (recipes.contains(id) || removesItem(recipe.getResultItem(registries))) return false;
         if (disableRecipesUsingRemovedItems) {
             for (Ingredient ingredient : recipe.getIngredients()) {
                 ItemStack[] choices = ingredient.getItems();
@@ -117,16 +129,21 @@ public final class ReduxContentRemovalPolicy {
                 if (choices.length > 0) {
                     boolean allRemoved = true;
                     for (ItemStack choice : choices) {
-                        if (!removesItem(choice)) { allRemoved = false; break; }
+                        if (!removesItem(choice)) {
+                            allRemoved = false;
+                            break;
+                        }
                     }
-                    if (allRemoved) return true;
+                    if (allRemoved) return false;
                 }
             }
         }
-        return false;
+        return true;
     }
 
-    /** Effective item IDs for generated tags, including block items and spawn eggs. */
+    /**
+     * Effective item IDs for generated tags, including block items and spawn eggs.
+     */
     public Set<ResourceLocation> effectiveItems() {
         Set<ResourceLocation> result = new LinkedHashSet<>(items);
         for (ResourceLocation id : blocks) {
@@ -141,11 +158,15 @@ public final class ReduxContentRemovalPolicy {
         return Collections.unmodifiableSet(result);
     }
 
-    /** Vanilla convention; explicit loot_tables also covers nonstandard/modded IDs. */
+    /**
+     * Vanilla convention; explicit loot_tables also covers nonstandard/modded IDs.
+     */
     public Set<ResourceLocation> effectiveLootTables() {
         Set<ResourceLocation> result = new LinkedHashSet<>(lootTables);
-        for (ResourceLocation id : entities) result.add(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "entities/" + id.getPath()));
-        for (ResourceLocation id : blocks) result.add(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "blocks/" + id.getPath()));
+        for (ResourceLocation id : entities)
+            result.add(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "entities/" + id.getPath()));
+        for (ResourceLocation id : blocks)
+            result.add(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "blocks/" + id.getPath()));
         return Collections.unmodifiableSet(result);
     }
 }

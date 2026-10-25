@@ -12,27 +12,26 @@ import java.util.function.Consumer;
  * @author ThatGravyBoat
  * <a href="https://github.com/Team-Resourceful/ResourcefulLib">https://github.com/Team-Resourceful/ResourcefulLib</a>
  */
-public class EventHandler<T>
-{
+public class EventHandler<T> {
 
-	private final List<Consumer<T>> listeners = new ArrayList<>();
+    private final List<Consumer<T>> listeners = new ArrayList<>();
 
-	public EventHandler() {
+    public EventHandler() {
 
-	}
+    }
 
-	public void addListener(Consumer<T> listener) {
-		listeners.add(listener);
-	}
+    public void addListener(Consumer<T> listener) {
+        listeners.add(listener);
+    }
 
-	public void removeListener(Consumer<T> listener) {
-		listeners.remove(listener);
-	}
+    public void removeListener(Consumer<T> listener) {
+        listeners.remove(listener);
+    }
 
-	public void invoke(T event) {
-		for (Consumer<T> listener : listeners) {
-			listener.accept(event);
-		}
-	}
+    public void invoke(T event) {
+        for (Consumer<T> listener : listeners) {
+            listener.accept(event);
+        }
+    }
 
 }

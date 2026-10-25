@@ -1,10 +1,10 @@
 package com.haugen.redux.content.plant;
 
-import com.haugen.redux.registry.BlockRegistration;
-import com.haugen.redux.registry.ReduxItems;
 import com.haugen.redux.block.DryShrubBlock;
 import com.haugen.redux.block.GrapevineBlock;
 import com.haugen.redux.block.PricklyPearBlock;
+import com.haugen.redux.registry.BlockRegistration;
+import com.haugen.redux.registry.ReduxItems;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -21,14 +21,22 @@ public final class ReduxPlants {
     public static final Item GRAPES = item("grapes", new Item(new Item.Properties().food(food(3, 0.3F))));
     public static final Item PRICKLY_PEAR_FRUIT = item("prickly_pear_fruit", new Item(new Item.Properties().food(food(3, 0.4F))));
     public static final Item GRAPE_SEEDS = item("grape_seeds", new ItemNameBlockItem(GRAPEVINE, new Item.Properties()));
-    private ReduxPlants() {}
+
+    private ReduxPlants() {
+    }
+
     public static FoodProperties food(int nutrition, float saturation) {
         return new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build();
     }
+
     private static Block block(String id, Block block, boolean item) {
         return item ? BlockRegistration.withItem(id, block) : BlockRegistration.withoutItem(id, block);
     }
-    private static Item item(String id, Item item) { return ReduxItems.register(id, item); }
+
+    private static Item item(String id, Item item) {
+        return ReduxItems.register(id, item);
+    }
+
     public static void register() {
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(entries -> {
             entries.accept(GOLDEN_GRASS);

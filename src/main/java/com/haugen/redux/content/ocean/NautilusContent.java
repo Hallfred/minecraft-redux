@@ -1,13 +1,11 @@
 package com.haugen.redux.content.ocean;
 
+import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.entity.nautilus.AbstractNautilus;
-import com.haugen.redux.entity.nautilus.Nautilus;
 import com.haugen.redux.entity.nautilus.NautilusAi;
 import com.haugen.redux.item.NautilusArmorItem;
-import com.haugen.redux.screen.NautilusInventoryMenu;
-
-import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.registry.ReduxEntities;
+import com.haugen.redux.screen.NautilusInventoryMenu;
 import com.mojang.serialization.Codec;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
@@ -31,10 +29,13 @@ import net.minecraft.world.entity.ai.sensing.TemptingSensor;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.biome.Biomes;
+
 import java.util.Optional;
 import java.util.function.Supplier;
 
-/** Nautilus-only content, kept independent of VanillaBackport's platform library. */
+/**
+ * Nautilus-only content, kept independent of VanillaBackport's platform library.
+ */
 public final class NautilusContent {
     public static final TagKey<net.minecraft.world.level.biome.Biome> CORAL_ZOMBIE_NAUTILUS_BIOMES =
             TagKey.create(Registries.BIOME, MinecraftRedux.id("spawns_coral_variant_zombie_nautilus"));
@@ -49,7 +50,8 @@ public final class NautilusContent {
     public static final Supplier<SensorType<TemptingSensor>> NAUTILUS_TEMPTATIONS = sensor();
     public static final Holder<MobEffect> BREATH_OF_THE_NAUTILUS = Registry.registerForHolder(
             BuiltInRegistries.MOB_EFFECT, MinecraftRedux.id("breath_of_the_nautilus"),
-            new MobEffect(MobEffectCategory.BENEFICIAL, 65518) {});
+            new MobEffect(MobEffectCategory.BENEFICIAL, 65518) {
+            });
     public static final MenuType<NautilusInventoryMenu> MENU = Registry.register(BuiltInRegistries.MENU,
             MinecraftRedux.id("nautilus"), new ExtendedScreenHandlerType<>((id, inventory, entityId) -> {
                 if (!(inventory.player.level().getEntity(entityId) instanceof AbstractNautilus nautilus)) {
@@ -103,7 +105,8 @@ public final class NautilusContent {
     public static final Supplier<SoundEvent> ZOMBIE_NAUTILUS_HURT_ON_LAND = sound("entity.zombie_nautilus.hurt_land");
     public static final Supplier<SoundEvent> ZOMBIE_NAUTILUS_SWIM = sound("entity.zombie_nautilus.swim");
 
-    private NautilusContent() {}
+    private NautilusContent() {
+    }
 
     private static TagKey<Item> itemTag(String name) {
         return TagKey.create(Registries.ITEM, MinecraftRedux.id(name));
@@ -139,7 +142,10 @@ public final class NautilusContent {
             entries.accept(ZOMBIE_SPAWN_EGG);
         });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(entries -> {
-            entries.accept(IRON_ARMOR); entries.accept(GOLDEN_ARMOR); entries.accept(DIAMOND_ARMOR); entries.accept(NETHERITE_ARMOR);
+            entries.accept(IRON_ARMOR);
+            entries.accept(GOLDEN_ARMOR);
+            entries.accept(DIAMOND_ARMOR);
+            entries.accept(NETHERITE_ARMOR);
         });
         BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.OCEAN, Biomes.DEEP_OCEAN, Biomes.LUKEWARM_OCEAN,
                 Biomes.DEEP_LUKEWARM_OCEAN, Biomes.WARM_OCEAN), MobCategory.WATER_CREATURE, ReduxEntities.NAUTILUS, 5, 1, 3);

@@ -4,10 +4,6 @@ import com.haugen.redux.content.mobs.FriendsAndFoes;
 import com.haugen.redux.entity.GlareEntity;
 import com.haugen.redux.entity.ai.brain.GlareBrain;
 import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.resources.ResourceKey;
@@ -20,71 +16,75 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.CaveVines;
 import net.minecraft.world.level.block.state.BlockState;
 
-public final class GlareLocateGlowBerriesTask extends Behavior<GlareEntity>
-{
-	public GlareLocateGlowBerriesTask() {
-		super(Map.of(
-			FriendsAndFoesMemoryModuleTypes.GLARE_LOCATING_GLOW_BERRIES_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT,
-			FriendsAndFoesMemoryModuleTypes.GLARE_GLOW_BERRIES_POS.get(), MemoryStatus.VALUE_ABSENT
-		));
-	}
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Predicate;
 
-	@Override
-	protected boolean checkExtraStartConditions(ServerLevel world, GlareEntity glare) {
-		return FriendsAndFoes.getConfig().enableGlareGriefing
-			   && !glare.isLeashed()
-			   && !glare.isOrderedToSit()
-			   && !glare.isPassenger()
-			   && glare.getItemBySlot(EquipmentSlot.MAINHAND).isEmpty();
-	}
+public final class GlareLocateGlowBerriesTask extends Behavior<GlareEntity> {
+    public GlareLocateGlowBerriesTask() {
+        super(Map.of(
+                FriendsAndFoesMemoryModuleTypes.GLARE_LOCATING_GLOW_BERRIES_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT,
+                FriendsAndFoesMemoryModuleTypes.GLARE_GLOW_BERRIES_POS.get(), MemoryStatus.VALUE_ABSENT
+        ));
+    }
 
-	@Override
-	protected void start(ServerLevel world, GlareEntity glare, long time) {
-		BlockPos glowBerriesPos = this.findNearestGlowBerries(glare);
+    @Override
+    protected boolean checkExtraStartConditions(ServerLevel world, GlareEntity glare) {
+        return FriendsAndFoes.getConfig().enableGlareGriefing
+                && !glare.isLeashed()
+                && !glare.isOrderedToSit()
+                && !glare.isPassenger()
+                && glare.getItemBySlot(EquipmentSlot.MAINHAND).isEmpty();
+    }
 
-		if (glowBerriesPos == null) {
-			GlareBrain.setLocatingGlowBerriesCooldown(glare, TimeUtil.rangeOfSeconds(10, 10));
-			return;
-		}
+    @Override
+    protected void start(ServerLevel world, GlareEntity glare, long time) {
+        BlockPos glowBerriesPos = this.findNearestGlowBerries(glare);
 
-		ResourceKey<Level> registryKey = glare.level().dimension();
-		glare.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.GLARE_GLOW_BERRIES_POS.get(), GlobalPos.of(registryKey, glowBerriesPos));
-	}
+        if (glowBerriesPos == null) {
+            GlareBrain.setLocatingGlowBerriesCooldown(glare, TimeUtil.rangeOfSeconds(10, 10));
+            return;
+        }
 
-	private BlockPos findNearestGlowBerries(GlareEntity glare) {
-		int horizontalRange = 16;
-		int verticalRange = 8;
+        ResourceKey<Level> registryKey = glare.level().dimension();
+        glare.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.GLARE_GLOW_BERRIES_POS.get(), GlobalPos.of(registryKey, glowBerriesPos));
+    }
 
-		List<BlockPos> glowBerries = this.findAllGlowBerriesInRange(glare.blockPosition(), horizontalRange, verticalRange, (blockPos) -> {
-			BlockState blockState = glare.level().getBlockState(blockPos);
-			return CaveVines.hasGlowBerries(blockState);
-		});
+    private BlockPos findNearestGlowBerries(GlareEntity glare) {
+        int horizontalRange = 16;
+        int verticalRange = 8;
 
-		if (glowBerries.isEmpty()) {
-			return null;
-		}
+        List<BlockPos> glowBerries = this.findAllGlowBerriesInRange(glare.blockPosition(), horizontalRange, verticalRange, (blockPos) -> {
+            BlockState blockState = glare.level().getBlockState(blockPos);
+            return CaveVines.hasGlowBerries(blockState);
+        });
 
-		return glowBerries.get(glare.getRandom().nextInt(glowBerries.size()));
-	}
+        if (glowBerries.isEmpty()) {
+            return null;
+        }
 
-	private List<BlockPos> findAllGlowBerriesInRange(
-		BlockPos glarePos,
-		int horizontalRange,
-		int verticalRange,
-		Predicate<BlockPos> condition
-	) {
-		List<BlockPos> buttons = new ArrayList<>();
+        return glowBerries.get(glare.getRandom().nextInt(glowBerries.size()));
+    }
 
-		for (BlockPos blockPos : BlockPos.withinManhattan(glarePos, horizontalRange, verticalRange, horizontalRange)) {
-			BlockPos possibleGlowBerriesBlockPos = blockPos.mutable();
+    private List<BlockPos> findAllGlowBerriesInRange(
+            BlockPos glarePos,
+            int horizontalRange,
+            int verticalRange,
+            Predicate<BlockPos> condition
+    ) {
+        List<BlockPos> buttons = new ArrayList<>();
 
-			if (!condition.test(possibleGlowBerriesBlockPos)) {
-				continue;
-			}
+        for (BlockPos blockPos : BlockPos.withinManhattan(glarePos, horizontalRange, verticalRange, horizontalRange)) {
+            BlockPos possibleGlowBerriesBlockPos = blockPos.mutable();
 
-			buttons.add(possibleGlowBerriesBlockPos);
-		}
+            if (!condition.test(possibleGlowBerriesBlockPos)) {
+                continue;
+            }
 
-		return buttons;
-	}
+            buttons.add(possibleGlowBerriesBlockPos);
+        }
+
+        return buttons;
+    }
 }

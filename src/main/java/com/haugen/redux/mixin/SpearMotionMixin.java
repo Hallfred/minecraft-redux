@@ -11,8 +11,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Entity.class)
 public class SpearMotionMixin implements SpearMotion {
-    @Unique private Vec3 redux$previousSpearPosition;
-    @Unique private Vec3 redux$spearVelocity = Vec3.ZERO;
+    @Unique
+    private Vec3 redux$previousSpearPosition;
+    @Unique
+    private Vec3 redux$spearVelocity = Vec3.ZERO;
 
     @Inject(method = "baseTick", at = @At("HEAD"))
     private void redux$sampleMotion(CallbackInfo ci) {
@@ -25,5 +27,8 @@ public class SpearMotionMixin implements SpearMotion {
         redux$previousSpearPosition = position;
     }
 
-    @Override public Vec3 redux$spearMotion() { return redux$spearVelocity; }
+    @Override
+    public Vec3 redux$spearMotion() {
+        return redux$spearVelocity;
+    }
 }

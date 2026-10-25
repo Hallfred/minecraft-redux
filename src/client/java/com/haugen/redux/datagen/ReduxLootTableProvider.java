@@ -1,8 +1,8 @@
 package com.haugen.redux.datagen;
 
-import com.haugen.redux.registry.ReduxBlocks;
-import com.haugen.redux.content.wood.WoodContent;
 import com.haugen.redux.content.stone.StoneContent;
+import com.haugen.redux.content.wood.WoodContent;
+import com.haugen.redux.registry.ReduxBlocks;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
@@ -11,8 +11,8 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 
 import java.util.concurrent.CompletableFuture;
@@ -75,10 +75,10 @@ public class ReduxLootTableProvider extends FabricBlockLootTableProvider {
         dropSelf(com.haugen.redux.content.plant.ReduxPlants.PRICKLY_PEAR);
         add(com.haugen.redux.content.plant.ReduxPlants.GOLDEN_GRASS, block -> createShearsOnlyDrop(block).withPool(
                 LootPool.lootPool().add(LootItem.lootTableItem(com.haugen.redux.content.plant.ReduxPlants.GRAPE_SEEDS))
-                .when(net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition.randomChance(0.125F))));
+                        .when(net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition.randomChance(0.125F))));
         add(com.haugen.redux.content.plant.ReduxPlants.GRAPEVINE, block -> createCropDrops(block,
                 com.haugen.redux.content.plant.ReduxPlants.GRAPES, com.haugen.redux.content.plant.ReduxPlants.GRAPE_SEEDS,
                 LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(
-                StatePropertiesPredicate.Builder.properties().hasProperty(net.minecraft.world.level.block.CropBlock.AGE, 7))));
+                        StatePropertiesPredicate.Builder.properties().hasProperty(net.minecraft.world.level.block.CropBlock.AGE, 7))));
     }
 }

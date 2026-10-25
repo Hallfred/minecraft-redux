@@ -5,10 +5,12 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.UUID;
 
-public interface MannequinEntityAccess
-{
-	void friendsandfoes$setPlayerUuid(@Nullable UUID uuid);
-	void friendsandfoes$setPlayer(Player player);
-	void friendsandfoes$setIsIllusion(boolean isIllusion);
-	void friendsandfoes$setTicksUntilDespawn(int ticksUntilDespawn);
+public interface MannequinEntityAccess {
+    void friendsandfoes$setPlayerUuid(@Nullable UUID uuid);
+
+    void friendsandfoes$setPlayer(Player player);
+
+    void friendsandfoes$setIsIllusion(boolean isIllusion);
+
+    void friendsandfoes$setTicksUntilDespawn(int ticksUntilDespawn);
 }

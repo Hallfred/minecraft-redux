@@ -11,15 +11,13 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
  * YUNGNICKYOUNG
  */
 
-public abstract class StructureEntityProcessor extends StructureProcessor
-
-{
-	public abstract StructureEntityInfo processEntity(
-		ServerLevelAccessor serverWorldAccess,
-		BlockPos pos,
-		BlockPos pivot,
-		StructureEntityInfo originalBlockInfo,
-		StructureEntityInfo currentBlockInfo,
-		StructurePlaceSettings structurePlacementData
-	);
+public abstract class StructureEntityProcessor extends StructureProcessor {
+    public abstract StructureEntityInfo processEntity(
+            ServerLevelAccessor serverWorldAccess,
+            BlockPos pos,
+            BlockPos pivot,
+            StructureEntityInfo originalBlockInfo,
+            StructureEntityInfo currentBlockInfo,
+            StructurePlaceSettings structurePlacementData
+    );
 }

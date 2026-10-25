@@ -9,7 +9,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Squid;
 
-/** Replaces the base squid's visuals while retaining vanilla behavior and animation. */
+/**
+ * Replaces the base squid's visuals while retaining vanilla behavior and animation.
+ */
 public final class ReduxSquidRenderer extends SquidRenderer<Squid> {
     private static final ModelLayerLocation MODEL_LAYER = new ModelLayerLocation(
             ResourceLocation.fromNamespaceAndPath("minecraft-redux", "squid"), "main");
@@ -20,14 +22,16 @@ public final class ReduxSquidRenderer extends SquidRenderer<Squid> {
         super(context, new ReduxSquidModel<>(context.bakeLayer(MODEL_LAYER)));
     }
 
-    @Override
-    public ResourceLocation getTextureLocation(Squid squid) {
-        return TEXTURE;
-    }
-
-    /** Call once from the existing ClientModInitializer.onInitializeClient(). */
+    /**
+     * Call once from the existing ClientModInitializer.onInitializeClient().
+     */
     public static void register() {
         EntityModelLayerRegistry.registerModelLayer(MODEL_LAYER, ReduxSquidModel::createBodyLayer);
         EntityRendererRegistry.register(EntityType.SQUID, ReduxSquidRenderer::new);
+    }
+
+    @Override
+    public ResourceLocation getTextureLocation(Squid squid) {
+        return TEXTURE;
     }
 }

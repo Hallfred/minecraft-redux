@@ -9,9 +9,12 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 public final class DriedGhastGeneration {
-    private DriedGhastGeneration() {}
+    private DriedGhastGeneration() {
+    }
 
-    /** Position-based randomness keeps multi-chunk fossils consistent regardless of generation order. */
+    /**
+     * Position-based randomness keeps multi-chunk fossils consistent regardless of generation order.
+     */
     public static boolean place(WorldGenLevel level, BoundingBox fossil, BoundingBox generatingChunk) {
         RandomSource random = RandomSource.create(level.getSeed()).forkPositional().at(fossil.getCenter());
         if (random.nextFloat() >= 0.5F) return false;

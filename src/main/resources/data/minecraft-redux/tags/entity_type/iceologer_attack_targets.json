@@ -1,7 +1,7 @@
 {
-	"values": [
-		"minecraft:villager",
-		"minecraft:wandering_trader",
-		"minecraft:iron_golem"
-	]
+  "values": [
+    "minecraft:villager",
+    "minecraft:wandering_trader",
+    "minecraft:iron_golem"
+  ]
 }

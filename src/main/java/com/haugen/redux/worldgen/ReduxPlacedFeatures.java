@@ -9,18 +9,16 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
-import net.minecraft.world.level.levelgen.placement.BiomeFilter;
-import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
-import net.minecraft.world.level.levelgen.placement.CountPlacement;
-import net.minecraft.world.level.levelgen.placement.HeightmapPlacement;
-import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
-import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import net.minecraft.world.level.levelgen.placement.*;
+
 import java.util.List;
 
 public final class ReduxPlacedFeatures {
     public static final ResourceKey<PlacedFeature> PALM_NEAR_WATER = ResourceKey.create(
             Registries.PLACED_FEATURE, MinecraftRedux.id("palm_near_water"));
-    private ReduxPlacedFeatures() {}
+
+    private ReduxPlacedFeatures() {
+    }
 
     public static void bootstrap(BootstrapContext<PlacedFeature> context) {
         com.haugen.redux.worldgen.plant.ReduxPlantFeatures.bootstrapPlaced(context);

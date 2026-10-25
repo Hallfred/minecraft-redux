@@ -1,7 +1,7 @@
 {
-	"replace": false,
-	"values": [
-		"minecraft-redux:iceologer",
-		"minecraft-redux:illusioner"
-	]
+  "replace": false,
+  "values": [
+    "minecraft-redux:iceologer",
+    "minecraft-redux:illusioner"
+  ]
 }

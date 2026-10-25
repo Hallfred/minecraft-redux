@@ -9,34 +9,33 @@ import net.minecraft.util.profiling.ProfilerFiller;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 
-public class FabricReloadListener implements IdentifiableResourceReloadListener
-{
+public class FabricReloadListener implements IdentifiableResourceReloadListener {
 
-	private final ResourceLocation id;
-	private final PreparableReloadListener listener;
+    private final ResourceLocation id;
+    private final PreparableReloadListener listener;
 
-	public FabricReloadListener(ResourceLocation id, PreparableReloadListener listener) {
-		this.id = id;
-		this.listener = listener;
-	}
+    public FabricReloadListener(ResourceLocation id, PreparableReloadListener listener) {
+        this.id = id;
+        this.listener = listener;
+    }
 
-	@Override
-	public ResourceLocation getFabricId() {
-		return id;
-	}
+    @Override
+    public ResourceLocation getFabricId() {
+        return id;
+    }
 
-	@Override
-	public CompletableFuture<Void> reload(
-		PreparationBarrier barrier,
-		ResourceManager manager,
+    @Override
+    public CompletableFuture<Void> reload(
+            PreparationBarrier barrier,
+            ResourceManager manager,
 
-		ProfilerFiller prepareProfiler,
-		ProfilerFiller applyProfiler,
+            ProfilerFiller prepareProfiler,
+            ProfilerFiller applyProfiler,
 
-		Executor backgroundExecutor,
-		Executor gameExecutor
-	) {
-		return listener.reload(barrier, manager, prepareProfiler, applyProfiler,  backgroundExecutor, gameExecutor);
-	}
+            Executor backgroundExecutor,
+            Executor gameExecutor
+    ) {
+        return listener.reload(barrier, manager, prepareProfiler, applyProfiler, backgroundExecutor, gameExecutor);
+    }
 
 }

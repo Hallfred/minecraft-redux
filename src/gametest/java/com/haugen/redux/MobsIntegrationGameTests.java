@@ -1,19 +1,19 @@
 package com.haugen.redux;
 
-import com.haugen.redux.registry.ReduxBlocks;
 import com.haugen.redux.content.mobs.FriendsAndFoes;
+import com.haugen.redux.entity.CopperGolemEntity;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationLoader;
 import com.haugen.redux.registry.FriendsAndFoesBlocks;
-import com.haugen.redux.entity.CopperGolemEntity;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import com.haugen.redux.registry.ReduxBlocks;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -46,6 +46,7 @@ public class MobsIntegrationGameTests implements FabricGameTest {
                 helper.assertTrue(mob.getMaxHealth() > 0, "Missing entity attributes: " + id);
             }
             var saved = new CompoundTag();
+            assert entity != null;
             helper.assertTrue(entity.save(saved), "Cannot save integrated entity: " + id);
             helper.assertTrue(saved.getString("id").equals(id.toString()), "Saved entity ID changed: " + id);
         }

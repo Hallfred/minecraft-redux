@@ -8,5 +8,5 @@ import org.joml.Vector3f;
  */
 @FunctionalInterface
 public interface AnimationKeyframeTarget {
-	Vector3f apply(float x, float y, float z);
+    Vector3f apply(float x, float y, float z);
 }

@@ -1,11 +1,14 @@
 package com.haugen.redux.content.stone;
 
 import com.haugen.redux.registry.BlockRegistration;
-import java.util.List;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
-/** Base stone plus the standard masonry shapes, with one registration call. */
+import java.util.List;
+
+/**
+ * Base stone plus the standard masonry shapes, with one registration call.
+ */
 public record StoneSet(String name, String displayName, Block base, Block stairs, Block slab, Block wall) {
     public static StoneSet register(String name, String displayName) {
         Block base = BlockRegistration.withItem(name, new Block(copy(Blocks.STONE)));
@@ -15,11 +18,11 @@ public record StoneSet(String name, String displayName, Block base, Block stairs
                 BlockRegistration.withItem(name + "_wall", new WallBlock(copy(Blocks.COBBLESTONE_WALL))));
     }
 
-    public List<Block> blocks() {
-        return List.of(base, stairs, slab, wall);
-    }
-
     private static BlockBehaviour.Properties copy(Block block) {
         return BlockBehaviour.Properties.ofFullCopy(block);
+    }
+
+    public List<Block> blocks() {
+        return List.of(base, stairs, slab, wall);
     }
 }

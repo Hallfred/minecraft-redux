@@ -5,8 +5,6 @@ import com.haugen.redux.registry.FriendsAndFoesStructureTypes;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-
-import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
@@ -22,98 +20,99 @@ import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.pools.alias.PoolAliasLookup;
 import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
 
-public final class CitadelStructure extends Structure
-{
-	public static final MapCodec<CitadelStructure> CODEC = RecordCodecBuilder.mapCodec(instance ->
-		instance.group(CitadelStructure.settingsCodec(instance),
-			StructureTemplatePool.CODEC.fieldOf("start_pool").forGetter(structure -> structure.startPool),
-			ResourceLocation.CODEC.optionalFieldOf("start_jigsaw_name").forGetter(structure -> structure.startJigsawName),
-			Codec.intRange(0, 30).fieldOf("size").forGetter(structure -> structure.size),
-			HeightProvider.CODEC.fieldOf("start_height").forGetter(structure -> structure.startHeight),
-			Heightmap.Types.CODEC.optionalFieldOf("project_start_to_heightmap").forGetter(structure -> structure.projectStartToHeightmap),
+import java.util.Optional;
 
-			Codec.intRange(1, 128).fieldOf("max_distance_from_center").forGetter(structure -> structure.maxDistanceFromCenter)
+public final class CitadelStructure extends Structure {
+    public static final MapCodec<CitadelStructure> CODEC = RecordCodecBuilder.mapCodec(instance ->
+            instance.group(CitadelStructure.settingsCodec(instance),
+                    StructureTemplatePool.CODEC.fieldOf("start_pool").forGetter(structure -> structure.startPool),
+                    ResourceLocation.CODEC.optionalFieldOf("start_jigsaw_name").forGetter(structure -> structure.startJigsawName),
+                    Codec.intRange(0, 30).fieldOf("size").forGetter(structure -> structure.size),
+                    HeightProvider.CODEC.fieldOf("start_height").forGetter(structure -> structure.startHeight),
+                    Heightmap.Types.CODEC.optionalFieldOf("project_start_to_heightmap").forGetter(structure -> structure.projectStartToHeightmap),
 
-		).apply(instance, CitadelStructure::new));
+                    Codec.intRange(1, 128).fieldOf("max_distance_from_center").forGetter(structure -> structure.maxDistanceFromCenter)
 
-	private final Holder<StructureTemplatePool> startPool;
-	private final Optional<ResourceLocation> startJigsawName;
-	private final int size;
-	private final HeightProvider startHeight;
-	private final Optional<Heightmap.Types> projectStartToHeightmap;
+            ).apply(instance, CitadelStructure::new));
 
-	private final int maxDistanceFromCenter;
+    private final Holder<StructureTemplatePool> startPool;
+    private final Optional<ResourceLocation> startJigsawName;
+    private final int size;
+    private final HeightProvider startHeight;
+    private final Optional<Heightmap.Types> projectStartToHeightmap;
 
-	public CitadelStructure(
-		Structure.StructureSettings config,
-		Holder<StructureTemplatePool> startPool,
-		Optional<ResourceLocation> startJigsawName,
-		int size,
-		HeightProvider startHeight,
-		Optional<Heightmap.Types> projectStartToHeightmap,
+    private final int maxDistanceFromCenter;
 
-		int maxDistanceFromCenter
+    public CitadelStructure(
+            Structure.StructureSettings config,
+            Holder<StructureTemplatePool> startPool,
+            Optional<ResourceLocation> startJigsawName,
+            int size,
+            HeightProvider startHeight,
+            Optional<Heightmap.Types> projectStartToHeightmap,
 
-	) {
-		super(config);
-		this.startPool = startPool;
-		this.startJigsawName = startJigsawName;
-		this.size = size;
-		this.startHeight = startHeight;
-		this.projectStartToHeightmap = projectStartToHeightmap;
-		this.maxDistanceFromCenter = maxDistanceFromCenter;
-	}
+            int maxDistanceFromCenter
 
-	@Override
-	public Optional<Structure.GenerationStub> findGenerationPoint(Structure.GenerationContext context) {
-		int offsetY = this.startHeight.sample(context.random(), new WorldGenerationContext(context.chunkGenerator(), context.heightAccessor()));
-		BlockPos blockPos = new BlockPos(context.chunkPos().getMinBlockX(), offsetY, context.chunkPos().getMinBlockZ());
+    ) {
+        super(config);
+        this.startPool = startPool;
+        this.startJigsawName = startJigsawName;
+        this.size = size;
+        this.startHeight = startHeight;
+        this.projectStartToHeightmap = projectStartToHeightmap;
+        this.maxDistanceFromCenter = maxDistanceFromCenter;
+    }
 
-		if (
-			!FriendsAndFoes.getConfig().generateCitadelStructure
-			|| !extraSpawningChecks(context, blockPos)
-		) {
-			return Optional.empty();
-		}
+    @Override
+    public Optional<Structure.GenerationStub> findGenerationPoint(Structure.GenerationContext context) {
+        int offsetY = this.startHeight.sample(context.random(), new WorldGenerationContext(context.chunkGenerator(), context.heightAccessor()));
+        BlockPos blockPos = new BlockPos(context.chunkPos().getMinBlockX(), offsetY, context.chunkPos().getMinBlockZ());
 
-		return JigsawPlacement.addPieces(
-			context,
-			this.startPool,
-			this.startJigsawName,
-			this.size,
-			blockPos,
-			false,
-			this.projectStartToHeightmap,
-			this.maxDistanceFromCenter,
-			PoolAliasLookup.EMPTY,
-			JigsawStructure.DEFAULT_DIMENSION_PADDING,
-			JigsawStructure.DEFAULT_LIQUID_SETTINGS
-		);
-	}
+        if (
+                !FriendsAndFoes.getConfig().generateCitadelStructure
+                        || !extraSpawningChecks(context, blockPos)
+        ) {
+            return Optional.empty();
+        }
 
-	private boolean extraSpawningChecks(Structure.GenerationContext context, BlockPos blockPos) {
-		int checkRadius = 16;
-		BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
+        return JigsawPlacement.addPieces(
+                context,
+                this.startPool,
+                this.startJigsawName,
+                this.size,
+                blockPos,
+                false,
+                this.projectStartToHeightmap,
+                this.maxDistanceFromCenter,
+                PoolAliasLookup.EMPTY,
+                JigsawStructure.DEFAULT_DIMENSION_PADDING,
+                JigsawStructure.DEFAULT_LIQUID_SETTINGS
+        );
+    }
 
-		for (int xOffset = -checkRadius; xOffset <= checkRadius; xOffset += 8) {
-			for (int zOffset = -checkRadius; zOffset <= checkRadius; zOffset += 8) {
-				NoiseColumn blockView = context.chunkGenerator().getBaseColumn(xOffset + blockPos.getX(), zOffset + blockPos.getZ(), context.heightAccessor(), context.randomState());
-				for (int yOffset = 0; yOffset <= 53; yOffset += 5) {
-					mutable.set(blockPos).move(xOffset, yOffset, zOffset);
-					BlockState state = blockView.getBlock(mutable.getY());
+    private boolean extraSpawningChecks(Structure.GenerationContext context, BlockPos blockPos) {
+        int checkRadius = 16;
+        BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
 
-					if (!state.isAir() && state.getFluidState().isEmpty()) {
-						return false;
-					}
-				}
-			}
-		}
+        for (int xOffset = -checkRadius; xOffset <= checkRadius; xOffset += 8) {
+            for (int zOffset = -checkRadius; zOffset <= checkRadius; zOffset += 8) {
+                NoiseColumn blockView = context.chunkGenerator().getBaseColumn(xOffset + blockPos.getX(), zOffset + blockPos.getZ(), context.heightAccessor(), context.randomState());
+                for (int yOffset = 0; yOffset <= 53; yOffset += 5) {
+                    mutable.set(blockPos).move(xOffset, yOffset, zOffset);
+                    BlockState state = blockView.getBlock(mutable.getY());
 
-		return true;
-	}
+                    if (!state.isAir() && state.getFluidState().isEmpty()) {
+                        return false;
+                    }
+                }
+            }
+        }
 
-	@Override
-	public StructureType<?> type() {
-		return FriendsAndFoesStructureTypes.CITADEL_STRUCTURE.get();
-	}
+        return true;
+    }
+
+    @Override
+    public StructureType<?> type() {
+        return FriendsAndFoesStructureTypes.CITADEL_STRUCTURE.get();
+    }
 }

@@ -1,8 +1,7 @@
 package com.haugen.redux.entity.ai.brain.sensor;
 
-import com.haugen.redux.entity.GlareEntity;
 import com.google.common.collect.ImmutableSet;
-import java.util.Set;
+import com.haugen.redux.entity.GlareEntity;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.TimeUtil;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -13,26 +12,28 @@ import net.minecraft.world.entity.ai.memory.NearestVisibleLivingEntities;
 import net.minecraft.world.entity.ai.sensing.Sensor;
 import net.minecraft.world.entity.monster.Monster;
 
-public class GlareSpecificSensor extends Sensor<GlareEntity>
-{
-	private static final UniformInt AVOID_MEMORY_DURATION = TimeUtil.rangeOfSeconds(5, 10);
+import java.util.Objects;
+import java.util.Set;
 
-	@Override
-	public Set<MemoryModuleType<?>> requires() {
-		return ImmutableSet.of(MemoryModuleType.AVOID_TARGET);
-	}
+public class GlareSpecificSensor extends Sensor<GlareEntity> {
+    private static final UniformInt AVOID_MEMORY_DURATION = TimeUtil.rangeOfSeconds(5, 10);
 
-	@Override
-	protected void doTick(ServerLevel world, GlareEntity glare) {
-		Brain<?> brain = glare.getBrain();
-		NearestVisibleLivingEntities livingTargetCache = brain.getMemoryInternal(MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES).orElse(NearestVisibleLivingEntities.empty());
-		LivingEntity firstHostileEntity = livingTargetCache.findClosest(livingEntity -> livingEntity instanceof Monster).orElse(null);
+    @Override
+    public Set<MemoryModuleType<?>> requires() {
+        return ImmutableSet.of(MemoryModuleType.AVOID_TARGET);
+    }
 
-		if (firstHostileEntity == null || glare.isTame()) {
-			return;
-		}
+    @Override
+    protected void doTick(ServerLevel world, GlareEntity glare) {
+        Brain<?> brain = glare.getBrain();
+        NearestVisibleLivingEntities livingTargetCache = Objects.requireNonNull(brain.getMemoryInternal(MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES)).orElse(NearestVisibleLivingEntities.empty());
+        LivingEntity firstHostileEntity = livingTargetCache.findClosest(livingEntity -> livingEntity instanceof Monster).orElse(null);
 
-		brain.setMemoryWithExpiry(MemoryModuleType.AVOID_TARGET, firstHostileEntity, AVOID_MEMORY_DURATION.sample(glare.getRandom()));
-	}
+        if (firstHostileEntity == null || glare.isTame()) {
+            return;
+        }
+
+        brain.setMemoryWithExpiry(MemoryModuleType.AVOID_TARGET, firstHostileEntity, AVOID_MEMORY_DURATION.sample(glare.getRandom()));
+    }
 }
 

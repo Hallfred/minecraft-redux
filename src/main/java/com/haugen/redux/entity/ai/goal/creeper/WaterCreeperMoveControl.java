@@ -1,10 +1,10 @@
 package com.haugen.redux.entity.ai.goal.creeper;
 
+import com.haugen.redux.entity.base.WaterCreeper;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.ai.control.MoveControl;
-import com.haugen.redux.entity.base.WaterCreeper;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.MoveControl;
 
 public class WaterCreeperMoveControl extends MoveControl {
     private final WaterCreeper creeper;

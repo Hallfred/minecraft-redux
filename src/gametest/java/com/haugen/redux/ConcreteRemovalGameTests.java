@@ -67,7 +67,7 @@ public class ConcreteRemovalGameTests implements FabricGameTest {
             var context = new BlockPlaceContext(player, InteractionHand.MAIN_HAND, stack,
                     new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
             var placement = powder.getStateForPlacement(context);
-            helper.assertTrue(placement != null && placement.is(powder),
+            helper.assertTrue(placement.is(powder),
                     "Placement in water must not produce removed concrete: " + powder);
 
             var state = powder.defaultBlockState();

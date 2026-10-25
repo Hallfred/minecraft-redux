@@ -1,94 +1,76 @@
 package com.haugen.redux.client.entity.model;
 
 import com.haugen.redux.client.entity.model.animation.KeyframeModelAnimator;
+import com.haugen.redux.entity.TuffGolemEntity;
+import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeDeformation;
-import net.minecraft.client.model.geom.builders.CubeListBuilder;
-import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.model.geom.builders.*;
 
-import net.minecraft.client.model.HierarchicalModel;
-import com.haugen.redux.entity.TuffGolemEntity;
+public final class TuffGolemEntityModel<T extends TuffGolemEntity> extends HierarchicalModel<T> {
+    private static final String MODEL_PART_BODY = "body";
+    private static final String MODEL_PART_NOSE = "nose";
+    private static final String MODEL_PART_FRONT_CLOTH = "frontCloth";
+    private static final String MODEL_PART_BACK_CLOTH = "backCloth";
+    private static final String MODEL_PART_CLOTH_STAND = "clothStand";
+    private static final String MODEL_PART_LEFT_ARM = "leftArm";
+    private static final String MODEL_PART_RIGHT_ARM = "rightArm";
+    private static final String MODEL_PART_LEFT_LEG = "leftLeg";
+    private static final String MODEL_PART_RIGHT_LEG = "rightLeg";
 
-public final class TuffGolemEntityModel<T extends TuffGolemEntity> extends HierarchicalModel<T>
+    private final ModelPart root;
 
-{
-	private static final String MODEL_PART_BODY = "body";
-	private static final String MODEL_PART_NOSE = "nose";
-	private static final String MODEL_PART_FRONT_CLOTH = "frontCloth";
-	private static final String MODEL_PART_BACK_CLOTH = "backCloth";
-	private static final String MODEL_PART_CLOTH_STAND = "clothStand";
-	private static final String MODEL_PART_LEFT_ARM = "leftArm";
-	private static final String MODEL_PART_RIGHT_ARM = "rightArm";
-	private static final String MODEL_PART_LEFT_LEG = "leftLeg";
-	private static final String MODEL_PART_RIGHT_LEG = "rightLeg";
+    public TuffGolemEntityModel(ModelPart root) {
 
-	private final ModelPart root;
-	private final ModelPart body;
-	private final ModelPart nose;
-	private final ModelPart frontCloth;
-	private final ModelPart backCloth;
-	private final ModelPart clothStand;
-	private final ModelPart leftArm;
-	private final ModelPart rightArm;
-	private final ModelPart leftLeg;
-	private final ModelPart rightLeg;
+        this.root = root;
+        ModelPart body = this.root.getChild(MODEL_PART_BODY);
+        ModelPart nose = body.getChild(MODEL_PART_NOSE);
+        ModelPart frontCloth = body.getChild(MODEL_PART_FRONT_CLOTH);
+        ModelPart backCloth = body.getChild(MODEL_PART_BACK_CLOTH);
+        ModelPart clothStand = body.getChild(MODEL_PART_CLOTH_STAND);
+        ModelPart leftArm = body.getChild(MODEL_PART_LEFT_ARM);
+        ModelPart rightArm = body.getChild(MODEL_PART_RIGHT_ARM);
+        ModelPart leftLeg = this.root.getChild(MODEL_PART_LEFT_LEG);
+        ModelPart rightLeg = this.root.getChild(MODEL_PART_RIGHT_LEG);
+    }
 
-	public TuffGolemEntityModel(ModelPart root) {
+    public static LayerDefinition getTexturedModelData() {
+        MeshDefinition modelData = new MeshDefinition();
+        PartDefinition root = modelData.getRoot();
 
-		this.root = root;
-		this.body = this.root.getChild(MODEL_PART_BODY);
-		this.nose = this.body.getChild(MODEL_PART_NOSE);
-		this.frontCloth = this.body.getChild(MODEL_PART_FRONT_CLOTH);
-		this.backCloth = this.body.getChild(MODEL_PART_BACK_CLOTH);
-		this.clothStand = this.body.getChild(MODEL_PART_CLOTH_STAND);
-		this.leftArm = this.body.getChild(MODEL_PART_LEFT_ARM);
-		this.rightArm = this.body.getChild(MODEL_PART_RIGHT_ARM);
-		this.leftLeg = this.root.getChild(MODEL_PART_LEFT_LEG);
-		this.rightLeg = this.root.getChild(MODEL_PART_RIGHT_LEG);
-	}
+        root.addOrReplaceChild(MODEL_PART_BODY, CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -12.0F, -4.0F, 8.0F, 13.0F, 8.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 19.0F, 0.0F));
 
-	public static LayerDefinition getTexturedModelData() {
-		MeshDefinition modelData = new MeshDefinition();
-		PartDefinition root = modelData.getRoot();
+        PartDefinition body = root.getChild(MODEL_PART_BODY);
+        body.addOrReplaceChild(MODEL_PART_NOSE, CubeListBuilder.create().texOffs(0, 0).addBox(-1.0F, -1.0F, -2.0F, 2.0F, 3.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -7.0F, -4.0F));
+        body.addOrReplaceChild(MODEL_PART_FRONT_CLOTH, CubeListBuilder.create().texOffs(36, 4).addBox(-4.0F, 0.0F, 0.0F, 8.0F, 6.0F, 4.0F, new CubeDeformation(0.02F)), PartPose.offset(0.0F, -4.0F, -4.0F));
+        body.addOrReplaceChild(MODEL_PART_BACK_CLOTH, CubeListBuilder.create().texOffs(40, 18).addBox(-4.0F, 0.0F, 0.0F, 8.0F, 6.0F, 4.0F, new CubeDeformation(0.02F)), PartPose.offset(0.0F, -4.0F, 0.0F));
+        body.addOrReplaceChild(MODEL_PART_CLOTH_STAND, CubeListBuilder.create().texOffs(0, 35).addBox(-4.0F, 0.0F, -4.0F, 8.0F, 5.0F, 7.0F, new CubeDeformation(0.01F)), PartPose.offset(0.0F, -4.0F, 0.0F));
+        body.addOrReplaceChild(MODEL_PART_LEFT_ARM, CubeListBuilder.create().texOffs(0, 21).addBox(-1.0F, -2.0F, -2.0F, 2.0F, 10.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(-5.0F, -4.0F, 0.0F));
+        body.addOrReplaceChild(MODEL_PART_RIGHT_ARM, CubeListBuilder.create().texOffs(0, 21).mirror(true).addBox(0.0F, -2.0F, -2.0F, 2.0F, 10.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(4.0F, -4.0F, 0.0F));
 
-		root.addOrReplaceChild(MODEL_PART_BODY, CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -12.0F, -4.0F, 8.0F, 13.0F, 8.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 19.0F, 0.0F));
+        root.addOrReplaceChild(MODEL_PART_LEFT_LEG, CubeListBuilder.create().texOffs(12, 21).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 5.0F, 4.0F, new CubeDeformation(-0.0005F)), PartPose.offset(-2.0F, 19.0F, 0.0F));
+        root.addOrReplaceChild(MODEL_PART_RIGHT_LEG, CubeListBuilder.create().texOffs(12, 21).mirror(true).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 5.0F, 4.0F, new CubeDeformation(-0.0005F)), PartPose.offset(2.0F, 19.0F, 0.0F));
 
-		PartDefinition body = root.getChild(MODEL_PART_BODY);
-		body.addOrReplaceChild(MODEL_PART_NOSE, CubeListBuilder.create().texOffs(0, 0).addBox(-1.0F, -1.0F, -2.0F, 2.0F, 3.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -7.0F, -4.0F));
-		body.addOrReplaceChild(MODEL_PART_FRONT_CLOTH, CubeListBuilder.create().texOffs(36, 4).addBox(-4.0F, 0.0F, 0.0F, 8.0F, 6.0F, 4.0F, new CubeDeformation(0.02F)), PartPose.offset(0.0F, -4.0F, -4.0F));
-		body.addOrReplaceChild(MODEL_PART_BACK_CLOTH, CubeListBuilder.create().texOffs(40, 18).addBox(-4.0F, 0.0F, 0.0F, 8.0F, 6.0F, 4.0F, new CubeDeformation(0.02F)), PartPose.offset(0.0F, -4.0F, 0.0F));
-		body.addOrReplaceChild(MODEL_PART_CLOTH_STAND, CubeListBuilder.create().texOffs(0, 35).addBox(-4.0F, 0.0F, -4.0F, 8.0F, 5.0F, 7.0F, new CubeDeformation(0.01F)), PartPose.offset(0.0F, -4.0F, 0.0F));
-		body.addOrReplaceChild(MODEL_PART_LEFT_ARM, CubeListBuilder.create().texOffs(0, 21).addBox(-1.0F, -2.0F, -2.0F, 2.0F, 10.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(-5.0F, -4.0F, 0.0F));
-		body.addOrReplaceChild(MODEL_PART_RIGHT_ARM, CubeListBuilder.create().texOffs(0, 21).mirror(true).addBox(0.0F, -2.0F, -2.0F, 2.0F, 10.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(4.0F, -4.0F, 0.0F));
+        return LayerDefinition.create(modelData, 64, 64);
+    }
 
-		root.addOrReplaceChild(MODEL_PART_LEFT_LEG, CubeListBuilder.create().texOffs(12, 21).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 5.0F, 4.0F, new CubeDeformation(-0.0005F)), PartPose.offset(-2.0F, 19.0F, 0.0F));
-		root.addOrReplaceChild(MODEL_PART_RIGHT_LEG, CubeListBuilder.create().texOffs(12, 21).mirror(true).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 5.0F, 4.0F, new CubeDeformation(-0.0005F)), PartPose.offset(2.0F, 19.0F, 0.0F));
+    @Override
+    public ModelPart root() {
+        return this.root;
+    }
 
-		return LayerDefinition.create(modelData, 64, 64);
-	}
+    @Override
 
-	@Override
-	public ModelPart root() {
-		return this.root;
-	}
+    public void setupAnim(T tuffGolem, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
 
-	@Override
+        var movementAnimation = tuffGolem.getMovementAnimation();
+        var animations = tuffGolem.getTrackedAnimations();
+        var animationContextTracker = tuffGolem.getAnimationContextTracker();
+        var currentTick = tuffGolem.tickCount;
+        var animationSpeedModifier = 1.0F;
 
-	public void setupAnim(T tuffGolem, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch)
-
-	{
-
-		var movementAnimation = tuffGolem.getMovementAnimation();
-		var animations = tuffGolem.getTrackedAnimations();
-		var animationContextTracker = tuffGolem.getAnimationContextTracker();
-		var currentTick = tuffGolem.tickCount;
-		var animationSpeedModifier = 1.0F;
-
-		this.root().getAllParts().forEach(ModelPart::resetPose);
-		KeyframeModelAnimator.updateMovementKeyframeAnimations(this, movementAnimation, limbAngle, limbDistance, 4.0F * tuffGolem.getMovementSpeedModifier(), 4.0F * tuffGolem.getMovementSpeedModifier(), animationSpeedModifier);
-		KeyframeModelAnimator.updateKeyframeAnimations(this, animationContextTracker, animations, currentTick, animationProgress, animationSpeedModifier);
-	}
+        this.root().getAllParts().forEach(ModelPart::resetPose);
+        KeyframeModelAnimator.updateMovementKeyframeAnimations(this, movementAnimation, limbAngle, limbDistance, 4.0F * tuffGolem.getMovementSpeedModifier(), 4.0F * tuffGolem.getMovementSpeedModifier(), animationSpeedModifier);
+        KeyframeModelAnimator.updateKeyframeAnimations(this, animationContextTracker, animations, currentTick, animationProgress, animationSpeedModifier);
+    }
 }

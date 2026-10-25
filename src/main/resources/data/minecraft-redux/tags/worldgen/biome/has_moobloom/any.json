@@ -1,6 +1,6 @@
 {
-	"replace": false,
-	"values": [
-		"#minecraft-redux:has_moobloom/buttercup"
-	]
+  "replace": false,
+  "values": [
+    "#minecraft-redux:has_moobloom/buttercup"
+  ]
 }

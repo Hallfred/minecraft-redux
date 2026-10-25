@@ -1,6 +1,5 @@
 // Adapted from ItsBlackGear/VanillaBackport, branch 1.21.1. See THIRD_PARTY_NOTICES.md.
 package com.haugen.redux.client.entity.nautilus;
-import com.haugen.redux.content.ocean.NautilusContent;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -31,11 +30,11 @@ public class SimpleEquipmentLayer<T extends LivingEntity, M extends EntityModel<
     private final @Nullable EntityModel<T> babyModel;
 
     public SimpleEquipmentLayer(
-        RenderLayerParent<T, M> renderer,
-        Function<T, Optional<ResourceLocation>> textureSupplier,
-        Predicate<T> shouldRender,
-        EntityModel<T> model,
-        @Nullable EntityModel<T> babyModel
+            RenderLayerParent<T, M> renderer,
+            Function<T, Optional<ResourceLocation>> textureSupplier,
+            Predicate<T> shouldRender,
+            EntityModel<T> model,
+            @Nullable EntityModel<T> babyModel
     ) {
         super(renderer);
         this.textureSupplier = textureSupplier;
@@ -45,51 +44,51 @@ public class SimpleEquipmentLayer<T extends LivingEntity, M extends EntityModel<
     }
 
     public static <T extends LivingEntity, M extends EntityModel<T>> SimpleEquipmentLayer<T, M> of(
-        RenderLayerParent<T, M> renderer,
-        Map<ItemLike, ResourceLocation> textureByItem,
-        EquipmentSlot slot,
-        Predicate<T> shouldRender,
-        EntityModel<T> model,
-        @Nullable EntityModel<T> babyModel
+            RenderLayerParent<T, M> renderer,
+            Map<ItemLike, ResourceLocation> textureByItem,
+            EquipmentSlot slot,
+            Predicate<T> shouldRender,
+            EntityModel<T> model,
+            @Nullable EntityModel<T> babyModel
     ) {
         return new SimpleEquipmentLayer<>(
-            renderer,
-            entity -> Optional.ofNullable(textureByItem.get(entity.getItemBySlot(slot).getItem())),
-            shouldRender,
-            model,
-            babyModel
+                renderer,
+                entity -> Optional.ofNullable(textureByItem.get(entity.getItemBySlot(slot).getItem())),
+                shouldRender,
+                model,
+                babyModel
         );
     }
-    
+
     public static <T extends LivingEntity, M extends EntityModel<T>> SimpleEquipmentLayer<T, M> of(
-        RenderLayerParent<T, M> renderer,
-        ResourceLocation texture,
-        Predicate<T> shouldRender,
-        EntityModel<T> model,
-        @Nullable EntityModel<T> babyModel
+            RenderLayerParent<T, M> renderer,
+            ResourceLocation texture,
+            Predicate<T> shouldRender,
+            EntityModel<T> model,
+            @Nullable EntityModel<T> babyModel
     ) {
         return new SimpleEquipmentLayer<>(renderer, entity -> Optional.of(texture), shouldRender, model, babyModel);
     }
 
     @Override
     public void render(
-        PoseStack pose,
-        MultiBufferSource buffer,
-        int packedLight,
-        T entity,
-        float limbSwing,
-        float limbSwingAmount,
-        float partialTick,
-        float ageInTicks,
-        float netHeadYaw,
-        float headPitch
+            PoseStack pose,
+            MultiBufferSource buffer,
+            int packedLight,
+            T entity,
+            float limbSwing,
+            float limbSwingAmount,
+            float partialTick,
+            float ageInTicks,
+            float netHeadYaw,
+            float headPitch
     ) {
         if (!this.shouldRender.test(entity)) return;
         if (entity.isBaby() && this.babyModel == null) return;
-        
+
         Optional<ResourceLocation> texture = this.textureSupplier.apply(entity);
         if (texture.isEmpty()) return;
-        
+
         EntityModel<T> model = entity.isBaby() ? this.babyModel : this.model;
         this.getParentModel().copyPropertiesTo(model);
         model.prepareMobModel(entity, limbSwing, limbSwingAmount, partialTick);

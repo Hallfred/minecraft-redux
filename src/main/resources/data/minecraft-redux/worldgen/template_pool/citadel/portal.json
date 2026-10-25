@@ -1,42 +1,42 @@
 {
-	"name": "minecraft-redux:citadel/portal",
-	"fallback": "minecraft:empty",
-	"elements": [
-		{
-			"weight": 1,
-			"element": {
-				"location": "minecraft-redux:citadel/portal/portal1",
-				"processors": "minecraft:empty",
-				"projection": "rigid",
-				"element_type": "minecraft:single_pool_element"
-			}
-		},
-		{
-			"weight": 1,
-			"element": {
-				"location": "minecraft-redux:citadel/portal/portal2",
-				"processors": "minecraft-redux:citadel/portal",
-				"projection": "rigid",
-				"element_type": "minecraft:single_pool_element"
-			}
-		},
-		{
-			"weight": 1,
-			"element": {
-				"location": "minecraft-redux:citadel/portal/portal3",
-				"processors": "minecraft-redux:citadel/portal",
-				"projection": "rigid",
-				"element_type": "minecraft:single_pool_element"
-			}
-		},
-		{
-			"weight": 1,
-			"element": {
-				"location": "minecraft-redux:citadel/portal/portal4",
-				"processors": "minecraft-redux:citadel/portal",
-				"projection": "rigid",
-				"element_type": "minecraft:single_pool_element"
-			}
-		}
-	]
+  "name": "minecraft-redux:citadel/portal",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "location": "minecraft-redux:citadel/portal/portal1",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "minecraft-redux:citadel/portal/portal2",
+        "processors": "minecraft-redux:citadel/portal",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "minecraft-redux:citadel/portal/portal3",
+        "processors": "minecraft-redux:citadel/portal",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "minecraft-redux:citadel/portal/portal4",
+        "processors": "minecraft-redux:citadel/portal",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    }
+  ]
 }

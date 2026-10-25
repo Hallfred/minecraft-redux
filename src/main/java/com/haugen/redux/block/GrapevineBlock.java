@@ -14,13 +14,28 @@ import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
-/** Eight-stage farmland crop; harvesting retains the plant at age three. */
+/**
+ * Eight-stage farmland crop; harvesting retains the plant at age three.
+ */
 public final class GrapevineBlock extends CropBlock {
     public static final MapCodec<GrapevineBlock> CODEC = simpleCodec(GrapevineBlock::new);
-    public GrapevineBlock(Properties properties) { super(properties); }
-    @Override public MapCodec<? extends CropBlock> codec() { return CODEC; }
-    @Override protected ItemLike getBaseSeedId() { return ReduxPlants.GRAPE_SEEDS; }
-    @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+
+    public GrapevineBlock(Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    public MapCodec<? extends CropBlock> codec() {
+        return CODEC;
+    }
+
+    @Override
+    protected ItemLike getBaseSeedId() {
+        return ReduxPlants.GRAPE_SEEDS;
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!isMaxAge(state)) return InteractionResult.PASS;
         if (!level.isClientSide) {
             popResource(level, pos, new ItemStack(ReduxPlants.GRAPES, 2 + level.random.nextInt(2)));

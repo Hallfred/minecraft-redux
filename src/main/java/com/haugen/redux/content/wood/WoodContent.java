@@ -1,16 +1,20 @@
 package com.haugen.redux.content.wood;
 
-import java.util.ArrayList;
-import java.util.List;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 
-/** Add a family here once; providers and creative tabs consume the same ordered catalog. */
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Add a family here once; providers and creative tabs consume the same ordered catalog.
+ */
 public final class WoodContent {
     private static final List<WoodSet> SETS = new ArrayList<>();
 
     public static final WoodSet PALM = add(WoodSet.registerBasic("palm", "Palm"));
 
-    private WoodContent() {}
+    private WoodContent() {
+    }
 
     private static WoodSet add(WoodSet set) {
         SETS.add(set);
@@ -31,7 +35,8 @@ public final class WoodContent {
             for (var entry : set.shapes().entrySet()) {
                 switch (entry.getKey()) {
                     case STAIRS, SLAB, FENCE, FENCE_GATE -> fire.add(entry.getValue(), 5, 20);
-                    default -> { }
+                    default -> {
+                    }
                 }
             }
         }

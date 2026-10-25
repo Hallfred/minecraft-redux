@@ -1,6 +1,6 @@
 {
-	"replace": false,
-	"values": [
-		"minecraft-redux:wildfire"
-	]
+  "replace": false,
+  "values": [
+    "minecraft-redux:wildfire"
+  ]
 }

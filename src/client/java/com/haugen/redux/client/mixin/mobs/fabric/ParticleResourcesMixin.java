@@ -26,31 +26,30 @@ import java.util.function.Function;
 
 @Mixin(ParticleEngine.class)
 
-public abstract class ParticleResourcesMixin
-{
-	@Final
-	@Shadow
-	private Map<ResourceLocation, MutableSpriteSet> spriteSets;
+public abstract class ParticleResourcesMixin {
+    @Final
+    @Shadow
+    private Map<ResourceLocation, MutableSpriteSet> spriteSets;
 
-	@Final
-	@Shadow
-	private Int2ObjectMap<ParticleProvider<?>> providers;
+    @Final
+    @Shadow
+    private Int2ObjectMap<ParticleProvider<?>> providers;
 
-	@Inject(
-		method = "registerProviders",
-		at = @At("RETURN")
-	)
-	private void friendsandfoes_onInit(CallbackInfo ci) {
-		RegisterParticlesEvent.EVENT.invoke(new RegisterParticlesEvent(this::friendsandfoes_register));
-	}
+    @Inject(
+            method = "registerProviders",
+            at = @At("RETURN")
+    )
+    private void friendsandfoes_onInit(CallbackInfo ci) {
+        RegisterParticlesEvent.EVENT.invoke(new RegisterParticlesEvent(this::friendsandfoes_register));
+    }
 
-	@Unique
-	private <T extends ParticleOptions> void friendsandfoes_register(
-		ParticleType<T> particleType,
-		Function<SpriteSet, ParticleProvider<T>> spriteParticleRegistration
-	) {
-		MutableSpriteSet mutableSpriteSet = new MutableSpriteSet();
-		this.spriteSets.put(BuiltInRegistries.PARTICLE_TYPE.getKey(particleType), mutableSpriteSet);
-		this.providers.put(BuiltInRegistries.PARTICLE_TYPE.getId(particleType), spriteParticleRegistration.apply(mutableSpriteSet));
-	}
+    @Unique
+    private <T extends ParticleOptions> void friendsandfoes_register(
+            ParticleType<T> particleType,
+            Function<SpriteSet, ParticleProvider<T>> spriteParticleRegistration
+    ) {
+        MutableSpriteSet mutableSpriteSet = new MutableSpriteSet();
+        this.spriteSets.put(BuiltInRegistries.PARTICLE_TYPE.getKey(particleType), mutableSpriteSet);
+        this.providers.put(BuiltInRegistries.PARTICLE_TYPE.getId(particleType), spriteParticleRegistration.apply(mutableSpriteSet));
+    }
 }

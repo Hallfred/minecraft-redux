@@ -3,7 +3,8 @@ package com.haugen.redux.datagen;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider.TranslationBuilder;
 
 final class WildlifeTranslations {
-    private WildlifeTranslations() { }
+    private WildlifeTranslations() {
+    }
 
     static void addTranslations(TranslationBuilder builder) {
         builder.add("entity.minecraft-redux.bass", "Bass");

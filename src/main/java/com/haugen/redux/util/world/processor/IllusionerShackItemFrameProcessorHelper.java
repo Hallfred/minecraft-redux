@@ -13,30 +13,27 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
  * @author YUNGNICKYOUNG
  * <a href="https://github.com/YUNG-GANG/YUNGs-Better-Strongholds">https://github.com/YUNG-GANG/YUNGs-Better-Strongholds</a>
  */
-public final class IllusionerShackItemFrameProcessorHelper
-{
-	public static StructureEntityInfo processEntity(
-		StructureEntityInfo globalEntityInfo,
-		StructurePlaceSettings structurePlacementData
-	) {
-		if (!globalEntityInfo.nbt.getString("id").equals("minecraft:item_frame")) {
-			return globalEntityInfo;
-		}
+public final class IllusionerShackItemFrameProcessorHelper {
+    public static StructureEntityInfo processEntity(
+            StructureEntityInfo globalEntityInfo,
+            StructurePlaceSettings structurePlacementData
+    ) {
+        if (!globalEntityInfo.nbt.getString("id").equals("minecraft:item_frame")) {
+            return globalEntityInfo;
+        }
 
-		RandomSource random = structurePlacementData.getRandom(globalEntityInfo.blockPos);
+        RandomSource random = structurePlacementData.getRandom(globalEntityInfo.blockPos);
 
-		CompoundTag newNbt = globalEntityInfo.nbt.copy();
-		var itemNbt = VersionedNbt.getCompound(newNbt, "Item");
-		itemNbt.putString("id", "minecraft:potion");
-		itemNbt.put("tag", Util.make(new CompoundTag(), potionTag -> {
-			potionTag.putString("Potion", "minecraft:water");
-		}));
+        CompoundTag newNbt = globalEntityInfo.nbt.copy();
+        var itemNbt = VersionedNbt.getCompound(newNbt, "Item");
+        itemNbt.putString("id", "minecraft:potion");
+        itemNbt.put("tag", Util.make(new CompoundTag(), potionTag -> potionTag.putString("Potion", "minecraft:water")));
 
-		int randomRotation = random.nextInt(8);
-		newNbt.putByte("ItemRotation", (byte) randomRotation);
+        int randomRotation = random.nextInt(8);
+        newNbt.putByte("ItemRotation", (byte) randomRotation);
 
-		globalEntityInfo = new StructureEntityInfo(globalEntityInfo.pos, globalEntityInfo.blockPos, newNbt);
+        globalEntityInfo = new StructureEntityInfo(globalEntityInfo.pos, globalEntityInfo.blockPos, newNbt);
 
-		return globalEntityInfo;
-	}
+        return globalEntityInfo;
+    }
 }

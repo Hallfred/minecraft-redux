@@ -1,8 +1,8 @@
 package com.haugen.redux.client.util;
 
+import com.haugen.redux.network.packet.TotemEffectPacket;
 import com.haugen.redux.registry.FriendsAndFoesItems;
 import com.haugen.redux.registry.FriendsAndFoesParticleTypes;
-import com.haugen.redux.network.packet.TotemEffectPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.sounds.SoundEvents;
 

@@ -1,24 +1,24 @@
 {
-	"name": "minecraft-redux:citadel/platform",
-	"fallback": "minecraft:empty",
-	"elements": [
-		{
-			"weight": 3,
-			"element": {
-				"location": "minecraft-redux:citadel/platform/platform",
-				"processors": "minecraft-redux:citadel/citadel",
-				"projection": "rigid",
-				"element_type": "minecraft:single_pool_element"
-			}
-		},
-		{
-			"weight": 2,
-			"element": {
-				"location": "minecraft-redux:citadel/platform/platform_damaged",
-				"processors": "minecraft-redux:citadel/citadel",
-				"projection": "rigid",
-				"element_type": "minecraft:single_pool_element"
-			}
-		}
-	]
+  "name": "minecraft-redux:citadel/platform",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 3,
+      "element": {
+        "location": "minecraft-redux:citadel/platform/platform",
+        "processors": "minecraft-redux:citadel/citadel",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "location": "minecraft-redux:citadel/platform/platform_damaged",
+        "processors": "minecraft-redux:citadel/citadel",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    }
+  ]
 }

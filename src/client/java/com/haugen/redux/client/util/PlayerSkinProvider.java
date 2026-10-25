@@ -1,4 +1,3 @@
-
 package com.haugen.redux.client.util;
 
 import com.haugen.redux.entity.PlayerIllusionEntity;
@@ -12,34 +11,33 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-public final class PlayerSkinProvider
-{
-	@Nullable
-	private static final Map<UUID, PlayerInfo> playerListEntry = new HashMap<>();
+public final class PlayerSkinProvider {
+    @Nullable
+    private static final Map<UUID, PlayerInfo> playerListEntry = new HashMap<>();
 
-	public static PlayerSkin getSkinTextures(PlayerIllusionEntity playerIllusion) {
-		UUID uuid = playerIllusion.getPlayerUuid();
+    public static PlayerSkin getSkinTextures(PlayerIllusionEntity playerIllusion) {
+        UUID uuid = playerIllusion.getPlayerUuid();
 
-		if (uuid == null) {
-			uuid = playerIllusion.getUUID();
-		}
+        if (uuid == null) {
+            uuid = playerIllusion.getUUID();
+        }
 
-		PlayerInfo playerListEntry = getPlayerListEntry(uuid);
+        PlayerInfo playerListEntry = getPlayerListEntry(uuid);
 
-		if (playerListEntry != null) {
-			return playerListEntry.getSkin();
-		}
+        if (playerListEntry != null) {
+            return playerListEntry.getSkin();
+        }
 
-		return DefaultPlayerSkin.get(uuid);
-	}
+        return DefaultPlayerSkin.get(uuid);
+    }
 
-	@Nullable
-	private static PlayerInfo getPlayerListEntry(UUID uuid) {
-		if (!playerListEntry.containsKey(uuid)) {
-			playerListEntry.put(uuid, Minecraft.getInstance().getConnection().getPlayerInfo(uuid));
-		}
+    @Nullable
+    private static PlayerInfo getPlayerListEntry(UUID uuid) {
+        if (!playerListEntry.containsKey(uuid)) {
+            playerListEntry.put(uuid, Minecraft.getInstance().getConnection().getPlayerInfo(uuid));
+        }
 
-		return playerListEntry.get(uuid);
-	}
+        return playerListEntry.get(uuid);
+    }
 }
 

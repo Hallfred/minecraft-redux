@@ -1,6 +1,7 @@
 package com.haugen.redux.mixin.mobs;
 
 import com.haugen.redux.compat.platform.CustomSpawnGroup;
+import net.minecraft.world.entity.MobCategory;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -13,70 +14,68 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import net.minecraft.world.entity.MobCategory;
 
 @Mixin(MobCategory.class)
 @SuppressWarnings({"ShadowTarget", "InvokerTarget"})
-public final class AddCustomSpawnGroupMixin
-{
-	@Invoker("<init>")
-	public static MobCategory newSpawnGroup(
-		String internalName,
-		int internalId,
-		String name,
+public final class AddCustomSpawnGroupMixin {
+    @Shadow
+    private static @Final
+    @Mutable
+    MobCategory[] $VALUES;
 
-		int spawnCap,
-		boolean peaceful,
-		boolean rare,
-		int immediateDespawnRange
-	) {
-		throw new AssertionError();
-	}
+    @Invoker("<init>")
+    public static MobCategory newSpawnGroup(
+            String internalName,
+            int internalId,
+            String name,
 
-	@Shadow
-	private static @Final
-	@Mutable
-	MobCategory[] $VALUES;
+            int spawnCap,
+            boolean peaceful,
+            boolean rare,
+            int immediateDespawnRange
+    ) {
+        throw new AssertionError();
+    }
 
-	@Inject(
-		method = "<clinit>",
-		at = @At(
-			value = "FIELD",
-			opcode = Opcodes.PUTSTATIC,
-			target = "Lnet/minecraft/world/entity/MobCategory;$VALUES:[Lnet/minecraft/world/entity/MobCategory;",
-			shift = At.Shift.AFTER
-		)
-	)
-	private static void friendsandfoes_addCustomSpawnGroup(CallbackInfo ci) {
-		var spawnGroups = new ArrayList<>(Arrays.asList($VALUES));
-		var lastSpawnGroup = spawnGroups.get(spawnGroups.size() - 1);
+    @Inject(
+            method = "<clinit>",
+            at = @At(
+                    value = "FIELD",
+                    opcode = Opcodes.PUTSTATIC,
+                    target = "Lnet/minecraft/world/entity/MobCategory;$VALUES:[Lnet/minecraft/world/entity/MobCategory;",
+                    shift = At.Shift.AFTER
+            )
+    )
+    private static void friendsandfoes_addCustomSpawnGroup(CallbackInfo ci) {
+        var spawnGroups = new ArrayList<>(Arrays.asList($VALUES));
+        var lastSpawnGroup = spawnGroups.getLast();
 
-		var glaresSpawnGroup = newSpawnGroup(
-			CustomSpawnGroup.GLARES_INTERNAL_NAME,
-			lastSpawnGroup.ordinal() + 1,
-			CustomSpawnGroup.GLARES_NAME,
+        var glaresSpawnGroup = newSpawnGroup(
+                CustomSpawnGroup.GLARES_INTERNAL_NAME,
+                lastSpawnGroup.ordinal() + 1,
+                CustomSpawnGroup.GLARES_NAME,
 
-			CustomSpawnGroup.GLARES_SPAWN_CAP,
-			CustomSpawnGroup.GLARES_PEACEFUL,
-			CustomSpawnGroup.GLARES_RARE,
-			CustomSpawnGroup.GLARES_IMMEDIATE_DESPAWN_RANGE
-		);
-		CustomSpawnGroup.GLARES = glaresSpawnGroup;
-		spawnGroups.add(glaresSpawnGroup);
+                CustomSpawnGroup.GLARES_SPAWN_CAP,
+                CustomSpawnGroup.GLARES_PEACEFUL,
+                CustomSpawnGroup.GLARES_RARE,
+                CustomSpawnGroup.GLARES_IMMEDIATE_DESPAWN_RANGE
+        );
+        CustomSpawnGroup.GLARES = glaresSpawnGroup;
+        spawnGroups.add(glaresSpawnGroup);
 
-		var rascalsSpawnGroup = newSpawnGroup(
-			CustomSpawnGroup.RASCALS_INTERNAL_NAME,
-			lastSpawnGroup.ordinal() + 2,
-			CustomSpawnGroup.RASCALS_NAME,
+        var rascalsSpawnGroup = newSpawnGroup(
+                CustomSpawnGroup.RASCALS_INTERNAL_NAME,
+                lastSpawnGroup.ordinal() + 2,
+                CustomSpawnGroup.RASCALS_NAME,
 
-			CustomSpawnGroup.RASCALS_SPAWN_CAP,
-			CustomSpawnGroup.RASCALS_PEACEFUL,
-			CustomSpawnGroup.RASCALS_RARE,
-			CustomSpawnGroup.RASCALS_IMMEDIATE_DESPAWN_RANGE
-		);
-		CustomSpawnGroup.RASCALS = rascalsSpawnGroup;
-		spawnGroups.add(rascalsSpawnGroup);
+                CustomSpawnGroup.RASCALS_SPAWN_CAP,
+                CustomSpawnGroup.RASCALS_PEACEFUL,
+                CustomSpawnGroup.RASCALS_RARE,
+                CustomSpawnGroup.RASCALS_IMMEDIATE_DESPAWN_RANGE
+        );
+        CustomSpawnGroup.RASCALS = rascalsSpawnGroup;
+        spawnGroups.add(rascalsSpawnGroup);
 
-		$VALUES = spawnGroups.toArray(new MobCategory[0]);
-	}
+        $VALUES = spawnGroups.toArray(new MobCategory[0]);
+    }
 }

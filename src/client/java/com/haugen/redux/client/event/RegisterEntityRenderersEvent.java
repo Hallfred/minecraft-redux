@@ -13,17 +13,15 @@ import net.minecraft.world.entity.EntityType;
  * @author ThatGravyBoat
  * <a href="https://github.com/Team-Resourceful/ResourcefulLib">https://github.com/Team-Resourceful/ResourcefulLib</a>
  */
-public record RegisterEntityRenderersEvent(Registrar registrar)
-{
-	public static final EventHandler<RegisterEntityRenderersEvent> EVENT = new EventHandler<>();
+public record RegisterEntityRenderersEvent(Registrar registrar) {
+    public static final EventHandler<RegisterEntityRenderersEvent> EVENT = new EventHandler<>();
 
-	public <T extends Entity> void register(EntityType<T> type, EntityRendererProvider<T> factory) {
-		registrar.register(type, factory);
-	}
+    public <T extends Entity> void register(EntityType<T> type, EntityRendererProvider<T> factory) {
+        registrar.register(type, factory);
+    }
 
-	@FunctionalInterface
-	public interface Registrar
-	{
-		<T extends Entity> void register(EntityType<? extends T> type, EntityRendererProvider<T> factory);
-	}
+    @FunctionalInterface
+    public interface Registrar {
+        <T extends Entity> void register(EntityType<? extends T> type, EntityRendererProvider<T> factory);
+    }
 }

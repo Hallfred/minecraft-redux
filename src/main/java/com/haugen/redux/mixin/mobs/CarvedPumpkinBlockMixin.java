@@ -1,9 +1,10 @@
 package com.haugen.redux.mixin.mobs;
 
+import com.haugen.redux.compat.version.VersionedEntitySpawnReason;
 import com.haugen.redux.content.mobs.FriendsAndFoes;
 import com.haugen.redux.entity.TuffGolemEntity;
 import com.haugen.redux.registry.FriendsAndFoesEntityTypes;
-import com.haugen.redux.compat.version.VersionedEntitySpawnReason;
+import com.haugen.redux.util.CopperGolemBuildPatternPredicates;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -21,6 +22,7 @@ import net.minecraft.world.level.block.state.pattern.BlockPatternBuilder;
 import net.minecraft.world.level.block.state.predicate.BlockStatePredicate;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -28,148 +30,151 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.function.Predicate;
 
-import com.haugen.redux.util.CopperGolemBuildPatternPredicates;
-
 @Mixin(CarvedPumpkinBlock.class)
-public abstract class CarvedPumpkinBlockMixin extends HorizontalDirectionalBlock
-{
+public abstract class CarvedPumpkinBlockMixin extends HorizontalDirectionalBlock {
 
-	@Nullable
-	private BlockPattern friendsandfoes_copperGolemDispenserPattern;
+    @Unique
+    private static final Predicate<BlockState> IS_TUFF_GOLEM_HEAD_PREDICATE = state -> state != null && (
+            state.is(Blocks.CARVED_PUMPKIN)
+                    || state.is(Blocks.JACK_O_LANTERN)
+    );
+    @Unique
+    private static final Predicate<BlockState> IS_TUFF_GOLEM_WOOL_PREDICATE = state -> state != null && (
+            state.is(BlockTags.WOOL)
+    );
+    @Unique
+    @Nullable
+    private BlockPattern friendsandfoes_copperGolemDispenserPattern;
+    @Unique
+    @Nullable
+    private BlockPattern friendsandfoes_tuffGolemDispenserPattern;
+    @Unique
+    @Nullable
+    private BlockPattern friendsandfoes_tuffGolemPattern;
 
-	@Nullable
-	private BlockPattern friendsandfoes_tuffGolemDispenserPattern;
+    protected CarvedPumpkinBlockMixin(Properties settings) {
+        super(settings);
+    }
 
-	@Nullable
-	private BlockPattern friendsandfoes_tuffGolemPattern;
+    @Inject(
+            method = "canSpawnGolem",
+            at = @At("HEAD"),
+            cancellable = true
+    )
+    public void friendsandfoes_canDispense(LevelReader world, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
+        if (this.getTuffGolemDispenserPattern().find(world, pos) != null) {
+            cir.setReturnValue(true);
+        }
 
-	private static final Predicate<BlockState> IS_TUFF_GOLEM_HEAD_PREDICATE = state -> state != null && (
-		state.is(Blocks.CARVED_PUMPKIN)
-		|| state.is(Blocks.JACK_O_LANTERN)
-	);
+        if (this.getCopperGolemDispenserPattern().find(world, pos) != null) {
+            cir.setReturnValue(true);
+        }
 
-	private static final Predicate<BlockState> IS_TUFF_GOLEM_WOOL_PREDICATE = state -> state != null && (
-		state.is(BlockTags.WOOL)
-	);
+    }
 
-	protected CarvedPumpkinBlockMixin(Properties settings) {
-		super(settings);
-	}
+    @Inject(
+            method = "onPlace",
+            at = @At("HEAD")
+    )
+    private void friendsandfoes_customOnBlockAdded(
+            BlockState state,
+            Level world,
+            BlockPos pos,
+            BlockState oldState,
+            boolean notify,
+            CallbackInfo ci
+    ) {
+        if (!oldState.is(state.getBlock())) {
+            this.friendsandfoes_tryToSpawnTuffGolem(
+                    world,
+                    pos
+            );
+        }
+    }
 
-	@Inject(
-		method = "canSpawnGolem",
-		at = @At("HEAD"),
-		cancellable = true
-	)
-	public void friendsandfoes_canDispense(LevelReader world, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
-		if (this.getTuffGolemDispenserPattern().find(world, pos) != null) {
-			cir.setReturnValue(true);
-		}
+    @Unique
+    private void friendsandfoes_tryToSpawnTuffGolem(
+            Level world,
+            BlockPos pos
+    ) {
+        if (!FriendsAndFoes.getConfig().enableTuffGolem) {
+            return;
+        }
 
-		if (this.getCopperGolemDispenserPattern().find(world, pos) != null) {
-			cir.setReturnValue(true);
-		}
+        BlockPattern.BlockPatternMatch patternSearchResult = this.friendsandfoes_getTuffGolemPattern().find(world, pos);
 
-	}
+        if (patternSearchResult == null) {
+            return;
+        }
 
-	@Inject(
-		method = "onPlace",
-		at = @At("HEAD")
-	)
-	private void friendsandfoes_customOnBlockAdded(
-		BlockState state,
-		Level world,
-		BlockPos pos,
-		BlockState oldState,
-		boolean notify,
-		CallbackInfo ci
-	) {
-		if (!oldState.is(state.getBlock())) {
-			this.friendsandfoes_tryToSpawnTuffGolem(
-				world,
-				pos
-			);
-		}
-	}
+        BlockState headBlockState = patternSearchResult.getBlock(0, 0, 0).getState();
+        BlockState woolBlockState = patternSearchResult.getBlock(0, 1, 0).getState();
 
-	private void friendsandfoes_tryToSpawnTuffGolem(
-		Level world,
-		BlockPos pos
-	) {
-		if (!FriendsAndFoes.getConfig().enableTuffGolem) {
-			return;
-		}
+        CarvedPumpkinBlock.clearPatternBlocks(world, patternSearchResult);
 
-		BlockPattern.BlockPatternMatch patternSearchResult = this.friendsandfoes_getTuffGolemPattern().find(world, pos);
+        BlockPos cachedBlockPosition = patternSearchResult.getBlock(0, 2, 0).getPos();
+        float tuffGolemYaw = headBlockState.getValue(CarvedPumpkinBlock.FACING).toYRot();
 
-		if (patternSearchResult == null) {
-			return;
-		}
+        TuffGolemEntity tuffGolem = FriendsAndFoesEntityTypes.TUFF_GOLEM.get().create(world);
 
-		BlockState headBlockState = patternSearchResult.getBlock(0, 0, 0).getState();
-		BlockState woolBlockState = patternSearchResult.getBlock(0, 1, 0).getState();
+        assert tuffGolem != null;
+        tuffGolem.setPos(
+                (double) cachedBlockPosition.getX() + 0.5D,
+                (double) cachedBlockPosition.getY() + 0.05D,
+                (double) cachedBlockPosition.getZ() + 0.5D
+        );
+        tuffGolem.setSpawnYaw(tuffGolemYaw);
+        tuffGolem.setColor(TuffGolemEntity.Color.fromWool(woolBlockState.getBlock()));
+        tuffGolem.finalizeSpawn((ServerLevelAccessor) world, world.getCurrentDifficultyAt(cachedBlockPosition), VersionedEntitySpawnReason.TRIGGERED, null);
+        world.addFreshEntity(tuffGolem);
 
-		CarvedPumpkinBlock.clearPatternBlocks(world, patternSearchResult);
+        for (ServerPlayer serverPlayerEntity : world.getEntitiesOfClass(
+                ServerPlayer.class,
+                tuffGolem.getBoundingBox().inflate(5.0D)
+        )) {
+            CriteriaTriggers.SUMMONED_ENTITY.trigger(serverPlayerEntity, tuffGolem);
+        }
 
-		BlockPos cachedBlockPosition = patternSearchResult.getBlock(0, 2, 0).getPos();
-		float tuffGolemYaw = headBlockState.getValue(CarvedPumpkinBlock.FACING).toYRot();
+        CarvedPumpkinBlock.updatePatternBlocks(world, patternSearchResult);
+    }
 
-		TuffGolemEntity tuffGolem = FriendsAndFoesEntityTypes.TUFF_GOLEM.get().create(world);
+    @Unique
+    private BlockPattern getCopperGolemDispenserPattern() {
+        if (this.friendsandfoes_copperGolemDispenserPattern == null) {
+            this.friendsandfoes_copperGolemDispenserPattern = BlockPatternBuilder.start()
+                    .aisle("|", " ", "#")
+                    .where('|', BlockInWorld.hasState(CopperGolemBuildPatternPredicates.IS_COPPER_GOLEM_LIGHTNING_ROD_PREDICATE))
+                    .where('#', BlockInWorld.hasState(CopperGolemBuildPatternPredicates.IS_COPPER_GOLEM_BODY_PREDICATE))
+                    .build();
+        }
 
-		tuffGolem.setPos(
-			(double) cachedBlockPosition.getX() + 0.5D,
-			(double) cachedBlockPosition.getY() + 0.05D,
-			(double) cachedBlockPosition.getZ() + 0.5D
-		);
-		tuffGolem.setSpawnYaw(tuffGolemYaw);
-		tuffGolem.setColor(TuffGolemEntity.Color.fromWool(woolBlockState.getBlock()));
-		tuffGolem.finalizeSpawn((ServerLevelAccessor) world, ((ServerLevelAccessor) world).getCurrentDifficultyAt(cachedBlockPosition), VersionedEntitySpawnReason.TRIGGERED, null);
-		world.addFreshEntity(tuffGolem);
+        return this.friendsandfoes_copperGolemDispenserPattern;
+    }
 
-		for (ServerPlayer serverPlayerEntity : world.getEntitiesOfClass(
-			ServerPlayer.class,
-			tuffGolem.getBoundingBox().inflate(5.0D)
-		)) {
-			CriteriaTriggers.SUMMONED_ENTITY.trigger(serverPlayerEntity, tuffGolem);
-		}
+    @Unique
+    private BlockPattern getTuffGolemDispenserPattern() {
+        if (this.friendsandfoes_tuffGolemDispenserPattern == null) {
+            this.friendsandfoes_tuffGolemDispenserPattern = BlockPatternBuilder.start()
+                    .aisle(" ", "|", "#")
+                    .where('|', BlockInWorld.hasState(IS_TUFF_GOLEM_WOOL_PREDICATE))
+                    .where('#', BlockInWorld.hasState(BlockStatePredicate.forBlock(Blocks.TUFF)))
+                    .build();
+        }
 
-		CarvedPumpkinBlock.updatePatternBlocks(world, patternSearchResult);
-	}
+        return this.friendsandfoes_tuffGolemDispenserPattern;
+    }
 
-	private BlockPattern getCopperGolemDispenserPattern() {
-		if (this.friendsandfoes_copperGolemDispenserPattern == null) {
-			this.friendsandfoes_copperGolemDispenserPattern = BlockPatternBuilder.start()
-				.aisle("|", " ", "#")
-				.where('|', BlockInWorld.hasState(CopperGolemBuildPatternPredicates.IS_COPPER_GOLEM_LIGHTNING_ROD_PREDICATE))
-				.where('#', BlockInWorld.hasState(CopperGolemBuildPatternPredicates.IS_COPPER_GOLEM_BODY_PREDICATE))
-				.build();
-		}
+    @Unique
+    private BlockPattern friendsandfoes_getTuffGolemPattern() {
+        if (this.friendsandfoes_tuffGolemPattern == null) {
+            this.friendsandfoes_tuffGolemPattern = BlockPatternBuilder.start()
+                    .aisle("^", "|", "#")
+                    .where('^', BlockInWorld.hasState(IS_TUFF_GOLEM_HEAD_PREDICATE))
+                    .where('|', BlockInWorld.hasState(IS_TUFF_GOLEM_WOOL_PREDICATE))
+                    .where('#', BlockInWorld.hasState(BlockStatePredicate.forBlock(Blocks.TUFF)))
+                    .build();
+        }
 
-		return this.friendsandfoes_copperGolemDispenserPattern;
-	}
-
-	private BlockPattern getTuffGolemDispenserPattern() {
-		if (this.friendsandfoes_tuffGolemDispenserPattern == null) {
-			this.friendsandfoes_tuffGolemDispenserPattern = BlockPatternBuilder.start()
-				.aisle(" ", "|", "#")
-				.where('|', BlockInWorld.hasState(IS_TUFF_GOLEM_WOOL_PREDICATE))
-				.where('#', BlockInWorld.hasState(BlockStatePredicate.forBlock(Blocks.TUFF)))
-				.build();
-		}
-
-		return this.friendsandfoes_tuffGolemDispenserPattern;
-	}
-
-	private BlockPattern friendsandfoes_getTuffGolemPattern() {
-		if (this.friendsandfoes_tuffGolemPattern == null) {
-			this.friendsandfoes_tuffGolemPattern = BlockPatternBuilder.start()
-				.aisle("^", "|", "#")
-				.where('^', BlockInWorld.hasState(IS_TUFF_GOLEM_HEAD_PREDICATE))
-				.where('|', BlockInWorld.hasState(IS_TUFF_GOLEM_WOOL_PREDICATE))
-				.where('#', BlockInWorld.hasState(BlockStatePredicate.forBlock(Blocks.TUFF)))
-				.build();
-		}
-
-		return this.friendsandfoes_tuffGolemPattern;
-	}
+        return this.friendsandfoes_tuffGolemPattern;
+    }
 }

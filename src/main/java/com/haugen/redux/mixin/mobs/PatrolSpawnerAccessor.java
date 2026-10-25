@@ -8,8 +8,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
 @Mixin(PatrolSpawner.class)
-public interface PatrolSpawnerAccessor
-{
-	@Invoker("spawnPatrolMember")
-	boolean callSpawnPillager(ServerLevel world, BlockPos pos, RandomSource random, boolean captain);
+public interface PatrolSpawnerAccessor {
+    @Invoker("spawnPatrolMember")
+    boolean callSpawnPillager(ServerLevel world, BlockPos pos, RandomSource random, boolean captain);
 }

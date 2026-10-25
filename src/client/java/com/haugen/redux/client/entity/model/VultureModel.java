@@ -4,15 +4,14 @@ import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.entity.Vulture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.animation.AnimationState;
+import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.model.data.EntityModelData;
 
 
 public class VultureModel extends GeoModel<Vulture> {
     @Override
-    @SuppressWarnings("removal")
     public ResourceLocation getModelResource(Vulture vulture) {
         if (vulture.isBaby()) {
             return ResourceLocation.fromNamespaceAndPath(MinecraftRedux.MOD_ID, "geo/entity/vulture_baby.geo.json");
@@ -21,7 +20,6 @@ public class VultureModel extends GeoModel<Vulture> {
     }
 
     @Override
-    @SuppressWarnings("removal")
     public ResourceLocation getTextureResource(Vulture vulture) {
         if (vulture.isBaby()) {
             return ResourceLocation.fromNamespaceAndPath(MinecraftRedux.MOD_ID, "textures/entity/vulture/vulture_baby.png");

@@ -1,15 +1,16 @@
 // Adapted from VanillaBackport, branch 1.21.1. See THIRD_PARTY_NOTICES.md.
 package com.haugen.redux.client.entity.nautilus;
-import com.haugen.redux.entity.nautilus.AbstractNautilus;
-import com.haugen.redux.item.NautilusArmorItem;
-import com.haugen.redux.entity.nautilus.ZombieNautilus;
+
 import com.haugen.redux.MinecraftRedux;
+import com.haugen.redux.entity.nautilus.AbstractNautilus;
+import com.haugen.redux.entity.nautilus.ZombieNautilus;
+import com.haugen.redux.item.NautilusArmorItem;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.entity.MobRenderer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.Optional;

@@ -1,5 +1,6 @@
 package com.haugen.redux.entity.base;
 
+import com.haugen.redux.constants.EndermanConstantAnimations;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleOptions;
@@ -42,7 +43,6 @@ import software.bernie.geckolib.animation.AnimatableManager;
 import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
-import com.haugen.redux.constants.EndermanConstantAnimations;
 
 import java.util.EnumSet;
 import java.util.function.Predicate;
@@ -82,7 +82,7 @@ public abstract class BaseEnderman extends EnderMan implements GeoEntity {
         }));
 
         controllers.add(new AnimationController<>(this, "hold_controller", 5, state -> {
-            if (!canPickupBlocks()) return PlayState.STOP;
+            if (canPickupBlocks()) return PlayState.STOP;
             if (getCarriedBlock() == null) return PlayState.STOP;
             state.getController().setAnimation(EndermanConstantAnimations.HOLDING);
             return PlayState.CONTINUE;
@@ -134,7 +134,7 @@ public abstract class BaseEnderman extends EnderMan implements GeoEntity {
     }
 
     public boolean canPickupBlocks() {
-        return true;
+        return false;
     }
 
     public Vec3 getHeldBlockOffset() {
@@ -347,7 +347,7 @@ public abstract class BaseEnderman extends EnderMan implements GeoEntity {
 
     public class EndermanTakeBlockGoal extends Goal {
         public boolean canUse() {
-            if (!canPickupBlocks()) return false;
+            if (canPickupBlocks()) return false;
             if (BaseEnderman.this.getCarriedBlock() != null) {
                 return false;
             } else if (!BaseEnderman.this.level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
@@ -443,13 +443,13 @@ public abstract class BaseEnderman extends EnderMan implements GeoEntity {
     }
 
     public class EndermanLookForPlayerGoal extends NearestAttackableTargetGoal<Player> {
+        private final TargetingConditions startAggroTargetConditions;
+        private final TargetingConditions continueAggroTargetConditions = TargetingConditions.forCombat().ignoreLineOfSight();
+        private final Predicate<LivingEntity> isAngerInducing;
         @Nullable
         private Player pendingTarget;
         private int aggroTime;
         private int teleportTime;
-        private final TargetingConditions startAggroTargetConditions;
-        private final TargetingConditions continueAggroTargetConditions = TargetingConditions.forCombat().ignoreLineOfSight();
-        private final Predicate<LivingEntity> isAngerInducing;
 
         public EndermanLookForPlayerGoal(@Nullable Predicate<LivingEntity> predicate) {
             super(BaseEnderman.this, Player.class, 10, false, false, predicate);

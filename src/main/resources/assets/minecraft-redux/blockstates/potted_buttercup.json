@@ -1,7 +1,7 @@
 {
-	"variants": {
-		"": {
-			"model": "minecraft-redux:block/potted_buttercup"
-		}
-	}
+  "variants": {
+    "": {
+      "model": "minecraft-redux:block/potted_buttercup"
+    }
+  }
 }

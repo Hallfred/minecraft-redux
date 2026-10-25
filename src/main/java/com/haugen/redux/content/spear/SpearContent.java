@@ -1,10 +1,9 @@
 package com.haugen.redux.content.spear;
 
-import com.haugen.redux.item.SpearItem;
-import com.haugen.redux.registry.ReduxItems;
-import com.haugen.redux.network.SpearJabPayload;
-
 import com.haugen.redux.MinecraftRedux;
+import com.haugen.redux.item.SpearItem;
+import com.haugen.redux.network.SpearJabPayload;
+import com.haugen.redux.registry.ReduxItems;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -14,9 +13,12 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.*;
-import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.enchantment.Enchantment;
+
 import java.util.List;
 import java.util.Map;
 
@@ -32,7 +34,8 @@ public final class SpearContent {
     public static final List<SpearItem> SPEARS = List.of(WOODEN, STONE, IRON, GOLDEN, DIAMOND, NETHERITE);
     private static final Map<String, SoundEvent> SOUNDS = new java.util.HashMap<>();
 
-    private SpearContent() {}
+    private SpearContent() {
+    }
 
     private static SpearItem item(String name, Tier tier, float attack, float multiplier, float delay, float dismountTime,
                                   float dismountSpeed, float knockbackTime, float damageTime) {
@@ -46,10 +49,13 @@ public final class SpearContent {
         return SOUNDS.get("item." + (spear == WOODEN ? "spear_wood." : "spear.") + action);
     }
 
-    public static SoundEvent lungeSound(int level) { return SOUNDS.get("item.spear.lunge_" + level); }
+    public static SoundEvent lungeSound(int level) {
+        return SOUNDS.get("item.spear.lunge_" + level);
+    }
 
     public static void register() {
-        for (String family : List.of("spear", "spear_wood")) for (String action : List.of("use", "hit", "attack")) registerSound("item." + family + "." + action);
+        for (String family : List.of("spear", "spear_wood"))
+            for (String action : List.of("use", "hit", "attack")) registerSound("item." + family + "." + action);
         for (int level = 1; level <= 3; level++) registerSound("item.spear.lunge_" + level);
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(entries -> SPEARS.forEach(entries::accept));
         PayloadTypeRegistry.playC2S().register(SpearJabPayload.TYPE, SpearJabPayload.CODEC);

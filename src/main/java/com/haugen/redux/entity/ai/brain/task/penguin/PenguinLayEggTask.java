@@ -4,8 +4,6 @@ import com.haugen.redux.entity.PenguinEntity;
 import com.haugen.redux.registry.FriendsAndFoesBlocks;
 import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
 import com.haugen.redux.registry.ReduxSoundEvents;
-import java.util.Map;
-
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -14,60 +12,55 @@ import net.minecraft.world.entity.ai.memory.MemoryStatus;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LevelEvent;
 
-public final class PenguinLayEggTask extends Behavior<PenguinEntity>
-{
-	private final static float WITHING_DISTANCE = 2.0F;
+import java.util.Map;
 
-	public PenguinLayEggTask() {
-		super(
-			Map.of(
-				FriendsAndFoesMemoryModuleTypes.PENGUIN_HAS_EGG.get(), MemoryStatus.VALUE_PRESENT,
-				FriendsAndFoesMemoryModuleTypes.PENGUIN_EGG_POS.get(), MemoryStatus.VALUE_PRESENT
-			)
-		);
-	}
+public final class PenguinLayEggTask extends Behavior<PenguinEntity> {
+    private final static float WITHING_DISTANCE = 2.0F;
 
-	@Override
-	protected boolean checkExtraStartConditions(ServerLevel world, PenguinEntity penguin) {
-		GlobalPos eggSpotPos = penguin.getEggSpotPos();
+    public PenguinLayEggTask() {
+        super(
+                Map.of(
+                        FriendsAndFoesMemoryModuleTypes.PENGUIN_HAS_EGG.get(), MemoryStatus.VALUE_PRESENT,
+                        FriendsAndFoesMemoryModuleTypes.PENGUIN_EGG_POS.get(), MemoryStatus.VALUE_PRESENT
+                )
+        );
+    }
 
-		if (
-			eggSpotPos == null
-			|| !penguin.isEggSpotAccessible(eggSpotPos.pos())
-			|| !eggSpotPos.pos().closerToCenterThan(penguin.position(), WITHING_DISTANCE)
-			|| penguin.getNavigation().isInProgress()
-		) {
-			return false;
-		}
+    @Override
+    protected boolean checkExtraStartConditions(ServerLevel world, PenguinEntity penguin) {
+        GlobalPos eggSpotPos = penguin.getEggSpotPos();
 
-		return true;
-	}
+        return eggSpotPos != null
+                && penguin.isEggSpotAccessible(eggSpotPos.pos())
+                && eggSpotPos.pos().closerToCenterThan(penguin.position(), WITHING_DISTANCE)
+                && !penguin.getNavigation().isInProgress();
+    }
 
-	@Override
-	protected void start(ServerLevel world, PenguinEntity penguin, long time) {
-	}
+    @Override
+    protected void start(ServerLevel world, PenguinEntity penguin, long time) {
+    }
 
-	@Override
-	protected boolean canStillUse(ServerLevel world, PenguinEntity penguin, long time) {
-		return false;
-	}
+    @Override
+    protected boolean canStillUse(ServerLevel world, PenguinEntity penguin, long time) {
+        return false;
+    }
 
-	@Override
-	protected void tick(ServerLevel world, PenguinEntity penguin, long time) {
-	}
+    @Override
+    protected void tick(ServerLevel world, PenguinEntity penguin, long time) {
+    }
 
-	@Override
-	protected void stop(ServerLevel world, PenguinEntity penguin, long time) {
-		GlobalPos eggSpotPos = penguin.getEggSpotPos();
+    @Override
+    protected void stop(ServerLevel world, PenguinEntity penguin, long time) {
+        GlobalPos eggSpotPos = penguin.getEggSpotPos();
 
-		if (eggSpotPos != null) {
-			world.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, eggSpotPos.pos(), Block.getId(world.getBlockState(eggSpotPos.pos().below())));
-			world.playSound(null, eggSpotPos.pos(), ReduxSoundEvents.ENTITY_PENGUIN_LAY_EGG.get(), SoundSource.BLOCKS, 0.3f, 0.9f + world.getRandom().nextFloat() * 0.2f);
-			world.setBlock(eggSpotPos.pos(), FriendsAndFoesBlocks.PENGUIN_EGG.get().defaultBlockState(), Block.UPDATE_ALL);
-		}
+        if (eggSpotPos != null) {
+            world.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, eggSpotPos.pos(), Block.getId(world.getBlockState(eggSpotPos.pos().below())));
+            world.playSound(null, eggSpotPos.pos(), ReduxSoundEvents.ENTITY_PENGUIN_LAY_EGG.get(), SoundSource.BLOCKS, 0.3f, 0.9f + world.getRandom().nextFloat() * 0.2f);
+            world.setBlock(eggSpotPos.pos(), FriendsAndFoesBlocks.PENGUIN_EGG.get().defaultBlockState(), Block.UPDATE_ALL);
+        }
 
-		penguin.setHasEgg(false);
-		penguin.setInLoveTime(600);
-		penguin.getBrain().eraseMemory(FriendsAndFoesMemoryModuleTypes.PENGUIN_EGG_POS.get());
-	}
+        penguin.setHasEgg(false);
+        penguin.setInLoveTime(600);
+        penguin.getBrain().eraseMemory(FriendsAndFoesMemoryModuleTypes.PENGUIN_EGG_POS.get());
+    }
 }

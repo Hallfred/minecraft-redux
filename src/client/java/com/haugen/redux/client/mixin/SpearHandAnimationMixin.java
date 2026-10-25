@@ -19,8 +19,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ItemInHandRenderer.class)
 public abstract class SpearHandAnimationMixin {
-    @Shadow public abstract void renderItem(LivingEntity entity, ItemStack stack, ItemDisplayContext context,
-                                            boolean leftHand, PoseStack pose, MultiBufferSource buffers, int light);
+    @Shadow
+    public abstract void renderItem(LivingEntity entity, ItemStack stack, ItemDisplayContext context,
+                                    boolean leftHand, PoseStack pose, MultiBufferSource buffers, int light);
 
     @Inject(method = "renderArmWithItem", at = @At("HEAD"), cancellable = true)
     private void redux$spearPose(AbstractClientPlayer player, float partialTick, float pitch, InteractionHand hand,

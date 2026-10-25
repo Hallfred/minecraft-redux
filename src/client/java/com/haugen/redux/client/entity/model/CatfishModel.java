@@ -9,13 +9,11 @@ import software.bernie.geckolib.model.GeoModel;
 
 public class CatfishModel extends GeoModel<Catfish> {
     @Override
-    @SuppressWarnings("removal")
     public ResourceLocation getModelResource(Catfish catfish) {
         return ResourceLocation.fromNamespaceAndPath(MinecraftRedux.MOD_ID, "geo/entity/catfish.geo.json");
     }
 
     @Override
-    @SuppressWarnings("removal")
     public @NotNull ResourceLocation getTextureResource(Catfish catfish) {
         return ResourceLocation.fromNamespaceAndPath(MinecraftRedux.MOD_ID, "textures/entity/catfish.png");
     }

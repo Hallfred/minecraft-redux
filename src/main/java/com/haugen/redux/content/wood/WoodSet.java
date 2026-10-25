@@ -1,15 +1,18 @@
 package com.haugen.redux.content.wood;
 
 import com.haugen.redux.registry.BlockRegistration;
-import java.util.Collections;
-import java.util.EnumMap;
-import java.util.Map;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 
-/** A material family shared by registration, creative entries, and every datagen provider. */
+import java.util.Collections;
+import java.util.EnumMap;
+import java.util.Map;
+
+/**
+ * A material family shared by registration, creative entries, and every datagen provider.
+ */
 public record WoodSet(String name, String displayName, Block log, Block planks, Map<Shape, Block> shapes) {
     public WoodSet {
         var copy = new EnumMap<Shape, Block>(Shape.class);
@@ -17,27 +20,16 @@ public record WoodSet(String name, String displayName, Block log, Block planks, 
         shapes = Collections.unmodifiableMap(copy);
     }
 
-    public enum Shape {
-        STAIRS("stairs", "Stairs"), SLAB("slab", "Slab"), FENCE("fence", "Fence"),
-        FENCE_GATE("fence_gate", "Fence Gate"), DOOR("door", "Door"),
-        TRAPDOOR("trapdoor", "Trapdoor"), PRESSURE_PLATE("pressure_plate", "Pressure Plate"),
-        BUTTON("button", "Button");
-
-        public final String suffix;
-        public final String displayName;
-
-        Shape(String suffix, String displayName) {
-            this.suffix = suffix;
-            this.displayName = displayName;
-        }
-    }
-
-    /** A full family, deliberately excluding the stripped/all-bark blocks Redux removes. */
+    /**
+     * A full family, deliberately excluding the stripped/all-bark blocks Redux removes.
+     */
     public static WoodSet register(String name, String displayName) {
         return register(name, displayName, true);
     }
 
-    /** Preserve the existing Palm palette without introducing new gameplay content. */
+    /**
+     * Preserve the existing Palm palette without introducing new gameplay content.
+     */
     public static WoodSet registerBasic(String name, String displayName) {
         return register(name, displayName, false);
     }
@@ -66,5 +58,20 @@ public record WoodSet(String name, String displayName, Block log, Block planks, 
 
     private static BlockBehaviour.Properties copy(Block block) {
         return BlockBehaviour.Properties.ofFullCopy(block);
+    }
+
+    public enum Shape {
+        STAIRS("stairs", "Stairs"), SLAB("slab", "Slab"), FENCE("fence", "Fence"),
+        FENCE_GATE("fence_gate", "Fence Gate"), DOOR("door", "Door"),
+        TRAPDOOR("trapdoor", "Trapdoor"), PRESSURE_PLATE("pressure_plate", "Pressure Plate"),
+        BUTTON("button", "Button");
+
+        public final String suffix;
+        public final String displayName;
+
+        Shape(String suffix, String displayName) {
+            this.suffix = suffix;
+            this.displayName = displayName;
+        }
     }
 }

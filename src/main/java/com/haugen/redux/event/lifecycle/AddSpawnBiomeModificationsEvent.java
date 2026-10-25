@@ -14,31 +14,29 @@ import net.minecraft.world.level.biome.Biome;
  * @author ThatGravyBoat
  * <a href="https://github.com/Team-Resourceful/ResourcefulLib">https://github.com/Team-Resourceful/ResourcefulLib</a>
  */
-public record AddSpawnBiomeModificationsEvent(Registrar registrar)
-{
-	public static final EventHandler<AddSpawnBiomeModificationsEvent> EVENT = new EventHandler<>();
+public record AddSpawnBiomeModificationsEvent(Registrar registrar) {
+    public static final EventHandler<AddSpawnBiomeModificationsEvent> EVENT = new EventHandler<>();
 
-	public void add(
-		TagKey<Biome> tag,
-		MobCategory spawnGroup,
-		EntityType<?> entityType,
-		int weight,
-		int minGroupSize,
-		int maxGroupSize
-	) {
-		registrar.add(tag, spawnGroup, entityType, weight, minGroupSize, maxGroupSize);
-	}
+    public void add(
+            TagKey<Biome> tag,
+            MobCategory spawnGroup,
+            EntityType<?> entityType,
+            int weight,
+            int minGroupSize,
+            int maxGroupSize
+    ) {
+        registrar.add(tag, spawnGroup, entityType, weight, minGroupSize, maxGroupSize);
+    }
 
-	@FunctionalInterface
-	public interface Registrar
-	{
-		void add(
-			TagKey<Biome> tag,
-			MobCategory spawnGroup,
-			EntityType<?> entityType,
-			int weight,
-			int minGroupSize,
-			int maxGroupSize
-		);
-	}
+    @FunctionalInterface
+    public interface Registrar {
+        void add(
+                TagKey<Biome> tag,
+                MobCategory spawnGroup,
+                EntityType<?> entityType,
+                int weight,
+                int minGroupSize,
+                int maxGroupSize
+        );
+    }
 }

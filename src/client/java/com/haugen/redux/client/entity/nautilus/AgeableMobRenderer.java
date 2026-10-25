@@ -1,6 +1,5 @@
 // Adapted from ItsBlackGear/VanillaBackport, branch 1.21.1. See THIRD_PARTY_NOTICES.md.
 package com.haugen.redux.client.entity.nautilus;
-import com.haugen.redux.content.ocean.NautilusContent;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.fabricmc.api.EnvType;
@@ -15,13 +14,13 @@ import net.minecraft.world.entity.Mob;
 public abstract class AgeableMobRenderer<T extends Mob, M extends EntityModel<T>> extends MobRenderer<T, M> {
     private final M adultModel;
     private final M babyModel;
-    
+
     public AgeableMobRenderer(EntityRendererProvider.Context context, M adultModel, M babyModel, float shadowRadius) {
         super(context, adultModel, shadowRadius);
         this.adultModel = adultModel;
         this.babyModel = babyModel;
     }
-    
+
     @Override
     public void render(T entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         this.model = entity.isBaby() ? this.babyModel : this.adultModel;

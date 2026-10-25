@@ -1,11 +1,14 @@
 package com.haugen.redux.entity;
 
-import com.haugen.redux.entity.base.EggLayingAnimal;
-import com.haugen.redux.entity.base.HidingAnimal;
 import com.haugen.redux.entity.ai.goal.EggLayingBreedGoal;
 import com.haugen.redux.entity.ai.goal.HideGoal;
 import com.haugen.redux.entity.ai.goal.LayEggGoal;
-import com.haugen.redux.registry.*;
+import com.haugen.redux.entity.base.EggLayingAnimal;
+import com.haugen.redux.entity.base.HidingAnimal;
+import com.haugen.redux.entity.base.ReduxGeoEntity;
+import com.haugen.redux.registry.ReduxEntities;
+import com.haugen.redux.registry.ReduxSoundEvents;
+import com.haugen.redux.registry.ReduxTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
@@ -38,14 +41,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import com.haugen.redux.entity.base.ReduxGeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimatableManager;
-import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.*;
 import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.animation.keyframe.event.SoundKeyframeEvent;
-import software.bernie.geckolib.animation.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.List;
@@ -53,20 +52,19 @@ import java.util.Objects;
 
 @SuppressWarnings("unused")
 public class Tortoise extends TamableAnimal implements ReduxGeoEntity, HidingAnimal, EggLayingAnimal {
-    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
-    private static final Ingredient TEMPT_ITEMS = Ingredient.of(ReduxTags.ItemTags.TORTOISE_TEMPT_ITEMS);
-    private static final EntityDataAccessor<Integer> VARIANT_ID = SynchedEntityData.defineId(Tortoise.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Boolean> HAS_EGG = SynchedEntityData.defineId(Tortoise.class, EntityDataSerializers.BOOLEAN);
-    private static final EntityDataAccessor<Boolean> LAYING_EGG = SynchedEntityData.defineId(Tortoise.class, EntityDataSerializers.BOOLEAN);
-    int layEggCounter;
-    boolean isDigging;
-
     protected static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.sf_nba.tortoise.idle");
     protected static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.sf_nba.tortoise.walk");
     protected static final RawAnimation SIT = RawAnimation.begin().thenLoop("animation.sf_nba.tortoise.sit");
     protected static final RawAnimation HIDE = RawAnimation.begin().thenPlay("animation.sf_nba.tortoise.hide").thenLoop("animation.sf_nba.tortoise.hide_idle");
     protected static final RawAnimation DIG = RawAnimation.begin().thenLoop("animation.sf_nba.tortoise.dig");
     protected static final RawAnimation HURT = RawAnimation.begin().thenLoop("animation.sf_nba.tortoise.hurt");
+    private static final Ingredient TEMPT_ITEMS = Ingredient.of(ReduxTags.ItemTags.TORTOISE_TEMPT_ITEMS);
+    private static final EntityDataAccessor<Integer> VARIANT_ID = SynchedEntityData.defineId(Tortoise.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> HAS_EGG = SynchedEntityData.defineId(Tortoise.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> LAYING_EGG = SynchedEntityData.defineId(Tortoise.class, EntityDataSerializers.BOOLEAN);
+    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+    int layEggCounter;
+    boolean isDigging;
 
     public Tortoise(@NotNull EntityType<? extends TamableAnimal> entityType, Level level) {
         super(entityType, level);
@@ -213,9 +211,9 @@ public class Tortoise extends TamableAnimal implements ReduxGeoEntity, HidingAni
             if (this.random.nextInt(3) == 0) {
                 this.tame(player);
                 this.setOrderedToSit(true);
-                this.level().broadcastEntityEvent(this, (byte)7);
+                this.level().broadcastEntityEvent(this, (byte) 7);
             } else {
-                this.level().broadcastEntityEvent(this, (byte)6);
+                this.level().broadcastEntityEvent(this, (byte) 6);
             }
             this.setPersistenceRequired();
             return InteractionResult.CONSUME;
@@ -288,7 +286,7 @@ public class Tortoise extends TamableAnimal implements ReduxGeoEntity, HidingAni
         if (this.isInSittingPose()) {
             event.getController().setAnimation(SIT);
             return PlayState.CONTINUE;
-        } else if (this.isLayingEgg())  {
+        } else if (this.isLayingEgg()) {
             event.getController().setAnimation(DIG);
             return PlayState.CONTINUE;
         } else if (this.getDeltaMovement().horizontalDistanceSqr() > 1.0E-6) {
@@ -306,7 +304,7 @@ public class Tortoise extends TamableAnimal implements ReduxGeoEntity, HidingAni
     }
 
     private <T extends Tortoise> PlayState hidePredicate(final @NotNull AnimationState<T> event) {
-        if( this.canHide()) {
+        if (this.canHide()) {
             event.getController().setAnimation(HIDE);
             return PlayState.CONTINUE;
         }
@@ -316,7 +314,7 @@ public class Tortoise extends TamableAnimal implements ReduxGeoEntity, HidingAni
     }
 
     private <T extends Tortoise> PlayState hurtPredicate(final AnimationState<T> event) {
-        if(this.hurtTime > 0) {
+        if (this.hurtTime > 0) {
             event.getController().setAnimation(HURT);
             return PlayState.CONTINUE;
         }

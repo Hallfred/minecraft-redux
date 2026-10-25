@@ -14,7 +14,7 @@ import java.util.Optional;
 public abstract class RemovedLogStrippingMixin {
     @Inject(method = "getStripped", at = @At("RETURN"), cancellable = true)
     private void redux$preventRemovedStrippedBlocks(BlockState state,
-            CallbackInfoReturnable<Optional<BlockState>> callback) {
+                                                    CallbackInfoReturnable<Optional<BlockState>> callback) {
         callback.setReturnValue(callback.getReturnValue()
                 .filter(result -> !ReduxContentRemovalPolicy.INSTANCE.removesBlock(result.getBlock())));
     }

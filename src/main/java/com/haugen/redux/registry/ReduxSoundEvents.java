@@ -137,6 +137,9 @@ public class ReduxSoundEvents {
     public static final RegistryEntry<SoundEvent> ENTITY_WILDFIRE_SUMMON_BLAZE = registerSoundEvent("entity.wildfire.summon_blaze");
     public static final HolderRegistryEntry<SoundEvent> ITEM_EQUIP_WILDFIRE_CROWN = registerHolderSoundEvent("item.armor.equip_wildfire_crown");
 
+    private ReduxSoundEvents() {
+    }
+
     private static RegistryEntry<SoundEvent> registerSoundEvent(String path, float range) {
         return SOUND_EVENTS.register(path, () -> SoundEvent.createFixedRangeEvent(FriendsAndFoes.makeID(path), range));
     }
@@ -147,7 +150,5 @@ public class ReduxSoundEvents {
 
     private static HolderRegistryEntry<SoundEvent> registerHolderSoundEvent(String path) {
         return SOUND_EVENTS.registerHolder(path, () -> SoundEvent.createVariableRangeEvent(FriendsAndFoes.makeID(path)));
-    }
-    private ReduxSoundEvents() {
     }
 }

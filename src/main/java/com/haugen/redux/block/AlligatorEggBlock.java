@@ -1,7 +1,7 @@
 package com.haugen.redux.block;
 
-import com.haugen.redux.registry.ReduxEntities;
 import com.haugen.redux.entity.AlligatorEntity;
+import com.haugen.redux.registry.ReduxEntities;
 import com.haugen.redux.registry.ReduxSoundEvents;
 import com.haugen.redux.registry.ReduxTags;
 import net.minecraft.core.BlockPos;
@@ -15,7 +15,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.TurtleEggBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -41,7 +40,7 @@ public class AlligatorEggBlock extends TurtleEggBlock {
                     AlligatorEntity alligator = ReduxEntities.ALLIGATOR.create(level);
                     assert alligator != null;
                     alligator.setAge(-24000);
-                    alligator.moveTo((double)pos.getX() + 0.3 + (double)j * 0.2, pos.getY(), (double)pos.getZ() + 0.3, 0.0f, 0.0f);
+                    alligator.moveTo((double) pos.getX() + 0.3 + (double) j * 0.2, pos.getY(), (double) pos.getZ() + 0.3, 0.0f, 0.0f);
                     level.addFreshEntity(alligator);
                 }
             }

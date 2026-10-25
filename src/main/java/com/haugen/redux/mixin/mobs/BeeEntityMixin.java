@@ -14,50 +14,48 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Bee.class)
-public abstract class BeeEntityMixin extends Animal
-{
-	@Unique
-	private BeePollinateMoobloomGoal friendsandfoes$pollinateMoobloomGoal;
+public abstract class BeeEntityMixin extends Animal {
+    @Unique
+    private BeePollinateMoobloomGoal friendsandfoes$pollinateMoobloomGoal;
 
-	public BeeEntityMixin(
-		EntityType<? extends Animal> entityType,
-		Level world
-	) {
-		super(entityType, world);
-	}
+    public BeeEntityMixin(
+            EntityType<? extends Animal> entityType,
+            Level world
+    ) {
+        super(entityType, world);
+    }
 
-	@Inject(
-		at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/world/entity/ai/goal/GoalSelector;addGoal(ILnet/minecraft/world/entity/ai/goal/Goal;)V",
-			ordinal = 3,
-			shift = At.Shift.AFTER
-		),
-		method = "registerGoals"
-	)
-	private void friendsandfoes_addPollinateMoobloomGoal(CallbackInfo ci) {
-		this.friendsandfoes$pollinateMoobloomGoal = new BeePollinateMoobloomGoal((Bee) (Object) this, (BeeEntityAccessor) this);
-		this.goalSelector.addGoal(3, this.friendsandfoes$pollinateMoobloomGoal);
-	}
+    @Inject(
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/world/entity/ai/goal/GoalSelector;addGoal(ILnet/minecraft/world/entity/ai/goal/Goal;)V",
+                    ordinal = 3,
+                    shift = At.Shift.AFTER
+            ),
+            method = "registerGoals"
+    )
+    private void friendsandfoes_addPollinateMoobloomGoal(CallbackInfo ci) {
+        this.friendsandfoes$pollinateMoobloomGoal = new BeePollinateMoobloomGoal((Bee) (Object) this, (BeeEntityAccessor) this);
+        this.goalSelector.addGoal(3, this.friendsandfoes$pollinateMoobloomGoal);
+    }
 
-	@Inject(
-		method = "hurt",
-		at = @At("HEAD")
-	)
-	public void friendsandfoes_tweakDamage(
-		DamageSource damageSource,
-		float amount,
-		CallbackInfoReturnable<Boolean> callbackInfo
-	) {
+    @Inject(
+            method = "hurt",
+            at = @At("HEAD")
+    )
+    public void friendsandfoes_tweakDamage(
+            DamageSource damageSource,
+            float amount,
+            CallbackInfoReturnable<Boolean> callbackInfo
+    ) {
 
-		if (!this.isInvulnerableTo(damageSource))
-		{
-			if (
-				!this.level().isClientSide()
-				&& this.friendsandfoes$pollinateMoobloomGoal != null
-			) {
-				this.friendsandfoes$pollinateMoobloomGoal.cancel();
-			}
-		}
-	}
+        if (!this.isInvulnerableTo(damageSource)) {
+            if (
+                    !this.level().isClientSide()
+                            && this.friendsandfoes$pollinateMoobloomGoal != null
+            ) {
+                this.friendsandfoes$pollinateMoobloomGoal.cancel();
+            }
+        }
+    }
 }

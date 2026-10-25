@@ -1,10 +1,9 @@
 package com.haugen.redux;
 
 import com.haugen.redux.content.ocean.NautilusContent;
-import com.haugen.redux.screen.NautilusInventoryMenu;
-
+import com.haugen.redux.entity.nautilus.Nautilus;
 import com.haugen.redux.registry.ReduxEntities;
-import com.haugen.redux.entity.nautilus.*;
+import com.haugen.redux.screen.NautilusInventoryMenu;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -17,13 +16,16 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+
 import java.util.UUID;
 
 public class NautilusGameTests implements FabricGameTest {
     private Nautilus spawn(GameTestHelper helper) {
-        for (int x = 0; x < 5; x++) for (int y = 1; y < 5; y++) for (int z = 0; z < 5; z++) {
-            helper.setBlock(new BlockPos(x, y, z), Blocks.WATER);
-        }
+        for (int x = 0; x < 5; x++)
+            for (int y = 1; y < 5; y++)
+                for (int z = 0; z < 5; z++) {
+                    helper.setBlock(new BlockPos(x, y, z), Blocks.WATER);
+                }
         Nautilus mob = helper.spawn(ReduxEntities.NAUTILUS, new BlockPos(2, 2, 2));
         mob.finalizeSpawn(helper.getLevel(), helper.getLevel().getCurrentDifficultyAt(mob.blockPosition()), MobSpawnType.COMMAND, null);
         return mob;
@@ -50,6 +52,7 @@ public class NautilusGameTests implements FabricGameTest {
         CompoundTag saved = new CompoundTag();
         mob.saveWithoutId(saved);
         Nautilus restored = ReduxEntities.NAUTILUS.create(helper.getLevel());
+        assert restored != null;
         restored.load(saved);
         helper.assertTrue(restored.isTame() && owner.equals(restored.getOwnerUUID()), "Owner and taming must survive loading");
         helper.assertTrue(restored.isSaddled(), "Saddle must survive loading");
@@ -75,6 +78,7 @@ public class NautilusGameTests implements FabricGameTest {
         helper.assertTrue(mob.getBodyArmorItem().isEmpty(), "Shift-click must remove armor");
         Nautilus baby = (Nautilus) mob.getBreedOffspring(helper.getLevel(), mob);
         helper.assertTrue(baby != null && baby.isTame() && player.getUUID().equals(baby.getOwnerUUID()), "Offspring must inherit taming and owner");
+        assert baby != null;
         baby.setBaby(true);
         helper.assertTrue(Math.abs(baby.getBbWidth() - mob.getBbWidth() * 0.5F) < 0.001F, "Baby hitbox must match its half-size model");
         helper.succeed();

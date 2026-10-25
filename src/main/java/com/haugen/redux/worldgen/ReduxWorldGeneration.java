@@ -7,9 +7,12 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.GenerationStep;
 
 public final class ReduxWorldGeneration {
-    private ReduxWorldGeneration() {}
+    private ReduxWorldGeneration() {
+    }
 
-    /** Call once from the common mod initializer, after block registration. */
+    /**
+     * Call once from the common mod initializer, after block registration.
+     */
     public static void register() {
         ReduxPlacementModifiers.register();
         com.haugen.redux.worldgen.plant.ReduxPlantFeatures.registerBiomes();

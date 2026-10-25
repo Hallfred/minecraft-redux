@@ -1,5 +1,7 @@
 package com.haugen.redux.entity.base;
 
+import com.haugen.redux.constants.CreeperAnimationConstants;
+import com.haugen.redux.entity.ai.goal.creeper.WaterCreeperMoveControl;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MoverType;
@@ -17,8 +19,6 @@ import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.AnimationProcessor;
 import software.bernie.geckolib.animation.AnimationState;
 import software.bernie.geckolib.animation.PlayState;
-import com.haugen.redux.entity.ai.goal.creeper.WaterCreeperMoveControl;
-import com.haugen.redux.constants.CreeperAnimationConstants;
 
 public class WaterCreeper extends BaseCreeper {
 
@@ -29,10 +29,10 @@ public class WaterCreeper extends BaseCreeper {
     }
 
     public static boolean checkWaterSpawnRules(net.minecraft.world.entity.EntityType<? extends WaterCreeper> type,
-                                                net.minecraft.world.level.ServerLevelAccessor level,
-                                                net.minecraft.world.entity.MobSpawnType reason,
-                                                net.minecraft.core.BlockPos pos,
-                                                net.minecraft.util.RandomSource random) {
+                                               net.minecraft.world.level.ServerLevelAccessor level,
+                                               net.minecraft.world.entity.MobSpawnType reason,
+                                               net.minecraft.core.BlockPos pos,
+                                               net.minecraft.util.RandomSource random) {
         return level.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL
                 && level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER)
                 && level.getFluidState(pos.above()).is(net.minecraft.tags.FluidTags.WATER)

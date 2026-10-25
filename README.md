@@ -6,7 +6,7 @@ For setup instructions, please see the [Fabric Documentation page](https://docs.
 
 ## Project structure
 
-Herobrine very rarely appears in the Overworld, silently watching from 48–72 blocks
+Herobrine very rarely appears in the Overworld, silently watching from 48 to 72 blocks
 away. Each survival/adventure player has a saved 4–8 hour cooldown of active
 Overworld play before a sighting is attempted. Sightings need visible, unobstructed
 surface ground in loaded chunks and start in the player's peripheral view. He

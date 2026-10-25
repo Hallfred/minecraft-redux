@@ -1,5 +1,7 @@
 package com.haugen.redux.entity;
 
+import com.haugen.redux.constants.EndermanConstantAnimations;
+import com.haugen.redux.entity.base.BaseEnderman;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -19,8 +21,6 @@ import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animation.AnimatableManager;
 import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.PlayState;
-import com.haugen.redux.constants.EndermanConstantAnimations;
-import com.haugen.redux.entity.base.BaseEnderman;
 
 public class EndEnderman extends BaseEnderman {
     private static final EntityDataAccessor<Integer> DATA_BITING_TICKS = SynchedEntityData.defineId(EndEnderman.class, EntityDataSerializers.INT);
@@ -98,7 +98,7 @@ public class EndEnderman extends BaseEnderman {
 
     @Override
     public boolean canPickupBlocks() {
-        return false;
+        return true;
     }
 
     @Override

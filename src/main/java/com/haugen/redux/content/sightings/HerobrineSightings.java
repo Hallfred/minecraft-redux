@@ -2,10 +2,6 @@ package com.haugen.redux.content.sightings;
 
 import com.haugen.redux.entity.Herobrine;
 import com.haugen.redux.registry.ReduxEntities;
-
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -18,7 +14,13 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.phys.Vec3;
 
-/** Persistent, per-player online cooldowns; sleeping and restarting cannot accelerate sightings. */
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * Persistent, per-player online cooldowns; sleeping and restarting cannot accelerate sightings.
+ */
 public final class HerobrineSightings extends SavedData {
     private static final int MIN_SECONDS = 4 * 60 * 60;
     private static final int EXTRA_SECONDS = 4 * 60 * 60;

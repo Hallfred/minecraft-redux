@@ -1,6 +1,6 @@
 {
-	"replace": false,
-	"values": [
-		"#minecraft-redux:collections/taigas"
-	]
+  "replace": false,
+  "values": [
+    "#minecraft-redux:collections/taigas"
+  ]
 }

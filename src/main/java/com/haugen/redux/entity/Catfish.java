@@ -23,20 +23,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimatableManager;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.RawAnimation;
-import software.bernie.geckolib.animation.PlayState;
+import software.bernie.geckolib.animation.*;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 @SuppressWarnings("unused")
 public class Catfish extends AbstractFish implements ReduxGeoEntity {
-    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
-    private static final EntityDataAccessor<Integer> KILL_COOLDOWN = SynchedEntityData.defineId(Catfish.class, EntityDataSerializers.INT);
-
     protected static final RawAnimation SWIM = RawAnimation.begin().thenLoop("animation.sf_nba.catfish.swim");
     protected static final RawAnimation FLOP = RawAnimation.begin().thenLoop("animation.sf_nba.catfish.flop");
+    private static final EntityDataAccessor<Integer> KILL_COOLDOWN = SynchedEntityData.defineId(Catfish.class, EntityDataSerializers.INT);
+    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 
     public Catfish(EntityType<? extends AbstractFish> entityType, Level level) {
         super(entityType, level);
@@ -49,8 +44,7 @@ public class Catfish extends AbstractFish implements ReduxGeoEntity {
     @Override
     protected void registerGoals() {
         super.registerGoals();
-        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.0D, false)
-        {
+        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.0D, false) {
             public boolean canUse() {
                 return super.canUse() && !isBaby() && getKillCooldown() == 0;
             }
@@ -81,10 +75,6 @@ public class Catfish extends AbstractFish implements ReduxGeoEntity {
         this.setKillCooldown(compound.getInt("KillCooldown"));
     }
 
-    public void setKillCooldown(int ticks) {
-        this.entityData.set(KILL_COOLDOWN, Math.max(0, ticks));
-    }
-
     @Override
     public void aiStep() {
         super.aiStep();
@@ -97,10 +87,15 @@ public class Catfish extends AbstractFish implements ReduxGeoEntity {
         return this.entityData.get(KILL_COOLDOWN);
     }
 
+    public void setKillCooldown(int ticks) {
+        this.entityData.set(KILL_COOLDOWN, Math.max(0, ticks));
+    }
+
     @Override
     protected @NotNull SoundEvent getFlopSound() {
         return ReduxSoundEvents.CATFISH_FLOP.get();
     }
+
     @Override
     protected SoundEvent getAmbientSound() {
         return SoundEvents.SALMON_AMBIENT;
@@ -130,6 +125,7 @@ public class Catfish extends AbstractFish implements ReduxGeoEntity {
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return this.geoCache;
     }
+
     protected <E extends Catfish> @NotNull PlayState predicate(final AnimationState<E> event) {
         if (!this.isInWater()) {
             event.getController().setAnimation(FLOP);

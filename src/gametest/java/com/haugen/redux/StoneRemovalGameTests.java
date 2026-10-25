@@ -71,9 +71,11 @@ public class StoneRemovalGameTests implements FabricGameTest {
 
     @GameTest(template = EMPTY_STRUCTURE)
     public void naturalStoneDepositsLeaveStoneInPlace(GameTestHelper helper) {
-        for (int x = 1; x <= 3; x++) for (int y = 1; y <= 3; y++) for (int z = 1; z <= 3; z++) {
-            helper.setBlock(new BlockPos(x, y, z), Blocks.STONE);
-        }
+        for (int x = 1; x <= 3; x++)
+            for (int y = 1; y <= 3; y++)
+                for (int z = 1; z <= 3; z++) {
+                    helper.setBlock(new BlockPos(x, y, z), Blocks.STONE);
+                }
         var features = helper.getLevel().registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE);
         for (String name : List.of("ore_diorite", "ore_andesite", "ore_granite")) {
             var feature = features.get(ResourceLocation.withDefaultNamespace(name));
@@ -82,10 +84,12 @@ public class StoneRemovalGameTests implements FabricGameTest {
             feature.place(helper.getLevel(), helper.getLevel().getChunkSource().getGenerator(),
                     RandomSource.create(42), helper.absolutePos(new BlockPos(2, 2, 2)));
         }
-        for (int x = 1; x <= 3; x++) for (int y = 1; y <= 3; y++) for (int z = 1; z <= 3; z++) {
-            helper.assertTrue(helper.getBlockState(new BlockPos(x, y, z)).is(Blocks.STONE),
-                    "Removed deposits must leave ordinary stone in place");
-        }
+        for (int x = 1; x <= 3; x++)
+            for (int y = 1; y <= 3; y++)
+                for (int z = 1; z <= 3; z++) {
+                    helper.assertTrue(helper.getBlockState(new BlockPos(x, y, z)).is(Blocks.STONE),
+                            "Removed deposits must leave ordinary stone in place");
+                }
         helper.succeed();
     }
 }

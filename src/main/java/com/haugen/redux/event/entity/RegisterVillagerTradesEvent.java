@@ -1,11 +1,10 @@
-
 package com.haugen.redux.event.entity;
 
 import com.haugen.redux.event.base.EventHandler;
-import java.util.function.BiConsumer;
-
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.npc.VillagerTrades;
+
+import java.util.function.BiConsumer;
 
 /**
  * Event related is code based on The Bumblezone/Resourceful Lib mods with permissions from the authors
@@ -17,16 +16,15 @@ import net.minecraft.world.entity.npc.VillagerTrades;
  */
 public record RegisterVillagerTradesEvent(
 
-	VillagerProfession type,
+        VillagerProfession type,
 
-	BiConsumer<Integer,
-	VillagerTrades.ItemListing> trade
-)
-{
-	public static final EventHandler<RegisterVillagerTradesEvent> EVENT = new EventHandler<>();
+        BiConsumer<Integer,
+                VillagerTrades.ItemListing> trade
+) {
+    public static final EventHandler<RegisterVillagerTradesEvent> EVENT = new EventHandler<>();
 
-	public void register(int level, VillagerTrades.ItemListing trade) {
-		this.trade.accept(level, trade);
-	}
+    public void register(int level, VillagerTrades.ItemListing trade) {
+        this.trade.accept(level, trade);
+    }
 }
 

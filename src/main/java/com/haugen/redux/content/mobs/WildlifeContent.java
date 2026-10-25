@@ -1,11 +1,7 @@
 package com.haugen.redux.content.mobs;
 
-import com.haugen.redux.entity.*;
-import com.haugen.redux.registry.ReduxBlocks;
-import com.haugen.redux.registry.ReduxEntities;
-import com.haugen.redux.registry.ReduxItems;
-import com.haugen.redux.registry.ReduxSoundEvents;
-import com.haugen.redux.registry.ReduxTags;
+import com.haugen.redux.entity.Vulture;
+import com.haugen.redux.registry.*;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
@@ -14,15 +10,20 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 import java.util.List;
 
-/** Registration glue for the integrated fish, reptiles, and vulture. */
+/**
+ * Registration glue for the integrated fish, reptiles, and vulture.
+ */
 public final class WildlifeContent {
-    private WildlifeContent() { }
+    private WildlifeContent() {
+    }
 
     private static Item egg(String name, EntityType<? extends Mob> type, int background, int spots) {
         return ReduxItems.register(name + "_spawn_egg", new SpawnEggItem(type, background, spots, new Item.Properties()));
@@ -44,7 +45,8 @@ public final class WildlifeContent {
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(entries -> {
             for (Item item : List.of(ReduxItems.BASS, ReduxItems.COOKED_BASS, ReduxItems.CATFISH,
                     ReduxItems.COOKED_CATFISH, ReduxItems.LIZARD_TAIL, ReduxItems.COOKED_LIZARD_TAIL,
-                    ReduxItems.COOKED_EGG)) entries.accept(item);
+                    ReduxItems.COOKED_EGG))
+                entries.accept(item);
         });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(entries -> {
             entries.accept(ReduxBlocks.ALLIGATOR_EGG);

@@ -10,6 +10,7 @@ import net.minecraft.world.entity.monster.PatrollingMonster;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.PatrolSpawner;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
@@ -17,56 +18,56 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(PatrolSpawner.class)
-public final class PatrolSpawnerMixin
-{
-	boolean friendsandfoes$isBiomeSpecificIllagerSpawned = false;
+public final class PatrolSpawnerMixin {
+    @Unique
+    boolean friendsandfoes$isBiomeSpecificIllagerSpawned = false;
 
-	@ModifyVariable(
-		method = "spawnPatrolMember",
-		ordinal = 0,
-		at = @At(
-			value = "LOAD"
-		)
-	)
-	private PatrollingMonster friendsandfoes$modifyPatrolEntity(
-		PatrollingMonster patrolEntity,
-		ServerLevel world,
-		BlockPos pos,
-		RandomSource random,
-		boolean captain
-	) {
-		Holder<Biome> biomeEntry = world.getBiome(pos);
+    @ModifyVariable(
+            method = "spawnPatrolMember",
+            ordinal = 0,
+            at = @At(
+                    value = "LOAD"
+            )
+    )
+    private PatrollingMonster friendsandfoes$modifyPatrolEntity(
+            PatrollingMonster patrolEntity,
+            ServerLevel world,
+            BlockPos pos,
+            RandomSource random,
+            boolean captain
+    ) {
+        Holder<Biome> biomeEntry = world.getBiome(pos);
 
-		if (!this.friendsandfoes$isBiomeSpecificIllagerSpawned) {
-			if (biomeEntry.is(FriendsAndFoesTags.HAS_ILLUSIONER)) {
-				patrolEntity = FriendsAndFoesEntityTypes.ILLUSIONER.get().create(world);
-			} else if (biomeEntry.is(FriendsAndFoesTags.HAS_ICEOLOGER)) {
-				patrolEntity = FriendsAndFoesEntityTypes.ICEOLOGER.get().create(world);
-			}
-		}
+        if (!this.friendsandfoes$isBiomeSpecificIllagerSpawned) {
+            if (biomeEntry.is(FriendsAndFoesTags.HAS_ILLUSIONER)) {
+                patrolEntity = FriendsAndFoesEntityTypes.ILLUSIONER.get().create(world);
+            } else if (biomeEntry.is(FriendsAndFoesTags.HAS_ICEOLOGER)) {
+                patrolEntity = FriendsAndFoesEntityTypes.ICEOLOGER.get().create(world);
+            }
+        }
 
-		return patrolEntity;
-	}
+        return patrolEntity;
+    }
 
-	@Inject(
-		method = "tick",
-		at = @At("RETURN")
-	)
-	private void friendsandfoes$resetBiomeSpecificIllagerSpawnFlag(
-		ServerLevel world,
-		boolean spawnMonsters,
+    @Inject(
+            method = "tick",
+            at = @At("RETURN")
+    )
+    private void friendsandfoes$resetBiomeSpecificIllagerSpawnFlag(
+            ServerLevel world,
+            boolean spawnMonsters,
 
-		boolean spawnAnimals,
+            boolean spawnAnimals,
 
-		CallbackInfoReturnable<Integer> ci
+            CallbackInfoReturnable<Integer> ci
 
-	) {
+    ) {
 
-		var spawnerPatrolMembersCount = ci.getReturnValue();
+        var spawnerPatrolMembersCount = ci.getReturnValue();
 
-		if (spawnerPatrolMembersCount > 0) {
-			this.friendsandfoes$isBiomeSpecificIllagerSpawned = false;
-		}
+        if (spawnerPatrolMembersCount > 0) {
+            this.friendsandfoes$isBiomeSpecificIllagerSpawned = false;
+        }
 
-	}
+    }
 }

@@ -12,7 +12,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ServerLevelAccessor;
 
 public final class ZombieNautilusSpawning {
-    private ZombieNautilusSpawning() {}
+    private ZombieNautilusSpawning() {
+    }
 
     public static void trySpawnMount(Drowned drowned, ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason) {
         if ((reason != MobSpawnType.NATURAL && reason != MobSpawnType.STRUCTURE)

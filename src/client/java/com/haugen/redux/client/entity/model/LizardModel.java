@@ -5,8 +5,8 @@ import com.haugen.redux.entity.Lizard;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
-import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.animation.AnimationState;
+import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.model.data.EntityModelData;
 
@@ -20,13 +20,11 @@ public class LizardModel extends GeoModel<Lizard> {
     };
 
     @Override
-    @SuppressWarnings("removal")
     public ResourceLocation getModelResource(Lizard lizard) {
         return ResourceLocation.fromNamespaceAndPath(MinecraftRedux.MOD_ID, "geo/entity/lizard.geo.json");
     }
 
     @Override
-    @SuppressWarnings("removal")
     public ResourceLocation getTextureResource(@NotNull Lizard lizard) {
         return TEXTURE_LOCATIONS[Math.min(lizard.getVariant(), TEXTURE_LOCATIONS.length - 1)];
     }
@@ -45,6 +43,7 @@ public class LizardModel extends GeoModel<Lizard> {
         EntityModelData extraDataOfType = animationState.getData(DataTickets.ENTITY_MODEL_DATA);
 
         this.getBone("neck").ifPresent(head -> {
+            assert extraDataOfType != null;
             head.setRotX(head.getRotX() + extraDataOfType.headPitch() * Mth.DEG_TO_RAD);
             head.setRotY(head.getRotY() + extraDataOfType.netHeadYaw() * Mth.DEG_TO_RAD);
             head.resetStateChanges();

@@ -1,6 +1,6 @@
 {
-	"replace": false,
-	"values": [
-		"#minecraft-redux:copper_buttons"
-	]
+  "replace": false,
+  "values": [
+    "#minecraft-redux:copper_buttons"
+  ]
 }

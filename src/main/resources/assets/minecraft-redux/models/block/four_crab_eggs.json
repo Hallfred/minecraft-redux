@@ -1,6 +1,6 @@
 {
-	"parent": "minecraft-redux:block/template_four_crab_eggs",
-	"textures": {
-		"all": "minecraft-redux:block/crab_egg"
-	}
+  "parent": "minecraft-redux:block/template_four_crab_eggs",
+  "textures": {
+    "all": "minecraft-redux:block/crab_egg"
+  }
 }

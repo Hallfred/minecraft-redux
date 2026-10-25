@@ -12,8 +12,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ReloadableServerResources.class)
 public abstract class RemovedRecipeInputsMixin {
-    @Shadow public abstract RecipeManager getRecipeManager();
-    @Shadow public abstract ReloadableServerRegistries.Holder fullRegistries();
+    @Shadow
+    public abstract RecipeManager getRecipeManager();
+
+    @Shadow
+    public abstract ReloadableServerRegistries.Holder fullRegistries();
 
     @Inject(method = "updateRegistryTags()V", at = @At("TAIL"))
     private void redux$filterRecipesAfterTagsAreBound(CallbackInfo callback) {
@@ -21,7 +24,7 @@ public abstract class RemovedRecipeInputsMixin {
         // permanently caches empty matches before tags have been bound on initial load.
         var manager = getRecipeManager();
         var registries = fullRegistries().get();
-        var retained = manager.getRecipes().stream().filter(holder -> !ReduxContentRemovalPolicy.INSTANCE
+        var retained = manager.getRecipes().stream().filter(holder -> ReduxContentRemovalPolicy.INSTANCE
                 .removesRecipe(holder.id(), holder.value(), registries)).toList();
         manager.replaceRecipes(retained);
     }

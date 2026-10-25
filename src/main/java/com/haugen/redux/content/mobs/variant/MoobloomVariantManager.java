@@ -1,14 +1,12 @@
 package com.haugen.redux.content.mobs.variant;
 
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonElement;
 import com.haugen.redux.content.mobs.FriendsAndFoes;
 import com.haugen.redux.registry.FriendsAndFoesBlocks;
 import com.haugen.redux.registry.tag.FriendsAndFoesTags;
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.*;
-
+import com.mojang.serialization.JsonOps;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -17,124 +15,118 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ServerLevelAccessor;
+import org.jetbrains.annotations.Nullable;
 
-import com.mojang.serialization.JsonOps;
-import com.google.gson.JsonElement;
+import java.util.*;
 
-public final class MoobloomVariantManager extends SimpleJsonResourceReloadListener
+public final class MoobloomVariantManager extends SimpleJsonResourceReloadListener {
+    public static final MoobloomVariantManager MOOBLOOM_VARIANT_MANAGER = new MoobloomVariantManager();
+    private static final Gson GSON = (new GsonBuilder()).setPrettyPrinting().setLenient().disableHtmlEscaping().excludeFieldsWithoutExposeAnnotation().create();
+    private static final MoobloomVariant DEFAULT_MOOBLOOM_VARIANT = new MoobloomVariant("buttercup", FriendsAndFoesBlocks.BUTTERCUP.get(), FriendsAndFoesTags.HAS_MOOBLOOMS);
+    private List<MoobloomVariant> moobloomVariants = new ArrayList<>() {
+        {
+            add(DEFAULT_MOOBLOOM_VARIANT);
+        }
+    };
 
-{
-	private static final Gson GSON = (new GsonBuilder()).setPrettyPrinting().setLenient().disableHtmlEscaping().excludeFieldsWithoutExposeAnnotation().create();
-	private static final MoobloomVariant DEFAULT_MOOBLOOM_VARIANT = new MoobloomVariant("buttercup", FriendsAndFoesBlocks.BUTTERCUP.get(), FriendsAndFoesTags.HAS_MOOBLOOMS);
-	public static final MoobloomVariantManager MOOBLOOM_VARIANT_MANAGER = new MoobloomVariantManager();
+    private MoobloomVariantManager() {
 
-	private List<MoobloomVariant> moobloomVariants = new ArrayList<>()
-	{
-		{
-			add(DEFAULT_MOOBLOOM_VARIANT);
-		}
-	};
+        super(GSON, "moobloom_variants");
 
-	private MoobloomVariantManager() {
+    }
 
-		super(GSON, "moobloom_variants");
+    @Override
 
-	}
+    protected void apply(Map<ResourceLocation, JsonElement> moobloomVariantsJson, ResourceManager resourceManager, ProfilerFiller profiler) {
 
-	@Override
+        Map<ResourceLocation, MoobloomVariant> moobloomVariants = new HashMap<>();
 
-	protected void apply(Map<ResourceLocation, JsonElement> moobloomVariantsJson, ResourceManager resourceManager, ProfilerFiller profiler)
+        for (Map.Entry<ResourceLocation, JsonElement> entry : moobloomVariantsJson.entrySet()) {
+            ResourceLocation resourceLocation = entry.getKey();
+            JsonElement moobloomVariantJson = entry.getValue();
 
-	{
+            MoobloomVariant moobloomVariant = MoobloomVariant.CODEC.parse(JsonOps.INSTANCE, moobloomVariantJson).getOrThrow();
 
-		Map<ResourceLocation, MoobloomVariant> moobloomVariants = new HashMap<>();
+            moobloomVariants.put(resourceLocation, moobloomVariant);
+        }
 
-		for (Map.Entry<ResourceLocation, JsonElement> entry : moobloomVariantsJson.entrySet()) {
-			ResourceLocation resourceLocation = entry.getKey();
-			JsonElement moobloomVariantJson = entry.getValue();
+        apply(moobloomVariants);
+    }
 
-			MoobloomVariant moobloomVariant = MoobloomVariant.CODEC.parse(JsonOps.INSTANCE, moobloomVariantJson).getOrThrow();
+    public void apply(Map<ResourceLocation, MoobloomVariant> moobloomVariants) {
+        this.moobloomVariants.clear();
+        this.moobloomVariants.add(DEFAULT_MOOBLOOM_VARIANT);
 
-			moobloomVariants.put(resourceLocation, moobloomVariant);
-		}
+        for (final var entry : moobloomVariants.entrySet()) {
+            var moobloomVariant = entry.getValue();
+            this.moobloomVariants.add(new MoobloomVariant(moobloomVariant.getName(), moobloomVariant.getFlower(), moobloomVariant.getBiomes()));
+        }
 
-		apply(moobloomVariants);
-	}
+        FriendsAndFoes.getLogger().info("Loaded {} moobloom variants", this.moobloomVariants.size());
+    }
 
-	public void apply(Map<ResourceLocation, MoobloomVariant> moobloomVariants) {
-		this.moobloomVariants.clear();
-		this.moobloomVariants.add(DEFAULT_MOOBLOOM_VARIANT);
+    public List<MoobloomVariant> getMoobloomVariants() {
+        return this.moobloomVariants;
+    }
 
-		for (final var entry : moobloomVariants.entrySet()) {
-			var moobloomVariant = entry.getValue();
-			this.moobloomVariants.add(new MoobloomVariant(moobloomVariant.getName(), moobloomVariant.getFlower(), moobloomVariant.getBiomes()));
-		}
+    public void setMoobloomVariants(List<MoobloomVariant> moobloomVariants) {
+        this.moobloomVariants = moobloomVariants;
+    }
 
-		FriendsAndFoes.getLogger().info("Loaded {} moobloom variants", this.moobloomVariants.size());
-	}
+    public MoobloomVariant getDefaultMoobloomVariant() {
+        return DEFAULT_MOOBLOOM_VARIANT;
+    }
 
-	public void setMoobloomVariants(List<MoobloomVariant> moobloomVariants) {
-		this.moobloomVariants = moobloomVariants;
-	}
+    public MoobloomVariant getRandomMoobloomVariant(RandomSource random) {
+        Object[] values = this.getMoobloomVariants().toArray();
+        int min = 0;
+        int max = values.length - 1;
+        return (MoobloomVariant) values[random.nextInt((max - min) + 1) + min];
+    }
 
-	public List<MoobloomVariant> getMoobloomVariants() {
-		return this.moobloomVariants;
-	}
+    @Nullable
+    public MoobloomVariant getMoobloomVariantByName(String name) {
+        for (MoobloomVariant moobloomVariant : this.getMoobloomVariants()) {
+            if (Objects.equals(moobloomVariant.getName(), name)) {
+                return moobloomVariant;
+            }
+        }
 
-	public MoobloomVariant getDefaultMoobloomVariant() {
-		return DEFAULT_MOOBLOOM_VARIANT;
-	}
+        return null;
+    }
 
-	public MoobloomVariant getRandomMoobloomVariant(RandomSource random) {
-		Object[] values = this.getMoobloomVariants().toArray();
-		int min = 0;
-		int max = values.length - 1;
-		return (MoobloomVariant) values[random.nextInt((max - min) + 1) + min];
-	}
+    @Nullable
+    public MoobloomVariant getRandomBiomeSpecificMoobloomVariant(
+            ServerLevelAccessor serverWorldAccess,
+            BlockPos blockPos
+    ) {
+        List<MoobloomVariant> possibleMoobloomVariants = new ArrayList<>();
 
-	@Nullable
-	public MoobloomVariant getMoobloomVariantByName(String name) {
-		for (MoobloomVariant moobloomVariant : this.getMoobloomVariants()) {
-			if (Objects.equals(moobloomVariant.getName(), name)) {
-				return moobloomVariant;
-			}
-		}
+        var biome = serverWorldAccess.getBiome(blockPos);
 
-		return null;
-	}
+        for (MoobloomVariant moobloomVariant : this.getMoobloomVariants()) {
+            if (!biome.is(moobloomVariant.getBiomes())) {
+                continue;
+            }
 
-	@Nullable
-	public MoobloomVariant getRandomBiomeSpecificMoobloomVariant(
-		ServerLevelAccessor serverWorldAccess,
-		BlockPos blockPos
-	) {
-		List<MoobloomVariant> possibleMoobloomVariants = new ArrayList<>();
+            possibleMoobloomVariants.add(moobloomVariant);
+        }
 
-		var biome = serverWorldAccess.getBiome(blockPos);
+        if (possibleMoobloomVariants.isEmpty()) {
+            return null;
+        }
 
-		for (MoobloomVariant moobloomVariant : this.getMoobloomVariants()) {
-			if (!biome.is(moobloomVariant.getBiomes())) {
-				continue;
-			}
+        return possibleMoobloomVariants.get(serverWorldAccess.getRandom().nextInt(possibleMoobloomVariants.size()));
+    }
 
-			possibleMoobloomVariants.add(moobloomVariant);
-		}
+    @Nullable
+    public MoobloomVariant getByFlowerItem(Item flowerItem) {
+        for (MoobloomVariant moobloomVariant : this.getMoobloomVariants()) {
+            if (moobloomVariant.getFlowerAsItem() == flowerItem) {
+                return moobloomVariant;
+            }
+        }
 
-		if (possibleMoobloomVariants.isEmpty()) {
-			return null;
-		}
-
-		return possibleMoobloomVariants.get(serverWorldAccess.getRandom().nextInt(possibleMoobloomVariants.size()));
-	}
-
-	@Nullable
-	public MoobloomVariant getByFlowerItem(Item flowerItem) {
-		for (MoobloomVariant moobloomVariant : this.getMoobloomVariants()) {
-			if (moobloomVariant.getFlowerAsItem() == flowerItem) {
-				return moobloomVariant;
-			}
-		}
-
-		return null;
-	}
+        return null;
+    }
 }

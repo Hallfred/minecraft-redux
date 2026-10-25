@@ -1,21 +1,23 @@
 package com.haugen.redux.client.entity.base;
 
 import com.haugen.redux.entity.base.BaseCreeper;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.MultiBufferSource;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
-import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
+import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 
-/** Selects the model and texture from the synchronized creeper state. */
+/**
+ * Selects the model and texture from the synchronized creeper state.
+ */
 public class BaseCreeperRenderer<T extends BaseCreeper> extends GeoEntityRenderer<T> {
     public BaseCreeperRenderer(EntityRendererProvider.Context context) {
-        super(context, new GeoModel<T>() {
+        super(context, new GeoModel<>() {
             @Override
             public ResourceLocation getModelResource(T creeper) {
                 return creeper.type.model().apply(creeper);
@@ -32,7 +34,7 @@ public class BaseCreeperRenderer<T extends BaseCreeper> extends GeoEntityRendere
             }
         });
         this.shadowRadius = 0.5F;
-        addRenderLayer(new GeoRenderLayer<T>(this) {
+        addRenderLayer(new GeoRenderLayer<>(this) {
             @Override
             public void render(PoseStack poseStack, T creeper, BakedGeoModel model, RenderType renderType,
                                MultiBufferSource buffers, VertexConsumer buffer, float partialTick,
@@ -43,7 +45,7 @@ public class BaseCreeperRenderer<T extends BaseCreeper> extends GeoEntityRendere
                         buffers.getBuffer(glow), partialTick, 0xF000F0, overlay, 0xFFFFFFFF);
             }
         });
-        addRenderLayer(new GeoRenderLayer<T>(this) {
+        addRenderLayer(new GeoRenderLayer<>(this) {
             @Override
             public void render(PoseStack poseStack, T creeper, BakedGeoModel model, RenderType renderType,
                                MultiBufferSource buffers, VertexConsumer buffer, float partialTick,

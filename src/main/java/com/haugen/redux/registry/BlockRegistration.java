@@ -7,9 +7,12 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
-/** Register a block with or without its item, without creative-tab side effects. */
+/**
+ * Register a block with or without its item, without creative-tab side effects.
+ */
 public final class BlockRegistration {
-    private BlockRegistration() {}
+    private BlockRegistration() {
+    }
 
     public static <T extends Block> T withItem(String path, T block) {
         return withItem(path, block, new Item.Properties());

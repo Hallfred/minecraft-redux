@@ -1,7 +1,7 @@
 package com.haugen.redux.entity.ai.goal.creeper;
 
-import net.minecraft.world.entity.ai.goal.SwellGoal;
 import com.haugen.redux.entity.base.BaseCreeper;
+import net.minecraft.world.entity.ai.goal.SwellGoal;
 
 public class CreeperSwellGoal extends SwellGoal {
 

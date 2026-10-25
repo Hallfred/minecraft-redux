@@ -19,6 +19,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class LayEggGoal<T extends Animal & EggLayingAnimal> extends MoveToBlockGoal {
     private final @NotNull T animal;
+
     public LayEggGoal(@NotNull T animal, double speedModifier) {
         super(animal, speedModifier, 16);
         this.animal = animal;
@@ -50,8 +51,7 @@ public class LayEggGoal<T extends Animal & EggLayingAnimal> extends MoveToBlockG
         if (!this.animal.isInWater() && this.isReachedTarget()) {
             if (this.animal.getLayEggCounter() < 1) {
                 this.animal.setLayingEgg(true);
-            }
-            else if (this.animal.getLayEggCounter() > this.adjustedTickDelay(60)) {
+            } else if (this.animal.getLayEggCounter() > this.adjustedTickDelay(60)) {
                 Level level = this.animal.level();
                 level.playSound(null, pos, SoundEvents.TURTLE_LAY_EGG,
                         SoundSource.BLOCKS, 0.3f,
@@ -64,12 +64,10 @@ public class LayEggGoal<T extends Animal & EggLayingAnimal> extends MoveToBlockG
                     eggState = this.animal.getEggBlock().defaultBlockState()
                             .setValue(TurtleEggBlock.EGGS, eggCount)
                             .setValue(TortoiseEggBlock.VARIANT, tortoise.getVariant());
-                }
-                else if (this.animal instanceof AlligatorEntity) {
+                } else if (this.animal instanceof AlligatorEntity) {
                     eggState = this.animal.getEggBlock().defaultBlockState()
                             .setValue(AlligatorEggBlock.EGGS, eggCount);
-                }
-                else {
+                } else {
                     eggState = this.animal.getEggBlock().defaultBlockState();
                 }
 

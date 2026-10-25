@@ -15,7 +15,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Minecraft.class)
 public class SpearInputMixin {
-    @Shadow public LocalPlayer player;
+    @Shadow
+    public LocalPlayer player;
 
     @Inject(method = "startAttack", at = @At("HEAD"), cancellable = true)
     private void redux$jab(CallbackInfoReturnable<Boolean> cir) {

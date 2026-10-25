@@ -6,14 +6,13 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
 @Mixin(Bee.class)
-public interface BeeEntityAccessor
-{
-	@Invoker("setHasNectar")
-	void invokeSetHasNectar(boolean hasNectar);
+public interface BeeEntityAccessor {
+    @Invoker("setHasNectar")
+    void invokeSetHasNectar(boolean hasNectar);
 
-	@Accessor("remainingCooldownBeforeLocatingNewFlower")
-	int getTicksUntilCanPollinate();
+    @Accessor("remainingCooldownBeforeLocatingNewFlower")
+    int getTicksUntilCanPollinate();
 
-	@Accessor("remainingCooldownBeforeLocatingNewFlower")
-	void setTicksUntilCanPollinate(int ticksUntilCanPollinate);
+    @Accessor("remainingCooldownBeforeLocatingNewFlower")
+    void setTicksUntilCanPollinate(int ticksUntilCanPollinate);
 }

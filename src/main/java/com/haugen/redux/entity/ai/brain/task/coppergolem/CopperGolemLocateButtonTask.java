@@ -1,14 +1,9 @@
-
 package com.haugen.redux.entity.ai.brain.task.coppergolem;
 
 import com.haugen.redux.entity.CopperGolemEntity;
 import com.haugen.redux.entity.ai.brain.CopperGolemBrain;
 import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
 import com.haugen.redux.registry.tag.FriendsAndFoesTags;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.resources.ResourceKey;
@@ -18,61 +13,63 @@ import net.minecraft.world.entity.ai.behavior.Behavior;
 import net.minecraft.world.entity.ai.memory.MemoryStatus;
 import net.minecraft.world.level.Level;
 
-public final class CopperGolemLocateButtonTask extends Behavior<CopperGolemEntity>
-{
-	public CopperGolemLocateButtonTask() {
-		super(Map.of(
-			FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_PRESS_BUTTON_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT,
-			FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_BUTTON_POS.get(), MemoryStatus.VALUE_ABSENT,
-			FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_IS_OXIDIZED.get(), MemoryStatus.VALUE_ABSENT
-		));
-	}
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Predicate;
 
-	@Override
-	protected void start(ServerLevel world, CopperGolemEntity copperGolem, long time) {
-		BlockPos buttonBlockPos = this.findNearestRandomButton(copperGolem);
+public final class CopperGolemLocateButtonTask extends Behavior<CopperGolemEntity> {
+    public CopperGolemLocateButtonTask() {
+        super(Map.of(
+                FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_PRESS_BUTTON_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT,
+                FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_BUTTON_POS.get(), MemoryStatus.VALUE_ABSENT,
+                FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_IS_OXIDIZED.get(), MemoryStatus.VALUE_ABSENT
+        ));
+    }
 
-		if (buttonBlockPos == null) {
-			CopperGolemBrain.setPressButtonCooldown(copperGolem, TimeUtil.rangeOfSeconds(10, 10));
-			return;
-		}
+    @Override
+    protected void start(ServerLevel world, CopperGolemEntity copperGolem, long time) {
+        BlockPos buttonBlockPos = this.findNearestRandomButton(copperGolem);
 
-		ResourceKey<Level> registryKey = copperGolem.level().dimension();
-		copperGolem.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_BUTTON_POS.get(), GlobalPos.of(registryKey, buttonBlockPos));
-	}
+        if (buttonBlockPos == null) {
+            CopperGolemBrain.setPressButtonCooldown(copperGolem, TimeUtil.rangeOfSeconds(10, 10));
+            return;
+        }
 
-	private BlockPos findNearestRandomButton(CopperGolemEntity copperGolem) {
-		int horizontalRange = 16;
-		int verticalRange = 8;
+        ResourceKey<Level> registryKey = copperGolem.level().dimension();
+        copperGolem.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_BUTTON_POS.get(), GlobalPos.of(registryKey, buttonBlockPos));
+    }
 
-		List<BlockPos> buttons = this.findAllButtonsInRange(copperGolem.blockPosition(), horizontalRange, verticalRange, (blockPos) -> {
-			return copperGolem.level().getBlockState(blockPos).is(FriendsAndFoesTags.COPPER_BUTTONS);
-		});
+    private BlockPos findNearestRandomButton(CopperGolemEntity copperGolem) {
+        int horizontalRange = 16;
+        int verticalRange = 8;
 
-		if (buttons.isEmpty()) {
-			return null;
-		}
+        List<BlockPos> buttons = this.findAllButtonsInRange(copperGolem.blockPosition(), horizontalRange, verticalRange, (blockPos) -> copperGolem.level().getBlockState(blockPos).is(FriendsAndFoesTags.COPPER_BUTTONS));
 
-		return buttons.get(copperGolem.getRandom().nextInt(buttons.size()));
-	}
+        if (buttons.isEmpty()) {
+            return null;
+        }
 
-	private List<BlockPos> findAllButtonsInRange(
-		BlockPos copperGolemPos,
-		int horizontalRange,
-		int verticalRange,
-		Predicate<BlockPos> condition
-	) {
-		List<BlockPos> buttons = new ArrayList<>();
-		for (BlockPos blockPos : BlockPos.withinManhattan(copperGolemPos, horizontalRange, verticalRange, horizontalRange)) {
-			BlockPos possibleButtonBlockPos = blockPos.mutable();
+        return buttons.get(copperGolem.getRandom().nextInt(buttons.size()));
+    }
 
-			if (!condition.test(possibleButtonBlockPos)) {
-				continue;
-			}
+    private List<BlockPos> findAllButtonsInRange(
+            BlockPos copperGolemPos,
+            int horizontalRange,
+            int verticalRange,
+            Predicate<BlockPos> condition
+    ) {
+        List<BlockPos> buttons = new ArrayList<>();
+        for (BlockPos blockPos : BlockPos.withinManhattan(copperGolemPos, horizontalRange, verticalRange, horizontalRange)) {
+            BlockPos possibleButtonBlockPos = blockPos.mutable();
 
-			buttons.add(possibleButtonBlockPos);
-		}
+            if (!condition.test(possibleButtonBlockPos)) {
+                continue;
+            }
 
-		return buttons;
-	}
+            buttons.add(possibleButtonBlockPos);
+        }
+
+        return buttons;
+    }
 }

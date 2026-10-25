@@ -3,11 +3,14 @@ package com.haugen.redux.content.stone;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Expansion catalog. New declarations use add(StoneSet.register("limestone", "Limestone")). */
+/**
+ * Expansion catalog. New declarations use add(StoneSet.register("limestone", "Limestone")).
+ */
 public final class StoneContent {
     private static final List<StoneSet> SETS = new ArrayList<>();
 
-    private StoneContent() {}
+    private StoneContent() {
+    }
 
     private static StoneSet add(StoneSet set) {
         SETS.add(set);

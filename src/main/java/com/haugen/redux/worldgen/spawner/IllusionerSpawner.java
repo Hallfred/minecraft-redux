@@ -1,9 +1,9 @@
 package com.haugen.redux.worldgen.spawner;
 
+import com.haugen.redux.compat.version.VersionedEntitySpawnReason;
 import com.haugen.redux.content.mobs.FriendsAndFoes;
 import com.haugen.redux.registry.FriendsAndFoesEntityTypes;
 import com.haugen.redux.registry.tag.FriendsAndFoesTags;
-import com.haugen.redux.compat.version.VersionedEntitySpawnReason;
 import net.minecraft.core.BlockPos.MutableBlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -14,98 +14,95 @@ import net.minecraft.world.level.NaturalSpawner;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 
-public final class IllusionerSpawner implements CustomSpawner
-{
-	private int cooldown;
+public final class IllusionerSpawner implements CustomSpawner {
+    private int cooldown;
 
-	public IllusionerSpawner() {
-	}
+    public IllusionerSpawner() {
+    }
 
-	@Override
+    @Override
 
-	public int tick(ServerLevel world, boolean spawnMonsters, boolean spawnAnimals)
+    public int tick(ServerLevel world, boolean spawnMonsters, boolean spawnAnimals) {
+        if (
+                !spawnMonsters
+                        || !FriendsAndFoes.getConfig().enableIllusioner
+                        || !FriendsAndFoes.getConfig().enableIllusionerSpawn
+        ) {
+            return 0;
+        }
 
-	{
-		if (
-			!spawnMonsters
-			|| !FriendsAndFoes.getConfig().enableIllusioner
-			|| !FriendsAndFoes.getConfig().enableIllusionerSpawn
-		) {
-			return 0;
-		}
+        RandomSource random = world.getRandom();
+        --this.cooldown;
 
-		RandomSource random = world.getRandom();
-		--this.cooldown;
+        if (this.cooldown > 0) {
+            return 0;
+        }
 
-		if (this.cooldown > 0) {
-			return 0;
-		}
+        this.cooldown += 12000 + random.nextInt(1000);
 
-		this.cooldown += 12000 + random.nextInt(1000);
+        long l = world.getDayTime() / 24000L;
 
-		long l = world.getDayTime() / 24000L;
+        if (
+                l < 5L
 
-		if (
-			l < 5L
+                        || world.isNight()
 
-			|| world.isNight()
+                        || random.nextIntBetweenInclusive(0, 1) != 0
+        ) {
+            return 0;
+        }
 
-			|| random.nextIntBetweenInclusive(0, 1) != 0
-		) {
-			return 0;
-		}
+        int playerCount = world.players().size();
+        if (playerCount == 0) {
+            return 0;
+        }
 
-		int playerCount = world.players().size();
-		if (playerCount == 0) {
-			return 0;
-		}
+        Player playerEntity = world.players().get(random.nextInt(playerCount));
 
-		Player playerEntity = world.players().get(random.nextInt(playerCount));
+        if (
+                playerEntity.isSpectator()
+                        || world.isCloseToVillage(playerEntity.blockPosition(), 2)
+        ) {
+            return 0;
+        }
 
-		if (
-			playerEntity.isSpectator()
-			|| world.isCloseToVillage(playerEntity.blockPosition(), 2)
-		) {
-			return 0;
-		}
+        int j = (24 + random.nextInt(24)) * (random.nextBoolean() ? -1 : 1);
+        int k = (24 + random.nextInt(24)) * (random.nextBoolean() ? -1 : 1);
+        MutableBlockPos mutable = playerEntity.blockPosition().mutable().move(j, 0, k);
 
-		int j = (24 + random.nextInt(24)) * (random.nextBoolean() ? -1:1);
-		int k = (24 + random.nextInt(24)) * (random.nextBoolean() ? -1:1);
-		MutableBlockPos mutable = playerEntity.blockPosition().mutable().move(j, 0, k);
+        var minX = mutable.getX() - 10;
+        var minZ = mutable.getZ() - 10;
+        var maxX = mutable.getX() + 10;
+        var maxZ = mutable.getZ() + 10;
+        if (!world.hasChunksAt(minX, minZ, maxX, maxZ)) {
+            return 0;
+        }
 
-		var minX = mutable.getX() - 10;
-		var minZ = mutable.getZ() - 10;
-		var maxX = mutable.getX() + 10;
-		var maxZ = mutable.getZ() + 10;
-		if (!world.hasChunksAt(minX, minZ, maxX, maxZ)) {
-			return 0;
-		}
+        if (!world.getBiome(mutable).is(FriendsAndFoesTags.HAS_ILLUSIONER)) {
+            return 0;
+        }
 
-		if (!world.getBiome(mutable).is(FriendsAndFoesTags.HAS_ILLUSIONER)) {
-			return 0;
-		}
+        mutable.setY(world.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, mutable).getY());
+        BlockState blockState = world.getBlockState(mutable);
 
-		mutable.setY(world.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, mutable).getY());
-		BlockState blockState = world.getBlockState(mutable);
+        if (
+                !NaturalSpawner.isValidEmptySpawnBlock(world, mutable, blockState, blockState.getFluidState(), FriendsAndFoesEntityTypes.ILLUSIONER.get())
+                        || !PatrollingMonster.checkPatrollingMonsterSpawnRules(FriendsAndFoesEntityTypes.ILLUSIONER.get(), world, VersionedEntitySpawnReason.PATROL, mutable, random)
+        ) {
+            return 0;
+        }
 
-		if (
-			!NaturalSpawner.isValidEmptySpawnBlock(world, mutable, blockState, blockState.getFluidState(), FriendsAndFoesEntityTypes.ILLUSIONER.get())
-			|| !PatrollingMonster.checkPatrollingMonsterSpawnRules(FriendsAndFoesEntityTypes.ILLUSIONER.get(), world, VersionedEntitySpawnReason.PATROL, mutable, random)
-		) {
-			return 0;
-		}
+        var illusioner = FriendsAndFoesEntityTypes.ILLUSIONER.get().create(world);
 
-		var illusioner = FriendsAndFoesEntityTypes.ILLUSIONER.get().create(world);
+        if (illusioner == null) {
+            return 0;
+        }
 
-		if (illusioner == null) {
-			return 0;
-		}
-
-		illusioner.setPatrolLeader(false);
-		illusioner.findPatrolTarget();
-		illusioner.setPos(mutable.getX(), mutable.getY(), mutable.getZ());
-		illusioner.finalizeSpawn(world, world.getCurrentDifficultyAt(mutable), VersionedEntitySpawnReason.PATROL, null);
-		world.addFreshEntityWithPassengers(illusioner);
-		return 1;
-	}
+        illusioner.setPatrolLeader(false);
+        illusioner.findPatrolTarget();
+        illusioner.setPos(mutable.getX(), mutable.getY(), mutable.getZ());
+        illusioner.finalizeSpawn(world, world.getCurrentDifficultyAt(mutable), VersionedEntitySpawnReason.PATROL, null);
+        world.addFreshEntityWithPassengers(illusioner);
+        return 1;
+    }
 }

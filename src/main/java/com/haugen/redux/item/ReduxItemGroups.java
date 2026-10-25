@@ -6,9 +6,12 @@ import com.haugen.redux.registry.ReduxBlocks;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.world.item.CreativeModeTabs;
 
-/** Creative entries for shared material families; feature-specific tabs stay with their feature. */
+/**
+ * Creative entries for shared material families; feature-specific tabs stay with their feature.
+ */
 public final class ReduxItemGroups {
-    private ReduxItemGroups() {}
+    private ReduxItemGroups() {
+    }
 
     public static void register() {
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS)

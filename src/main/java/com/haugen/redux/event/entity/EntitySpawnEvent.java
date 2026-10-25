@@ -1,11 +1,9 @@
 package com.haugen.redux.event.entity;
 
 import com.haugen.redux.event.base.CancellableEventHandler;
-
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.level.LevelAccessor;
-
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.level.LevelAccessor;
 
 /**
  * Event related is code based on The Bumblezone/Resourceful Lib mods with permissions from the authors
@@ -16,8 +14,6 @@ import net.minecraft.world.entity.MobSpawnType;
  * <a href="https://github.com/Team-Resourceful/ResourcefulLib">https://github.com/Team-Resourceful/ResourcefulLib</a>
  */
 
-public record EntitySpawnEvent(Mob entity, LevelAccessor worldAccess, boolean isBaby, MobSpawnType spawnReason)
-
-{
-	public static final CancellableEventHandler<EntitySpawnEvent> EVENT = new CancellableEventHandler<>();
+public record EntitySpawnEvent(Mob entity, LevelAccessor worldAccess, boolean isBaby, MobSpawnType spawnReason) {
+    public static final CancellableEventHandler<EntitySpawnEvent> EVENT = new CancellableEventHandler<>();
 }

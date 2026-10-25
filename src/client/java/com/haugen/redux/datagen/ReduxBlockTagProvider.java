@@ -1,9 +1,9 @@
 package com.haugen.redux.datagen;
 
-import com.haugen.redux.registry.ReduxBlocks;
-import com.haugen.redux.content.wood.WoodContent;
 import com.haugen.redux.content.stone.StoneContent;
+import com.haugen.redux.content.wood.WoodContent;
 import com.haugen.redux.registry.FriendsAndFoesBlocks;
+import com.haugen.redux.registry.ReduxBlocks;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.minecraft.core.HolderLookup;

@@ -12,12 +12,11 @@ import java.util.function.Consumer;
  * @author ThatGravyBoat
  * <a href="https://github.com/Team-Resourceful/ResourcefulLib">https://github.com/Team-Resourceful/ResourcefulLib</a>
  */
-public record SetupEvent(Consumer<Runnable> enqueue)
-{
+public record SetupEvent(Consumer<Runnable> enqueue) {
 
-	public static final EventHandler<SetupEvent> EVENT = new EventHandler<>();
+    public static final EventHandler<SetupEvent> EVENT = new EventHandler<>();
 
-	public void enqueueWork(Runnable runnable) {
-		enqueue.accept(runnable);
-	}
+    public void enqueueWork(Runnable runnable) {
+        enqueue.accept(runnable);
+    }
 }

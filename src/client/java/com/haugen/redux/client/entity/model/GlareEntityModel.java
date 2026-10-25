@@ -4,167 +4,157 @@ import com.haugen.redux.client.entity.animation.animator.ModelPartAnimator;
 import com.haugen.redux.client.entity.model.animation.ModelPartModelAnimator;
 import com.haugen.redux.entity.GlareEntity;
 import com.haugen.redux.util.animation.AnimationMath;
+import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec2;
 
-import net.minecraft.client.model.HierarchicalModel;
+public final class GlareEntityModel<T extends GlareEntity> extends HierarchicalModel<T> {
 
-public final class GlareEntityModel<T extends GlareEntity> extends HierarchicalModel<T>
+    private static final String MODEL_PART_BODY = "body";
+    private static final String MODEL_PART_HEAD = "head";
+    private static final String MODEL_PART_EYES = "eyes";
+    private static final String MODEL_TOP_AZALEA = "topAzalea";
+    private static final String MODEL_BOTTOM_AZALEA = "bottomAzalea";
+    private static final String MODEL_SECOND_LAYER = "secondLayer";
+    private static final String MODEL_THIRD_LAYER = "thirdLayer";
+    private static final String MODEL_FOURTH_LAYER = "fourthLayer";
 
-{
+    private final ModelPart root;
+    private final ModelPart body;
+    private final ModelPart head;
+    private final ModelPart eyes;
 
-	private static final String MODEL_PART_BODY = "body";
-	private static final String MODEL_PART_HEAD = "head";
-	private static final String MODEL_PART_EYES = "eyes";
-	private static final String MODEL_TOP_AZALEA = "topAzalea";
-	private static final String MODEL_BOTTOM_AZALEA = "bottomAzalea";
-	private static final String MODEL_SECOND_LAYER = "secondLayer";
-	private static final String MODEL_THIRD_LAYER = "thirdLayer";
-	private static final String MODEL_FOURTH_LAYER = "fourthLayer";
+    private final ModelPart[] layers;
 
-	private final ModelPart root;
-	private final ModelPart body;
-	private final ModelPart head;
-	private final ModelPart eyes;
-	private final ModelPart topAzalea;
-	private final ModelPart bottomAzalea;
-	private final ModelPart secondLayer;
-	private final ModelPart thirdLayer;
-	private final ModelPart fourthLayer;
+    public GlareEntityModel(ModelPart root) {
 
-	private final ModelPart[] layers;
+        this.root = root;
+        this.body = this.root.getChild(MODEL_PART_BODY);
+        this.head = this.body.getChild(MODEL_PART_HEAD);
+        this.eyes = this.head.getChild(MODEL_PART_EYES);
+        ModelPart topAzalea = this.head.getChild(MODEL_TOP_AZALEA);
+        ModelPart bottomAzalea = this.head.getChild(MODEL_BOTTOM_AZALEA);
+        ModelPart secondLayer = bottomAzalea.getChild(MODEL_SECOND_LAYER);
+        ModelPart thirdLayer = secondLayer.getChild(MODEL_THIRD_LAYER);
+        ModelPart fourthLayer = thirdLayer.getChild(MODEL_FOURTH_LAYER);
 
-	public GlareEntityModel(ModelPart root) {
+        this.layers = new ModelPart[]{
+                secondLayer,
+                thirdLayer,
+                fourthLayer,
+        };
+    }
 
-		this.root = root;
-		this.body = this.root.getChild(MODEL_PART_BODY);
-		this.head = this.body.getChild(MODEL_PART_HEAD);
-		this.eyes = this.head.getChild(MODEL_PART_EYES);
-		this.topAzalea = this.head.getChild(MODEL_TOP_AZALEA);
-		this.bottomAzalea = this.head.getChild(MODEL_BOTTOM_AZALEA);
-		this.secondLayer = this.bottomAzalea.getChild(MODEL_SECOND_LAYER);
-		this.thirdLayer = this.secondLayer.getChild(MODEL_THIRD_LAYER);
-		this.fourthLayer = this.thirdLayer.getChild(MODEL_FOURTH_LAYER);
+    public static LayerDefinition getTexturedModelData() {
+        MeshDefinition modelData = new MeshDefinition();
+        PartDefinition root = modelData.getRoot();
 
-		this.layers = new ModelPart[]{
-			this.secondLayer,
-			this.thirdLayer,
-			this.fourthLayer,
-		};
-	}
+        root.addOrReplaceChild(MODEL_PART_BODY, CubeListBuilder.create(), PartPose.offset(0.0F, 1.0F, 0.0F));
+        PartDefinition body = root.getChild(MODEL_PART_BODY);
 
-	public static LayerDefinition getTexturedModelData() {
-		MeshDefinition modelData = new MeshDefinition();
-		PartDefinition root = modelData.getRoot();
+        body.addOrReplaceChild(MODEL_PART_HEAD, CubeListBuilder.create().texOffs(0, 0).addBox(-6.0F, 0.0F, -3.0F, 12.0F, 9.0F, 9.0F, new CubeDeformation(-0.02F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+        PartDefinition head = body.getChild(MODEL_PART_HEAD);
 
-		root.addOrReplaceChild(MODEL_PART_BODY, CubeListBuilder.create(), PartPose.offset(0.0F, 1.0F, 0.0F));
-		PartDefinition body = root.getChild(MODEL_PART_BODY);
+        head.addOrReplaceChild(MODEL_PART_EYES, CubeListBuilder.create().texOffs(33, 0).addBox(2.0F, -1.0F, -0.3F, 2.0F, 2.0F, 1.0F, new CubeDeformation(-0.2F)).texOffs(33, 0).addBox(-4.0F, -1.0F, -0.3F, 2.0F, 2.0F, 1.0F, new CubeDeformation(-0.2F)), PartPose.offset(0.0F, 5.0F, -3.0F));
+        head.addOrReplaceChild(MODEL_TOP_AZALEA, CubeListBuilder.create().texOffs(0, 18).addBox(-7.0F, 0.0F, -7.0F, 14.0F, 8.0F, 14.0F, new CubeDeformation(0.01F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+        head.addOrReplaceChild(MODEL_BOTTOM_AZALEA, CubeListBuilder.create().texOffs(18, 101).mirror().addBox(-7.0F, 0.75F, -7.0F, 14.0F, 0.0F, 14.0F, new CubeDeformation(-0.01F)).mirror(false).texOffs(0, 40).addBox(-7.0F, -4.0F, -7.0F, 14.0F, 10.0F, 14.0F, new CubeDeformation(0.01F)), PartPose.offset(0.0F, 8.0F, 0.0F));
 
-		body.addOrReplaceChild(MODEL_PART_HEAD, CubeListBuilder.create().texOffs(0, 0).addBox(-6.0F, 0.0F, -3.0F, 12.0F, 9.0F, 9.0F, new CubeDeformation(-0.02F)), PartPose.offset(0.0F, 0.0F, 0.0F));
-		PartDefinition head = body.getChild(MODEL_PART_HEAD);
+        PartDefinition bottomAzalea = head.getChild(MODEL_BOTTOM_AZALEA);
+        bottomAzalea.addOrReplaceChild(MODEL_SECOND_LAYER, CubeListBuilder.create().texOffs(0, 64).addBox(-6.0F, 0.0F, -6.0F, 12.0F, 7.0F, 12.0F, new CubeDeformation(0.01F)), PartPose.offset(0.0F, 1.0F, 0.0F));
 
-		head.addOrReplaceChild(MODEL_PART_EYES, CubeListBuilder.create().texOffs(33, 0).addBox(2.0F, -1.0F, -0.3F, 2.0F, 2.0F, 1.0F, new CubeDeformation(-0.2F)).texOffs(33, 0).addBox(-4.0F, -1.0F, -0.3F, 2.0F, 2.0F, 1.0F, new CubeDeformation(-0.2F)), PartPose.offset(0.0F, 5.0F, -3.0F));
-		head.addOrReplaceChild(MODEL_TOP_AZALEA, CubeListBuilder.create().texOffs(0, 18).addBox(-7.0F, 0.0F, -7.0F, 14.0F, 8.0F, 14.0F, new CubeDeformation(0.01F)), PartPose.offset(0.0F, 0.0F, 0.0F));
-		head.addOrReplaceChild(MODEL_BOTTOM_AZALEA, CubeListBuilder.create().texOffs(18, 101).mirror().addBox(-7.0F, 0.75F, -7.0F, 14.0F, 0.0F, 14.0F, new CubeDeformation(-0.01F)).mirror(false).texOffs(0, 40).addBox(-7.0F, -4.0F, -7.0F, 14.0F, 10.0F, 14.0F, new CubeDeformation(0.01F)), PartPose.offset(0.0F, 8.0F, 0.0F));
+        PartDefinition secondLayer = bottomAzalea.getChild(MODEL_SECOND_LAYER);
+        secondLayer.addOrReplaceChild(MODEL_THIRD_LAYER, CubeListBuilder.create().texOffs(0, 83).addBox(-5.0F, 0.0F, -5.0F, 10.0F, 7.0F, 10.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 2.0F, 0.0F));
 
-		PartDefinition bottomAzalea = head.getChild(MODEL_BOTTOM_AZALEA);
-		bottomAzalea.addOrReplaceChild(MODEL_SECOND_LAYER, CubeListBuilder.create().texOffs(0, 64).addBox(-6.0F, 0.0F, -6.0F, 12.0F, 7.0F, 12.0F, new CubeDeformation(0.01F)), PartPose.offset(0.0F, 1.0F, 0.0F));
+        PartDefinition thirdLayer = secondLayer.getChild(MODEL_THIRD_LAYER);
+        thirdLayer.addOrReplaceChild(MODEL_FOURTH_LAYER, CubeListBuilder.create().texOffs(0, 100).addBox(-4.0F, 0.0F, -4.0F, 8.0F, 7.0F, 8.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 2.0F, 0.0F));
 
-		PartDefinition secondLayer = bottomAzalea.getChild(MODEL_SECOND_LAYER);
-		secondLayer.addOrReplaceChild(MODEL_THIRD_LAYER, CubeListBuilder.create().texOffs(0, 83).addBox(-5.0F, 0.0F, -5.0F, 10.0F, 7.0F, 10.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 2.0F, 0.0F));
+        return LayerDefinition.create(modelData, 64, 128);
+    }
 
-		PartDefinition thirdLayer = secondLayer.getChild(MODEL_THIRD_LAYER);
-		thirdLayer.addOrReplaceChild(MODEL_FOURTH_LAYER, CubeListBuilder.create().texOffs(0, 100).addBox(-4.0F, 0.0F, -4.0F, 8.0F, 7.0F, 8.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 2.0F, 0.0F));
+    @Override
+    public ModelPart root() {
+        return this.root;
+    }
 
-		return LayerDefinition.create(modelData, 64, 128);
-	}
+    @Override
 
-	@Override
-	public ModelPart root() {
-		return this.root;
-	}
+    public void setupAnim(T glare, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
 
-	@Override
+        this.root().getAllParts().forEach(ModelPart::resetPose);
 
-	public void setupAnim(T glare, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch)
+        this.animateEyes(glare);
+        this.animateFloating(glare, animationProgress);
 
-	{
+        float movementForce = Mth.sin(limbAngle * 0.1F) * limbDistance * 0.75F;
+        float absMovementForce = Math.abs(movementForce);
 
-		this.root().getAllParts().forEach(ModelPart::resetPose);
+        if (absMovementForce >= 0.001F) {
+            this.head.xRot = AnimationMath.toRadians(40 * absMovementForce);
+            this.head.zRot = AnimationMath.toRadians(15 * movementForce);
 
-		this.animateEyes(glare);
-		this.animateFloating(glare, animationProgress);
+            for (ModelPart layer : this.layers) {
+                layer.xRot = AnimationMath.toRadians(30 * absMovementForce);
+                layer.zRot = AnimationMath.toRadians(15 * movementForce);
+            }
+        } else {
+            this.head.xRot = AnimationMath.toRadians(0.5F * AnimationMath.sin(animationProgress * 0.125F));
+            this.head.zRot = AnimationMath.toRadians(0.5F * AnimationMath.cos(animationProgress * 0.125F));
 
-		float movementForce = Mth.sin(limbAngle * 0.1F) * limbDistance * 0.75F;
-		float absMovementForce = Math.abs(movementForce);
+            for (ModelPart layer : this.layers) {
+                layer.xRot = AnimationMath.toRadians(0.75F * AnimationMath.sin(animationProgress * 0.1F));
+                layer.zRot = AnimationMath.toRadians(0.75F * AnimationMath.cos(animationProgress * 0.1F));
+            }
+        }
+    }
 
-		if (absMovementForce >= 0.001F) {
-			this.head.xRot = AnimationMath.toRadians(40 * absMovementForce);
-			this.head.zRot = AnimationMath.toRadians(15 * movementForce);
+    private void animateFloating(
+            GlareEntity glare,
+            float animationProgress
+    ) {
+        float verticalFloatingSpeed = glare.isGrumpy() ? 0.3F : 0.1F;
+        float horizontalFloatingSpeed = glare.isGrumpy() ? 0.15F : 0.05F;
 
-			for (ModelPart layer : this.layers) {
-				layer.xRot = AnimationMath.toRadians(30 * absMovementForce);
-				layer.zRot = AnimationMath.toRadians(15 * movementForce);
-			}
-		} else {
-			this.head.xRot = AnimationMath.toRadians(0.5F * AnimationMath.sin(animationProgress * 0.125F));
-			this.head.zRot = AnimationMath.toRadians(0.5F * AnimationMath.cos(animationProgress * 0.125F));
+        float verticalFloatingOffset;
+        float horizontalFloatingOffset;
 
-			for (ModelPart layer : this.layers) {
-				layer.xRot = AnimationMath.toRadians(0.75F * AnimationMath.sin(animationProgress * 0.1F));
-				layer.zRot = AnimationMath.toRadians(0.75F * AnimationMath.cos(animationProgress * 0.1F));
-			}
-		}
-	}
+        if (glare.isOrderedToSit()) {
+            verticalFloatingOffset = 0.5F;
+            horizontalFloatingOffset = 0.5F;
+        } else {
+            verticalFloatingOffset = 1.5F;
+            horizontalFloatingOffset = 1.0F;
+        }
 
-	private void animateFloating(
-		GlareEntity glare,
-		float animationProgress
-	) {
-		float verticalFloatingSpeed = glare.isGrumpy() ? 0.3F:0.1F;
-		float horizontalFloatingSpeed = glare.isGrumpy() ? 0.15F:0.05F;
+        float targetPivotY = glare.isOrderedToSit() ? 3.0F : 0.11F;
+        ModelPartModelAnimator.animateModelPartYPositionBasedOnTicks(glare.getAnimationContextTracker(), this.body, glare.tickCount, targetPivotY, 10);
 
-		float verticalFloatingOffset;
-		float horizontalFloatingOffset;
+        if (glare.isGrumpy()) {
+            ModelPartAnimator.setXPosition(this.root, AnimationMath.sin(animationProgress, 0.5F));
+            ModelPartAnimator.setYPosition(this.root, AnimationMath.absSin(animationProgress, 0.1F));
+            ModelPartAnimator.setYRotation(this.root, AnimationMath.sin(animationProgress, 0.05F));
+        }
 
-		if (glare.isOrderedToSit()) {
-			verticalFloatingOffset = 0.5F;
-			horizontalFloatingOffset = 0.5F;
-		} else {
-			verticalFloatingOffset = 1.5F;
-			horizontalFloatingOffset = 1.0F;
-		}
+        float verticalFloatingProgress = AnimationMath.sin(animationProgress * verticalFloatingSpeed) * verticalFloatingOffset;
+        float horizontalFloatingProgress = AnimationMath.cos(animationProgress * horizontalFloatingSpeed) * horizontalFloatingOffset;
 
-		float targetPivotY = glare.isOrderedToSit() ? 3.0F : 0.11F;
-		ModelPartModelAnimator.animateModelPartYPositionBasedOnTicks(glare.getAnimationContextTracker(), this.body, glare.tickCount, targetPivotY, 10);
+        this.head.y = verticalFloatingProgress;
+        this.head.x = horizontalFloatingProgress;
+    }
 
-		if (glare.isGrumpy()) {
-			ModelPartAnimator.setXPosition(this.root, AnimationMath.sin(animationProgress, 0.5F));
-			ModelPartAnimator.setYPosition(this.root, AnimationMath.absSin(animationProgress, 0.1F));
-			ModelPartAnimator.setYRotation(this.root, AnimationMath.sin(animationProgress, 0.05F));
-		}
+    private void animateEyes(GlareEntity glare) {
+        Vec2 targetEyesPositionOffset = glare.getTargetEyesPositionOffset();
 
-		float verticalFloatingProgress = AnimationMath.sin(animationProgress * verticalFloatingSpeed) * verticalFloatingOffset;
-		float horizontalFloatingProgress = AnimationMath.cos(animationProgress * horizontalFloatingSpeed) * horizontalFloatingOffset;
-
-		this.head.y = verticalFloatingProgress;
-		this.head.x = horizontalFloatingProgress;
-	}
-
-	private void animateEyes(GlareEntity glare) {
-		Vec2 targetEyesPositionOffset = glare.getTargetEyesPositionOffset();
-
-		ModelPartModelAnimator.animateModelPartPositionBasedOnTicks(
-			glare.getAnimationContextTracker(),
-			this.eyes,
-			glare.tickCount,
-			this.eyes.x + targetEyesPositionOffset.x,
-			this.eyes.y + targetEyesPositionOffset.y,
-			this.eyes.z,
-			GlareEntity.MIN_EYE_ANIMATION_TICK_AMOUNT
-		);
-	}
+        ModelPartModelAnimator.animateModelPartPositionBasedOnTicks(
+                glare.getAnimationContextTracker(),
+                this.eyes,
+                glare.tickCount,
+                this.eyes.x + targetEyesPositionOffset.x,
+                this.eyes.y + targetEyesPositionOffset.y,
+                this.eyes.z,
+                GlareEntity.MIN_EYE_ANIMATION_TICK_AMOUNT
+        );
+    }
 }

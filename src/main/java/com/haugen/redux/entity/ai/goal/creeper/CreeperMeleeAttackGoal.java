@@ -1,9 +1,9 @@
 package com.haugen.redux.entity.ai.goal.creeper;
 
+import com.haugen.redux.entity.base.BaseCreeper;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import org.jetbrains.annotations.NotNull;
-import com.haugen.redux.entity.base.BaseCreeper;
 
 public class CreeperMeleeAttackGoal extends MeleeAttackGoal {
 

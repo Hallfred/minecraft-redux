@@ -13,30 +13,27 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @SuppressWarnings({"rawtypes", "unchecked"})
 @Mixin(Rabbit.class)
-public abstract class RabbitEntityMixin extends Animal
-{
-	protected RabbitEntityMixin(EntityType<? extends Animal> entityType, Level world) {
-		super(entityType, world);
-	}
+public abstract class RabbitEntityMixin extends Animal {
+    protected RabbitEntityMixin(EntityType<? extends Animal> entityType, Level world) {
+        super(entityType, world);
+    }
 
-	@Inject(
-		at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/world/entity/ai/goal/GoalSelector;addGoal(ILnet/minecraft/world/entity/ai/goal/Goal;)V",
-			ordinal = 6,
-			shift = At.Shift.AFTER),
-		method = "registerGoals"
-	)
-	private void friendsandfoes_addFleeGoal(CallbackInfo ci) {
-		this.goalSelector.addGoal(4, new AvoidEntityGoal(
-			(Rabbit) (Object) this,
-			MaulerEntity.class,
-			10.0F,
-			2.2,
-			2.2,
-			(entity) -> {
-				return !((MaulerEntity) entity).isBurrowedDown();
-			}
-		));
-	}
+    @Inject(
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/world/entity/ai/goal/GoalSelector;addGoal(ILnet/minecraft/world/entity/ai/goal/Goal;)V",
+                    ordinal = 6,
+                    shift = At.Shift.AFTER),
+            method = "registerGoals"
+    )
+    private void friendsandfoes_addFleeGoal(CallbackInfo ci) {
+        this.goalSelector.addGoal(4, new AvoidEntityGoal(
+                (Rabbit) (Object) this,
+                MaulerEntity.class,
+                10.0F,
+                2.2,
+                2.2,
+                (entity) -> !((MaulerEntity) entity).isBurrowedDown()
+        ));
+    }
 }

@@ -2,31 +2,40 @@
 package com.haugen.redux.content.spear;
 
 import com.haugen.redux.item.SpearItem;
-
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
-import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.ClipContext;
-import net.minecraft.world.phys.*;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+
 import java.util.*;
 
 public final class SpearCombat {
     private static final Map<LivingEntity, Map<UUID, Integer>> CONTACTS = new WeakHashMap<>();
-    private SpearCombat() {}
 
-    public static void clearContacts(LivingEntity user) { CONTACTS.remove(user); }
+    private SpearCombat() {
+    }
+
+    public static void clearContacts(LivingEntity user) {
+        CONTACTS.remove(user);
+    }
 
     public static boolean jab(Player player) {
         ItemStack stack = player.getMainHandItem();
         if (!(player.level() instanceof ServerLevel) || !player.isAlive() || player.isSpectator() || player.isUsingItem()
-                || !(stack.getItem() instanceof SpearItem spear) || player.getAttackStrengthScale(0.5F) < 0.99F) return false;
+                || !(stack.getItem() instanceof SpearItem spear) || player.getAttackStrengthScale(0.5F) < 0.99F)
+            return false;
         float damage = (float) player.getAttributeValue(Attributes.ATTACK_DAMAGE);
         boolean hit = false;
         for (Entity target : targets(player)) {
@@ -37,14 +46,16 @@ public final class SpearCombat {
         player.resetAttackStrengthTicker();
         player.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
         player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SpearContent.sound(spear, "attack"), player.getSoundSource(), 1, 1);
-        if (hit) player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SpearContent.sound(spear, "hit"), player.getSoundSource(), 1, 1);
+        if (hit)
+            player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SpearContent.sound(spear, "hit"), player.getSoundSource(), 1, 1);
         player.awardStat(Stats.ITEM_USED.get(spear));
         return true;
     }
 
     public static boolean applyLunge(Player player, ItemStack stack) {
         if (!(player.level() instanceof ServerLevel) || !(stack.getItem() instanceof SpearItem) || player.isPassenger()
-                || player.isFallFlying() || player.getAbilities().flying || (!player.isCreative() && player.getFoodData().getFoodLevel() < 7)) return false;
+                || player.isFallFlying() || player.getAbilities().flying || (!player.isCreative() && player.getFoodData().getFoodLevel() < 7))
+            return false;
         var enchantment = player.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolder(SpearContent.LUNGE);
         int level = enchantment.map(holder -> EnchantmentHelper.getItemEnchantmentLevel(holder, stack)).orElse(0);
         if (level <= 0) return false;
@@ -53,7 +64,8 @@ public final class SpearCombat {
         player.addDeltaMovement(new Vec3(look.x, 0, look.z).scale(0.458 * level));
         player.hasImpulse = true;
         player.hurtMarked = true;
-        if (player instanceof ServerPlayer serverPlayer) serverPlayer.connection.send(new ClientboundSetEntityMotionPacket(player));
+        if (player instanceof ServerPlayer serverPlayer)
+            serverPlayer.connection.send(new ClientboundSetEntityMotionPacket(player));
         if (!player.isCreative()) player.causeFoodExhaustion(4.0F * level);
         stack.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
         player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SpearContent.lungeSound(level), player.getSoundSource(), 1, 1);
@@ -83,7 +95,8 @@ public final class SpearCombat {
             hit |= strike(user, stack, hand, target, amount, damage, knockback, dismount);
             if (stack.isEmpty()) break;
         }
-        if (hit) user.level().playSound(null, user.getX(), user.getY(), user.getZ(), SpearContent.sound(spear, "hit"), user.getSoundSource(), 1, 1);
+        if (hit)
+            user.level().playSound(null, user.getX(), user.getY(), user.getZ(), SpearContent.sound(spear, "hit"), user.getSoundSource(), 1, 1);
     }
 
     private static Vec3 motion(Entity entity) {
@@ -111,7 +124,8 @@ public final class SpearCombat {
             if (hit.isEmpty()) continue;
             Vec3 surface = target.getBoundingBox().getCenter();
             var obstruction = attacker.level().clip(new ClipContext(hit.get(), surface, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, attacker));
-            if (obstruction.getType() == HitResult.Type.MISS || target.getBoundingBox().contains(obstruction.getLocation())) result.add(target);
+            if (obstruction.getType() == HitResult.Type.MISS || target.getBoundingBox().contains(obstruction.getLocation()))
+                result.add(target);
         }
         result.sort(Comparator.comparingDouble(entity -> entity.distanceToSqr(attacker)));
         return result;
@@ -119,10 +133,11 @@ public final class SpearCombat {
 
     private static boolean canHit(LivingEntity attacker, Entity target) {
         if (!target.isAlive() || target.isInvulnerable() || !target.canBeHitByProjectile()
-                || attacker.isPassengerOfSameVehicle(target) || !attacker.level().getWorldBorder().isWithinBounds(target.blockPosition())) return false;
+                || attacker.isPassengerOfSameVehicle(target) || !attacker.level().getWorldBorder().isWithinBounds(target.blockPosition()))
+            return false;
         if (attacker instanceof Player player && target instanceof Player victim) {
             if (victim.isSpectator() || !player.canHarmPlayer(victim)) return false;
-            if (player.level() instanceof ServerLevel level && !level.getServer().isPvpAllowed()) return false;
+            return !(player.level() instanceof ServerLevel level) || level.getServer().isPvpAllowed();
         }
         return true;
     }
@@ -140,7 +155,10 @@ public final class SpearCombat {
             living.knockback(0.4, -look.x, -look.z);
             moved = true;
         }
-        if (dismount && target.isPassenger()) { target.stopRiding(); moved = true; }
+        if (dismount && target.isPassenger()) {
+            target.stopRiding();
+            moved = true;
+        }
         if (hurt) {
             EnchantmentHelper.doPostAttackEffectsWithItemSource(level, target, source, stack);
             if (target instanceof LivingEntity living) attacker.setLastHurtMob(living);

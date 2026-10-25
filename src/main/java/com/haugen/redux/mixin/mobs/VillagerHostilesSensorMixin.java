@@ -1,7 +1,7 @@
 package com.haugen.redux.mixin.mobs;
 
-import com.haugen.redux.registry.FriendsAndFoesEntityTypes;
 import com.google.common.collect.ImmutableMap;
+import com.haugen.redux.registry.FriendsAndFoesEntityTypes;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.world.entity.EntityType;
@@ -11,44 +11,43 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
 @Mixin(VillagerHostilesSensor.class)
-public final class VillagerHostilesSensorMixin
-{
-	@Unique
-	private static final ImmutableMap<EntityType<?>, Float> FRIENDSANDFOES_SQUARED_DISTANCES_FOR_DANGER = ImmutableMap.<EntityType<?>, Float>builder().put(FriendsAndFoesEntityTypes.ILLUSIONER.get(), 12.0F).put(FriendsAndFoesEntityTypes.ICEOLOGER.get(), 12.0F).build();
+public final class VillagerHostilesSensorMixin {
+    @Unique
+    private static final ImmutableMap<EntityType<?>, Float> FRIENDSANDFOES_SQUARED_DISTANCES_FOR_DANGER = ImmutableMap.<EntityType<?>, Float>builder().put(FriendsAndFoesEntityTypes.ILLUSIONER.get(), 12.0F).put(FriendsAndFoesEntityTypes.ICEOLOGER.get(), 12.0F).build();
 
-	@WrapMethod(
-		method = "isClose"
-	)
-	private boolean friendsandfoes$isCloseEnoughForDanger(
-		LivingEntity attacker,
-		LivingEntity target,
-		Operation<Boolean> original
-	) {
-		var entityType = target.getType();
+    @WrapMethod(
+            method = "isClose"
+    )
+    private boolean friendsandfoes$isCloseEnoughForDanger(
+            LivingEntity attacker,
+            LivingEntity target,
+            Operation<Boolean> original
+    ) {
+        var entityType = target.getType();
 
-		if (FRIENDSANDFOES_SQUARED_DISTANCES_FOR_DANGER.containsKey(entityType)) {
-			var distance = FRIENDSANDFOES_SQUARED_DISTANCES_FOR_DANGER.get(entityType);
+        if (FRIENDSANDFOES_SQUARED_DISTANCES_FOR_DANGER.containsKey(entityType)) {
+            var distance = FRIENDSANDFOES_SQUARED_DISTANCES_FOR_DANGER.get(entityType);
 
-			if(distance == null) {
-				return false;
-			}
+            if (distance == null) {
+                return false;
+            }
 
-			return target.distanceToSqr(attacker) <= (double) (distance * distance);
-		}
+            return target.distanceToSqr(attacker) <= (double) (distance * distance);
+        }
 
-		return original.call(attacker, target);
-	}
+        return original.call(attacker, target);
+    }
 
-	@WrapMethod(
-		method = "isHostile"
-	)
-	private boolean friendsandfoes$isHostile(
-		LivingEntity entity, Operation<Boolean> original
-	) {
-		if(original.call(entity)) {
-			return true;
-		}
+    @WrapMethod(
+            method = "isHostile"
+    )
+    private boolean friendsandfoes$isHostile(
+            LivingEntity entity, Operation<Boolean> original
+    ) {
+        if (original.call(entity)) {
+            return true;
+        }
 
-		return FRIENDSANDFOES_SQUARED_DISTANCES_FOR_DANGER.containsKey(entity.getType());
-	}
+        return FRIENDSANDFOES_SQUARED_DISTANCES_FOR_DANGER.containsKey(entity.getType());
+    }
 }

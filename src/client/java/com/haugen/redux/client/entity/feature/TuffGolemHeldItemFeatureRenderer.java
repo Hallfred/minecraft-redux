@@ -1,8 +1,11 @@
 package com.haugen.redux.client.entity.feature;
 
+import com.haugen.redux.entity.TuffGolemEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.ItemInHandRenderer;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.util.Mth;
@@ -10,58 +13,49 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
-import net.minecraft.client.renderer.MultiBufferSource;
+public final class TuffGolemHeldItemFeatureRenderer<T extends TuffGolemEntity, M extends EntityModel<T>> extends RenderLayer<T, M> {
+    private final ItemInHandRenderer heldItemRenderer;
 
-import com.haugen.redux.entity.TuffGolemEntity;
-import net.minecraft.client.model.EntityModel;
+    public TuffGolemHeldItemFeatureRenderer(
+            RenderLayerParent<T, M> context,
+            ItemInHandRenderer heldItemRenderer
+    ) {
+        super(context);
+        this.heldItemRenderer = heldItemRenderer;
+    }
 
-public final class TuffGolemHeldItemFeatureRenderer<T extends TuffGolemEntity, M extends EntityModel<T>> extends RenderLayer<T, M>
+    public void render(PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, TuffGolemEntity tuffGolem, float limbAngle, float limbDistance, float tickDelta, float animationProgress, float headYaw, float headPitch) {
 
-{
-	private final ItemInHandRenderer heldItemRenderer;
+        if (
+                tuffGolem.isDeadOrDying()
+                        || !tuffGolem.isHoldingItem()
+        ) {
+            return;
+        }
+        ItemStack itemStack = tuffGolem.getItemBySlot(EquipmentSlot.MAINHAND);
 
-	public TuffGolemHeldItemFeatureRenderer(
-		RenderLayerParent<T, M> context,
-		ItemInHandRenderer heldItemRenderer
-	) {
-		super(context);
-		this.heldItemRenderer = heldItemRenderer;
-	}
+        float yItemOffset = 0.4F;
+        float levitationOffset = Mth.sin(((float) tuffGolem.tickCount + tickDelta) / 10.0F + 3.1415927F) * 0.05F + 0.05F;
+        float yOffset = levitationOffset + (1.0F - yItemOffset * 0.7F);
+        float rotationAngle = (float) Math.toDegrees((animationProgress * 0.05F) % (2.0F * (float) Math.PI));
+        poseStack.pushPose();
+        poseStack.translate(0.0, yOffset, -0.575);
+        poseStack.mulPose(Axis.XP.rotationDegrees(180.0F));
+        poseStack.mulPose(Axis.YP.rotationDegrees(rotationAngle));
 
-	public void render(PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, TuffGolemEntity tuffGolem, float limbAngle, float limbDistance, float tickDelta, float animationProgress, float headYaw, float headPitch)
+        this.heldItemRenderer.renderItem(
+                tuffGolem,
+                itemStack,
+                ItemDisplayContext.GROUND,
 
-	{
+                false,
 
-		if (
-			tuffGolem.isDeadOrDying()
-			|| !tuffGolem.isHoldingItem()
-		) {
-			return;
-		}
-		ItemStack itemStack = tuffGolem.getItemBySlot(EquipmentSlot.MAINHAND);
+                poseStack,
 
-		float yItemOffset = 0.4F;
-		float levitationOffset = Mth.sin(((float) tuffGolem.tickCount + tickDelta) / 10.0F + 3.1415927F) * 0.05F + 0.05F;
-		float yOffset = levitationOffset + (1.0F - yItemOffset * 0.7F);
-		float rotationAngle = (float) Math.toDegrees((animationProgress * 0.05F) % (2.0F * (float) Math.PI));
-		poseStack.pushPose();
-		poseStack.translate(0.0, yOffset, -0.575);
-		poseStack.mulPose(Axis.XP.rotationDegrees(180.0F));
-		poseStack.mulPose(Axis.YP.rotationDegrees(rotationAngle));
+                bufferSource,
 
-		this.heldItemRenderer.renderItem(
-			tuffGolem,
-			itemStack,
-			ItemDisplayContext.GROUND,
-
-			false,
-
-			poseStack,
-
-			bufferSource,
-
-			packedLight
-		);
-		poseStack.popPose();
-	}
+                packedLight
+        );
+        poseStack.popPose();
+    }
 }

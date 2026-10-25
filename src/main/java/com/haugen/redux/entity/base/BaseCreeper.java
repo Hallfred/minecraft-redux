@@ -1,5 +1,9 @@
 package com.haugen.redux.entity.base;
 
+import com.haugen.redux.constants.CreeperAnimationConstants;
+import com.haugen.redux.entity.ai.goal.creeper.CreeperAvoidEntitiesGoal;
+import com.haugen.redux.entity.ai.goal.creeper.CreeperMeleeAttackGoal;
+import com.haugen.redux.entity.ai.goal.creeper.CreeperSwellGoal;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
@@ -18,6 +22,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
@@ -28,6 +33,7 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
@@ -42,12 +48,6 @@ import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animation.*;
 import software.bernie.geckolib.animation.AnimationState;
 import software.bernie.geckolib.util.GeckoLibUtil;
-import com.haugen.redux.entity.ai.goal.creeper.CreeperAvoidEntitiesGoal;
-import com.haugen.redux.entity.ai.goal.creeper.CreeperMeleeAttackGoal;
-import com.haugen.redux.entity.ai.goal.creeper.CreeperSwellGoal;
-import com.haugen.redux.constants.CreeperAnimationConstants;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 
 import java.util.Collection;
 import java.util.stream.Stream;
@@ -56,13 +56,11 @@ public class BaseCreeper extends Creeper implements GeoEntity, Shearable {
 
     private static final EntityDataAccessor<Boolean> DATA_IS_ATTACKING = SynchedEntityData.defineId(BaseCreeper.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> DATA_IS_SHEARED = SynchedEntityData.defineId(BaseCreeper.class, EntityDataSerializers.BOOLEAN);
-
+    public final CreeperType type;
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-
     private int oldSwell;
     private int swell;
     private int maxSwell = 30;
-    public final CreeperType type;
 
     public BaseCreeper(EntityType<? extends Creeper> entityType, Level level, CreeperType type) {
         super(entityType, level);
@@ -97,8 +95,7 @@ public class BaseCreeper extends Creeper implements GeoEntity, Shearable {
     }
 
     protected void registerAttackGoals() {
-        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true, entity ->
-                EntitySelector.NO_CREATIVE_OR_SPECTATOR.test(entity)
+        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true, EntitySelector.NO_CREATIVE_OR_SPECTATOR::test
         ));
         this.goalSelector.addGoal(4, new CreeperMeleeAttackGoal(this, 1.0, false));
     }
@@ -139,7 +136,7 @@ public class BaseCreeper extends Creeper implements GeoEntity, Shearable {
     public void addAdditionalSaveData(@NotNull CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putBoolean("Sheared", isSheared());
-        tag.putShort("Fuse", (short)this.maxSwell);
+        tag.putShort("Fuse", (short) this.maxSwell);
     }
 
     @Override
@@ -155,7 +152,7 @@ public class BaseCreeper extends Creeper implements GeoEntity, Shearable {
     //region Swelling
     public boolean causeFallDamage(float f, float g, @NotNull DamageSource source) {
         boolean bl = super.causeFallDamage(f, g, source);
-        this.swell += (int)(f * 1.5F);
+        this.swell += (int) (f * 1.5F);
         if (this.swell > this.maxSwell - 5) {
             this.swell = this.maxSwell - 5;
         }
@@ -248,7 +245,7 @@ public class BaseCreeper extends Creeper implements GeoEntity, Shearable {
 
     @Override
     public float getSwelling(float f) {
-        return Mth.lerp(f, (float)this.oldSwell, (float)this.swell) / (this.maxSwell - 2f);
+        return Mth.lerp(f, (float) this.oldSwell, (float) this.swell) / (this.maxSwell - 2f);
     }
 
     public boolean canSwell() {

@@ -20,7 +20,6 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Natural placement rules for the Redux alligator.
- *
  * Spawns only on dirt-like, sandy, or muddy dry shores near exposed water.
  * v0.5.1 increases weights and counts water-covered vegetation and lily pads.
  * The biome weights are relative weights among the CREATURE spawn entries;
@@ -31,7 +30,8 @@ public final class AlligatorSpawning {
     public static final int RIVER_WEIGHT = 8;
     public static final int WATER_SEARCH_RADIUS = 5;
 
-    private AlligatorSpawning() { }
+    private AlligatorSpawning() {
+    }
 
     public static void registerBiomeSpawns() {
         // Only the temperate river, not the frozen river.
@@ -47,12 +47,14 @@ public final class AlligatorSpawning {
         );
     }
 
-    /** Spawn predicate used only by natural/chunk-generation spawning. */
+    /**
+     * Spawn predicate used only by natural/chunk-generation spawning.
+     */
     public static boolean canSpawnOnBank(EntityType<AlligatorEntity> type,
-                                          ServerLevelAccessor level,
-                                          MobSpawnType reason,
-                                          BlockPos feet,
-                                          RandomSource random) {
+                                         ServerLevelAccessor level,
+                                         MobSpawnType reason,
+                                         BlockPos feet,
+                                         RandomSource random) {
         if (!Mob.checkMobSpawnRules(type, level, reason, feet, random)) {
             return false;
         }
@@ -102,7 +104,7 @@ public final class AlligatorSpawning {
                     // disqualify otherwise accessible water beside a bank.
                     boolean exposedAbove = level.getFluidState(above).isEmpty()
                             && (level.getBlockState(above).getCollisionShape(level, above).isEmpty()
-                                || level.getBlockState(above).is(Blocks.LILY_PAD));
+                            || level.getBlockState(above).is(Blocks.LILY_PAD));
                     if (exposedAbove) {
                         return true;
                     }

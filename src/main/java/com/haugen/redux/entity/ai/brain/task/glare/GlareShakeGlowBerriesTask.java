@@ -1,12 +1,10 @@
 package com.haugen.redux.entity.ai.brain.task.glare;
 
+import com.haugen.redux.compat.version.VersionedGameRulesProvider;
 import com.haugen.redux.content.mobs.FriendsAndFoes;
 import com.haugen.redux.entity.GlareEntity;
 import com.haugen.redux.entity.ai.brain.GlareBrain;
 import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
-import java.util.Map;
-
-import com.haugen.redux.compat.version.VersionedGameRulesProvider;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -15,97 +13,98 @@ import net.minecraft.world.entity.ai.memory.MemoryStatus;
 import net.minecraft.world.level.block.CaveVines;
 import net.minecraft.world.level.block.state.BlockState;
 
-public final class GlareShakeGlowBerriesTask extends Behavior<GlareEntity>
-{
-	private static final int MAX_SHAKING_TICKS = 200;
-	private final static float WITHING_DISTANCE = 2.0F;
-	private int shakingTicks;
+import java.util.Map;
 
-	public GlareShakeGlowBerriesTask() {
-		super(
-			Map.of(
-				FriendsAndFoesMemoryModuleTypes.GLARE_GLOW_BERRIES_POS.get(), MemoryStatus.VALUE_PRESENT
-			), MAX_SHAKING_TICKS
-		);
-	}
+public final class GlareShakeGlowBerriesTask extends Behavior<GlareEntity> {
+    private static final int MAX_SHAKING_TICKS = 200;
+    private final static float WITHING_DISTANCE = 2.0F;
+    private int shakingTicks;
 
-	@Override
-	protected boolean checkExtraStartConditions(ServerLevel world, GlareEntity glare) {
-		GlobalPos glowBerriesPos = glare.getGlowBerriesPos();
+    public GlareShakeGlowBerriesTask() {
+        super(
+                Map.of(
+                        FriendsAndFoesMemoryModuleTypes.GLARE_GLOW_BERRIES_POS.get(), MemoryStatus.VALUE_PRESENT
+                ), MAX_SHAKING_TICKS
+        );
+    }
 
-		return VersionedGameRulesProvider.getBoolean(glare, VersionedGameRulesProvider.MOB_GRIEFING) != false
-			   && FriendsAndFoes.getConfig().enableGlareGriefing != false
-			   && !glare.isLeashed()
-			   && !glare.isOrderedToSit()
-			   && glare.getItemBySlot(EquipmentSlot.MAINHAND).isEmpty() != false
-			   && glowBerriesPos != null
-			   && glare.canEatGlowBerriesAt(glowBerriesPos.pos()) != false
-			   && glowBerriesPos.pos().closerToCenterThan(glare.position(), WITHING_DISTANCE) != false;
-	}
+    @Override
+    protected boolean checkExtraStartConditions(ServerLevel world, GlareEntity glare) {
+        GlobalPos glowBerriesPos = glare.getGlowBerriesPos();
 
-	@Override
-	protected void start(ServerLevel world, GlareEntity glare, long time) {
-		this.shakingTicks = 0;
-	}
+        return VersionedGameRulesProvider.getBoolean(glare, VersionedGameRulesProvider.MOB_GRIEFING)
+                && FriendsAndFoes.getConfig().enableGlareGriefing
+                && !glare.isLeashed()
+                && !glare.isOrderedToSit()
+                && glare.getItemBySlot(EquipmentSlot.MAINHAND).isEmpty()
+                && glowBerriesPos != null
+                && glare.canEatGlowBerriesAt(glowBerriesPos.pos())
+                && glowBerriesPos.pos().closerToCenterThan(glare.position(), WITHING_DISTANCE);
+    }
 
-	@Override
-	protected boolean canStillUse(ServerLevel world, GlareEntity glare, long time) {
-		GlobalPos glowBerriesPos = glare.getGlowBerriesPos();
+    @Override
+    protected void start(ServerLevel world, GlareEntity glare, long time) {
+        this.shakingTicks = 0;
+    }
 
-		return VersionedGameRulesProvider.getBoolean(glare, VersionedGameRulesProvider.MOB_GRIEFING) != false
-			   && FriendsAndFoes.getConfig().enableGlareGriefing != false
-			   && !glare.isLeashed()
-			   && !glare.isOrderedToSit()
-			   && glare.getItemBySlot(EquipmentSlot.MAINHAND).isEmpty() != false
-			   && glowBerriesPos != null
-			   && glare.canEatGlowBerriesAt(glowBerriesPos.pos()) != false
-			   && glowBerriesPos.pos().closerToCenterThan(glare.position(), WITHING_DISTANCE) != false;
-	}
+    @Override
+    protected boolean canStillUse(ServerLevel world, GlareEntity glare, long time) {
+        GlobalPos glowBerriesPos = glare.getGlowBerriesPos();
 
-	protected void tick(ServerLevel world, GlareEntity glare, long time) {
-		this.shakingTicks++;
+        return VersionedGameRulesProvider.getBoolean(glare, VersionedGameRulesProvider.MOB_GRIEFING)
+                && FriendsAndFoes.getConfig().enableGlareGriefing
+                && !glare.isLeashed()
+                && !glare.isOrderedToSit()
+                && glare.getItemBySlot(EquipmentSlot.MAINHAND).isEmpty()
+                && glowBerriesPos != null
+                && glare.canEatGlowBerriesAt(glowBerriesPos.pos())
+                && glowBerriesPos.pos().closerToCenterThan(glare.position(), WITHING_DISTANCE);
+    }
 
-		if (shakingTicks % 5 == 0 && glare.getRandom().nextFloat() > 0.85) {
-			glare.playRustleSound();
-		}
+    protected void tick(ServerLevel world, GlareEntity glare, long time) {
+        this.shakingTicks++;
 
-		if (glare.getRandom().nextFloat() < 0.05F && this.shakingTicks > MAX_SHAKING_TICKS / 2) {
-			glare.playAmbientSound();
-			shakeOffGlowBerries(glare);
-			GlareBrain.setLocatingGlowBerriesCooldown(glare);
-		}
-	}
+        if (shakingTicks % 5 == 0 && glare.getRandom().nextFloat() > 0.85) {
+            glare.playRustleSound();
+        }
 
-	@Override
-	protected void stop(ServerLevel world, GlareEntity glare, long time) {
-		glare.getBrain().eraseMemory(FriendsAndFoesMemoryModuleTypes.GLARE_GLOW_BERRIES_POS.get());
-	}
+        if (glare.getRandom().nextFloat() < 0.05F && this.shakingTicks > MAX_SHAKING_TICKS / 2) {
+            glare.playAmbientSound();
+            shakeOffGlowBerries(glare);
+            GlareBrain.setLocatingGlowBerriesCooldown(glare);
+        }
+    }
 
-	private void shakeOffGlowBerries(GlareEntity glare) {
-		if (
-			VersionedGameRulesProvider.getBoolean(glare, VersionedGameRulesProvider.MOB_GRIEFING) == false
-			|| FriendsAndFoes.getConfig().enableGlareGriefing == false
-		) {
-			return;
-		}
+    @Override
+    protected void stop(ServerLevel world, GlareEntity glare, long time) {
+        glare.getBrain().eraseMemory(FriendsAndFoesMemoryModuleTypes.GLARE_GLOW_BERRIES_POS.get());
+    }
 
-		GlobalPos glowBerriesPos = glare.getGlowBerriesPos();
+    private void shakeOffGlowBerries(GlareEntity glare) {
+        if (
+                !VersionedGameRulesProvider.getBoolean(glare, VersionedGameRulesProvider.MOB_GRIEFING)
+                        || !FriendsAndFoes.getConfig().enableGlareGriefing
+        ) {
+            return;
+        }
 
-		if (glowBerriesPos == null) {
-			return;
-		}
+        GlobalPos glowBerriesPos = glare.getGlowBerriesPos();
 
-		BlockState blockState = glare.level().getBlockState(glowBerriesPos.pos());
+        if (glowBerriesPos == null) {
+            return;
+        }
 
-		if (CaveVines.hasGlowBerries(blockState) == false) {
-			return;
-		}
+        BlockState blockState = glare.level().getBlockState(glowBerriesPos.pos());
 
-		CaveVines.use(
-			glare,
-			blockState,
-			glare.level(),
-			glowBerriesPos.pos()
-		);
-	}
+        if (!CaveVines.hasGlowBerries(blockState)) {
+            return;
+        }
+
+        CaveVines.use(
+                glare,
+                blockState,
+                glare.level(),
+                glowBerriesPos.pos()
+        );
+    }
 }

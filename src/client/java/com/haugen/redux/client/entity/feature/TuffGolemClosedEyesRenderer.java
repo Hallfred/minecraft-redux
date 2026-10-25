@@ -1,47 +1,41 @@
 package com.haugen.redux.client.entity.feature;
 
-import com.haugen.redux.content.mobs.FriendsAndFoes;
 import com.haugen.redux.client.entity.model.TuffGolemEntityModel;
+import com.haugen.redux.content.mobs.FriendsAndFoes;
+import com.haugen.redux.entity.TuffGolemEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.resources.ResourceLocation;
 
-import net.minecraft.client.renderer.MultiBufferSource;
+public final class TuffGolemClosedEyesRenderer extends RenderLayer<TuffGolemEntity, TuffGolemEntityModel<TuffGolemEntity>> {
+    private static final ResourceLocation CLOSED_EYES_TEXTURE = FriendsAndFoes.makeID("textures/entity/tuff_golem/closed_eyes.png");
 
-import com.haugen.redux.entity.TuffGolemEntity;
+    public TuffGolemClosedEyesRenderer(RenderLayerParent<TuffGolemEntity, TuffGolemEntityModel<TuffGolemEntity>> featureRendererContext) {
+        super(featureRendererContext);
+    }
 
-public final class TuffGolemClosedEyesRenderer extends RenderLayer<TuffGolemEntity, TuffGolemEntityModel<TuffGolemEntity>>
+    public void render(PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, TuffGolemEntity tuffGolem, float limbAngle, float limbDistance, float tickDelta, float animationProgress, float headYaw, float headPitch) {
 
-{
-	private static final ResourceLocation CLOSED_EYES_TEXTURE = FriendsAndFoes.makeID("textures/entity/tuff_golem/closed_eyes.png");
+        if (tuffGolem.isInvisible() || !tuffGolem.isInSleepingPose()) {
+            return;
+        }
 
-	public TuffGolemClosedEyesRenderer(RenderLayerParent<TuffGolemEntity, TuffGolemEntityModel<TuffGolemEntity>> featureRendererContext) {
-		super(featureRendererContext);
-	}
+        renderColoredCutoutModel(
+                this.getParentModel(),
+                CLOSED_EYES_TEXTURE,
+                poseStack,
 
-	public void render(PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, TuffGolemEntity tuffGolem, float limbAngle, float limbDistance, float tickDelta, float animationProgress, float headYaw, float headPitch)
+                bufferSource,
 
-	{
+                packedLight,
 
-		if (tuffGolem.isInvisible() || !tuffGolem.isInSleepingPose()) {
-			return;
-		}
+                tuffGolem,
 
-		renderColoredCutoutModel(
-			this.getParentModel(),
-			CLOSED_EYES_TEXTURE,
-			poseStack,
+                -1
 
-			bufferSource,
-
-			packedLight,
-
-			tuffGolem,
-
-			-1
-
-		);
-	}
+        );
+    }
 }
 

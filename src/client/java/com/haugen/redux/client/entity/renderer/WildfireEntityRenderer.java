@@ -1,9 +1,9 @@
 package com.haugen.redux.client.entity.renderer;
 
-import com.haugen.redux.content.mobs.FriendsAndFoes;
 import com.haugen.redux.client.entity.model.WildfireEntityModel;
-import com.haugen.redux.entity.WildfireEntity;
 import com.haugen.redux.client.registry.FriendsAndFoesEntityModelLayers;
+import com.haugen.redux.content.mobs.FriendsAndFoes;
+import com.haugen.redux.entity.WildfireEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
@@ -12,40 +12,35 @@ import net.minecraft.resources.ResourceLocation;
 
 @SuppressWarnings({"rawtypes", "unchecked"})
 
-public final class WildfireEntityRenderer extends MobRenderer<WildfireEntity, WildfireEntityModel<WildfireEntity>>
+public final class WildfireEntityRenderer extends MobRenderer<WildfireEntity, WildfireEntityModel<WildfireEntity>> {
+    public static final float SCALE = WildfireEntity.SCALE;
+    private static final ResourceLocation WILDFIRE_TEXTURE = FriendsAndFoes.makeID("textures/entity/wildfire/wildfire.png");
 
-{
-	private static final ResourceLocation WILDFIRE_TEXTURE = FriendsAndFoes.makeID("textures/entity/wildfire/wildfire.png");
+    public WildfireEntityRenderer(EntityRendererProvider.Context context) {
+        super(context, new WildfireEntityModel(context.bakeLayer(FriendsAndFoesEntityModelLayers.WILDFIRE_CROWN_LAYER)), 0.35F);
+    }
 
-	public static final float SCALE = WildfireEntity.SCALE;
+    @Override
+    protected int getBlockLightLevel(WildfireEntity wildfire, BlockPos blockPos) {
+        return 15;
+    }
 
-	public WildfireEntityRenderer(EntityRendererProvider.Context context) {
-		super(context, new WildfireEntityModel(context.bakeLayer(FriendsAndFoesEntityModelLayers.WILDFIRE_CROWN_LAYER)), 0.35F);
-	}
+    @Override
+    protected void scale(
 
-	@Override
-	protected int getBlockLightLevel(WildfireEntity wildfire, BlockPos blockPos) {
-		return 15;
-	}
+            WildfireEntity wildfire,
 
-	@Override
-	protected void scale(
+            PoseStack poseStack
 
-		WildfireEntity wildfire,
+            , float partialTickTime
 
-		PoseStack poseStack
+    ) {
+        poseStack.scale(SCALE, SCALE, SCALE);
+    }
 
-		,float partialTickTime
+    @Override
 
-	) {
-		poseStack.scale(SCALE, SCALE, SCALE);
-	}
-
-	@Override
-
-	public ResourceLocation getTextureLocation(WildfireEntity wildfire)
-
-	{
-		return WILDFIRE_TEXTURE;
-	}
+    public ResourceLocation getTextureLocation(WildfireEntity wildfire) {
+        return WILDFIRE_TEXTURE;
+    }
 }

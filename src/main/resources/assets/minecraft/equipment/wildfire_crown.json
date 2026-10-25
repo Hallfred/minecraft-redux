@@ -1,9 +1,9 @@
 {
-	"layers": {
-		"humanoid": [
-			{
-				"texture": "minecraft-redux:wildfire_crown"
-			}
-		]
-	}
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "minecraft-redux:wildfire_crown"
+      }
+    ]
+  }
 }

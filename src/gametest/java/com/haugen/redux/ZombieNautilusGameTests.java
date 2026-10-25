@@ -1,17 +1,17 @@
 package com.haugen.redux;
 
-import com.haugen.redux.registry.ReduxEntities;
 import com.haugen.redux.content.ocean.NautilusContent;
-import com.haugen.redux.entity.nautilus.ZombieNautilus;
 import com.haugen.redux.content.ocean.ZombieNautilusSpawning;
+import com.haugen.redux.entity.nautilus.ZombieNautilus;
+import com.haugen.redux.registry.ReduxEntities;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.server.commands.FillBiomeCommand;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.commands.FillBiomeCommand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.MobSpawnType;
@@ -19,12 +19,14 @@ import net.minecraft.world.entity.monster.Drowned;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
-import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 
 public class ZombieNautilusGameTests implements FabricGameTest {
-    /** Fill neighboring biome cells as well, including terrain reused by earlier batches. */
+    /**
+     * Fill neighboring biome cells as well, including terrain reused by earlier batches.
+     */
     private static void setTestBiome(GameTestHelper helper, ResourceKey<Biome> biome) {
         var bounds = helper.getBounds().inflate(8);
         var result = FillBiomeCommand.fill(helper.getLevel(),
@@ -91,7 +93,9 @@ public class ZombieNautilusGameTests implements FabricGameTest {
         helper.assertTrue(!drowned.isPassenger(), "Command-spawned Drowned must not generate mounts");
         // Select a successful roll without relying on a probabilistic test.
         long seed = 0;
-        do { level.getRandom().setSeed(seed++); } while (level.getRandom().nextFloat() >= 0.5F);
+        do {
+            level.getRandom().setSeed(seed++);
+        } while (level.getRandom().nextFloat() >= 0.5F);
         level.getRandom().setSeed(seed - 1);
         ZombieNautilusSpawning.trySpawnMount(drowned, level, difficulty, MobSpawnType.NATURAL);
         helper.assertTrue(drowned.getVehicle() instanceof ZombieNautilus, "Qualifying natural Drowned must spawn riding a Zombie Nautilus");

@@ -1,13 +1,12 @@
 package com.haugen.redux.entity.ai.goal.creeper;
 
+import com.haugen.redux.entity.base.BaseCreeper;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
-import com.haugen.redux.entity.base.BaseCreeper;
 
 import java.util.EnumSet;
 import java.util.List;
@@ -67,7 +66,7 @@ public class CreeperAvoidEntitiesGoal extends Goal {
     }
 
     @Nullable
-    private Entity getNearestEntity(List<Entity> entities, Entity self){
+    private Entity getNearestEntity(List<Entity> entities, Entity self) {
         if (entities.isEmpty()) return null;
         double lastDist = -1.0D;
         Entity lastEntity = null;
@@ -82,9 +81,6 @@ public class CreeperAvoidEntitiesGoal extends Goal {
     }
 
     public boolean isAfraidOf(Entity entity) {
-        if (this.creeper.type.entitiesAfraidOf().contains(entity.getType())) {
-            return true;
-        }
-        return false;
+        return this.creeper.type.entitiesAfraidOf().contains(entity.getType());
     }
 }

@@ -1,32 +1,32 @@
 {
-    "criteria":  {
-                     "has_stick":  {
-                                       "trigger":  "minecraft:inventory_changed",
-                                       "conditions":  {
-                                                          "items":  [
-                                                                        {
-                                                                            "items":  "minecraft:stick"
-                                                                        }
-                                                                    ]
-                                                      }
-                                   },
-                     "has_the_recipe":  {
-                                            "trigger":  "minecraft:recipe_unlocked",
-                                            "conditions":  {
-                                                               "recipe":  "minecraft-redux:golden_spear"
-                                                           }
-                                        }
-                 },
-    "parent":  "minecraft:recipes/root",
-    "rewards":  {
-                    "recipes":  [
-                                    "minecraft-redux:golden_spear"
-                                ]
-                },
-    "requirements":  [
-                         [
-                             "has_stick",
-                             "has_the_recipe"
-                         ]
-                     ]
+  "criteria": {
+    "has_stick": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:stick"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "minecraft-redux:golden_spear"
+      }
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "minecraft-redux:golden_spear"
+    ]
+  },
+  "requirements": [
+    [
+      "has_stick",
+      "has_the_recipe"
+    ]
+  ]
 }

@@ -42,6 +42,14 @@ public class WoodRemovalGameTests implements FabricGameTest {
         }
     }
 
+    private static List<Block> removedWood() {
+        return BuiltInRegistries.BLOCK.stream().filter(block -> {
+            var id = BuiltInRegistries.BLOCK.getKey(block);
+            return id.getNamespace().equals("minecraft") && (id.getPath().startsWith("stripped_")
+                    || id.getPath().endsWith("_wood") || id.getPath().endsWith("_hyphae"));
+        }).toList();
+    }
+
     @GameTest(template = EMPTY_STRUCTURE)
     public void ordinaryLogsStillCraftPlanks(GameTestHelper helper) {
         assertOrdinaryPlankCrafting(helper);
@@ -49,7 +57,7 @@ public class WoodRemovalGameTests implements FabricGameTest {
         var input = CraftingInput.of(1, 2, List.of(planks.copy(), planks.copy()));
         var recipe = helper.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, helper.getLevel());
         helper.assertTrue(recipe.isPresent() && recipe.orElseThrow().value()
-                .assemble(input, helper.getLevel().registryAccess()).is(Items.STICK),
+                        .assemble(input, helper.getLevel().registryAccess()).is(Items.STICK),
                 "Other tag-based recipes must also survive removal filtering");
         helper.succeed();
     }
@@ -63,19 +71,11 @@ public class WoodRemovalGameTests implements FabricGameTest {
             reload.join();
             assertOrdinaryPlankCrafting(helper);
             for (var holder : helper.getLevel().getRecipeManager().getRecipes()) {
-                helper.assertTrue(!ReduxContentRemovalPolicy.INSTANCE.removesRecipe(holder.id(), holder.value(),
+                helper.assertTrue(ReduxContentRemovalPolicy.INSTANCE.removesRecipe(holder.id(), holder.value(),
                                 helper.getLevel().registryAccess()),
                         "Datapack reload restored a removed recipe: " + holder.id());
             }
         });
-    }
-
-    private static List<Block> removedWood() {
-        return BuiltInRegistries.BLOCK.stream().filter(block -> {
-            var id = BuiltInRegistries.BLOCK.getKey(block);
-            return id.getNamespace().equals("minecraft") && (id.getPath().startsWith("stripped_")
-                    || id.getPath().endsWith("_wood") || id.getPath().endsWith("_hyphae"));
-        }).toList();
     }
 
     @GameTest(template = EMPTY_STRUCTURE)

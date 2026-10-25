@@ -1,18 +1,18 @@
 {
-	"required": false,
-	"package": "com.haugen.redux.client.mixin",
-	"compatibilityLevel": "JAVA_21",
-	"client": [
-		"SpearInputMixin",
-		"SpearMovementMixin",
-		"SpearItemModelMixin",
-		"SpearHandAnimationMixin",
-		"SpearHumanoidPoseMixin"
-	],
-	"injectors": {
-		"defaultRequire": 1
-	},
-	"overwrites": {
-		"requireAnnotations": true
-	}
+  "required": false,
+  "package": "com.haugen.redux.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "SpearHandAnimationMixin",
+    "SpearHumanoidPoseMixin",
+    "SpearInputMixin",
+    "SpearItemModelMixin",
+    "SpearMovementMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
 }

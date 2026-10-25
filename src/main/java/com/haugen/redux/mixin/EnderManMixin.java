@@ -1,5 +1,6 @@
 package com.haugen.redux.mixin;
 
+import com.haugen.redux.entity.base.BaseEnderman;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -17,7 +18,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import com.haugen.redux.entity.base.BaseEnderman;
 
 @Mixin(EnderMan.class)
 public abstract class EnderManMixin extends Monster implements NeutralMob {

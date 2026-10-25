@@ -2,215 +2,214 @@ package com.haugen.redux.entity.ai.goal.bee;
 
 import com.haugen.redux.entity.MoobloomEntity;
 import com.haugen.redux.mixin.mobs.BeeEntityAccessor;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.EnumSet;
-import java.util.List;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.animal.Bee;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
-public final class BeePollinateMoobloomGoal extends Goal
-{
-	private final Bee bee;
-	private final BeeEntityAccessor beeEntityAccessor;
-	private MoobloomEntity moobloom;
+import java.util.EnumSet;
+import java.util.List;
 
-	private boolean running;
-	private int ticks = 0;
-	private int pollinationTicks = 0;
-	private int lastPollinationTick = 0;
+public final class BeePollinateMoobloomGoal extends Goal {
+    private final Bee bee;
+    private final BeeEntityAccessor beeEntityAccessor;
+    private MoobloomEntity moobloom;
 
-	public BeePollinateMoobloomGoal(
-		Bee bee,
-		BeeEntityAccessor beeEntityAccessor
-	) {
-		this.bee = bee;
-		this.beeEntityAccessor = beeEntityAccessor;
+    private boolean running;
+    private int ticks = 0;
+    private int pollinationTicks = 0;
+    private int lastPollinationTick = 0;
 
-		this.setFlags(EnumSet.of(Flag.MOVE));
-	}
+    public BeePollinateMoobloomGoal(
+            Bee bee,
+            BeeEntityAccessor beeEntityAccessor
+    ) {
+        this.bee = bee;
+        this.beeEntityAccessor = beeEntityAccessor;
 
-	public boolean canUse() {
-		if (this.beeEntityAccessor.getTicksUntilCanPollinate() > 0) {
-			return false;
-		} else if (this.bee.isAngry()) {
-			return false;
-		} else if (this.bee.hasNectar()) {
-			return false;
-		} else if (this.bee.level().isRaining()) {
-			return false;
-		} else if (this.bee.getRandom().nextFloat() < 0.5F) {
-			return false;
-		} else if (this.bee.beePollinateGoal.isPollinating()) {
-			return false;
-		}
+        this.setFlags(EnumSet.of(Flag.MOVE));
+    }
 
-		MoobloomEntity moobloom = this.findMoobloom();
+    public boolean canUse() {
+        if (this.beeEntityAccessor.getTicksUntilCanPollinate() > 0) {
+            return false;
+        } else if (this.bee.isAngry()) {
+            return false;
+        } else if (this.bee.hasNectar()) {
+            return false;
+        } else if (this.bee.level().isRaining()) {
+            return false;
+        } else if (this.bee.getRandom().nextFloat() < 0.5F) {
+            return false;
+        } else if (this.bee.beePollinateGoal.isPollinating()) {
+            return false;
+        }
 
-		if (moobloom == null) {
-			return false;
-		}
+        MoobloomEntity moobloom = this.findMoobloom();
 
-		this.moobloom = moobloom;
-		Vec3 moobloomPollinationPos = this.getMoobloomPollinationPos();
-		this.bee.getNavigation().moveTo(
-			moobloomPollinationPos.x(),
-			moobloomPollinationPos.y(),
-			moobloomPollinationPos.z(),
-			1.2000000476837158D
-		);
+        if (moobloom == null) {
+            return false;
+        }
 
-		return true;
-	}
+        this.moobloom = moobloom;
+        Vec3 moobloomPollinationPos = this.getMoobloomPollinationPos();
+        this.bee.getNavigation().moveTo(
+                moobloomPollinationPos.x(),
+                moobloomPollinationPos.y(),
+                moobloomPollinationPos.z(),
+                1.2000000476837158D
+        );
 
-	public boolean canContinueToUse() {
-		if (!this.isRunning()) {
-			return false;
-		} else if (this.bee.isAngry()) {
-			return false;
-		} else if (this.bee.level().isRaining()) {
-			return false;
-		} else if (this.completedPollination()) {
-			return this.bee.getRandom().nextFloat() < 0.2F;
-		} else if (this.getMoobloom() == null) {
-			return false;
-		} else {
-			return this.moobloom.isAlive();
-		}
-	}
+        return true;
+    }
 
-	public void start() {
-		this.pollinationTicks = 0;
-		this.ticks = 0;
-		this.lastPollinationTick = 0;
-		this.setIsRunning(true);
-		this.bee.resetTicksWithoutNectarSinceExitingHive();
-	}
+    public boolean canContinueToUse() {
+        if (!this.isRunning()) {
+            return false;
+        } else if (this.bee.isAngry()) {
+            return false;
+        } else if (this.bee.level().isRaining()) {
+            return false;
+        } else if (this.completedPollination()) {
+            return this.bee.getRandom().nextFloat() < 0.2F;
+        } else if (this.getMoobloom() == null) {
+            return false;
+        } else {
+            return this.moobloom.isAlive();
+        }
+    }
 
-	public void cancel() {
-		this.setIsRunning(false);
-	}
+    public void start() {
+        this.pollinationTicks = 0;
+        this.ticks = 0;
+        this.lastPollinationTick = 0;
+        this.setIsRunning(true);
+        this.bee.resetTicksWithoutNectarSinceExitingHive();
+    }
 
-	public void stop() {
-		if (this.completedPollination()) {
-			this.pollinate();
-			this.beeEntityAccessor.invokeSetHasNectar(true);
-		}
+    public void cancel() {
+        this.setIsRunning(false);
+    }
 
-		this.setIsRunning(false);
-		this.bee.getNavigation().stop();
-		this.beeEntityAccessor.setTicksUntilCanPollinate(200);
-	}
+    public void stop() {
+        if (this.completedPollination()) {
+            this.pollinate();
+            this.beeEntityAccessor.invokeSetHasNectar(true);
+        }
 
-	public void tick() {
-		++this.ticks;
+        this.setIsRunning(false);
+        this.bee.getNavigation().stop();
+        this.beeEntityAccessor.setTicksUntilCanPollinate(200);
+    }
 
-		if (this.ticks > 600) {
-			this.setMoobloom(null);
-			return;
-		}
+    public void tick() {
+        ++this.ticks;
 
-		Vec3 moobloomPollinationPos = this.getMoobloomPollinationPos();
-		double dinstanceToMoobloom = this.bee.position().distanceTo(moobloomPollinationPos);
+        if (this.ticks > 600) {
+            this.setMoobloom(null);
+            return;
+        }
 
-		if (dinstanceToMoobloom >= 0.5) {
-			this.bee.getMoveControl().setWantedPosition(
-				moobloomPollinationPos.x(),
-				moobloomPollinationPos.y(),
-				moobloomPollinationPos.z(),
-				0.9D
-			);
-			this.bee.getLookControl().setLookAt(
-				moobloomPollinationPos.x(),
-				this.getMoobloom().getY(),
-				moobloomPollinationPos.z()
-			);
-		}
+        Vec3 moobloomPollinationPos = this.getMoobloomPollinationPos();
+        double dinstanceToMoobloom = this.bee.position().distanceTo(moobloomPollinationPos);
 
-		if (dinstanceToMoobloom <= 1.5D) {
-			++this.pollinationTicks;
-			if (
-				this.bee.getRandom().nextFloat() < 0.05F &&
-				this.pollinationTicks > this.lastPollinationTick + 60
-			) {
-				this.lastPollinationTick = this.pollinationTicks;
-				this.bee.playSound(SoundEvents.BEE_POLLINATE, 1.0F, 1.0F);
-			}
-		}
-	}
+        if (dinstanceToMoobloom >= 0.5) {
+            this.bee.getMoveControl().setWantedPosition(
+                    moobloomPollinationPos.x(),
+                    moobloomPollinationPos.y(),
+                    moobloomPollinationPos.z(),
+                    0.9D
+            );
+            this.bee.getLookControl().setLookAt(
+                    moobloomPollinationPos.x(),
+                    this.getMoobloom().getY(),
+                    moobloomPollinationPos.z()
+            );
+        }
 
-	private void pollinate() {
-		var random = this.bee.getRandom();
+        if (dinstanceToMoobloom <= 1.5D) {
+            ++this.pollinationTicks;
+            if (
+                    this.bee.getRandom().nextFloat() < 0.05F &&
+                            this.pollinationTicks > this.lastPollinationTick + 60
+            ) {
+                this.lastPollinationTick = this.pollinationTicks;
+                this.bee.playSound(SoundEvents.BEE_POLLINATE, 1.0F, 1.0F);
+            }
+        }
+    }
 
-		for (int i = 0; i < 7; ++i) {
-			double d = random.nextGaussian() * 0.02D;
-			double e = random.nextGaussian() * 0.02D;
-			double f = random.nextGaussian() * 0.02D;
-			((ServerLevel) this.bee.level()).sendParticles(
-				ParticleTypes.HEART,
-				this.bee.getRandomX(1.0D),
-				this.bee.getRandomY() + 0.5D,
-				this.bee.getRandomZ(1.0D),
-				1,
-				d,
-				e,
-				f,
-				1
-			);
-		}
-	}
+    private void pollinate() {
+        var random = this.bee.getRandom();
 
-	@Nullable
-	private MoobloomEntity findMoobloom() {
-		List<MoobloomEntity> moobloomEntities = this.bee.level().getEntitiesOfClass(
-			MoobloomEntity.class,
-			this.bee.getBoundingBox().inflate(32.0D),
-			livingEntity -> true
-		);
+        for (int i = 0; i < 7; ++i) {
+            double d = random.nextGaussian() * 0.02D;
+            double e = random.nextGaussian() * 0.02D;
+            double f = random.nextGaussian() * 0.02D;
+            ((ServerLevel) this.bee.level()).sendParticles(
+                    ParticleTypes.HEART,
+                    this.bee.getRandomX(1.0D),
+                    this.bee.getRandomY() + 0.5D,
+                    this.bee.getRandomZ(1.0D),
+                    1,
+                    d,
+                    e,
+                    f,
+                    1
+            );
+        }
+    }
 
-		double d = 1.7976931348623157E308D;
-		MoobloomEntity closestMoobloomEntity = null;
+    @Nullable
+    private MoobloomEntity findMoobloom() {
+        List<MoobloomEntity> moobloomEntities = this.bee.level().getEntitiesOfClass(
+                MoobloomEntity.class,
+                this.bee.getBoundingBox().inflate(32.0D),
+                livingEntity -> true
+        );
 
-		for (MoobloomEntity moobloomEntity : moobloomEntities) {
-			if (!moobloomEntity.isBaby() && this.bee.distanceToSqr(moobloomEntity) < d) {
-				closestMoobloomEntity = moobloomEntity;
-				d = this.bee.distanceToSqr(moobloomEntity);
-			}
-		}
+        double d = 1.7976931348623157E308D;
+        MoobloomEntity closestMoobloomEntity = null;
 
-		return closestMoobloomEntity;
-	}
+        for (MoobloomEntity moobloomEntity : moobloomEntities) {
+            if (!moobloomEntity.isBaby() && this.bee.distanceToSqr(moobloomEntity) < d) {
+                closestMoobloomEntity = moobloomEntity;
+                d = this.bee.distanceToSqr(moobloomEntity);
+            }
+        }
 
-	private Vec3 getMoobloomPollinationPos() {
-		double moobloomPollinationYPos = this.getMoobloom().getY() + this.getMoobloom().getBbHeight() * 1.5;
-		return new Vec3(
-			this.getMoobloom().getX(),
-			moobloomPollinationYPos,
-			this.getMoobloom().getZ()
-		);
-	}
+        return closestMoobloomEntity;
+    }
 
-	private boolean completedPollination() {
-		return this.pollinationTicks > 200;
-	}
+    private Vec3 getMoobloomPollinationPos() {
+        double moobloomPollinationYPos = this.getMoobloom().getY() + this.getMoobloom().getBbHeight() * 1.5;
+        return new Vec3(
+                this.getMoobloom().getX(),
+                moobloomPollinationYPos,
+                this.getMoobloom().getZ()
+        );
+    }
 
-	private boolean isRunning() {
-		return this.running;
-	}
+    private boolean completedPollination() {
+        return this.pollinationTicks > 200;
+    }
 
-	private void setIsRunning(boolean isRunning) {
-		this.running = isRunning;
-	}
+    private boolean isRunning() {
+        return this.running;
+    }
 
-	public MoobloomEntity getMoobloom() {
-		return this.moobloom;
-	}
+    private void setIsRunning(boolean isRunning) {
+        this.running = isRunning;
+    }
 
-	public void setMoobloom(MoobloomEntity moobloomEntity) {
-		this.moobloom = moobloomEntity;
-	}
+    public MoobloomEntity getMoobloom() {
+        return this.moobloom;
+    }
+
+    public void setMoobloom(MoobloomEntity moobloomEntity) {
+        this.moobloom = moobloomEntity;
+    }
 }

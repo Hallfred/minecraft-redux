@@ -2,7 +2,9 @@ package com.haugen.redux.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider.TranslationBuilder;
 
-/** Translations for the integrated mob content, emitted into Redux's language file. */
+/**
+ * Translations for the integrated mob content, emitted into Redux's language file.
+ */
 final class ReduxMobTranslations {
     private ReduxMobTranslations() {
     }
@@ -123,7 +125,7 @@ final class ReduxMobTranslations {
         builder.add("subtitle.entity.minecraft-redux.wildfire.ambient", "Wildfire breathes");
         builder.add("subtitle.entity.minecraft-redux.wildfire.death", "Wildfire dies");
         builder.add("subtitle.entity.minecraft-redux.wildfire.hurt", "Wildfire hurts");
-        builder.add("subtitle.entity.minecraft-redux.wildfire.shield_break", "Wildfire\u0027s shield breaks");
+        builder.add("subtitle.entity.minecraft-redux.wildfire.shield_break", "Wildfire's shield breaks");
         builder.add("subtitle.entity.minecraft-redux.wildfire.shockwave", "Wildfire shockwaves");
         builder.add("subtitle.entity.minecraft-redux.wildfire.shoot", "Wildfire shoots");
         builder.add("subtitle.entity.minecraft-redux.wildfire.summon_blaze", "Wildfire summons blazes");
@@ -135,7 +137,7 @@ final class ReduxMobTranslations {
         builder.add("entity.minecraft-redux.penguin", "Penguin");
         builder.add("effect.minecraft-redux.glide", "Glide");
         builder.add("effect.minecraft-redux.glide.description", "Makes all blocks as slippery as ice.");
-        builder.add("effect.minecraft-redux.penguins_glide", "Penguin\u0027s Glide");
+        builder.add("effect.minecraft-redux.penguins_glide", "Penguin's Glide");
         builder.add("effect.minecraft-redux.penguins_glide.description", "Increases the speed of boats.");
         builder.add("item.minecraft-redux.barnacle_spawn_egg", "Barnacle Spawn Egg");
         builder.add("item.minecraft-redux.penguin_spawn_egg", "Penguin Spawn Egg");

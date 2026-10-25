@@ -7,7 +7,6 @@ import org.jetbrains.annotations.Nullable;
 /**
  * @see AbstractBoatMixin
  */
-public interface BoatEntityAccess
-{
-	void friendsandfoes$setTentaclePull(@Nullable Vec3 tentaclePull);
+public interface BoatEntityAccess {
+    void friendsandfoes$setTentaclePull(@Nullable Vec3 tentaclePull);
 }
