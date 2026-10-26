@@ -27,18 +27,19 @@ import java.util.List;
 
 public class WoodRemovalGameTests implements FabricGameTest {
     private static void assertOrdinaryPlankCrafting(GameTestHelper helper) {
-        for (String family : List.of("oak", "spruce", "birch", "dark_oak", "mangrove", "cherry", "crimson", "warped", "bamboo", "palm")) {
+        for (String family : List.of("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "crimson", "warped", "bamboo", "palm")) {
             String namespace = family.equals("palm") ? MinecraftRedux.MOD_ID : "minecraft";
             String source = family.equals("bamboo") ? "bamboo_block"
                     : family.equals("crimson") || family.equals("warped") ? family + "_stem" : family + "_log";
             var log = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(namespace, source));
-            var planks = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(namespace, family + "_planks"));
+            String plankFamily = family.equals("jungle") || family.equals("acacia") ? "oak" : family;
+            var planks = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(namespace, plankFamily + "_planks"));
             var input = CraftingInput.of(1, 1, List.of(new ItemStack(log)));
             var holder = helper.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, helper.getLevel());
             helper.assertTrue(holder.isPresent(), "Ordinary log must still craft planks: " + family);
             var result = holder.orElseThrow().value().assemble(input, helper.getLevel().registryAccess());
             helper.assertTrue(result.is(planks) && result.getCount() == (family.equals("bamboo") ? 2 : 4),
-                    "Plank crafting must preserve its original result: " + family);
+                    "Log must craft the intended plank type and count: " + family);
         }
     }
 
@@ -48,6 +49,33 @@ public class WoodRemovalGameTests implements FabricGameTest {
             return id.getNamespace().equals("minecraft") && (id.getPath().startsWith("stripped_")
                     || id.getPath().endsWith("_wood") || id.getPath().endsWith("_hyphae"));
         }).toList();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void jungleAndAcaciaTreesRemainUsableWithoutTheirPlanks(GameTestHelper helper) {
+        var policy = ReduxContentRemovalPolicy.INSTANCE;
+        for (var block : List.of(Blocks.JUNGLE_LOG, Blocks.JUNGLE_LEAVES, Blocks.JUNGLE_SAPLING,
+                Blocks.POTTED_JUNGLE_SAPLING, Blocks.ACACIA_LOG, Blocks.ACACIA_LEAVES,
+                Blocks.ACACIA_SAPLING, Blocks.POTTED_ACACIA_SAPLING)) {
+            helper.assertTrue(!policy.removesBlock(block) && !policy.removesItem(new ItemStack(block)),
+                    "Tree blocks and items must remain usable: " + block);
+            helper.assertTrue(ReduxWorldgenRemovalPolicy.INSTANCE.replaceGeneratedBlock(block.defaultBlockState()).is(block),
+                    "Worldgen must preserve restored tree blocks: " + block);
+        }
+        for (var block : List.of(Blocks.JUNGLE_LOG, Blocks.ACACIA_LOG, Blocks.JUNGLE_SAPLING, Blocks.ACACIA_SAPLING)) {
+            helper.assertTrue(Block.getDrops(block.defaultBlockState(), helper.getLevel(),
+                    helper.absolutePos(new BlockPos(2, 1, 2)), null).stream().anyMatch(stack -> stack.is(block.asItem())),
+                    "Restored logs and saplings must retain their drops: " + block);
+        }
+        for (var planks : List.of(Blocks.JUNGLE_PLANKS, Blocks.ACACIA_PLANKS)) {
+            helper.assertTrue(policy.removesBlock(planks) && policy.removesItem(new ItemStack(planks)),
+                    "Species-specific planks must remain removed: " + planks);
+            helper.assertTrue(helper.getLevel().getRecipeManager().getRecipes().stream().noneMatch(holder ->
+                            holder.value().getResultItem(helper.getLevel().registryAccess()).is(planks.asItem())),
+                    "No recipe may produce removed planks: " + planks);
+        }
+        assertOrdinaryPlankCrafting(helper);
+        helper.succeed();
     }
 
     @GameTest(template = EMPTY_STRUCTURE)

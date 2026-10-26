@@ -2,10 +2,6 @@
   "replace": false,
   "values": [
     {
-      "id": "minecraft:camel",
-      "required": false
-    },
-    {
       "id": "minecraft:elder_guardian",
       "required": false
     },

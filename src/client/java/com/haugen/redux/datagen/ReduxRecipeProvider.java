@@ -46,6 +46,12 @@ public class ReduxRecipeProvider extends FabricRecipeProvider {
 
     @Override
     public void buildRecipes(RecipeOutput output) {
+        for (var log : java.util.List.of(Items.JUNGLE_LOG, Items.ACACIA_LOG)) {
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.OAK_PLANKS, 4)
+                    .requires(log).group("planks")
+                    .unlockedBy("has_log", has(log))
+                    .save(output, MinecraftRedux.id("oak_planks_from_" + BuiltInRegistries.ITEM.getKey(log).getPath()));
+        }
         for (var set : WoodContent.sets()) {
             ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, set.planks(), 4)
                     .requires(set.log()).group("planks")
