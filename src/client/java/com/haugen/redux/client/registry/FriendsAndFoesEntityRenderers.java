@@ -40,7 +40,6 @@ public final class FriendsAndFoesEntityRenderers {
         event.register(FriendsAndFoesEntityTypes.ICE_CHUNK.get(), IceologerIceChunkRenderer::new);
         event.register(FriendsAndFoesEntityTypes.ILLUSIONER.get(), IllusionerEntityRenderer::new);
         event.register(FriendsAndFoesEntityTypes.MAULER.get(), MaulerEntityRenderer::new);
-        event.register(FriendsAndFoesEntityTypes.MOOBLOOM.get(), MoobloomEntityRenderer::new);
         event.register(FriendsAndFoesEntityTypes.RASCAL.get(), RascalEntityRenderer::new);
         event.register(FriendsAndFoesEntityTypes.TUFF_GOLEM.get(), TuffGolemEntityRenderer::new);
         event.register(FriendsAndFoesEntityTypes.WILDFIRE.get(), WildfireEntityRenderer::new);

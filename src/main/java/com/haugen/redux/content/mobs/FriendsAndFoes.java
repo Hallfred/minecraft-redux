@@ -2,7 +2,6 @@ package com.haugen.redux.content.mobs;
 
 import com.haugen.redux.compat.platform.PlatformHooks;
 import com.haugen.redux.config.FriendsAndFoesConfig;
-import com.haugen.redux.content.mobs.variant.MoobloomVariantManager;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationLoader;
 import com.haugen.redux.entity.event.IllusionerOnEntitySpawn;
 import com.haugen.redux.event.AddItemGroupEntriesEvent;
@@ -12,7 +11,6 @@ import com.haugen.redux.event.lifecycle.*;
 import com.haugen.redux.item.FriendsAndFoesItemGroups;
 import com.haugen.redux.network.MessageHandler;
 import com.haugen.redux.network.packet.EntityAnimationsSyncPacket;
-import com.haugen.redux.network.packet.MoobloomVariantsSyncPacket;
 import com.haugen.redux.registry.*;
 import com.haugen.redux.registry.tag.FriendsAndFoesTags;
 import net.minecraft.resources.ResourceLocation;
@@ -58,7 +56,6 @@ public final class FriendsAndFoes {
 
         SetupEvent.EVENT.addListener(FriendsAndFoesItems::registerSpawnEggs);
 
-        DatapackSyncEvent.EVENT.addListener(MoobloomVariantsSyncPacket::sendToClient);
         DatapackSyncEvent.EVENT.addListener(EntityAnimationsSyncPacket::sendToClient);
         RegisterEntityAttributesEvent.EVENT.addListener(FriendsAndFoesEntityTypes::registerEntityAttributes);
         RegisterEntitySpawnRestrictionsEvent.EVENT.addListener(FriendsAndFoesEntityTypes::registerEntitySpawnRestrictions);
@@ -96,7 +93,6 @@ public final class FriendsAndFoes {
     }
 
     private static void registerServerDataListeners(final RegisterReloadListenerEvent event) {
-        event.register(FriendsAndFoes.makeID("moobloom_variants"), MoobloomVariantManager.MOOBLOOM_VARIANT_MANAGER);
         event.register(FriendsAndFoes.makeID("entity_animations"), AnimationLoader.INSTANCE);
     }
 

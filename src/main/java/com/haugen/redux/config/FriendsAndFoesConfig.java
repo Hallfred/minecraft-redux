@@ -73,12 +73,6 @@ public final class FriendsAndFoesConfig {
     public int maulerSavannaSpawnMinGroupSize = 1;
     public int maulerSavannaSpawnMaxGroupSize = 1;
 
-    public boolean enableMoobloom = true;
-    public boolean enableMoobloomSpawn = true;
-    public int moobloomSpawnWeight = 4;
-    public int moobloomSpawnMinGroupSize = 2;
-    public int moobloomSpawnMaxGroupSize = 4;
-
     public boolean enableRascal = true;
     public boolean enableRascalSpawn = true;
     public int rascalSpawnWeight = 1;

@@ -771,19 +771,6 @@
     ],
     "subtitle": "subtitle.entity.minecraft-redux.mauler.hurt"
   },
-  "entity.moobloom.convert": {
-    "sounds": [
-      "minecraft-redux:entity/moobloom/convert1",
-      "minecraft-redux:entity/moobloom/convert2"
-    ],
-    "subtitle": "subtitle.entity.minecraft-redux.moobloom.convert"
-  },
-  "entity.moobloom.shear": {
-    "sounds": [
-      "minecraft-redux:entity/moobloom/shear"
-    ],
-    "subtitle": "subtitle.entity.minecraft-redux.moobloom.shear"
-  },
   "entity.player.mirror_move": {
     "sounds": [
       "minecraft-redux:entity/player/mirror_move1",

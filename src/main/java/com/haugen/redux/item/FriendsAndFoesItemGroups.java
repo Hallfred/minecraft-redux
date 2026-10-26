@@ -14,7 +14,6 @@ public class FriendsAndFoesItemGroups {
             Stream.of(
 
                     FriendsAndFoesItems.COPPER_GOLEM_SPAWN_EGG,
-
                     FriendsAndFoesItems.CRAB_SPAWN_EGG,
                     FriendsAndFoesItems.BARNACLE_SPAWN_EGG,
                     FriendsAndFoesItems.PENGUIN_SPAWN_EGG,
@@ -22,7 +21,6 @@ public class FriendsAndFoesItemGroups {
                     FriendsAndFoesItems.ICEOLOGER_SPAWN_EGG,
                     FriendsAndFoesItems.ILLUSIONER_SPAWN_EGG,
                     FriendsAndFoesItems.MAULER_SPAWN_EGG,
-                    FriendsAndFoesItems.MOOBLOOM_SPAWN_EGG,
                     FriendsAndFoesItems.TUFF_GOLEM_SPAWN_EGG,
                     FriendsAndFoesItems.RASCAL_SPAWN_EGG,
                     FriendsAndFoesItems.WILDFIRE_SPAWN_EGG
@@ -43,8 +41,6 @@ public class FriendsAndFoesItemGroups {
                     FriendsAndFoesItems.WAXED_EXPOSED_COPPER_BUTTON,
                     FriendsAndFoesItems.WAXED_WEATHERED_COPPER_BUTTON,
                     FriendsAndFoesItems.WAXED_OXIDIZED_COPPER_BUTTON
-
-
             ).map(item -> item.get().getDefaultInstance()).forEach(event::add);
         } else if (event.type() == AddItemGroupEntriesEvent.Type.INGREDIENTS) {
             Stream.of(

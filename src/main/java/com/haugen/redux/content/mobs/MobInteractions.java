@@ -39,7 +39,8 @@ public final class MobInteractions {
 
     public static boolean threatensVillage(LivingEntity entity) {
         if (!(entity instanceof AlligatorEntity || entity instanceof MaulerEntity || entity instanceof Vulture)) return false;
-        if (!(entity instanceof Mob mob) || mob.isBaby()) return false;
+        Mob mob = (Mob) entity;
+        if (mob.isBaby()) return false;
         var target = mob.getTarget();
         return target instanceof AbstractVillager || target instanceof Player || target instanceof IronGolem;
     }

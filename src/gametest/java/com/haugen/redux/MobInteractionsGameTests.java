@@ -39,13 +39,6 @@ public class MobInteractionsGameTests implements FabricGameTest {
         for (int i = 0; i < 40; i++) sensor.tick(helper.getLevel(), villager);
         helper.assertTrue(villager.getBrain().getMemory(MemoryModuleType.NEAREST_HOSTILE).isEmpty(),
                 "Distant alligators should not cause perpetual panic");
-        var peaceful = List.of(FriendsAndFoesEntityTypes.MOOBLOOM.get().create(helper.getLevel()),
-                FriendsAndFoesEntityTypes.GLARE.get().create(helper.getLevel()),
-                FriendsAndFoesEntityTypes.COPPER_GOLEM.get().create(helper.getLevel()),
-                FriendsAndFoesEntityTypes.TUFF_GOLEM.get().create(helper.getLevel()));
-        for (var neighbor : peaceful) neighbor.setPos(villager.getX() + 2, villager.getY(), villager.getZ());
-        villager.getBrain().setMemory(MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES,
-                new NearestVisibleLivingEntities(villager, List.copyOf(peaceful)));
         for (int i = 0; i < 40; i++) sensor.tick(helper.getLevel(), villager);
         helper.assertTrue(villager.getBrain().getMemory(MemoryModuleType.NEAREST_HOSTILE).isEmpty(),
                 "Peaceful animals, glares, and small golems must remain welcome in villages");

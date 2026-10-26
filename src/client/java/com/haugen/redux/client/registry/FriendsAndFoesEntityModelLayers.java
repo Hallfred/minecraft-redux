@@ -23,7 +23,6 @@ public final class FriendsAndFoesEntityModelLayers {
     public static final ModelLayerLocation ICEOLOGER_ICE_CHUNK_LAYER = new ModelLayerLocation(FriendsAndFoes.makeID("iceologer_ice_chunk"), "main");
     public static final ModelLayerLocation ILLUSIONER_LAYER = new ModelLayerLocation(FriendsAndFoes.makeID("illusioner"), "main");
     public static final ModelLayerLocation MAULER_LAYER = new ModelLayerLocation(FriendsAndFoes.makeID("mauler"), "main");
-    public static final ModelLayerLocation MOOBLOOM_LAYER = new ModelLayerLocation(FriendsAndFoes.makeID("moobloom"), "main");
     public static final ModelLayerLocation RASCAL_LAYER = new ModelLayerLocation(FriendsAndFoes.makeID("rascal"), "main");
     public static final ModelLayerLocation TUFF_GOLEM_LAYER = new ModelLayerLocation(FriendsAndFoes.makeID("tuff_golem"), "main");
     public static final ModelLayerLocation WILDFIRE_CROWN_LAYER = new ModelLayerLocation(FriendsAndFoes.makeID("wildfire_crown"), "main");
@@ -45,7 +44,6 @@ public final class FriendsAndFoesEntityModelLayers {
         event.register(ICEOLOGER_ICE_CHUNK_LAYER, IceologerIceChunkModel::getTexturedModelData);
         event.register(ILLUSIONER_LAYER, IllagerModel::createBodyLayer);
         event.register(MAULER_LAYER, MaulerEntityModel::getTexturedModelData);
-        event.register(MOOBLOOM_LAYER, CowModel::createBodyLayer);
         event.register(RASCAL_LAYER, RascalEntityModel::getTexturedModelData);
         event.register(TUFF_GOLEM_LAYER, TuffGolemEntityModel::getTexturedModelData);
         event.register(WILDFIRE_CROWN_LAYER, WildfireEntityModel::getTexturedModelData);

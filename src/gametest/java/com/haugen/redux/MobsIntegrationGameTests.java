@@ -37,7 +37,7 @@ public class MobsIntegrationGameTests implements FabricGameTest {
         helper.assertTrue(!FabricLoader.getInstance().isModLoaded("friendsandfoes"),
                 "Redux must initialize the integrated content without a separate Friends & Foes mod");
         for (String name : List.of("barnacle", "penguin", "copper_golem", "crab", "glare", "iceologer",
-                "illusioner", "ice_chunk", "mauler", "moobloom", "rascal", "tuff_golem", "wildfire", "player_illusion")) {
+                "illusioner", "ice_chunk", "mauler", "rascal", "tuff_golem", "wildfire", "player_illusion")) {
             var id = FriendsAndFoes.makeID(name);
             helper.assertTrue(id.getNamespace().equals(MinecraftRedux.MOD_ID), "Integrated mob must use the Redux namespace");
             helper.assertTrue(BuiltInRegistries.ENTITY_TYPE.containsKey(id), "Missing integrated entity: " + id);
