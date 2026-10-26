@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft-redux:golden_grass",
+    "minecraft-redux:lavender",
+    "minecraft-redux:cattail",
+    "minecraft-redux:mega_fern",
+    "minecraft-redux:ash",
+    "minecraft-redux:hot_ash"
+  ]
+}

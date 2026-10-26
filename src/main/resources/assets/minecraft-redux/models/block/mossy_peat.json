@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "minecraft-redux:block/mossy_peat_side",
+    "top": "minecraft-redux:block/mossy_peat_top",
+    "bottom": "minecraft-redux:block/peat"
+  }
+}

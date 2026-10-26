@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft-redux:arid_highlands",
+      "required": false
+    },
+    {
+      "id": "minecraft-redux:shrubby_highlands",
+      "required": false
+    },
+    {
+      "id": "minecraft-redux:woody_highlands",
+      "required": false
+    }
+  ]
+}

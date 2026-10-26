@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft-redux:alpine_massif",
+    "minecraft-redux:alpine_meadows",
+    "minecraft-redux:ancient_forest",
+    "minecraft-redux:charred_forest",
+    "minecraft-redux:cypress_fields",
+    "minecraft-redux:golden_wilds",
+    "minecraft-redux:grapevine_fields",
+    "minecraft-redux:petrified_badlands",
+    "minecraft-redux:scorched_dunes",
+    "minecraft-redux:tropical_basin"
+  ]
+}

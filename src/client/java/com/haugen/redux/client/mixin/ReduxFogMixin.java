@@ -1,6 +1,7 @@
 package com.haugen.redux.client.mixin;
 
 import com.haugen.redux.client.atmosphere.AtmosphereConfig;
+import com.haugen.redux.client.atmosphere.BiomeFog;
 import com.haugen.redux.client.atmosphere.FogDistanceCurve;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Camera;
@@ -20,6 +21,12 @@ public abstract class ReduxFogMixin {
     @Inject(method = "setupFog", at = @At("TAIL"))
     private static void redux$distanceFog(Camera camera, FogRenderer.FogMode mode, float renderDistance,
                                          boolean thickFog, float partialTick, CallbackInfo ci) {
+        redux$applyDistanceFog(camera, mode, renderDistance, thickFog, partialTick);
+        BiomeFog.apply(camera, mode, renderDistance, partialTick);
+    }
+
+    private static void redux$applyDistanceFog(Camera camera, FogRenderer.FogMode mode, float renderDistance,
+                                              boolean thickFog, float partialTick) {
         AtmosphereConfig config = AtmosphereConfig.INSTANCE;
         Minecraft client = Minecraft.getInstance();
         FogType fluid = camera.getFluidInCamera();

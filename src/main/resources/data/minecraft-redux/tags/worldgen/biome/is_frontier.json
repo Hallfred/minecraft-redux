@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft-redux:golden_wilds",
+    {
+      "id": "minecraft-redux:oak_savanna",
+      "required": false
+    }
+  ]
+}

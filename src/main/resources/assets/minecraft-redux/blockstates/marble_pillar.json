@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "minecraft-redux:block/marble_pillar"
+    },
+    "axis=x": {
+      "model": "minecraft-redux:block/marble_pillar",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "minecraft-redux:block/marble_pillar",
+      "x": 90
+    }
+  }
+}

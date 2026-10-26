@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "snowy=false": {
+      "model": "minecraft-redux:block/marble_grass"
+    },
+    "snowy=true": {
+      "model": "minecraft-redux:block/marble_grass_snow"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft-redux:block/dried_ghast",
+  "textures": {
+    "bottom": "minecraft-redux:block/dried_ghast_hydration_0_bottom",
+    "east": "minecraft-redux:block/dried_ghast_hydration_0_west",
+    "north": "minecraft-redux:block/dried_ghast_hydration_0_north",
+    "particle": "minecraft-redux:block/dried_ghast_hydration_0_north",
+    "south": "minecraft-redux:block/dried_ghast_hydration_0_south",
+    "tentacles": "minecraft-redux:block/dried_ghast_hydration_0_tentacles",
+    "top": "minecraft-redux:block/dried_ghast_hydration_0_top",
+    "west": "minecraft-redux:block/dried_ghast_hydration_0_east"
+  }
+}

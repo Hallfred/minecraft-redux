@@ -1,41 +1,47 @@
 {
-	"schemaVersion": 1,
-	"id": "minecraft-redux",
-	"version": "${version}",
-	"name": "Minecraft Redux",
-	"description": "This is an example description! Tell everyone what your mod is about!",
-	"authors": [
-		"Me!"
-	],
-	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
-	},
-	"license": "CC0-1.0",
-	"icon": "assets/minecraft-redux/icon.png",
-	"environment": "*",
-	"entrypoints": {
-		"main": [
-			"com.haugen.redux.MinecraftRedux"
-		],
-		"client": [
-			"com.haugen.redux.client.MinecraftReduxClient"
-		],
-		"fabric-datagen": [
-			"com.haugen.redux.client.MinecraftReduxDataGenerator"
-		]
-	},
-	"mixins": [
-		"minecraft-redux.mixins.json",
-		{
-			"config": "minecraft-redux.client.mixins.json",
-			"environment": "client"
-		}
-	],
-	"depends": {
-		"fabricloader": ">=0.19.5",
-		"minecraft": "~1.21.1",
-		"java": ">=21",
-		"fabric-api": "*"
-	}
+  "schemaVersion": 1,
+  "id": "minecraft-redux",
+  "version": "${version}",
+  "name": "Minecraft Redux",
+  "description": "New creatures, plants, equipment, and world generation for Minecraft, including integrated Friends & Foes content.",
+  "license": "LicenseRef-Minecraft-Redux",
+  "accessWidener": "minecraft-redux.accesswidener",
+  "icon": "assets/minecraft-redux/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.haugen.redux.MinecraftRedux",
+      "com.haugen.redux.content.removal.ReduxContentPurge"
+    ],
+    "client": [
+      "com.haugen.redux.client.MinecraftReduxClient"
+    ],
+    "fabric-datagen": [
+      "com.haugen.redux.datagen.MinecraftReduxDataGenerator"
+    ]
+  },
+  "mixins": [
+    "minecraft-redux.mixins.json",
+    "minecraft-redux.mobs.mixins.json",
+    {
+      "config": "minecraft-redux.client.mixins.json",
+      "environment": "client"
+    },
+    {
+      "config": "minecraft-redux.mobs.client.mixins.json",
+      "environment": "client"
+    },
+    "minecraft-redux.purge.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "geckolib": ">=4.7.7",
+    "resourcefullib": ">=3.0.12"
+  },
+  "breaks": {
+    "friendsandfoes": "*"
+  }
 }

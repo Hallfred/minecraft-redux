@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft-redux:golden_wilds",
+    "minecraft-redux:grapevine_fields",
+    "minecraft-redux:petrified_badlands",
+    "minecraft-redux:scorched_dunes"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp",
+    "minecraft:dark_forest",
+    "#minecraft:is_jungle",
+    "#minecraft:is_savanna",
+    "minecraft-redux:grapevine_fields",
+    "minecraft-redux:golden_wilds",
+    "minecraft-redux:cypress_fields"
+  ]
+}

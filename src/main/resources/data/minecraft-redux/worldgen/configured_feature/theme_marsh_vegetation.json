@@ -1,0 +1,7 @@
+{
+  "type": "minecraft-redux:themed_landscape",
+  "config": {
+    "theme": "marsh",
+    "terrain": false
+  }
+}

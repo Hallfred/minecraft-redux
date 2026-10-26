@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft-redux:cypress_log",
+    "minecraft-redux:cypress_wood",
+    "minecraft-redux:stripped_cypress_log",
+    "minecraft-redux:stripped_cypress_wood"
+  ]
+}

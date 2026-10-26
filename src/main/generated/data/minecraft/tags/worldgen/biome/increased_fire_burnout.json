@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft-redux:alpine_massif",
+    "minecraft-redux:bamboo_wetlands",
+    "minecraft-redux:marsh",
+    "minecraft-redux:tropical_basin"
+  ]
+}

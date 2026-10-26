@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "minecraft-redux:block/cypress_hanging_sign"
+    }
+  }
+}

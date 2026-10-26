@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft-redux:bamboo_wetlands",
+    "minecraft-redux:golden_wilds",
+    "minecraft-redux:grapevine_fields",
+    "minecraft-redux:marble_cliffs",
+    "minecraft-redux:marsh",
+    "minecraft-redux:scorched_dunes"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft-redux:potted_golden_grass",
+    "minecraft-redux:potted_lavender",
+    "minecraft-redux:potted_cypress_sapling"
+  ]
+}
