@@ -23,9 +23,6 @@ public final class FriendsAndFoesClient {
         });
         RegisterEntityRenderersEvent.EVENT.addListener(FriendsAndFoesEntityRenderers::registerEntityRenderers);
 
-        RegisterRenderLayersEvent.EVENT.addListener(event -> event.register(RenderType.cutout(),
-                FriendsAndFoesBlocks.BUTTERCUP.get(), FriendsAndFoesBlocks.POTTED_BUTTERCUP.get()));
-
         RegisterEntityLayersEvent.EVENT.addListener(FriendsAndFoesEntityModelLayers::registerEntityLayers);
     }
 }

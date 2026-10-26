@@ -27,7 +27,6 @@ public class FriendsAndFoesItemGroups {
             ).map(item -> item.get().getDefaultInstance()).forEach(event::add);
         } else if (event.type() == AddItemGroupEntriesEvent.Type.NATURAL) {
             Stream.of(
-                    FriendsAndFoesItems.BUTTERCUP,
                     FriendsAndFoesItems.PENGUIN_EGG,
                     FriendsAndFoesItems.CRAB_EGG
             ).map(item -> item.get().getDefaultInstance()).forEach(event::add);

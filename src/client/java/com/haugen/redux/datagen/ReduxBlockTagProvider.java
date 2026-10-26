@@ -48,8 +48,7 @@ public class ReduxBlockTagProvider extends FabricTagProvider.BlockTagProvider {
 
         // Assign blocks that are mineable with a hoe (standard for leaves)
         getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_HOE)
-                .add(ReduxBlocks.PALM_LEAVES)
-                .add(FriendsAndFoesBlocks.BUTTERCUP.get());
+                .add(ReduxBlocks.PALM_LEAVES);
 
         // Add blocks to vanilla material categorizations
         getOrCreateTagBuilder(BlockTags.LEAVES)

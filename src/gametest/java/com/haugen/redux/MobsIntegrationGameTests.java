@@ -97,8 +97,6 @@ public class MobsIntegrationGameTests implements FabricGameTest {
     public void mergedTagsRetainBothContentSets(GameTestHelper helper) {
         helper.assertTrue(ReduxBlocks.PALM_LEAVES.defaultBlockState().is(BlockTags.MINEABLE_WITH_HOE),
                 "Palm leaves must remain mineable with a hoe");
-        helper.assertTrue(FriendsAndFoesBlocks.BUTTERCUP.get().defaultBlockState().is(BlockTags.MINEABLE_WITH_HOE),
-                "Buttercups must remain mineable with a hoe after merging the datapacks");
         helper.succeed();
     }
 

@@ -88,8 +88,6 @@ public final class FriendsAndFoes {
 
     public static void lateInit() {
         FriendsAndFoesBlockEntityTypes.lateInit();
-        FriendsAndFoesItems.registerCompostableItems();
-        PlatformHooks.BIOME_MODIFICATIONS.addButtercupFeature();
     }
 
     private static void registerServerDataListeners(final RegisterReloadListenerEvent event) {

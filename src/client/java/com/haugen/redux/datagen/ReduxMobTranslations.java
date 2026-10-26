@@ -10,7 +10,6 @@ final class ReduxMobTranslations {
     }
 
     static void addTranslations(TranslationBuilder builder) {
-        builder.add("block.minecraft-redux.buttercup", "Buttercup");
         builder.add("block.minecraft-redux.copper_button", "Copper Button");
         builder.add("block.minecraft-redux.exposed_copper_button", "Exposed Copper Button");
         builder.add("block.minecraft-redux.weathered_copper_button", "Weathered Copper Button");
@@ -19,7 +18,6 @@ final class ReduxMobTranslations {
         builder.add("block.minecraft-redux.waxed_exposed_copper_button", "Waxed Exposed Copper Button");
         builder.add("block.minecraft-redux.waxed_weathered_copper_button", "Waxed Weathered Copper Button");
         builder.add("block.minecraft-redux.waxed_oxidized_copper_button", "Waxed Oxidized Copper Button");
-        builder.add("block.minecraft-redux.potted_buttercup", "Potted Buttercup");
         builder.add("block.minecraft-redux.crab_egg", "Crab Egg");
         builder.add("entity.minecraft-redux.copper_golem", "Copper Golem");
         builder.add("entity.minecraft-redux.crab", "Crab");
@@ -33,7 +31,6 @@ final class ReduxMobTranslations {
         builder.add("entity.minecraft-redux.player_illusion", "Player Illusion");
         builder.add("effect.minecraft-redux.reach", "Reach");
         builder.add("effect.minecraft-redux.reach.description", "Increases the range of block interactions.");
-        builder.add("item.minecraft-redux.buttercup", "Buttercup");
         builder.add("item.minecraft-redux.glare_spawn_egg", "Glare Spawn Egg");
         builder.add("item.minecraft-redux.copper_golem_spawn_egg", "Copper Golem Spawn Egg");
         builder.add("item.minecraft-redux.crab_spawn_egg", "Crab Spawn Egg");
