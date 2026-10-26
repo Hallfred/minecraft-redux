@@ -9,8 +9,8 @@ import net.minecraft.core.registries.Registries;
 
 import java.util.concurrent.CompletableFuture;
 
-public final class ReduxWorldgenProvider extends FabricDynamicRegistryProvider {
-    public ReduxWorldgenProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> future) {
+public final class ReduxFeatureProvider extends FabricDynamicRegistryProvider {
+    public ReduxFeatureProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> future) {
         super(output, future);
     }
 

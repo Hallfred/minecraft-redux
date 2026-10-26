@@ -130,6 +130,29 @@ refactor introduces no additional stone content.
 
 ## Feature and registry ownership
 
+`registry.ReduxBiomes` owns the ordered biome catalog, named keys, and vanilla
+sources used to inherit biome tags. Use `keys()` or `definitions()` to enumerate
+the catalog and `byName()` for a checked lookup. The public catalog views are
+immutable; adding a biome includes its tag source in the same declaration.
+
+`ReduxWorldGeneration.register()` owns feature codecs, tree codecs, placement
+modifiers, and biome feature additions. All terrain code lives under `worldgen/`,
+including `feature/`, `tree/`, and `ReduxSurfaceRules`. Worldgen keys remain in
+`worldgen.ReduxConfiguredFeatures`, shared by saplings and datagen.
+
+`content.plant.BiomePlants` owns decorative biome plants as concrete block values,
+and uses `BlockRegistration` for their items and pots. `content.wood.WoodContent`
+owns Palm and the Cypress tree. `CypressTree` keeps its legacy building-block IDs
+for saved worlds, while the removal policy controls their availability. It also
+registers sign block-entity support directly. Flower-pot constructors provide the
+vanilla lookup; no separate pot or sign hook catalogs are needed.
+
+All generators and their validation helpers live in the client source set's
+`datagen/` package. `ReduxTerrainProvider` generates vanilla terrain overrides;
+`ReduxFeatureProvider` exports Java-defined configured and placed features.
+Client rendering stays in `client/`. Keep generated JSON unchanged when moving
+code unless a data change is explicitly intended.
+
 Use `BlockRegistration.withItem(path, block)` for a normal block/item pair, its
 item-properties overload for edible or special items, and `withoutItem` for crops
 with a separate seed item. Use `ReduxItems.register(path, item)` for custom items.

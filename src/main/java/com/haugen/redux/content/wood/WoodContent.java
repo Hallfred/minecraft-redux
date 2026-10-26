@@ -12,6 +12,7 @@ public final class WoodContent {
     private static final List<WoodSet> SETS = new ArrayList<>();
 
     public static final WoodSet PALM = add(WoodSet.registerBasic("palm", "Palm"));
+    public static final CypressTree CYPRESS = new CypressTree();
 
     private WoodContent() {
     }
@@ -26,6 +27,7 @@ public final class WoodContent {
     }
 
     public static void register() {
+        CYPRESS.register();
         var fire = FlammableBlockRegistry.getDefaultInstance();
         for (WoodSet set : SETS) {
             // Existing Palm behavior is preserved; new full families use normal wood fire rules.

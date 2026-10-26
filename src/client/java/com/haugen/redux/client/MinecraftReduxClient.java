@@ -26,17 +26,17 @@ public class MinecraftReduxClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ThemedBiomeEffects.register();
-        for (var set : java.util.List.of(com.haugen.redux.block.ReduxBlocks.CYPRESS)) {
+        for (var set : java.util.List.of(com.haugen.redux.content.wood.WoodContent.CYPRESS)) {
             BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutoutMipped(), set.leaves);
             BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), set.sapling, set.pottedSapling,
                     set.blocks.get(set.name + "_door"), set.blocks.get(set.name + "_trapdoor"));
         }
-        BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.haugen.redux.block.ReduxBlocks.CATTAIL.get(), com.haugen.redux.block.ReduxBlocks.GOLDEN_GRASS, com.haugen.redux.block.ReduxBlocks.SCORCHED_GRASS.get(), com.haugen.redux.block.ReduxBlocks.LAVENDER.get());
-        com.haugen.redux.block.ReduxBlocks.SUCCULENTS.forEach(plant -> BlockRenderLayerMap.INSTANCE.putBlock(plant.get(), RenderType.cutout()));
+        BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.haugen.redux.content.plant.BiomePlants.CATTAIL, com.haugen.redux.content.plant.BiomePlants.GOLDEN_GRASS, com.haugen.redux.content.plant.BiomePlants.SCORCHED_GRASS, com.haugen.redux.content.plant.BiomePlants.LAVENDER);
+        com.haugen.redux.content.plant.BiomePlants.SUCCULENTS.forEach(plant -> BlockRenderLayerMap.INSTANCE.putBlock(plant, RenderType.cutout()));
         net.minecraft.core.registries.BuiltInRegistries.BLOCK.stream().filter(block -> net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals("minecraft-redux") && block instanceof net.minecraft.world.level.block.FlowerPotBlock).forEach(block -> BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout()));
         ColorProviderRegistry.BLOCK.register((state, level, pos, tint) -> level != null && pos != null
-                ? BiomeColors.getAverageGrassColor(level, pos) : GrassColor.getDefaultColor(), com.haugen.redux.block.ReduxBlocks.CATTAIL.get());
-        ColorProviderRegistry.ITEM.register((stack, tint) -> tint == 0 ? GrassColor.getDefaultColor() : -1, com.haugen.redux.block.ReduxBlocks.CATTAIL.get().asItem());
+                ? BiomeColors.getAverageGrassColor(level, pos) : GrassColor.getDefaultColor(), com.haugen.redux.content.plant.BiomePlants.CATTAIL);
+        ColorProviderRegistry.ITEM.register((stack, tint) -> tint == 0 ? GrassColor.getDefaultColor() : -1, com.haugen.redux.content.plant.BiomePlants.CATTAIL.asItem());
 
         MobsRendering.register();
         EntityRendererRegistry.register(ReduxEntities.BASS, com.haugen.redux.client.entity.renderer.BassRenderer::new);

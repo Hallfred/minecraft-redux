@@ -1,4 +1,4 @@
-package com.haugen.redux.client;
+package com.haugen.redux.datagen;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -19,11 +19,11 @@ import java.util.concurrent.CompletableFuture;
 import java.util.zip.ZipFile;
 
 /** Generates vanilla-compatible worldgen data from this Minecraft version's original resources. */
-public final class ReduxWorldgenProvider implements DataProvider {
+public final class ReduxTerrainProvider implements DataProvider {
 	private static final String PREFIX = "minecraft-redux:";
 	private final FabricDataOutput output;
 
-	public ReduxWorldgenProvider(FabricDataOutput output) {
+	public ReduxTerrainProvider(FabricDataOutput output) {
 		this.output = output;
 	}
 
@@ -122,7 +122,7 @@ public final class ReduxWorldgenProvider implements DataProvider {
 				JsonObject settings = read(vanilla, "noise_settings/" + preset);
 				var surfaceRules = new com.google.gson.JsonArray();
 				surfaceRules.add(net.minecraft.world.level.levelgen.SurfaceRules.RuleSource.CODEC.encodeStart(com.mojang.serialization.JsonOps.INSTANCE,
-						com.haugen.redux.world.ReduxSurfaceRules.makeRules()).getOrThrow());
+						com.haugen.redux.worldgen.ReduxSurfaceRules.makeRules()).getOrThrow());
 				surfaceRules.add(settings.get("surface_rule"));
 				var surfaces = new JsonObject(); surfaces.addProperty("type", "minecraft:sequence"); surfaces.add("sequence", surfaceRules);
 				settings.add("surface_rule", surfaces);

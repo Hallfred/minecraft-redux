@@ -36,6 +36,48 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class ThemedBiomeGameTests implements FabricGameTest {
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void biomeCatalogMatchesLoadedDataAndRejectsRetiredThemes(GameTestHelper helper) {
+        var biomes = helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME);
+        var loaded = biomes.keySet().stream().filter(id -> id.getNamespace().equals(MinecraftRedux.MOD_ID))
+                .collect(java.util.stream.Collectors.toSet());
+        var declared = ReduxBiomes.keys().stream().map(net.minecraft.resources.ResourceKey::location)
+                .collect(java.util.stream.Collectors.toSet());
+        helper.assertTrue(loaded.equals(declared), "Loaded biomes and the catalog must agree");
+        for (var definition : ReduxBiomes.definitions()) {
+            helper.assertTrue(biomes.containsKey(definition.vanillaSource()), "Missing tag-inheritance source for " + definition.name());
+            helper.assertTrue(ReduxBiomes.byName(definition.name()).equals(definition.key()), "Biome lookup must retain its registry key");
+            var json = new com.google.gson.JsonObject();
+            json.addProperty("theme", definition.name());
+            helper.assertTrue(ThemedLandscapeFeature.Config.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, json).result().isPresent(),
+                    "Declared landscape themes must decode: " + definition.name());
+        }
+        for (String name : java.util.List.of("grapevine_shrublands", "missing_theme")) {
+            var json = new com.google.gson.JsonObject();
+            json.addProperty("theme", name);
+            var result = ThemedLandscapeFeature.Config.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, json);
+            helper.assertTrue(result.error().isPresent() && result.error().orElseThrow().message().contains(name),
+                    "Unknown themes need a descriptive codec error: " + name);
+        }
+        var sapling = new com.google.gson.JsonObject();
+        sapling.addProperty("theme", "silver_fir");
+        helper.assertTrue(ThemedLandscapeFeature.Config.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, sapling).result().isPresent(),
+                "The standalone fir sapling theme must remain valid");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void legacyCypressSignsRetainTheirBlockEntitySupport(GameTestHelper helper) {
+        var tree = com.haugen.redux.content.wood.WoodContent.CYPRESS;
+        for (var block : java.util.List.of(tree.sign, tree.wallSign))
+            helper.assertTrue(net.minecraft.world.level.block.entity.BlockEntityType.SIGN.isValid(block.defaultBlockState()),
+                    "Legacy cypress signs must retain their block entity");
+        for (var block : java.util.List.of(tree.hangingSign, tree.hangingWallSign))
+            helper.assertTrue(net.minecraft.world.level.block.entity.BlockEntityType.HANGING_SIGN.isValid(block.defaultBlockState()),
+                    "Legacy cypress hanging signs must retain their block entity");
+        helper.succeed();
+    }
+
     @GameTest(template = EMPTY_STRUCTURE, batch = "wetland_chunk_generation", timeoutTicks = 1200)
     public void wetlandChunksHaveSupportedGrass(GameTestHelper helper) throws Exception {
         for (var wetland : java.util.List.of(ReduxBiomes.BAMBOO_WETLANDS, ReduxBiomes.MARSH)) {
@@ -124,7 +166,7 @@ public class ThemedBiomeGameTests implements FabricGameTest {
         var access = helper.getLevel().registryAccess();
         var climates = access.registryOrThrow(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST)
                 .get(net.minecraft.resources.ResourceLocation.withDefaultNamespace("overworld")).parameters();
-        for (var key : ReduxBiomes.BiomesHashMap.values()) {
+        for (var key : ReduxBiomes.keys()) {
             helper.assertTrue(climates.values().stream().anyMatch(pair -> pair.getSecond().is(key)), "No natural climate cells for " + key.location());
         }
         var surfaceBiomes = climates.values().stream().map(com.mojang.datafixers.util.Pair::getSecond).distinct().toList();
@@ -203,7 +245,7 @@ public class ThemedBiomeGameTests implements FabricGameTest {
         for (int seed = 0; seed < 16; seed++) {
             Terrain terrain = new Terrain(helper.getLevel(), "marble_cliffs", 65, Blocks.CALCITE, seed, 0);
             terrain.place(true, 7);
-            for (var entry : terrain.blocks.entrySet()) if (entry.getValue().is(com.haugen.redux.block.ReduxBlocks.FOAMY_SUCCULENT.get())) {
+            for (var entry : terrain.blocks.entrySet()) if (entry.getValue().is(com.haugen.redux.content.plant.BiomePlants.FOAMY_SUCCULENT)) {
                 helper.assertTrue(entry.getKey().getY() == 63 && entry.getValue().canSurvive(terrain.level, entry.getKey()), "Foamy succulents need solid grotto ledges");
                 succulents++;
             }
@@ -443,7 +485,7 @@ public class ThemedBiomeGameTests implements FabricGameTest {
 
     @GameTest(template = EMPTY_STRUCTURE)
     public void goldenGrassIsOneBlockAndCollectsWithShears(GameTestHelper helper) {
-        var grass = com.haugen.redux.block.ReduxBlocks.GOLDEN_GRASS;
+        var grass = com.haugen.redux.content.plant.BiomePlants.GOLDEN_GRASS;
         var level = helper.getLevel();
         BlockPos p = helper.absolutePos(new BlockPos(2, 2, 2));
         for (Block soil : java.util.List.of(Blocks.SAND, Blocks.GRASS_BLOCK, Blocks.TERRACOTTA)) {
@@ -730,7 +772,7 @@ public class ThemedBiomeGameTests implements FabricGameTest {
                 case "getHeightmapPos" -> { BlockPos p = (BlockPos)args[1]; yield new BlockPos(p.getX(), surface(p.getX(), p.getZ()), p.getZ()); }
                 case "getHeight" -> args == null || args.length == 0 ? 384 : surface((int)args[1], (int)args[2]);
                 case "getBiome" -> server.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(
-                        ((BlockPos)args[0]).getX() >= biomeBoundaryX ? Biomes.PLAINS : ReduxBiomes.BiomesHashMap.get(theme));
+                        ((BlockPos)args[0]).getX() >= biomeBoundaryX ? Biomes.PLAINS : ReduxBiomes.byName(theme));
                 case "registryAccess" -> server.registryAccess();
                 case "getLevel" -> server;
                 case "getSeed" -> seed;

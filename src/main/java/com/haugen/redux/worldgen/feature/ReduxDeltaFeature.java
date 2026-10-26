@@ -1,8 +1,8 @@
-package com.haugen.redux.world.feature;
+package com.haugen.redux.worldgen.feature;
 
 import com.google.common.collect.ImmutableList;
 import com.mojang.serialization.Codec;
-import com.haugen.redux.block.ReduxBlocks;
+import com.haugen.redux.content.plant.BiomePlants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.FluidTags;

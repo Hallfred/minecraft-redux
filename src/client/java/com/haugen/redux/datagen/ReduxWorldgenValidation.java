@@ -1,4 +1,4 @@
-package com.haugen.redux.client;
+package com.haugen.redux.datagen;
 
 import com.haugen.redux.MinecraftRedux;
 import com.google.gson.JsonParser;

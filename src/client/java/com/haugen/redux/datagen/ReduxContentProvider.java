@@ -1,8 +1,9 @@
-package com.haugen.redux.client;
+package com.haugen.redux.datagen;
 
 import com.google.gson.*;
 import com.haugen.redux.MinecraftRedux;
-import com.haugen.redux.block.ReduxBlocks;
+import com.haugen.redux.content.plant.BiomePlants;
+import com.haugen.redux.registry.ReduxBiomes;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.CachedOutput;
@@ -57,7 +58,7 @@ final class ReduxContentProvider {
     }
     private void plants() throws IOException {
         var plants = new ArrayList<>(List.of("golden_grass", "scorched_grass", "lavender"));
-        ReduxBlocks.SUCCULENTS.forEach(plant -> plants.add(id(plant.get())));
+        BiomePlants.SUCCULENTS.forEach(plant -> plants.add(id(plant)));
         for (String name : plants) {
             String blockTexture = name.equals("scorched_grass") ? "minecraft-redux:item/scorched_grass" : "minecraft-redux:block/" + name;
             String plantTexture = name.equals("lavender") ? "minecraft-redux:block/potted_lavender" : blockTexture;
@@ -93,7 +94,6 @@ final class ReduxContentProvider {
         }
         save("data/minecraft-redux/loot_table/blocks/cattail.json", cattailLoot);
         language.addProperty("block.minecraft-redux.cattail", "Cattail");
-        for (var name : com.haugen.redux.registry.ReduxBiomes.BiomesHashMap.keySet()) language.addProperty("biome.minecraft-redux." + name, title(name));
         plants.add("cattail");
         tag("block", "replaceable", plants.stream().map(name -> "minecraft-redux:" + name).toList());
         tag("block", "replaceable_by_trees", plants.stream().map(name -> "minecraft-redux:" + name).toList());
@@ -103,25 +103,9 @@ final class ReduxContentProvider {
                 .map(name -> "minecraft-redux:potted_" + name).toList());
     }
 
-    private void patch(String plant, int chance, int tries) {
-        save("data/minecraft-redux/worldgen/configured_feature/patch_" + plant + ".json", json("""
-                {"type":"minecraft:random_patch","config":{"tries":%d,"xz_spread":5,"y_spread":2,
-                "feature":{"feature":{"type":"minecraft:simple_block","config":{"to_place":{
-                "type":"minecraft:simple_state_provider","state":{"Name":"minecraft-redux:%s"}}}},
-                "placement":[{"type":"minecraft:block_predicate_filter","predicate":{"type":"minecraft:all_of",
-                "predicates":[{"type":"minecraft:matching_blocks","blocks":"minecraft:air"},
-                {"type":"minecraft:would_survive","state":{"Name":"minecraft-redux:%s"}}]}}]}}}
-                """.formatted(tries, plant, plant)));
-        save("data/minecraft-redux/worldgen/placed_feature/patch_" + plant + ".json", json("""
-                {"feature":"minecraft-redux:patch_%s","placement":[
-                {"type":"minecraft:rarity_filter","chance":%d},{"type":"minecraft:in_square"},
-                {"type":"minecraft:heightmap","heightmap":"MOTION_BLOCKING_NO_LEAVES"},{"type":"minecraft:biome"}]}
-                """.formatted(plant, chance)));
-    }
-
     private void wood(ZipFile vanilla) throws IOException {
         var removal = com.haugen.redux.content.removal.ReduxContentRemovalPolicy.INSTANCE;
-        for (var set : List.of(ReduxBlocks.CYPRESS)) {
+        for (var set : List.of(com.haugen.redux.content.wood.WoodContent.CYPRESS)) {
             language.addProperty("tag.item.minecraft-redux." + set.name + "_logs", title(set.name) + " Logs");
             for (var entry : set.blocks.entrySet()) {
                 String name = entry.getKey(), sourceName = name.replace(set.name, "oak");
@@ -182,21 +166,14 @@ final class ReduxContentProvider {
         }
     }
     private void biomeTags(ZipFile vanilla) throws IOException {
-        Map<String, String> sources = Map.ofEntries(
-                Map.entry("marsh", "swamp"), Map.entry("bamboo_wetlands", "mangrove_swamp"),
-                Map.entry("golden_wilds", "savanna"), Map.entry("cypress_fields", "forest"),
-                Map.entry("blooming_dunes", "desert"), Map.entry("marble_cliffs", "stony_shore"),
-                Map.entry("alpine_meadows", "meadow"), Map.entry("alpine_massif", "jagged_peaks"),
-                Map.entry("ancient_forest", "old_growth_spruce_taiga"), Map.entry("charred_forest", "taiga"),
-                Map.entry("petrified_badlands", "badlands"), Map.entry("tropical_basin", "jungle"),
-                Map.entry("scorched_dunes", "desert"), Map.entry("grapevine_fields", "savanna"));
-        tag("worldgen/biome", "is_overworld", sources.keySet().stream().sorted().map(name -> "minecraft-redux:" + name).toList());
+        var definitions = ReduxBiomes.definitions();
+        tag("worldgen/biome", "is_overworld", definitions.stream().map(definition -> definition.key().location().toString()).sorted().toList());
         String prefix = "data/minecraft/tags/worldgen/biome/";
         for (var entry : vanilla.stream().filter(entry -> entry.getName().startsWith(prefix) && entry.getName().endsWith(".json")).toList()) {
             try (var reader = new InputStreamReader(vanilla.getInputStream(entry), StandardCharsets.UTF_8)) {
                 var values = JsonParser.parseReader(reader).getAsJsonObject().getAsJsonArray("values");
-                var additions = sources.entrySet().stream().filter(source -> values.contains(new JsonPrimitive("minecraft:" + source.getValue())))
-                        .map(source -> "minecraft-redux:" + source.getKey()).sorted().toList();
+                var additions = definitions.stream().filter(definition -> values.contains(new JsonPrimitive(definition.vanillaSource().location().toString())))
+                        .map(definition -> definition.key().location().toString()).sorted().toList();
                 if (!additions.isEmpty()) tag("worldgen/biome", entry.getName().substring(prefix.length(), entry.getName().length() - 5), additions);
             }
         }

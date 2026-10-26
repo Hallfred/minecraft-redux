@@ -1,4 +1,4 @@
-package com.haugen.redux.world.foliage_placer;
+package com.haugen.redux.worldgen.tree;
 
 import com.mojang.datafixers.Products;
 import com.mojang.serialization.Codec;
@@ -31,7 +31,7 @@ public class BirchFoliagePlacer extends FoliagePlacer {
   }
 
   protected FoliagePlacerType<?> type() {
-    return com.haugen.redux.registry.ReduxWorldGen.BIRCH_FOLIAGE_PLACER_TYPE;
+    return ReduxTreePlacers.BIRCH_FOLIAGE;
   }
 
   protected void createFoliage(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, int trunkHeight, FoliageAttachment treeNode,

@@ -24,8 +24,8 @@ final class ReduxDataProvider implements DataProvider {
         providers = List.of(new ReduxContentPurgeProvider(output), new ReduxModelProvider(output),
                 new ReduxLanguageProvider(output, registries), new ReduxBlockTagProvider(output, registries),
                 new ReduxItemTagProvider(output, registries), new ReduxLootTableProvider(output, registries),
-                new ReduxRecipeProvider(output, registries), new ReduxWorldgenProvider(output, registries),
-                new com.haugen.redux.client.ReduxWorldgenProvider(output), new ReduxThemedDataProvider(output));
+                new ReduxRecipeProvider(output, registries), new ReduxFeatureProvider(output, registries),
+                new ReduxTerrainProvider(output), new ReduxThemedDataProvider(output));
     }
 
     @Override public CompletableFuture<?> run(CachedOutput cache) {
@@ -42,7 +42,7 @@ final class ReduxDataProvider implements DataProvider {
             try {
                 for (var file : files.entrySet()) cache.writeIfNeeded(file.getKey(), file.getValue(), Hashing.sha1().hashBytes(file.getValue()));
             } catch (IOException exception) { throw new UncheckedIOException(exception); }
-            com.haugen.redux.client.ReduxWorldgenValidation.verify(output.getOutputFolder());
+            ReduxWorldgenValidation.verify(output.getOutputFolder());
         });
     }
 

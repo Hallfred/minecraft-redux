@@ -1,4 +1,4 @@
-package com.haugen.redux.world.feature;
+package com.haugen.redux.worldgen.feature;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;

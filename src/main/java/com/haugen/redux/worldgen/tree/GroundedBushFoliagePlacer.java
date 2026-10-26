@@ -1,4 +1,4 @@
-package com.haugen.redux.world.foliage_placer;
+package com.haugen.redux.worldgen.tree;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -32,7 +32,7 @@ public class GroundedBushFoliagePlacer extends FoliagePlacer {
   }
 
   protected FoliagePlacerType<?> type() {
-    return com.haugen.redux.registry.ReduxWorldGen.GROUNDED_BUSH_PLACER_TYPE;
+    return ReduxTreePlacers.GROUNDED_BUSH_FOLIAGE;
   }
 
   protected void createFoliage(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, int trunkHeight, FoliageAttachment treeNode,

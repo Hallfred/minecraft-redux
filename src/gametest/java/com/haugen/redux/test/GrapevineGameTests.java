@@ -1,6 +1,6 @@
 package com.haugen.redux.test;
 
-import com.haugen.redux.block.ReduxBlocks;
+import com.haugen.redux.content.plant.BiomePlants;
 import com.haugen.redux.entity.WarmGoat;
 import com.haugen.redux.registry.ReduxBiomes;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
@@ -28,7 +28,7 @@ public final class GrapevineGameTests implements FabricGameTest {
 				.get(net.minecraft.resources.ResourceLocation.withDefaultNamespace("overworld")).parameters();
 		net.minecraft.world.level.biome.FeatureSorter.buildFeaturesPerStep(climate.values().stream()
 				.map(com.mojang.datafixers.util.Pair::getSecond).distinct().toList(), biome -> biome.value().getGenerationSettings().features(), true);
-		for (var key : ReduxBiomes.BiomesHashMap.values()) {
+		for (var key : ReduxBiomes.keys()) {
 			helper.setBiome(key);
 			for (var step : biomes.getOrThrow(key).getGenerationSettings().features()) {
 				for (var feature : step) {
@@ -44,7 +44,7 @@ public final class GrapevineGameTests implements FabricGameTest {
 	public void cypressSaplingsGrowIntoTheirOwnWood(GameTestHelper helper) {
 		var level = helper.getLevel();
 		BlockPos origin = helper.absolutePos(new BlockPos(4, 2, 4));
-		for (var set : java.util.List.of(ReduxBlocks.CYPRESS)) {
+		for (var set : java.util.List.of(com.haugen.redux.content.wood.WoodContent.CYPRESS)) {
 			for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-8, -1, -8), origin.offset(8, 22, 8))) {
 				level.setBlock(pos, pos.getY() == origin.getY() - 1 ? Blocks.GRASS_BLOCK.defaultBlockState() : Blocks.AIR.defaultBlockState(), 2);
 			}
@@ -69,10 +69,10 @@ public final class GrapevineGameTests implements FabricGameTest {
 	public void newPlantsSurviveAndDropTheirOwnItems(GameTestHelper helper) {
 		var level = helper.getLevel();
 		BlockPos pos = helper.absolutePos(new BlockPos(3, 2, 3));
-		var plants = new java.util.ArrayList<Block>(java.util.List.of(ReduxBlocks.SCORCHED_GRASS.get(), ReduxBlocks.LAVENDER.get()));
-		ReduxBlocks.SUCCULENTS.forEach(plant -> plants.add(plant.get()));
+		var plants = new java.util.ArrayList<Block>(java.util.List.of(BiomePlants.SCORCHED_GRASS, BiomePlants.LAVENDER));
+		BiomePlants.SUCCULENTS.forEach(plant -> plants.add(plant));
 		for (Block plant : plants) {
-			var soil = plant == ReduxBlocks.LAVENDER.get() ? Blocks.GRASS_BLOCK : Blocks.SAND;
+			var soil = plant == BiomePlants.LAVENDER ? Blocks.GRASS_BLOCK : Blocks.SAND;
 			level.setBlock(pos.below(), soil.defaultBlockState(), 3);
 			var state = plant.defaultBlockState();
 			helper.assertTrue(state.canSurvive(level, pos), plant + " must survive on its intended ground");
@@ -88,7 +88,7 @@ public final class GrapevineGameTests implements FabricGameTest {
 		var oldId = com.haugen.redux.MinecraftRedux.id("lavender_bush");
 		helper.assertTrue(!net.minecraft.core.registries.BuiltInRegistries.BLOCK.containsKey(oldId)
 				&& !net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(oldId), "The duplicate lavender must be removed from both registries");
-		for (var flower : java.util.List.of(ReduxBlocks.LAVENDER.get())) {
+		for (var flower : java.util.List.of(BiomePlants.LAVENDER)) {
 			helper.assertTrue(flower.defaultBlockState().is(net.minecraft.tags.BlockTags.FLOWERS), "Bees must recognize " + flower + " as a flower");
 		}
 		helper.succeed();
@@ -100,7 +100,7 @@ public final class GrapevineGameTests implements FabricGameTest {
 		BlockPos pos = helper.absolutePos(new BlockPos(3, 2, 3));
 		level.setBlock(pos.below(), Blocks.MUD.defaultBlockState(), 3);
 		level.setBlock(pos, Blocks.WATER.defaultBlockState(), 3);
-		var plant = ReduxBlocks.CATTAIL.get();
+		var plant = BiomePlants.CATTAIL;
 		var lower = plant.defaultBlockState().setValue(com.haugen.redux.block.CattailBlock.WATERLOGGED, true);
 		helper.assertTrue(lower.canSurvive(level, pos), "Cattails must grow in shallow water on mud");
 		net.minecraft.world.level.block.DoublePlantBlock.placeAt(level, lower, pos, 3);
@@ -115,7 +115,7 @@ public final class GrapevineGameTests implements FabricGameTest {
 	@GameTest(template = EMPTY_STRUCTURE)
 	public void cypressKeepsTreeBlocksAndRemovesBuildingItems(GameTestHelper helper) {
 		var level = helper.getLevel();
-		var set = ReduxBlocks.CYPRESS;
+		var set = com.haugen.redux.content.wood.WoodContent.CYPRESS;
 		var policy = com.haugen.redux.content.removal.ReduxContentRemovalPolicy.INSTANCE;
 		BlockPos pos = helper.absolutePos(new BlockPos(3, 2, 3));
 		for (var block : set.blocks.values()) {
@@ -197,12 +197,12 @@ public final class GrapevineGameTests implements FabricGameTest {
 	public void lavenderSurvivesOnSoilAndDropsItself(GameTestHelper helper) {
 		BlockPos pos = helper.absolutePos(new BlockPos(3, 2, 3));
 		var level = helper.getLevel();
-		var bush = ReduxBlocks.LAVENDER.get().defaultBlockState();
+		var bush = BiomePlants.LAVENDER.defaultBlockState();
 		level.setBlock(pos.below(), Blocks.GRASS_BLOCK.defaultBlockState(), 3);
 		helper.assertTrue(bush.canSurvive(level, pos), "Lavender must grow on grass blocks");
 		level.setBlock(pos, bush, 3);
 		var drops = Block.getDrops(bush, level, pos, null);
-		helper.assertTrue(drops.size() == 1 && drops.getFirst().is(ReduxBlocks.LAVENDER.get().asItem()), "Lavender must drop its own plant item");
+		helper.assertTrue(drops.size() == 1 && drops.getFirst().is(BiomePlants.LAVENDER.asItem()), "Lavender must drop its own plant item");
 		level.setBlock(pos.below(), Blocks.SAND.defaultBlockState(), 3);
 		helper.assertTrue(!bush.canSurvive(level, pos), "Lavender must not grow on sand");
 		helper.succeed();

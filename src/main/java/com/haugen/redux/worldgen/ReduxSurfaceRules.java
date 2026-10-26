@@ -1,4 +1,4 @@
-package com.haugen.redux.world;
+package com.haugen.redux.worldgen;
 
 import com.haugen.redux.registry.ReduxBiomes;
 import com.haugen.redux.content.biome.ThemedBlocks;

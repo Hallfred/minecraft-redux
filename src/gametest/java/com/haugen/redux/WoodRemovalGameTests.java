@@ -162,7 +162,7 @@ public class WoodRemovalGameTests implements FabricGameTest {
                 new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
         for (var block : List.of(Blocks.OAK_LOG, Blocks.SPRUCE_LOG, Blocks.BIRCH_LOG, Blocks.JUNGLE_LOG,
                 Blocks.ACACIA_LOG, Blocks.DARK_OAK_LOG, Blocks.MANGROVE_LOG, Blocks.CHERRY_LOG,
-                Blocks.CRIMSON_STEM, Blocks.WARPED_STEM, Blocks.BAMBOO_BLOCK, com.haugen.redux.block.ReduxBlocks.CYPRESS.log)) {
+                Blocks.CRIMSON_STEM, Blocks.WARPED_STEM, Blocks.BAMBOO_BLOCK, com.haugen.redux.content.wood.WoodContent.CYPRESS.log)) {
             var state = block.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.X);
             helper.getLevel().setBlock(pos, state, 3);
             helper.assertTrue(!axe.useOn(context).consumesAction() && helper.getLevel().getBlockState(pos).equals(state),

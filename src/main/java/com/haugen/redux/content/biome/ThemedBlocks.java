@@ -34,7 +34,7 @@ public final class ThemedBlocks {
     public static final Block SILVER_FIR_LEAVES = add("silver_fir_leaves", new LeavesBlock(copy(Blocks.SPRUCE_LEAVES)));
     public static final Block SILVER_FIR_SAPLING = add("silver_fir_sapling", new SaplingBlock(
             new TreeGrower("minecraft-redux:silver_fir", Optional.empty(),
-                    Optional.of(com.haugen.redux.datagen.ReduxConfiguredFeatures.registerKey("silver_fir_tree")), Optional.empty()), copy(Blocks.SPRUCE_SAPLING)));
+                    Optional.of(com.haugen.redux.worldgen.ReduxConfiguredFeatures.key("silver_fir_tree")), Optional.empty()), copy(Blocks.SPRUCE_SAPLING)));
     public static final Block ANCIENT_LOG = add("ancient_log", new RotatedPillarBlock(copy(Blocks.DARK_OAK_LOG).strength(-1.0F, 3600000.0F)));
     public static final Block LUMINOUS_MOSS = add("luminous_moss", new NocturnalPlants.Moss(copy(Blocks.MOSS_BLOCK).randomTicks()
             .lightLevel(state -> state.getValue(NocturnalPlants.LIT) ? 4 : 0)));

@@ -33,7 +33,7 @@ public final class ReduxConfiguredFeatures {
     private ReduxConfiguredFeatures() {
     }
 
-    private static ResourceKey<ConfiguredFeature<?, ?>> key(String name) {
+    public static ResourceKey<ConfiguredFeature<?, ?>> key(String name) {
         return ResourceKey.create(Registries.CONFIGURED_FEATURE, MinecraftRedux.id(name));
     }
 

@@ -14,7 +14,6 @@ import com.haugen.redux.registry.AlligatorItems;
 import com.haugen.redux.registry.ReduxBlocks;
 import com.haugen.redux.registry.ReduxEntities;
 import com.haugen.redux.worldgen.ReduxWorldGeneration;
-import com.haugen.redux.worldgen.tree.ReduxTreePlacers;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
@@ -40,7 +39,6 @@ public class MinecraftRedux implements ModInitializer {
         OceanCreeperContent.register();
         AlligatorSpawning.registerBiomeSpawns();
         AlligatorItems.register();
-        ReduxTreePlacers.register();
         ReduxBlocks.register();
         WoodContent.register();
         StoneContent.register();
@@ -48,10 +46,7 @@ public class MinecraftRedux implements ModInitializer {
         ReduxPlants.register();
         com.haugen.redux.content.biome.ThemedBlocks.register();
         com.haugen.redux.content.biome.BiomeEnvironment.register();
-        com.haugen.redux.block.ReduxBlocks.initialize();
-        com.haugen.redux.registry.ReduxWorldGen.bootstrap();
-        ReduxCommonContent.bootstrap();
-        com.haugen.redux.worldgen.ReduxFeatures.initialize();
+        com.haugen.redux.content.plant.BiomePlants.register();
         ReduxWorldGeneration.register();
         SpearContent.register();
         LOGGER.info("Initialized {}", MOD_ID);

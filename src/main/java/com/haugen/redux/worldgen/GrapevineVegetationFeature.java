@@ -1,6 +1,6 @@
 package com.haugen.redux.worldgen;
 
-import com.haugen.redux.block.ReduxBlocks;
+import com.haugen.redux.content.plant.BiomePlants;
 import com.haugen.redux.registry.ReduxBiomes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -68,7 +68,7 @@ public final class GrapevineVegetationFeature extends Feature<NoneFeatureConfigu
 				double cover = shrubCover(noise, x, z);
 				// Share the existing sparse flower slots among the new plants.
 				if (random.nextInt(cover > 0 ? 90 : 160) == 0) {
-					var plant = random.nextInt(3) == 0 ? ReduxBlocks.SAGE_SUCCULENT.get() : ReduxBlocks.LAVENDER.get();
+					var plant = random.nextInt(3) == 0 ? BiomePlants.SAGE_SUCCULENT : BiomePlants.LAVENDER;
 					if (plant.defaultBlockState().canSurvive(level, pos)
 							&& (!(plant instanceof DoublePlantBlock) || level.isEmptyBlock(pos.above()))) {
 						if (plant instanceof DoublePlantBlock) DoublePlantBlock.placeAt(level, plant.defaultBlockState(), pos, 2);
@@ -82,8 +82,8 @@ public final class GrapevineVegetationFeature extends Feature<NoneFeatureConfigu
 						placed |= placeBush(level, pos);
 					}
 				} else if (random.nextFloat() < 0.32F
-						&& ReduxBlocks.GOLDEN_GRASS.defaultBlockState().canSurvive(level, pos)) {
-					level.setBlock(pos, ReduxBlocks.GOLDEN_GRASS.defaultBlockState(), 2);
+						&& BiomePlants.GOLDEN_GRASS.defaultBlockState().canSurvive(level, pos)) {
+					level.setBlock(pos, BiomePlants.GOLDEN_GRASS.defaultBlockState(), 2);
 					placed = true;
 				}
 			}

@@ -15,6 +15,15 @@ public final class ReduxTreePlacers {
     public static final FoliagePlacerType<PalmFoliagePlacer> PALM_FOLIAGE = Registry.register(
             BuiltInRegistries.FOLIAGE_PLACER_TYPE, MinecraftRedux.id("palm_foliage"),
             FoliagePlacerTypeInvoker.redux$create(PalmFoliagePlacer.CODEC));
+    public static final FoliagePlacerType<CypressFoliagePlacer> CYPRESS_FOLIAGE = Registry.register(
+            BuiltInRegistries.FOLIAGE_PLACER_TYPE, MinecraftRedux.id("cypress_foliage_placer"),
+            FoliagePlacerTypeInvoker.redux$create(CypressFoliagePlacer.CODEC));
+    public static final FoliagePlacerType<BirchFoliagePlacer> BIRCH_FOLIAGE = Registry.register(
+            BuiltInRegistries.FOLIAGE_PLACER_TYPE, MinecraftRedux.id("birch_foliage_placer"),
+            FoliagePlacerTypeInvoker.redux$create(BirchFoliagePlacer.CODEC));
+    public static final FoliagePlacerType<GroundedBushFoliagePlacer> GROUNDED_BUSH_FOLIAGE = Registry.register(
+            BuiltInRegistries.FOLIAGE_PLACER_TYPE, MinecraftRedux.id("grounded_bush_foliage_placer"),
+            FoliagePlacerTypeInvoker.redux$create(GroundedBushFoliagePlacer.CODEC));
 
     private ReduxTreePlacers() {
     }

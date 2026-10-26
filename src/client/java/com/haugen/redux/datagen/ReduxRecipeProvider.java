@@ -46,7 +46,7 @@ public class ReduxRecipeProvider extends FabricRecipeProvider {
 
     @Override
     public void buildRecipes(RecipeOutput output) {
-        for (var log : java.util.List.of(Items.JUNGLE_LOG, Items.ACACIA_LOG, com.haugen.redux.block.ReduxBlocks.CYPRESS.log.asItem())) {
+        for (var log : java.util.List.of(Items.JUNGLE_LOG, Items.ACACIA_LOG, com.haugen.redux.content.wood.WoodContent.CYPRESS.log.asItem())) {
             ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.OAK_PLANKS, 4)
                     .requires(log).group("planks")
                     .unlockedBy("has_log", has(log))

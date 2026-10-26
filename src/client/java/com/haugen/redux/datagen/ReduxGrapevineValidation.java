@@ -1,7 +1,7 @@
-package com.haugen.redux.client;
+package com.haugen.redux.datagen;
 
 import com.haugen.redux.MinecraftRedux;
-import com.haugen.redux.block.ReduxBlocks;
+import com.haugen.redux.content.plant.BiomePlants;
 import com.haugen.redux.worldgen.GrapevineVegetationFeature;
 import com.haugen.redux.registry.ReduxBiomes;
 import net.minecraft.core.BlockPos;
@@ -50,10 +50,10 @@ final class ReduxGrapevineValidation {
 			var feature = new GrapevineVegetationFeature();
 			feature.place(NoneFeatureConfiguration.INSTANCE, dry.level, null, RandomSource.create(index), dry.origin);
 			feature.place(NoneFeatureConfiguration.INSTANCE, wet.level, null, RandomSource.create(index), wet.origin);
-			grass += dry.count(ReduxBlocks.GOLDEN_GRASS);
+			grass += dry.count(BiomePlants.GOLDEN_GRASS);
 			bushes += dry.count(Blocks.OAK_LEAVES);
-			lavender += dry.count(ReduxBlocks.LAVENDER.get());
-			cypresses += dry.count(ReduxBlocks.CYPRESS.log) + wet.count(ReduxBlocks.CYPRESS.log);
+			lavender += dry.count(BiomePlants.LAVENDER);
+			cypresses += dry.count(com.haugen.redux.content.wood.WoodContent.CYPRESS.log) + wet.count(com.haugen.redux.content.wood.WoodContent.CYPRESS.log);
 			cacti += dry.count(Blocks.CACTUS);
 			rocks += dry.count(Blocks.STONE);
 			terracotta += dry.count(Blocks.TERRACOTTA);
@@ -185,7 +185,7 @@ final class ReduxGrapevineValidation {
 				if (com.haugen.redux.content.removal.ReduxWorldgenRemovalPolicy.INSTANCE.replaceGeneratedBlock(state) != state) {
 					throw new IllegalStateException("Grapevine feature generated a removed material at " + entry.getKey());
 				}
-				if ((state.is(ReduxBlocks.GOLDEN_GRASS) || state.is(ReduxBlocks.LAVENDER.get())) && !state.canSurvive(level, entry.getKey())) {
+				if ((state.is(BiomePlants.GOLDEN_GRASS) || state.is(BiomePlants.LAVENDER)) && !state.canSurvive(level, entry.getKey())) {
 					throw new IllegalStateException("Ground cover cannot survive at " + entry.getKey());
 				} else if (state.is(Blocks.CACTUS)) {
 					if (!state.canSurvive(level, entry.getKey())) {

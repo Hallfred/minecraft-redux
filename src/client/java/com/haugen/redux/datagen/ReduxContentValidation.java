@@ -1,4 +1,4 @@
-package com.haugen.redux.client;
+package com.haugen.redux.datagen;
 
 import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.registry.ReduxBiomes;
@@ -52,14 +52,14 @@ final class ReduxContentValidation {
     static void verify(RegistryAccess registries) {
         var climate = registries.registryOrThrow(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST)
                 .get(ResourceLocation.withDefaultNamespace("overworld")).parameters();
-        for (var entry : ReduxBiomes.BiomesHashMap.entrySet()) {
-            if (climate.values().stream().noneMatch(cell -> cell.getSecond().is(entry.getValue()))) {
-                throw new IllegalStateException("No natural Overworld climate entries for " + entry.getKey());
+        for (var definition : ReduxBiomes.definitions()) {
+            if (climate.values().stream().noneMatch(cell -> cell.getSecond().is(definition.key()))) {
+                throw new IllegalStateException("No natural Overworld climate entries for " + definition.name());
             }
         }
         var biomes = climate.values().stream().map(com.mojang.datafixers.util.Pair::getSecond).distinct().toList();
         FeatureSorter.buildFeaturesPerStep(biomes, biome -> biome.value().getGenerationSettings().features(), true);
         MinecraftRedux.LOGGER.info("Validated natural placement for all {} Redux biomes and feature ordering across {} Overworld biomes",
-                ReduxBiomes.BiomesHashMap.size(), biomes.size());
+                ReduxBiomes.definitions().size(), biomes.size());
     }
 }
