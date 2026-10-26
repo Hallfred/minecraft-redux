@@ -34,10 +34,10 @@ Soil and sediment form variable-depth horizons: sand, peat, scree, podzol and co
 
 New materials use the uploaded fir, ancient oak, peat, marble, ash, fern, vent, moss and shard textures. Marble bricks and pillars are craftable; mossy peat and grass-topped marble use the corresponding terrain textures. Unmatched materials retain vanilla placeholders. All materials have working models, items, names, drops and applicable mining tags. Restoration reuses the regeneration icon; mist and mirages use vanilla particles, and tumbleweeds temporarily render as moving dead bushes. No external art generation is required.
 
-`scripts/generate-themed-biomes.mjs` authors the checked-in biome JSON, feature definitions, textured assets, recipes, tags and surface-rule data. Run it after changing its definitions or after the general Fabric data generator:
+`scripts/generate-themed-biomes.mjs` authors the checked-in biome JSON, feature definitions, textured assets, recipes, tags and surface-rule data. Use it when intentionally regenerating the biome definitions. For normal data generation, `./gradlew.bat runDatagen` now registers the authored worldgen JSON, merges shared tag and language outputs, and validates the final data without replacing biome colors or spawns:
 
 ```powershell
-node scripts/generate-themed-biomes.mjs
+./gradlew.bat runDatagen --console=plain
 node scripts/validate-themed-assets.mjs
 ./gradlew.bat build --console=plain
 ```
@@ -51,3 +51,5 @@ Terrain, pools, ores and vegetation use separate generation stages. Terrain cuts
 The headless game tests cover natural climate cells, spawn integration, generated landmarks, terrace and channel geometry, flora support, fir growth, crop acceleration, drops, night lighting, spring healing, vent motion, hot ash and actual lightning conversion. Rendering is compiled and asset references are checked; visual tuning still benefits from an in-game review.
 
 Run `node scripts/repair-themed-generation.mjs` to repair feature stages and surface rules while preserving existing biome colors, spawns and custom vegetation.
+
+The headless wetland regression also generates a complete Bamboo Wetlands chunk through the real noise, terrain, and decoration pipeline. Border blending samples the biome source directly so it does not request neighboring chunks whose biome data is unavailable during generation.

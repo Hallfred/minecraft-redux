@@ -37,23 +37,24 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
         int x0 = context.origin().getX() & ~15, z0 = context.origin().getZ() & ~15;
         if (theme.equals("silver_fir")) return fir(level, context.origin(), random);
         LandscapeNoise noise = new LandscapeNoise(level.getSeed());
+        var biomes = biomeQuery(level, context.chunkGenerator());
         if (context.config().pools()) {
             // Lake-stage excavation precedes ores and vegetation, after neighboring terrain passes finish.
             BlockPos center = groundSurface(level, x0 + 4 + random.nextInt(8), z0 + 4 + random.nextInt(8));
-            if (level.getBiome(center).is(ReduxBiomes.BiomesHashMap.get(theme)) && random.nextInt(theme.equals("cypress_fields") ? 14 : 9) == 0)
+            if (biomes.apply(center).is(ReduxBiomes.BiomesHashMap.get(theme)) && random.nextInt(theme.equals("cypress_fields") ? 14 : 9) == 0)
                 spring(level, center, theme.equals("tropical_basin"), noise);
             return true;
         }
         for (int x = x0; x < x0 + 16; x++) for (int z = z0; z < z0 + 16; z++) {
             BlockPos pos = level.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR_WG, new BlockPos(x, 0, z));
-            if (!level.getBiome(pos).is(ReduxBiomes.BiomesHashMap.get(theme))) continue;
-            if (context.config().terrain()) terrain(level, pos, theme, noise);
+            if (!biomes.apply(pos).is(ReduxBiomes.BiomesHashMap.get(theme))) continue;
+            if (context.config().terrain()) terrain(level, pos, theme, noise, biomes);
             else decorate(level, pos, theme, random, noise);
         }
         if (!context.config().terrain()) {
             BlockPos center = groundSurface(level, x0 + 4 + random.nextInt(8), z0 + 4 + random.nextInt(8));
             // Earlier tree features can raise the heightmap into their crowns. Landmarks belong on soil.
-            if (level.getBiome(center).is(ReduxBiomes.BiomesHashMap.get(theme))) {
+            if (biomes.apply(center).is(ReduxBiomes.BiomesHashMap.get(theme))) {
                 if (theme.equals("ancient_forest")) ancientTree(level, center, random);
                 if (theme.equals("blooming_dunes") && random.nextInt(64) == 0) oasis(level, center, context, noise);
                 if (theme.equals("petrified_badlands") && random.nextInt(7) == 0) fossil(level, center);
@@ -76,13 +77,27 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
     }
     private static void set(WorldGenLevel level, BlockPos pos, Block block) { level.setBlock(pos, block.defaultBlockState(), 2); }
 
-    private static void terrain(WorldGenLevel level, BlockPos pos, String theme, LandscapeNoise noise) {
+    private static java.util.function.Function<BlockPos, net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> biomeQuery(
+            WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator) {
+        var manager = level.getBiomeManager();
+        if (manager == null) return level::getBiome; // Bounded test terrain has its own explicit biome map.
+        var sampler = level.getLevel().getChunkSource().randomState().sampler();
+        var source = generator.getBiomeSource();
+        java.util.Map<BlockPos, net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> cache = new java.util.HashMap<>();
+        // Keep vanilla biome zooming, but sample climate directly: distant chunks may not have BIOMES status yet.
+        var safe = manager.withDifferentSource((x, y, z) -> cache.computeIfAbsent(new BlockPos(x, y, z),
+                pos -> source.getNoiseBiome(pos.getX(), pos.getY(), pos.getZ(), sampler)));
+        return safe::getBiome;
+    }
+
+    private static void terrain(WorldGenLevel level, BlockPos pos, String theme, LandscapeNoise noise,
+                                java.util.function.Function<BlockPos, net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> biomes) {
         if (!natural(level.getBlockState(pos.below()))) return;
         int x = pos.getX(), z = pos.getZ(), height = pos.getY();
         int depth = noise.depth(x, z, 2);
         // Fade elevation changes toward neighboring biomes instead of making a raised biome-sized platform.
         double edge = switch (theme) {
-            case "grapevine_fields", "cypress_fields", "marsh", "bamboo_wetlands", "marble_cliffs", "tropical_basin" -> biomeEdge(level, pos, theme);
+            case "grapevine_fields", "cypress_fields", "marsh", "bamboo_wetlands", "marble_cliffs", "tropical_basin" -> biomeEdge(pos, theme, biomes);
             default -> 1;
         };
         switch (theme) {
@@ -168,20 +183,21 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
         }
     }
 
-    private static double biomeEdge(WorldGenLevel level, BlockPos pos, String theme) {
+    private static double biomeEdge(BlockPos pos, String theme,
+                                    java.util.function.Function<BlockPos, net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> biomes) {
         double weight = 1;
         boolean wetland = theme.equals("marsh") || theme.equals("bamboo_wetlands");
         int radius = wetland ? 48 : 12;
         int step = wetland ? 4 : 2;
         for (Direction direction : Direction.Plane.HORIZONTAL) {
             for (int distance = step; distance <= radius; distance += step) {
-                var biome = level.getBiome(pos.relative(direction, distance));
+                var biome = biomes.apply(pos.relative(direction, distance));
                 boolean same = wetland ? biome.is(ReduxBiomes.MARSH) || biome.is(ReduxBiomes.BAMBOO_WETLANDS)
                         : biome.is(ReduxBiomes.BiomesHashMap.get(theme));
                 if (!same) {
                     int boundary = distance;
                     if (wetland) for (int fine = distance - step + 1; fine < distance; fine++) {
-                        var closer = level.getBiome(pos.relative(direction, fine));
+                        var closer = biomes.apply(pos.relative(direction, fine));
                         if (!closer.is(ReduxBiomes.MARSH) && !closer.is(ReduxBiomes.BAMBOO_WETLANDS)) {
                             boundary = fine;
                             break;

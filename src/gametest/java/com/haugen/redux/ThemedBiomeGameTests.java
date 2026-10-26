@@ -36,6 +36,45 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class ThemedBiomeGameTests implements FabricGameTest {
+    @GameTest(template = EMPTY_STRUCTURE, batch = "bamboo_chunk_generation", timeoutTicks = 1200)
+    public void bambooWetlandsFinishRealChunkGeneration(GameTestHelper helper) throws Exception {
+        var key = net.minecraft.resources.ResourceKey.create(Registries.DIMENSION,
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("minecraft-redux-gametest", "bamboo_wetlands"));
+        var server = helper.getLevel().getServer();
+        // GameTestServer creates only its flat overworld; open an isolated real noise world in its temporary save.
+        var storageField = java.util.Arrays.stream(net.minecraft.server.MinecraftServer.class.getDeclaredFields())
+                .filter(field -> field.getType() == net.minecraft.world.level.storage.LevelStorageSource.LevelStorageAccess.class).findFirst().orElseThrow();
+        storageField.setAccessible(true);
+        var storage = (net.minecraft.world.level.storage.LevelStorageSource.LevelStorageAccess)storageField.get(server);
+        var biome = server.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(ReduxBiomes.BAMBOO_WETLANDS);
+        var settings = server.registryAccess().registryOrThrow(Registries.NOISE_SETTINGS)
+                .getHolderOrThrow(net.minecraft.world.level.levelgen.NoiseGeneratorSettings.OVERWORLD);
+        var generator = new net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator(new net.minecraft.world.level.biome.FixedBiomeSource(biome), settings);
+        var stem = new net.minecraft.world.level.dimension.LevelStem(helper.getLevel().dimensionTypeRegistration(), generator);
+        var progress = new net.minecraft.server.level.progress.ChunkProgressListener() {
+            public void updateSpawnPos(net.minecraft.world.level.ChunkPos pos) {}
+            public void onStatusChange(net.minecraft.world.level.ChunkPos pos, net.minecraft.world.level.chunk.status.ChunkStatus status) {}
+            public void start() {}
+            public void stop() {}
+        };
+        try (var level = new ServerLevel(server, net.minecraft.Util.backgroundExecutor(), storage,
+                new net.minecraft.world.level.storage.DerivedLevelData(server.getWorldData(), (net.minecraft.world.level.storage.ServerLevelData)helper.getLevel().getLevelData()),
+                key, stem, progress, false, 1234L, java.util.List.of(), false, null)) {
+            MinecraftRedux.LOGGER.info("Generating a real Bamboo Wetlands chunk through the full noise, terrain, and decoration pipeline");
+            var chunk = level.getChunk(0, 0);
+            helper.assertTrue(chunk.getNoiseBiome(0, 16, 0).is(ReduxBiomes.BAMBOO_WETLANDS), "Chunk must use the Bamboo Wetlands biome");
+            long peat = 0, bamboo = 0;
+            for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) for (int y = level.getMinBuildHeight(); y < level.getMaxBuildHeight(); y++) {
+                var state = chunk.getBlockState(new BlockPos(x, y, z));
+                if (state.is(ThemedBlocks.MOSSY_PEAT)) peat++;
+                if (state.is(Blocks.BAMBOO)) bamboo++;
+            }
+            helper.assertTrue(peat > 20 && bamboo > 10, "Full wetland generation needs Mossy Peat and bamboo: peat=" + peat + " bamboo=" + bamboo);
+            MinecraftRedux.LOGGER.info("Real Bamboo Wetlands chunk finished: {} Mossy Peat blocks, {} bamboo blocks", peat, bamboo);
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 200)
     public void bambooWetlandsAreReachableAcrossWorldSeeds(GameTestHelper helper) {
         var climates = helper.getLevel().registryAccess().registryOrThrow(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST)

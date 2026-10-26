@@ -1,6 +1,7 @@
 {
-  "replace": false,
   "values": [
+    "minecraft-redux:palm_log",
+    "minecraft-redux:palm_planks",
     "minecraft-redux:cypress_log",
     "minecraft-redux:cypress_wood",
     "minecraft-redux:stripped_cypress_log",
@@ -18,8 +19,6 @@
     "minecraft-redux:cypress_wall_sign",
     "minecraft-redux:cypress_hanging_sign",
     "minecraft-redux:cypress_wall_hanging_sign",
-    "minecraft-redux:palm_log",
-    "minecraft-redux:palm_planks",
     "minecraft-redux:silver_fir_log"
   ]
 }

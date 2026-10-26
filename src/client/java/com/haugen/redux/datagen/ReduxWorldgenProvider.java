@@ -27,6 +27,6 @@ public final class ReduxWorldgenProvider extends FabricDynamicRegistryProvider {
 
     @Override
     public String getName() {
-        return "Minecraft Redux world generation";
+        return "Minecraft Redux configured and placed features";
     }
 }

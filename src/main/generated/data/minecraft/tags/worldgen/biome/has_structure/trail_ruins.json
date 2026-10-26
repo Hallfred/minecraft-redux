@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
+    "minecraft-redux:ancient_forest",
+    "minecraft-redux:charred_forest",
     "minecraft-redux:tropical_basin"
   ]
 }

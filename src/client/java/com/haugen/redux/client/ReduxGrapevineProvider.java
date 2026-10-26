@@ -53,10 +53,6 @@ final class ReduxGrapevineProvider {
 				json("{ 'replace': false, 'values': ['minecraft-redux:grapevine_fields', 'minecraft-redux:marble_cliffs'] }"));
 		ReduxGrapevineAssets.generate(output, cache);
 
-		JsonObject loot = read(vanilla, "data/minecraft/loot_table/blocks/short_grass.json");
-		loot = JsonParser.parseString(loot.toString().replace("minecraft:short_grass", PREFIX + "golden_grass")
-				.replace("minecraft:blocks/short_grass", PREFIX + "blocks/golden_grass")).getAsJsonObject();
-		save(output, cache, saves, "data/minecraft-redux/loot_table/blocks/golden_grass.json", loot);
 		save(output, cache, saves, "assets/minecraft-redux/blockstates/golden_grass.json",
 				json("{ 'variants': { '': { 'model': 'minecraft-redux:block/golden_grass' } } }"));
 		save(output, cache, saves, "assets/minecraft-redux/models/block/golden_grass.json",

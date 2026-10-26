@@ -43,11 +43,11 @@ import java.util.List;
 import java.util.Optional;
 
 /** Codec and real interpolated column checks; runs as part of runDatagen, without creating a world. */
-final class ReduxWorldgenValidation {
+public final class ReduxWorldgenValidation {
 	private ReduxWorldgenValidation() {
 	}
 
-	static void verify(Path generated) {
+	public static void verify(Path generated) {
 		ReduxContentValidation.verifyAssets(generated);
 		var info = new PackLocationInfo("redux-validation", Component.literal("Redux validation"), PackSource.BUILT_IN, Optional.empty());
 		try (var resources = new MultiPackResourceManager(PackType.SERVER_DATA, List.of(

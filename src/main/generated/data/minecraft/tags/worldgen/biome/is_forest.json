@@ -1,8 +1,6 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:cypress_fields",
-    "minecraft-redux:ancient_forest",
-    "minecraft-redux:charred_forest"
+    "minecraft-redux:cypress_fields"
   ]
 }

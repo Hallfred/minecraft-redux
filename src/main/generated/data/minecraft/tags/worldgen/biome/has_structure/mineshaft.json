@@ -5,9 +5,8 @@
     "minecraft-redux:blooming_dunes",
     "minecraft-redux:golden_wilds",
     "minecraft-redux:grapevine_fields",
+    "minecraft-redux:marble_cliffs",
     "minecraft-redux:marsh",
-    "minecraft-redux:scorched_dunes",
-    "minecraft-redux:tropical_basin",
-    "minecraft-redux:marble_cliffs"
+    "minecraft-redux:scorched_dunes"
   ]
 }

@@ -11,21 +11,26 @@ public class MinecraftReduxDataGenerator implements DataGeneratorEntrypoint {
     @Override
     public void onInitializeDataGenerator(FabricDataGenerator fabricDataGenerator) {
         FabricDataGenerator.Pack pack = fabricDataGenerator.createPack();
-        pack.addProvider(ReduxContentPurgeProvider::new);
-
-        pack.addProvider(ReduxModelProvider::new);
-        pack.addProvider(ReduxLanguageProvider::new);
-        pack.addProvider(ReduxBlockTagProvider::new);
-        pack.addProvider(ReduxItemTagProvider::new);
-        pack.addProvider(ReduxLootTableProvider::new);
-        pack.addProvider(ReduxRecipeProvider::new);
-        pack.addProvider(ReduxWorldgenProvider::new);
-        pack.addProvider(com.haugen.redux.client.ReduxWorldgenProvider::new);
+        pack.addProvider(ReduxDataProvider::new);
     }
 
     @Override
     public void buildRegistry(RegistrySetBuilder registryBuilder) {
-        registryBuilder.add(Registries.CONFIGURED_FEATURE, ReduxConfiguredFeatures::bootstrap);
-        registryBuilder.add(Registries.PLACED_FEATURE, ReduxPlacedFeatures::bootstrap);
+        registryBuilder.add(Registries.CONFIGURED_FEATURE, context -> {
+            ReduxConfiguredFeatures.bootstrap(context);
+            AuthoredWorldgenBootstrap.load(context, Registries.CONFIGURED_FEATURE,
+                    net.minecraft.world.level.levelgen.feature.ConfiguredFeature.DIRECT_CODEC, "configured_feature",
+                    ReduxConfiguredFeatures.ALL.stream().map(net.minecraft.resources.ResourceKey::location).collect(java.util.stream.Collectors.toSet()));
+        });
+        registryBuilder.add(Registries.PLACED_FEATURE, context -> {
+            ReduxPlacedFeatures.bootstrap(context);
+            var generated = new java.util.HashSet<net.minecraft.resources.ResourceLocation>();
+            com.haugen.redux.worldgen.plant.ReduxPlantFeatures.ALL_PLACED.forEach(key -> generated.add(key.location()));
+            generated.add(ReduxPlacedFeatures.PALM_NEAR_WATER.location());
+            AuthoredWorldgenBootstrap.load(context, Registries.PLACED_FEATURE,
+                    net.minecraft.world.level.levelgen.placement.PlacedFeature.DIRECT_CODEC, "placed_feature", generated);
+        });
+        registryBuilder.add(Registries.BIOME, context -> AuthoredWorldgenBootstrap.load(context, Registries.BIOME,
+                net.minecraft.world.level.biome.Biome.DIRECT_CODEC, "biome", java.util.Set.of()));
     }
 }

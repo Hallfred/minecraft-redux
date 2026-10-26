@@ -139,8 +139,7 @@ public final class ReduxWorldgenProvider implements DataProvider {
 		} catch (URISyntaxException e) {
 			throw new IllegalStateException("Cannot locate vanilla Minecraft resources", e);
 		}
-		return CompletableFuture.allOf(saves.toArray(CompletableFuture[]::new))
-				.thenRun(() -> ReduxWorldgenValidation.verify(output.getOutputFolder()));
+        return CompletableFuture.allOf(saves.toArray(CompletableFuture[]::new));
 	}
 
 	private void save(ArrayList<CompletableFuture<?>> saves, CachedOutput cache, String namespace, String path, JsonObject data) {
