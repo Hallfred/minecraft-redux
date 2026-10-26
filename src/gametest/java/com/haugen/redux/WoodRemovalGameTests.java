@@ -27,13 +27,13 @@ import java.util.List;
 
 public class WoodRemovalGameTests implements FabricGameTest {
     private static void assertOrdinaryPlankCrafting(GameTestHelper helper) {
-        for (String family : List.of("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "crimson", "warped", "bamboo", "palm")) {
-            String namespace = family.equals("palm") ? MinecraftRedux.MOD_ID : "minecraft";
+        for (String family : List.of("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "crimson", "warped", "bamboo", "palm", "cypress")) {
+            String namespace = (family.equals("palm") || family.equals("cypress")) ? MinecraftRedux.MOD_ID : "minecraft";
             String source = family.equals("bamboo") ? "bamboo_block"
                     : family.equals("crimson") || family.equals("warped") ? family + "_stem" : family + "_log";
             var log = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(namespace, source));
-            String plankFamily = family.equals("jungle") || family.equals("acacia") ? "oak" : family;
-            var planks = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(namespace, plankFamily + "_planks"));
+            String plankFamily = family.equals("jungle") || family.equals("acacia") || family.equals("cypress") ? "oak" : family;
+            var planks = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(plankFamily.equals("oak") ? "minecraft" : namespace, plankFamily + "_planks"));
             var input = CraftingInput.of(1, 1, List.of(new ItemStack(log)));
             var holder = helper.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, helper.getLevel());
             helper.assertTrue(holder.isPresent(), "Ordinary log must still craft planks: " + family);
@@ -162,7 +162,7 @@ public class WoodRemovalGameTests implements FabricGameTest {
                 new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
         for (var block : List.of(Blocks.OAK_LOG, Blocks.SPRUCE_LOG, Blocks.BIRCH_LOG, Blocks.JUNGLE_LOG,
                 Blocks.ACACIA_LOG, Blocks.DARK_OAK_LOG, Blocks.MANGROVE_LOG, Blocks.CHERRY_LOG,
-                Blocks.CRIMSON_STEM, Blocks.WARPED_STEM, Blocks.BAMBOO_BLOCK)) {
+                Blocks.CRIMSON_STEM, Blocks.WARPED_STEM, Blocks.BAMBOO_BLOCK, com.haugen.redux.block.ReduxBlocks.CYPRESS.log)) {
             var state = block.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.X);
             helper.getLevel().setBlock(pos, state, 3);
             helper.assertTrue(!axe.useOn(context).consumesAction() && helper.getLevel().getBlockState(pos).equals(state),

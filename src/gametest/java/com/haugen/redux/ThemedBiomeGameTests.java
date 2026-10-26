@@ -236,6 +236,14 @@ public class ThemedBiomeGameTests implements FabricGameTest {
             for (int origin : new int[]{16, 0, -16}) reverse.placeAt(true, 99, origin, 0);
             helper.assertTrue(forward.blocks.equals(reverse.blocks), "Terrain must not depend on chunk order or feature RNG: " + theme);
             helper.assertTrue(!forward.blocks.equals(otherSeed.blocks), "World seeds must change terrain detail: " + theme);
+            if (theme.equals("grapevine_fields")) {
+                helper.assertTrue(forward.count(Blocks.GRASS_BLOCK) > 0 && forward.count(Blocks.COARSE_DIRT) > 0,
+                        "Grapevine terraces need mixed grass patches and exposed soil");
+                forward.blocks.forEach((pos, state) -> {
+                    if (state.is(Blocks.GRASS_BLOCK)) helper.assertTrue(pos.getY() == forward.surface(pos.getX(), pos.getZ()) - 1,
+                            "Grass patches must stay on the surface");
+                });
+            }
             int minDepth = 100, maxDepth = 0;
             for (int x = -15; x < 31; x++) for (int z = 1; z < 15; z++) {
                 int top = forward.surface(x, z);
@@ -273,7 +281,7 @@ public class ThemedBiomeGameTests implements FabricGameTest {
         }
         for (int seed = 0; seed < 512 && oases == 0; seed++) {
             Terrain dunes = new Terrain(helper.getLevel(), "blooming_dunes", 70, Blocks.SAND);
-            dunes.place(false, seed); oases += dunes.count(Blocks.WATER);
+            dunes.placePools(seed); oases += dunes.count(Blocks.WATER);
         }
         helper.assertTrue(ancient > 500 && fossils > 100 && springs > 0 && vents > 0 && oases > 0,
                 "Missing generated landmarks: ancient=" + ancient + ", fossils=" + fossils + ", springs=" + springs + ", vents=" + vents + ", oases=" + oases);
@@ -550,9 +558,79 @@ public class ThemedBiomeGameTests implements FabricGameTest {
     }
 
     @GameTest(template = EMPTY_STRUCTURE)
+    public void pumpkinPatchesFollowDryGroundAndAvoidWater(GameTestHelper helper) {
+        var feature = helper.getLevel().registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE)
+                .get(MinecraftRedux.id("pumpkin_patch_feature"));
+        Terrain dry = new Terrain(helper.getLevel(), "marsh", 85, Blocks.GRASS_BLOCK, 1234, 3);
+        Terrain wet = new Terrain(helper.getLevel(), "marsh", 85, Blocks.MUD);
+        for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++)
+            wet.blocks.put(new BlockPos(x, 85, z), Blocks.WATER.defaultBlockState());
+        for (int seed = 0; seed < 24; seed++) {
+            feature.place(dry.level, helper.getLevel().getChunkSource().getGenerator(), RandomSource.create(seed), new BlockPos(8, 85, 8));
+            feature.place(wet.level, helper.getLevel().getChunkSource().getGenerator(), RandomSource.create(seed), new BlockPos(8, 85, 8));
+        }
+        helper.assertTrue(dry.count(Blocks.PUMPKIN) > 5, "Pumpkin patches must still grow on uneven dry ground");
+        helper.assertTrue(wet.count(Blocks.PUMPKIN) == 0, "Pumpkins must not replace water or float above it");
+        dry.blocks.forEach((pos, state) -> {
+            if (state.is(Blocks.PUMPKIN)) helper.assertTrue(dry.get(pos.below()).is(Blocks.GRASS_BLOCK), "Pumpkins need soil directly below them");
+        });
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void surfaceSpringsRequireCompleteSupportedBasins(GameTestHelper helper) {
+        long water = 0;
+        for (int seed = 0; seed < 96; seed++) {
+            Terrain flat = new Terrain(helper.getLevel(), "cypress_fields", 75, Blocks.GRASS_BLOCK);
+            flat.placePools(seed);
+            water += flat.count(Blocks.WATER);
+            flat.blocks.forEach((pos, state) -> {
+                if (!state.is(Blocks.WATER)) return;
+                helper.assertTrue(!flat.get(pos.below()).isAir(), "Spring water needs a complete floor");
+                for (var side : net.minecraft.core.Direction.Plane.HORIZONTAL)
+                    helper.assertTrue(!flat.get(pos.relative(side)).isAir(), "Spring water must be enclosed by water or banks");
+            });
+            Terrain cave = new Terrain(helper.getLevel(), "cypress_fields", 75, Blocks.GRASS_BLOCK);
+            for (int x = 4; x <= 11; x++) for (int z = 4; z <= 11; z++)
+                cave.blocks.put(new BlockPos(x, 72, z), Blocks.AIR.defaultBlockState());
+            var original = new HashMap<>(cave.blocks);
+            cave.placePools(seed);
+            helper.assertTrue(cave.blocks.equals(original), "Rejected springs must not partially excavate cave ceilings");
+            Terrain slope = new Terrain(helper.getLevel(), "cypress_fields", 75, Blocks.GRASS_BLOCK, 1234, 1);
+            slope.placePools(seed);
+            helper.assertTrue(slope.blocks.isEmpty(), "Steep slopes must not produce broken water shelves");
+        }
+        helper.assertTrue(water > 0, "Valid flat basins must still generate springs");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void tropicalVinesHangFromTreesAndStayShort(GameTestHelper helper) {
+        Terrain forest = new Terrain(helper.getLevel(), "tropical_basin", 85, Blocks.GRASS_BLOCK);
+        for (int x = 3; x <= 12; x++) for (int z = 3; z <= 12; z++)
+            forest.blocks.put(new BlockPos(x, 97, z), Blocks.JUNGLE_LEAVES.defaultBlockState());
+        for (int seed = 0; seed < 12; seed++) forest.place(false, seed);
+        helper.assertTrue(forest.count(Blocks.VINE) > 0, "Tropical tree canopies should have occasional vines");
+        forest.blocks.forEach((pos, state) -> {
+            if (!state.is(Blocks.VINE)) return;
+            helper.assertTrue(state.canSurvive(forest.level, pos), "Vines need a supported face or strand above");
+            BlockPos top = pos;
+            int length = 1;
+            while (forest.get(top.above()).is(Blocks.VINE)) { top = top.above(); length++; }
+            helper.assertTrue(length <= 5, "Vine strands should stay short");
+            boolean attached = false;
+            for (var face : net.minecraft.core.Direction.Plane.HORIZONTAL)
+                if (state.getValue(net.minecraft.world.level.block.VineBlock.getPropertyForFace(face))
+                        && forest.get(top.relative(face)).is(net.minecraft.tags.BlockTags.LEAVES)) attached = true;
+            helper.assertTrue(attached, "Each vine strand needs a real canopy attachment");
+        });
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
     public void loweringTerrainClearsVeinOresAndVines(GameTestHelper helper) {
         Terrain basin = new Terrain(helper.getLevel(), "tropical_basin", 105, Blocks.GRASS_BLOCK);
-        var debris = java.util.List.of(Blocks.COPPER_ORE, Blocks.DEEPSLATE_IRON_ORE, Blocks.RAW_IRON_BLOCK, Blocks.RAW_COPPER_BLOCK, Blocks.VINE);
+        var debris = java.util.List.of(Blocks.COPPER_ORE, Blocks.DEEPSLATE_IRON_ORE, Blocks.RAW_IRON_BLOCK, Blocks.RAW_COPPER_BLOCK, Blocks.VINE, Blocks.PUMPKIN);
         for (int i = 0; i < debris.size(); i++) basin.blocks.put(new BlockPos(6 + i, 101, 8), debris.get(i).defaultBlockState());
         BlockPos deepOre = new BlockPos(8, 50, 8);
         basin.blocks.put(deepOre, Blocks.DIAMOND_ORE.defaultBlockState());

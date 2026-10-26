@@ -75,6 +75,7 @@
     [
       "minecraft:glow_lichen",
       "minecraft:patch_large_fern",
+      "minecraft-redux:subtle_forest_oaks",
       "minecraft-redux:theme_ancient_forest_vegetation"
     ],
     []

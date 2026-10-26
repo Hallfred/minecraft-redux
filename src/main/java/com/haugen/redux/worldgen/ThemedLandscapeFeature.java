@@ -41,12 +41,17 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
         if (context.config().pools()) {
             // Lake-stage excavation precedes ores and vegetation, after neighboring terrain passes finish.
             BlockPos center = groundSurface(level, x0 + 4 + random.nextInt(8), z0 + 4 + random.nextInt(8));
-            if (biomes.apply(center).is(ReduxBiomes.BiomesHashMap.get(theme)) && random.nextInt(theme.equals("cypress_fields") ? 14 : 9) == 0)
-                spring(level, center, theme.equals("tropical_basin"), noise);
+            int rarity = theme.equals("blooming_dunes") ? 64 : theme.equals("cypress_fields") ? 14 : 9;
+            if (biomes.apply(center).is(ReduxBiomes.BiomesHashMap.get(theme)) && random.nextInt(rarity) == 0) {
+                if (theme.equals("blooming_dunes")) oasis(level, center, context, noise);
+                else spring(level, center, theme.equals("tropical_basin"), noise);
+            }
             return true;
         }
         for (int x = x0; x < x0 + 16; x++) for (int z = z0; z < z0 + 16; z++) {
-            BlockPos pos = level.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR_WG, new BlockPos(x, 0, z));
+            BlockPos pos = context.config().terrain()
+                    ? level.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR_WG, new BlockPos(x, 0, z))
+                    : groundSurface(level, x, z);
             if (!biomes.apply(pos).is(ReduxBiomes.BiomesHashMap.get(theme))) continue;
             if (context.config().terrain()) terrain(level, pos, theme, noise, biomes);
             else decorate(level, pos, theme, random, noise);
@@ -56,7 +61,6 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
             // Earlier tree features can raise the heightmap into their crowns. Landmarks belong on soil.
             if (biomes.apply(center).is(ReduxBiomes.BiomesHashMap.get(theme))) {
                 if (theme.equals("ancient_forest")) ancientTree(level, center, random);
-                if (theme.equals("blooming_dunes") && random.nextInt(64) == 0) oasis(level, center, context, noise);
                 if (theme.equals("petrified_badlands") && random.nextInt(7) == 0) fossil(level, center);
             }
         }
@@ -109,6 +113,10 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
                 double weight = smooth(65, 76, height) * (1 - smooth(135, 170, height)) * edge;
                 int target = (int)Math.round(mix(height, terrace + noise.field(x, z, 26, 5), weight * 0.75));
                 column(level, pos, target, Blocks.COARSE_DIRT, Blocks.TERRACOTTA, depth, 3 + depth);
+                // World-coordinate noise forms irregular patches across terrace and chunk edges.
+                if (noise.field(x, z, 28, 45) + noise.field(x, z, 9, 46) * 0.25 > 0.08
+                        && level.getBlockState(pos.atY(target - 1)).is(Blocks.COARSE_DIRT))
+                    set(level, pos.atY(target - 1), Blocks.GRASS_BLOCK);
             }
             case "alpine_massif" -> {
                 Block cover = noise.field(x, z, 30, 6) > 0.1 ? Blocks.PACKED_ICE : ThemedBlocks.SCREE;
@@ -121,7 +129,8 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
             case "cypress_fields" -> {
                 double weight = smooth(65, 79, height) * (1 - smooth(92, 125, height)) * edge;
                 double lowlands = 72 + (height - 72) * 0.65 + noise.field(x, z, 62, 9) * 3.5;
-                column(level, pos, (int)Math.round(mix(height, lowlands, weight)), Blocks.GRASS_BLOCK, Blocks.DIRT, 1, depth + 3);
+                Block cover = noise.field(x, z, 31, 47) > 0.32 ? Blocks.COARSE_DIRT : Blocks.GRASS_BLOCK;
+                column(level, pos, (int)Math.round(mix(height, lowlands, weight)), cover, Blocks.DIRT, 1, depth + 3);
             }
             case "marsh", "bamboo_wetlands" -> wetland(level, pos, theme.equals("bamboo_wetlands"), noise, edge, depth);
             case "marble_cliffs" -> {
@@ -160,7 +169,10 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
             case "petrified_badlands" -> column(level, pos, height, noise.field(x, z, 35, 20) > 0 ? Blocks.GRAVEL : Blocks.WHITE_TERRACOTTA, Blocks.CLAY, depth + 1, 3);
             case "ancient_forest" -> column(level, pos, height, Blocks.PODZOL, Blocks.DIRT, 1, depth + 2);
             case "charred_forest" -> column(level, pos, height, Blocks.COARSE_DIRT, Blocks.DIRT, depth, 3);
-            case "alpine_meadows", "golden_wilds" -> column(level, pos, height, Blocks.GRASS_BLOCK, Blocks.DIRT, 1, depth + 2);
+            case "alpine_meadows", "golden_wilds" -> {
+                Block cover = noise.field(x, z, 30, 48) > 0.38 ? Blocks.COARSE_DIRT : Blocks.GRASS_BLOCK;
+                column(level, pos, height, cover, Blocks.DIRT, 1, depth + 2);
+            }
             default -> { }
         }
     }
@@ -175,6 +187,8 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
         double weight = smooth(sea - 12, sea - 5, height) * (1 - smooth(sea + 48, sea + 104, height)) * edge;
         int target = (int)Math.round(mix(height, floor, weight));
         if (bamboo) column(level, pos, target, ThemedBlocks.MOSSY_PEAT, ThemedBlocks.PEAT_MUD, 1, depth + 3);
+        else if (target > sea && noise.field(x, z, 28, 49) > 0.20)
+            column(level, pos, target, Blocks.GRASS_BLOCK, Blocks.DIRT, 1, depth + 2);
         else column(level, pos, target, Blocks.MUD, Blocks.DIRT, depth + 1, 2);
         // All connected pools share sea level, including areas that started below the waterline.
         for (int y = target; y < sea; y++) {
@@ -217,7 +231,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
         for (int y = original.getY() - 1; y >= target; y--) {
             BlockPos cut = original.atY(y);
             BlockState old = level.getBlockState(cut);
-            if (natural(old) || old.canBeReplaced() || old.is(Blocks.VINE) || old.is(BlockTags.LEAVES)) set(level, cut, Blocks.AIR);
+            if (natural(old) || old.canBeReplaced() || old.is(Blocks.PUMPKIN) || old.is(Blocks.VINE) || old.is(BlockTags.LEAVES)) set(level, cut, Blocks.AIR);
         }
         for (int y = original.getY(); y < target; y++) {
             BlockPos fill = original.atY(y);
@@ -235,14 +249,16 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
             for (int dy = 0; dy <= 1; dy++) {
                 BlockPos plant = original.above(dy);
                 BlockState state = level.getBlockState(plant);
-                if (state.getBlock() instanceof BushBlock && !state.canSurvive(level, plant))
+                if ((state.getBlock() instanceof BushBlock && !state.canSurvive(level, plant))
+                        || (state.is(Blocks.PUMPKIN) && !level.getBlockState(plant.below()).isFaceSturdy(level, plant.below(), Direction.UP)))
                     level.setBlock(plant, state.getFluidState().createLegacyBlock(), 2);
             }
         }
     }
 
     private static BlockPos groundSurface(WorldGenLevel level, int x, int z) {
-        BlockPos pos = level.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR_WG, new BlockPos(x, 0, z));
+        // Decoration must use the updated terrain, not the pre-feature worldgen heightmap.
+        BlockPos pos = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
         for (int i = 0; i < 64 && pos.getY() > level.getMinBuildHeight(); i++) {
             BlockState below = level.getBlockState(pos.below());
             if (below.isAir() || below.is(BlockTags.LEAVES) || below.is(BlockTags.LOGS)
@@ -256,11 +272,18 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
 
     private static void decorate(WorldGenLevel level, BlockPos pos, String theme, RandomSource random, LandscapeNoise noise) {
         BlockState ground = level.getBlockState(pos.below());
+        if ((theme.equals("tropical_basin") || theme.equals("ancient_forest")) && random.nextInt(20) == 0)
+            canopyVines(level, pos, random);
+        if (theme.equals("marsh") && random.nextInt(64) == 0) {
+            BlockPos waterTop = pos;
+            while (waterTop.getY() < pos.getY() + 5 && level.getBlockState(waterTop).is(Blocks.WATER)) waterTop = waterTop.above();
+            if (waterTop.getY() > pos.getY()) plant(level, waterTop, Blocks.LILY_PAD);
+        }
         if (theme.equals("bamboo_wetlands") && (ground.is(ThemedBlocks.PEAT_MUD) || ground.is(ThemedBlocks.MOSSY_PEAT))) {
             // Waterlogged stems support living bamboo above the waterline.
             if (random.nextInt(8) == 0) {
                 int waterTop = pos.getY();
-                while (waterTop < 70 && level.getFluidState(pos.atY(waterTop)).is(net.minecraft.tags.FluidTags.WATER)) waterTop++;
+                while (waterTop < 70 && level.getBlockState(pos.atY(waterTop)).is(Blocks.WATER)) waterTop++;
                 for (int y = pos.getY(); y < waterTop; y++) level.setBlock(pos.atY(y), Blocks.BAMBOO.defaultBlockState()
                         .setValue(BlockStateProperties.WATERLOGGED, true).setValue(BambooStalkBlock.AGE, 1), 2);
                 for (int y = waterTop; y < waterTop + 10 + random.nextInt(8); y++) {
@@ -275,6 +298,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
         if (!level.isEmptyBlock(pos)) return;
         switch (theme) {
             case "cypress_fields", "grapevine_fields", "tropical_basin" -> {
+                if (random.nextInt(120) == 0) plant(level, pos, theme.equals("tropical_basin") ? Blocks.FERN : Blocks.DANDELION);
                 if (random.nextFloat() < 0.25 + noise.field(pos.getX(), pos.getZ(), 24, 33) * 0.15) {
                     if (random.nextInt(7) == 0 && level.isEmptyBlock(pos.above()) && Blocks.TALL_GRASS.defaultBlockState().canSurvive(level, pos))
                         DoublePlantBlock.placeAt(level, Blocks.TALL_GRASS.defaultBlockState(), pos, 2);
@@ -288,7 +312,8 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
                 else if (random.nextInt(4) == 0) plant(level, pos, Blocks.SHORT_GRASS);
             }
             case "golden_wilds" -> {
-                if (random.nextInt(9) == 0) plant(level, pos, com.haugen.redux.block.ReduxBlocks.GOLDEN_GRASS);
+                if (random.nextInt(120) == 0) plant(level, pos, random.nextBoolean() ? Blocks.CORNFLOWER : Blocks.DANDELION);
+                else if (random.nextInt(9) == 0) plant(level, pos, com.haugen.redux.block.ReduxBlocks.GOLDEN_GRASS);
                 else if (random.nextInt(4) == 0) plant(level, pos, Blocks.SHORT_GRASS);
             }
             case "ancient_forest" -> {
@@ -300,8 +325,14 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
                     DoublePlantBlock.placeAt(level, ThemedBlocks.MEGA_FERN.defaultBlockState(), pos, 2);
                     com.haugen.redux.content.biome.NocturnalPlants.startWorldgenTicks(level, pos);
                     com.haugen.redux.content.biome.NocturnalPlants.startWorldgenTicks(level, pos.above());
-                }
+                } else if (random.nextInt(90) == 0) plant(level, pos, Blocks.BROWN_MUSHROOM);
             }
+            case "marsh" -> { if (random.nextInt(14) == 0) plant(level, pos, random.nextInt(4) == 0 ? Blocks.FERN : Blocks.SHORT_GRASS); }
+            case "marble_cliffs" -> {
+                if (ground.is(ThemedBlocks.MARBLE_GRASS) && random.nextInt(10) == 0)
+                    plant(level, pos, random.nextInt(18) == 0 ? com.haugen.redux.block.ReduxBlocks.LAVENDER.get() : Blocks.SHORT_GRASS);
+            }
+            case "scorched_dunes" -> { if (random.nextInt(180) == 0) plant(level, pos, Blocks.DEAD_BUSH); }
             case "charred_forest" -> {
                 if (random.nextInt(75) == 0) {
                     for (int y = 0, height = 6 + random.nextInt(9); y < height; y++) {
@@ -329,7 +360,27 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
     }
 
     private static void plant(WorldGenLevel level, BlockPos pos, Block block) {
-        if (block.defaultBlockState().canSurvive(level, pos)) set(level, pos, block);
+        if (level.isEmptyBlock(pos) && block.defaultBlockState().canSurvive(level, pos)) set(level, pos, block);
+    }
+    private static void canopyVines(WorldGenLevel level, BlockPos ground, RandomSource random) {
+        for (int dy = 5; dy <= 30 && ground.getY() + dy < level.getMaxBuildHeight(); dy++) {
+            BlockPos anchor = ground.above(dy);
+            if (!level.isEmptyBlock(anchor)) continue;
+            for (Direction face : Direction.Plane.HORIZONTAL) {
+                BlockPos support = anchor.relative(face);
+                BlockState tree = level.getBlockState(support);
+                if ((!tree.is(BlockTags.LEAVES) && !tree.is(BlockTags.LOGS))
+                        || !VineBlock.isAcceptableNeighbour(level, support, face)) continue;
+                BlockState vine = Blocks.VINE.defaultBlockState().setValue(VineBlock.getPropertyForFace(face), true);
+                int length = 2 + random.nextInt(4);
+                for (int down = 0; down < length && anchor.getY() - down > ground.getY(); down++) {
+                    BlockPos at = anchor.below(down);
+                    if (!level.isEmptyBlock(at) || !vine.canSurvive(level, at)) break;
+                    level.setBlock(at, vine, 2);
+                }
+                return;
+            }
+        }
     }
     public static boolean fir(WorldGenLevel level, BlockPos pos, RandomSource random) {
         int height = 11 + random.nextInt(8);
@@ -402,22 +453,39 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
     }
     private static void oasis(WorldGenLevel level, BlockPos pos, FeaturePlaceContext<Config> context, LandscapeNoise noise) {
         if (pos.getY() < 64 || pos.getY() > 95 || !natural(level.getBlockState(pos.below()))) return;
-        pool(level, pos, Blocks.CLAY, true, false, noise);
+        if (!pool(level, pos, Blocks.CLAY, true, false, noise)) return;
         var tree = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.CONFIGURED_FEATURE)
                 .get(com.haugen.redux.MinecraftRedux.id("palm"));
         if (tree != null) tree.place(level, context.chunkGenerator(), context.random(), groundSurface(level, pos.getX() + 6, pos.getZ()));
     }
-    private static void pool(WorldGenLevel level, BlockPos center, Block lining, boolean oasis, boolean vent, LandscapeNoise noise) {
+    private record PoolColumn(BlockPos ground, double radius) {}
+    private static boolean pool(WorldGenLevel level, BlockPos center, Block lining, boolean oasis, boolean vent, LandscapeNoise noise) {
         double radiusX = (oasis ? 6 : 3.5) + noise.unit(center.getX(), center.getZ(), 31, 24) * 2;
         double radiusZ = (oasis ? 5 : 3) + noise.unit(center.getX(), center.getZ(), 29, 25) * 2;
-        int waterY = center.getY() - 1;
+        var columns = new java.util.ArrayList<PoolColumn>();
+        int lowest = Integer.MAX_VALUE, highest = Integer.MIN_VALUE;
+        // Validate the entire basin before writing: skipped columns can leave leaking
+        // water shelves, holes in the lining, or pools cut through existing structures.
         for (int dx = -9; dx <= 9; dx++) for (int dz = -9; dz <= 9; dz++) {
             int x = center.getX() + dx, z = center.getZ() + dz;
             double radius = Math.sqrt(dx * dx / (radiusX * radiusX) + dz * dz / (radiusZ * radiusZ));
             radius += noise.field(x, z, 8, 26) * 0.20;
             if (radius > 1.15) continue;
             BlockPos ground = groundSurface(level, x, z);
-            if (!natural(level.getBlockState(ground.below())) || Math.abs(ground.getY() - center.getY()) > 4) continue;
+            if (Math.abs(ground.getY() - center.getY()) > 3 || !level.getFluidState(ground).isEmpty()
+                    || !level.getBlockState(ground).canBeReplaced()) return false;
+            lowest = Math.min(lowest, ground.getY());
+            highest = Math.max(highest, ground.getY());
+            columns.add(new PoolColumn(ground, radius));
+        }
+        if (columns.isEmpty() || highest - lowest > 3) return false;
+        int waterY = lowest - 1;
+        for (var column : columns) for (int y = column.ground().getY() - 1; y >= lowest - 5; y--)
+            if (!natural(level.getBlockState(column.ground().atY(y)))) return false;
+        for (var column : columns) {
+            BlockPos ground = column.ground();
+            int x = ground.getX(), z = ground.getZ();
+            double radius = column.radius();
             if (radius < 0.68) {
                 int depth = 1 + (int)Math.round((1 - radius / 0.68) * 2);
                 int floorY = waterY - depth;
@@ -427,7 +495,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
                     else if (y <= waterY) set(level, at, Blocks.WATER);
                     else if (natural(level.getBlockState(at)) || level.getBlockState(at).canBeReplaced()) set(level, at, Blocks.AIR);
                 }
-                if (vent && dx == 0 && dz == 0) set(level, new BlockPos(x, floorY, z), ThemedBlocks.STEAM_VENT);
+                if (vent && x == center.getX() && z == center.getZ()) set(level, new BlockPos(x, floorY, z), ThemedBlocks.STEAM_VENT);
             } else {
                 // Low banks gradually rejoin the original slope instead of forming a flat circular rim.
                 int top = (int)Math.round(mix(waterY + 1, ground.getY(), smooth(0.68, 1.15, radius)));
@@ -435,6 +503,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
                 else column(level, ground, top, lining, Blocks.DIRT, 1 + noise.depth(x, z, 28) / 2, 2);
             }
         }
+        return true;
     }
     private static void fossil(WorldGenLevel level, BlockPos pos) {
         // A local 15-block spine with five pairs of exposed ribs.

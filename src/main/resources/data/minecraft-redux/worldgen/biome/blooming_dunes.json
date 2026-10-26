@@ -26,7 +26,8 @@
       "minecraft-redux:theme_blooming_dunes_terrain"
     ],
     [
-      "minecraft:lake_lava_underground"
+      "minecraft:lake_lava_underground",
+      "minecraft-redux:theme_blooming_dunes_pools"
     ],
     [
       "minecraft:amethyst_geode"

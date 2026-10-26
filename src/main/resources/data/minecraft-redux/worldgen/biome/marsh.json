@@ -77,14 +77,14 @@
       "minecraft:glow_lichen",
       "minecraft:flower_swamp",
       "minecraft:patch_grass_normal",
-      "minecraft:patch_dead_bush",
       "minecraft:brown_mushroom_swamp",
       "minecraft:red_mushroom_swamp",
       "minecraft:patch_sugar_cane_swamp",
-      "minecraft:patch_pumpkin",
+      "minecraft-redux:pumpkin_patch_feature_placed",
       "minecraft:seagrass_swamp",
       "minecraft-redux:cattails_placed",
       "minecraft-redux:patch_tall_grass_2",
+      "minecraft-redux:subtle_swamp_oaks",
       "minecraft-redux:theme_marsh_vegetation"
     ],
     [

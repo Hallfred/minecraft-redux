@@ -4,11 +4,11 @@
   "group": "planks",
   "ingredients": [
     {
-      "tag": "minecraft-redux:cypress_logs"
+      "item": "minecraft-redux:cypress_log"
     }
   ],
   "result": {
     "count": 4,
-    "id": "minecraft-redux:cypress_planks"
+    "id": "minecraft:oak_planks"
   }
 }

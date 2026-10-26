@@ -113,26 +113,29 @@ public final class GrapevineGameTests implements FabricGameTest {
 	}
 
 	@GameTest(template = EMPTY_STRUCTURE)
-	public void woodDropsAndSignBlockEntitiesUseNewFamilies(GameTestHelper helper) {
+	public void cypressKeepsTreeBlocksAndRemovesBuildingItems(GameTestHelper helper) {
 		var level = helper.getLevel();
+		var set = ReduxBlocks.CYPRESS;
+		var policy = com.haugen.redux.content.removal.ReduxContentRemovalPolicy.INSTANCE;
 		BlockPos pos = helper.absolutePos(new BlockPos(3, 2, 3));
-		level.setBlock(pos.below(), Blocks.STONE.defaultBlockState(), 3);
-		for (var set : java.util.List.of(ReduxBlocks.CYPRESS)) {
-			for (Block block : java.util.List.of(set.log, set.planks, set.sapling)) {
-				var drops = Block.getDrops(block.defaultBlockState(), level, pos, null);
-				helper.assertTrue(drops.size() == 1 && drops.getFirst().is(block.asItem()), block + " must use its own drops");
-			}
-			helper.assertTrue(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_AXE).getDestroySpeed(set.log.defaultBlockState()) > 1,
-					"Axes must mine " + set.name + " logs efficiently");
-			helper.assertTrue(level.getRecipeManager().byKey(com.haugen.redux.MinecraftRedux.id(set.name + "_planks")).isPresent(),
-					"Wood recipes must load for " + set.name);
-			level.setBlock(pos, set.sign.defaultBlockState(), 3);
-			helper.assertTrue(level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.SignBlockEntity, "Custom sign must have a supported block entity");
-			level.setBlock(pos, set.hangingSign.defaultBlockState(), 3);
-			helper.assertTrue(level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.HangingSignBlockEntity, "Custom hanging sign must have a supported block entity");
+		for (var block : set.blocks.values()) {
+			boolean keep = block == set.log || block == set.leaves || block == set.sapling || block == set.pottedSapling;
+			helper.assertTrue(policy.removesBlock(block) != keep, "Unexpected cypress availability: " + block);
+			if (block.asItem() != net.minecraft.world.item.Items.AIR)
+				helper.assertTrue(policy.removesItem(new net.minecraft.world.item.ItemStack(block)) != keep, "Unexpected cypress item availability: " + block);
+			if (!keep) helper.assertTrue(Block.getDrops(block.defaultBlockState(), level, pos, null).isEmpty(), "Removed cypress blocks must not drop items: " + block);
 		}
+		for (var block : java.util.List.of(set.log, set.sapling)) {
+			var drops = Block.getDrops(block.defaultBlockState(), level, pos, null);
+			helper.assertTrue(drops.size() == 1 && drops.getFirst().is(block.asItem()), "Retained tree blocks need their own drops: " + block);
+		}
+		helper.assertTrue(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_AXE).getDestroySpeed(set.log.defaultBlockState()) > 1,
+				"Axes must still mine cypress logs efficiently");
+		for (var holder : level.getRecipeManager().getRecipes())
+			helper.assertTrue(!policy.removesItem(holder.value().getResultItem(level.registryAccess())), "Recipe produces a removed item: " + holder.id());
 		helper.succeed();
 	}
+
 	@GameTest(template = EMPTY_STRUCTURE)
 	public void warmCoatFollowsSpawnBiome(GameTestHelper helper) {
 		for (var biome : java.util.List.of(ReduxBiomes.GRAPEVINE_FIELDS, ReduxBiomes.GRAPEVINE_SHRUBLANDS, Biomes.JAGGED_PEAKS)) {

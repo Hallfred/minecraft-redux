@@ -120,6 +120,7 @@ final class ReduxContentProvider {
     }
 
     private void wood(ZipFile vanilla) throws IOException {
+        var removal = com.haugen.redux.content.removal.ReduxContentRemovalPolicy.INSTANCE;
         for (var set : List.of(ReduxBlocks.CYPRESS)) {
             language.addProperty("tag.item.minecraft-redux." + set.name + "_logs", title(set.name) + " Logs");
             for (var entry : set.blocks.entrySet()) {
@@ -136,23 +137,26 @@ final class ReduxContentProvider {
                 leafSource = leafSource.replace("_wall_sign", "_sign").replace("_wall_hanging_sign", "_hanging_sign");
                 var loot = resource("/data/minecraft/loot_table/blocks/" + leafSource + ".json");
                 if (sourceName.equals("oak_leaves")) loot = json(loot.toString().replace("birch", "oak"));
-                save("data/minecraft-redux/loot_table/blocks/" + name + ".json", remap(loot, set.name));
+                if (!removal.removesBlock(entry.getValue()))
+                    save("data/minecraft-redux/loot_table/blocks/" + name + ".json", remap(loot, set.name));
                 language.addProperty("block.minecraft-redux." + name, title(name));
             }
-            for (var entry : vanilla.stream().filter(entry -> (entry.getName().startsWith("data/minecraft/recipe/oak_")
-                    || entry.getName().startsWith("data/minecraft/recipe/stripped_oak_")) && entry.getName().endsWith(".json")).toList()) {
-                if (entry.getName().endsWith("oak_boat.json") || entry.getName().endsWith("oak_chest_boat.json")) continue;
-                try (var reader = new InputStreamReader(vanilla.getInputStream(entry), StandardCharsets.UTF_8)) {
-                    String path = entry.getName().replace("data/minecraft/recipe/", "data/minecraft-redux/recipe/").replace("oak", set.name);
-                    save(path, remap(JsonParser.parseReader(reader).getAsJsonObject(), set.name));
+            if (!removal.removesBlock(set.planks)) {
+                for (var entry : vanilla.stream().filter(entry -> (entry.getName().startsWith("data/minecraft/recipe/oak_")
+                        || entry.getName().startsWith("data/minecraft/recipe/stripped_oak_")) && entry.getName().endsWith(".json")).toList()) {
+                    if (entry.getName().endsWith("oak_boat.json") || entry.getName().endsWith("oak_chest_boat.json")) continue;
+                    try (var reader = new InputStreamReader(vanilla.getInputStream(entry), StandardCharsets.UTF_8)) {
+                        String path = entry.getName().replace("data/minecraft/recipe/", "data/minecraft-redux/recipe/").replace("oak", set.name);
+                        save(path, remap(JsonParser.parseReader(reader).getAsJsonObject(), set.name));
+                    }
                 }
-            }
-            for (var entry : vanilla.stream().filter(entry -> entry.getName().startsWith("data/minecraft/advancement/recipes/")
-                    && entry.getName().matches(".*/(?:stripped_)?oak_[^/]+\\.json")).toList()) {
-                if (entry.getName().endsWith("oak_boat.json") || entry.getName().endsWith("oak_chest_boat.json")) continue;
-                try (var reader = new InputStreamReader(vanilla.getInputStream(entry), StandardCharsets.UTF_8)) {
-                    save(entry.getName().replace("data/minecraft/advancement/", "data/minecraft-redux/advancement/").replace("oak", set.name),
-                            remap(JsonParser.parseReader(reader).getAsJsonObject(), set.name));
+                for (var entry : vanilla.stream().filter(entry -> entry.getName().startsWith("data/minecraft/advancement/recipes/")
+                        && entry.getName().matches(".*/(?:stripped_)?oak_[^/]+\\.json")).toList()) {
+                    if (entry.getName().endsWith("oak_boat.json") || entry.getName().endsWith("oak_chest_boat.json")) continue;
+                    try (var reader = new InputStreamReader(vanilla.getInputStream(entry), StandardCharsets.UTF_8)) {
+                        save(entry.getName().replace("data/minecraft/advancement/", "data/minecraft-redux/advancement/").replace("oak", set.name),
+                                remap(JsonParser.parseReader(reader).getAsJsonObject(), set.name));
+                    }
                 }
             }
             var logs = List.of(set.name + "_log", set.name + "_wood", "stripped_" + set.name + "_log", "stripped_" + set.name + "_wood").stream().map(name -> "minecraft-redux:" + name).toList();
