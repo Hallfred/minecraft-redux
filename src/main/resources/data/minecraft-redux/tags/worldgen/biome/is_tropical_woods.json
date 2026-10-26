@@ -1,7 +1,6 @@
 {
-    "replace":  false,
-    "values":  [
-                   "minecraft-redux:tropical_basin",
-                   "minecraft-redux:tropical_woods"
-               ]
+  "replace": false,
+  "values": [
+    "minecraft-redux:tropical_basin"
+  ]
 }

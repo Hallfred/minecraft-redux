@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft-redux:petrified_shard"
+    }
+  },
+  "result": {
+    "id": "minecraft-redux:marble",
+    "count": 4
+  }
+}

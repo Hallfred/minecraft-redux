@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "minecraft-redux:block/olive_planks",
-    "side": "minecraft-redux:block/olive_planks",
-    "top": "minecraft-redux:block/olive_planks"
-  }
-}

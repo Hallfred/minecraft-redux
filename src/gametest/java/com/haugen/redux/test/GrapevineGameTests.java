@@ -41,10 +41,10 @@ public final class GrapevineGameTests implements FabricGameTest {
 		helper.succeed();
 	}
 	@GameTest(template = EMPTY_STRUCTURE)
-	public void oliveAndCypressSaplingsGrowIntoTheirOwnWood(GameTestHelper helper) {
+	public void cypressSaplingsGrowIntoTheirOwnWood(GameTestHelper helper) {
 		var level = helper.getLevel();
 		BlockPos origin = helper.absolutePos(new BlockPos(4, 2, 4));
-		for (var set : java.util.List.of(ReduxBlocks.OLIVE, ReduxBlocks.CYPRESS)) {
+		for (var set : java.util.List.of(ReduxBlocks.CYPRESS)) {
 			for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-8, -1, -8), origin.offset(8, 22, 8))) {
 				level.setBlock(pos, pos.getY() == origin.getY() - 1 ? Blocks.GRASS_BLOCK.defaultBlockState() : Blocks.AIR.defaultBlockState(), 2);
 			}
@@ -69,7 +69,7 @@ public final class GrapevineGameTests implements FabricGameTest {
 	public void newPlantsSurviveAndDropTheirOwnItems(GameTestHelper helper) {
 		var level = helper.getLevel();
 		BlockPos pos = helper.absolutePos(new BlockPos(3, 2, 3));
-		var plants = new java.util.ArrayList<Block>(java.util.List.of(ReduxBlocks.DESERT_GRASS.get(), ReduxBlocks.SCORCHED_GRASS.get(), ReduxBlocks.LAVENDER.get()));
+		var plants = new java.util.ArrayList<Block>(java.util.List.of(ReduxBlocks.SCORCHED_GRASS.get(), ReduxBlocks.LAVENDER.get()));
 		ReduxBlocks.SUCCULENTS.forEach(plant -> plants.add(plant.get()));
 		for (Block plant : plants) {
 			var soil = plant == ReduxBlocks.LAVENDER.get() ? Blocks.GRASS_BLOCK : Blocks.SAND;
@@ -84,30 +84,11 @@ public final class GrapevineGameTests implements FabricGameTest {
 	}
 
 	@GameTest(template = EMPTY_STRUCTURE)
-	public void snapdragonHasPairedHalvesAndDropsOnceWhenTopBreaks(GameTestHelper helper) {
-		var level = helper.getLevel();
-		BlockPos pos = helper.absolutePos(new BlockPos(3, 2, 3));
-		var flower = ReduxBlocks.SNAPDRAGON.get();
-		level.setBlock(pos.below(), Blocks.GRASS_BLOCK.defaultBlockState(), 3);
-		level.setBlock(pos.above(), Blocks.AIR.defaultBlockState(), 3);
-		net.minecraft.world.level.block.DoublePlantBlock.placeAt(level, flower.defaultBlockState(), pos, 3);
-		helper.assertTrue(level.getBlockState(pos).canSurvive(level, pos) && level.getBlockState(pos.above()).canSurvive(level, pos.above()), "Both snapdragon halves must survive");
-		helper.assertTrue(level.getBlockState(pos.above()).getValue(net.minecraft.world.level.block.DoublePlantBlock.HALF)
-				== net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER, "Snapdragon must have an upper half");
-		level.destroyBlock(pos.above(), true);
-		helper.assertTrue(level.isEmptyBlock(pos), "Breaking the upper half must remove the lower half");
-		int count = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(pos).inflate(2),
-				entity -> entity.getItem().is(flower.asItem())).stream().mapToInt(entity -> entity.getItem().getCount()).sum();
-		helper.assertTrue(count == 1, "Breaking either snapdragon half must drop exactly one flower, got " + count);
-		helper.succeed();
-	}
-
-	@GameTest(template = EMPTY_STRUCTURE)
 	public void lavenderIsConsolidatedAndFlowersRemainPollinatable(GameTestHelper helper) {
 		var oldId = com.haugen.redux.MinecraftRedux.id("lavender_bush");
 		helper.assertTrue(!net.minecraft.core.registries.BuiltInRegistries.BLOCK.containsKey(oldId)
 				&& !net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(oldId), "The duplicate lavender must be removed from both registries");
-		for (var flower : java.util.List.of(ReduxBlocks.LAVENDER.get(), ReduxBlocks.SNAPDRAGON.get())) {
+		for (var flower : java.util.List.of(ReduxBlocks.LAVENDER.get())) {
 			helper.assertTrue(flower.defaultBlockState().is(net.minecraft.tags.BlockTags.FLOWERS), "Bees must recognize " + flower + " as a flower");
 		}
 		helper.succeed();
@@ -136,7 +117,7 @@ public final class GrapevineGameTests implements FabricGameTest {
 		var level = helper.getLevel();
 		BlockPos pos = helper.absolutePos(new BlockPos(3, 2, 3));
 		level.setBlock(pos.below(), Blocks.STONE.defaultBlockState(), 3);
-		for (var set : java.util.List.of(ReduxBlocks.OLIVE, ReduxBlocks.CYPRESS)) {
+		for (var set : java.util.List.of(ReduxBlocks.CYPRESS)) {
 			for (Block block : java.util.List.of(set.log, set.planks, set.sapling)) {
 				var drops = Block.getDrops(block.defaultBlockState(), level, pos, null);
 				helper.assertTrue(drops.size() == 1 && drops.getFirst().is(block.asItem()), block + " must use its own drops");

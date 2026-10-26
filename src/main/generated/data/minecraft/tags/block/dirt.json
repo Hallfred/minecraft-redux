@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft-redux:luminous_moss",
+    "minecraft-redux:peat_mud",
+    "minecraft-redux:mossy_peat",
+    "minecraft-redux:marble_grass"
+  ]
+}

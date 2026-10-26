@@ -36,7 +36,9 @@ public final class AlligatorSpawning {
     public static void registerBiomeSpawns() {
         // Only the temperate river, not the frozen river.
         BiomeModifications.addSpawn(
-                BiomeSelectors.includeByKey(Biomes.SWAMP, Biomes.MANGROVE_SWAMP),
+                BiomeSelectors.includeByKey(Biomes.SWAMP, Biomes.MANGROVE_SWAMP)
+                        .or(BiomeSelectors.tag(com.haugen.redux.registry.ReduxTags.Biomes.HAS_ALLIGATOR))
+                        .and(context -> !context.hasTag(com.haugen.redux.registry.ReduxTags.Biomes.BLACKLIST_ALLIGATOR)),
                 MobCategory.CREATURE, ReduxEntities.ALLIGATOR,
                 SWAMP_WEIGHT, 1, 2
         );

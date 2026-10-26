@@ -1,7 +1,8 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:alpine_clearings",
-    "minecraft-redux:prairie"
+    "minecraft-redux:alpine_meadows",
+    "minecraft-redux:golden_wilds",
+    "minecraft-redux:cypress_fields"
   ]
 }

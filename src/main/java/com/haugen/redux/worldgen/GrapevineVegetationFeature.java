@@ -46,11 +46,11 @@ public final class GrapevineVegetationFeature extends Feature<NoneFeatureConfigu
 			boolean waterside = hasSurfaceWater(level, pos);
 			if (!(waterside && random.nextBoolean()) && !(shrublands && random.nextInt(40) == 0)) continue;
 			String tree = shrublands ? switch (random.nextInt(4)) {
-				case 0 -> "minecraft-redux:olive_tree";
+				case 0 -> "minecraft-redux:cypress_tree";
 				case 1, 2 -> "minecraft-redux:cypress_tree";
 				default -> "minecraft:pine";
 			} : switch (random.nextInt(6)) {
-				case 0 -> "minecraft-redux:olive_tree";
+				case 0 -> "minecraft-redux:cypress_tree";
 				case 1 -> "minecraft-redux:cypress_tree";
 				case 2 -> "minecraft:birch";
 				default -> "minecraft:oak";
@@ -90,8 +90,8 @@ public final class GrapevineVegetationFeature extends Feature<NoneFeatureConfigu
 						placed |= placeBush(level, pos);
 					}
 				} else if (random.nextFloat() < (shrublands ? 0.17F : 0.32F)
-						&& level.isEmptyBlock(pos.above()) && ReduxBlocks.GOLDEN_GRASS.defaultBlockState().canSurvive(level, pos)) {
-					DoublePlantBlock.placeAt(level, ReduxBlocks.GOLDEN_GRASS.defaultBlockState(), pos, 2);
+						&& ReduxBlocks.GOLDEN_GRASS.defaultBlockState().canSurvive(level, pos)) {
+					level.setBlock(pos, ReduxBlocks.GOLDEN_GRASS.defaultBlockState(), 2);
 					placed = true;
 				}
 			}

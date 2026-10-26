@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:olive_stairs",
     "minecraft-redux:cypress_stairs"
   ]
 }

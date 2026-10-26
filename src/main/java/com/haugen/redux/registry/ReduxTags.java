@@ -75,7 +75,6 @@ public class ReduxTags {
     public static class Items {
 
         public static final TagKey<Item> SUCCULENTS = createTag("succulents");
-        public static final TagKey<Item> OLIVES = createTag("olives");
 
         private static TagKey<Item> createTag(String name) {
             return TagKey.create(Registries.ITEM, MinecraftRedux.id(name));

@@ -31,21 +31,17 @@ public final class ReduxCommonContent {
     private static void blockEntityBlocks() {
         ReduxCommonHooks.BLOCK_ENTITY_BLOCKS.add(new ReduxCommonHooks.BlockEntityBlocks(() -> BlockEntityType.SIGN, List.of(
                 ReduxBlocks.CYPRESS.getSign(),
-                ReduxBlocks.CYPRESS.getWallSign(),
-                ReduxBlocks.OLIVE.getSign(),
-                ReduxBlocks.OLIVE.getWallSign()
+                ReduxBlocks.CYPRESS.getWallSign()
         )));
         ReduxCommonHooks.BLOCK_ENTITY_BLOCKS.add(new ReduxCommonHooks.BlockEntityBlocks(() -> BlockEntityType.HANGING_SIGN, List.of(
                 ReduxBlocks.CYPRESS.getHangingSign(),
-                ReduxBlocks.CYPRESS.getHangingWallSign(),
-                ReduxBlocks.OLIVE.getHangingSign(),
-                ReduxBlocks.OLIVE.getHangingWallSign()
+                ReduxBlocks.CYPRESS.getHangingWallSign()
         )));
     }
 
     private static void flowerPots() {
         pot(ReduxBlocks.SCORCHED_GRASS, ReduxBlocks.POTTED_SCORCHED_GRASS);
-        pot(ReduxBlocks.DESERT_GRASS, ReduxBlocks.POTTED_DESERT_GRASS);
+        pot(() -> ReduxBlocks.GOLDEN_GRASS, ReduxBlocks.POTTED_GOLDEN_GRASS);
         pot(ReduxBlocks.LAVENDER, ReduxBlocks.POTTED_LAVENDER);
         pot(ReduxBlocks.ORNATE_SUCCULENT, ReduxBlocks.POTTED_ORNATE_SUCCULENT);
         pot(ReduxBlocks.DROWSY_SUCCULENT, ReduxBlocks.POTTED_DROWSY_SUCCULENT);
@@ -55,7 +51,6 @@ public final class ReduxCommonContent {
         pot(ReduxBlocks.IMPERIAL_SUCCULENT, ReduxBlocks.POTTED_IMPERIAL_SUCCULENT);
         pot(ReduxBlocks.REGAL_SUCCULENT, ReduxBlocks.POTTED_REGAL_SUCCULENT);
         pot(ReduxBlocks.CYPRESS.getSapling(), ReduxBlocks.CYPRESS.getPottedSapling());
-        pot(ReduxBlocks.OLIVE.getSapling(), ReduxBlocks.OLIVE.getPottedSapling());
     }
 
     private static void pot(Supplier<? extends Block> plant, Supplier<? extends Block> potted) {

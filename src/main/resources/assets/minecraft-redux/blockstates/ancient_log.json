@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "minecraft-redux:block/ancient_log"
+    },
+    "axis=x": {
+      "model": "minecraft-redux:block/ancient_log",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "minecraft-redux:block/ancient_log",
+      "x": 90
+    }
+  }
+}

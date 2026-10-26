@@ -83,7 +83,7 @@ public class ReduxModelProvider extends FabricModelProvider {
         }
         gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(ReduxBlocks.COCONUT_CROP).with(coconut));
         gen.skipAutoItemBlock(ReduxBlocks.COCONUT_CROP);
-        gen.createDoublePlant(ReduxPlants.GOLDEN_GRASS, BlockModelGenerators.TintState.NOT_TINTED);
+        gen.createCrossBlock(ReduxPlants.GOLDEN_GRASS, BlockModelGenerators.TintState.NOT_TINTED);
         gen.skipAutoItemBlock(ReduxPlants.GOLDEN_GRASS);
         cactus(gen);
         var grapes = PropertyDispatch.property(CropBlock.AGE);
@@ -96,6 +96,6 @@ public class ReduxModelProvider extends FabricModelProvider {
     public void generateItemModels(ItemModelGenerators gen) {
         gen.generateFlatItem(ReduxBlocks.COCONUT_CROP.asItem(), ModelTemplates.FLAT_ITEM);
         ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(ReduxPlants.GOLDEN_GRASS.asItem()),
-                TextureMapping.layer0(MinecraftRedux.id("block/golden_grass_top")), gen.output);
+                TextureMapping.layer0(MinecraftRedux.id("block/golden_grass")), gen.output);
     }
 }

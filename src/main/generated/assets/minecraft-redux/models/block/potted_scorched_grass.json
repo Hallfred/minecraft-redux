@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/flower_pot_cross",
   "textures": {
-    "plant": "minecraft-redux:block/scorched_grass"
+    "plant": "minecraft-redux:item/scorched_grass"
   }
 }

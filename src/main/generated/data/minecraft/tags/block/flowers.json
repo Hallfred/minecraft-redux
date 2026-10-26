@@ -1,8 +1,7 @@
 {
-    "replace":  false,
-    "values":  [
-                   "minecraft-redux:lavender",
-                   "minecraft-redux:snapdragon",
-                   "minecraft-redux:buttercup"
-               ]
+  "replace": false,
+  "values": [
+    "minecraft-redux:lavender",
+    "minecraft-redux:buttercup"
+  ]
 }

@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:olive_wall_sign",
     "minecraft-redux:cypress_wall_sign"
   ]
 }

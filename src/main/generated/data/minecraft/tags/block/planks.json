@@ -1,8 +1,7 @@
 {
-    "replace":  false,
-    "values":  [
-                   "minecraft-redux:olive_planks",
-                   "minecraft-redux:cypress_planks",
-                   "minecraft-redux:palm_planks"
-               ]
+  "replace": false,
+  "values": [
+    "minecraft-redux:cypress_planks",
+    "minecraft-redux:palm_planks"
+  ]
 }

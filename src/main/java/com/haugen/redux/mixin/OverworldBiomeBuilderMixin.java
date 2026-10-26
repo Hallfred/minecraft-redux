@@ -30,8 +30,7 @@ abstract class OverworldBiomeBuilderMixin {
 
 		// Split existing land entries, preserving their terrain, river, coast, and cave boundaries.
 		// The hotter half remains vanilla savanna; the cooler half bridges toward temperate biomes.
-		ResourceKey<Biome> mediterranean = biome.equals(Biomes.SAVANNA_PLATEAU)
-				? ReduxBiomes.GRAPEVINE_SHRUBLANDS : ReduxBiomes.GRAPEVINE_FIELDS;
+		ResourceKey<Biome> mediterranean = ReduxBiomes.GRAPEVINE_FIELDS;
 		for (float depth : new float[]{0, 1}) {
 			consumer.accept(Pair.of(Climate.parameters(Climate.Parameter.span(0.2F, 0.4F), humidity,
 					continentalness, erosion, Climate.Parameter.point(depth), weirdness, offset), mediterranean));

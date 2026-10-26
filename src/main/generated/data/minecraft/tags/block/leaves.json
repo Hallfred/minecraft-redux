@@ -1,8 +1,9 @@
 {
-    "replace":  false,
-    "values":  [
-                   "minecraft-redux:olive_leaves",
-                   "minecraft-redux:cypress_leaves",
-                   "minecraft-redux:palm_leaves"
-               ]
+  "replace": false,
+  "values": [
+    "minecraft-redux:cypress_leaves",
+    "minecraft-redux:palm_leaves",
+    "minecraft-redux:silver_fir_leaves",
+    "minecraft-redux:ancient_leaves"
+  ]
 }

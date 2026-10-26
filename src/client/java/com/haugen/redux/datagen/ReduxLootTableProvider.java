@@ -74,7 +74,7 @@ public class ReduxLootTableProvider extends FabricBlockLootTableProvider {
         );
         dropSelf(com.haugen.redux.content.plant.ReduxPlants.PRICKLY_PEAR);
         add(com.haugen.redux.content.plant.ReduxPlants.GOLDEN_GRASS,
-                block -> createDoublePlantWithSeedDrops(block, net.minecraft.world.level.block.Blocks.TALL_GRASS));
+                this::createGrassDrops);
         add(com.haugen.redux.content.plant.ReduxPlants.GRAPEVINE, block -> createCropDrops(block,
                 com.haugen.redux.content.plant.ReduxPlants.GRAPES, com.haugen.redux.content.plant.ReduxPlants.GRAPE_SEEDS,
                 LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(

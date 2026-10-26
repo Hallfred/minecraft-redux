@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_farmland",
+  "textures": {
+    "dirt": "minecraft-redux:block/peat",
+    "top": "minecraft-redux:block/peat_farmland_dry"
+  }
+}

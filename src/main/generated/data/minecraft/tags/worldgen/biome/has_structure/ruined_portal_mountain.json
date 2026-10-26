@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:grapevine_shrublands",
-    "minecraft-redux:white_cliffs"
+    "minecraft-redux:grapevine_fields",
+    "minecraft-redux:marble_cliffs"
   ]
 }

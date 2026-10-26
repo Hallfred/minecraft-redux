@@ -1,0 +1,624 @@
+package com.haugen.redux;
+
+import com.haugen.redux.content.biome.BiomeEnvironment;
+import com.haugen.redux.content.biome.NocturnalPlants;
+import com.haugen.redux.content.biome.ThemedBlocks;
+import com.haugen.redux.registry.ReduxBiomes;
+import com.haugen.redux.registry.ReduxEntities;
+import com.haugen.redux.worldgen.ThemedLandscapeFeature;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.FarmBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+
+import java.lang.reflect.Proxy;
+import java.util.HashMap;
+import java.util.Map;
+
+public class ThemedBiomeGameTests implements FabricGameTest {
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 200)
+    public void bambooWetlandsAreReachableAcrossWorldSeeds(GameTestHelper helper) {
+        var climates = helper.getLevel().registryAccess().registryOrThrow(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST)
+                .get(net.minecraft.resources.ResourceLocation.withDefaultNamespace("overworld")).parameters();
+        int total = 0;
+        for (long seed : new long[]{1, 8675309, -2026}) {
+            var sampler = net.minecraft.world.level.levelgen.RandomState.create(
+                    helper.getLevel().registryAccess().registryOrThrow(Registries.NOISE_SETTINGS)
+                            .getOrThrow(net.minecraft.world.level.levelgen.NoiseGeneratorSettings.OVERWORLD),
+                    helper.getLevel().registryAccess().registryOrThrow(Registries.NOISE).asLookup(), seed).sampler();
+            int wetlands = 0;
+            for (int x = -2048; x <= 2048; x += 64) for (int z = -2048; z <= 2048; z += 64)
+                if (climates.findValue(sampler.sample(x, 16, z)).is(ReduxBiomes.BAMBOO_WETLANDS)) wetlands++;
+            MinecraftRedux.LOGGER.info("Bamboo wetlands climate samples for seed {}: {}/4225", seed, wetlands);
+            helper.assertTrue(wetlands > 0, "Bamboo Wetlands should be reachable in sampled warm lowlands for seed " + seed);
+            total += wetlands;
+        }
+        helper.assertTrue(total > 0, "Wetland climate cells must actually win biome selection");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void allThemedBiomesHaveNaturalClimateAndFittingSpawns(GameTestHelper helper) {
+        var access = helper.getLevel().registryAccess();
+        var climates = access.registryOrThrow(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST)
+                .get(net.minecraft.resources.ResourceLocation.withDefaultNamespace("overworld")).parameters();
+        for (var key : ReduxBiomes.BiomesHashMap.values()) {
+            helper.assertTrue(climates.values().stream().anyMatch(pair -> pair.getSecond().is(key)), "No natural climate cells for " + key.location());
+        }
+        var surfaceBiomes = climates.values().stream().map(com.mojang.datafixers.util.Pair::getSecond).distinct().toList();
+        net.minecraft.world.level.biome.FeatureSorter.buildFeaturesPerStep(surfaceBiomes, biome -> biome.value().getGenerationSettings().features(), true);
+        var biomes = access.registryOrThrow(Registries.BIOME);
+        for (var key : java.util.List.of(ReduxBiomes.BAMBOO_WETLANDS, ReduxBiomes.TROPICAL_BASIN))
+            helper.assertTrue(biomes.getOrThrow(key).getMobSettings().getMobs(net.minecraft.world.entity.MobCategory.CREATURE)
+                    .unwrap().stream().anyMatch(spawn -> spawn.type == ReduxEntities.ALLIGATOR), "Missing wetland alligators");
+        helper.assertTrue(climates.values().stream().anyMatch(pair -> pair.getSecond().is(Biomes.RIVER)), "River cells must survive");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void terrainsFormTerracesFloodedBambooAndSeaCaves(GameTestHelper helper) {
+        Terrain terraces = new Terrain(helper.getLevel(), "grapevine_fields", 103, Blocks.GRASS_BLOCK);
+        terraces.place(true, 7);
+        helper.assertTrue(Math.abs(terraces.surface(8, 8) - 103) <= 3, "Soft terraces must retain the underlying hill profile");
+        helper.assertTrue(terraces.count(Blocks.TERRACOTTA) > 256, "Terraces need a deep terracotta horizon");
+        long flooded = 0, bamboo = 0, water = 0, marble = 0, flowers = 0;
+        for (int seed = 0; seed < 16; seed++) {
+            Terrain wetland = new Terrain(helper.getLevel(), "bamboo_wetlands", 66, ThemedBlocks.PEAT_MUD, seed, 0);
+            wetland.place(true, 7); wetland.place(false, 7);
+            flooded += wetland.blocks.values().stream().filter(state -> state.is(Blocks.BAMBOO) && state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED)).count();
+            bamboo += wetland.count(Blocks.BAMBOO); water += wetland.count(Blocks.WATER);
+            Terrain cliff = new Terrain(helper.getLevel(), "marble_cliffs", 65, Blocks.CALCITE, seed, 0);
+            cliff.place(true, 9); marble += cliff.count(ThemedBlocks.MARBLE); flowers += cliff.count(ThemedBlocks.BLUE_GROTTO_FLOWER);
+            helper.assertTrue(cliff.surface(8, 8) >= 72, "Marble cliffs must rise above the sea");
+            cliff.blocks.forEach((pos, state) -> {
+                if (state.is(ThemedBlocks.BLUE_GROTTO_FLOWER)) helper.assertTrue(state.canSurvive(cliff.level, pos), "Grotto flora must stand on a solid ledge");
+            });
+        }
+        helper.assertTrue(flooded > 0 && bamboo > 0,
+                "Waterlogged bamboo stems should support living bamboo above deep water");
+        helper.assertTrue(water > 200, "Wetlands need deep flooded channels");
+        helper.assertTrue(marble > 16000 && flowers > 0, "Cliff systems need substantial white rock and occasional planted grottoes");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void vanillaBambooHoldsWaterAndCanGrowThroughIt(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var wet = net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED;
+        BlockPos pos = helper.absolutePos(new BlockPos(2, 2, 2));
+        level.setBlockAndUpdate(pos.below(), ThemedBlocks.PEAT_MUD.defaultBlockState());
+        for (int dy = 0; dy < 4; dy++) level.setBlockAndUpdate(pos.above(dy), Blocks.WATER.defaultBlockState());
+        BlockState bamboo = Blocks.BAMBOO.defaultBlockState().setValue(wet, true);
+        level.setBlockAndUpdate(pos, bamboo);
+        helper.assertTrue(bamboo.canSurvive(level, pos) && bamboo.getFluidState().isSource(), "Regular bamboo must hold source water on peat");
+        helper.assertTrue(bamboo.getBlock().asItem() == Items.BAMBOO, "Waterlogged bamboo must use the vanilla item");
+        ((net.minecraft.world.level.block.BonemealableBlock)Blocks.BAMBOO).performBonemeal(level, RandomSource.create(0), pos, bamboo);
+        helper.assertTrue(level.getBlockState(pos.above()).is(Blocks.BAMBOO) && level.getBlockState(pos.above()).getValue(wet), "Bonemeal must grow bamboo through water");
+        ((net.minecraft.world.level.block.BonemealableBlock)Blocks.BAMBOO).performBonemeal(level, RandomSource.create(0), pos, bamboo);
+        helper.assertTrue(level.getBlockState(pos.above(2)).is(Blocks.BAMBOO), "Repeated bonemeal on the base must grow the submerged tip");
+        var waterloggable = (net.minecraft.world.level.block.SimpleWaterloggedBlock)Blocks.BAMBOO;
+        ItemStack bucket = waterloggable.pickupBlock(helper.makeMockPlayer(GameType.SURVIVAL), level, pos, bamboo);
+        helper.assertTrue(bucket.is(Items.WATER_BUCKET) && level.getBlockState(pos).is(Blocks.BAMBOO) && !level.getBlockState(pos).getValue(wet), "A bucket must drain the bamboo without replacing it");
+        helper.assertTrue(waterloggable.placeLiquid(level, pos, level.getBlockState(pos), net.minecraft.world.level.material.Fluids.WATER.getSource(false)), "Water buckets must refill the same bamboo block");
+        level.destroyBlock(pos, false);
+        helper.assertTrue(level.getBlockState(pos).is(Blocks.WATER), "Breaking waterlogged bamboo must leave water behind");
+        var blocks = net.minecraft.core.registries.BuiltInRegistries.BLOCK;
+        var items = net.minecraft.core.registries.BuiltInRegistries.ITEM;
+        for (String name : java.util.List.of("flooded_bamboo", "snapdragon", "olive_log", "olives")) {
+            helper.assertTrue(!blocks.containsKey(MinecraftRedux.id(name)) && !items.containsKey(MinecraftRedux.id(name)), "Retired content must not be registered: " + name);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void fittingBiomesHaveGrassAndGrottoSucculents(GameTestHelper helper) {
+        for (String theme : java.util.List.of("cypress_fields", "grapevine_fields", "alpine_meadows", "tropical_basin", "golden_wilds")) {
+            Terrain terrain = new Terrain(helper.getLevel(), theme, 75, Blocks.GRASS_BLOCK);
+            terrain.place(false, 7);
+            helper.assertTrue(terrain.count(Blocks.SHORT_GRASS) + terrain.count(Blocks.TALL_GRASS) > 10, "Missing ordinary grass in " + theme);
+        }
+        long succulents = 0;
+        for (int seed = 0; seed < 16; seed++) {
+            Terrain terrain = new Terrain(helper.getLevel(), "marble_cliffs", 65, Blocks.CALCITE, seed, 0);
+            terrain.place(true, 7);
+            for (var entry : terrain.blocks.entrySet()) if (entry.getValue().is(com.haugen.redux.block.ReduxBlocks.FOAMY_SUCCULENT.get())) {
+                helper.assertTrue(entry.getKey().getY() == 63 && entry.getValue().canSurvive(terrain.level, entry.getKey()), "Foamy succulents need solid grotto ledges");
+                succulents++;
+            }
+        }
+        helper.assertTrue(succulents > 0, "Marble grottoes must generate foamy succulents");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void stonePillarsGenerateTallWeatheredStacks(GameTestHelper helper) {
+        for (String theme : java.util.List.of("cypress_fields", "alpine_meadows", "petrified_badlands", "marble_cliffs")) {
+            Terrain terrain = new Terrain(helper.getLevel(), theme, 85, Blocks.GRASS_BLOCK);
+            boolean placed = new com.haugen.redux.worldgen.StonePillarFeature().place(
+                    net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.INSTANCE,
+                    terrain.level, helper.getLevel().getChunkSource().getGenerator(), RandomSource.create(42), new BlockPos(8, 85, 8));
+            helper.assertTrue(placed && terrain.blocks.entrySet().stream().anyMatch(entry -> entry.getKey().getY() >= 90), "Missing tall stone pillar in " + theme);
+            helper.assertTrue(terrain.count(theme.equals("marble_cliffs") ? ThemedBlocks.MARBLE : Blocks.STONE) > 5, "Pillars must use the fitting rock palette");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void slopesAndSoilStayNaturalAcrossChunkBorders(GameTestHelper helper) {
+        for (String theme : java.util.List.of("grapevine_fields", "cypress_fields", "tropical_basin")) {
+            int height = theme.equals("tropical_basin") ? 82 : 105;
+            Terrain forward = new Terrain(helper.getLevel(), theme, height, Blocks.GRASS_BLOCK, 1234, 4);
+            Terrain reverse = new Terrain(helper.getLevel(), theme, height, Blocks.GRASS_BLOCK, 1234, 4);
+            Terrain otherSeed = new Terrain(helper.getLevel(), theme, height, Blocks.GRASS_BLOCK, 8765, 4);
+            for (int origin : new int[]{-16, 0, 16}) { forward.placeAt(true, 7, origin, 0); otherSeed.placeAt(true, 7, origin, 0); }
+            for (int origin : new int[]{16, 0, -16}) reverse.placeAt(true, 99, origin, 0);
+            helper.assertTrue(forward.blocks.equals(reverse.blocks), "Terrain must not depend on chunk order or feature RNG: " + theme);
+            helper.assertTrue(!forward.blocks.equals(otherSeed.blocks), "World seeds must change terrain detail: " + theme);
+            int minDepth = 100, maxDepth = 0;
+            for (int x = -15; x < 31; x++) for (int z = 1; z < 15; z++) {
+                int top = forward.surface(x, z);
+                helper.assertTrue(Math.abs(top - forward.surface(x + 1, z)) <= 3, "Artificial slope wall at " + theme + " x=" + x);
+                int depth = 0;
+                while (depth < 20) {
+                    BlockState soil = forward.get(new BlockPos(x, top - depth - 1, z));
+                    if (!soil.is(Blocks.GRASS_BLOCK) && !soil.is(Blocks.DIRT) && !soil.is(Blocks.COARSE_DIRT) && !soil.is(Blocks.TERRACOTTA)) break;
+                    depth++;
+                }
+                minDepth = Math.min(minDepth, depth); maxDepth = Math.max(maxDepth, depth);
+            }
+            helper.assertTrue(minDepth >= 3 && maxDepth > minDepth, "Soil horizons must be deep and vary in thickness: " + theme);
+        }
+        Terrain cave = new Terrain(helper.getLevel(), "grapevine_fields", 103, Blocks.GRASS_BLOCK);
+        BlockPos air = new BlockPos(8, 98, 8);
+        cave.blocks.put(air, Blocks.AIR.defaultBlockState()); cave.place(true, 7);
+        helper.assertTrue(cave.get(air).isAir(), "Deep soil must not fill existing caves");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void forestsFossilsAndRareSpringsActuallyGenerate(GameTestHelper helper) {
+        long ancient = 0, fossils = 0, springs = 0, vents = 0, oases = 0, petrifiedWood = 0, ash = 0;
+        for (int seed = 0; seed < 96; seed++) {
+            Terrain forest = new Terrain(helper.getLevel(), "ancient_forest", 85, Blocks.PODZOL);
+            forest.place(false, seed); ancient += forest.count(ThemedBlocks.ANCIENT_LOG);
+            Terrain badlands = new Terrain(helper.getLevel(), "petrified_badlands", 85, Blocks.WHITE_TERRACOTTA);
+            badlands.place(false, seed); fossils += badlands.count(Blocks.BONE_BLOCK);
+            petrifiedWood += badlands.count(ThemedBlocks.CHARRED_WOOD); ash += badlands.count(ThemedBlocks.ASH);
+            Terrain cypress = new Terrain(helper.getLevel(), "cypress_fields", 75, Blocks.GRASS_BLOCK);
+            cypress.placePools(seed); springs += cypress.count(ThemedBlocks.SPRING_LIMESTONE);
+            Terrain basin = new Terrain(helper.getLevel(), "tropical_basin", 70, Blocks.GRASS_BLOCK);
+            basin.placePools(seed); vents += basin.count(ThemedBlocks.STEAM_VENT);
+        }
+        for (int seed = 0; seed < 512 && oases == 0; seed++) {
+            Terrain dunes = new Terrain(helper.getLevel(), "blooming_dunes", 70, Blocks.SAND);
+            dunes.place(false, seed); oases += dunes.count(Blocks.WATER);
+        }
+        helper.assertTrue(ancient > 500 && fossils > 100 && springs > 0 && vents > 0 && oases > 0,
+                "Missing generated landmarks: ancient=" + ancient + ", fossils=" + fossils + ", springs=" + springs + ", vents=" + vents + ", oases=" + oases);
+        helper.assertTrue(petrifiedWood > 100 && ash > 1000, "Petrified trunks and gray ash must generate on white terracotta");
+        long powder = 0, ice = 0;
+        for (int seed = 0; seed < 8; seed++) {
+            Terrain massif = new Terrain(helper.getLevel(), "alpine_massif", 150, ThemedBlocks.SCREE, seed, 0);
+            massif.place(true, 1); massif.place(false, 2);
+            powder += massif.count(Blocks.POWDER_SNOW); ice += massif.count(Blocks.PACKED_ICE);
+        }
+        helper.assertTrue(powder > 100 && ice > 100, "Massif needs coherent powder-snow drifts and permafrost pockets");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void peatCanBeHoedAndSupportsAcceleratedCrops(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(2, 2, 2));
+        level.setBlockAndUpdate(pos, ThemedBlocks.PEAT_MUD.defaultBlockState());
+        level.setBlockAndUpdate(pos.above(), Blocks.AIR.defaultBlockState());
+        var player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_HOE));
+        UseBlockCallback.EVENT.invoker().interact(player, level, InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+        helper.assertTrue(level.getBlockState(pos).is(ThemedBlocks.PEAT_FARMLAND), "Hoe must till peat into peat farmland");
+        level.setBlockAndUpdate(pos.east(), Blocks.WATER.defaultBlockState());
+        level.setBlockAndUpdate(pos.above(2), Blocks.GLOWSTONE.defaultBlockState());
+        var crop = Blocks.WHEAT.defaultBlockState();
+        helper.assertTrue(crop.canSurvive(level, pos.above()), "Wheat must survive on peat farmland");
+        int peatAge = 0, normalAge = 0;
+        for (int trial = 0; trial < 128; trial++) {
+            for (boolean peat : new boolean[]{false, true}) {
+                level.setBlockAndUpdate(pos, (peat ? ThemedBlocks.PEAT_FARMLAND : Blocks.FARMLAND).defaultBlockState().setValue(FarmBlock.MOISTURE, 7));
+                level.setBlockAndUpdate(pos.above(), crop);
+                var random = RandomSource.create(trial);
+                for (int tick = 0; tick < 12; tick++) {
+                    level.getBlockState(pos).randomTick(level, pos, random);
+                    level.getBlockState(pos.above()).randomTick(level, pos.above(), random);
+                }
+                int age = level.getBlockState(pos.above()).getValue(CropBlock.AGE);
+                if (peat) peatAge += age; else normalAge += age;
+            }
+        }
+        helper.assertTrue(peatAge > normalAge * 1.4, "Moist peat should grow crops faster: " + peatAge + " vs " + normalAge);
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void springsRestoreHealthAndVentsLaunchSwimmers(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var pig = helper.spawn(EntityType.PIG, new BlockPos(2, 3, 2));
+        pig.setNoAi(true); pig.setHealth(5);
+        BlockPos floor = pig.blockPosition().below();
+        level.setBlockAndUpdate(floor, ThemedBlocks.SPRING_LIMESTONE.defaultBlockState());
+        BiomeEnvironment.applyWaterEffects(level, pig, 20);
+        helper.assertTrue(pig.hasEffect(BiomeEnvironment.RESTORATION), "Spring limestone must grant Restoration");
+        BiomeEnvironment.RESTORATION.value().applyEffectTick(pig, 0);
+        helper.assertTrue(pig.getHealth() > 5, "Restoration must heal");
+        level.setBlockAndUpdate(floor, ThemedBlocks.STEAM_VENT.defaultBlockState());
+        BiomeEnvironment.applyWaterEffects(level, pig, 30);
+        helper.assertTrue(pig.getDeltaMovement().y >= 0.85, "Vents must launch swimmers");
+        pig.setShiftKeyDown(true); pig.setDeltaMovement(Vec3.ZERO);
+        BiomeEnvironment.applyWaterEffects(level, pig, 40);
+        helper.assertTrue(pig.getDeltaMovement().y == 0, "Sneaking must let players avoid vent launch");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void charredWoodDropsShardsAndAncientTrunksCannotBeChopped(GameTestHelper helper) {
+        var drops = Block.getDrops(ThemedBlocks.CHARRED_WOOD.defaultBlockState(), helper.getLevel(),
+                helper.absolutePos(new BlockPos(2, 2, 2)), null, null, new ItemStack(Items.DIAMOND_PICKAXE));
+        helper.assertTrue(drops.size() == 1 && drops.getFirst().is(ThemedBlocks.PETRIFIED_SHARD) && drops.getFirst().getCount() == 3,
+                "Petrified wood must yield shards instead of timber");
+        helper.assertTrue(ThemedBlocks.ANCIENT_LOG.defaultBlockState().getDestroySpeed(helper.getLevel(), BlockPos.ZERO) < 0,
+                "Ancient trunks must resist survival chopping");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 60)
+    public void hotAshHurtsButColdAshIsSafe(GameTestHelper helper) {
+        var hot = helper.spawn(EntityType.PIG, new BlockPos(2, 3, 2));
+        var cold = helper.spawn(EntityType.PIG, new BlockPos(4, 3, 2));
+        hot.setNoAi(true); cold.setNoAi(true);
+        helper.setBlock(new BlockPos(2, 1, 2), Blocks.STONE);
+        helper.setBlock(new BlockPos(4, 1, 2), Blocks.STONE);
+        helper.setBlock(new BlockPos(2, 2, 2), ThemedBlocks.HOT_ASH.defaultBlockState());
+        helper.setBlock(new BlockPos(4, 2, 2), ThemedBlocks.ASH.defaultBlockState());
+        helper.runAtTickTime(5, () -> {
+            // NoAI mobs are stationary. Move them through real block collision before checking damage.
+            hot.move(net.minecraft.world.entity.MoverType.SELF, new Vec3(0, -2, 0));
+            cold.move(net.minecraft.world.entity.MoverType.SELF, new Vec3(0, -2, 0));
+        });
+        helper.runAtTickTime(35, () -> {
+            helper.assertTrue(hot.getHealth() < hot.getMaxHealth(), "Walking on hot ash must hurt");
+            helper.assertTrue(cold.getHealth() == cold.getMaxHealth(), "Cold ash must remain safe");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void firsHaveSilverWoodAndSurvivingFoliage(GameTestHelper helper) {
+        Terrain terrain = new Terrain(helper.getLevel(), "alpine_meadows", 125, Blocks.GRASS_BLOCK);
+        helper.assertTrue(ThemedLandscapeFeature.fir(terrain.level, new BlockPos(8, 125, 8), RandomSource.create(3)), "Fir should grow on an open meadow");
+        helper.assertTrue(terrain.count(ThemedBlocks.SILVER_FIR_LOG) >= 11 && terrain.count(ThemedBlocks.SILVER_FIR_LEAVES) > 40,
+                "Firs must use custom wood and a tall evergreen canopy");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, batch = "themed_lightning", timeoutTicks = 40)
+    public void actualLightningConvertsScorchedSand(GameTestHelper helper) {
+        helper.setBiome(ReduxBiomes.SCORCHED_DUNES);
+        var level = helper.getLevel();
+        BlockPos sand = helper.absolutePos(new BlockPos(2, 2, 2));
+        level.setBlockAndUpdate(sand.below(), Blocks.RED_SANDSTONE.defaultBlockState());
+        level.setBlockAndUpdate(sand, Blocks.RED_SAND.defaultBlockState());
+        var bolt = EntityType.LIGHTNING_BOLT.create(level);
+        bolt.setVisualOnly(true); bolt.moveTo(Vec3.atBottomCenterOf(sand.above())); level.addFreshEntity(bolt);
+        helper.runAtTickTime(5, () -> {
+            helper.assertTrue(level.getBlockState(sand).is(ThemedBlocks.FULGURITE), "Lightning mixin must form lightning glass");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, batch = "themed_night", timeoutTicks = 280)
+    public void undergrowthChangesRealLightBetweenNightAndDay(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockPos moss = helper.absolutePos(new BlockPos(4, 3, 4));
+        // Keep unrelated light sources from other test structures out of the measurement.
+        for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) for (int y = -2; y <= 3; y++)
+            level.setBlockAndUpdate(moss.offset(x, y, z), (Math.abs(x) == 3 || Math.abs(z) == 3 || y == -2 || y == 3 ? Blocks.STONE : Blocks.AIR).defaultBlockState());
+        level.setDayTime(18000);
+        level.setBlockAndUpdate(moss, ThemedBlocks.LUMINOUS_MOSS.defaultBlockState());
+        helper.runAtTickTime(20, () -> {
+            helper.assertTrue(level.getBlockState(moss).getLightEmission() == 4, "Moss must emit level 4 light at night");
+            helper.assertTrue(level.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, moss.above()) >= 3, "Moss must illuminate neighboring air, not only report an emissive state");
+            level.setDayTime(1000); level.scheduleTick(moss, ThemedBlocks.LUMINOUS_MOSS, 1);
+        });
+        helper.runAtTickTime(250, () -> {
+            helper.assertTrue(level.getBlockState(moss).getLightEmission() == 0, "Moss must stop glowing during daytime");
+            helper.assertTrue(level.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, moss.above()) == 0, "Daytime light must also leave the light engine: " + level.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, moss.above()));
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void ancientRootsReachUnevenGround(GameTestHelper helper) {
+        for (int slope : new int[]{0, 3, -3}) {
+            Terrain terrain = new Terrain(helper.getLevel(), "ancient_forest", 90, Blocks.PODZOL, 1234, slope);
+            ThemedLandscapeFeature.ancientTree(terrain.level, new BlockPos(0, 90, 0), RandomSource.create(3));
+            helper.assertTrue(terrain.count(ThemedBlocks.ANCIENT_LOG) > 200, "Ancient tree must grow on gentle slopes");
+            for (var entry : terrain.blocks.entrySet()) {
+                BlockPos p = entry.getKey();
+                if (!entry.getValue().is(ThemedBlocks.ANCIENT_LOG) || p.getY() > 94) continue;
+                helper.assertTrue(!terrain.get(p.below()).isAir(), "Trunk bases and buttress roots must reach ground: " + p);
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void goldenGrassIsOneBlockAndCollectsWithShears(GameTestHelper helper) {
+        var grass = com.haugen.redux.block.ReduxBlocks.GOLDEN_GRASS;
+        var level = helper.getLevel();
+        BlockPos p = helper.absolutePos(new BlockPos(2, 2, 2));
+        for (Block soil : java.util.List.of(Blocks.SAND, Blocks.GRASS_BLOCK, Blocks.TERRACOTTA)) {
+            level.setBlock(p.below(), soil.defaultBlockState(), 3);
+            helper.assertTrue(grass.defaultBlockState().canSurvive(level, p), "Golden Grass must survive on " + soil);
+            level.setBlock(p, grass.defaultBlockState(), 3);
+            helper.assertTrue(level.getBlockState(p.above()).isAir(), "Golden Grass must occupy one block");
+            var drops = Block.getDrops(grass.defaultBlockState(), level, p, null, null, new ItemStack(Items.SHEARS));
+            helper.assertTrue(drops.size() == 1 && drops.getFirst().is(grass.asItem()), "Shears must collect Golden Grass");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void ancientForestHasOnePodzolLayerOverDeepDirt(GameTestHelper helper) {
+        for (long seed : new long[]{1, 52, -2026}) {
+            Terrain forest = new Terrain(helper.getLevel(), "ancient_forest", 85, Blocks.PODZOL, seed, 0);
+            forest.place(true, 7);
+            for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) {
+                helper.assertTrue(forest.get(new BlockPos(x, 84, z)).is(Blocks.PODZOL), "Podzol belongs on the forest surface");
+                for (int depth = 1; depth <= 3; depth++)
+                    helper.assertTrue(forest.get(new BlockPos(x, 84 - depth, z)).is(Blocks.DIRT), "Forest subsoil must be dirt, not stacked podzol");
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void marshDeltasAreAttachedAndFormWaterWithMudBanks(GameTestHelper helper) {
+        var marsh = helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME).getOrThrow(ReduxBiomes.MARSH);
+        var configured = net.minecraft.resources.ResourceKey.create(Registries.CONFIGURED_FEATURE, MinecraftRedux.id("marsh_delta"));
+        var attached = marsh.getGenerationSettings().features().stream().flatMap(set -> set.stream())
+                .filter(holder -> holder.value().feature().is(configured)).findFirst();
+        helper.assertTrue(attached.isPresent(), "Marsh deltas must be attached to biome generation");
+        var delta = attached.orElseThrow().value();
+        long water = 0, mud = 0;
+        for (int seed = 0; seed < 24; seed++) {
+            Terrain terrain = new Terrain(helper.getLevel(), "marsh", 64, Blocks.GRASS_BLOCK);
+            delta.placeWithBiomeCheck(terrain.level, helper.getLevel().getChunkSource().getGenerator(), RandomSource.create(seed * 341873128712L + 132897987541L), new BlockPos(0, 64, 0));
+            water += terrain.count(Blocks.WATER); mud += terrain.count(Blocks.MUD);
+            terrain.blocks.forEach((p, state) -> helper.assertTrue(!terrain.get(p.below()).isAir(), "Delta banks and water must remain supported"));
+        }
+        helper.assertTrue(water > 0 && mud > 0, "Marsh deltas need water pools and muddy banks");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 220)
+    public void penguinsRemainHealthyInPowderSnow(GameTestHelper helper) {
+        for (int x = 1; x <= 6; x++) for (int z = 1; z <= 3; z++) {
+            helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+            helper.setBlock(new BlockPos(x, 2, z), Blocks.POWDER_SNOW);
+            helper.setBlock(new BlockPos(x, 3, z), Blocks.POWDER_SNOW);
+        }
+        var penguin = helper.spawn(com.haugen.redux.registry.FriendsAndFoesEntityTypes.PENGUIN.get(), new BlockPos(2, 2, 2));
+        var pig = helper.spawn(EntityType.PIG, new BlockPos(5, 2, 2));
+        // Freezing runs in the AI-enabled living tick; immobilize them without disabling that tick.
+        penguin.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).setBaseValue(0);
+        pig.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).setBaseValue(0);
+        penguin.setNoGravity(true); pig.setNoGravity(true);
+        helper.assertTrue(!penguin.canFreeze(), "Penguins must use vanilla freezing immunity");
+        helper.onEachTick(() -> {
+            penguin.move(net.minecraft.world.entity.MoverType.SELF, new Vec3(0, -0.01, 0));
+            pig.move(net.minecraft.world.entity.MoverType.SELF, new Vec3(0, -0.01, 0));
+        });
+        helper.runAtTickTime(190, () -> {
+            helper.assertTrue(pig.getTicksFrozen() > 0 && pig.getHealth() < pig.getMaxHealth(), "Control animal must experience real powder-snow freezing: frozen=" + pig.getTicksFrozen() + " health=" + pig.getHealth() + " pos=" + pig.blockPosition());
+            helper.assertTrue(penguin.getTicksFrozen() == 0 && penguin.getHealth() == penguin.getMaxHealth(), "Penguins must remain unfrozen and unharmed");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void wetlandHillsBecomeFlatFloodplains(GameTestHelper helper) {
+        for (String theme : java.util.List.of("marsh", "bamboo_wetlands")) {
+            long water = 0;
+            for (int height : new int[]{67, 85, 105}) for (long seed : new long[]{1, 1234, -2026}) {
+                Terrain terrain = new Terrain(helper.getLevel(), theme, height, Blocks.GRASS_BLOCK, seed, 4);
+                Terrain reverse = new Terrain(helper.getLevel(), theme, height, Blocks.GRASS_BLOCK, seed, 4);
+                for (int origin : new int[]{-16, 0, 16}) terrain.placeAt(true, 7, origin, 0);
+                for (int origin : new int[]{16, 0, -16}) reverse.placeAt(true, 99, origin, 0);
+                helper.assertTrue(terrain.blocks.equals(reverse.blocks), "Wetland floors must match across chunk order and feature RNG");
+                int lowest = 100, highest = 0;
+                for (int x = -15; x < 31; x++) for (int z = 1; z < 15; z++) {
+                    int floor = terrain.surface(x, z);
+                    lowest = Math.min(lowest, floor); highest = Math.max(highest, floor);
+                    helper.assertTrue(floor >= 57 && floor <= 66, "Wetland hills should become low floodplains: " + theme + " y=" + floor);
+                    helper.assertTrue(Math.abs(floor - terrain.surface(x + 1, z)) <= 1, "Wetland channels should have gentle banks");
+                }
+                helper.assertTrue(highest - lowest <= 7, "Wetland interiors must remain mostly flat");
+                water += terrain.count(Blocks.WATER);
+                terrain.blocks.forEach((p, state) -> {
+                    if (state.is(Blocks.WATER)) helper.assertTrue(p.getY() < 63, "Wetland water must share sea level");
+                });
+            }
+            helper.assertTrue(water > 2000, "Wetlands need substantial standing water: " + theme);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void wetlandBanksGraduallyMeetNeighboringHills(GameTestHelper helper) {
+        for (String theme : java.util.List.of("marsh", "bamboo_wetlands")) {
+            Terrain terrain = new Terrain(helper.getLevel(), theme, 90, Blocks.GRASS_BLOCK);
+            terrain.biomeBoundaryX = 32;
+            for (int origin : new int[]{-32, -16, 0, 16}) terrain.placeAt(true, 7, origin, 0);
+            helper.assertTrue(terrain.surface(-31, 8) < 67, "Wetland interiors should be low even beside a hill");
+            helper.assertTrue(terrain.surface(31, 8) >= 88, "Wetland banks should rejoin neighboring terrain");
+            for (int x = -31; x < 32; x++)
+                helper.assertTrue(Math.abs(terrain.surface(x, 8) - terrain.surface(x + 1, 8)) <= 3, "Wetland borders must slope instead of forming walls");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void loweringTerrainClearsVeinOresAndVines(GameTestHelper helper) {
+        Terrain basin = new Terrain(helper.getLevel(), "tropical_basin", 105, Blocks.GRASS_BLOCK);
+        var debris = java.util.List.of(Blocks.COPPER_ORE, Blocks.DEEPSLATE_IRON_ORE, Blocks.RAW_IRON_BLOCK, Blocks.RAW_COPPER_BLOCK, Blocks.VINE);
+        for (int i = 0; i < debris.size(); i++) basin.blocks.put(new BlockPos(6 + i, 101, 8), debris.get(i).defaultBlockState());
+        BlockPos deepOre = new BlockPos(8, 50, 8);
+        basin.blocks.put(deepOre, Blocks.DIAMOND_ORE.defaultBlockState());
+        basin.place(true, 7);
+        for (int i = 0; i < debris.size(); i++) helper.assertTrue(basin.get(new BlockPos(6 + i, 101, 8)).isAir(), "Lowered terrain must not leave floating " + debris.get(i));
+        helper.assertTrue(basin.get(deepOre).is(Blocks.DIAMOND_ORE), "Underground ores must remain available");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void pillarsHaveContinuousSupportedStone(GameTestHelper helper) {
+        for (String theme : java.util.List.of("cypress_fields", "marble_cliffs")) for (int seed = 0; seed < 48; seed++) {
+            Terrain terrain = new Terrain(helper.getLevel(), theme, 85, Blocks.GRASS_BLOCK, seed, 0);
+            new com.haugen.redux.worldgen.StonePillarFeature().place(
+                    net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.INSTANCE,
+                    terrain.level, helper.getLevel().getChunkSource().getGenerator(), RandomSource.create(seed), new BlockPos(8, 85, 8));
+            terrain.blocks.forEach((pos, state) -> {
+                if (pos.getY() >= 85) helper.assertTrue(!terrain.get(pos.below()).isAir(), "Pillar blocks need continuous support: " + pos);
+            });
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void generatedUndergrowthStartsLightUpdates(GameTestHelper helper) {
+        Terrain forest = new Terrain(helper.getLevel(), "ancient_forest", 85, Blocks.PODZOL);
+        forest.place(false, 12);
+        long plants = forest.blocks.entrySet().stream().filter(entry -> entry.getValue().hasProperty(NocturnalPlants.LIT)).count();
+        helper.assertTrue(plants > 50, "Forest needs luminous undergrowth");
+        forest.blocks.forEach((pos, state) -> {
+            if (!state.hasProperty(NocturnalPlants.LIT)) return;
+            helper.assertTrue(state.isRandomlyTicking() && forest.scheduled.contains(pos), "Generated plants need scheduled and fallback light updates");
+            helper.assertTrue(state.getValue(NocturnalPlants.LIT) == helper.getLevel().isNight(), "Generated light must match world time immediately");
+        });
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void bambooFloorsHaveMossyPeatOverPeat(GameTestHelper helper) {
+        long submerged = 0;
+        for (long seed : new long[]{1, 1234, -2026}) {
+            Terrain terrain = new Terrain(helper.getLevel(), "bamboo_wetlands", 85, Blocks.GRASS_BLOCK, seed, 0);
+            terrain.place(true, 7);
+            for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) {
+                BlockPos top = new BlockPos(x, terrain.surface(x, z) - 1, z);
+                helper.assertTrue(terrain.get(top).is(ThemedBlocks.MOSSY_PEAT), "Mossy Peat must cover wetland floors");
+                helper.assertTrue(terrain.get(top.below()).is(ThemedBlocks.PEAT_MUD), "Mossy Peat needs a peat subsoil");
+                if (terrain.get(top.above()).is(Blocks.WATER)) submerged++;
+            }
+        }
+        helper.assertTrue(submerged > 100, "Mossy Peat must also generate under flooded bamboo");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void goldenWildsHaveRegularOakGroves(GameTestHelper helper) {
+        var trees = helper.getLevel().registryAccess().registryOrThrow(Registries.PLACED_FEATURE)
+                .getOrThrow(net.minecraft.resources.ResourceKey.create(Registries.PLACED_FEATURE, MinecraftRedux.id("golden_oaks")));
+        long logs = 0;
+        for (int seed = 0; seed < 12; seed++) {
+            Terrain terrain = new Terrain(helper.getLevel(), "golden_wilds", 75, Blocks.GRASS_BLOCK);
+            trees.placeWithBiomeCheck(terrain.level, helper.getLevel().getChunkSource().getGenerator(), RandomSource.create(seed * 341873128712L), new BlockPos(0, 75, 0));
+            logs += terrain.count(Blocks.OAK_LOG);
+        }
+        helper.assertTrue(logs >= 100, "Golden Wilds should have several oaks per chunk, not occasional plains trees: logs=" + logs);
+        helper.succeed();
+    }
+
+    /** Bounded terrain executes the real feature code against actual block tags and worldgen registries. */
+    private static final class Terrain {
+        final ServerLevel server;
+        final String theme;
+        final int height;
+        final Block ground;
+        final long seed;
+        final int slope;
+        int biomeBoundaryX = Integer.MAX_VALUE;
+        final Map<BlockPos, BlockState> blocks = new HashMap<>();
+        final java.util.Set<BlockPos> scheduled = new java.util.HashSet<>();
+        final WorldGenLevel level;
+        Terrain(ServerLevel server, String theme, int height, Block ground) {
+            this(server, theme, height, ground, 1234, 0);
+        }
+        Terrain(ServerLevel server, String theme, int height, Block ground, long seed, int slope) {
+            this.server = server; this.theme = theme; this.height = height; this.ground = ground;
+            this.seed = seed; this.slope = slope;
+            level = (WorldGenLevel)Proxy.newProxyInstance(WorldGenLevel.class.getClassLoader(), new Class[]{WorldGenLevel.class}, (proxy, method, args) -> switch (method.getName()) {
+                case "getBlockState" -> get((BlockPos)args[0]);
+                case "getFluidState" -> get((BlockPos)args[0]).getFluidState();
+                case "isEmptyBlock" -> get((BlockPos)args[0]).isAir();
+                case "scheduleTick" -> { scheduled.add(((BlockPos)args[0]).immutable()); yield null; }
+                case "setBlock", "removeBlock", "destroyBlock" -> {
+                    BlockPos p = ((BlockPos)args[0]).immutable();
+                    if (Math.abs(p.getX()) > 32 || Math.abs(p.getZ()) > 32 || p.getY() < -64 || p.getY() >= 320) throw new AssertionError("Unbounded feature write: " + p);
+                    blocks.put(p, args[1] instanceof BlockState s ? s : Blocks.AIR.defaultBlockState()); yield true;
+                }
+                case "getHeightmapPos" -> { BlockPos p = (BlockPos)args[1]; yield new BlockPos(p.getX(), surface(p.getX(), p.getZ()), p.getZ()); }
+                case "getHeight" -> args == null || args.length == 0 ? 384 : surface((int)args[1], (int)args[2]);
+                case "getBiome" -> server.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(
+                        ((BlockPos)args[0]).getX() >= biomeBoundaryX ? Biomes.PLAINS : ReduxBiomes.BiomesHashMap.get(theme));
+                case "registryAccess" -> server.registryAccess();
+                case "getLevel" -> server;
+                case "getSeed" -> seed;
+                case "getRandom" -> RandomSource.create(1234);
+                case "getMinBuildHeight" -> -64;
+                case "getMaxBuildHeight" -> 320;
+                case "getSeaLevel" -> 63;
+                case "getMaxLocalRawBrightness", "getRawBrightness", "getBrightness" -> 15;
+                case "isStateAtPosition" -> ((java.util.function.Predicate<BlockState>)args[1]).test(get((BlockPos)args[0]));
+                case "isFluidAtPosition" -> ((java.util.function.Predicate<net.minecraft.world.level.material.FluidState>)args[1]).test(get((BlockPos)args[0]).getFluidState());
+                case "isClientSide" -> false;
+                case "ensureCanWrite", "hasChunk", "hasChunkAt", "isAreaLoaded" -> true;
+                case "toString" -> "Themed test terrain";
+                default -> {
+                    if (method.getReturnType() == boolean.class) yield false;
+                    if (method.getReturnType() == int.class) yield 0;
+                    yield null;
+                }
+            });
+        }
+        BlockState get(BlockPos p) {
+            int original = height + (slope == 0 ? 0 : Math.floorDiv(p.getX(), slope));
+            return blocks.getOrDefault(p, p.getY() == original - 1 ? ground.defaultBlockState() : p.getY() < original - 1 ? Blocks.STONE.defaultBlockState() : Blocks.AIR.defaultBlockState());
+        }
+        int surface(int x, int z) { for (int y = 250; y >= -64; y--) { BlockState s = get(new BlockPos(x, y, z)); if (!s.isAir() && s.getFluidState().isEmpty()) return y + 1; } return -64; }
+        long count(Block block) { return blocks.values().stream().filter(s -> s.is(block)).count(); }
+        void place(boolean terrain, long seed) { placeAt(terrain, seed, 0, 0); }
+        void placePools(long seed) { new ThemedLandscapeFeature().place(new ThemedLandscapeFeature.Config(theme, false, true), level, server.getChunkSource().getGenerator(), RandomSource.create(seed), new BlockPos(0, height, 0)); }
+        void placeAt(boolean terrain, long seed, int x, int z) { new ThemedLandscapeFeature().place(new ThemedLandscapeFeature.Config(theme, terrain), level, server.getChunkSource().getGenerator(), RandomSource.create(seed), new BlockPos(x, height, z)); }
+    }
+}

@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:olive_trapdoor",
     "minecraft-redux:cypress_trapdoor"
   ]
 }

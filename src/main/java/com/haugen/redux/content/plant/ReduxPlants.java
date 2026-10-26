@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 public final class ReduxPlants {
-    public static final Block GOLDEN_GRASS = block("golden_grass", new net.minecraft.world.level.block.DoublePlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TALL_GRASS)), true);
+    public static final Block GOLDEN_GRASS = block("golden_grass", new com.haugen.redux.block.DryGrassBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS)), true);
     public static final Block PRICKLY_PEAR = block("prickly_pear", new PricklyPearBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH).randomTicks()), true);
     public static final Block GRAPEVINE = block("grapevine", new GrapevineBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)), false);
     public static final Item GRAPES = item("grapes", new Item(new Item.Properties().food(food(3, 0.3F))));

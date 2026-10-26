@@ -1,8 +1,7 @@
 {
-    "replace":  false,
-    "values":  [
-                   "minecraft-redux:olive_sapling",
-                   "minecraft-redux:cypress_sapling",
-                   "minecraft-redux:palm_sapling"
-               ]
+  "replace": false,
+  "values": [
+    "minecraft-redux:cypress_sapling",
+    "minecraft-redux:palm_sapling"
+  ]
 }

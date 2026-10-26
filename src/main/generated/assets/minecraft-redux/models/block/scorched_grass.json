@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cross",
   "textures": {
-    "cross": "minecraft-redux:block/scorched_grass"
+    "cross": "minecraft-redux:item/scorched_grass"
   }
 }

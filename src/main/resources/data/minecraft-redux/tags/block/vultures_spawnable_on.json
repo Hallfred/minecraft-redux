@@ -4,6 +4,11 @@
     "#minecraft:sand",
     "#minecraft:terracotta",
     "minecraft:red_sandstone",
-    "minecraft:stone"
+    "minecraft:stone",
+    "minecraft:coarse_dirt",
+    "minecraft:white_terracotta",
+    "minecraft:gravel",
+    "minecraft-redux:marble",
+    "minecraft-redux:scree"
   ]
 }

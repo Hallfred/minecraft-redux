@@ -25,13 +25,13 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class MinecraftReduxClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        for (var set : java.util.List.of(com.haugen.redux.block.ReduxBlocks.OLIVE, com.haugen.redux.block.ReduxBlocks.CYPRESS)) {
+        ThemedBiomeEffects.register();
+        for (var set : java.util.List.of(com.haugen.redux.block.ReduxBlocks.CYPRESS)) {
             BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutoutMipped(), set.leaves);
             BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), set.sapling, set.pottedSapling,
                     set.blocks.get(set.name + "_door"), set.blocks.get(set.name + "_trapdoor"));
         }
-        BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.haugen.redux.block.ReduxBlocks.CATTAIL.get(), com.haugen.redux.block.ReduxBlocks.DESERT_GRASS.get(), com.haugen.redux.block.ReduxBlocks.SCORCHED_GRASS.get(), com.haugen.redux.block.ReduxBlocks.LAVENDER.get());
-        BlockRenderLayerMap.INSTANCE.putBlock(com.haugen.redux.block.ReduxBlocks.SNAPDRAGON.get(), RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.haugen.redux.block.ReduxBlocks.CATTAIL.get(), com.haugen.redux.block.ReduxBlocks.GOLDEN_GRASS, com.haugen.redux.block.ReduxBlocks.SCORCHED_GRASS.get(), com.haugen.redux.block.ReduxBlocks.LAVENDER.get());
         com.haugen.redux.block.ReduxBlocks.SUCCULENTS.forEach(plant -> BlockRenderLayerMap.INSTANCE.putBlock(plant.get(), RenderType.cutout()));
         net.minecraft.core.registries.BuiltInRegistries.BLOCK.stream().filter(block -> net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals("minecraft-redux") && block instanceof net.minecraft.world.level.block.FlowerPotBlock).forEach(block -> BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout()));
         ColorProviderRegistry.BLOCK.register((state, level, pos, tint) -> level != null && pos != null
@@ -64,11 +64,7 @@ public class MinecraftReduxClient implements ClientModInitializer {
             BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout());
         }
         ColorProviderRegistry.BLOCK.register(
-                (state, world, pos, index) -> 0xD6B85A, ReduxPlants.GOLDEN_GRASS);
-        ColorProviderRegistry.BLOCK.register(
                 (state, world, pos, index) -> 0x5C8F40, ReduxPlants.GRAPEVINE);
-        ColorProviderRegistry.ITEM.register(
-                (stack, index) -> 0xD6B85A, ReduxPlants.GOLDEN_GRASS.asItem());
         SpearRendering.register();
         BlockRenderLayerMap.INSTANCE.putBlock(ReduxBlocks.DRIED_GHAST, RenderType.cutout());
         NautilusRendering.register();

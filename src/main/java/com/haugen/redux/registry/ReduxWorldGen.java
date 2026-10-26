@@ -3,7 +3,6 @@ package com.haugen.redux.registry;
 import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.world.feature.*;
 import com.haugen.redux.world.foliage_placer.*;
-import com.haugen.redux.world.trunk.OliveTrunkPlacer;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.levelgen.feature.configurations.DeltaFeatureConfiguration;
@@ -12,8 +11,6 @@ import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
 
 /** Registers only the codecs backed by Redux implementations and feature data. */
 public final class ReduxWorldGen {
-    public static final TrunkPlacerType<OliveTrunkPlacer> OLIVE_TRUNK_PLACER = Registry.register(BuiltInRegistries.TRUNK_PLACER_TYPE,
-            MinecraftRedux.id("olive_trunk_placer"), new TrunkPlacerType<>(OliveTrunkPlacer.CODEC));
     public static final FoliagePlacerType<CypressFoliagePlacer> CYPRESS_FOLIAGE_PLACER_TYPE = Registry.register(BuiltInRegistries.FOLIAGE_PLACER_TYPE,
             MinecraftRedux.id("cypress_foliage_placer"), new FoliagePlacerType<>(CypressFoliagePlacer.CODEC));
     public static final FoliagePlacerType<BirchFoliagePlacer> BIRCH_FOLIAGE_PLACER_TYPE = Registry.register(BuiltInRegistries.FOLIAGE_PLACER_TYPE,

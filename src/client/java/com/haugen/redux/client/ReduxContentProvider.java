@@ -56,29 +56,22 @@ final class ReduxContentProvider {
         values.forEach(value -> { if (!array.contains(new JsonPrimitive(value))) array.add(value); });
     }
     private void plants() throws IOException {
-        var plants = new ArrayList<>(List.of("desert_grass", "scorched_grass", "lavender"));
+        var plants = new ArrayList<>(List.of("golden_grass", "scorched_grass", "lavender"));
         ReduxBlocks.SUCCULENTS.forEach(plant -> plants.add(id(plant.get())));
         for (String name : plants) {
+            String blockTexture = name.equals("scorched_grass") ? "minecraft-redux:item/scorched_grass" : "minecraft-redux:block/" + name;
+            String plantTexture = name.equals("lavender") ? "minecraft-redux:block/potted_lavender" : blockTexture;
+            String itemTexture = name.equals("scorched_grass") || name.equals("lavender") ? "minecraft-redux:item/" + name : blockTexture;
             asset("blockstates/" + name, "{\"variants\":{\"\":{\"model\":\"minecraft-redux:block/" + name + "\"}}}");
-            asset("models/block/" + name, "{\"parent\":\"minecraft:block/cross\",\"textures\":{\"cross\":\"minecraft-redux:block/" + name + "\"}}");
-            String folder = name.equals("scorched_grass") || name.equals("lavender") ? "item" : "block";
-            asset("models/item/" + name, "{\"parent\":\"minecraft:item/generated\",\"textures\":{\"layer0\":\"minecraft-redux:" + folder + "/" + name + "\"}}");
+            asset("models/block/" + name, "{\"parent\":\"minecraft:block/cross\",\"textures\":{\"cross\":\"" + blockTexture + "\"}}");
+            asset("models/item/" + name, "{\"parent\":\"minecraft:item/generated\",\"textures\":{\"layer0\":\"" + itemTexture + "\"}}");
             asset("blockstates/potted_" + name, "{\"variants\":{\"\":{\"model\":\"minecraft-redux:block/potted_" + name + "\"}}}");
-            asset("models/block/potted_" + name, "{\"parent\":\"minecraft:block/flower_pot_cross\",\"textures\":{\"plant\":\"minecraft-redux:block/" + name + "\"}}");
-            selfDrop(name);
+            asset("models/block/potted_" + name, "{\"parent\":\"minecraft:block/flower_pot_cross\",\"textures\":{\"plant\":\"" + plantTexture + "\"}}");
+            if (!name.equals("golden_grass")) selfDrop(name);
             var pot = resource("/data/minecraft/loot_table/blocks/potted_allium.json");
             save("data/minecraft-redux/loot_table/blocks/potted_" + name + ".json", json(pot.toString().replace("minecraft:allium", "minecraft-redux:" + name)));
             language.addProperty("block.minecraft-redux." + name, title(name));
         }
-        asset("blockstates/snapdragon", "{\"variants\":{\"half=lower\":{\"model\":\"minecraft-redux:block/snapdragon_bottom\"},\"half=upper\":{\"model\":\"minecraft-redux:block/snapdragon_top\"}}}");
-        for (String half : List.of("bottom", "top")) {
-            asset("models/block/snapdragon_" + half, "{\"parent\":\"minecraft:block/cross\",\"textures\":{\"cross\":\"minecraft-redux:block/snapdragon_" + half + "\"}}");
-        }
-        asset("models/item/snapdragon", "{\"parent\":\"minecraft:item/generated\",\"textures\":{\"layer0\":\"minecraft-redux:block/snapdragon_top\"}}");
-        save("data/minecraft-redux/loot_table/blocks/snapdragon.json", json(resource("/data/minecraft/loot_table/blocks/rose_bush.json").toString()
-                .replace("minecraft:rose_bush", "minecraft-redux:snapdragon")));
-        language.addProperty("block.minecraft-redux.snapdragon", "Snapdragon");
-        patch("snapdragon", 12, 12);
         asset("blockstates/cattail", "{\"variants\":{\"half=lower\":{\"model\":\"minecraft-redux:block/cattail_bottom\"},\"half=upper\":{\"model\":\"minecraft-redux:block/cattail_top\"}}}");
         asset("models/block/cattail_bottom", "{\"parent\":\"minecraft:block/tinted_cross\",\"textures\":{\"cross\":\"minecraft-redux:block/cattail_bottom\"}}");
         var upper = resource("/assets/minecraft/models/block/tinted_cross.json");
@@ -100,17 +93,13 @@ final class ReduxContentProvider {
         }
         save("data/minecraft-redux/loot_table/blocks/cattail.json", cattailLoot);
         language.addProperty("block.minecraft-redux.cattail", "Cattail");
-        language.addProperty("item.minecraft-redux.olives", "Olives");
         for (var name : com.haugen.redux.registry.ReduxBiomes.BiomesHashMap.keySet()) language.addProperty("biome.minecraft-redux." + name, title(name));
-        asset("models/item/olives", "{\"parent\":\"minecraft:item/generated\",\"textures\":{\"layer0\":\"minecraft-redux:item/olives\"}}");
-        plants.addAll(List.of("golden_grass", "snapdragon", "cattail"));
+        plants.add("cattail");
         tag("block", "replaceable", plants.stream().map(name -> "minecraft-redux:" + name).toList());
         tag("block", "replaceable_by_trees", plants.stream().map(name -> "minecraft-redux:" + name).toList());
-        tag("block", "flowers", List.of("minecraft-redux:lavender", "minecraft-redux:snapdragon"));
-        tag("item", "flowers", List.of("minecraft-redux:lavender", "minecraft-redux:snapdragon"));
-        tag("block", "tall_flowers", List.of("minecraft-redux:snapdragon"));
-        tag("item", "tall_flowers", List.of("minecraft-redux:snapdragon"));
-        tag("block", "flower_pots", plants.stream().filter(name -> !List.of("golden_grass", "snapdragon", "cattail").contains(name))
+        tag("block", "flowers", List.of("minecraft-redux:lavender"));
+        tag("item", "flowers", List.of("minecraft-redux:lavender"));
+        tag("block", "flower_pots", plants.stream().filter(name -> !name.equals("cattail"))
                 .map(name -> "minecraft-redux:potted_" + name).toList());
     }
 
@@ -131,7 +120,7 @@ final class ReduxContentProvider {
     }
 
     private void wood(ZipFile vanilla) throws IOException {
-        for (var set : List.of(ReduxBlocks.OLIVE, ReduxBlocks.CYPRESS)) {
+        for (var set : List.of(ReduxBlocks.CYPRESS)) {
             language.addProperty("tag.item.minecraft-redux." + set.name + "_logs", title(set.name) + " Logs");
             for (var entry : set.blocks.entrySet()) {
                 String name = entry.getKey(), sourceName = name.replace(set.name, "oak");
@@ -147,15 +136,6 @@ final class ReduxContentProvider {
                 leafSource = leafSource.replace("_wall_sign", "_sign").replace("_wall_hanging_sign", "_hanging_sign");
                 var loot = resource("/data/minecraft/loot_table/blocks/" + leafSource + ".json");
                 if (sourceName.equals("oak_leaves")) loot = json(loot.toString().replace("birch", "oak"));
-                if (name.equals("olive_leaves")) loot.getAsJsonArray("pools").add(json("""
-                        {"rolls":1,"entries":[{"type":"minecraft:item","name":"minecraft-redux:olives"}],
-                        "conditions":[{"condition":"minecraft:survives_explosion"},
-                        {"condition":"minecraft:random_chance","chance":0.15},
-                        {"condition":"minecraft:inverted","term":{"condition":"minecraft:any_of","terms":[
-                        {"condition":"minecraft:match_tool","predicate":{"items":"minecraft:shears"}},
-                        {"condition":"minecraft:match_tool","predicate":{"predicates":{"minecraft:enchantments":[
-                        {"enchantments":"minecraft:silk_touch","levels":{"min":1}}]}}}]}}]}
-                        """));
                 save("data/minecraft-redux/loot_table/blocks/" + name + ".json", remap(loot, set.name));
                 language.addProperty("block.minecraft-redux." + name, title(name));
             }
@@ -201,12 +181,11 @@ final class ReduxContentProvider {
         Map<String, String> sources = Map.ofEntries(
                 Map.entry("marsh", "swamp"), Map.entry("bamboo_wetlands", "mangrove_swamp"),
                 Map.entry("golden_wilds", "savanna"), Map.entry("cypress_fields", "forest"),
-                Map.entry("blooming_dunes", "desert"), Map.entry("white_cliffs", "stony_shore"),
-                Map.entry("prairie", "plains"), Map.entry("alpine_clearings", "meadow"),
-                Map.entry("alpine_highlands", "windswept_hills"), Map.entry("tropical_shores", "beach"),
-                Map.entry("tropical_woods", "jungle"), Map.entry("tropical_basin", "mangrove_swamp"),
-                Map.entry("scorched_dunes", "desert"), Map.entry("grapevine_fields", "savanna"),
-                Map.entry("grapevine_shrublands", "savanna_plateau"));
+                Map.entry("blooming_dunes", "desert"), Map.entry("marble_cliffs", "stony_shore"),
+                Map.entry("alpine_meadows", "meadow"), Map.entry("alpine_massif", "jagged_peaks"),
+                Map.entry("ancient_forest", "old_growth_spruce_taiga"), Map.entry("charred_forest", "taiga"),
+                Map.entry("petrified_badlands", "badlands"), Map.entry("tropical_basin", "jungle"),
+                Map.entry("scorched_dunes", "desert"), Map.entry("grapevine_fields", "savanna"));
         tag("worldgen/biome", "is_overworld", sources.keySet().stream().sorted().map(name -> "minecraft-redux:" + name).toList());
         String prefix = "data/minecraft/tags/worldgen/biome/";
         for (var entry : vanilla.stream().filter(entry -> entry.getName().startsWith(prefix) && entry.getName().endsWith(".json")).toList()) {

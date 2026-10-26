@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:alpine_clearings"
+    "minecraft-redux:alpine_meadows",
+    "minecraft-redux:alpine_massif"
   ]
 }

@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "end": "minecraft-redux:block/olive_log_top",
-    "side": "minecraft-redux:block/olive_log"
-  }
-}
