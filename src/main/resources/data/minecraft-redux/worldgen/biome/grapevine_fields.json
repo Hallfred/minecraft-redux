@@ -74,8 +74,7 @@
     ],
     [
       "minecraft:glow_lichen",
-      "minecraft-redux:grapevine_fields_vegetation",
-      "minecraft-redux:theme_grapevine_fields_vegetation"
+      "minecraft-redux:grapevine_fields_vegetation"
     ],
     []
   ],

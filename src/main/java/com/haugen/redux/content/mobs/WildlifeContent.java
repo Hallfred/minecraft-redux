@@ -66,9 +66,9 @@ public final class WildlifeContent {
 
         addSpawn(ReduxTags.Biomes.HAS_BASS, ReduxTags.Biomes.BLACKLIST_BASS, MobCategory.WATER_AMBIENT, ReduxEntities.BASS, 10, 2, 5);
         addSpawn(ReduxTags.Biomes.HAS_CATFISH, ReduxTags.Biomes.BLACKLIST_CATFISH, MobCategory.WATER_AMBIENT, ReduxEntities.CATFISH, 5, 1, 2);
-        addSpawn(ReduxTags.Biomes.HAS_LIZARD, ReduxTags.Biomes.BLACKLIST_LIZARD, MobCategory.CREATURE, ReduxEntities.LIZARD, 8, 1, 3);
-        addSpawn(ReduxTags.Biomes.HAS_TORTOISE, ReduxTags.Biomes.BLACKLIST_TORTOISE, MobCategory.CREATURE, ReduxEntities.TORTOISE, 5, 1, 2);
-        addSpawn(ReduxTags.Biomes.HAS_VULTURE, ReduxTags.Biomes.BLACKLIST_VULTURE, MobCategory.CREATURE, ReduxEntities.VULTURE, 5, 1, 2);
+        addSpawn(ReduxTags.Biomes.HAS_LIZARD, ReduxTags.Biomes.BLACKLIST_LIZARD, MobCategory.CREATURE, ReduxEntities.LIZARD, 5, 1, 2);
+        addSpawn(ReduxTags.Biomes.HAS_TORTOISE, ReduxTags.Biomes.BLACKLIST_TORTOISE, MobCategory.CREATURE, ReduxEntities.TORTOISE, 3, 1, 2);
+        addSpawn(ReduxTags.Biomes.HAS_VULTURE, ReduxTags.Biomes.BLACKLIST_VULTURE, MobCategory.CREATURE, ReduxEntities.VULTURE, 2, 1, 2);
     }
 
     private static void addSpawn(net.minecraft.tags.TagKey<net.minecraft.world.level.biome.Biome> biomes,
@@ -88,7 +88,8 @@ public final class WildlifeContent {
     public static boolean checkReptileSpawnRules(EntityType<? extends Animal> type, ServerLevelAccessor level,
                                                  MobSpawnType reason, BlockPos pos, RandomSource random) {
         var ground = level.getBlockState(pos.below());
-        return (ground.is(net.minecraft.tags.BlockTags.DIRT) || ground.is(net.minecraft.tags.BlockTags.SAND))
+        return (ground.is(net.minecraft.tags.BlockTags.DIRT) || ground.is(net.minecraft.tags.BlockTags.SAND)
+                || ground.is(net.minecraft.tags.BlockTags.TERRACOTTA))
                 && level.getRawBrightness(pos, 0) > 8;
     }
 }

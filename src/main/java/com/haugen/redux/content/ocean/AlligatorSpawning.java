@@ -21,13 +21,12 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * Natural placement rules for the Redux alligator.
  * Spawns only on dirt-like, sandy, or muddy dry shores near exposed water.
- * v0.5.1 increases weights and counts water-covered vegetation and lily pads.
  * The biome weights are relative weights among the CREATURE spawn entries;
  * they are not probabilities per tick or per chunk.
  */
 public final class AlligatorSpawning {
-    public static final int SWAMP_WEIGHT = 32;
-    public static final int RIVER_WEIGHT = 8;
+    public static final int SWAMP_WEIGHT = 8;
+    public static final int RIVER_WEIGHT = 2;
     public static final int WATER_SEARCH_RADIUS = 5;
 
     private AlligatorSpawning() {
@@ -43,7 +42,8 @@ public final class AlligatorSpawning {
                 SWAMP_WEIGHT, 1, 2
         );
         BiomeModifications.addSpawn(
-                BiomeSelectors.includeByKey(Biomes.RIVER),
+                BiomeSelectors.includeByKey(Biomes.RIVER)
+                        .and(context -> !context.hasTag(com.haugen.redux.registry.ReduxTags.Biomes.BLACKLIST_ALLIGATOR)),
                 MobCategory.CREATURE, ReduxEntities.ALLIGATOR,
                 RIVER_WEIGHT, 1, 2
         );

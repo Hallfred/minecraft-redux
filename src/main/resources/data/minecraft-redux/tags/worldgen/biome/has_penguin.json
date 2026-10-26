@@ -1,7 +1,6 @@
 {
   "values": [
     "minecraft:stony_shore",
-    "minecraft:snowy_beach",
-    "minecraft-redux:alpine_massif"
+    "minecraft:snowy_beach"
   ]
 }

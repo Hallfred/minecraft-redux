@@ -117,14 +117,17 @@ public final class GlareEntity extends TamableAnimal implements FlyingAnimal, An
         BlockState blockState = serverWorldAccess.getBlockState(blockPos.below());
 
         boolean isBelowSurfaceLevel = blockPos.getY() < 63;
+        boolean isAncientForest = serverWorldAccess.getBiome(blockPos).is(com.haugen.redux.registry.ReduxBiomes.ANCIENT_FOREST);
         boolean isSkyHidden = !serverWorldAccess.canSeeSky(blockPos);
         boolean isBlockPosLightEnough = serverWorldAccess.getMaxLocalRawBrightness(blockPos, 0) > LIGHT_THRESHOLD;
         boolean isRelatedBlock = blockState.is(FriendsAndFoesTags.GLARES_SPAWNABLE_ON);
 
-        return isBelowSurfaceLevel
-                && isRelatedBlock
-                && isSkyHidden
-                && isBlockPosLightEnough;
+        boolean glowingForestFloor = isAncientForest
+                && blockState.is(com.haugen.redux.content.biome.ThemedBlocks.LUMINOUS_MOSS)
+                && blockState.getValue(com.haugen.redux.content.biome.NocturnalPlants.LIT)
+                && random.nextInt(8) == 0;
+        return isRelatedBlock && isSkyHidden
+                && ((isBelowSurfaceLevel && isBlockPosLightEnough) || glowingForestFloor);
     }
 
     public static Builder createGlareAttributes() {

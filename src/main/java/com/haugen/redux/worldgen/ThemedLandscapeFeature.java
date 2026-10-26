@@ -282,12 +282,13 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
         }
         if (theme.equals("bamboo_wetlands") && (ground.is(ThemedBlocks.PEAT_MUD) || ground.is(ThemedBlocks.MOSSY_PEAT))) {
             // Waterlogged stems support living bamboo above the waterline.
-            if (random.nextInt(8) == 0) {
+            if (noise.field(pos.getX(), pos.getZ(), 24, 34) > 0.05 && random.nextInt(24) == 0) {
                 int waterTop = pos.getY();
                 while (waterTop < 70 && level.getBlockState(pos.atY(waterTop)).is(Blocks.WATER)) waterTop++;
                 for (int y = pos.getY(); y < waterTop; y++) level.setBlock(pos.atY(y), Blocks.BAMBOO.defaultBlockState()
                         .setValue(BlockStateProperties.WATERLOGGED, true).setValue(BambooStalkBlock.AGE, 1), 2);
-                for (int y = waterTop; y < waterTop + 10 + random.nextInt(8); y++) {
+                int height = 8 + random.nextInt(6);
+                for (int y = waterTop; y < waterTop + height; y++) {
                     if (!level.isEmptyBlock(pos.atY(y))) break;
                     level.setBlock(pos.atY(y), Blocks.BAMBOO.defaultBlockState().setValue(BambooStalkBlock.LEAVES,
                             net.minecraft.world.level.block.state.properties.BambooLeaves.LARGE), 2);
@@ -300,17 +301,17 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
         switch (theme) {
             case "cypress_fields", "grapevine_fields", "tropical_basin" -> {
                 if (random.nextInt(120) == 0) plant(level, pos, theme.equals("tropical_basin") ? Blocks.FERN : Blocks.DANDELION);
-                if (random.nextFloat() < 0.25 + noise.field(pos.getX(), pos.getZ(), 24, 33) * 0.15) {
-                    if (random.nextInt(7) == 0 && level.isEmptyBlock(pos.above()) && Blocks.TALL_GRASS.defaultBlockState().canSurvive(level, pos))
+                if (random.nextFloat() < 0.13 + noise.field(pos.getX(), pos.getZ(), 24, 33) * 0.08) {
+                    if (random.nextInt(16) == 0 && level.isEmptyBlock(pos.above()) && Blocks.TALL_GRASS.defaultBlockState().canSurvive(level, pos))
                         DoublePlantBlock.placeAt(level, Blocks.TALL_GRASS.defaultBlockState(), pos, 2);
                     else plant(level, pos, Blocks.SHORT_GRASS);
                 }
             }
             case "alpine_massif" -> { if (pos.getY() < 205 && random.nextInt(115) == 0) fir(level, pos, random); }
             case "alpine_meadows" -> {
-                if (random.nextInt(5) == 0) plant(level, pos, random.nextBoolean() ? Blocks.ALLIUM : Blocks.AZURE_BLUET);
+                if (random.nextInt(12) == 0) plant(level, pos, random.nextBoolean() ? Blocks.ALLIUM : Blocks.AZURE_BLUET);
                 else if (random.nextInt(130) == 0) fir(level, pos, random);
-                else if (random.nextInt(4) == 0) plant(level, pos, Blocks.SHORT_GRASS);
+                else if (random.nextInt(6) == 0) plant(level, pos, Blocks.SHORT_GRASS);
             }
             case "golden_wilds" -> {
                 if (random.nextInt(120) == 0) plant(level, pos, random.nextBoolean() ? Blocks.CORNFLOWER : Blocks.DANDELION);
@@ -322,7 +323,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
                     set(level, pos.below(), ThemedBlocks.LUMINOUS_MOSS);
                     com.haugen.redux.content.biome.NocturnalPlants.startWorldgenTicks(level, pos.below());
                 }
-                if (random.nextInt(6) == 0 && level.isEmptyBlock(pos.above()) && ThemedBlocks.MEGA_FERN.defaultBlockState().canSurvive(level, pos)) {
+                if (noise.field(pos.getX(), pos.getZ(), 24, 35) > 0 && random.nextInt(18) == 0 && level.isEmptyBlock(pos.above()) && ThemedBlocks.MEGA_FERN.defaultBlockState().canSurvive(level, pos)) {
                     DoublePlantBlock.placeAt(level, ThemedBlocks.MEGA_FERN.defaultBlockState(), pos, 2);
                     com.haugen.redux.content.biome.NocturnalPlants.startWorldgenTicks(level, pos);
                     com.haugen.redux.content.biome.NocturnalPlants.startWorldgenTicks(level, pos.above());

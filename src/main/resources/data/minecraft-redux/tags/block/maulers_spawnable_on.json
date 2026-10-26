@@ -5,6 +5,7 @@
     "minecraft:red_sand",
     "minecraft:coarse_dirt",
     "minecraft:dirt",
-    "minecraft:grass_block"
+    "minecraft:grass_block",
+    "#minecraft:terracotta"
   ]
 }

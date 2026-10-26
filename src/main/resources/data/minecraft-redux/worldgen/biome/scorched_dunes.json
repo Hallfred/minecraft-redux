@@ -90,7 +90,14 @@
       }
     ],
     "axolotls": [],
-    "creature": [],
+    "creature": [
+      {
+        "type": "minecraft:rabbit",
+        "weight": 4,
+        "minCount": 2,
+        "maxCount": 4
+      }
+    ],
     "misc": [],
     "monster": [
       {
@@ -103,13 +110,13 @@
         "maxCount": 4,
         "minCount": 4,
         "type": "minecraft:zombie",
-        "weight": 95
+        "weight": 19
       },
       {
         "maxCount": 1,
         "minCount": 1,
         "type": "minecraft:zombie_villager",
-        "weight": 5
+        "weight": 1
       },
       {
         "maxCount": 4,
@@ -140,6 +147,12 @@
         "minCount": 1,
         "type": "minecraft:witch",
         "weight": 5
+      },
+      {
+        "type": "minecraft:husk",
+        "weight": 80,
+        "minCount": 4,
+        "maxCount": 4
       }
     ],
     "underground_water_creature": [],

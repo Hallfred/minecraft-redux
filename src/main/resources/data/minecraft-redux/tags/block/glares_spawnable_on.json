@@ -8,6 +8,7 @@
     "minecraft:tall_grass",
     "minecraft:small_dripleaf",
     "minecraft:big_dripleaf",
-    "minecraft:clay"
+    "minecraft:clay",
+    "minecraft-redux:luminous_moss"
   ]
 }

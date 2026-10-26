@@ -108,7 +108,9 @@ public final class MaulerEntity extends Animal implements NeutralMob, AnimatedEn
             BlockPos blockPos,
             RandomSource random
     ) {
-        return serverWorldAccess.getBlockState(blockPos.below()).is(FriendsAndFoesTags.MAULERS_SPAWNABLE_ON);
+        return serverWorldAccess.getBlockState(blockPos.below()).is(FriendsAndFoesTags.MAULERS_SPAWNABLE_ON)
+                && serverWorldAccess.canSeeSky(blockPos)
+                && random.nextInt(4) == 0;
     }
 
     public static Builder createMaulerAttributes() {

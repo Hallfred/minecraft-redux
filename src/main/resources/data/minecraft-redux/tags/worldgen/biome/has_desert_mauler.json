@@ -8,6 +8,7 @@
     {
       "id": "#forge:is_desert",
       "required": false
-    }
+    },
+    "minecraft-redux:scorched_dunes"
   ]
 }
