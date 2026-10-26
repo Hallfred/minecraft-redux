@@ -78,7 +78,7 @@ public final class FriendsAndFoesConfig {
     public int rascalSpawnWeight = 1;
     public int rascalSpawnMinGroupSize = 1;
     public int rascalSpawnMaxGroupSize = 1;
-    public boolean rascalGiveRewardInBundle = true;
+    public boolean rascalGiveRewardInBundle = false;
 
     public boolean enableTuffGolem = true;
     public boolean generateTuffGolemInStronghold = false;
