@@ -228,6 +228,17 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
             if (!natural(level.getBlockState(at))) break;
             set(level, at, dy <= coverDepth ? top : under);
         }
+        if (target < original.getY()) {
+            // Neighboring chunks can decorate this column before its terrain pass. The
+            // heightmap excludes grass, so the cut above leaves its original plant intact.
+            // Check bottom first so both halves of an unsupported double plant disappear.
+            for (int dy = 0; dy <= 1; dy++) {
+                BlockPos plant = original.above(dy);
+                BlockState state = level.getBlockState(plant);
+                if (state.getBlock() instanceof BushBlock && !state.canSurvive(level, plant))
+                    level.setBlock(plant, state.getFluidState().createLegacyBlock(), 2);
+            }
+        }
     }
 
     private static BlockPos groundSurface(WorldGenLevel level, int x, int z) {
