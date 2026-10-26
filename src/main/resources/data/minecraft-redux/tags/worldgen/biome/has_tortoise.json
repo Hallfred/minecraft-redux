@@ -6,7 +6,6 @@
     "minecraft:dark_forest",
     "#minecraft:is_jungle",
     "#minecraft:is_savanna",
-    "minecraft-redux:blooming_dunes",
     "minecraft-redux:grapevine_fields",
     "minecraft-redux:golden_wilds",
     "minecraft-redux:cypress_fields"

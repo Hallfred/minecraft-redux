@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:blooming_dunes",
     {
       "id": "minecraft-redux:marble_cliffs",
       "required": false

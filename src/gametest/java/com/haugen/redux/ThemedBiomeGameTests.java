@@ -52,7 +52,7 @@ public class ThemedBiomeGameTests implements FabricGameTest {
             helper.assertTrue(ThemedLandscapeFeature.Config.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, json).result().isPresent(),
                     "Declared landscape themes must decode: " + definition.name());
         }
-        for (String name : java.util.List.of("grapevine_shrublands", "missing_theme")) {
+        for (String name : java.util.List.of("grapevine_shrublands", "blooming_dunes", "missing_theme")) {
             var json = new com.google.gson.JsonObject();
             json.addProperty("theme", name);
             var result = ThemedLandscapeFeature.Config.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, json);
@@ -63,6 +63,23 @@ public class ThemedBiomeGameTests implements FabricGameTest {
         sapling.addProperty("theme", "silver_fir");
         helper.assertTrue(ThemedLandscapeFeature.Config.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, sapling).result().isPresent(),
                 "The standalone fir sapling theme must remain valid");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void removedDunesKeepVanillaDesertAndBeachClimateCells(GameTestHelper helper) {
+        helper.assertTrue(!helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME)
+                        .containsKey(MinecraftRedux.id("blooming_dunes")), "Removed dunes must not be registered");
+        helper.assertTrue(com.haugen.redux.worldgen.ReduxBiomePlacement.select(Biomes.DESERT, 1, 0, -0.5F).equals(Biomes.DESERT),
+                "Former blooming-dune desert cells must stay vanilla desert");
+        helper.assertTrue(com.haugen.redux.worldgen.ReduxBiomePlacement.select(Biomes.BEACH, 1, 0, 0.5F).equals(Biomes.BEACH),
+                "Warm beaches must stay vanilla beach");
+        var all = net.minecraft.world.level.biome.Climate.Parameter.span(-1, 1);
+        var emitted = new java.util.ArrayList<com.mojang.datafixers.util.Pair<net.minecraft.world.level.biome.Climate.ParameterPoint,
+                net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome>>>();
+        boolean replaced = com.haugen.redux.worldgen.ReduxBiomePlacement.emit(emitted::add, Biomes.BEACH,
+                all, all, all, all, net.minecraft.world.level.biome.Climate.Parameter.point(0.5F), 0);
+        helper.assertTrue(!replaced && emitted.isEmpty(), "Broad shore entries must not replace warm beaches");
         helper.succeed();
     }
 
@@ -235,22 +252,22 @@ public class ThemedBiomeGameTests implements FabricGameTest {
     }
 
     @GameTest(template = EMPTY_STRUCTURE)
-    public void fittingBiomesHaveGrassAndGrottoSucculents(GameTestHelper helper) {
+    public void fittingBiomesHaveGrassAndGrottoFlowers(GameTestHelper helper) {
         for (String theme : java.util.List.of("cypress_fields", "grapevine_fields", "alpine_meadows", "tropical_basin", "golden_wilds")) {
             Terrain terrain = new Terrain(helper.getLevel(), theme, 75, Blocks.GRASS_BLOCK);
             terrain.place(false, 7);
             helper.assertTrue(terrain.count(Blocks.SHORT_GRASS) + terrain.count(Blocks.TALL_GRASS) > 10, "Missing ordinary grass in " + theme);
         }
-        long succulents = 0;
+        long flowers = 0;
         for (int seed = 0; seed < 16; seed++) {
             Terrain terrain = new Terrain(helper.getLevel(), "marble_cliffs", 65, Blocks.CALCITE, seed, 0);
             terrain.place(true, 7);
-            for (var entry : terrain.blocks.entrySet()) if (entry.getValue().is(com.haugen.redux.content.plant.BiomePlants.FOAMY_SUCCULENT)) {
-                helper.assertTrue(entry.getKey().getY() == 63 && entry.getValue().canSurvive(terrain.level, entry.getKey()), "Foamy succulents need solid grotto ledges");
-                succulents++;
+            for (var entry : terrain.blocks.entrySet()) if (entry.getValue().is(ThemedBlocks.BLUE_GROTTO_FLOWER)) {
+                helper.assertTrue(entry.getKey().getY() == 63 && entry.getValue().canSurvive(terrain.level, entry.getKey()), "Blue flowers need solid grotto ledges");
+                flowers++;
             }
         }
-        helper.assertTrue(succulents > 0, "Marble grottoes must generate foamy succulents");
+        helper.assertTrue(flowers > 0, "Marble grottoes must generate blue flowers");
         helper.succeed();
     }
 
@@ -309,7 +326,7 @@ public class ThemedBiomeGameTests implements FabricGameTest {
 
     @GameTest(template = EMPTY_STRUCTURE)
     public void forestsFossilsAndRareSpringsActuallyGenerate(GameTestHelper helper) {
-        long ancient = 0, fossils = 0, springs = 0, vents = 0, oases = 0, petrifiedWood = 0, ash = 0;
+        long ancient = 0, fossils = 0, springs = 0, vents = 0, petrifiedWood = 0, ash = 0;
         for (int seed = 0; seed < 96; seed++) {
             Terrain forest = new Terrain(helper.getLevel(), "ancient_forest", 85, Blocks.PODZOL);
             forest.place(false, seed); ancient += forest.count(ThemedBlocks.ANCIENT_LOG);
@@ -321,12 +338,8 @@ public class ThemedBiomeGameTests implements FabricGameTest {
             Terrain basin = new Terrain(helper.getLevel(), "tropical_basin", 70, Blocks.GRASS_BLOCK);
             basin.placePools(seed); vents += basin.count(ThemedBlocks.STEAM_VENT);
         }
-        for (int seed = 0; seed < 512 && oases == 0; seed++) {
-            Terrain dunes = new Terrain(helper.getLevel(), "blooming_dunes", 70, Blocks.SAND);
-            dunes.placePools(seed); oases += dunes.count(Blocks.WATER);
-        }
-        helper.assertTrue(ancient > 500 && fossils > 100 && springs > 0 && vents > 0 && oases > 0,
-                "Missing generated landmarks: ancient=" + ancient + ", fossils=" + fossils + ", springs=" + springs + ", vents=" + vents + ", oases=" + oases);
+        helper.assertTrue(ancient > 500 && fossils > 100 && springs > 0 && vents > 0,
+                "Missing generated landmarks: ancient=" + ancient + ", fossils=" + fossils + ", springs=" + springs + ", vents=" + vents);
         helper.assertTrue(petrifiedWood > 100 && ash > 1000, "Petrified trunks and gray ash must generate on white terracotta");
         long powder = 0, ice = 0;
         for (int seed = 0; seed < 8; seed++) {

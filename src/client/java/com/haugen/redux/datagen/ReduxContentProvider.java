@@ -2,13 +2,11 @@ package com.haugen.redux.datagen;
 
 import com.google.gson.*;
 import com.haugen.redux.MinecraftRedux;
-import com.haugen.redux.content.plant.BiomePlants;
 import com.haugen.redux.registry.ReduxBiomes;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
-import net.minecraft.world.level.block.Block;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
@@ -41,7 +39,6 @@ final class ReduxContentProvider {
     }
     private static JsonObject json(String source) { return JsonParser.parseString(source).getAsJsonObject(); }
     private void asset(String path, String source) { save("assets/minecraft-redux/" + path + ".json", json(source)); }
-    private static String id(Block block) { return BuiltInRegistries.BLOCK.getKey(block).getPath(); }
     private void selfDrop(String name) {
         save("data/minecraft-redux/loot_table/blocks/" + name + ".json", json("""
                 {"type":"minecraft:block","pools":[{"rolls":1,"conditions":[{"condition":"minecraft:survives_explosion"}],
@@ -57,12 +54,11 @@ final class ReduxContentProvider {
         values.forEach(value -> { if (!array.contains(new JsonPrimitive(value))) array.add(value); });
     }
     private void plants() throws IOException {
-        var plants = new ArrayList<>(List.of("golden_grass", "scorched_grass", "lavender"));
-        BiomePlants.SUCCULENTS.forEach(plant -> plants.add(id(plant)));
+        var plants = new ArrayList<>(List.of("golden_grass", "lavender"));
         for (String name : plants) {
-            String blockTexture = name.equals("scorched_grass") ? "minecraft-redux:item/scorched_grass" : "minecraft-redux:block/" + name;
+            String blockTexture = "minecraft-redux:block/" + name;
             String plantTexture = name.equals("lavender") ? "minecraft-redux:block/potted_lavender" : blockTexture;
-            String itemTexture = name.equals("scorched_grass") || name.equals("lavender") ? "minecraft-redux:item/" + name : blockTexture;
+            String itemTexture = name.equals("lavender") ? "minecraft-redux:item/" + name : blockTexture;
             asset("blockstates/" + name, "{\"variants\":{\"\":{\"model\":\"minecraft-redux:block/" + name + "\"}}}");
             asset("models/block/" + name, "{\"parent\":\"minecraft:block/cross\",\"textures\":{\"cross\":\"" + blockTexture + "\"}}");
             asset("models/item/" + name, "{\"parent\":\"minecraft:item/generated\",\"textures\":{\"layer0\":\"" + itemTexture + "\"}}");

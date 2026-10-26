@@ -2,7 +2,6 @@
   "replace": false,
   "values": [
     "minecraft-redux:bamboo_wetlands",
-    "minecraft-redux:blooming_dunes",
     "minecraft-redux:scorched_dunes"
   ]
 }

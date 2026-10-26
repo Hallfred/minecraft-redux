@@ -31,11 +31,10 @@ public final class ReduxBiomePlacement {
             }
         }
         // Shore entries can span several temperature bands. Keep their colder part intact.
-        if (w > 0 && (original.equals(Biomes.BEACH) || original.equals(Biomes.STONY_SHORE))) {
-            float threshold = original.equals(Biomes.BEACH) ? 0.2F : -0.15F;
-            long boundary = Climate.quantizeCoord(threshold);
+        if (w > 0 && original.equals(Biomes.STONY_SHORE)) {
+            long boundary = Climate.quantizeCoord(-0.15F);
             if (temperature.min() < boundary && temperature.max() > boundary) {
-                var warm = original.equals(Biomes.BEACH) ? ReduxBiomes.BLOOMING_DUNES : ReduxBiomes.MARBLE_CLIFFS;
+                var warm = ReduxBiomes.MARBLE_CLIFFS;
                 for (float depth : new float[]{0, 1}) {
                     output.accept(Pair.of(Climate.parameters(new Climate.Parameter(temperature.min(), boundary), humidity,
                             continents, erosion, Climate.Parameter.point(depth), weirdness, offset), original));
@@ -63,10 +62,8 @@ public final class ReduxBiomePlacement {
         if ((original.equals(Biomes.TAIGA) || original.equals(Biomes.FOREST)) && h < 0.1 && w >= -0.72 && w <= -0.64) return ReduxBiomes.CHARRED_FOREST;
         if ((original.equals(Biomes.BADLANDS) || original.equals(Biomes.ERODED_BADLANDS) || original.equals(Biomes.WOODED_BADLANDS)) && w < 0)
             return ReduxBiomes.PETRIFIED_BADLANDS;
-        if (original.equals(Biomes.DESERT) && w < 0 && h > -0.35) return ReduxBiomes.BLOOMING_DUNES;
         if (original.equals(Biomes.DESERT) && h < -0.1 && w > 0) return ReduxBiomes.SCORCHED_DUNES;
         if (original.equals(Biomes.STONY_SHORE) && t > -0.15 && w > 0) return ReduxBiomes.MARBLE_CLIFFS;
-        if (original.equals(Biomes.BEACH) && t > 0.2 && w > 0) return ReduxBiomes.BLOOMING_DUNES;
         if (original.equals(Biomes.MEADOW) && w < 0) return ReduxBiomes.ALPINE_MEADOWS;
         if ((original.equals(Biomes.JAGGED_PEAKS) || original.equals(Biomes.FROZEN_PEAKS) || original.equals(Biomes.STONY_PEAKS)) && w > 0)
             return ReduxBiomes.ALPINE_MASSIF;

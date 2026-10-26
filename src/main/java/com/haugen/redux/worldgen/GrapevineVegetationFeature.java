@@ -10,7 +10,6 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -66,13 +65,11 @@ public final class GrapevineVegetationFeature extends Feature<NoneFeatureConfigu
 				if (!belongsToBiome(level, pos) || !level.isEmptyBlock(pos)) continue;
 				if (!isSoil(level.getBlockState(pos.below()))) continue;
 				double cover = shrubCover(noise, x, z);
-				// Share the existing sparse flower slots among the new plants.
-				if (random.nextInt(cover > 0 ? 90 : 160) == 0) {
-					var plant = random.nextInt(3) == 0 ? BiomePlants.SAGE_SUCCULENT : BiomePlants.LAVENDER;
-					if (plant.defaultBlockState().canSurvive(level, pos)
-							&& (!(plant instanceof DoublePlantBlock) || level.isEmptyBlock(pos.above()))) {
-						if (plant instanceof DoublePlantBlock) DoublePlantBlock.placeAt(level, plant.defaultBlockState(), pos, 2);
-						else level.setBlock(pos, plant.defaultBlockState(), 2);
+				// Retain lavender's sparse share of the flower slots.
+				if (random.nextInt(cover > 0 ? 90 : 160) == 0 && random.nextInt(3) != 0) {
+					var plant = BiomePlants.LAVENDER;
+					if (plant.defaultBlockState().canSurvive(level, pos)) {
+						level.setBlock(pos, plant.defaultBlockState(), 2);
 						placed = true;
 						continue;
 					}

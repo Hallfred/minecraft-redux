@@ -6,7 +6,7 @@ Client atmosphere includes Beta-inspired lighting, sky colors, and configurable 
 
 ## World generation
 
-Redux has **14 naturally generated Overworld biomes**: Alpine Massif, Alpine Meadows, Ancient Forest, Charred Forest, Grapevine Fields, Cypress Fields, Marble Cliffs, Golden Wilds, Marsh, Bamboo Wetlands, Blooming Dunes, Scorched Dunes, Tropical Basin, and Petrified Badlands. The [biome guide](docs/themed-biomes.md) lists their terrain, materials, wildlife, local effects, and generation rates.
+Redux has **13 naturally generated Overworld biomes**: Alpine Massif, Alpine Meadows, Ancient Forest, Charred Forest, Grapevine Fields, Cypress Fields, Marble Cliffs, Golden Wilds, Marsh, Bamboo Wetlands, Scorched Dunes, Tropical Basin, and Petrified Badlands. The [biome guide](docs/themed-biomes.md) lists their terrain, materials, wildlife, local effects, and generation rates.
 
 - **Larger biomes:** temperature, vegetation, continentalness, erosion, and ridge noise wavelengths are doubled. Regions are roughly twice as wide, with terrain and climate boundaries kept together; actual sizes vary by seed.
 - **Mediterranean terrain:** Grapevine Fields has soft terraces, terracotta subsoil, grass, lavender, low oak bushes, and cypress/oak/birch woodland near surface water. Sandy clearings roughly 11–15 blocks across combine stone outcrops, sandstone, terracotta, and cacti. The former shrublands are consolidated into this biome.
@@ -52,7 +52,7 @@ Authored biome, configured-feature, and placed-feature definitions live in `src/
 
 All data generators live in `src/client/java/com/haugen/redux/datagen/`. `ReduxTerrainProvider` reads the original Minecraft jar and generates noise, density-function, and structure-placement overrides. `ReduxFeatureProvider` exports the Java-defined features, and `worldgen.ReduxSurfaceRules` supplies the biome surface materials for all three Overworld presets. `ReduxGrapevineProvider` generates the Grapevine vegetation entry and Golden Grass assets; the other providers generate models, recipes, loot, translations, and tags. Authored worldgen is loaded into the datagen registries without overwriting biome colors or spawns. Generated resources are checked in under `src/main/generated/`, so normal builds do not need datagen.
 
-Data generation reloads worldgen through Minecraft's codecs and validates all 14 biomes, Overworld feature ordering, 192 Grapevine placements, surface-water-dependent tree density, plant survival, and combined sand/rock/cactus patches. It checks ocean slopes and relief, water-filled underground rivers, and lava tunnels across three seeds and all three Overworld presets, plus structure rarity and 24 complete stronghold layouts.
+Data generation reloads worldgen through Minecraft's codecs and validates all 13 biomes, Overworld feature ordering, 192 Grapevine placements, surface-water-dependent tree density, plant survival, and combined sand/rock/cactus patches. It checks ocean slopes and relief, water-filled underground rivers, and lava tunnels across three seeds and all three Overworld presets, plus structure rarity and 24 complete stronghold layouts.
 
 The Node validator checks model/texture references, duplicate packaged resources, the biome roster, decoration stages, and feature dependencies. Its reachability audit includes biome JSON, saplings, and Java biome modifications; check dynamic entry points before deleting anything it flags. CI runs it after the build.
 
@@ -237,7 +237,7 @@ Palm trees grow on sand and generate near desert water. Content-removal policies
 
 | Plant | Behavior and survival access |
 | --- | --- |
-| Golden grass | Generates in plains, sunflower plains, windswept hills, Grapevine Fields, Golden Wilds, and Blooming Dunes. Shears collect the single-block plant; other breaks have a 1/8 chance of dropping grape seeds. Plant on dirt, farmland, sand, red sand, or supported terracotta. |
+| Golden grass | Generates in plains, sunflower plains, windswept hills, Grapevine Fields, Golden Wilds. Shears collect the single-block plant; other breaks have a 1/8 chance of dropping grape seeds. Plant on dirt, farmland, sand, red sand, or supported terracotta. |
 | Coconut | Place the existing coconut item on a palm trunk. Three growth stages; bonemeal supported. Right-click mature fruit to collect 1-3 coconuts and reset growth. Coconuts are edible. Newly generated palms can have mature fruit below the crown. Existing palms can be planted manually. |
 | Prickly pear | Generates in new desert/badlands terrain, using your two paddle models. Four growth stages and bonemeal support. Right-click mature plants for 1-2 edible fruit, leaving the plant to regrow. Break to collect the plant. Place on sand or cactus. It damages living entities touching it. |
 | Grapevine | Plant grape seeds on farmland; eight growth stages, vanilla crop light/water rules, and bonemeal support. Right-click mature vines for 2-3 grapes and reset to age 3. Breaking mature vines drops grapes and seeds. Craft one grape into one seed. |

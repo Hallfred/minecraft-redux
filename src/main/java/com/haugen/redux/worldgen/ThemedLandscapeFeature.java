@@ -44,10 +44,9 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
         if (context.config().pools()) {
             // Lake-stage excavation precedes ores and vegetation, after neighboring terrain passes finish.
             BlockPos center = groundSurface(level, x0 + 4 + random.nextInt(8), z0 + 4 + random.nextInt(8));
-            int rarity = theme.equals("blooming_dunes") ? 64 : theme.equals("cypress_fields") ? 14 : 9;
+            int rarity = theme.equals("cypress_fields") ? 14 : 9;
             if (biomes.apply(center).is(ReduxBiomes.byName(theme)) && random.nextInt(rarity) == 0) {
-                if (theme.equals("blooming_dunes")) oasis(level, center, context, noise);
-                else spring(level, center, theme.equals("tropical_basin"), noise);
+                spring(level, center, theme.equals("tropical_basin"), noise);
             }
             return true;
         }
@@ -156,8 +155,8 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
                         set(level, pos.atY(floor), ThemedBlocks.MARBLE);
                         if (noise.chance(x, z, 17) < 0.10) {
                             set(level, new BlockPos(pos.getX(), 62, pos.getZ()), ThemedBlocks.MARBLE);
-                            Block flora = noise.chance(x, z, 32) < 0.65 ? com.haugen.redux.content.plant.BiomePlants.FOAMY_SUCCULENT : ThemedBlocks.BLUE_GROTTO_FLOWER;
-                            set(level, new BlockPos(pos.getX(), 63, pos.getZ()), flora);
+                            if (noise.chance(x, z, 32) >= 0.65)
+                                set(level, new BlockPos(pos.getX(), 63, pos.getZ()), ThemedBlocks.BLUE_GROTTO_FLOWER);
                         }
                     }
                 }
@@ -167,7 +166,6 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
                 double valley = height - (height - 64) * 0.35 + noise.field(x, z, 67, 18) * 3;
                 column(level, pos, (int)Math.round(mix(height, valley, weight)), Blocks.GRASS_BLOCK, Blocks.DIRT, 1, depth + 3);
             }
-            case "blooming_dunes" -> column(level, pos, height, noise.field(x, z, 32, 19) > 0.2 ? Blocks.COARSE_DIRT : Blocks.SAND, Blocks.SANDSTONE, depth + 1, 3);
             case "scorched_dunes" -> column(level, pos, height, Blocks.RED_SAND, Blocks.RED_SANDSTONE, depth + 1, 3);
             case "petrified_badlands" -> column(level, pos, height, noise.field(x, z, 35, 20) > 0 ? Blocks.GRAVEL : Blocks.WHITE_TERRACOTTA, Blocks.CLAY, depth + 1, 3);
             case "ancient_forest" -> column(level, pos, height, Blocks.PODZOL, Blocks.DIRT, 1, depth + 2);
@@ -348,12 +346,6 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
                     level.setBlock(pos, ash.defaultBlockState().setValue(BlockStateProperties.LAYERS, layers), 2);
                 }
             }
-            case "blooming_dunes" -> {
-                if (random.nextInt(7) == 0) {
-                    var plants = com.haugen.redux.content.plant.BiomePlants.SUCCULENTS;
-                    plant(level, pos, plants.get(random.nextInt(plants.size())));
-                } else if (random.nextInt(9) == 0) plant(level, pos, com.haugen.redux.content.plant.BiomePlants.GOLDEN_GRASS);
-            }
             case "petrified_badlands" -> {
                 if (random.nextInt(180) == 0) for (int y = 0, height = 3 + random.nextInt(4); y < height; y++) set(level, pos.above(y), ThemedBlocks.CHARRED_WOOD);
                 else if (random.nextInt(3) == 0) set(level, pos, ThemedBlocks.ASH);
@@ -452,19 +444,12 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
     }
     private static void spring(WorldGenLevel level, BlockPos pos, boolean geothermal, LandscapeNoise noise) {
         if (pos.getY() < 64 || pos.getY() > 110 || !natural(level.getBlockState(pos.below()))) return;
-        pool(level, pos, geothermal ? Blocks.SMOOTH_BASALT : ThemedBlocks.SPRING_LIMESTONE, false, geothermal, noise);
-    }
-    private static void oasis(WorldGenLevel level, BlockPos pos, FeaturePlaceContext<Config> context, LandscapeNoise noise) {
-        if (pos.getY() < 64 || pos.getY() > 95 || !natural(level.getBlockState(pos.below()))) return;
-        if (!pool(level, pos, Blocks.CLAY, true, false, noise)) return;
-        var tree = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.CONFIGURED_FEATURE)
-                .get(com.haugen.redux.MinecraftRedux.id("palm"));
-        if (tree != null) tree.place(level, context.chunkGenerator(), context.random(), groundSurface(level, pos.getX() + 6, pos.getZ()));
+        pool(level, pos, geothermal ? Blocks.SMOOTH_BASALT : ThemedBlocks.SPRING_LIMESTONE, geothermal, noise);
     }
     private record PoolColumn(BlockPos ground, double radius) {}
-    private static boolean pool(WorldGenLevel level, BlockPos center, Block lining, boolean oasis, boolean vent, LandscapeNoise noise) {
-        double radiusX = (oasis ? 6 : 3.5) + noise.unit(center.getX(), center.getZ(), 31, 24) * 2;
-        double radiusZ = (oasis ? 5 : 3) + noise.unit(center.getX(), center.getZ(), 29, 25) * 2;
+    private static boolean pool(WorldGenLevel level, BlockPos center, Block lining, boolean vent, LandscapeNoise noise) {
+        double radiusX = 3.5 + noise.unit(center.getX(), center.getZ(), 31, 24) * 2;
+        double radiusZ = 3 + noise.unit(center.getX(), center.getZ(), 29, 25) * 2;
         var columns = new java.util.ArrayList<PoolColumn>();
         int lowest = Integer.MAX_VALUE, highest = Integer.MIN_VALUE;
         // Validate the entire basin before writing: skipped columns can leave leaking
@@ -502,8 +487,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
             } else {
                 // Low banks gradually rejoin the original slope instead of forming a flat circular rim.
                 int top = (int)Math.round(mix(waterY + 1, ground.getY(), smooth(0.68, 1.15, radius)));
-                if (oasis) column(level, ground, top, Blocks.GRASS_BLOCK, Blocks.DIRT, 1, 2 + noise.depth(x, z, 27));
-                else column(level, ground, top, lining, Blocks.DIRT, 1 + noise.depth(x, z, 28) / 2, 2);
+                column(level, ground, top, lining, Blocks.DIRT, 1 + noise.depth(x, z, 28) / 2, 2);
             }
         }
         return true;

@@ -16,7 +16,6 @@ import org.joml.Vector3f;
 
 public final class ThemedBiomeEffects {
     private static final DustParticleOptions GOLD = new DustParticleOptions(new Vector3f(0.85F, 0.72F, 0.44F), 0.6F);
-    private static final DustParticleOptions MIRAGE = new DustParticleOptions(new Vector3f(0.2F, 0.75F, 0.9F), 3.0F);
     private static net.minecraft.client.multiplayer.ClientLevel mistLevel;
     private static float previousMist;
     private static float mist;
@@ -80,21 +79,6 @@ public final class ThemedBiomeEffects {
         if (pos.getY() >= ground - 2 && pos.getY() <= ground + 3 && random.nextFloat() < mist * 0.5F) {
             level.addParticle(ParticleTypes.CLOUD, pos.getX() + random.nextGaussian() * 10,
                     pos.getY() + random.nextDouble() * 2, pos.getZ() + random.nextGaussian() * 10, 0.005, 0.002, 0);
-        }
-        long time = Math.floorMod(level.getDayTime(), 24000);
-        if (biome.is(ReduxBiomes.BLOOMING_DUNES) && time >= 5000 && time <= 7000 && level.canSeeSky(pos)) {
-            // Stable distant anchors; no mirage particles are emitted once the observer gets close.
-            int cellX = Math.floorDiv(pos.getX(), 128) * 128 + 64;
-            int cellZ = Math.floorDiv(pos.getZ(), 128) * 128 + 64;
-            double distance = Math.hypot(cellX - pos.getX(), cellZ - pos.getZ());
-            if (distance > 32 && distance < 100) {
-                BlockPos anchor = new BlockPos(cellX, pos.getY(), cellZ);
-                if (!level.hasChunkAt(anchor)) return;
-                int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, cellX, cellZ) + 1;
-                // Ordinary particles are culled beyond 32 blocks, exactly where this mirage must appear.
-                for (int i = 0; i < 10; i++) level.addAlwaysVisibleParticle(MIRAGE, true, cellX + random.nextDouble() * 14 - 7,
-                        y + random.nextDouble() * 0.6, cellZ + random.nextDouble() * 8 - 4, 0, 0, 0);
-            }
         }
     }
     private ThemedBiomeEffects() {}

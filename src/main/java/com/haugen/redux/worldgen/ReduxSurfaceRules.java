@@ -13,7 +13,6 @@ public final class ReduxSurfaceRules {
     private static RuleSource state(Block block) { return SurfaceRules.state(block.defaultBlockState()); }
     public static RuleSource makeRules() {
         var wet = isBiome(ReduxBiomes.MARSH, ReduxBiomes.TROPICAL_BASIN);
-        var dunes = isBiome(ReduxBiomes.BLOOMING_DUNES);
         var scorched = isBiome(ReduxBiomes.SCORCHED_DUNES);
         var cliffs = isBiome(ReduxBiomes.MARBLE_CLIFFS);
         var alpine = isBiome(ReduxBiomes.ALPINE_MASSIF);
@@ -22,9 +21,6 @@ public final class ReduxSurfaceRules {
             ifTrue(wet, sequence(
                 ifTrue(ON_FLOOR, sequence(ifTrue(noiseCondition(Noises.SURFACE, -0.4, 0.4), state(Blocks.MUD)), state(Blocks.GRASS_BLOCK))),
                 ifTrue(UNDER_FLOOR, state(Blocks.DIRT)))),
-            ifTrue(dunes, sequence(
-                ifTrue(ON_FLOOR, sequence(ifTrue(noiseCondition(Noises.SURFACE, -0.2, 0.2), state(Blocks.COARSE_DIRT)), state(Blocks.SAND))),
-                ifTrue(UNDER_FLOOR, state(Blocks.SANDSTONE)))),
             ifTrue(scorched, sequence(
                 ifTrue(ON_FLOOR, sequence(ifTrue(noiseCondition(Noises.SURFACE, -0.2, 0.2), state(Blocks.TERRACOTTA)), state(Blocks.RED_SAND))),
                 ifTrue(UNDER_FLOOR, state(Blocks.RED_SANDSTONE)))),

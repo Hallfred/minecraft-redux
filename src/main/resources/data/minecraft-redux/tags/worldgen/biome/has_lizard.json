@@ -5,7 +5,6 @@
     "#minecraft:is_jungle",
     "#minecraft:is_savanna",
     "minecraft-redux:golden_wilds",
-    "minecraft-redux:blooming_dunes",
     "minecraft-redux:scorched_dunes",
     "minecraft-redux:cypress_fields",
     "minecraft-redux:grapevine_fields",

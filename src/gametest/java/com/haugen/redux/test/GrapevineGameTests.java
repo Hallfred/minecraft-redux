@@ -17,6 +17,19 @@ import net.minecraft.world.level.block.Blocks;
 
 public final class GrapevineGameTests implements FabricGameTest {
 	@GameTest(template = EMPTY_STRUCTURE)
+	public void removedDryPlantsAndTheirPotsAreNotRegistered(GameTestHelper helper) {
+		for (String plant : java.util.List.of("scorched_grass", "ornate_succulent", "drowsy_succulent", "aureate_succulent",
+				"sage_succulent", "foamy_succulent", "imperial_succulent", "regal_succulent")) {
+			for (String name : java.util.List.of(plant, "potted_" + plant)) {
+				var id = com.haugen.redux.MinecraftRedux.id(name);
+				helper.assertTrue(!net.minecraft.core.registries.BuiltInRegistries.BLOCK.containsKey(id)
+						&& !net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(id), "Removed plant remains registered: " + id);
+			}
+		}
+		helper.succeed();
+	}
+
+	@GameTest(template = EMPTY_STRUCTURE)
 	public void suppliedBiomeFeaturesPlaceWithoutRuntimeErrors(GameTestHelper helper) {
 		var level = helper.getLevel();
 		var registries = level.registryAccess();
@@ -69,8 +82,7 @@ public final class GrapevineGameTests implements FabricGameTest {
 	public void newPlantsSurviveAndDropTheirOwnItems(GameTestHelper helper) {
 		var level = helper.getLevel();
 		BlockPos pos = helper.absolutePos(new BlockPos(3, 2, 3));
-		var plants = new java.util.ArrayList<Block>(java.util.List.of(BiomePlants.SCORCHED_GRASS, BiomePlants.LAVENDER));
-		BiomePlants.SUCCULENTS.forEach(plant -> plants.add(plant));
+		var plants = java.util.List.<Block>of(BiomePlants.LAVENDER);
 		for (Block plant : plants) {
 			var soil = plant == BiomePlants.LAVENDER ? Blocks.GRASS_BLOCK : Blocks.SAND;
 			level.setBlock(pos.below(), soil.defaultBlockState(), 3);
