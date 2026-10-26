@@ -43,7 +43,7 @@ node scripts/validate-themed-assets.mjs
 ./gradlew.bat build --console=plain
 ```
 
-Biome climate selection is in `ReduxBiomePlacement` and `OverworldBiomeBuilderMixin`; landforms and generation rates are in `ThemedLandscapeFeature`; local weather, springs, vents and tumbleweeds are in `BiomeEnvironment`; rendering is in `ThemedBiomeEffects` and `ThemedFogMixin`. `ReduxSurfaceRules` owns the surface materials serialized into all three Overworld presets during data generation. A spring tries once per 14 Cypress chunks, a vent pool once per 9 Basin chunks, an oasis once per 64 Blooming Dunes chunks, and a skeleton once per 7 Petrified Badlands chunks, provided the local site is suitable.
+Biome climate selection is in `ReduxBiomePlacement` and `OverworldBiomeBuilderMixin`; landforms and generation rates are in `ThemedLandscapeFeature`; local weather, springs, vents and tumbleweeds are in `BiomeEnvironment`; rendering is in `ThemedBiomeEffects` and `client.atmosphere.BiomeFog`. `ReduxFogMixin` applies global atmosphere limits first, then biome mist and haze, through one injection. `ReduxSurfaceRules` owns the surface materials serialized into all three Overworld presets during data generation. A spring tries once per 14 Cypress chunks, a vent pool once per 9 Basin chunks, an oasis once per 64 Blooming Dunes chunks, and a skeleton once per 7 Petrified Badlands chunks, provided the local site is suitable.
 
 Terrain and landmarks appear in newly generated chunks. The old biome variants are consolidated into the roster above, and feature code uses the current registry keys. Use a fresh test world when reviewing generation; existing chunks are not converted.
 

@@ -1,4 +1,4 @@
-package com.haugen.redux.client.mixin;
+package com.haugen.redux.client.atmosphere;
 
 import com.haugen.redux.content.biome.BiomeEnvironment;
 import com.haugen.redux.client.ThemedBiomeEffects;
@@ -8,15 +8,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.FogRenderer;
 import net.minecraft.world.level.material.FogType;
 import net.minecraft.util.Mth;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(FogRenderer.class)
-abstract class ThemedFogMixin {
-    @Inject(method = "setupFog", at = @At("TAIL"))
-    private static void redux$localWeather(Camera camera, FogRenderer.FogMode mode, float distance, boolean thick, float partialTick, CallbackInfo ci) {
+/** Applied after the global atmosphere cap so the two fog systems have a defined order. */
+public final class BiomeFog {
+    private BiomeFog() {}
+
+    public static void apply(Camera camera, FogRenderer.FogMode mode, float distance, float partialTick) {
         var client = Minecraft.getInstance();
         if (client.level == null || client.player == null || camera.getFluidInCamera() != FogType.NONE
                 || client.player.isSpectator() || client.player.hasEffect(net.minecraft.world.effect.MobEffects.BLINDNESS)

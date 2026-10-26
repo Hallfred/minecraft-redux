@@ -25,6 +25,8 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class MinecraftReduxClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        var atmosphere = com.haugen.redux.client.atmosphere.AtmosphereConfig.INSTANCE;
+        MinecraftRedux.LOGGER.info("Redux atmosphere loaded (enabled={})", atmosphere.enabled);
         ThemedBiomeEffects.register();
         for (var set : java.util.List.of(com.haugen.redux.content.wood.WoodContent.CYPRESS)) {
             BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutoutMipped(), set.leaves);

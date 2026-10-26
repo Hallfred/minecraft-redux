@@ -153,6 +153,11 @@ All generators and their validation helpers live in the client source set's
 Client rendering stays in `client/`. Keep generated JSON unchanged when moving
 code unless a data change is explicitly intended.
 
+`ReduxFogMixin` is the single fog injection. It applies atmosphere distance
+limits and then calls `client.atmosphere.BiomeFog` for local mist and haze.
+Disabling atmosphere settings does not disable biome effects. Keep this order
+explicit when adding fog behavior rather than relying on mixin application order.
+
 Use `BlockRegistration.withItem(path, block)` for a normal block/item pair, its
 item-properties overload for edible or special items, and `withoutItem` for crops
 with a separate seed item. Use `ReduxItems.register(path, item)` for custom items.

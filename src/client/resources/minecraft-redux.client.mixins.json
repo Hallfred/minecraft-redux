@@ -9,7 +9,9 @@
     "SpearItemModelMixin",
     "SpearMovementMixin",
     "GoatRendererMixin",
-    "ThemedFogMixin"
+    "ReduxLightTextureMixin",
+    "ReduxFogMixin",
+    "ReduxSkyMixin"
   ],
   "injectors": {
     "defaultRequire": 1

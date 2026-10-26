@@ -39,6 +39,21 @@ for (const [rel, file] of owners) {
   checked++;
 }
 const model = name => JSON.parse(fs.readFileSync(owners.get(`assets/minecraft-redux/models/${name}.json`), 'utf8'));
+let mixins = 0;
+for (const [resource, file] of owners) {
+  if (resource.includes('/') || !resource.endsWith('mixins.json')) continue;
+  const config = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const classes = ['mixins', 'client', 'server'].flatMap(side => config[side] ?? [])
+    .map(name => `${config.package}.${name}`);
+  if (config.plugin) classes.push(config.plugin);
+  for (const name of classes) {
+    const source = name.replaceAll('.', '/') + '.java';
+    assert(['src/main/java', 'src/client/java'].some(base => fs.existsSync(path.join(root, base, source))),
+      `${resource}: missing mixin source ${name}`);
+    mixins++;
+  }
+}
+console.log(`Validated ${mixins} mixin and plugin class references.`);
 assert.equal(model('block/ancient_leaves').parent, 'minecraft:block/leaves', 'Ancient leaf faces must support foliage tint');
 const grass = model('block/marble_grass');
 assert.equal(grass.parent, 'minecraft:block/block', 'Marble Grass needs inherited inventory display transforms');

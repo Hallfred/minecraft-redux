@@ -2,6 +2,8 @@
 
 Fabric mod for Minecraft 1.21.1 with expanded Overworld terrain generation.
 
+Client atmosphere includes Beta-inspired lighting, sky colors, and configurable surface and underwater fog. See [atmosphere settings](ATMOSPHERE.md). Global fog distance is applied before local biome mist and haze.
+
 ## World generation
 
 Redux has **14 naturally generated Overworld biomes**: Alpine Massif, Alpine Meadows, Ancient Forest, Charred Forest, Grapevine Fields, Cypress Fields, Marble Cliffs, Golden Wilds, Marsh, Bamboo Wetlands, Blooming Dunes, Scorched Dunes, Tropical Basin, and Petrified Badlands. The [biome guide](docs/themed-biomes.md) lists their terrain, materials, wildlife, local effects, and generation rates.
