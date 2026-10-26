@@ -4,78 +4,57 @@ Fabric mod for Minecraft 1.21.1 with expanded Overworld terrain generation.
 
 ## World generation
 
-- **Larger biomes:** temperature, vegetation, continentalness, erosion, and ridge noise wavelengths are doubled. This makes biome regions roughly twice as wide (roughly four times the area), while keeping coastlines, rivers, and mountain biomes tied to their terrain. Individual biome sizes still vary by seed.
-- **Grapevine Fields:** a Mediterranean transition in the cooler warm, dry savanna band, with soft terraces, deep terracotta subsoil, ordinary grass, golden grass, lavender, low oak bushes, and cypress/oak/birch woodland near surface water. The former shrublands are consolidated into this biome. Hotter vanilla savannas remain available.
-- **Themed biomes:** Alpine Massif and Meadows, Ancient and Charred Forests, Cypress Fields, Marble Cliffs, Golden Wilds, Bamboo Wetlands, Blooming and Scorched Dunes, Tropical Basin, and Petrified Badlands. See [the biome guide](docs/themed-biomes.md) for terrain, materials, wildlife, local effects and generation tuning.
-- **Sandy rock patches:** irregular dry clearings approximately 11–15 blocks across combine sand, stone and andesite outcrops, and small groups of cacti. They follow gentle slopes and are more frequent in shrublands, where outcrops can have multiple rock masses. Ground cover grows around the patches rather than on their sand.
-- **Foliage:** regular grass fills fitting lowlands and valleys. Lavender remains a sparse flower; foamy succulents grow on marble grotto ledges. Snapdragons, olive trees and olives have been removed.
-- **Warm terrain accents:** small terracotta and sandstone pockets break up sandy clearings, with shallow sandstone beds and occasional warm-colored blocks in rocky outcrops. Sand, stone, and andesite remain the dominant materials.
-- **Warm goats:** tan-coated goat herds spawn in both Grapevine biomes. They keep vanilla goat behavior, horns, milk, and screaming-goat mechanics. Their coat is synchronized to clients, survives saving and travel to other biomes, and is inherited from either parent when breeding. Existing goats and goats spawned in other biomes retain their normal coat.
-- **Golden grass:** a separate, untinted golden plant with lower and upper halves, available in the Natural Blocks creative tab. Both Grapevine biomes also have a warm golden grass-block tint. Shears collect the plant; other breaks can drop wheat seeds. It can be composted and burns like vanilla tall grass.
-- **Deeper, varied oceans:** a shallow coastal shelf descends gradually through a continental slope into deep basins, retaining the existing offshore depth targets. Broad basins and winding ridges add seabed relief, fading out toward the shelf and mushroom islands. Land-side spline anchors and sea level (Y=63) stay unchanged.
-- **Underground rivers:** winding channels carve through inland terrain with sufficient overhead cover, between Y=50 and Y=78. Aquifer floodedness and barrier controls fill the lower channel to sea level, leaving room above the water. They can connect to existing caves.
-- **Lava tunnels:** separate winding channels carve between Y=-60 and Y=-44, crossing the vanilla lava level at Y=-54. Bedrock generation stays vanilla.
-- **Deeper strongholds:** layouts target Y=-54 to Y=-20, keeping their rooms together and above bedrock and the bottom lava layer. Taller layouts anchor at Y=-54 and extend upward as needed.
-- **Rarer structures:** vanilla structure placement grids have twice the spacing and separation, for roughly one quarter of the candidate density. Mineshaft and buried treasure probabilities are quartered instead. Stronghold ring distances are doubled while retaining all 128 strongholds. Biome eligibility and structure exclusions still affect actual counts.
+Redux has **14 naturally generated Overworld biomes**: Alpine Massif, Alpine Meadows, Ancient Forest, Charred Forest, Grapevine Fields, Cypress Fields, Marble Cliffs, Golden Wilds, Marsh, Bamboo Wetlands, Blooming Dunes, Scorched Dunes, Tropical Basin, and Petrified Badlands. The [biome guide](docs/themed-biomes.md) lists their terrain, materials, wildlife, local effects, and generation rates.
 
-The terrain changes apply automatically to Default, Large Biomes, and Amplified Overworlds. Large Biomes receives the same additional doubling relative to its vanilla scale. Structure rarity changes apply across the Overworld, Nether, and End, including structures enabled in Superflat. Nether, End, and Superflat terrain settings are unchanged. Modded structure sets are not modified.
+- **Larger biomes:** temperature, vegetation, continentalness, erosion, and ridge noise wavelengths are doubled. Regions are roughly twice as wide, with terrain and climate boundaries kept together; actual sizes vary by seed.
+- **Mediterranean terrain:** Grapevine Fields has soft terraces, terracotta subsoil, grass, lavender, low oak bushes, and cypress/oak/birch woodland near surface water. Sandy clearings roughly 11–15 blocks across combine stone outcrops, sandstone, terracotta, and cacti. The former shrublands are consolidated into this biome.
+- **Plants and wildlife:** Golden Grass is one untinted, single-block plant shared by dry biomes and Golden Wilds. Shears collect it; other breaks can drop grape seeds. Warm goats spawn in Grapevine Fields and Marble Cliffs, retaining vanilla behavior and saving, synchronizing, and inheriting their coat. Cypress trees and silver firs have growable saplings. Olive trees, olives, and snapdragons are removed.
+- **Deeper oceans:** coastal shelves descend through continental slopes into basins, with broad ridges and seabed relief. Sea level remains Y=63.
+- **Underground rivers:** winding inland channels carve between Y=50 and Y=78 with sufficient overhead cover. Aquifers fill the lower channel to sea level; channels can connect to caves.
+- **Lava tunnels:** separate channels carve between Y=-60 and Y=-44 across the vanilla lava level at Y=-54. Bedrock remains vanilla.
+- **Deeper strongholds:** layouts target Y=-54 to Y=-20, keeping rooms together above bedrock and the bottom lava layer. Taller layouts anchor at Y=-54 and extend upward.
+- **Rarer structures:** vanilla placement spacing and separation are doubled, giving roughly one quarter of the candidate density. Mineshaft and buried-treasure probabilities are quartered. Stronghold ring distances are doubled, retaining 128 strongholds. Redux's removal policy excludes trail ruins, trial chambers, igloos, mansions, pillager outposts, ocean monuments, both shipwreck variants, and savanna villages.
 
-Use a new world to see the complete result. Existing chunks are not regenerated; newly explored terrain uses the new settings and can meet older terrain at visible boundaries. Other mods/datapacks that override the same vanilla noise settings or terrain density functions require compatibility work.
+These terrain changes apply to Default, Large Biomes, and Amplified Overworlds. Large Biomes receives the same additional doubling relative to its vanilla scale. Structure rarity changes also apply in the Nether, End, and Superflat; their terrain settings remain unchanged. Modded structure sets retain their own placement settings.
 
-Find the new biomes with `/locate biome minecraft-redux:grapevine_fields` and `/locate biome minecraft-redux:grapevine_shrublands`. Golden grass is also available with `/give @s minecraft-redux:golden_grass`.
+The worldgen removal policy replaces vanilla savanna plateaus with plains and windswept savannas with windswept hills. Other hot savanna climate cells remain available. It also replaces removed building materials during generation and suppresses diorite, andesite, and granite deposits. Biome structure tags do not override these removals: Grapevine Fields has savanna-village eligibility tags, but savanna villages are disabled.
 
-Get lavender with `/give @s minecraft-redux:lavender`; the duplicate `lavender_bush` block and item have been removed. Snapdragon is available as `minecraft-redux:snapdragon`. Goat spawn eggs produce warm goats in either Grapevine biome. To explicitly summon a warm goat elsewhere, use `/summon minecraft:goat ~ ~ ~ {"minecraft-redux:WarmGoat":1b}`.
+Use a fresh world to review generation. Existing chunks remain unchanged, and newly explored terrain may meet them at visible boundaries. Other datapacks or mods overriding the same vanilla noise settings or density functions need compatibility work.
 
-Place an olive grove on clear soil within either Grapevine biome with `/place feature minecraft-redux:olive_grove`.
+Useful commands:
 
-All fifteen biomes in `registry/ReduxBiomes` generate naturally. The supplied biome and feature data has been adapted to Minecraft 1.21.1 and the `minecraft-redux` namespace:
+```mcfunction
+/locate biome minecraft-redux:grapevine_fields
+/locate biome minecraft-redux:marble_cliffs
+/locate biome minecraft-redux:bamboo_wetlands
+/place feature minecraft-redux:cypress_tree
+/place feature minecraft-redux:silver_fir_tree
+/give @s minecraft-redux:golden_grass
+/give @s minecraft-redux:lavender
+/summon minecraft:goat ~ ~ ~ {"minecraft-redux:WarmGoat":1b}
+```
 
-| Biome | Climate and features |
-| --- | --- |
-| Marsh | Temperate swampland, muddy surfaces, cattails, and water deltas |
-| Bamboo Wetlands | Warm wetlands with bamboo, shoreline plants, and water patches |
-| Golden Wilds | Dry savanna grasslands with golden ground cover and rocky outcrops |
-| Cypress Fields | Warm temperate forest transitions with cypress, olive trees, and flowers |
-| Blooming Dunes | Flowering desert with succulents, desert grass, and sandstone |
-| White Cliffs | Temperate rocky coasts with calcite cliffs |
-| Prairie | Open temperate plains with grass and scattered flowers |
-| Alpine Clearings | Mountain meadows with grass and flowers |
-| Alpine Highlands | Windswept highlands with stone, grass, and conifers |
-| Tropical Shores | Warm sandy beaches with coastal vegetation |
-| Tropical Woods | Humid jungle woodland with dense vegetation |
-| Tropical Basin | Low tropical wetlands with muddy ground, water, and shoreline plants |
-| Scorched Dunes | Arid red-sand dunes with terracotta, succulents, and scorched grass |
-| Grapevine Fields | Mediterranean bushes, golden clearings, lavender, and olive groves |
-| Grapevine Shrublands | Drier Mediterranean plateaus with pines and sandy rock patches |
-
-Olive and cypress include saplings, leaves, logs, stripped logs, wood, planks, stairs, slabs, fences, gates, doors, trapdoors, buttons, pressure plates, signs, and hanging signs. Lavender, desert grass, scorched grass, and all seven succulent varieties have potted forms. Cattails are two-block shoreline plants with a waterloggable lower half; their leaves use the biome grass tint while the seed heads retain their own color. The dry grasses use their supplied colors without biome tinting.
-
-Use `/locate biome minecraft-redux:cypress_fields`, `/place feature minecraft-redux:olive_tree`, or `/place feature minecraft-redux:cypress_tree` to inspect the new content. Cedar references in the supplied alpine features currently use spruce blocks and a vanilla spruce shape; unrelated Nature's Spirit flowers and terrain materials use vanilla equivalents where Redux has no corresponding block.
-
-Lithostitched is not required for these definitions. Redux registers its own feature, trunk, and foliage codecs, extends vanilla Overworld climate entries, and serializes biome surface rules into the existing noise presets. No supplied feature requires a Lithostitched codec. Its worldgen modifiers would be useful for a future compatibility layer that needs to patch other mods' worlds dynamically.
-
-The approach is inspired by [Tectonic's rewrite-squared branch](https://github.com/Apollounknowndev/tectonic/tree/rewrite-squared), particularly its combination of channel density functions and aquifer controls. This implementation uses vanilla density function types and has no Tectonic dependency. It does not import Tectonic's full terrain system.
+Lithostitched and Tectonic are not dependencies. The terrain approach is inspired by [Tectonic's rewrite-squared branch](https://github.com/Apollounknowndev/tectonic/tree/rewrite-squared); Redux uses vanilla density-function types and its own feature codecs.
 
 ## Development
 
-Use Java 21 or newer and the Gradle wrapper:
+Use Java 21 or newer and the Gradle wrapper. After changing generators or authored worldgen definitions, generate resources before building:
 
 ```powershell
-.\gradlew.bat runDatagen
-.\gradlew.bat build
+.\gradlew.bat runDatagen --console=plain
+node scripts/validate-themed-assets.mjs
+.\gradlew.bat build --console=plain
 ```
 
-`ReduxWorldgenProvider` in `src/client/java/com/haugen/redux/client` contains the generation parameters. It reads the original Minecraft jar, modifies the relevant worldgen definitions, and writes the resulting JSON to `src/main/generated`. Those resources are checked in and included in the mod jar, so normal builds do not need to run data generation.
+Authored biome, configured-feature, and placed-feature definitions live in `src/main/resources/data/minecraft-redux/worldgen/`. Edit those definitions directly. `registry.ReduxBiomes` owns the active biome roster, `ReduxBiomePlacement` and `OverworldBiomeBuilderMixin` select climate cells, `ThemedLandscapeFeature` builds themed terrain and vegetation, and `GrapevineVegetationFeature` handles Mediterranean bushes, clearings, and waterside trees.
 
-`ReduxGrapevineProvider` generates the original Mediterranean biome definitions and golden grass assets. `ReduxContentProvider` generates models, loot, recipes, translations, and tags for the supplied plants and wood textures. Additional biome, configured-feature, and placed-feature definitions live in `src/main/resources/data/minecraft-redux/worldgen`. `ReduxWorldGen` registers custom codecs, `ReduxBiomePlacement` selects natural climate cells, and `ReduxSurfaceRules` provides biome surface materials. `OverworldBiomeBuilderMixin` retains the existing terrain and river boundaries across all three Overworld presets; cold portions of shared coast entries retain their vanilla biomes. `GrapevineVegetationFeature` uses seed-dependent continuous noise for bush swaths and clearings; shrubland pines retain vanilla spruce wood and leaves.
+`client.ReduxWorldgenProvider` reads the original Minecraft jar and generates noise, density-function, and structure-placement overrides. `ReduxSurfaceRules` supplies the biome surface materials for all three Overworld presets. `ReduxGrapevineProvider` generates the Grapevine vegetation entry and Golden Grass assets; `ReduxContentProvider` and the providers in `datagen/` generate other models, recipes, loot, translations, and tags. Authored worldgen is loaded into the datagen registries without overwriting biome colors or spawns. Generated resources are checked in under `src/main/generated/`, so normal builds do not need datagen.
 
-After changing generation parameters, run `runDatagen` before building. Data generation also reloads all worldgen registries using Minecraft's codecs and checks interpolated terrain columns for water with air above it, lava with air above it, and deep ocean floors across three seeds and all three supported presets. Ocean checks sample the full offshore slope for sudden steps and require at least 24 blocks of seabed variation across 48 deep basin columns per seed and preset. It also compares structure candidate densities over a 2048-by-2048-chunk area, checks stronghold ring spacing and count, and generates 24 complete stronghold layouts to verify depth, bedrock clearance, and portal rooms. These checks do not replace visual inspection or full world generation testing.
+Data generation reloads worldgen through Minecraft's codecs and validates all 14 biomes, Overworld feature ordering, 192 Grapevine placements, surface-water-dependent tree density, plant survival, and combined sand/rock/cactus patches. It checks ocean slopes and relief, water-filled underground rivers, and lava tunnels across three seeds and all three Overworld presets, plus structure rarity and 24 complete stronghold layouts.
 
-Grapevine validation checks actual Overworld climate selection, retained hot savannas and rivers, and 384 feature placements on bounded flat test terrain, including vanilla and Redux trees. It checks lavender and snapdragons in each Grapevine variant, olive and cypress presence, double-plant half pairing, plant survival, combined sand/rock/cactus patches, nearby-water tree density, exclusion of underground water, and writes remaining within neighboring chunks.
+The Node validator checks model/texture references, duplicate packaged resources, the biome roster, decoration stages, and feature dependencies. Its reachability audit includes biome JSON, saplings, and Java biome modifications; check dynamic entry points before deleting anything it flags. CI runs it after the build.
 
-It also validates 64 groves of actual olive trees, excludes groves from sand and other biomes, and checks that terracotta and sandstone accents generate in both Grapevine biomes. Registry validation includes all supplied worldgen data, natural placement for all fifteen biomes, feature ordering across the entire Overworld biome source, and parent-model and texture references.
-
-`build` also runs headless server game tests for biome-based goat coats, save/load compatibility, synchronized coat data, coat inheritance, lavender consolidation, olive and cypress sapling growth, new plant survival and drops, snapdragon half removal and single drops, waterlogged cattail removal, wood drops, and sign block entities. Tests also check runtime Overworld feature ordering. Run these independently with `.\gradlew.bat runGameTest`. Test sources live in `src/gametest` and are excluded from the released mod jar.
+`build` compiles common, client, and GameTest sources, validates the access widener, packages the mod, and runs headless server GameTests. These cover biome coats, plant behavior, themed terrain and landmarks, lighting, springs, vents, lightning, and a complete Bamboo Wetlands chunk through the generation pipeline. Run them independently with `.\gradlew.bat runGameTest`. Test sources are excluded from the released mod. Rendering and visual tuning still benefit from an in-game review.
 
 ## Project structure
 
@@ -256,21 +235,20 @@ Palm trees grow on sand and generate near desert water. Content-removal policies
 
 | Plant | Behavior and survival access |
 | --- | --- |
-| Golden grass | Generates in new plains, sunflower plains, and windswept hills terrain. Shears collect the shrub; breaking has a 1/8 chance of dropping grape seeds. Plant on dirt, sand, farmland, terracotta, or red sandstone. |
+| Golden grass | Generates in plains, sunflower plains, windswept hills, Grapevine Fields, Golden Wilds, and Blooming Dunes. Shears collect the single-block plant; other breaks have a 1/8 chance of dropping grape seeds. Plant on dirt, farmland, sand, red sand, or supported terracotta. |
 | Coconut | Place the existing coconut item on a palm trunk. Three growth stages; bonemeal supported. Right-click mature fruit to collect 1-3 coconuts and reset growth. Coconuts are edible. Newly generated palms can have mature fruit below the crown. Existing palms can be planted manually. |
-| Tumbleweed | Generates in new desert/badlands terrain. Decorative stationary shrub using your model. Shears collect it; other tools yield 1-2 sticks. It does not roll or animate. |
 | Prickly pear | Generates in new desert/badlands terrain, using your two paddle models. Four growth stages and bonemeal support. Right-click mature plants for 1-2 edible fruit, leaving the plant to regrow. Break to collect the plant. Place on sand or cactus. It damages living entities touching it. |
 | Grapevine | Plant grape seeds on farmland; eight growth stages, vanilla crop light/water rules, and bonemeal support. Right-click mature vines for 2-3 grapes and reset to age 3. Breaking mature vines drops grapes and seeds. Craft one grape into one seed. |
 
-Golden grass uses a flat item icon with the same texture as its placed model. Prickly pear uses its own paddle model in the inventory and hand, with vanilla cactus viewing angles and item transforms adjusted to center and size the shorter plant. Its world geometry retains closed undersides. Placed prickly pears face the player; naturally generated plants vary their model and horizontal rotation. Growth and harvesting preserve their orientation.
+Golden grass uses a flat item icon with the same texture as its placed model. Tumbleweeds are moving, temporary entities in Golden Wilds, rendered as dead bushes; there is no collectible tumbleweed plant. Prickly pear uses its own paddle model in the inventory and hand, with vanilla cactus viewing angles and item transforms adjusted to center and size the shorter plant. Its world geometry retains closed undersides. Placed prickly pears face the player; naturally generated plants vary their model and horizontal rotation. Growth and harvesting preserve their orientation.
 
-World generation additions affect newly generated chunks. Crop growth follows normal random-tick rules. Golden grass and grapevines use vanilla textures; mature grape bunches and prickly pear fruit use simple native cuboid models with vanilla colored textures. Replace these individual models/textures later if desired. Coconut item artwork retains your existing item icon.
+World generation additions affect newly generated chunks. Crop growth follows normal random-tick rules. Golden Grass uses `golden_grass.png`; grapevines use vanilla textures. Mature grape bunches and prickly pear fruit use simple native cuboid models with vanilla colored textures. Coconut item artwork retains the existing item icon.
 
 ## Plant code and assets
 
 - `src/main/java/com/haugen/redux/content/plant/ReduxPlants.java`: block/item registration and creative tabs.
 - `src/main/java/com/haugen/redux/worldgen/plant/ReduxPlantFeatures.java`: plant patches and biome placement.
-- `src/main/java/com/haugen/redux/block/`: CoconutBlock, DryShrubBlock, GrapevineBlock, PricklyPearBlock.
+- `src/main/java/com/haugen/redux/block/`: CoconutBlock, DryGrassBlock, GrapevineBlock, PricklyPearBlock.
 - `src/main/java/com/haugen/redux/worldgen/tree/PalmFoliagePlacer.java`: coconut clusters on generated palms.
 - `src/client/java/com/haugen/redux/client/MinecraftReduxClient.java`: cutout rendering and plant colors.
 - Existing `src/client/java/com/haugen/redux/datagen/` providers: blockstates, loot, recipes, translations, tags, worldgen export.

@@ -138,7 +138,7 @@ public final class GrapevineGameTests implements FabricGameTest {
 
 	@GameTest(template = EMPTY_STRUCTURE)
 	public void warmCoatFollowsSpawnBiome(GameTestHelper helper) {
-		for (var biome : java.util.List.of(ReduxBiomes.GRAPEVINE_FIELDS, ReduxBiomes.GRAPEVINE_SHRUBLANDS, Biomes.JAGGED_PEAKS)) {
+		for (var biome : java.util.List.of(ReduxBiomes.GRAPEVINE_FIELDS, ReduxBiomes.MARBLE_CLIFFS, Biomes.JAGGED_PEAKS)) {
 			helper.setBiome(biome);
 			Goat goat = helper.spawn(EntityType.GOAT, 3, 2, 3);
 			goat.finalizeSpawn(helper.getLevel(), helper.getLevel().getCurrentDifficultyAt(goat.blockPosition()), MobSpawnType.NATURAL, null);

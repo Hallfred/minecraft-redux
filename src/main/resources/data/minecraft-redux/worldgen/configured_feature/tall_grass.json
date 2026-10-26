@@ -1,11 +1,11 @@
 {
-    "config":  {
-                   "to_place":  {
-                                    "state":  {
-                                                  "Name":  "minecraft:tall_grass"
-                                              },
-                                    "type":  "minecraft:simple_state_provider"
-                                }
-               },
-    "type":  "minecraft:simple_block"
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:tall_grass"
+      }
+    }
+  }
 }

@@ -87,9 +87,7 @@
       "minecraft-redux:patch_tall_grass_2",
       "minecraft-redux:theme_bamboo_wetlands_vegetation"
     ],
-    [
-      "minecraft:freeze_top_layer"
-    ]
+    []
   ],
   "has_precipitation": true,
   "spawn_costs": {},

@@ -23,11 +23,8 @@ import java.util.ArrayList;
 
 /** One chunk-wide pass: coherent shrub swaths, grass clearings, and water-dependent woodland. */
 public final class GrapevineVegetationFeature extends Feature<NoneFeatureConfiguration> {
-	private final boolean shrublands;
-
-	public GrapevineVegetationFeature(boolean shrublands) {
+	public GrapevineVegetationFeature() {
 		super(NoneFeatureConfiguration.CODEC);
-		this.shrublands = shrublands;
 	}
 
 	@Override
@@ -44,14 +41,9 @@ public final class GrapevineVegetationFeature extends Feature<NoneFeatureConfigu
 			BlockPos pos = surface(level, startX + 2 + random.nextInt(12), startZ + 2 + random.nextInt(12));
 			if (!belongsToBiome(level, pos) || !isSoil(level.getBlockState(pos.below())) || !level.isEmptyBlock(pos)) continue;
 			boolean waterside = hasSurfaceWater(level, pos);
-			if (!(waterside && random.nextBoolean()) && !(shrublands && random.nextInt(40) == 0)) continue;
-			String tree = shrublands ? switch (random.nextInt(4)) {
-				case 0 -> "minecraft-redux:cypress_tree";
-				case 1, 2 -> "minecraft-redux:cypress_tree";
-				default -> "minecraft:pine";
-			} : switch (random.nextInt(6)) {
-				case 0 -> "minecraft-redux:cypress_tree";
-				case 1 -> "minecraft-redux:cypress_tree";
+			if (!(waterside && random.nextBoolean())) continue;
+			String tree = switch (random.nextInt(6)) {
+				case 0, 1 -> "minecraft-redux:cypress_tree";
 				case 2 -> "minecraft:birch";
 				default -> "minecraft:oak";
 			};
@@ -61,7 +53,7 @@ public final class GrapevineVegetationFeature extends Feature<NoneFeatureConfigu
 		}
 
 		// Shared dry clearings keep sand, rock outcrops, and cacti together.
-		if (random.nextInt(shrublands ? 4 : 8) == 0) {
+		if (random.nextInt(8) == 0) {
 			BlockPos pos = surface(level, startX + 5 + random.nextInt(6), startZ + 5 + random.nextInt(6));
 			if (belongsToBiome(level, pos) && isSoil(level.getBlockState(pos.below())) && level.isEmptyBlock(pos)) {
 				placed |= placeDryPatch(level, pos, random);
@@ -85,11 +77,11 @@ public final class GrapevineVegetationFeature extends Feature<NoneFeatureConfigu
 						continue;
 					}
 				}
-				if (cover > (shrublands ? 0.03 : -0.08)) {
-					if (random.nextInt(shrublands ? 18 : 10) == 0) {
+				if (cover > -0.08) {
+					if (random.nextInt(10) == 0) {
 						placed |= placeBush(level, pos);
 					}
-				} else if (random.nextFloat() < (shrublands ? 0.17F : 0.32F)
+				} else if (random.nextFloat() < 0.32F
 						&& ReduxBlocks.GOLDEN_GRASS.defaultBlockState().canSurvive(level, pos)) {
 					level.setBlock(pos, ReduxBlocks.GOLDEN_GRASS.defaultBlockState(), 2);
 					placed = true;
@@ -105,7 +97,7 @@ public final class GrapevineVegetationFeature extends Feature<NoneFeatureConfigu
 	}
 
 	private boolean belongsToBiome(WorldGenLevel level, BlockPos pos) {
-		return level.getBiome(pos).is(shrublands ? ReduxBiomes.GRAPEVINE_SHRUBLANDS : ReduxBiomes.GRAPEVINE_FIELDS);
+		return level.getBiome(pos).is(ReduxBiomes.GRAPEVINE_FIELDS);
 	}
 
 	private static BlockPos surface(WorldGenLevel level, int x, int z) {
@@ -189,10 +181,6 @@ public final class GrapevineVegetationFeature extends Feature<NoneFeatureConfigu
 			}
 		}
 		placeBoulder(level, pos, random, patch.size() >= 65 ? 2 + random.nextInt(2) : 2);
-		if (shrublands && patch.size() >= 80) {
-			BlockPos second = pos.offset(random.nextBoolean() ? 2 : -2, 0, random.nextBoolean() ? 2 : -2);
-			placeBoulder(level, second, random, 1);
-		}
 		int target = 2 + random.nextInt(3);
 		for (int attempt = 0, cacti = 0; attempt < 32 && cacti < target; attempt++) {
 			BlockPos base = patch.get(random.nextInt(patch.size())).above();
@@ -223,8 +211,7 @@ public final class GrapevineVegetationFeature extends Feature<NoneFeatureConfigu
 					BlockState existing = level.getBlockState(rock);
 					if (existing.isAir() || isSoil(existing) || existing.is(Blocks.SAND) || existing.is(BlockTags.REPLACEABLE_BY_TREES)) {
 						int palette = random.nextInt(20);
-						var material = palette == 0 ? Blocks.TERRACOTTA : palette < 3 ? Blocks.SANDSTONE
-								: palette < 7 ? Blocks.ANDESITE : Blocks.STONE;
+						var material = palette == 0 ? Blocks.TERRACOTTA : palette < 3 ? Blocks.SANDSTONE : Blocks.STONE;
 						level.setBlock(rock, material.defaultBlockState(), 2);
 					}
 				}

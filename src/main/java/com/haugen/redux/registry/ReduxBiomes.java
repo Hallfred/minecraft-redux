@@ -25,12 +25,6 @@ public class ReduxBiomes {
     public static final ResourceKey<Biome> CHARRED_FOREST = register("charred_forest");
     public static final ResourceKey<Biome> PETRIFIED_BADLANDS = register("petrified_badlands");
 
-    // Source compatibility for older features; these aliases do not add biome variants.
-    @Deprecated public static final ResourceKey<Biome> WHITE_CLIFFS = MARBLE_CLIFFS;
-    @Deprecated public static final ResourceKey<Biome> ALPINE_CLEARINGS = ALPINE_MEADOWS;
-    @Deprecated public static final ResourceKey<Biome> ALPINE_HIGHLANDS = ALPINE_MASSIF;
-    @Deprecated public static final ResourceKey<Biome> GRAPEVINE_SHRUBLANDS = GRAPEVINE_FIELDS;
-
     private static ResourceKey<Biome> register(String name) {
         ResourceKey<Biome> registryKey = ResourceKey.create(Registries.BIOME, MinecraftRedux.id(name));
         BiomesHashMap.put(name, registryKey);

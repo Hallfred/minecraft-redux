@@ -11,7 +11,6 @@ public final class ReduxFeatures {
 	public static void initialize() {
 		Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("themed_landscape"), new ThemedLandscapeFeature());
         Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("stone_pillars"), new StonePillarFeature());
-		Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("grapevine_fields_vegetation"), new GrapevineVegetationFeature(false));
-		Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("grapevine_shrublands_vegetation"), new GrapevineVegetationFeature(true));
+		Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("grapevine_fields_vegetation"), new GrapevineVegetationFeature());
 	}
 }

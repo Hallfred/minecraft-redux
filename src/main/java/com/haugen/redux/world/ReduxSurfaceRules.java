@@ -15,7 +15,7 @@ public final class ReduxSurfaceRules {
         var wet = isBiome(ReduxBiomes.MARSH, ReduxBiomes.TROPICAL_BASIN);
         var dunes = isBiome(ReduxBiomes.BLOOMING_DUNES);
         var scorched = isBiome(ReduxBiomes.SCORCHED_DUNES);
-        var cliffs = isBiome(ReduxBiomes.WHITE_CLIFFS);
+        var cliffs = isBiome(ReduxBiomes.MARBLE_CLIFFS);
         var alpine = isBiome(ReduxBiomes.ALPINE_MASSIF);
         return ifTrue(abovePreliminarySurface(), sequence(
             soil(isBiome(ReduxBiomes.BAMBOO_WETLANDS), ThemedBlocks.MOSSY_PEAT, ThemedBlocks.PEAT_MUD),

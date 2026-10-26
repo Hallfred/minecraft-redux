@@ -42,43 +42,40 @@ final class ReduxGrapevineValidation {
 				entry -> TagKey.create(Registries.BLOCK, entry.getKey()), entry -> List.copyOf(entry.getValue()))));
 
 
-		for (boolean shrublands : new boolean[]{false, true}) {
-			long grass = 0, bushes = 0, lavender = 0, cacti = 0, rocks = 0, terracotta = 0, sandstone = 0, dryTrees = 0, wetTrees = 0;
-			long cypresses = 0;
-			for (int index = 0; index < 96; index++) {
-				var dry = new Terrain(registries, shrublands, false, index);
-				var wet = new Terrain(registries, shrublands, true, index);
-				var feature = new GrapevineVegetationFeature(shrublands);
-				feature.place(NoneFeatureConfiguration.INSTANCE, dry.level, null, RandomSource.create(index), dry.origin);
-				feature.place(NoneFeatureConfiguration.INSTANCE, wet.level, null, RandomSource.create(index), wet.origin);
-				grass += dry.count(ReduxBlocks.GOLDEN_GRASS);
-				bushes += dry.count(Blocks.OAK_LEAVES);
-				lavender += dry.count(ReduxBlocks.LAVENDER.get());
-				cypresses += dry.count(ReduxBlocks.CYPRESS.log) + wet.count(ReduxBlocks.CYPRESS.log);
-				cacti += dry.count(Blocks.CACTUS);
-				rocks += dry.count(Blocks.STONE) + dry.count(Blocks.ANDESITE);
-				terracotta += dry.count(Blocks.TERRACOTTA);
-				sandstone += dry.count(Blocks.SANDSTONE);
-				dryTrees += dry.tallLogs();
-				wetTrees += wet.tallLogs();
-				dry.verifyPlants();
-				wet.verifyPlants();
-				dry.verifyDryPatch();
-				wet.verifyDryPatch();
-			}
-			if (grass < 1000 || bushes < 1000 || lavender == 0 || cacti == 0 || rocks == 0 || terracotta == 0 || sandstone == 0
-					|| cypresses == 0
-					|| wetTrees < dryTrees + 100
-					|| (!shrublands && dryTrees != 0) || (shrublands && (dryTrees == 0 || rocks == 0))) {
-				throw new IllegalStateException("Grapevine vegetation coverage failed: shrublands=" + shrublands
-						+ " grass=" + grass + " bushes=" + bushes + " cacti=" + cacti + " rocks=" + rocks
-						+ " dry/wet logs=" + dryTrees + "/" + wetTrees);
-			}
-			MinecraftRedux.LOGGER.info("Validated 192 {} feature placements: {} grass plants, {} bush leaves, {} lavender, {} cactus blocks, {} rocks, dry/wet tree logs={}/{}",
-					shrublands ? "shrublands" : "fields", grass, bushes, lavender, cacti, rocks, dryTrees, wetTrees);
-			MinecraftRedux.LOGGER.info("Validated warm terrain accents: {} terracotta and {} sandstone blocks", terracotta, sandstone);
+		long grass = 0, bushes = 0, lavender = 0, cacti = 0, rocks = 0, terracotta = 0, sandstone = 0, dryTrees = 0, wetTrees = 0;
+		long cypresses = 0;
+		for (int index = 0; index < 96; index++) {
+			var dry = new Terrain(registries, false, index);
+			var wet = new Terrain(registries, true, index);
+			var feature = new GrapevineVegetationFeature();
+			feature.place(NoneFeatureConfiguration.INSTANCE, dry.level, null, RandomSource.create(index), dry.origin);
+			feature.place(NoneFeatureConfiguration.INSTANCE, wet.level, null, RandomSource.create(index), wet.origin);
+			grass += dry.count(ReduxBlocks.GOLDEN_GRASS);
+			bushes += dry.count(Blocks.OAK_LEAVES);
+			lavender += dry.count(ReduxBlocks.LAVENDER.get());
+			cypresses += dry.count(ReduxBlocks.CYPRESS.log) + wet.count(ReduxBlocks.CYPRESS.log);
+			cacti += dry.count(Blocks.CACTUS);
+			rocks += dry.count(Blocks.STONE);
+			terracotta += dry.count(Blocks.TERRACOTTA);
+			sandstone += dry.count(Blocks.SANDSTONE);
+			dryTrees += dry.tallLogs();
+			wetTrees += wet.tallLogs();
+			dry.verifyPlants();
+			wet.verifyPlants();
+			dry.verifyDryPatch();
+			wet.verifyDryPatch();
 		}
-		var dry = new Terrain(registries, false, false, 0);
+		if (grass < 1000 || bushes < 1000 || lavender == 0 || cacti == 0 || rocks == 0 || terracotta == 0 || sandstone == 0
+				|| cypresses == 0
+				|| wetTrees < dryTrees + 100
+				|| dryTrees != 0) {
+			throw new IllegalStateException("Grapevine vegetation coverage failed: grass=" + grass + " bushes=" + bushes + " cacti=" + cacti + " rocks=" + rocks
+					+ " dry/wet logs=" + dryTrees + "/" + wetTrees);
+		}
+		MinecraftRedux.LOGGER.info("Validated 192 Grapevine Fields feature placements: {} grass plants, {} bush leaves, {} lavender, {} cactus blocks, {} rocks, dry/wet tree logs={}/{}",
+				grass, bushes, lavender, cacti, rocks, dryTrees, wetTrees);
+		MinecraftRedux.LOGGER.info("Validated warm terrain accents: {} terracotta and {} sandstone blocks", terracotta, sandstone);
+		var dry = new Terrain(registries, false, 0);
 		dry.blocks.put(new BlockPos(8, 50, 8), Blocks.WATER.defaultBlockState());
 		if (GrapevineVegetationFeature.hasSurfaceWater(dry.level, new BlockPos(8, 64, 8))) {
 			throw new IllegalStateException("Underground water incorrectly attracts surface woodland");
@@ -88,27 +85,26 @@ final class ReduxGrapevineValidation {
 	private static void verifyClimate(RegistryAccess registries) {
 		var parameters = registries.registryOrThrow(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST)
 				.get(ResourceLocation.withDefaultNamespace("overworld")).parameters();
-		for (var key : List.of(ReduxBiomes.GRAPEVINE_FIELDS, ReduxBiomes.GRAPEVINE_SHRUBLANDS, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU)) {
+		for (var key : List.of(ReduxBiomes.GRAPEVINE_FIELDS, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU)) {
 			if (parameters.values().stream().noneMatch(pair -> pair.getSecond().is(key))) {
 				throw new IllegalStateException("Missing Overworld climate entries for " + key.location());
 			}
 		}
-		int fields = 0, shrublands = 0;
+		int fields = 0;
 		for (float erosion : new float[]{-0.9F, -0.6F, -0.3F, 0, 0.2F, 0.5F, 0.7F}) {
 			for (float weirdness : new float[]{-0.99F, -0.85F, -0.65F, -0.5F, -0.3F, -0.1F, 0, 0.1F, 0.3F, 0.5F, 0.65F, 0.85F, 0.99F}) {
 				var biome = parameters.findValue(Climate.target(0.3F, -0.2F, 0.4F, erosion, 0, weirdness));
 				if (biome.is(ReduxBiomes.GRAPEVINE_FIELDS)) fields++;
-				if (biome.is(ReduxBiomes.GRAPEVINE_SHRUBLANDS)) shrublands++;
 				var hot = parameters.findValue(Climate.target(0.48F, -0.2F, 0.4F, erosion, 0, weirdness));
-				if (hot.is(ReduxBiomes.GRAPEVINE_FIELDS) || hot.is(ReduxBiomes.GRAPEVINE_SHRUBLANDS)) {
+				if (hot.is(ReduxBiomes.GRAPEVINE_FIELDS)) {
 					throw new IllegalStateException("Mediterranean transition consumed hot savanna");
 				}
 			}
 		}
-		if (fields == 0 || shrublands == 0 || !parameters.findValue(Climate.target(0.3F, -0.2F, 0.4F, 0.2F, 0, 0)).is(Biomes.RIVER)) {
+		if (fields == 0 || !parameters.findValue(Climate.target(0.3F, -0.2F, 0.4F, 0.2F, 0, 0)).is(Biomes.RIVER)) {
 			throw new IllegalStateException("Mediterranean climate selection or river preservation failed");
 		}
-		MinecraftRedux.LOGGER.info("Validated Grapevine climate selection: {} fields and {} shrublands samples, hotter savannas and rivers preserved", fields, shrublands);
+		MinecraftRedux.LOGGER.info("Validated Grapevine climate selection: {} fields samples, hotter savannas and rivers preserved", fields);
 	}
 
 	private static final class Terrain {
@@ -120,11 +116,11 @@ final class ReduxGrapevineValidation {
 		boolean grapevineBiome = true;
 
 		@SuppressWarnings("unchecked")
-		Terrain(RegistryAccess registries, boolean shrublands, boolean creek, int index) {
+		Terrain(RegistryAccess registries, boolean creek, int index) {
 			this.creek = creek;
 			origin = new BlockPos((index % 12) * 16, 64, (index / 12) * 16);
 			Holder<Biome> biome = registries.registryOrThrow(Registries.BIOME)
-					.getHolderOrThrow(shrublands ? ReduxBiomes.GRAPEVINE_SHRUBLANDS : ReduxBiomes.GRAPEVINE_FIELDS);
+					.getHolderOrThrow(ReduxBiomes.GRAPEVINE_FIELDS);
 			level = (WorldGenLevel) Proxy.newProxyInstance(WorldGenLevel.class.getClassLoader(), new Class<?>[]{WorldGenLevel.class}, (proxy, method, args) -> {
 				return switch (method.getName()) {
 					case "getSeed" -> 8675309L;
@@ -176,16 +172,19 @@ final class ReduxGrapevineValidation {
 		void verifyDryPatch() {
 			long sand = count(Blocks.SAND);
 			if (sand == 0) return;
-			if (sand < 20 || count(Blocks.CACTUS) == 0 || count(Blocks.STONE) + count(Blocks.ANDESITE) == 0) {
+			if (sand < 20 || count(Blocks.CACTUS) == 0 || count(Blocks.STONE) == 0) {
 				throw new IllegalStateException("Dry patch lacks combined sand, rocks, or cacti at " + origin
 						+ " creek=" + creek + " sand=" + sand + " cacti=" + count(Blocks.CACTUS)
-						+ " rocks=" + (count(Blocks.STONE) + count(Blocks.ANDESITE)));
+						+ " rocks=" + count(Blocks.STONE));
 			}
 		}
 
 		void verifyPlants() {
 			for (var entry : blocks.entrySet()) {
 				BlockState state = entry.getValue();
+				if (com.haugen.redux.content.removal.ReduxWorldgenRemovalPolicy.INSTANCE.replaceGeneratedBlock(state) != state) {
+					throw new IllegalStateException("Grapevine feature generated a removed material at " + entry.getKey());
+				}
 				if ((state.is(ReduxBlocks.GOLDEN_GRASS) || state.is(ReduxBlocks.LAVENDER.get())) && !state.canSurvive(level, entry.getKey())) {
 					throw new IllegalStateException("Ground cover cannot survive at " + entry.getKey());
 				} else if (state.is(Blocks.CACTUS)) {
