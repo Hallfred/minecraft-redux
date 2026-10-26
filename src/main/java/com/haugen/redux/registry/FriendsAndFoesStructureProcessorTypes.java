@@ -20,6 +20,8 @@ public final class FriendsAndFoesStructureProcessorTypes {
     }
 
     public static void init() {
+        // Loading the platform provider contributes its entries to the shared registry.
         PlatformHooks.PROCESSOR_TYPES.init();
+        STRUCTURE_PROCESSOR.init();
     }
 }

@@ -5,6 +5,10 @@ import com.haugen.redux.entity.CopperGolemEntity;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationLoader;
 import com.haugen.redux.registry.FriendsAndFoesBlocks;
 import com.haugen.redux.registry.ReduxBlocks;
+import com.haugen.redux.worldgen.fabric.processor.IceologerCabinArmorStandProcessor;
+import com.haugen.redux.worldgen.fabric.processor.IllusionerShackItemFrameProcessor;
+import com.google.gson.JsonParser;
+import com.mojang.serialization.JsonOps;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
@@ -14,6 +18,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.RegistryOps;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -21,6 +26,7 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LightningRodBlock;
 import net.minecraft.world.level.block.WeatheringCopper;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.phys.AABB;
 
 import java.util.List;
@@ -103,6 +109,31 @@ public class MobsIntegrationGameTests implements FabricGameTest {
         for (String name : List.of("iceologer_cabin_armor_stand_processor", "illusioner_shack_item_frame_processor")) {
             helper.assertTrue(BuiltInRegistries.STRUCTURE_PROCESSOR.containsKey(FriendsAndFoes.makeID(name)),
                     "Relocated platform services must register the structure processor: " + name);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void platformStructureProcessorListsDecodeAndRoundTrip(GameTestHelper helper) throws java.io.IOException {
+        var ops = RegistryOps.create(JsonOps.INSTANCE, helper.getLevel().registryAccess());
+        var resources = helper.getLevel().getServer().getResourceManager();
+        var expected = java.util.Map.<String, Class<?>>of(
+                "iceologer_cabin", IceologerCabinArmorStandProcessor.class,
+                "illusioner_shack", IllusionerShackItemFrameProcessor.class);
+        for (var entry : expected.entrySet()) {
+            var resource = FriendsAndFoes.makeID("worldgen/processor_list/" + entry.getKey() + ".json");
+            try (var reader = resources.getResourceOrThrow(resource).openAsReader()) {
+                var json = JsonParser.parseReader(reader);
+                var decoded = StructureProcessorType.DIRECT_CODEC.parse(ops, json).getOrThrow();
+                var processor = decoded.list().stream().filter(entry.getValue()::isInstance).findFirst();
+                helper.assertTrue(processor.isPresent(), "Processor list lost its platform processor: " + resource);
+                var encoded = StructureProcessorType.SINGLE_CODEC.encodeStart(ops, processor.orElseThrow()).getOrThrow();
+                var type = encoded.getAsJsonObject().get("processor_type").getAsString();
+                String expectedType = entry.getKey().equals("iceologer_cabin")
+                        ? "iceologer_cabin_armor_stand_processor" : "illusioner_shack_item_frame_processor";
+                helper.assertTrue(type.equals(FriendsAndFoes.makeStringID(expectedType)),
+                        "Platform processor must round-trip with its registered ID: " + type);
+            }
         }
         helper.succeed();
     }

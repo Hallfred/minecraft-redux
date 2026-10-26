@@ -84,7 +84,6 @@ public final class FriendsAndFoes {
         FriendsAndFoesSensorTypes.SENSOR_TYPES.init();
         FriendsAndFoesSoundEvents.SOUND_EVENTS.init();
         FriendsAndFoesStatusEffects.STATUS_EFFECTS.init();
-        FriendsAndFoesStructureProcessorTypes.STRUCTURE_PROCESSOR.init();
         FriendsAndFoesStructureProcessorTypes.init();
         FriendsAndFoesStructureTypes.STRUCTURE_TYPES.init();
 
