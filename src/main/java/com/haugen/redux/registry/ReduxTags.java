@@ -16,7 +16,6 @@ public class ReduxTags {
         public static final TagKey<Block> VULTURES_SPAWNABLE_ON = tag("vultures_spawnable_on");
         public static final TagKey<Block> VULTURE_PERCH_BLOCKS = tag("vulture_perch_blocks");
         public static final TagKey<Block> ALLIGATOR_EGG_LAYABLE_ON = tag("alligator_egg_layable_on");
-        public static final TagKey<Block> TORTOISE_EGG_LAYABLE_ON = tag("tortoise_egg_layable_on");
 
         private static TagKey<Block> tag(@NotNull String name) {
             return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(MinecraftRedux.MOD_ID, name));
@@ -27,7 +26,6 @@ public class ReduxTags {
 
         public static final TagKey<Item> ALLIGATOR_FOOD_ITEMS = tag("alligator_food_items");
         public static final TagKey<Item> LIZARD_TEMPT_ITEMS = tag("lizard_tempt_items");
-        public static final TagKey<Item> TORTOISE_TEMPT_ITEMS = tag("tortoise_tempt_items");
         public static final TagKey<Item> SHEARS = tag("shears");
         public static final TagKey<Item> EGGS = tag("eggs");
 
@@ -55,14 +53,12 @@ public class ReduxTags {
         public static final TagKey<Biome> HAS_CATFISH = tag("has_catfish");
         public static final TagKey<Biome> HAS_LION = tag("has_lion");
         public static final TagKey<Biome> HAS_LIZARD = tag("has_lizard");
-        public static final TagKey<Biome> HAS_TORTOISE = tag("has_tortoise");
         public static final TagKey<Biome> HAS_VULTURE = tag("has_vulture");
 
         public static final TagKey<Biome> BLACKLIST_ALLIGATOR = tag("blacklist/blacklist_alligator");
         public static final TagKey<Biome> BLACKLIST_BASS = tag("blacklist/blacklist_bass");
         public static final TagKey<Biome> BLACKLIST_CATFISH = tag("blacklist/blacklist_catfish");
         public static final TagKey<Biome> BLACKLIST_LIZARD = tag("blacklist/blacklist_lizard");
-        public static final TagKey<Biome> BLACKLIST_TORTOISE = tag("blacklist/blacklist_tortoise");
         public static final TagKey<Biome> BLACKLIST_VULTURE = tag("blacklist/blacklist_vulture");
         public static final TagKey<Biome> BLACKLIST_FOREST_FOXES = tag("blacklist/blacklist_forest_foxes");
         public static final TagKey<Biome> BLACKLIST_FOREST_RABBITS = tag("blacklist/blacklist_forest_rabbits");

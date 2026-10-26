@@ -1,7 +1,6 @@
 package com.haugen.redux.entity;
 
 import com.haugen.redux.entity.base.ReduxGeoEntity;
-import com.haugen.redux.registry.ReduxEntities;
 import com.haugen.redux.registry.ReduxSoundEvents;
 import com.haugen.redux.registry.ReduxTags;
 import net.minecraft.core.Holder;
@@ -11,7 +10,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.DifficultyInstance;
@@ -45,11 +43,9 @@ public class Lizard extends TamableAnimal implements ReduxGeoEntity {
     protected static final RawAnimation SIT = RawAnimation.begin().thenLoop("animation.sf_nba.lizard.sit");
     protected static final RawAnimation SLEEP = RawAnimation.begin().thenLoop("animation.sf_nba.lizard.sleep");
     private static final EntityDataAccessor<Integer> VARIANT_ID = SynchedEntityData.defineId(Lizard.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Boolean> HAS_TAIL = SynchedEntityData.defineId(Lizard.class, EntityDataSerializers.BOOLEAN);
     private static final Ingredient TEMPT_INGREDIENT = Ingredient.of(ReduxTags.ItemTags.LIZARD_TEMPT_ITEMS);
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private LizardAvoidEntityGoal<Player> avoidPlayersGoal;
-    private int tailRegrowCooldown = 0;
 
     public Lizard(EntityType<? extends TamableAnimal> entityType, Level level) {
         super(entityType, level);
@@ -100,10 +96,7 @@ public class Lizard extends TamableAnimal implements ReduxGeoEntity {
                     stack.shrink(1);
                 }
                 this.heal(5);
-                if (!this.hasTail() && this.getHealth() >= this.getMaxHealth()) {
-                    this.setHasTail(true);
-                    this.playSound(SoundEvents.SLIME_SQUISH, 1.0f, 1.0f);
-                }
+
                 return InteractionResult.SUCCESS;
             }
             InteractionResult interactionResult = super.mobInteract(player, hand);
@@ -145,69 +138,22 @@ public class Lizard extends TamableAnimal implements ReduxGeoEntity {
         this.entityData.set(VARIANT_ID, variant);
     }
 
-    public boolean hasTail() {
-        return this.entityData.get(HAS_TAIL);
-    }
-
-    public void setHasTail(boolean hasTail) {
-        this.entityData.set(HAS_TAIL, hasTail);
-    }
-
     @Override
     protected void defineSynchedData(SynchedEntityData.@NotNull Builder builder) {
         super.defineSynchedData(builder);
         builder.define(VARIANT_ID, 0);
-        builder.define(HAS_TAIL, true);
     }
 
     @Override
     public void addAdditionalSaveData(@NotNull CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         compound.putInt("Variant", this.getVariant());
-        compound.putBoolean("HasTail", this.hasTail());
-        compound.putInt("TailRegrowCooldown", this.tailRegrowCooldown);
     }
 
     @Override
     public void readAdditionalSaveData(@NotNull CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         this.setVariant(compound.getInt("Variant"));
-        this.setHasTail(!compound.contains("HasTail") || compound.getBoolean("HasTail"));
-        this.tailRegrowCooldown = Math.max(0, compound.getInt("TailRegrowCooldown"));
-    }
-
-    @Override
-    public boolean hurt(@NotNull DamageSource source, float amount) {
-        boolean damaged = super.hurt(source, amount);
-        if (damaged && !this.level().isClientSide && this.isAlive()
-                && this.hasTail() && this.getHealth() <= this.getMaxHealth() / 2) {
-            this.setHasTail(false);
-            this.playSound(SoundEvents.SLIME_SQUISH, 1.0f, 1.0f);
-            LizardTail lizardTail = ReduxEntities.LIZARD_TAIL.create(this.level());
-            if (lizardTail != null) {
-                lizardTail.setVariant(this.getVariant());
-                lizardTail.setPos(this.getX(), this.getY(), this.getZ());
-                this.level().addFreshEntity(lizardTail);
-            }
-            for (Mob mob : this.level().getEntitiesOfClass(Mob.class, this.getBoundingBox().inflate(8.0), entity -> entity.getTarget() == this)) {
-                mob.setTarget(lizardTail);
-            }
-            this.tailRegrowCooldown = 12000;
-        }
-        return damaged;
-    }
-
-    @Override
-    public void aiStep() {
-        super.aiStep();
-        if (!this.hasTail() && !this.level().isClientSide()) {
-            if (this.tailRegrowCooldown > 0) {
-                --this.tailRegrowCooldown;
-            } else {
-                this.playSound(SoundEvents.SLIME_SQUISH, 1.0f, 1.0f);
-                this.setHasTail(true);
-            }
-        }
     }
 
     @Override

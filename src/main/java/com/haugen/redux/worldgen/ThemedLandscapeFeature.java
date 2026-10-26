@@ -323,10 +323,8 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
                     set(level, pos.below(), ThemedBlocks.LUMINOUS_MOSS);
                     com.haugen.redux.content.biome.NocturnalPlants.startWorldgenTicks(level, pos.below());
                 }
-                if (noise.field(pos.getX(), pos.getZ(), 24, 35) > 0 && random.nextInt(18) == 0 && level.isEmptyBlock(pos.above()) && ThemedBlocks.MEGA_FERN.defaultBlockState().canSurvive(level, pos)) {
-                    DoublePlantBlock.placeAt(level, ThemedBlocks.MEGA_FERN.defaultBlockState(), pos, 2);
-                    com.haugen.redux.content.biome.NocturnalPlants.startWorldgenTicks(level, pos);
-                    com.haugen.redux.content.biome.NocturnalPlants.startWorldgenTicks(level, pos.above());
+                if (noise.field(pos.getX(), pos.getZ(), 24, 35) > 0 && random.nextInt(18) == 0 && level.isEmptyBlock(pos.above()) && Blocks.LARGE_FERN.defaultBlockState().canSurvive(level, pos)) {
+                    DoublePlantBlock.placeAt(level, Blocks.LARGE_FERN.defaultBlockState(), pos, 2);
                 } else if (random.nextInt(90) == 0) plant(level, pos, Blocks.BROWN_MUSHROOM);
             }
             case "marsh" -> { if (random.nextInt(14) == 0) plant(level, pos, random.nextInt(4) == 0 ? Blocks.FERN : Blocks.SHORT_GRASS); }

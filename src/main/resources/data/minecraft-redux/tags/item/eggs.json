@@ -3,7 +3,6 @@
   "values": [
     "minecraft:egg",
     "minecraft:turtle_egg",
-    "minecraft-redux:alligator_egg",
-    "minecraft-redux:tortoise_egg"
+    "minecraft-redux:alligator_egg"
   ]
 }

@@ -38,8 +38,6 @@ public final class ThemedBlocks {
     public static final Block ANCIENT_LOG = add("ancient_log", new RotatedPillarBlock(copy(Blocks.DARK_OAK_LOG).strength(-1.0F, 3600000.0F)));
     public static final Block LUMINOUS_MOSS = add("luminous_moss", new NocturnalPlants.Moss(copy(Blocks.MOSS_BLOCK).randomTicks()
             .lightLevel(state -> state.getValue(NocturnalPlants.LIT) ? 4 : 0)));
-    public static final Block MEGA_FERN = add("mega_fern", new NocturnalPlants.Fern(copy(Blocks.LARGE_FERN).randomTicks()
-            .lightLevel(state -> state.getValue(NocturnalPlants.LIT) ? 4 : 0)));
     public static final Block ASH = add("ash", new Ash(false));
     public static final Block HOT_ASH = add("hot_ash", new Ash(true));
     public static final Block CHARRED_WOOD = add("charred_wood", new RotatedPillarBlock(copy(Blocks.SPRUCE_LOG).strength(50.0F, 1200.0F).requiresCorrectToolForDrops()) {});

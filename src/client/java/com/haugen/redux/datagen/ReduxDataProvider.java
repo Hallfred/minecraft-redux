@@ -32,8 +32,7 @@ final class ReduxDataProvider implements DataProvider {
         Map<Path, byte[]> files = new TreeMap<>();
         CachedOutput collect = (path, bytes, hash) -> {
             synchronized (files) {
-                byte[] previous = files.get(path);
-                files.put(path, previous == null ? bytes : merge(path, previous, bytes));
+                files.compute(path, (k, previous) -> previous == null ? bytes : merge(path, previous, bytes));
             }
         };
         CompletableFuture<?> future = CompletableFuture.completedFuture(null);

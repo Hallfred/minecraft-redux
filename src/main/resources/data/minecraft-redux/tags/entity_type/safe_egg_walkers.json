@@ -6,7 +6,6 @@
     "minecraft:chicken",
     "minecraft:parrot",
     "minecraft:turtle",
-    "minecraft-redux:alligator",
-    "minecraft-redux:tortoise"
+    "minecraft-redux:alligator"
   ]
 }

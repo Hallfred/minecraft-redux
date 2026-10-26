@@ -9,7 +9,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 
 @Environment(EnvType.CLIENT)
@@ -31,10 +30,6 @@ public class NautilusInventoryScreen extends AbstractContainerScreen<NautilusInv
         guiGraphics.blit(HORSE_INVENTORY_LOCATION, xOffset, yOffset, 0, 0, this.imageWidth, this.imageHeight);
         if (this.nautilus.isSaddleable()) {
             guiGraphics.blit(HORSE_INVENTORY_LOCATION, xOffset + 7, yOffset + 35 - 18, 18, this.imageHeight + 54, 18, 18);
-        }
-
-        if (this.nautilus.canUseSlot(EquipmentSlot.BODY)) {
-            guiGraphics.blit(HORSE_INVENTORY_LOCATION, xOffset + 7, yOffset + 35, 0, this.imageHeight + 54, 18, 18);
         }
 
         InventoryScreen.renderEntityInInventoryFollowsMouse(guiGraphics, xOffset + 26, yOffset + 18, xOffset + 78, yOffset + 70, 17, 0.25F, this.xMouse, this.yMouse, this.nautilus);

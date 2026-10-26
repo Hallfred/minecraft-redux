@@ -10,7 +10,6 @@ import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.model.data.EntityModelData;
 
-
 public class LizardModel extends GeoModel<Lizard> {
     public static final ResourceLocation[] TEXTURE_LOCATIONS = new ResourceLocation[]{
             ResourceLocation.fromNamespaceAndPath(MinecraftRedux.MOD_ID, "textures/entity/lizard/green.png"),
@@ -49,6 +48,5 @@ public class LizardModel extends GeoModel<Lizard> {
             head.resetStateChanges();
         });
 
-        this.getBone("tail").ifPresent(tail -> tail.setHidden(!entity.hasTail()));
     }
 }

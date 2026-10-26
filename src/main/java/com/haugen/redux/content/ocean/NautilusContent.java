@@ -3,7 +3,6 @@ package com.haugen.redux.content.ocean;
 import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.entity.nautilus.AbstractNautilus;
 import com.haugen.redux.entity.nautilus.NautilusAi;
-import com.haugen.redux.item.NautilusArmorItem;
 import com.haugen.redux.registry.ReduxEntities;
 import com.haugen.redux.screen.NautilusInventoryMenu;
 import com.mojang.serialization.Codec;
@@ -61,10 +60,6 @@ public final class NautilusContent {
             }, ByteBufCodecs.VAR_INT));
     public static final Item SPAWN_EGG = Registry.register(BuiltInRegistries.ITEM, MinecraftRedux.id("nautilus_spawn_egg"),
             new SpawnEggItem(ReduxEntities.NAUTILUS, 0xD6BBA0, 0xA35336, new Item.Properties()));
-    public static final Item IRON_ARMOR = armor("iron", ArmorMaterials.IRON);
-    public static final Item GOLDEN_ARMOR = armor("golden", ArmorMaterials.GOLD);
-    public static final Item DIAMOND_ARMOR = armor("diamond", ArmorMaterials.DIAMOND);
-    public static final Item NETHERITE_ARMOR = armor("netherite", ArmorMaterials.NETHERITE);
 
     public static final Supplier<SoundEvent> NAUTILUS_AMBIENT = sound("entity.nautilus.ambient");
     public static final Supplier<SoundEvent> NAUTILUS_AMBIENT_ON_LAND = sound("entity.nautilus.ambient_land");
@@ -89,8 +84,6 @@ public final class NautilusContent {
     public static final Supplier<SoundEvent> BABY_NAUTILUS_SWIM = sound("entity.baby_nautilus.swim");
     public static final Supplier<SoundEvent> NAUTILUS_SADDLE_UNDERWATER_EQUIP = sound("item.nautilus_saddle_underwater_equip");
     public static final Supplier<SoundEvent> NAUTILUS_SADDLE_EQUIP = sound("item.nautilus_saddle_equip");
-    public static final Supplier<SoundEvent> ARMOR_EQUIP_NAUTILUS = sound("item.armor.equip_nautilus");
-    public static final Supplier<SoundEvent> ARMOR_UNEQUIP_NAUTILUS = sound("item.armor.unequip_nautilus");
 
     public static final Supplier<SoundEvent> ZOMBIE_NAUTILUS_AMBIENT = sound("entity.zombie_nautilus.ambient");
     public static final Supplier<SoundEvent> ZOMBIE_NAUTILUS_AMBIENT_ON_LAND = sound("entity.zombie_nautilus.ambient_land");
@@ -124,29 +117,17 @@ public final class NautilusContent {
         return () -> value;
     }
 
-    private static Item armor(String name, Holder<ArmorMaterial> material) {
-        Item.Properties properties = new Item.Properties().stacksTo(1);
-        if (name.equals("netherite")) properties.fireResistant();
-        return Registry.register(BuiltInRegistries.ITEM, MinecraftRedux.id(name + "_nautilus_armor"), new NautilusArmorItem(material, properties));
-    }
-
     private static Supplier<SoundEvent> sound(String name) {
         SoundEvent sound = Registry.register(BuiltInRegistries.SOUND_EVENT, MinecraftRedux.id(name), SoundEvent.createVariableRangeEvent(MinecraftRedux.id(name)));
         return () -> sound;
     }
 
     public static void register() {
-        NautilusLoot.register();
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register(entries -> {
             entries.accept(SPAWN_EGG);
             entries.accept(ZOMBIE_SPAWN_EGG);
         });
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(entries -> {
-            entries.accept(IRON_ARMOR);
-            entries.accept(GOLDEN_ARMOR);
-            entries.accept(DIAMOND_ARMOR);
-            entries.accept(NETHERITE_ARMOR);
-        });
+
         BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.OCEAN, Biomes.DEEP_OCEAN, Biomes.LUKEWARM_OCEAN,
                 Biomes.DEEP_LUKEWARM_OCEAN, Biomes.WARM_OCEAN), MobCategory.WATER_CREATURE, ReduxEntities.NAUTILUS, 5, 1, 3);
         BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.COLD_OCEAN, Biomes.DEEP_COLD_OCEAN,

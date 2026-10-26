@@ -2,7 +2,6 @@
 package com.haugen.redux.entity.nautilus;
 
 import com.haugen.redux.content.ocean.NautilusContent;
-import com.haugen.redux.item.NautilusArmorItem;
 import com.haugen.redux.screen.NautilusInventoryMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -48,7 +47,6 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.ticks.ContainerSingleItem;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -57,26 +55,7 @@ import java.util.UUID;
 public abstract class AbstractNautilus extends TamableAnimal implements ContainerListener, HasCustomInventoryScreen, OwnableEntity, PlayerRideableJumping, Saddleable {
     private static final EntityDataAccessor<Boolean> SADDLED = SynchedEntityData.defineId(AbstractNautilus.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> DASH = SynchedEntityData.defineId(AbstractNautilus.class, EntityDataSerializers.BOOLEAN);
-    private final Container bodyArmorAccess = new ContainerSingleItem() {
-        @Override
-        public @NotNull ItemStack getTheItem() {
-            return AbstractNautilus.this.getBodyArmorItem();
-        }
 
-        @Override
-        public void setTheItem(ItemStack item) {
-            AbstractNautilus.this.setBodyArmorItem(item);
-        }
-
-        @Override
-        public void setChanged() {
-        }
-
-        @Override
-        public boolean stillValid(Player player) {
-            return player.getVehicle() == AbstractNautilus.this || player.canInteractWithEntity(AbstractNautilus.this, 4.0);
-        }
-    };
     protected float playerJumpPendingScale;
     protected SimpleContainer inventory;
 
@@ -119,9 +98,6 @@ public abstract class AbstractNautilus extends TamableAnimal implements Containe
             compound.put("SaddleItem", this.inventory.getItem(0).save(this.registryAccess()));
         }
 
-        if (!this.getBodyArmorItem().isEmpty()) {
-            compound.put("ArmorItem", this.getBodyArmorItem().save(this.registryAccess()));
-        }
     }
 
     @Override
@@ -143,13 +119,6 @@ public abstract class AbstractNautilus extends TamableAnimal implements Containe
             ItemStack itemStack = ItemStack.parse(this.registryAccess(), compound.getCompound("SaddleItem")).orElse(ItemStack.EMPTY);
             if (itemStack.is(Items.SADDLE)) {
                 this.inventory.setItem(0, itemStack);
-            }
-        }
-
-        if (compound.contains("ArmorItem", 10)) {
-            ItemStack itemstack = ItemStack.parse(this.registryAccess(), compound.getCompound("ArmorItem")).orElse(ItemStack.EMPTY);
-            if (!itemstack.isEmpty() && this.isBodyArmorItem(itemstack)) {
-                this.setBodyArmorItem(itemstack);
             }
         }
 
@@ -451,19 +420,6 @@ public abstract class AbstractNautilus extends TamableAnimal implements Containe
                     return interactionResult;
                 }
 
-                if (this.isTame() && this.isOwnedBy(player) && this.canUseSlot(EquipmentSlot.BODY) && this.isBodyArmorItem(stack) && !this.isWearingBodyArmor()) {
-                    this.equipBodyArmor(player, stack);
-                    return InteractionResult.sidedSuccess(this.level().isClientSide);
-                }
-            }
-
-            if (stack.is(Items.SHEARS) && !player.isSecondaryUseActive() && this.isOwnedBy(player) && !this.isVehicle() && this.isWearingBodyArmor()) {
-                stack.hurtAndBreak(1, player, getSlotForHand(hand));
-                this.playSound(NautilusContent.ARMOR_UNEQUIP_NAUTILUS.get());
-                ItemStack armor = this.getBodyArmorItem();
-                this.setBodyArmorItem(ItemStack.EMPTY);
-                this.spawnAtLocation(armor, this.getBbHeight() + 0.5F);
-                return InteractionResult.sidedSuccess(this.level().isClientSide);
             }
 
             if (this.isTame() && !player.isSecondaryUseActive() && !this.isFood(stack)) {
@@ -622,19 +578,6 @@ public abstract class AbstractNautilus extends TamableAnimal implements Containe
         this.inventory.setItem(0, stack.copyWithCount(1));
     }
 
-    public void equipBodyArmor(Player player, ItemStack armor) {
-        if (this.isBodyArmorItem(armor)) {
-            this.setBodyArmorItem(armor.copyWithCount(1));
-            armor.consume(1, player);
-        }
-    }
-
-    @Override
-    public void setBodyArmorItem(ItemStack armor) {
-        super.setBodyArmorItem(armor);
-        this.setDropChance(EquipmentSlot.BODY, 2.0F);
-    }
-
     @Override
     public boolean isSaddled() {
         return this.entityData.get(SADDLED);
@@ -655,10 +598,7 @@ public abstract class AbstractNautilus extends TamableAnimal implements Containe
             if (!wasSaddled && this.isSaddled()) {
                 this.playSound(this.getSaddleSoundEvent(), 0.5F, 1.0F);
             }
-            ItemStack armor = this.getBodyArmorItem();
-            if (this.isBodyArmorItem(armor) && !armor.isEmpty()) {
-                this.playSound(NautilusContent.ARMOR_EQUIP_NAUTILUS.get(), 0.5F, 1.0F);
-            }
+
         }
     }
 
@@ -676,13 +616,8 @@ public abstract class AbstractNautilus extends TamableAnimal implements Containe
     }
 
     @Override
-    public boolean canUseSlot(EquipmentSlot slot) {
-        return true;
-    }
-
-    @Override
     public boolean isBodyArmorItem(ItemStack stack) {
-        return stack.getItem() instanceof NautilusArmorItem;
+        return false;
     }
 
     @Override
@@ -690,7 +625,13 @@ public abstract class AbstractNautilus extends TamableAnimal implements Containe
         return true;
     }
 
-    public final Container getBodyArmorAccess() {
-        return this.bodyArmorAccess;
+    @Override
+    public boolean canUseSlot(EquipmentSlot slot) {
+        return slot != EquipmentSlot.BODY && super.canUseSlot(slot);
+    }
+
+    @Override
+    public void setItemSlot(EquipmentSlot slot, ItemStack stack) {
+        if (slot != EquipmentSlot.BODY) super.setItemSlot(slot, stack);
     }
 }

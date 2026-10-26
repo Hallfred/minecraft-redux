@@ -30,8 +30,6 @@ import java.util.Optional;
 public final class ReduxBlocks {
     public static final Block ALLIGATOR_EGG = BlockRegistration.withItem("alligator_egg",
             new com.haugen.redux.block.AlligatorEggBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TURTLE_EGG)));
-    public static final Block TORTOISE_EGG = BlockRegistration.withItem("tortoise_egg",
-            new com.haugen.redux.block.TortoiseEggBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TURTLE_EGG)));
     public static final TagKey<Block> COCOA_LOGS = TagKey.create(Registries.BLOCK, MinecraftRedux.id("cocoa_logs"));
     // Stable handles retained for existing worldgen, behaviors, and feature code.
     public static final Block PALM_PLANKS = WoodContent.PALM.planks();

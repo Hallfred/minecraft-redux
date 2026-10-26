@@ -19,7 +19,6 @@ import net.minecraft.data.models.model.ModelLocationUtils;
 import net.minecraft.data.models.model.ModelTemplates;
 import net.minecraft.data.models.model.TextureMapping;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CocoaBlock;
 import net.minecraft.world.level.block.CropBlock;
 
@@ -34,11 +33,6 @@ public class ReduxModelProvider extends FabricModelProvider {
 
     private static Variant variant(String name) {
         return Variant.variant().with(VariantProperties.MODEL, model(name));
-    }
-
-    private static void simple(BlockModelGenerators gen, Block block, String name) {
-        gen.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(block, model(name)));
-        gen.delegateItemModel(block, model(name));
     }
 
     private static void cactus(BlockModelGenerators gen) {

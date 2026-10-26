@@ -42,13 +42,13 @@ public class NautilusGameTests implements FabricGameTest {
     }
 
     @GameTest(template = EMPTY_STRUCTURE)
-    public void savesOwnerSaddleAndArmor(GameTestHelper helper) {
+    public void savesOwnerAndSaddleAndRejectsBodyEquipment(GameTestHelper helper) {
         Nautilus mob = spawn(helper);
         UUID owner = UUID.randomUUID();
         mob.setOwnerUUID(owner);
         mob.setTame(true, true);
         mob.equipSaddle(new ItemStack(Items.SADDLE), null);
-        mob.setItemSlot(EquipmentSlot.BODY, new ItemStack(NautilusContent.DIAMOND_ARMOR));
+        mob.setItemSlot(EquipmentSlot.BODY, new ItemStack(Items.DIAMOND_HORSE_ARMOR));
         CompoundTag saved = new CompoundTag();
         mob.saveWithoutId(saved);
         Nautilus restored = ReduxEntities.NAUTILUS.create(helper.getLevel());
@@ -56,7 +56,7 @@ public class NautilusGameTests implements FabricGameTest {
         restored.load(saved);
         helper.assertTrue(restored.isTame() && owner.equals(restored.getOwnerUUID()), "Owner and taming must survive loading");
         helper.assertTrue(restored.isSaddled(), "Saddle must survive loading");
-        helper.assertTrue(restored.getBodyArmorItem().is(NautilusContent.DIAMOND_ARMOR), "Armor must survive loading");
+        helper.assertTrue(restored.getBodyArmorItem().isEmpty() && !restored.canUseSlot(EquipmentSlot.BODY), "Nautiluses must reject body equipment");
         helper.succeed();
     }
 
@@ -66,16 +66,14 @@ public class NautilusGameTests implements FabricGameTest {
         Player player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
         mob.tame(player);
         player.getInventory().setItem(9, new ItemStack(Items.SADDLE));
-        player.getInventory().setItem(10, new ItemStack(NautilusContent.IRON_ARMOR));
-        // Slot 2 is the first player slot, immediately after saddle and body armor.
+        // Slot 1 is the first player slot, immediately after the saddle.
         NautilusInventoryMenu menu = mob.createInventoryMenu(1, player.getInventory());
-        menu.quickMoveStack(player, 2);
+        menu.quickMoveStack(player, 1);
         helper.assertTrue(menu.getSlot(0).getItem().is(Items.SADDLE), "Shift-click must equip the saddle");
         helper.assertTrue(mob.isSaddled(), "Inventory saddle changes must synchronize to the mob");
-        menu.quickMoveStack(player, 3);
-        helper.assertTrue(mob.getBodyArmorItem().is(NautilusContent.IRON_ARMOR), "Shift-click must equip armor");
-        menu.quickMoveStack(player, 1);
-        helper.assertTrue(mob.getBodyArmorItem().isEmpty(), "Shift-click must remove armor");
+        helper.assertTrue(menu.slots.size() == 37, "Only one equipment slot should remain");
+        menu.quickMoveStack(player, 0);
+        helper.assertTrue(!mob.isSaddled(), "Shift-click must remove the saddle");
         Nautilus baby = (Nautilus) mob.getBreedOffspring(helper.getLevel(), mob);
         helper.assertTrue(baby != null && baby.isTame() && player.getUUID().equals(baby.getOwnerUUID()), "Offspring must inherit taming and owner");
         assert baby != null;

@@ -54,8 +54,6 @@ public final class ReduxEntities {
     public static final EntityType<Bass> BASS = register("bass", EntityType.Builder.of(Bass::new, MobCategory.WATER_AMBIENT).sized(0.7F, 0.4F).clientTrackingRange(4));
     public static final EntityType<Catfish> CATFISH = register("catfish", EntityType.Builder.of(Catfish::new, MobCategory.WATER_AMBIENT).sized(0.7F, 0.4F).clientTrackingRange(4));
     public static final EntityType<Lizard> LIZARD = register("lizard", EntityType.Builder.of(Lizard::new, MobCategory.CREATURE).sized(0.8F, 0.5F).clientTrackingRange(10));
-    public static final EntityType<LizardTail> LIZARD_TAIL = register("lizard_tail", EntityType.Builder.of(LizardTail::new, MobCategory.CREATURE).sized(0.7F, 0.5F).clientTrackingRange(10));
-    public static final EntityType<Tortoise> TORTOISE = register("tortoise", EntityType.Builder.of(Tortoise::new, MobCategory.CREATURE).sized(1.2F, 0.875F).clientTrackingRange(10));
     public static final EntityType<Vulture> VULTURE = register("vulture", EntityType.Builder.of(Vulture::new, MobCategory.CREATURE).sized(0.9F, 0.5F).clientTrackingRange(10));
 
     private ReduxEntities() {
@@ -76,8 +74,6 @@ public final class ReduxEntities {
         FabricDefaultAttributeRegistry.register(BASS, Bass.createAttributes());
         FabricDefaultAttributeRegistry.register(CATFISH, Catfish.createAttributes());
         FabricDefaultAttributeRegistry.register(LIZARD, Lizard.createAttributes());
-        FabricDefaultAttributeRegistry.register(LIZARD_TAIL, LizardTail.createAttributes());
-        FabricDefaultAttributeRegistry.register(TORTOISE, Tortoise.createAttributes());
         FabricDefaultAttributeRegistry.register(VULTURE, Vulture.createAttributes());
     }
 }

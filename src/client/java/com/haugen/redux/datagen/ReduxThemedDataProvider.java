@@ -44,13 +44,12 @@ final class ReduxThemedDataProvider implements DataProvider {
         tag("item", "minecraft", "saplings", "silver_fir_sapling");
         tag("block", "minecraft", "dirt", "luminous_moss", "peat_mud", "mossy_peat", "marble_grass");
         tag("block", "minecraft", "bamboo_plantable_on", "peat_mud", "mossy_peat");
-        tag("block", "minecraft", "replaceable_by_trees", "mega_fern", "ash", "hot_ash");
+        tag("block", "minecraft", "replaceable_by_trees", "ash", "hot_ash");
         tag("block", "minecraft", "flower_pots", "potted_golden_grass");
         tag("worldgen/biome", "minecraft-redux", "has_alligator", "marsh", "bamboo_wetlands", "tropical_basin");
         tag("worldgen/biome", "minecraft-redux", "has_bass", "marsh", "bamboo_wetlands", "tropical_basin", "cypress_fields");
         tag("worldgen/biome", "minecraft-redux", "has_catfish", "marsh", "bamboo_wetlands", "tropical_basin");
         tag("worldgen/biome", "minecraft-redux", "has_lizard", "golden_wilds", "scorched_dunes", "cypress_fields", "grapevine_fields", "petrified_badlands");
-        tag("worldgen/biome", "minecraft-redux", "has_tortoise", "grapevine_fields", "golden_wilds", "cypress_fields");
         tag("worldgen/biome", "minecraft-redux", "has_vulture", "scorched_dunes", "petrified_badlands", "golden_wilds", "marble_cliffs", "charred_forest");
         tag("worldgen/biome", "minecraft-redux", "spawns_warm_goats", "grapevine_fields", "marble_cliffs");
         JsonObject lang = new JsonObject();

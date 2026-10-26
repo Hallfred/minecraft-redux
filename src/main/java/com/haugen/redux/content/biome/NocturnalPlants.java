@@ -6,7 +6,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -42,19 +41,4 @@ public final class NocturnalPlants {
         @Override protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) { update(state, level, pos); }
     }
 
-    public static class Fern extends DoublePlantBlock {
-        public Fern(Properties properties) {
-            super(properties);
-            registerDefaultState(defaultBlockState().setValue(LIT, false));
-        }
-        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-            super.createBlockStateDefinition(builder);
-            builder.add(LIT);
-        }
-        @Override protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moving) {
-            if (!level.isClientSide) level.scheduleTick(pos, this, 1);
-        }
-        @Override protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) { update(state, level, pos); }
-        @Override protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) { update(state, level, pos); }
-    }
 }

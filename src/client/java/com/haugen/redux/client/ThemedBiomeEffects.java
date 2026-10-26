@@ -51,7 +51,7 @@ public final class ThemedBiomeEffects {
     }
     public static void register() {
         EntityRendererRegistry.register(BiomeEnvironment.TUMBLEWEED, ItemEntityRenderer::new);
-        BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), ThemedBlocks.MEGA_FERN, ThemedBlocks.BLUE_GROTTO_FLOWER, ThemedBlocks.SILVER_FIR_SAPLING);
+        BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), ThemedBlocks.BLUE_GROTTO_FLOWER, ThemedBlocks.SILVER_FIR_SAPLING);
         BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutoutMipped(), ThemedBlocks.SILVER_FIR_LEAVES, ThemedBlocks.ANCIENT_LEAVES, ThemedBlocks.MARBLE_GRASS);
         BlockRenderLayerMap.INSTANCE.putBlock(ThemedBlocks.FULGURITE, RenderType.translucent());
         net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry.BLOCK.register((state, level, pos, tint) ->

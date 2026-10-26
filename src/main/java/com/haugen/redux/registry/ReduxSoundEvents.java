@@ -15,15 +15,6 @@ public class ReduxSoundEvents {
 
     public static final ResourcefulRegistry<SoundEvent> SOUND_EVENTS = ResourcefulRegistries.create(BuiltInRegistries.SOUND_EVENT, MinecraftRedux.MOD_ID);
 
-    public static final RegistryEntry<SoundEvent> TORTOISE_AMBIENT = registerSoundEvent("entity.tortoise.ambient");
-    public static final RegistryEntry<SoundEvent> TORTOISE_HIDE = registerSoundEvent("entity.tortoise.hide");
-    public static final RegistryEntry<SoundEvent> TORTOISE_THUD = registerSoundEvent("entity.tortoise.thud");
-    public static final RegistryEntry<SoundEvent> TORTOISE_HURT = registerSoundEvent("entity.tortoise.hurt");
-    public static final RegistryEntry<SoundEvent> TORTOISE_DEATH = registerSoundEvent("entity.tortoise.death");
-    public static final RegistryEntry<SoundEvent> TORTOISE_AMBIENT_BABY = registerSoundEvent("entity.tortoise.ambient_baby");
-    public static final RegistryEntry<SoundEvent> TORTOISE_HURT_BABY = registerSoundEvent("entity.tortoise.hurt_baby");
-    public static final RegistryEntry<SoundEvent> TORTOISE_DEATH_BABY = registerSoundEvent("entity.tortoise.death_baby");
-
     public static final RegistryEntry<SoundEvent> VULTURE_AMBIENT = registerSoundEvent("entity.vulture.ambient");
     public static final RegistryEntry<SoundEvent> VULTURE_HURT = registerSoundEvent("entity.vulture.hurt");
     public static final RegistryEntry<SoundEvent> VULTURE_DEATH = registerSoundEvent("entity.vulture.death");
@@ -31,10 +22,6 @@ public class ReduxSoundEvents {
     public static final RegistryEntry<SoundEvent> GATOR_EGG_BREAK = registerSoundEvent("entity.alligator.egg_break");
     public static final RegistryEntry<SoundEvent> GATOR_EGG_CRACK = registerSoundEvent("entity.alligator.egg_crack");
     public static final RegistryEntry<SoundEvent> GATOR_EGG_HATCH = registerSoundEvent("entity.alligator.egg_hatch");
-
-    public static final RegistryEntry<SoundEvent> TORTOISE_EGG_BREAK = registerSoundEvent("entity.tortoise.egg_break");
-    public static final RegistryEntry<SoundEvent> TORTOISE_EGG_CRACK = registerSoundEvent("entity.tortoise.egg_crack");
-    public static final RegistryEntry<SoundEvent> TORTOISE_EGG_HATCH = registerSoundEvent("entity.tortoise.egg_hatch");
 
     public static final RegistryEntry<SoundEvent> GATOR_AMBIENT = registerSoundEvent("entity.alligator.ambient");
     public static final RegistryEntry<SoundEvent> GATOR_AMBIENT_BABY = registerSoundEvent("entity.alligator.ambient_baby");

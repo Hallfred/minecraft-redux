@@ -16,7 +16,7 @@ illagers. Baby alligators and peaceful mobs do not trigger this fear.
 | Iron golems and wildlife | Golems defend villagers and players against attacking alligators, maulers, and vultures, leaving resting wildlife alone. |
 
 Other existing behaviors remain in place, including bee/moobloom interactions,
-wolf and fox hunting, illager hostility, tortoise hiding, and peaceful golem behavior.
+wolf and fox hunting, illager hostility, and peaceful golem behavior.
 Predator prey lists live in `data/minecraft-redux/tags/entity_type`.
 
 Validate the interactions with `./gradlew runGameTest` and build with `./gradlew build`.

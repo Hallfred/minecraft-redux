@@ -35,7 +35,6 @@ public final class WildlifeContent {
                 egg("bass", ReduxEntities.BASS, 0x667344, 0xB4C395),
                 egg("catfish", ReduxEntities.CATFISH, 0x4D5548, 0xADA78A),
                 egg("lizard", ReduxEntities.LIZARD, 0x688245, 0xC5B276),
-                egg("tortoise", ReduxEntities.TORTOISE, 0x705B39, 0xB1A272),
                 egg("vulture", ReduxEntities.VULTURE, 0x473D36, 0xCDA7A0));
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register(entries -> eggs.forEach(entries::accept));
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries -> {
@@ -50,7 +49,6 @@ public final class WildlifeContent {
         });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(entries -> {
             entries.accept(ReduxBlocks.ALLIGATOR_EGG);
-            entries.accept(ReduxBlocks.TORTOISE_EGG);
         });
 
         SpawnPlacements.register(ReduxEntities.BASS, SpawnPlacementTypes.IN_WATER,
@@ -59,15 +57,12 @@ public final class WildlifeContent {
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WildlifeContent::checkFishSpawnRules);
         SpawnPlacements.register(ReduxEntities.LIZARD, SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WildlifeContent::checkReptileSpawnRules);
-        SpawnPlacements.register(ReduxEntities.TORTOISE, SpawnPlacementTypes.ON_GROUND,
-                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WildlifeContent::checkReptileSpawnRules);
         SpawnPlacements.register(ReduxEntities.VULTURE, SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Vulture::checkVultureSpawnRules);
 
         addSpawn(ReduxTags.Biomes.HAS_BASS, ReduxTags.Biomes.BLACKLIST_BASS, MobCategory.WATER_AMBIENT, ReduxEntities.BASS, 10, 2, 5);
         addSpawn(ReduxTags.Biomes.HAS_CATFISH, ReduxTags.Biomes.BLACKLIST_CATFISH, MobCategory.WATER_AMBIENT, ReduxEntities.CATFISH, 5, 1, 2);
         addSpawn(ReduxTags.Biomes.HAS_LIZARD, ReduxTags.Biomes.BLACKLIST_LIZARD, MobCategory.CREATURE, ReduxEntities.LIZARD, 5, 1, 2);
-        addSpawn(ReduxTags.Biomes.HAS_TORTOISE, ReduxTags.Biomes.BLACKLIST_TORTOISE, MobCategory.CREATURE, ReduxEntities.TORTOISE, 3, 1, 2);
         addSpawn(ReduxTags.Biomes.HAS_VULTURE, ReduxTags.Biomes.BLACKLIST_VULTURE, MobCategory.CREATURE, ReduxEntities.VULTURE, 2, 1, 2);
     }
 

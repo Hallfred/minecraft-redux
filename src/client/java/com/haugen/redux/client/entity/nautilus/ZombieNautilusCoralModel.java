@@ -74,6 +74,6 @@ public class ZombieNautilusCoralModel<T extends AbstractNautilus> extends Nautil
     @Override
     public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-        this.corals.visible = entity.getBodyArmorItem().isEmpty();
+        this.corals.visible = true;
     }
 }

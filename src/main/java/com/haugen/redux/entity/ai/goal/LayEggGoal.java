@@ -1,9 +1,7 @@
 package com.haugen.redux.entity.ai.goal;
 
 import com.haugen.redux.block.AlligatorEggBlock;
-import com.haugen.redux.block.TortoiseEggBlock;
 import com.haugen.redux.entity.AlligatorEntity;
-import com.haugen.redux.entity.Tortoise;
 import com.haugen.redux.entity.base.EggLayingAnimal;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
@@ -13,7 +11,6 @@ import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.TurtleEggBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 
@@ -60,11 +57,7 @@ public class LayEggGoal<T extends Animal & EggLayingAnimal> extends MoveToBlockG
                 BlockState eggState;
                 int eggCount = this.animal.getRandom().nextInt(4) + 1;
 
-                if (this.animal instanceof Tortoise tortoise) {
-                    eggState = this.animal.getEggBlock().defaultBlockState()
-                            .setValue(TurtleEggBlock.EGGS, eggCount)
-                            .setValue(TortoiseEggBlock.VARIANT, tortoise.getVariant());
-                } else if (this.animal instanceof AlligatorEntity) {
+                if (this.animal instanceof AlligatorEntity) {
                     eggState = this.animal.getEggBlock().defaultBlockState()
                             .setValue(AlligatorEggBlock.EGGS, eggCount);
                 } else {

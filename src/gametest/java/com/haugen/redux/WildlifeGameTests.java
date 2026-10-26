@@ -1,7 +1,6 @@
 package com.haugen.redux;
 
 import com.haugen.redux.block.AlligatorEggBlock;
-import com.haugen.redux.block.TortoiseEggBlock;
 import com.haugen.redux.entity.*;
 import com.haugen.redux.registry.ReduxBlocks;
 import com.haugen.redux.registry.ReduxEntities;
@@ -23,9 +22,26 @@ import java.util.List;
 
 public class WildlifeGameTests implements FabricGameTest {
     @GameTest(template = EMPTY_STRUCTURE)
+    public void removedWildlifeAndEquipmentAreNotRegistered(GameTestHelper helper) {
+        for (String id : List.of("tortoise", "lizard_tail"))
+            helper.assertTrue(!net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(MinecraftRedux.id(id)),
+                    "Removed entity remains registered: " + id);
+        for (String id : List.of("tortoise_egg", "tortoise_spawn_egg", "mega_fern", "iron_nautilus_armor",
+                "golden_nautilus_armor", "diamond_nautilus_armor", "netherite_nautilus_armor"))
+            helper.assertTrue(!net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(MinecraftRedux.id(id)),
+                    "Removed item remains registered: " + id);
+        for (String id : List.of("tortoise_egg", "mega_fern"))
+            helper.assertTrue(!net.minecraft.core.registries.BuiltInRegistries.BLOCK.containsKey(MinecraftRedux.id(id)),
+                    "Removed block remains registered: " + id);
+        helper.assertTrue(net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(MinecraftRedux.id("lizard_tail")),
+                "The lizard tail food item must remain available");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
     public void wildlifeHasAttributesAndSaves(GameTestHelper helper) {
         for (EntityType<? extends Mob> type : List.of(ReduxEntities.BASS, ReduxEntities.CATFISH,
-                ReduxEntities.LIZARD, ReduxEntities.LIZARD_TAIL, ReduxEntities.TORTOISE, ReduxEntities.VULTURE,
+                ReduxEntities.LIZARD, ReduxEntities.VULTURE,
                 ReduxEntities.ALLIGATOR)) {
             Mob mob = type.create(helper.getLevel());
             helper.assertTrue(mob != null && mob.getMaxHealth() > 0, "Missing attributes for " + type);
@@ -36,20 +52,20 @@ public class WildlifeGameTests implements FabricGameTest {
     }
 
     @GameTest(template = EMPTY_STRUCTURE)
-    public void lizardDropsOneTailAndKeepsRegrowthDelayOnLoad(GameTestHelper helper) {
+    public void lizardDropsTailItemOnlyOnDeath(GameTestHelper helper) {
         Lizard lizard = helper.spawn(ReduxEntities.LIZARD, new BlockPos(2, 2, 2));
         lizard.setNoAi(true);
         lizard.setVariant(3);
         lizard.hurt(helper.getLevel().damageSources().generic(), 5);
-        var tails = helper.getLevel().getEntitiesOfClass(LizardTail.class, lizard.getBoundingBox().inflate(2));
-        helper.assertTrue(!lizard.hasTail() && tails.size() == 1 && tails.getFirst().getVariant() == 3,
-                "An injured lizard must shed one matching tail");
-        CompoundTag saved = new CompoundTag();
-        lizard.saveWithoutId(saved);
-        Lizard restored = ReduxEntities.LIZARD.create(helper.getLevel());
-        restored.load(saved);
-        restored.aiStep();
-        helper.assertTrue(!restored.hasTail(), "Loading must preserve the tail regrowth delay");
+        var box = lizard.getBoundingBox().inflate(2);
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box).isEmpty(),
+                "An injured living lizard must not drop a tail");
+        lizard.invulnerableTime = 0;
+        lizard.hurt(helper.getLevel().damageSources().generic(), 100);
+        var tails = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box,
+                item -> item.getItem().is(com.haugen.redux.registry.ReduxItems.LIZARD_TAIL));
+        helper.assertTrue(!lizard.isAlive() && tails.stream().mapToInt(item -> item.getItem().getCount()).sum() == 1,
+                "A dead lizard must drop exactly one tail item through its loot table");
         helper.succeed();
     }
 
@@ -69,19 +85,10 @@ public class WildlifeGameTests implements FabricGameTest {
     }
 
     @GameTest(template = EMPTY_STRUCTURE)
-    public void reptileEggsHatchIntoTheirOwnSpecies(GameTestHelper helper) {
+    public void alligatorEggsHatchIntoAlligators(GameTestHelper helper) {
         long seed = 0;
         while (RandomSource.create(seed).nextInt(500) != 0) seed++;
         var pos = new BlockPos(2, 1, 2);
-        var tortoiseEggs = ReduxBlocks.TORTOISE_EGG.defaultBlockState()
-                .setValue(TurtleEggBlock.HATCH, 2).setValue(TurtleEggBlock.EGGS, 2)
-                .setValue(TortoiseEggBlock.VARIANT, 2);
-        helper.setBlock(pos, tortoiseEggs);
-        ((TortoiseEggBlock) ReduxBlocks.TORTOISE_EGG).randomTick(tortoiseEggs, helper.getLevel(),
-                helper.absolutePos(pos), RandomSource.create(seed));
-        var tortoises = helper.getLevel().getEntitiesOfClass(Tortoise.class, new AABB(helper.absolutePos(pos)).inflate(2));
-        helper.assertTrue(tortoises.size() == 2 && tortoises.stream().allMatch(mob -> mob.isBaby() && mob.getVariant() == 2),
-                "Tortoise eggs must hatch matching babies");
         var alligatorEggs = ReduxBlocks.ALLIGATOR_EGG.defaultBlockState()
                 .setValue(TurtleEggBlock.HATCH, 2).setValue(TurtleEggBlock.EGGS, 2);
         helper.setBlock(pos, alligatorEggs);

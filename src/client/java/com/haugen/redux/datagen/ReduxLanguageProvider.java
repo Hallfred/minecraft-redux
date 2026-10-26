@@ -24,11 +24,7 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("item.minecraft-redux.alligator_spawn_egg", "Alligator Spawn Egg");
         translationBuilder.add("effect.minecraft-redux.breath_of_the_nautilus", "Breath of the Nautilus");
         translationBuilder.add("entity.minecraft-redux.nautilus", "Nautilus");
-        translationBuilder.add("item.minecraft-redux.diamond_nautilus_armor", "Diamond Nautilus Armor");
-        translationBuilder.add("item.minecraft-redux.golden_nautilus_armor", "Golden Nautilus Armor");
-        translationBuilder.add("item.minecraft-redux.iron_nautilus_armor", "Iron Nautilus Armor");
         translationBuilder.add("item.minecraft-redux.nautilus_spawn_egg", "Nautilus Spawn Egg");
-        translationBuilder.add("item.minecraft-redux.netherite_nautilus_armor", "Netherite Nautilus Armor");
         translationBuilder.add("subtitles.minecraft-redux.entity.baby_nautilus.ambient", "Baby Nautilus chitters");
         translationBuilder.add("subtitles.minecraft-redux.entity.baby_nautilus.ambient_land", "Baby Nautilus chitters");
         translationBuilder.add("subtitles.minecraft-redux.entity.baby_nautilus.death", "Baby Nautilus dies");
@@ -49,8 +45,6 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("subtitles.minecraft-redux.entity.nautilus.hurt", "Nautilus hurts");
         translationBuilder.add("subtitles.minecraft-redux.entity.nautilus.hurt_land", "Nautilus hurts");
         translationBuilder.add("subtitles.minecraft-redux.entity.nautilus.swim", "Nautilus swims");
-        translationBuilder.add("subtitles.minecraft-redux.item.armor.equip_nautilus", "Nautilus Armor equips");
-        translationBuilder.add("subtitles.minecraft-redux.item.armor.unequip_nautilus", "Nautilus Armor unequips");
         translationBuilder.add("subtitles.minecraft-redux.item.nautilus_saddle_equip", "Saddle equips");
         translationBuilder.add("subtitles.minecraft-redux.item.nautilus_saddle_underwater_equip", "Saddle equips");
         translationBuilder.add("tag.item.minecraft-redux.nautilus_food", "Nautilus Food");
