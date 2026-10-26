@@ -5,6 +5,10 @@
     "minecraft:rabbit",
     "minecraft:pig",
     "minecraft:sheep",
-    "minecraft:cow"
+    "minecraft:cow",
+    "minecraft:cod",
+    "minecraft:salmon",
+    "minecraft-redux:bass",
+    "minecraft-redux:catfish"
   ]
 }

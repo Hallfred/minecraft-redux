@@ -42,13 +42,7 @@ public final class ThemedBlocks {
             .lightLevel(state -> state.getValue(NocturnalPlants.LIT) ? 4 : 0)));
     public static final Block ASH = add("ash", new Ash(false));
     public static final Block HOT_ASH = add("hot_ash", new Ash(true));
-    public static final Block CHARRED_WOOD = add("charred_wood", new RotatedPillarBlock(copy(Blocks.SPRUCE_LOG)
-            .strength(50.0F, 1200.0F).requiresCorrectToolForDrops()) {
-        @Override public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-            if (random.nextInt(5) == 0) level.addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE,
-                    pos.getX() + random.nextDouble(), pos.getY() + 1, pos.getZ() + random.nextDouble(), 0, 0.025, 0);
-        }
-    });
+    public static final Block CHARRED_WOOD = add("charred_wood", new RotatedPillarBlock(copy(Blocks.SPRUCE_LOG).strength(50.0F, 1200.0F).requiresCorrectToolForDrops()) {});
     public static final Block MARBLE = add("marble", new Block(copy(Blocks.CALCITE).strength(2.0F, 6.0F)));
     public static final Block MARBLE_GRASS = add("marble_grass", new MarbleGrass(copy(Blocks.GRASS_BLOCK)));
     public static final Block SPRING_LIMESTONE = add("spring_limestone", new Block(copy(Blocks.CALCITE)));

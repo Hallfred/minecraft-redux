@@ -4,6 +4,7 @@
     "minecraft:rabbit",
     "minecraft:frog",
     "minecraft:slime",
-    "minecraft:zombie"
+    "minecraft:zombie",
+    "minecraft-redux:lizard"
   ]
 }

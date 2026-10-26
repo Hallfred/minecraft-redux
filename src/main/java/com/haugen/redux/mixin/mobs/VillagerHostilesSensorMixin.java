@@ -2,6 +2,8 @@ package com.haugen.redux.mixin.mobs;
 
 import com.google.common.collect.ImmutableMap;
 import com.haugen.redux.registry.FriendsAndFoesEntityTypes;
+import com.haugen.redux.registry.ReduxEntities;
+import com.haugen.redux.entity.AlligatorEntity;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.world.entity.EntityType;
@@ -13,7 +15,10 @@ import org.spongepowered.asm.mixin.Unique;
 @Mixin(VillagerHostilesSensor.class)
 public final class VillagerHostilesSensorMixin {
     @Unique
-    private static final ImmutableMap<EntityType<?>, Float> FRIENDSANDFOES_SQUARED_DISTANCES_FOR_DANGER = ImmutableMap.<EntityType<?>, Float>builder().put(FriendsAndFoesEntityTypes.ILLUSIONER.get(), 12.0F).put(FriendsAndFoesEntityTypes.ICEOLOGER.get(), 12.0F).build();
+    private static final ImmutableMap<EntityType<?>, Float> FRIENDSANDFOES_SQUARED_DISTANCES_FOR_DANGER = ImmutableMap.<EntityType<?>, Float>builder()
+            .put(FriendsAndFoesEntityTypes.ILLUSIONER.get(), 12.0F)
+            .put(FriendsAndFoesEntityTypes.ICEOLOGER.get(), 12.0F)
+            .put(ReduxEntities.ALLIGATOR, 12.0F).build();
 
     @WrapMethod(
             method = "isClose"
@@ -44,6 +49,7 @@ public final class VillagerHostilesSensorMixin {
     private boolean friendsandfoes$isHostile(
             LivingEntity entity, Operation<Boolean> original
     ) {
+        if (entity instanceof AlligatorEntity alligator && alligator.isBaby()) return false;
         if (original.call(entity)) {
             return true;
         }

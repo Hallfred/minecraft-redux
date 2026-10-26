@@ -264,16 +264,8 @@ public final class MaulerEntity extends Animal implements NeutralMob, AnimatedEn
         this.burrowDownGoal = new MaulerBurrowDownGoal(this);
         this.goalSelector.addGoal(6, this.burrowDownGoal);
         this.targetSelector.addGoal(1, (new HurtByTargetGoal(this)).setAlertOthers());
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, PathfinderMob.class, 10, true, true, (livingEntity) -> {
-            if (
-                    livingEntity instanceof Slime slimeEntity && slimeEntity.getSize() != Slime.MIN_SIZE
-                            || livingEntity instanceof Zombie zombie && !zombie.isBaby()
-            ) {
-                return false;
-            }
-
-            return VersionedEntity.isEntityType((LivingEntity) livingEntity, FriendsAndFoesTags.MAULER_PREY);
-        }));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 10, true, true,
+                com.haugen.redux.content.mobs.MobInteractions::isMaulerPrey));
     }
 
     @Override
