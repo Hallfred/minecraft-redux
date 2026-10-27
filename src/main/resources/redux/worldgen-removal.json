@@ -8,8 +8,37 @@
     "minecraft:monument",
     "minecraft:shipwreck",
     "minecraft:shipwreck_beached",
-    "minecraft:village_savanna"
+    "minecraft:village_savanna",
+    "minecraft:village_taiga",
+    "minecraft:village_snowy"
   ],
+  "structure_template_replacements": {
+    "minecraft:village/plains/houses/plains_small_house_1": "minecraft-redux:village/plains/houses/small_house_1",
+    "minecraft:village/plains/houses/plains_small_house_2": "minecraft-redux:village/plains/houses/small_house_2",
+    "minecraft:village/plains/houses/plains_small_house_3": "minecraft-redux:village/plains/houses/small_house_3",
+    "minecraft:village/plains/houses/plains_small_house_4": "minecraft-redux:village/plains/houses/small_house_4",
+    "minecraft:village/plains/houses/plains_small_house_5": "minecraft-redux:village/plains/houses/small_house_5",
+    "minecraft:village/plains/houses/plains_small_house_6": "minecraft-redux:village/plains/houses/small_house_6",
+    "minecraft:village/plains/houses/plains_small_house_7": "minecraft-redux:village/plains/houses/small_house_7",
+    "minecraft:village/plains/houses/plains_small_house_8": "minecraft-redux:village/plains/houses/small_house_8",
+    "minecraft:village/plains/houses/plains_medium_house_1": "minecraft-redux:village/plains/houses/medium_house_1",
+    "minecraft:village/plains/houses/plains_medium_house_2": "minecraft-redux:village/plains/houses/medium_house_2",
+    "minecraft:village/plains/houses/plains_armorer_house_1": "minecraft-redux:village/plains/houses/armorer_house",
+    "minecraft:village/plains/houses/plains_butcher_shop_1": "minecraft-redux:village/plains/houses/butcher_shop_1",
+    "minecraft:village/plains/houses/plains_butcher_shop_2": "minecraft-redux:village/plains/houses/butcher_shop_2",
+    "minecraft:village/plains/houses/plains_cartographer_1": "minecraft-redux:village/plains/houses/cartographer_1",
+    "minecraft:village/plains/houses/plains_fisher_cottage_1": "minecraft-redux:village/plains/houses/fisher_cottage_1",
+    "minecraft:village/plains/houses/plains_fletcher_house_1": "minecraft-redux:village/plains/houses/fletcher_house_1",
+    "minecraft:village/plains/houses/plains_meeting_point_4": "minecraft-redux:village/plains/houses/meeting_point_1",
+    "minecraft:village/plains/houses/plains_meeting_point_5": "minecraft-redux:village/plains/houses/meeting_point_2",
+    "minecraft:village/plains/houses/plains_large_farm_1": "minecraft-redux:village/plains/houses/large_farm_1",
+    "minecraft:village/plains/houses/plains_small_farm_1": "minecraft-redux:village/plains/houses/small_farm_1",
+    "minecraft:village/plains/houses/plains_weaponsmith_1": "minecraft-redux:village/plains/houses/blacksmith",
+    "minecraft:village/plains/town_centers/plains_fountain_01": "minecraft-redux:village/plains/town_centers/fountain",
+    "minecraft:village/plains/town_centers/plains_meeting_point_1": "minecraft-redux:village/plains/town_centers/well",
+    "minecraft:village/plains/town_centers/plains_meeting_point_2": "minecraft-redux:village/plains/town_centers/meeting_point_1",
+    "minecraft:village/plains/town_centers/plains_meeting_point_3": "minecraft-redux:village/plains/town_centers/meeting_point_2"
+  },
   "biomes": {
     "minecraft:savanna_plateau": "minecraft:plains",
     "minecraft:windswept_savanna": "minecraft:windswept_hills"

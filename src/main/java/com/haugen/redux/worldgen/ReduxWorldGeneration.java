@@ -14,6 +14,7 @@ public final class ReduxWorldGeneration {
      * Call once from the common mod initializer, after block registration.
      */
     public static void register() {
+        BasementPoolElement.register();
         com.haugen.redux.worldgen.tree.ReduxTreePlacers.register();
         ReduxFeatures.register();
         ReduxPlacementModifiers.register();

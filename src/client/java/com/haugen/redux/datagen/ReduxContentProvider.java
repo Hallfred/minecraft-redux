@@ -30,6 +30,7 @@ final class ReduxContentProvider {
         provider.plants();
         provider.wood();
         provider.biomeTags(vanilla);
+        ReduxVillageProvider.generate(output, cache, saves, vanilla);
         provider.tags.forEach(provider::save);
         provider.language.addProperty("block.minecraft-redux.golden_grass", "Golden Grass");
         provider.save("assets/minecraft-redux/lang/en_us.json", provider.language);

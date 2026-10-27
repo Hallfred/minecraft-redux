@@ -16,7 +16,8 @@
                                                 "com.haugen.redux.ConcreteRemovalGameTests",
                                                 "com.haugen.redux.test.GrapevineGameTests",
                                                 "com.haugen.redux.ThemedBiomeGameTests",
-                                                "com.haugen.redux.MobInteractionsGameTests"
+                                                "com.haugen.redux.MobInteractionsGameTests",
+                                                "com.haugen.redux.PlainsVillageGameTests"
                                             ]
                     }
 }

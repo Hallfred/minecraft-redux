@@ -26,10 +26,11 @@ public final class ReduxWorldgenRemovalPolicy {
     private final Set<ResourceLocation> placedFeatures;
     private final Map<ResourceLocation, ResourceLocation> biomes;
     private final Map<ResourceLocation, ResourceLocation> blocks;
+    private final Map<ResourceLocation, ResourceLocation> structureTemplates;
 
     public ReduxWorldgenRemovalPolicy(JsonObject json) {
         for (String key : json.keySet()) {
-            if (!Set.of("structures", "biomes", "configured_features", "placed_features", "block_replacements").contains(key))
+            if (!Set.of("structures", "biomes", "configured_features", "placed_features", "block_replacements", "structure_template_replacements").contains(key))
                 throw new IllegalArgumentException("Unknown worldgen-removal key: " + key);
         }
         structures = ids(json, "structures");
@@ -50,6 +51,14 @@ public final class ReduxWorldgenRemovalPolicy {
                     blockMap.put(id(entry.getKey()), stringId(entry.getValue())));
         }
         blocks = Collections.unmodifiableMap(blockMap);
+        Map<ResourceLocation, ResourceLocation> templateMap = new LinkedHashMap<>();
+        if (json.has("structure_template_replacements")) {
+            if (!json.get("structure_template_replacements").isJsonObject())
+                throw new IllegalArgumentException("structure_template_replacements must be an object");
+            json.getAsJsonObject("structure_template_replacements").entrySet().forEach(entry ->
+                    templateMap.put(id(entry.getKey()), stringId(entry.getValue())));
+        }
+        structureTemplates = Collections.unmodifiableMap(templateMap);
     }
 
     private static ReduxWorldgenRemovalPolicy load() {
@@ -98,6 +107,10 @@ public final class ReduxWorldgenRemovalPolicy {
 
     public Set<ResourceLocation> structures() {
         return structures;
+    }
+
+    public Map<ResourceLocation, ResourceLocation> structureTemplateReplacements() {
+        return structureTemplates;
     }
 
     public Set<ResourceLocation> configuredFeatures() {

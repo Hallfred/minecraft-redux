@@ -1,5 +1,22 @@
 # Minecraft Redux
 
+## Plains villages
+
+`structure_template_replacements` in `src/main/resources/redux/worldgen-removal.json`
+maps vanilla village pieces to the uploaded Redux templates. Replacements retain
+their original selection weights and processors in normal and abandoned plains villages.
+The blacksmith replaces the vanilla weaponsmith, and all four town centers use the
+uploaded replacements. Unmapped house templates, including the four large houses
+and second large farm, become additional choices automatically. The big temple
+connects through a generated road approach because it exceeds vanilla building lot sizes.
+
+Datagen derives buried foundation depths from each template's entrance height.
+When editing templates, run `./gradlew runDatagen`, then `./gradlew build` separately.
+Village GameTests discover the current uploads and check that every template occurs
+in generated layouts. They compare all replacement weights and processors with vanilla,
+generate villages from every normal and abandoned town center, verify abandoned child
+pools, and check that the large house's basement survives placement.
+
 ## Mob interactions
 
 Villagers detect adult alligators within 12 blocks through their normal hostile
