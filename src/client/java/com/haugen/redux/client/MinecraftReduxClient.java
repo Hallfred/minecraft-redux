@@ -30,8 +30,7 @@ public class MinecraftReduxClient implements ClientModInitializer {
         ThemedBiomeEffects.register();
         for (var set : java.util.List.of(com.haugen.redux.content.wood.WoodContent.CYPRESS)) {
             BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutoutMipped(), set.leaves);
-            BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), set.sapling, set.pottedSapling,
-                    set.blocks.get(set.name + "_door"), set.blocks.get(set.name + "_trapdoor"));
+            BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), set.sapling, set.pottedSapling);
         }
         BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.haugen.redux.content.plant.BiomePlants.CATTAIL, com.haugen.redux.content.plant.BiomePlants.GOLDEN_GRASS, com.haugen.redux.content.plant.BiomePlants.LAVENDER);
         net.minecraft.core.registries.BuiltInRegistries.BLOCK.stream().filter(block -> net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals("minecraft-redux") && block instanceof net.minecraft.world.level.block.FlowerPotBlock).forEach(block -> BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout()));

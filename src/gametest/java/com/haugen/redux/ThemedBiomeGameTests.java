@@ -84,14 +84,13 @@ public class ThemedBiomeGameTests implements FabricGameTest {
     }
 
     @GameTest(template = EMPTY_STRUCTURE)
-    public void legacyCypressSignsRetainTheirBlockEntitySupport(GameTestHelper helper) {
+    public void cypressDoesNotRegisterBuildingBlocks(GameTestHelper helper) {
         var tree = com.haugen.redux.content.wood.WoodContent.CYPRESS;
-        for (var block : java.util.List.of(tree.sign, tree.wallSign))
-            helper.assertTrue(net.minecraft.world.level.block.entity.BlockEntityType.SIGN.isValid(block.defaultBlockState()),
-                    "Legacy cypress signs must retain their block entity");
-        for (var block : java.util.List.of(tree.hangingSign, tree.hangingWallSign))
-            helper.assertTrue(net.minecraft.world.level.block.entity.BlockEntityType.HANGING_SIGN.isValid(block.defaultBlockState()),
-                    "Legacy cypress hanging signs must retain their block entity");
+        for (String suffix : java.util.List.of("planks", "stairs", "slab", "fence", "fence_gate", "door",
+                "trapdoor", "button", "pressure_plate", "sign", "wall_sign", "hanging_sign", "wall_hanging_sign")) {
+            helper.assertTrue(!net.minecraft.core.registries.BuiltInRegistries.BLOCK.containsKey(MinecraftRedux.id(tree.name + "_" + suffix)),
+                    "Cypress must not register building blocks: " + suffix);
+        }
         helper.succeed();
     }
 

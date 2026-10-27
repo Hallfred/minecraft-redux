@@ -28,7 +28,7 @@ final class ReduxContentProvider {
     static void generate(FabricDataOutput output, CachedOutput cache, ArrayList<CompletableFuture<?>> saves, ZipFile vanilla) throws IOException {
         var provider = new ReduxContentProvider(output, cache, saves);
         provider.plants();
-        provider.wood(vanilla);
+        provider.wood();
         provider.biomeTags(vanilla);
         provider.tags.forEach(provider::save);
         provider.language.addProperty("block.minecraft-redux.golden_grass", "Golden Grass");
@@ -99,11 +99,13 @@ final class ReduxContentProvider {
                 .map(name -> "minecraft-redux:potted_" + name).toList());
     }
 
-    private void wood(ZipFile vanilla) throws IOException {
+    private void wood() throws IOException {
         var removal = com.haugen.redux.content.removal.ReduxContentRemovalPolicy.INSTANCE;
         for (var set : List.of(com.haugen.redux.content.wood.WoodContent.CYPRESS)) {
             language.addProperty("tag.item.minecraft-redux." + set.name + "_logs", title(set.name) + " Logs");
+            var treeBlocks = Set.of(set.log, set.leaves, set.sapling, set.pottedSapling);
             for (var entry : set.blocks.entrySet()) {
+                if (!treeBlocks.contains(entry.getValue())) continue;
                 String name = entry.getKey(), sourceName = name.replace(set.name, "oak");
                 JsonObject state = resource("/assets/minecraft/blockstates/" + sourceName + ".json");
                 copyModels(state, set.name);
@@ -121,44 +123,17 @@ final class ReduxContentProvider {
                     save("data/minecraft-redux/loot_table/blocks/" + name + ".json", remap(loot, set.name));
                 language.addProperty("block.minecraft-redux." + name, title(name));
             }
-            if (!removal.removesBlock(set.planks)) {
-                for (var entry : vanilla.stream().filter(entry -> (entry.getName().startsWith("data/minecraft/recipe/oak_")
-                        || entry.getName().startsWith("data/minecraft/recipe/stripped_oak_")) && entry.getName().endsWith(".json")).toList()) {
-                    if (entry.getName().endsWith("oak_boat.json") || entry.getName().endsWith("oak_chest_boat.json")) continue;
-                    try (var reader = new InputStreamReader(vanilla.getInputStream(entry), StandardCharsets.UTF_8)) {
-                        String path = entry.getName().replace("data/minecraft/recipe/", "data/minecraft-redux/recipe/").replace("oak", set.name);
-                        save(path, remap(JsonParser.parseReader(reader).getAsJsonObject(), set.name));
-                    }
-                }
-                for (var entry : vanilla.stream().filter(entry -> entry.getName().startsWith("data/minecraft/advancement/recipes/")
-                        && entry.getName().matches(".*/(?:stripped_)?oak_[^/]+\\.json")).toList()) {
-                    if (entry.getName().endsWith("oak_boat.json") || entry.getName().endsWith("oak_chest_boat.json")) continue;
-                    try (var reader = new InputStreamReader(vanilla.getInputStream(entry), StandardCharsets.UTF_8)) {
-                        save(entry.getName().replace("data/minecraft/advancement/", "data/minecraft-redux/advancement/").replace("oak", set.name),
-                                remap(JsonParser.parseReader(reader).getAsJsonObject(), set.name));
-                    }
-                }
-            }
-            var logs = List.of(set.name + "_log", set.name + "_wood", "stripped_" + set.name + "_log", "stripped_" + set.name + "_wood").stream().map(name -> "minecraft-redux:" + name).toList();
+            var logs = List.of("minecraft-redux:" + set.name + "_log");
             tag("block", "minecraft-redux:" + set.name + "_logs", logs); tag("item", "minecraft-redux:" + set.name + "_logs", logs);
             tag("block", "logs_that_burn", logs); tag("item", "logs_that_burn", logs);
-            tag("block", "mineable/axe", set.blocks.entrySet().stream().filter(entry -> entry.getValue() != set.leaves
-                    && entry.getValue() != set.sapling && entry.getValue() != set.pottedSapling).map(entry -> "minecraft-redux:" + entry.getKey()).toList());
+            tag("block", "mineable/axe", logs);
             tag("block", "mineable/hoe", List.of("minecraft-redux:" + set.name + "_leaves"));
             tag("block", "flower_pots", List.of("minecraft-redux:potted_" + set.name + "_sapling"));
-            tag("item", "signs", List.of("minecraft-redux:" + set.name + "_sign"));
-            tag("item", "hanging_signs", List.of("minecraft-redux:" + set.name + "_hanging_sign"));
-            for (String kind : List.of("planks", "stairs", "slabs", "fences", "fence_gates", "doors", "trapdoors", "buttons", "pressure_plates", "leaves", "saplings")) {
-                String suffix = switch (kind) {case "stairs", "planks", "leaves" -> kind; default -> kind.substring(0, kind.length()-1);};
-                if (kind.equals("pressure_plates")) suffix = "pressure_plate";
-                String tag = switch(kind) {case "stairs", "slabs", "fences", "doors", "trapdoors", "buttons", "pressure_plates" -> "wooden_" + kind; default -> kind;};
-                tag("block", tag, List.of("minecraft-redux:" + set.name + "_" + suffix));
-                tag("item", tag, List.of("minecraft-redux:" + set.name + "_" + suffix));
+            for (String kind : List.of("leaves", "saplings")) {
+                String suffix = kind.equals("saplings") ? "sapling" : kind;
+                tag("block", kind, List.of("minecraft-redux:" + set.name + "_" + suffix));
+                tag("item", kind, List.of("minecraft-redux:" + set.name + "_" + suffix));
             }
-            tag("block", "standing_signs", List.of("minecraft-redux:" + set.name + "_sign"));
-            tag("block", "wall_signs", List.of("minecraft-redux:" + set.name + "_wall_sign"));
-            tag("block", "ceiling_hanging_signs", List.of("minecraft-redux:" + set.name + "_hanging_sign"));
-            tag("block", "wall_hanging_signs", List.of("minecraft-redux:" + set.name + "_wall_hanging_sign"));
         }
     }
     private void biomeTags(ZipFile vanilla) throws IOException {

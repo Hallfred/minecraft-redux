@@ -118,50 +118,6 @@
       "required": false
     },
     {
-      "id": "minecraft-redux:cypress_button",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:cypress_door",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:cypress_fence",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:cypress_fence_gate",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:cypress_hanging_sign",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:cypress_planks",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:cypress_pressure_plate",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:cypress_sign",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:cypress_slab",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:cypress_stairs",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:cypress_trapdoor",
-      "required": false
-    },
-    {
       "id": "minecraft-redux:cypress_wood",
       "required": false
     },
@@ -451,14 +407,6 @@
     },
     {
       "id": "minecraft:stripped_crimson_stem",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:stripped_cypress_log",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:stripped_cypress_wood",
       "required": false
     },
     {
