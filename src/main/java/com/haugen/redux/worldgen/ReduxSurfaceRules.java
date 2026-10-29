@@ -12,21 +12,22 @@ import static net.minecraft.world.level.levelgen.SurfaceRules.*;
 public final class ReduxSurfaceRules {
     private static RuleSource state(Block block) { return SurfaceRules.state(block.defaultBlockState()); }
     public static RuleSource makeRules() {
-        var wet = isBiome(ReduxBiomes.MARSH, ReduxBiomes.TROPICAL_BASIN);
+        var wet = isBiome(ReduxBiomes.MARSH, ReduxBiomes.TROPICAL_BASIN, ReduxBiomes.BAMBOO_WETLANDS);
         var scorched = isBiome(ReduxBiomes.SCORCHED_DUNES);
         var cliffs = isBiome(ReduxBiomes.MARBLE_CLIFFS);
         var alpine = isBiome(ReduxBiomes.ALPINE_MASSIF);
         return ifTrue(abovePreliminarySurface(), sequence(
-            soil(isBiome(ReduxBiomes.BAMBOO_WETLANDS), ThemedBlocks.MOSSY_PEAT, ThemedBlocks.PEAT_MUD),
             ifTrue(wet, sequence(
-                ifTrue(ON_FLOOR, sequence(ifTrue(noiseCondition(Noises.SURFACE, -0.4, 0.4), state(Blocks.MUD)), state(Blocks.GRASS_BLOCK))),
+                ifTrue(ON_FLOOR, sequence(ifTrue(noiseCondition(Noises.SURFACE, -0.4, 0.4), state(Blocks.MUD)),
+                        ifTrue(isBiome(ReduxBiomes.BAMBOO_WETLANDS), sequence(
+                                ifTrue(noiseCondition(Noises.SURFACE, 0.4, 1.0), state(ThemedBlocks.PEAT_MUD)), state(Blocks.GRASS_BLOCK))), state(Blocks.GRASS_BLOCK))),
                 ifTrue(UNDER_FLOOR, state(Blocks.DIRT)))),
             ifTrue(scorched, sequence(
                 ifTrue(ON_FLOOR, sequence(ifTrue(noiseCondition(Noises.SURFACE, -0.2, 0.2), state(Blocks.TERRACOTTA)), state(Blocks.RED_SAND))),
                 ifTrue(UNDER_FLOOR, state(Blocks.RED_SANDSTONE)))),
             ifTrue(cliffs, sequence(
-                ifTrue(ON_FLOOR, sequence(ifTrue(noiseCondition(Noises.SURFACE, -0.15, 0.15), state(Blocks.SMOOTH_QUARTZ)), state(ThemedBlocks.MARBLE))),
-                ifTrue(UNDER_FLOOR, state(Blocks.CALCITE)))),
+                ifTrue(ON_FLOOR, state(Blocks.GRASS_BLOCK)),
+                ifTrue(UNDER_FLOOR, state(Blocks.DIRT)))),
             ifTrue(alpine, sequence(
                 ifTrue(ON_FLOOR, sequence(ifTrue(noiseCondition(Noises.SURFACE, -0.2, 0.2), state(Blocks.PACKED_ICE)), state(ThemedBlocks.SCREE))),
                 ifTrue(UNDER_FLOOR, state(ThemedBlocks.SCREE)))),

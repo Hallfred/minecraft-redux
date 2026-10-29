@@ -125,10 +125,10 @@ public class ThemedBiomeGameTests implements FabricGameTest {
                 long peat = 0, bamboo = 0;
                 for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) for (int y = level.getMinBuildHeight(); y < level.getMaxBuildHeight(); y++) {
                     var state = chunk.getBlockState(new BlockPos(x, y, z));
-                    if (state.is(ThemedBlocks.MOSSY_PEAT)) peat++;
+                    if (state.is(ThemedBlocks.PEAT_MUD)) peat++;
                     if (state.is(Blocks.BAMBOO)) bamboo++;
                 }
-                if (wetland.equals(ReduxBiomes.BAMBOO_WETLANDS)) helper.assertTrue(peat > 20 && bamboo > 10, "Full wetland generation needs Mossy Peat and bamboo: peat=" + peat + " bamboo=" + bamboo);
+                if (wetland.equals(ReduxBiomes.BAMBOO_WETLANDS)) helper.assertTrue(peat > 20 && bamboo > 10, "Full wetland generation needs peat and bamboo: peat=" + peat + " bamboo=" + bamboo);
                 // Neighbors may place foliage before this chunk receives its raw terrain pass.
                 var pending = level.getChunkSource().getChunk(32, 32, net.minecraft.world.level.chunk.status.ChunkStatus.CARVERS, true);
                 BlockPos shortGrass = new BlockPos(518, 105, 520), tallGrass = new BlockPos(520, 105, 520);
@@ -331,6 +331,9 @@ public class ThemedBiomeGameTests implements FabricGameTest {
             forest.place(false, seed); ancient += forest.count(ThemedBlocks.ANCIENT_LOG);
             Terrain badlands = new Terrain(helper.getLevel(), "petrified_badlands", 85, Blocks.WHITE_TERRACOTTA);
             badlands.place(false, seed); fossils += badlands.count(Blocks.BONE_BLOCK);
+            badlands.blocks.forEach((pos, state) -> {
+                if (state.is(Blocks.BONE_BLOCK)) helper.assertTrue(pos.getY() <= 85, "Fossil ribs must be sunk into the ground");
+            });
             petrifiedWood += badlands.count(ThemedBlocks.CHARRED_WOOD); ash += badlands.count(ThemedBlocks.ASH);
             Terrain cypress = new Terrain(helper.getLevel(), "cypress_fields", 75, Blocks.GRASS_BLOCK);
             cypress.placePools(seed); springs += cypress.count(ThemedBlocks.SPRING_LIMESTONE);
@@ -723,19 +726,43 @@ public class ThemedBiomeGameTests implements FabricGameTest {
     }
 
     @GameTest(template = EMPTY_STRUCTURE)
-    public void bambooFloorsHaveMossyPeatOverPeat(GameTestHelper helper) {
-        long submerged = 0;
-        for (long seed : new long[]{1, 1234, -2026}) {
+    public void bambooFloorsMixPeatMudAndGrass(GameTestHelper helper) {
+        long submerged = 0, peat = 0, mud = 0, grass = 0;
+        for (long seed : new long[]{1, 1234, -2026}) for (int x0 : new int[]{-16, 0, 16}) for (int z0 : new int[]{-16, 0, 16}) {
             Terrain terrain = new Terrain(helper.getLevel(), "bamboo_wetlands", 85, Blocks.GRASS_BLOCK, seed, 0);
-            terrain.place(true, 7);
-            for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) {
+            terrain.placeAt(true, 7, x0, z0);
+            for (int x = x0; x < x0 + 16; x++) for (int z = z0; z < z0 + 16; z++) {
                 BlockPos top = new BlockPos(x, terrain.surface(x, z) - 1, z);
-                helper.assertTrue(terrain.get(top).is(ThemedBlocks.MOSSY_PEAT), "Mossy Peat must cover wetland floors");
-                helper.assertTrue(terrain.get(top.below()).is(ThemedBlocks.PEAT_MUD), "Mossy Peat needs a peat subsoil");
+                BlockState cover = terrain.get(top);
+                helper.assertTrue(cover.is(ThemedBlocks.PEAT_MUD) || cover.is(Blocks.MUD) || cover.is(Blocks.GRASS_BLOCK), "Wetland floors need peat, mud or grass");
+                if (cover.is(ThemedBlocks.PEAT_MUD)) peat++;
+                if (cover.is(Blocks.MUD)) mud++;
+                if (cover.is(Blocks.GRASS_BLOCK)) {
+                    grass++;
+                    helper.assertTrue(!terrain.get(top.above()).is(Blocks.WATER), "Grass belongs on dry hummocks");
+                }
                 if (terrain.get(top.above()).is(Blocks.WATER)) submerged++;
             }
         }
-        helper.assertTrue(submerged > 100, "Mossy Peat must also generate under flooded bamboo");
+        helper.assertTrue(submerged > 100, "Wetlands need flooded bamboo floors");
+        helper.assertTrue(peat > 0 && mud > 0 && grass > 0, "Wetlands need all three surface materials: peat=" + peat + " mud=" + mud + " grass=" + grass);
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void marbleCliffsHaveGrassOverDirtOverStone(GameTestHelper helper) {
+        for (int height : new int[]{75, 100, 120}) {
+            Terrain terrain = new Terrain(helper.getLevel(), "marble_cliffs", height, Blocks.STONE);
+            terrain.place(true, 7);
+            for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) {
+                BlockPos top = new BlockPos(x, terrain.surface(x, z) - 1, z);
+                helper.assertTrue(terrain.get(top).is(Blocks.GRASS_BLOCK), "Cliffs need a grass surface");
+                BlockPos below = top.below();
+                helper.assertTrue(terrain.get(below).is(Blocks.DIRT), "Cliff grass needs dirt below it");
+                while (terrain.get(below).is(Blocks.DIRT)) below = below.below();
+                helper.assertTrue(terrain.get(below).is(Blocks.STONE), "Cliff dirt needs a stone horizon below it");
+            }
+        }
         helper.succeed();
     }
 
@@ -771,7 +798,19 @@ public class ThemedBiomeGameTests implements FabricGameTest {
         Terrain(ServerLevel server, String theme, int height, Block ground, long seed, int slope) {
             this.server = server; this.theme = theme; this.height = height; this.ground = ground;
             this.seed = seed; this.slope = slope;
+            var manager = new net.minecraft.world.level.biome.BiomeManager((x, y, z) ->
+                    server.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(ReduxBiomes.byName(theme)), seed) {
+                @Override public net.minecraft.world.level.biome.BiomeManager withDifferentSource(NoiseBiomeSource source) {
+                    // This bounded world supplies its own biome field instead of the server's flat-world source.
+                    return this;
+                }
+                @Override public net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> getBiome(BlockPos pos) {
+                    return server.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(
+                            pos.getX() >= biomeBoundaryX ? Biomes.PLAINS : ReduxBiomes.byName(theme));
+                }
+            };
             level = (WorldGenLevel)Proxy.newProxyInstance(WorldGenLevel.class.getClassLoader(), new Class[]{WorldGenLevel.class}, (proxy, method, args) -> switch (method.getName()) {
+                case "getBiomeManager" -> manager;
                 case "getBlockState" -> get((BlockPos)args[0]);
                 case "getFluidState" -> get((BlockPos)args[0]).getFluidState();
                 case "isEmptyBlock" -> get((BlockPos)args[0]).isAir();

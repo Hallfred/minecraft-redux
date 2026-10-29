@@ -42,14 +42,12 @@ public final class ThemedBlocks {
     public static final Block HOT_ASH = add("hot_ash", new Ash(true));
     public static final Block CHARRED_WOOD = add("charred_wood", new RotatedPillarBlock(copy(Blocks.SPRUCE_LOG).strength(50.0F, 1200.0F).requiresCorrectToolForDrops()) {});
     public static final Block MARBLE = add("marble", new Block(copy(Blocks.CALCITE).strength(2.0F, 6.0F)));
-    public static final Block MARBLE_GRASS = add("marble_grass", new MarbleGrass(copy(Blocks.GRASS_BLOCK)));
     public static final Block SPRING_LIMESTONE = add("spring_limestone", new Block(copy(Blocks.CALCITE)));
     public static final Block BLUE_GROTTO_FLOWER = add("blue_grotto_flower", new GrottoFlower(copy(Blocks.BLUE_ORCHID).lightLevel(state -> 4)));
     public static final Block PEAT_MUD = add("peat_mud", new Block(copy(Blocks.MUD).speedFactor(0.45F)));
     public static final Block ANCIENT_LEAVES = add("ancient_leaves", new LeavesBlock(copy(Blocks.DARK_OAK_LEAVES)));
     public static final Block MARBLE_BRICKS = add("marble_bricks", new Block(copy(Blocks.STONE_BRICKS)));
     public static final Block MARBLE_PILLAR = add("marble_pillar", new RotatedPillarBlock(copy(Blocks.QUARTZ_PILLAR)));
-    public static final Block MOSSY_PEAT = add("mossy_peat", new Block(copy(Blocks.MUD).speedFactor(0.45F)));
     public static final Block PEAT_FARMLAND = add("peat_farmland", new FarmBlock(copy(Blocks.FARMLAND).randomTicks()) {
         @Override protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
             super.randomTick(state, level, pos, random);
@@ -121,10 +119,6 @@ public final class ThemedBlocks {
         @Override protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
             return state.is(MARBLE) || state.is(Blocks.CALCITE) || super.mayPlaceOn(state, level, pos);
         }
-    }
-    private static class MarbleGrass extends SnowyDirtBlock {
-        MarbleGrass(Properties properties) { super(properties); }
-        @Override protected com.mojang.serialization.MapCodec<? extends SnowyDirtBlock> codec() { return simpleCodec(MarbleGrass::new); }
     }
     private ThemedBlocks() {}
 }

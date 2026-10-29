@@ -72,7 +72,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
     private static boolean natural(BlockState state) {
         return state.is(BlockTags.BASE_STONE_OVERWORLD) || state.is(BlockTags.DIRT) || state.is(BlockTags.SAND)
                 || state.is(Blocks.GRAVEL) || state.is(Blocks.CLAY) || state.is(BlockTags.TERRACOTTA)
-                || state.is(ThemedBlocks.PEAT_MUD) || state.is(ThemedBlocks.MOSSY_PEAT) || state.is(ThemedBlocks.SCREE)
+                || state.is(ThemedBlocks.PEAT_MUD) || state.is(ThemedBlocks.SCREE)
                 || state.is(BlockTags.COAL_ORES) || state.is(BlockTags.IRON_ORES) || state.is(BlockTags.COPPER_ORES)
                 || state.is(BlockTags.GOLD_ORES) || state.is(BlockTags.REDSTONE_ORES) || state.is(BlockTags.LAPIS_ORES)
                 || state.is(BlockTags.DIAMOND_ORES) || state.is(BlockTags.EMERALD_ORES)
@@ -145,7 +145,6 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
                         if (y >= height || natural(level.getBlockState(at)))
                             set(level, at, band == 0 ? Blocks.SMOOTH_QUARTZ : band == 2 ? Blocks.CALCITE : ThemedBlocks.MARBLE);
                     }
-                    if (noise.field(x, z, 37, 34) > 0.16 && level.isEmptyBlock(pos.atY(top))) set(level, pos.atY(top - 1), ThemedBlocks.MARBLE_GRASS);
                     // Warped cave paths and uneven ceilings replace identical sea-level slots.
                     if (Math.abs(noise.field(x, z, 48, 14)) < 0.18 && top >= 72) {
                         int floor = 59 + (int)Math.floor(noise.unit(x, z, 19, 15) * 3);
@@ -158,6 +157,11 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
                                 set(level, new BlockPos(pos.getX(), 63, pos.getZ()), ThemedBlocks.BLUE_GROTTO_FLOWER);
                         }
                     }
+                }
+                // Grass and dirt cap a stone horizon above the exposed marble bands.
+                if (top > level.getSeaLevel() && level.isEmptyBlock(pos.atY(top))) {
+                    column(level, pos.atY(top), top, Blocks.STONE, Blocks.STONE, depth + 4, 0);
+                    column(level, pos.atY(top), top, Blocks.GRASS_BLOCK, Blocks.DIRT, 1, depth + 1);
                 }
             }
             case "tropical_basin" -> {
@@ -191,7 +195,12 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
         double floor = plain - channels * (bamboo ? 4.8 : 2.8);
         double weight = smooth(sea - 12, sea - 5, height) * (1 - smooth(sea + 48, sea + 104, height)) * edge;
         int target = (int)Math.round(mix(height, floor, weight));
-        if (bamboo) column(level, pos, target, ThemedBlocks.MOSSY_PEAT, ThemedBlocks.PEAT_MUD, 1, depth + 3);
+        if (bamboo) {
+            double patch = noise.field(x, z, 28, 49) + noise.field(x, z, 9, 50) * 0.25;
+            Block cover = target > sea && patch > 0.15 ? Blocks.GRASS_BLOCK
+                    : patch < -0.1 ? Blocks.MUD : ThemedBlocks.PEAT_MUD;
+            column(level, pos, target, cover, cover == Blocks.GRASS_BLOCK ? Blocks.DIRT : ThemedBlocks.PEAT_MUD, 1, depth + 3);
+        }
         else if (target > sea && noise.field(x, z, 28, 49) > 0.20)
             column(level, pos, target, Blocks.GRASS_BLOCK, Blocks.DIRT, 1, depth + 2);
         else column(level, pos, target, Blocks.MUD, Blocks.DIRT, depth + 1, 2);
@@ -232,7 +241,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
 
     /** Variable soil horizons stop at cave air and leave existing structures alone. */
     private static void column(WorldGenLevel level, BlockPos original, int target, Block top, Block under, int coverDepth, int subsoilDepth) {
-        target = Math.max(level.getMinBuildHeight() + coverDepth + subsoilDepth, Math.min(level.getMaxBuildHeight() - 2, target));
+        target = Math.clamp(target, level.getMinBuildHeight() + coverDepth + subsoilDepth, level.getMaxBuildHeight() - 2);
         for (int y = original.getY() - 1; y >= target; y--) {
             BlockPos cut = original.atY(y);
             BlockState old = level.getBlockState(cut);
@@ -284,7 +293,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
             while (waterTop.getY() < pos.getY() + 5 && level.getBlockState(waterTop).is(Blocks.WATER)) waterTop = waterTop.above();
             if (waterTop.getY() > pos.getY()) plant(level, waterTop, Blocks.LILY_PAD);
         }
-        if (theme.equals("bamboo_wetlands") && (ground.is(ThemedBlocks.PEAT_MUD) || ground.is(ThemedBlocks.MOSSY_PEAT))) {
+        if (theme.equals("bamboo_wetlands") && (ground.is(ThemedBlocks.PEAT_MUD) || ground.is(Blocks.MUD) || ground.is(Blocks.GRASS_BLOCK))) {
             // Waterlogged stems support living bamboo above the waterline.
             if (noise.field(pos.getX(), pos.getZ(), 24, 34) > 0.05 && random.nextInt(24) == 0) {
                 int waterTop = pos.getY();
@@ -333,7 +342,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
             }
             case "marsh" -> { if (random.nextInt(14) == 0) plant(level, pos, random.nextInt(4) == 0 ? Blocks.FERN : Blocks.SHORT_GRASS); }
             case "marble_cliffs" -> {
-                if (ground.is(ThemedBlocks.MARBLE_GRASS) && random.nextInt(10) == 0)
+                if (ground.is(Blocks.GRASS_BLOCK) && random.nextInt(10) == 0)
                     plant(level, pos, random.nextInt(18) == 0 ? com.haugen.redux.content.plant.BiomePlants.LAVENDER : Blocks.SHORT_GRASS);
             }
             case "scorched_dunes" -> { if (random.nextInt(180) == 0) plant(level, pos, Blocks.DEAD_BUSH); }
@@ -396,7 +405,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
                 if (Math.abs(x) + Math.abs(z) > radius + 1) continue;
                 BlockPos at = pos.offset(x, y, z);
                 if (level.getBlockState(at).canBeReplaced()) level.setBlock(at, ThemedBlocks.SILVER_FIR_LEAVES.defaultBlockState()
-                        .setValue(LeavesBlock.DISTANCE, Math.min(6, Math.max(1, Math.abs(x) + Math.abs(z)))), 2);
+                        .setValue(LeavesBlock.DISTANCE, Math.clamp(Math.abs(x) + Math.abs(z), 1, 6)), 2);
             }
         }
         for (int y = 0; y < height; y++) set(level, pos.above(y), ThemedBlocks.SILVER_FIR_LOG);
@@ -452,7 +461,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
         pool(level, pos, geothermal ? Blocks.SMOOTH_BASALT : ThemedBlocks.SPRING_LIMESTONE, geothermal, noise);
     }
     private record PoolColumn(BlockPos ground, double radius) {}
-    private static boolean pool(WorldGenLevel level, BlockPos center, Block lining, boolean vent, LandscapeNoise noise) {
+    private static void pool(WorldGenLevel level, BlockPos center, Block lining, boolean vent, LandscapeNoise noise) {
         double radiusX = 3.5 + noise.unit(center.getX(), center.getZ(), 31, 24) * 2;
         double radiusZ = 3 + noise.unit(center.getX(), center.getZ(), 29, 25) * 2;
         var columns = new java.util.ArrayList<PoolColumn>();
@@ -466,15 +475,15 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
             if (radius > 1.15) continue;
             BlockPos ground = groundSurface(level, x, z);
             if (Math.abs(ground.getY() - center.getY()) > 3 || !level.getFluidState(ground).isEmpty()
-                    || !level.getBlockState(ground).canBeReplaced()) return false;
+                    || !level.getBlockState(ground).canBeReplaced()) return;
             lowest = Math.min(lowest, ground.getY());
             highest = Math.max(highest, ground.getY());
             columns.add(new PoolColumn(ground, radius));
         }
-        if (columns.isEmpty() || highest - lowest > 3) return false;
+        if (columns.isEmpty() || highest - lowest > 3) return;
         int waterY = lowest - 1;
         for (var column : columns) for (int y = column.ground().getY() - 1; y >= lowest - 5; y--)
-            if (!natural(level.getBlockState(column.ground().atY(y)))) return false;
+            if (!natural(level.getBlockState(column.ground().atY(y)))) return;
         for (var column : columns) {
             BlockPos ground = column.ground();
             int x = ground.getX(), z = ground.getZ();
@@ -495,10 +504,10 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
                 column(level, ground, top, lining, Blocks.DIRT, 1 + noise.depth(x, z, 28) / 2, 2);
             }
         }
-        return true;
     }
     private static void fossil(WorldGenLevel level, BlockPos pos) {
-        // A local 15-block spine with five pairs of exposed ribs.
+        // Sink the 15-block spine and ribs into the soil, leaving only their crowns exposed.
+        pos = pos.below(4);
         for (int z = -7; z <= 7; z++) {
             level.setBlock(pos.offset(0, 1, z), Blocks.BONE_BLOCK.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z), 2);
             if (z % 3 == 0) for (int side : new int[]{-1, 1}) {

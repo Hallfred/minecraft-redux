@@ -31,8 +31,8 @@ final class ReduxThemedDataProvider implements DataProvider {
     }
     @Override public CompletableFuture<?> run(CachedOutput cache) {
         this.cache = cache;
-        tag("block", "minecraft", "mineable/shovel", "scree", "peat_mud", "peat_farmland", "ash", "hot_ash", "mossy_peat");
-        tag("block", "minecraft", "mineable/pickaxe", "marble", "marble_bricks", "marble_pillar", "marble_grass", "spring_limestone", "steam_vent", "charred_wood", "fulgurite");
+        tag("block", "minecraft", "mineable/shovel", "scree", "peat_mud", "peat_farmland", "ash", "hot_ash");
+        tag("block", "minecraft", "mineable/pickaxe", "marble", "marble_bricks", "marble_pillar", "spring_limestone", "steam_vent", "charred_wood", "fulgurite");
         tag("block", "minecraft", "needs_diamond_tool", "charred_wood");
         tag("block", "minecraft", "mineable/axe", "silver_fir_log");
         tag("block", "minecraft", "mineable/hoe", "silver_fir_leaves", "ancient_leaves");
@@ -42,8 +42,8 @@ final class ReduxThemedDataProvider implements DataProvider {
         tag("item", "minecraft", "leaves", "silver_fir_leaves", "ancient_leaves");
         tag("block", "minecraft", "saplings", "silver_fir_sapling");
         tag("item", "minecraft", "saplings", "silver_fir_sapling");
-        tag("block", "minecraft", "dirt", "luminous_moss", "peat_mud", "mossy_peat", "marble_grass");
-        tag("block", "minecraft", "bamboo_plantable_on", "peat_mud", "mossy_peat");
+        tag("block", "minecraft", "dirt", "luminous_moss", "peat_mud");
+        tag("block", "minecraft", "bamboo_plantable_on", "peat_mud");
         tag("block", "minecraft", "replaceable_by_trees", "ash", "hot_ash");
         tag("block", "minecraft", "flower_pots", "potted_golden_grass");
         tag("worldgen/biome", "minecraft-redux", "has_alligator", "marsh", "bamboo_wetlands", "tropical_basin");

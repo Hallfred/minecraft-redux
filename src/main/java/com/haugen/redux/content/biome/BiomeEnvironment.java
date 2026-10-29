@@ -54,7 +54,7 @@ public final class BiomeEnvironment {
     public static void register() {
         UseBlockCallback.EVENT.register((player, world, hand, hit) -> {
             BlockPos pos = hit.getBlockPos();
-            if (!(world.getBlockState(pos).is(ThemedBlocks.PEAT_MUD) || world.getBlockState(pos).is(ThemedBlocks.MOSSY_PEAT)) || !player.getItemInHand(hand).is(ItemTags.HOES)
+            if (!world.getBlockState(pos).is(ThemedBlocks.PEAT_MUD) || !player.getItemInHand(hand).is(ItemTags.HOES)
                     || !world.getBlockState(pos.above()).isAir() || !player.mayUseItemAt(pos, hit.getDirection(), player.getItemInHand(hand)))
                 return InteractionResult.PASS;
             if (!world.isClientSide) {

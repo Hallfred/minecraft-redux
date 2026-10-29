@@ -2,7 +2,6 @@ package com.haugen.redux.worldgen.feature;
 
 import com.google.common.collect.ImmutableList;
 import com.mojang.serialization.Codec;
-import com.haugen.redux.content.plant.BiomePlants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.FluidTags;
@@ -23,7 +22,7 @@ public class ReduxDeltaFeature extends Feature<DeltaFeatureConfiguration> {
     private static final ImmutableList<Block> CANNOT_REPLACE;
     private static final ImmutableList<Block> CAN_REPLACE;
     private static final Direction[] DIRECTIONS;
-    private static final double RIM_SPAWN_CHANCE = 0.9D;
+    private static final double RIM_SPAWN_CHANCE = 1D;
 
     static {
         CANNOT_REPLACE = ImmutableList.of(
@@ -78,10 +77,8 @@ public class ReduxDeltaFeature extends Feature<DeltaFeatureConfiguration> {
         int k = deltaFeatureConfiguration.size().sample(randomSource);
         int l = deltaFeatureConfiguration.size().sample(randomSource);
         int m = Math.max(k, l);
-        Iterator var14 = BlockPos.withinManhattan(blockPos, k, 0, l).iterator();
 
-        while (var14.hasNext()) {
-            BlockPos blockPos2 = (BlockPos) var14.next();
+        for (BlockPos blockPos2 : BlockPos.withinManhattan(blockPos, k, 0, l)) {
             if (blockPos2.distManhattan(blockPos) > m) {
                 break;
             }

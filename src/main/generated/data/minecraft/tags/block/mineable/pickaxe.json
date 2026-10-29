@@ -8,7 +8,6 @@
     "minecraft-redux:charred_wood",
     "minecraft-redux:fulgurite",
     "minecraft-redux:marble_bricks",
-    "minecraft-redux:marble_pillar",
-    "minecraft-redux:marble_grass"
+    "minecraft-redux:marble_pillar"
   ]
 }
