@@ -3,6 +3,9 @@
   "package": "com.haugen.redux.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "SurfaceSpawnPlacementMixin",
+    "SurfacePatrolMixin",
+    "DragonSurfaceSafetyMixin",
     "FoodDataMixin",
     "FoodHealingMixin",
     "FishingCatchMixin",

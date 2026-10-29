@@ -111,6 +111,7 @@
   "item.minecraft.splash_potion.effect.reaching": "Splash Potion of Reaching",
   "item.minecraft.tipped_arrow.effect.gliding": "Arrow of Gliding",
   "item.minecraft.tipped_arrow.effect.reaching": "Arrow of Reaching",
+  "message.minecraft-redux.surface_safe": "Evil has been banished from the surface.",
   "minecraft-redux.totem_trigger_tooltip": "Triggers when taking damage and health falls below half of your max health.",
   "subtitle.entity.minecraft-redux.barnacle.ambient": "Barnacle lurks",
   "subtitle.entity.minecraft-redux.barnacle.attack": "Barnacle attacks",
