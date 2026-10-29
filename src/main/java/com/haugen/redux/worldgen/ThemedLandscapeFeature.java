@@ -19,7 +19,11 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
 import static com.haugen.redux.worldgen.LandscapeNoise.*;
 
-/** Chunk-local landforms precede structures; vegetation is placed after ores and springs. */
+/**
+ * Chunk-local landforms precede structures; vegetation is placed after ores and springs.
+ * Placed features must leave biome filtering to this pass: their origin is underground,
+ * and each surface column can belong to a different biome.
+ */
 public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature.Config> {
     public record Config(String theme, boolean terrain, boolean pools) implements FeatureConfiguration {
         public Config(String theme, boolean terrain) { this(theme, terrain, false); }

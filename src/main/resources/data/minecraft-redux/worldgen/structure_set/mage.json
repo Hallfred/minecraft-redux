@@ -3,10 +3,6 @@
         {
             "structure": "minecraft-redux:mage_tower",
             "weight": 1
-        },
-        {
-            "structure": "minecraft-redux:mage_complex",
-            "weight": 1
         }
     ],
     "placement": {

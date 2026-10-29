@@ -15,8 +15,7 @@
       "minecraft-redux:is_alpine",
       "minecraft-redux:is_highlands",
       "minecraft-redux:highlands",
-      "minecraft-redux:has_structure/rubble_mountain",
-      "minecraft-redux:has_structure/valley_lodge"
+      "minecraft-redux:has_structure/rubble_mountain"
     ]
   },
   "ancient_forest": {
@@ -25,7 +24,6 @@
       "minecraft-redux:mystical",
       "minecraft-redux:collections/taigas",
       "minecraft-redux:has_glare",
-      "minecraft-redux:has_structure/mage_complex",
       "minecraft-redux:has_structure/rubble_forest"
     ]
   },
@@ -48,15 +46,6 @@
       "minecraft-redux:has_lizard",
       "minecraft-redux:has_vulture",
       "minecraft-redux:spawns_warm_goats"
-    ]
-  },
-  "ashen_savanna": {
-    "vanilla_source": "minecraft:savanna",
-    "tags": [
-      "minecraft-redux:is_hot",
-      "minecraft-redux:is_scorched",
-      "minecraft-redux:has_lizard",
-      "minecraft-redux:has_vulture"
     ]
   },
   "bamboo_wetlands": {
@@ -203,18 +192,7 @@
     "vanilla_source": "minecraft:forest",
     "tags": [
       "minecraft-redux:has_structure/fortified_village",
-      "minecraft-redux:has_structure/rubble_forest",
-      "minecraft-redux:has_structure/valley_lodge"
-    ]
-  },
-  "desert_canyon": {
-    "vanilla_source": "minecraft:desert",
-    "tags": [
-      "minecraft-redux:is_desert",
-      "minecraft-redux:is_hot",
-      "minecraft-redux:has_lizard",
-      "minecraft-redux:has_vulture",
-      "minecraft-redux:has_desert_mauler"
+      "minecraft-redux:has_structure/rubble_forest"
     ]
   },
   "desert_oasis": {
@@ -289,7 +267,6 @@
       "minecraft-redux:is_hot",
       "minecraft-redux:is_frontier",
       "minecraft-redux:has_structure/fortified_village",
-      "minecraft-redux:has_structure/valley_lodge",
       "minecraft-redux:has_lizard",
       "minecraft-redux:has_vulture",
       "minecraft-redux:spawns_warm_goats"
@@ -315,15 +292,6 @@
       "minecraft-redux:shrublands",
       "minecraft-redux:has_lizard",
       "minecraft-redux:has_vulture"
-    ]
-  },
-  "ice_marsh": {
-    "vanilla_source": "minecraft:swamp",
-    "tags": [
-      "minecraft-redux:is_wetland",
-      "minecraft-redux:collections/snowy",
-      "minecraft-redux:has_bass",
-      "minecraft-redux:has_catfish"
     ]
   },
   "jungle_mountains": {
@@ -596,14 +564,6 @@
     "tags": [
       "minecraft-redux:is_hot",
       "minecraft-redux:mystical",
-      "minecraft-redux:has_lizard",
-      "minecraft-redux:has_vulture"
-    ]
-  },
-  "white_mesa": {
-    "vanilla_source": "minecraft:badlands",
-    "tags": [
-      "minecraft-redux:is_hot",
       "minecraft-redux:has_lizard",
       "minecraft-redux:has_vulture"
     ]

@@ -1,8 +1,4 @@
 {
   "feature": "minecraft-redux:theme_grapevine_fields_terrain",
-  "placement": [
-    {
-      "type": "minecraft:biome"
-    }
-  ]
+  "placement": []
 }

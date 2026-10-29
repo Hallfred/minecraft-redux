@@ -13,7 +13,8 @@
                                                 "com.haugen.redux.ThemedBiomeGameTests",
                                                 "com.haugen.redux.MobInteractionsGameTests",
                                                 "com.haugen.redux.PlainsVillageGameTests",
-                                                "com.haugen.redux.RobustnessGameTests"
+                                                "com.haugen.redux.RobustnessGameTests",
+                                                "com.haugen.redux.WorldgenBoundaryGameTests"
                                             ]
                     }
 }

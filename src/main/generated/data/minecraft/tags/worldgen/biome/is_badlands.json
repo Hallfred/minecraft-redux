@@ -5,7 +5,6 @@
     "minecraft-redux:bryce_canyon",
     "minecraft-redux:savanna_badlands",
     "minecraft-redux:petrified_badlands",
-    "minecraft-redux:warped_mesa",
-    "minecraft-redux:white_mesa"
+    "minecraft-redux:warped_mesa"
   ]
 }

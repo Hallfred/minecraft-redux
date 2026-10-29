@@ -38,6 +38,69 @@ import java.util.Map;
 
 public class ThemedBiomeGameTests implements FabricGameTest {
     @GameTest(template = EMPTY_STRUCTURE)
+    public void retiredBiomesAndStructuresAreAbsent(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        var biomes = registries.registryOrThrow(Registries.BIOME);
+        for (String name : java.util.List.of("white_mesa", "desert_canyon", "ice_marsh", "ashen_savanna")) {
+            helper.assertTrue(!biomes.containsKey(MinecraftRedux.id(name)), "Removed biome remains registered: " + name);
+        }
+        var structures = registries.registryOrThrow(Registries.STRUCTURE);
+        for (String name : java.util.List.of("glacial_hut", "valley_lodge", "mage_complex")) {
+            helper.assertTrue(!structures.containsKey(MinecraftRedux.id(name)), "Removed structure remains registered: " + name);
+        }
+        helper.assertTrue(structures.containsKey(MinecraftRedux.id("mage_tower")), "Mage tower must remain available");
+        var pools = registries.registryOrThrow(Registries.TEMPLATE_POOL);
+        for (String name : java.util.List.of("regular/valley_lodge", "ruin/glacial/hut", "mage/complex_start", "mage/roads", "mage/houses")) {
+            helper.assertTrue(!pools.containsKey(MinecraftRedux.id(name)), "Removed structure pool remains registered: " + name);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void surfaceChunkPassesRunAboveCaveBiomes(GameTestHelper helper) {
+        var registry = helper.getLevel().registryAccess().registryOrThrow(Registries.PLACED_FEATURE);
+        var generator = helper.getLevel().getChunkSource().getGenerator();
+        for (String theme : java.util.List.of("marble_cliffs", "grapevine_fields")) {
+            Terrain terrain = new Terrain(helper.getLevel(), theme, 75, Blocks.COARSE_DIRT);
+            terrain.caveBelow = true;
+            helper.assertTrue(terrain.level.getBiome(BlockPos.ZERO).is(Biomes.DRIPSTONE_CAVES), "Origin must be underground");
+            var feature = registry.get(MinecraftRedux.id("theme_" + theme + "_terrain"));
+            helper.assertTrue(feature.placeWithBiomeCheck(terrain.level, generator, RandomSource.create(9), BlockPos.ZERO),
+                    "Surface terrain must run over a cave biome: " + theme);
+            helper.assertTrue(terrain.count(theme.equals("marble_cliffs") ? ThemedBlocks.MARBLE : Blocks.TERRACOTTA) > 256,
+                    "Loaded placement must build substantial biome terrain: " + theme);
+            if (theme.equals("grapevine_fields")) {
+                registry.get(MinecraftRedux.id("grapevine_fields_vegetation"))
+                        .placeWithBiomeCheck(terrain.level, generator, RandomSource.create(9), BlockPos.ZERO);
+                helper.assertTrue(terrain.count(Blocks.OAK_LEAVES) + terrain.count(com.haugen.redux.content.plant.BiomePlants.GOLDEN_GRASS) > 10,
+                        "Grapevine fields above caves must retain shrubs and grass");
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void dripstoneCalciteRemainsAnAccent(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        var biome = registries.registryOrThrow(Registries.BIOME).getHolderOrThrow(Biomes.DRIPSTONE_CAVES);
+        var feature = registries.registryOrThrow(Registries.PLACED_FEATURE).get(MinecraftRedux.id("cave/stone/dripstone_calcite"));
+        long calcite = 0;
+        for (int seed = 0; seed < 16; seed++) {
+            Terrain terrain = new Terrain(helper.getLevel(), "grapevine_fields", 75, Blocks.STONE);
+            var cave = (WorldGenLevel) Proxy.newProxyInstance(WorldGenLevel.class.getClassLoader(), new Class<?>[]{WorldGenLevel.class},
+                    (proxy, method, args) -> method.getName().equals("getBiome") ? biome : method.invoke(terrain.level, args));
+            feature.placeWithBiomeCheck(cave, helper.getLevel().getChunkSource().getGenerator(), RandomSource.create(seed), BlockPos.ZERO);
+            long count = terrain.count(Blocks.CALCITE);
+            calcite += count;
+            helper.assertTrue(count < 256 * 56 / 5, "Calcite must occupy less than a fifth of the stone layer: " + count);
+        }
+        helper.assertTrue(calcite > 0, "Dripstone caves should retain occasional calcite patches");
+        helper.assertTrue(biome.value().getGenerationSettings().features().stream().flatMap(HolderSet::stream)
+                .anyMatch(holder -> holder.is(MinecraftRedux.id("cave/stone/dripstone_calcite"))), "Dripstone caves must use the sparse accent pass");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
     public void explicitOverworldAndBiomeTagsIncludeThemedBiomes(GameTestHelper helper) throws Exception {
         var resources = helper.getLevel().getServer().getResourceManager();
         var registries = helper.getLevel().registryAccess();
@@ -831,6 +894,7 @@ public class ThemedBiomeGameTests implements FabricGameTest {
         final long seed;
         final int slope;
         int biomeBoundaryX = Integer.MAX_VALUE;
+        boolean caveBelow;
         final Map<BlockPos, BlockState> blocks = new HashMap<>();
         final java.util.Set<BlockPos> scheduled = new java.util.HashSet<>();
         final WorldGenLevel level;
@@ -865,7 +929,8 @@ public class ThemedBiomeGameTests implements FabricGameTest {
                 case "getHeightmapPos" -> { BlockPos p = (BlockPos)args[1]; yield new BlockPos(p.getX(), surface(p.getX(), p.getZ()), p.getZ()); }
                 case "getHeight" -> args == null || args.length == 0 ? 384 : surface((int)args[1], (int)args[2]);
                 case "getBiome" -> server.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(
-                        ((BlockPos)args[0]).getX() >= biomeBoundaryX ? Biomes.PLAINS : ReduxBiomes.byName(theme));
+                        caveBelow && ((BlockPos)args[0]).getY() < 40 ? Biomes.DRIPSTONE_CAVES
+                                : ((BlockPos)args[0]).getX() >= biomeBoundaryX ? Biomes.PLAINS : ReduxBiomes.byName(theme));
                 case "registryAccess" -> server.registryAccess();
                 case "getLevel" -> server;
                 case "getSeed" -> seed;

@@ -1,8 +1,4 @@
 {
   "feature": "minecraft-redux:theme_tropical_basin_terrain",
-  "placement": [
-    {
-      "type": "minecraft:biome"
-    }
-  ]
+  "placement": []
 }

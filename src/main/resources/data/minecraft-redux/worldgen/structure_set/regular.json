@@ -9,14 +9,6 @@
             "weight": 1
         },
         {
-            "structure": "minecraft-redux:valley_lodge",
-            "weight": 1
-        },
-        {
-            "structure": "minecraft-redux:glacial_hut",
-            "weight": 1
-        },
-        {
             "structure": "minecraft-redux:igloo",
             "weight": 1
         }

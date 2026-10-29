@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:ice_marsh",
     "minecraft-redux:marsh",
     "minecraft-redux:orchid_swamp"
   ]

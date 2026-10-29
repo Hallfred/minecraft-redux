@@ -1566,7 +1566,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:ice_marsh",
+          "biome": "minecraft:swamp",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -3486,7 +3486,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:ice_marsh",
+          "biome": "minecraft:swamp",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -4896,7 +4896,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:ice_marsh",
+          "biome": "minecraft:swamp",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -7746,7 +7746,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:desert_canyon",
+          "biome": "minecraft:desert",
           "parameters": {
             "continentalness": [
               0.03,
@@ -8016,7 +8016,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:white_mesa",
+          "biome": "minecraft:badlands",
           "parameters": {
             "continentalness": [
               0.03,
@@ -9996,7 +9996,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:ice_marsh",
+          "biome": "minecraft:swamp",
           "parameters": {
             "continentalness": [
               0.62,
@@ -10746,7 +10746,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:ice_marsh",
+          "biome": "minecraft:swamp",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -14046,7 +14046,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:ice_marsh",
+          "biome": "minecraft:swamp",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -16356,7 +16356,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:ashen_savanna",
+          "biome": "minecraft:savanna",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -17496,7 +17496,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:ashen_savanna",
+          "biome": "minecraft:savanna",
           "parameters": {
             "continentalness": [
               0.03,
@@ -19626,7 +19626,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:ashen_savanna",
+          "biome": "minecraft:savanna",
           "parameters": {
             "continentalness": [
               0.03,
@@ -20706,7 +20706,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:ashen_savanna",
+          "biome": "minecraft:savanna",
           "parameters": {
             "continentalness": [
               0.3,
@@ -23076,7 +23076,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:ashen_savanna",
+          "biome": "minecraft:savanna",
           "parameters": {
             "continentalness": [
               0.3,
@@ -24426,7 +24426,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:ashen_savanna",
+          "biome": "minecraft:savanna",
           "parameters": {
             "continentalness": [
               0.62,
@@ -27756,7 +27756,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:desert_canyon",
+          "biome": "minecraft:desert",
           "parameters": {
             "continentalness": [
               0.62,
@@ -30246,7 +30246,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:ice_marsh",
+          "biome": "minecraft:swamp",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -32526,7 +32526,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:desert_canyon",
+          "biome": "minecraft:desert",
           "parameters": {
             "continentalness": [
               0.03,
@@ -36126,7 +36126,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:ice_marsh",
+          "biome": "minecraft:swamp",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -39336,7 +39336,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:white_mesa",
+          "biome": "minecraft:badlands",
           "parameters": {
             "continentalness": [
               0.03,
@@ -39816,7 +39816,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:ice_marsh",
+          "biome": "minecraft:swamp",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -40596,7 +40596,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:ice_marsh",
+          "biome": "minecraft:swamp",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -41316,7 +41316,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:white_mesa",
+          "biome": "minecraft:badlands",
           "parameters": {
             "continentalness": [
               0.03,
@@ -42396,7 +42396,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:white_mesa",
+          "biome": "minecraft:badlands",
           "parameters": {
             "continentalness": [
               0.3,
@@ -43686,7 +43686,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:white_mesa",
+          "biome": "minecraft:badlands",
           "parameters": {
             "continentalness": [
               -0.11,

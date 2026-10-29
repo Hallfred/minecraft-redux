@@ -3,10 +3,8 @@
   "values": [
     "minecraft-redux:ancient_sands",
     "minecraft-redux:arid_highlands",
-    "minecraft-redux:ashen_savanna",
     "minecraft-redux:brushland",
     "minecraft-redux:bryce_canyon",
-    "minecraft-redux:desert_canyon",
     "minecraft-redux:desert_oasis",
     "minecraft-redux:desert_spires",
     "minecraft-redux:golden_wilds",
@@ -21,7 +19,6 @@
     "minecraft-redux:savanna_slopes",
     "minecraft-redux:scorched_dunes",
     "minecraft-redux:shrubland",
-    "minecraft-redux:warped_mesa",
-    "minecraft-redux:white_mesa"
+    "minecraft-redux:warped_mesa"
   ]
 }

@@ -1,13 +1,11 @@
 {
   "values": [
     "minecraft-redux:arid_highlands",
-    "minecraft-redux:ashen_savanna",
     "minecraft-redux:brushland",
     "minecraft-redux:savanna_badlands",
     "minecraft-redux:savanna_slopes",
     "minecraft-redux:shrubland",
     "minecraft-redux:ancient_sands",
-    "minecraft-redux:desert_canyon",
     "minecraft-redux:desert_oasis",
     "minecraft-redux:desert_spires",
     "minecraft-redux:red_oasis",
@@ -15,7 +13,6 @@
     "minecraft-redux:lush_desert",
     "minecraft-redux:hot_shrubland",
     "minecraft-redux:warm_river",
-    "minecraft-redux:white_mesa",
     "minecraft-redux:volcanic_peaks",
     "minecraft-redux:volcanic_crater",
     "minecraft-redux:bamboo_wetlands",

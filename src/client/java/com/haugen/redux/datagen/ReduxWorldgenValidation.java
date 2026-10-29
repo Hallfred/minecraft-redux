@@ -56,12 +56,29 @@ public final class ReduxWorldgenValidation {
 					RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY), RegistryDataLoader.WORLDGEN_REGISTRIES);
 			ReduxGrapevineValidation.verify(resources, registries);
 			ReduxContentValidation.verify(resources, registries);
+			verifyPlacementSpread(registries);
 			verifyStructureRarity(registries);
 			verifyStrongholds(registries);
 			verifyOceanSlopes(resources, registries);
 			for (var preset : List.of(NoiseGeneratorSettings.OVERWORLD, NoiseGeneratorSettings.LARGE_BIOMES, NoiseGeneratorSettings.AMPLIFIED)) {
 				for (long seed : new long[]{1, 8675309, -2026}) verifyColumns(registries, preset, seed);
 			}
+		}
+	}
+
+	private static void verifyPlacementSpread(RegistryAccess registries) {
+		var features = registries.registryOrThrow(Registries.PLACED_FEATURE);
+		for (var entry : features.entrySet()) {
+			boolean layerSpread = false;
+			int squareSpreads = 0;
+			for (var modifier : entry.getValue().placement()) {
+				layerSpread |= modifier.type() == net.minecraft.world.level.levelgen.placement.PlacementModifierType.COUNT_ON_EVERY_LAYER;
+				if (modifier.type() == net.minecraft.world.level.levelgen.placement.PlacementModifierType.IN_SQUARE) squareSpreads++;
+			}
+			// CountOnEveryLayer already draws X/Z in 0..15. Spreading again can
+			// make the biome zoom request BIOMES status outside the FEATURES dependencies.
+			if ((layerSpread && squareSpreads > 0) || squareSpreads > 1)
+				throw new IllegalStateException("Repeated horizontal placement spread in " + entry.getKey().location());
 		}
 	}
 

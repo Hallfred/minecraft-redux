@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:desert_canyon",
     "minecraft-redux:cave/crystal_caves",
     "minecraft-redux:cave/deep_caves",
     "minecraft-redux:cave/desert_caves",
@@ -13,7 +12,6 @@
     "minecraft-redux:cave/tuff_caves",
     "minecraft-redux:ancient_sands",
     "minecraft-redux:arid_highlands",
-    "minecraft-redux:ashen_savanna",
     "minecraft-redux:basalt_cliffs",
     "minecraft-redux:birch_taiga",
     "minecraft-redux:blooming_plateau",
@@ -30,7 +28,6 @@
     "minecraft-redux:haze_mountain",
     "minecraft-redux:highlands",
     "minecraft-redux:hot_shrubland",
-    "minecraft-redux:ice_marsh",
     "minecraft-redux:jungle_mountains",
     "minecraft-redux:lavender_forest",
     "minecraft-redux:lavender_valley",
@@ -56,7 +53,6 @@
     "minecraft-redux:volcanic_peaks",
     "minecraft-redux:warm_river",
     "minecraft-redux:warped_mesa",
-    "minecraft-redux:white_mesa",
     "minecraft-redux:windswept_spires",
     "minecraft-redux:wintry_forest",
     "minecraft-redux:yellowstone"

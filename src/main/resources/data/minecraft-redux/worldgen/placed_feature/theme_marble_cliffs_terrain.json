@@ -1,8 +1,4 @@
 {
   "feature": "minecraft-redux:theme_marble_cliffs_terrain",
-  "placement": [
-    {
-      "type": "minecraft:biome"
-    }
-  ]
+  "placement": []
 }

@@ -27,7 +27,7 @@
   },
   "features": [
     [
-      "minecraft-redux:cave/fuck_art_just_need_performance/split/pale_stone",
+      "minecraft-redux:cave/stone/dripstone_calcite",
       "minecraft-redux:cave/fuck_art_just_need_performance/split/smooth_stone",
       "minecraft-redux:cave/fuck_art_just_need_performance/split/dark_stone"
     ],

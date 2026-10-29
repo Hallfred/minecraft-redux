@@ -1,0 +1,23 @@
+{
+  "feature": {
+    "type": "minecraft:netherrack_replace_blobs",
+    "config": {
+      "radius": { "type": "minecraft:uniform", "min_inclusive": 2, "max_inclusive": 4 },
+      "state": { "Name": "minecraft:calcite" },
+      "target": { "Name": "minecraft:stone" }
+    }
+  },
+  "placement": [
+    { "type": "minecraft:count", "count": 8 },
+    { "type": "minecraft:in_square" },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:uniform",
+        "min_inclusive": { "absolute": 0 },
+        "max_inclusive": { "absolute": 56 }
+      }
+    },
+    { "type": "minecraft:biome" }
+  ]
+}

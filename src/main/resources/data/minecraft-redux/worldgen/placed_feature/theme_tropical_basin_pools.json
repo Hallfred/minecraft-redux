@@ -1,8 +1,4 @@
 {
   "feature": "minecraft-redux:theme_tropical_basin_pools",
-  "placement": [
-    {
-      "type": "minecraft:biome"
-    }
-  ]
+  "placement": []
 }

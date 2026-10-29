@@ -8,7 +8,6 @@
         "minecraft-redux:painted_mountains",
         "minecraft-redux:red_oasis",
         "minecraft-redux:savanna_badlands",
-        "minecraft-redux:savanna_slopes",
-        "minecraft-redux:white_mesa"
+        "minecraft-redux:savanna_slopes"
     ]
 }
