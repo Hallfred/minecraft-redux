@@ -1,0 +1,50 @@
+{
+  "type": "minecraft:fishing",
+  "pools": [
+    {
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "minecraft-redux:fishing/fish/bluegill",
+          "weight": 15
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "minecraft-redux:fishing/fish/crappie",
+          "weight": 15
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "minecraft-redux:fishing/fish/carp",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "minecraft-redux:fishing/fish/catfish",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "minecraft-redux:fishing/fish/bass",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "conditions": [
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "biomes": "minecraft:lush_caves"
+              }
+            }
+          ],
+          "value": "minecraft-redux:fishing/fish/axolotl",
+          "weight": 1
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "minecraft:gameplay/fishing/freshwater_temperate"
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "pizza",
+  "key": {
+    "C": {
+      "item": "minecraft-redux:cheese"
+    },
+    "D": {
+      "item": "minecraft-redux:dough"
+    },
+    "T": {
+      "item": "minecraft-redux:tomato"
+    }
+  },
+  "pattern": [
+    "CCC",
+    "TTT",
+    "DDD"
+  ],
+  "result": {
+    "count": 4,
+    "id": "minecraft-redux:cheese_pizza"
+  }
+}

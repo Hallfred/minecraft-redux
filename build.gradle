@@ -55,6 +55,15 @@ processResources {
     }
 }
 
+// Datagen merges authored tag contributions into its single output for each tag.
+// Package that merged file once; keep duplicate detection for every other resource.
+def authoredResources = file('src/main/resources').toPath()
+def generatedResources = file('src/main/generated')
+sourceSets.main.resources.exclude { entry ->
+    entry.path.contains('/tags/') && entry.file.toPath().startsWith(authoredResources) &&
+            new File(generatedResources, entry.path).isFile()
+}
+
 tasks.withType(JavaCompile).configureEach {
     options.release = 21
 }
@@ -70,6 +79,10 @@ jar {
     inputs.property 'projectName', projectName
     from('LICENSE') {
         rename { "${it}_${projectName}" }
+    }
+    from('NOTICE.md')
+    from('licenses') {
+        into 'licenses'
     }
 }
 

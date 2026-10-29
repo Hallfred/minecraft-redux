@@ -1,0 +1,146 @@
+package com.haugen.redux;
+
+import com.haugen.redux.content.food.FoodCatalog;
+import com.haugen.redux.content.food.MealHealing;
+import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.phys.Vec3;
+
+public class FoodAndFishingGameTests implements FabricGameTest {
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void hungerCannotCauseStarvationOrNaturalHealing(GameTestHelper helper) {
+        var player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.setHealth(10);
+        player.getFoodData().setFoodLevel(0);
+        player.getFoodData().setExhaustion(40);
+        for (int i = 0; i < 200; i++) player.getFoodData().tick(player);
+        helper.assertTrue(player.getFoodData().getFoodLevel() == 9, "Food level must stay above the sprint threshold");
+        helper.assertTrue(player.getHealth() == 10, "Exhaustion must neither starve nor naturally heal the player");
+        helper.assertTrue(new ItemStack(Items.APPLE).get(DataComponents.FOOD).canAlwaysEat(), "Meals must be edible at full hunger");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void repeatedMealsRetainTheirHealingAndConsumption(GameTestHelper helper) {
+        var player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.setHealth(5);
+        var apples = new ItemStack(Items.APPLE, 2);
+        apples.finishUsingItem(helper.getLevel(), player);
+        apples.finishUsingItem(helper.getLevel(), player);
+        helper.assertTrue(apples.isEmpty(), "Survival eating consumes both meals");
+        var healing = ((MealHealing.Access) player).redux$mealHealing();
+        for (int i = 0; i < 24; i++) healing.tick(player);
+        helper.assertTrue(player.getHealth() == 9, "Two apples must each restore two health points, without overwriting the first meal");
+        helper.assertTrue(!player.hasEffect(MobEffects.REGENERATION), "Food healing must not overwrite an intrinsic regeneration effect");
+        var next = new ItemStack(Items.APPLE);
+        next.finishUsingItem(helper.getLevel(), player);
+        for (int i = 0; i < 6; i++) healing.tick(player);
+        next = new ItemStack(Items.APPLE);
+        next.finishUsingItem(helper.getLevel(), player);
+        for (int i = 0; i < 6; i++) healing.tick(player);
+        helper.assertTrue(player.getHealth() == 10, "A later meal must retain its own healing cadence");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void hungerBlocksHealingAndMilkReturnsItsBottle(GameTestHelper helper) {
+        var player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.setHealth(5);
+        player.addEffect(new MobEffectInstance(MobEffects.HUNGER, 200));
+        player.heal(5);
+        helper.assertTrue(player.getHealth() == 5, "Hunger must prevent healing");
+        var milk = new ItemStack(BuiltInRegistries.ITEM.get(MinecraftRedux.id("milk_bottle")));
+        var remainder = milk.finishUsingItem(helper.getLevel(), player);
+        helper.assertTrue(remainder.is(Items.GLASS_BOTTLE), "Drinking the final milk bottle returns a glass bottle");
+        helper.assertTrue(!player.hasEffect(MobEffects.HUNGER), "Milk must cleanse hunger");
+        player.heal(2);
+        helper.assertTrue(player.getHealth() == 7, "Healing must resume after cleansing");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void everyImportedRecipeAndFoodLoads(GameTestHelper helper) {
+        for (var entry : FoodCatalog.DATA.getAsJsonObject("resources").entrySet()) {
+            String prefix = "data/minecraft-redux/recipe/";
+            if (entry.getKey().startsWith(prefix)) {
+                String name = entry.getKey().substring(prefix.length()).replaceFirst("\\.json$", "");
+                helper.assertTrue(helper.getLevel().getRecipeManager().byKey(MinecraftRedux.id(name)).isPresent(), "Recipe did not load: " + name);
+                helper.assertTrue(helper.getLevel().getServer().getAdvancements().get(MinecraftRedux.id("recipes/" + name)) != null, "Recipe must unlock in the recipe book: " + name);
+            }
+        }
+        for (var element : FoodCatalog.DATA.getAsJsonArray("foods")) {
+            var definition = element.getAsJsonObject();
+            var id = ResourceLocation.parse(definition.get("id").getAsString());
+            helper.assertTrue(BuiltInRegistries.ITEM.containsKey(id), "Food or fish was not registered: " + id);
+            if (!definition.get("edible").getAsBoolean()) continue;
+            var stack = new ItemStack(BuiltInRegistries.ITEM.get(id));
+            helper.assertTrue(stack.has(DataComponents.FOOD), "Missing food properties for " + id);
+            var player = helper.makeMockPlayer(GameType.SURVIVAL);
+            player.setHealth(1);
+            stack.finishUsingItem(helper.getLevel(), player);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void regionalFishingTablesProduceRegisteredCatches(GameTestHelper helper) {
+        var params = new LootParams.Builder(helper.getLevel())
+                .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(helper.absolutePos(new net.minecraft.core.BlockPos(1, 1, 1))))
+                .withParameter(LootContextParams.TOOL, new ItemStack(Items.FISHING_ROD))
+                .create(LootContextParamSets.FISHING);
+        String prefix = "data/minecraft-redux/loot_table/fishing/";
+        for (var entry : FoodCatalog.DATA.getAsJsonObject("resources").entrySet()) {
+            if (!entry.getKey().startsWith(prefix)) continue;
+            String name = entry.getKey().substring("data/minecraft-redux/loot_table/".length()).replaceFirst("\\.json$", "");
+            var key = ResourceKey.create(Registries.LOOT_TABLE, MinecraftRedux.id(name));
+            var table = helper.getLevel().getServer().reloadableRegistries().getLootTable(key);
+            for (int i = 0; i < 8; i++) {
+                var catches = table.getRandomItems(params);
+                helper.assertTrue(catches.size() == 1 && !catches.getFirst().isEmpty(), "Missing fish or regional table: " + name);
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void mainFishingTableFallsBackAndGuideHasEveryRegion(GameTestHelper helper) {
+        var params = new LootParams.Builder(helper.getLevel())
+                .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(helper.absolutePos(new net.minecraft.core.BlockPos(1, 1, 1))))
+                .withParameter(LootContextParams.TOOL, new ItemStack(Items.FISHING_ROD))
+                .create(LootContextParamSets.FISHING);
+        var key = ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.withDefaultNamespace("gameplay/fishing/fish"));
+        var table = helper.getLevel().getServer().reloadableRegistries().getLootTable(key);
+        for (int i = 0; i < 16; i++) helper.assertTrue(!table.getRandomItems(params).isEmpty(), "Fishing must produce catches even in unlisted biomes");
+        var book = new ItemStack(com.haugen.redux.content.food.FishingContent.almanac);
+        helper.assertTrue(book.get(DataComponents.WRITTEN_BOOK_CONTENT).pages().size() == 13, "The guide must cover all twelve fishing regions");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void existingCookedWildlifeFishWorkInPreparedDishes(GameTestHelper helper) {
+        var recipe = (net.minecraft.world.item.crafting.CraftingRecipe) helper.getLevel().getRecipeManager()
+                .byKey(MinecraftRedux.id("food/crafting/fish_and_chips")).orElseThrow().value();
+        for (var fish : java.util.List.of(com.haugen.redux.registry.ReduxItems.COOKED_BASS, com.haugen.redux.registry.ReduxItems.COOKED_CATFISH)) {
+            var input = net.minecraft.world.item.crafting.CraftingInput.of(2, 2, java.util.List.of(
+                    new ItemStack(Items.BAKED_POTATO), new ItemStack(fish),
+                    new ItemStack(BuiltInRegistries.ITEM.get(MinecraftRedux.id("flour"))),
+                    new ItemStack(BuiltInRegistries.ITEM.get(MinecraftRedux.id("oil")))));
+            helper.assertTrue(recipe.matches(input, helper.getLevel()), "Existing cooked fish must remain usable in fish and chips");
+        }
+        helper.succeed();
+    }
+}

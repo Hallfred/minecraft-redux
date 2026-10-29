@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:baked_potato"
+    },
+    {
+      "item": "minecraft-redux:cheese"
+    },
+    {
+      "tag": "minecraft-redux:eggs"
+    },
+    {
+      "item": "minecraft-redux:flour"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft-redux:gnocchi"
+  }
+}

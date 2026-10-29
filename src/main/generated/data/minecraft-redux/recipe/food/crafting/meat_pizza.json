@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "pizza",
+  "key": {
+    "C": {
+      "item": "minecraft-redux:cheese"
+    },
+    "D": {
+      "item": "minecraft-redux:dough"
+    },
+    "M": [
+      {
+        "item": "minecraft:cooked_rabbit"
+      },
+      {
+        "item": "minecraft:cooked_beef"
+      },
+      {
+        "item": "minecraft:cooked_chicken"
+      },
+      {
+        "item": "minecraft:cooked_porkchop"
+      },
+      {
+        "item": "minecraft:cooked_mutton"
+      }
+    ],
+    "T": {
+      "item": "minecraft-redux:tomato"
+    }
+  },
+  "pattern": [
+    "CMC",
+    "TTT",
+    "DDD"
+  ],
+  "result": {
+    "count": 4,
+    "id": "minecraft-redux:meat_pizza"
+  }
+}

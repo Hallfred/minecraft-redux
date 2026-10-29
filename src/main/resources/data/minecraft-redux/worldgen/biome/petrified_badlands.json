@@ -75,6 +75,7 @@
     ],
     [
       "minecraft:glow_lichen",
+      "minecraft:patch_dead_bush_badlands",
       "minecraft-redux:theme_petrified_badlands_vegetation"
     ],
     []

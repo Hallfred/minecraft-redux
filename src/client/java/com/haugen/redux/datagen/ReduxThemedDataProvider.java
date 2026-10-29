@@ -19,7 +19,7 @@ final class ReduxThemedDataProvider implements DataProvider {
     ReduxThemedDataProvider(FabricDataOutput output) { this.output = output; }
     private void save(String path, JsonObject json) {
         // Authored resource files already supply these additions and must not be packaged twice.
-        if (Files.exists(output.getOutputFolder().resolveSibling("resources").resolve(path))) return;
+        if (!path.contains("/tags/") && Files.exists(output.getOutputFolder().resolveSibling("resources").resolve(path))) return;
         writes.add(DataProvider.saveStable(cache, json, output.getOutputFolder().resolve(path)));
     }
     private void tag(String registry, String namespace, String name, String... names) {

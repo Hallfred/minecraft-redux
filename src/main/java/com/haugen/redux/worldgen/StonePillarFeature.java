@@ -24,7 +24,7 @@ public final class StonePillarFeature extends Feature<NoneFeatureConfiguration> 
                     context.origin().offset(random.nextInt(9) - 4, 0, random.nextInt(9) - 4));
             var ground = level.getBlockState(base.below());
             if (!(ground.is(BlockTags.DIRT) || ground.is(BlockTags.BASE_STONE_OVERWORLD) || ground.is(BlockTags.TERRACOTTA)
-                    || ground.is(Blocks.GRAVEL) || ground.is(ThemedBlocks.SCREE) || ground.is(ThemedBlocks.MARBLE))) continue;
+                    || ground.is(Blocks.GRAVEL) || ground.is(BlockTags.SAND) || ground.is(ThemedBlocks.SCREE) || ground.is(ThemedBlocks.MARBLE))) continue;
             if (!level.getFluidState(base).isEmpty() || !level.isEmptyBlock(base)) continue;
             int height = 5 + random.nextInt(9);
             if (base.getY() + height >= level.getMaxBuildHeight()) continue;
@@ -35,13 +35,13 @@ public final class StonePillarFeature extends Feature<NoneFeatureConfiguration> 
                     if ((dx != 0 || dz != 0) && dx * dx + dz * dz > radius * radius + noise.field(base.getX() + dx, base.getZ() + dz, 7, dy + 40) * 0.6) continue;
                     BlockPos at = base.offset(dx, dy, dz);
                     var old = level.getBlockState(at);
-                    if (dy < 0 && !(old.is(BlockTags.DIRT) || old.is(BlockTags.BASE_STONE_OVERWORLD) || old.is(BlockTags.TERRACOTTA) || old.is(Blocks.GRAVEL))) continue;
+                    if (dy < 0 && !(old.is(BlockTags.DIRT) || old.is(BlockTags.BASE_STONE_OVERWORLD) || old.is(BlockTags.TERRACOTTA) || old.is(Blocks.GRAVEL) || old.is(BlockTags.SAND))) continue;
                     if (dy >= 0 && !old.canBeReplaced()) continue;
                     // Weathering may narrow a layer, but it must not leave disconnected blocks above a gap.
                     if (dy >= 0) {
                         var below = level.getBlockState(at.below());
                         if (!(below.is(BlockTags.DIRT) || below.is(BlockTags.BASE_STONE_OVERWORLD) || below.is(BlockTags.TERRACOTTA)
-                                || below.is(Blocks.GRAVEL) || below.is(Blocks.CALCITE) || below.is(Blocks.MOSSY_COBBLESTONE)
+                                || below.is(Blocks.GRAVEL) || below.is(BlockTags.SAND) || below.is(Blocks.CALCITE) || below.is(Blocks.MOSSY_COBBLESTONE)
                                 || below.is(ThemedBlocks.MARBLE) || below.is(ThemedBlocks.SCREE))) continue;
                     }
                     double weathering = noise.unit(at.getX(), at.getZ() + dy * 3, 8, 31);

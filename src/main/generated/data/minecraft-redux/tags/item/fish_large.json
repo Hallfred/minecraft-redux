@@ -1,0 +1,30 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft-redux:paiche",
+    "minecraft-redux:armoured_catfish",
+    "minecraft-redux:bass",
+    "minecraft-redux:black_seabass",
+    "minecraft-redux:carp",
+    "minecraft-redux:catfish",
+    "minecraft-redux:echo_fish",
+    "minecraft-redux:freshwater_eel",
+    "minecraft-redux:flounder",
+    "minecraft-redux:gar",
+    "minecraft-redux:dolphinfish",
+    "minecraft-redux:monkfish",
+    "minecraft-redux:muskellunge",
+    "minecraft-redux:northern_pike",
+    "minecraft-redux:oarfish",
+    "minecraft-redux:opah",
+    "minecraft-redux:painted_moray",
+    "minecraft:salmon",
+    "minecraft-redux:black_sturgeon",
+    "minecraft-redux:skate",
+    "minecraft-redux:sturgeon",
+    "minecraft-redux:swordfish",
+    "minecraft-redux:barb",
+    "minecraft-redux:walleye",
+    "minecraft-redux:wolffish"
+  ]
+}

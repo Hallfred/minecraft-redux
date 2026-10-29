@@ -3,6 +3,10 @@
   "package": "com.haugen.redux.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "FoodDataMixin",
+    "FoodHealingMixin",
+    "FishingCatchMixin",
+    "CakeFoodMixin",
     "CocoaBlockMixin",
     "CreeperMixin",
     "DrownedNautilusMixin",

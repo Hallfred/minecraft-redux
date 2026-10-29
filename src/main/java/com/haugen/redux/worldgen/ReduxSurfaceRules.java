@@ -35,7 +35,7 @@ public final class ReduxSurfaceRules {
             soil(isBiome(ReduxBiomes.ANCIENT_FOREST), Blocks.PODZOL, Blocks.DIRT),
             soil(isBiome(ReduxBiomes.CHARRED_FOREST), Blocks.COARSE_DIRT, Blocks.DIRT),
             ifTrue(isBiome(ReduxBiomes.PETRIFIED_BADLANDS), sequence(
-                ifTrue(ON_FLOOR, sequence(ifTrue(noiseCondition(Noises.SURFACE, -0.35, 0.2), state(Blocks.GRAVEL)), state(Blocks.WHITE_TERRACOTTA))),
+                ifTrue(ON_FLOOR, sequence(ifTrue(noiseCondition(Noises.SURFACE, -0.35, 0.2), state(Blocks.SAND)), state(Blocks.SANDSTONE))),
                 ifTrue(UNDER_FLOOR, state(Blocks.CLAY))))
         ));
     }

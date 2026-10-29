@@ -1222,5 +1222,29 @@
       "minecraft-redux:mob/lizard/death2"
     ],
     "subtitle": "subtitles.minecraft-redux.entity.lizard.death"
+  },
+  "fishing.1_star": {
+    "sounds": [
+      "minecraft-redux:fishing/1_star"
+    ],
+    "subtitle": "subtitles.minecraft-redux.fishing.1_star"
+  },
+  "fishing.2_star": {
+    "sounds": [
+      "minecraft-redux:fishing/2_star"
+    ],
+    "subtitle": "subtitles.minecraft-redux.fishing.2_star"
+  },
+  "fishing.3_star": {
+    "sounds": [
+      "minecraft-redux:fishing/3_star"
+    ],
+    "subtitle": "subtitles.minecraft-redux.fishing.3_star"
+  },
+  "fishing.4_star": {
+    "sounds": [
+      "minecraft-redux:fishing/4_star"
+    ],
+    "subtitle": "subtitles.minecraft-redux.fishing.4_star"
   }
 }

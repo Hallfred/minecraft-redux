@@ -11,8 +11,8 @@
     },
     {
       "element": {
-        "element_type": "minecraft:single_pool_element",
-        "location": "minecraft-redux:village/plains/zombie/houses/small_house_2",
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/zombie/houses/plains_small_house_2",
         "processors": "minecraft:zombie_plains",
         "projection": "rigid"
       },
@@ -364,6 +364,60 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "minecraft-redux:village/plains/zombie/houses/large_house_4",
+        "processors": "minecraft:zombie_plains",
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:village/plains/zombie/houses/medium_house",
+        "processors": "minecraft:zombie_plains",
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:village/plains/zombie/houses/medium_house_3",
+        "processors": "minecraft:zombie_plains",
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:village/plains/zombie/houses/medium_house_4",
+        "processors": "minecraft:zombie_plains",
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:village/plains/zombie/houses/small_house_10",
+        "processors": "minecraft:zombie_plains",
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:village/plains/zombie/houses/small_house_9",
+        "processors": "minecraft:zombie_plains",
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:village/plains/zombie/houses/stables",
         "processors": "minecraft:zombie_plains",
         "projection": "rigid"
       },

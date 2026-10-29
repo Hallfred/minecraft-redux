@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:popped_chorus_fruit"
+    },
+    {
+      "item": "minecraft:snowball"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft-redux:milk_bottle"
+    },
+    {
+      "item": "minecraft-redux:dough"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "minecraft-redux:chorus_mochi"
+  }
+}

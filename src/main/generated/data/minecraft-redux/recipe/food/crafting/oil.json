@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "oil",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    [
+      {
+        "item": "minecraft:sunflower"
+      },
+      {
+        "item": "minecraft:cocoa_beans"
+      }
+    ],
+    [
+      {
+        "item": "minecraft:sunflower"
+      },
+      {
+        "item": "minecraft:cocoa_beans"
+      }
+    ],
+    [
+      {
+        "item": "minecraft:sunflower"
+      },
+      {
+        "item": "minecraft:cocoa_beans"
+      }
+    ]
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft-redux:oil"
+  }
+}

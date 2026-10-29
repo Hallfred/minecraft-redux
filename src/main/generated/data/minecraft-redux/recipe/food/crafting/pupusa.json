@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft-redux:dough"
+    },
+    {
+      "item": "minecraft-redux:cheese"
+    },
+    {
+      "item": "minecraft-redux:oil"
+    },
+    [
+      {
+        "item": "minecraft:cooked_porkchop"
+      },
+      {
+        "item": "minecraft:cooked_chicken"
+      }
+    ]
+  ],
+  "result": {
+    "count": 4,
+    "id": "minecraft-redux:pupusa"
+  }
+}

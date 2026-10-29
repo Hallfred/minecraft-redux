@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft-redux:black_seabass",
+    "minecraft-redux:carp",
+    "minecraft-redux:flying_fish",
+    "minecraft-redux:gurnard",
+    "minecraft-redux:herring",
+    "minecraft-redux:lamprey",
+    "minecraft-redux:dolphinfish",
+    "minecraft-redux:piranha",
+    "minecraft-redux:spoonhead_sculpin",
+    "minecraft-redux:walleye"
+  ]
+}

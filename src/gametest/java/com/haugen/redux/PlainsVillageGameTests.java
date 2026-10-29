@@ -53,8 +53,9 @@ public class PlainsVillageGameTests implements FabricGameTest {
         var village = level.registryAccess().registryOrThrow(Registries.STRUCTURE)
                 .get(ResourceLocation.withDefaultNamespace("village_plains"));
         int houses = 0;
-        int villagesWithHouse = 0;
-        for (int seed = 0; seed < 64; seed++) {
+        // Added uploads increase the pool's choices. Match the exhaustive upload check's
+        // seed budget and stop as soon as this particular large house attaches.
+        for (int seed = 0; seed < 512 && houses == 0; seed++) {
             var start = village.generate(level.registryAccess(), generator, generator.getBiomeSource(),
                     level.getChunkSource().randomState(), level.getStructureManager(), seed,
                     new ChunkPos(0, 0), 0, level, biome -> true);
@@ -64,7 +65,6 @@ public class PlainsVillageGameTests implements FabricGameTest {
                             && poolPiece.getElement().toString().contains("minecraft-redux:village/plains/houses/large_house_1"))
                     .count();
             houses += count;
-            if (count > 0) villagesWithHouse++;
         }
         helper.assertTrue(houses > 0, "The custom house must actually attach in generated plains village layouts");
         helper.succeed();

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:baked_potato"
+    },
+    {
+      "tag": "minecraft-redux:eggs"
+    },
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "item": "minecraft-redux:milk_bottle"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft-redux:latke"
+  }
+}

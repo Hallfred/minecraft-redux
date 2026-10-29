@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft-redux:armoured_catfish",
+    "minecraft-redux:catfish",
+    "minecraft-redux:flounder",
+    "minecraft-redux:gar",
+    "minecraft-redux:monkfish",
+    "minecraft-redux:northern_pike",
+    "minecraft-redux:painted_moray",
+    "minecraft-redux:pale_fish",
+    "minecraft-redux:sturgeon",
+    "minecraft-redux:barb",
+    "minecraft-redux:wolffish"
+  ]
+}

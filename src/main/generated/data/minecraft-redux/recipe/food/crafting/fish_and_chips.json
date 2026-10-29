@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:baked_potato"
+    },
+    [
+      {
+        "item": "minecraft:cooked_salmon"
+      },
+      {
+        "item": "minecraft:cooked_cod"
+      },
+      {
+        "item": "minecraft-redux:cooked_bass"
+      },
+      {
+        "item": "minecraft-redux:cooked_catfish"
+      }
+    ],
+    {
+      "item": "minecraft-redux:flour"
+    },
+    {
+      "item": "minecraft-redux:oil"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft-redux:fish_and_chips"
+  }
+}

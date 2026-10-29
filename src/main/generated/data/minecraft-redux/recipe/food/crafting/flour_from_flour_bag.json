@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "flour",
+  "ingredients": [
+    [
+      {
+        "item": "minecraft-redux:flour_bag"
+      }
+    ]
+  ],
+  "result": {
+    "count": 9,
+    "id": "minecraft-redux:flour"
+  }
+}

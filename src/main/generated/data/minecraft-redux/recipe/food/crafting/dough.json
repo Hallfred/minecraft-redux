@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "dough",
+  "ingredients": [
+    [
+      {
+        "item": "minecraft:egg"
+      }
+    ],
+    {
+      "item": "minecraft-redux:flour"
+    },
+    {
+      "item": "minecraft-redux:flour"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "minecraft-redux:dough"
+  }
+}

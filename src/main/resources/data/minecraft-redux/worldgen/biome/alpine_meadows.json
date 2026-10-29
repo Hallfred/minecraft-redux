@@ -76,7 +76,12 @@
     [
       "minecraft:glow_lichen",
       "minecraft-redux:subtle_birches",
-      "minecraft-redux:theme_alpine_meadows_vegetation"
+      "minecraft-redux:theme_alpine_meadows_vegetation",
+      "minecraft:patch_large_fern",
+      "minecraft:flower_default",
+      "minecraft:patch_grass_taiga_2",
+      "minecraft:patch_pumpkin",
+      "minecraft:patch_berry_rare"
     ],
     [
       "minecraft:freeze_top_layer"

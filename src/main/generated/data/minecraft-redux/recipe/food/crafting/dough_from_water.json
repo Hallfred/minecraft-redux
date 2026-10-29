@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "dough",
+  "ingredients": [
+    {
+      "item": "minecraft:potion"
+    },
+    {
+      "item": "minecraft-redux:flour"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft-redux:dough"
+  }
+}

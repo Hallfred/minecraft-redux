@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:glow_berries"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft-redux:milk_bottle"
+    },
+    {
+      "item": "minecraft-redux:dough"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft-redux:glow_berry_crumble"
+  }
+}

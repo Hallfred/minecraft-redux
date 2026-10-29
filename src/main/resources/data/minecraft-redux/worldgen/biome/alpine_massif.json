@@ -74,7 +74,9 @@
     ],
     [
       "minecraft:glow_lichen",
-      "minecraft-redux:theme_alpine_massif_vegetation"
+      "minecraft-redux:theme_alpine_massif_vegetation",
+      "minecraft:patch_grass_taiga_2",
+      "minecraft:patch_berry_rare"
     ],
     [
       "minecraft:freeze_top_layer"

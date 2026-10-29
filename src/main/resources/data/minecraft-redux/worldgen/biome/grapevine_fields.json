@@ -74,6 +74,7 @@
     ],
     [
       "minecraft:glow_lichen",
+      "minecraft-redux:dense_cypress_placed",
       "minecraft-redux:grapevine_fields_vegetation"
     ],
     []

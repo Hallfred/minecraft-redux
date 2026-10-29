@@ -4,7 +4,7 @@
   "version": "${version}",
   "name": "Minecraft Redux",
   "description": "New creatures, plants, equipment, and world generation for Minecraft, including integrated Friends & Foes content.",
-  "license": "LicenseRef-Minecraft-Redux",
+  "license": ["LicenseRef-Minecraft-Redux", "CC-BY-NC-SA-4.0"],
   "accessWidener": "minecraft-redux.accesswidener",
   "icon": "assets/minecraft-redux/icon.png",
   "environment": "*",

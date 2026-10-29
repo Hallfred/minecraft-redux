@@ -1,0 +1,163 @@
+{
+  "type": "minecraft:fishing",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:loot_table",
+              "conditions": [
+                {
+                  "condition": "minecraft:location_check",
+                  "predicate": {
+                    "biomes": "#minecraft-redux:fishing/freshwater_cold"
+                  }
+                }
+              ],
+              "value": "minecraft-redux:fishing/freshwater_cold"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "conditions": [
+                {
+                  "condition": "minecraft:location_check",
+                  "predicate": {
+                    "biomes": "#minecraft-redux:fishing/freshwater_cool"
+                  }
+                }
+              ],
+              "value": "minecraft-redux:fishing/freshwater_cool"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "conditions": [
+                {
+                  "condition": "minecraft:location_check",
+                  "predicate": {
+                    "biomes": "#minecraft-redux:fishing/freshwater_temperate"
+                  }
+                }
+              ],
+              "value": "minecraft-redux:fishing/freshwater_temperate"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "conditions": [
+                {
+                  "condition": "minecraft:location_check",
+                  "predicate": {
+                    "biomes": "#minecraft-redux:fishing/freshwater_hot_wet"
+                  }
+                }
+              ],
+              "value": "minecraft-redux:fishing/freshwater_hot_wet"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "conditions": [
+                {
+                  "condition": "minecraft:location_check",
+                  "predicate": {
+                    "biomes": "#minecraft-redux:fishing/freshwater_hot_dry"
+                  }
+                }
+              ],
+              "value": "minecraft-redux:fishing/freshwater_hot_dry"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "conditions": [
+                {
+                  "condition": "minecraft:location_check",
+                  "predicate": {
+                    "biomes": "#minecraft-redux:fishing/saltwater_cold"
+                  }
+                }
+              ],
+              "value": "minecraft-redux:fishing/saltwater_cold"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "conditions": [
+                {
+                  "condition": "minecraft:location_check",
+                  "predicate": {
+                    "biomes": "#minecraft-redux:fishing/saltwater_cool"
+                  }
+                }
+              ],
+              "value": "minecraft-redux:fishing/saltwater_cool"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "conditions": [
+                {
+                  "condition": "minecraft:location_check",
+                  "predicate": {
+                    "biomes": "#minecraft-redux:fishing/saltwater_temperate"
+                  }
+                }
+              ],
+              "value": "minecraft-redux:fishing/saltwater_temperate"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "conditions": [
+                {
+                  "condition": "minecraft:location_check",
+                  "predicate": {
+                    "biomes": "#minecraft-redux:fishing/saltwater_warm"
+                  }
+                }
+              ],
+              "value": "minecraft-redux:fishing/saltwater_warm"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "conditions": [
+                {
+                  "condition": "minecraft:location_check",
+                  "predicate": {
+                    "biomes": "#minecraft-redux:fishing/saltwater_hot"
+                  }
+                }
+              ],
+              "value": "minecraft-redux:fishing/saltwater_hot"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "conditions": [
+                {
+                  "condition": "minecraft:location_check",
+                  "predicate": {
+                    "biomes": "#minecraft-redux:fishing/swamps"
+                  }
+                }
+              ],
+              "value": "minecraft-redux:fishing/swamps"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "conditions": [
+                {
+                  "condition": "minecraft:location_check",
+                  "predicate": {
+                    "biomes": "minecraft:deep_dark"
+                  }
+                }
+              ],
+              "value": "minecraft-redux:fishing/deep_dark"
+            },
+            {
+              "type": "minecraft:loot_table",
+              "value": "minecraft-redux:fishing/freshwater_temperate"
+            }
+          ]
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

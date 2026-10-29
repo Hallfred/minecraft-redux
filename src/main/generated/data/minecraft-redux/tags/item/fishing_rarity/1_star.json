@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft-redux:blackfish",
+    "minecraft-redux:anchovy",
+    "minecraft:axolotl_bucket",
+    "minecraft-redux:bluegill",
+    "minecraft-redux:bujurqui",
+    "minecraft:cod",
+    "minecraft-redux:crappie",
+    "minecraft-redux:freshwater_pufferfish",
+    "minecraft-redux:guppy",
+    "minecraft-redux:humpback_whitefish",
+    "minecraft-redux:killifish",
+    "minecraft:pufferfish",
+    "minecraft-redux:rainbow_wrasse",
+    "minecraft:salmon",
+    "minecraft-redux:shad",
+    "minecraft-redux:striped_perch",
+    "minecraft:tropical_fish"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft-redux:baked_golden_apple"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:glowstone_dust"
+    },
+    {
+      "item": "minecraft-redux:dough"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft-redux:golden_apple_empanada"
+  }
+}

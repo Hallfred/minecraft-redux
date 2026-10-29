@@ -76,6 +76,10 @@
       "minecraft:glow_lichen",
       "minecraft:patch_large_fern",
       "minecraft-redux:subtle_forest_oaks",
+      "minecraft:flower_default",
+      "minecraft:patch_grass_taiga_2",
+      "minecraft:patch_pumpkin",
+      "minecraft:patch_berry_rare",
       "minecraft-redux:theme_ancient_forest_vegetation"
     ],
     []

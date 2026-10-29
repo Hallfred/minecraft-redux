@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft-redux:chocolate"
+    },
+    {
+      "item": "minecraft-redux:chocolate"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft-redux:dough"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft-redux:brownie"
+  }
+}

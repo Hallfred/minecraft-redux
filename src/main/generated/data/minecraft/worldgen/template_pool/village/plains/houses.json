@@ -11,8 +11,8 @@
     },
     {
       "element": {
-        "element_type": "minecraft:single_pool_element",
-        "location": "minecraft-redux:village/plains/houses/small_house_2",
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_small_house_2",
         "processors": "minecraft:mossify_10_percent",
         "projection": "rigid"
       },
@@ -387,6 +387,60 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "minecraft-redux:village/plains/houses/large_house_4",
+        "processors": "minecraft:mossify_10_percent",
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:village/plains/houses/medium_house",
+        "processors": "minecraft:mossify_10_percent",
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:village/plains/houses/medium_house_3",
+        "processors": "minecraft:mossify_10_percent",
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:village/plains/houses/medium_house_4",
+        "processors": "minecraft:mossify_10_percent",
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:village/plains/houses/small_house_10",
+        "processors": "minecraft:mossify_10_percent",
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:village/plains/houses/small_house_9",
+        "processors": "minecraft:mossify_10_percent",
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:village/plains/houses/stables",
         "processors": "minecraft:mossify_10_percent",
         "projection": "rigid"
       },

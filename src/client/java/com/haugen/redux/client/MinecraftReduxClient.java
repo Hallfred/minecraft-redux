@@ -25,6 +25,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class MinecraftReduxClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        FoodHud.register();
         var atmosphere = com.haugen.redux.client.atmosphere.AtmosphereConfig.INSTANCE;
         MinecraftRedux.LOGGER.info("Redux atmosphere loaded (enabled={})", atmosphere.enabled);
         ThemedBiomeEffects.register();

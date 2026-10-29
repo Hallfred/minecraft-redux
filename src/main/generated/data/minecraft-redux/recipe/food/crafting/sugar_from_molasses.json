@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "sugar",
+  "ingredients": [
+    {
+      "item": "minecraft-redux:molasses"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "minecraft:sugar"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft-redux:paiche",
+    "minecraft-redux:bass",
+    "minecraft-redux:echo_fish",
+    "minecraft-redux:freshwater_eel",
+    "minecraft-redux:muskellunge",
+    "minecraft-redux:oarfish",
+    "minecraft-redux:opah",
+    "minecraft-redux:black_sturgeon",
+    "minecraft-redux:skate",
+    "minecraft-redux:swordfish"
+  ]
+}

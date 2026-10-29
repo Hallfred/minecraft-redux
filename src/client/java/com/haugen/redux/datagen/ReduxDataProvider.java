@@ -11,6 +11,7 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
+import java.nio.file.Files;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 
@@ -25,7 +26,7 @@ final class ReduxDataProvider implements DataProvider {
                 new ReduxLanguageProvider(output, registries), new ReduxBlockTagProvider(output, registries),
                 new ReduxItemTagProvider(output, registries), new ReduxLootTableProvider(output, registries),
                 new ReduxRecipeProvider(output, registries), new ReduxFeatureProvider(output, registries),
-                new ReduxTerrainProvider(output), new ReduxThemedDataProvider(output));
+                new ReduxTerrainProvider(output), new ReduxThemedDataProvider(output), new ReduxFoodProvider(output));
     }
 
     @Override public CompletableFuture<?> run(CachedOutput cache) {
@@ -39,7 +40,14 @@ final class ReduxDataProvider implements DataProvider {
         for (var provider : providers) future = future.thenCompose(ignored -> provider.run(collect));
         return future.thenRun(() -> {
             try {
-                for (var file : files.entrySet()) cache.writeIfNeeded(file.getKey(), file.getValue(), Hashing.sha1().hashBytes(file.getValue()));
+                for (var file : files.entrySet()) {
+                    byte[] bytes = file.getValue();
+                    Path relative = output.getOutputFolder().relativize(file.getKey());
+                    Path authored = output.getOutputFolder().resolveSibling("resources").resolve(relative);
+                    if (relative.toString().replace('\\', '/').contains("/tags/") && Files.isRegularFile(authored))
+                        bytes = merge(file.getKey(), Files.readAllBytes(authored), bytes);
+                    cache.writeIfNeeded(file.getKey(), bytes, Hashing.sha256().hashBytes(bytes));
+                }
             } catch (IOException exception) { throw new UncheckedIOException(exception); }
             ReduxWorldgenValidation.verify(output.getOutputFolder());
         });

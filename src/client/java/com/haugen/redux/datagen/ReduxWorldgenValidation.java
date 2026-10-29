@@ -55,7 +55,7 @@ public final class ReduxWorldgenValidation {
 			var registries = RegistryDataLoader.load(resources,
 					RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY), RegistryDataLoader.WORLDGEN_REGISTRIES);
 			ReduxGrapevineValidation.verify(resources, registries);
-			ReduxContentValidation.verify(registries);
+			ReduxContentValidation.verify(resources, registries);
 			verifyStructureRarity(registries);
 			verifyStrongholds(registries);
 			verifyOceanSlopes(resources, registries);

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:fishing",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft-redux:pale_fish"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

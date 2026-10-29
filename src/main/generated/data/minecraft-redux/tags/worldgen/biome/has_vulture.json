@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:is_badlands",
+    "minecraft:desert",
+    "minecraft-redux:scorched_dunes",
+    "minecraft-redux:petrified_badlands",
+    "minecraft-redux:golden_wilds",
+    "minecraft-redux:marble_cliffs",
+    "minecraft-redux:charred_forest"
+  ]
+}

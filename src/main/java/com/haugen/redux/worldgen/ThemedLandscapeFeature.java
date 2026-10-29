@@ -45,7 +45,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
             // Lake-stage excavation precedes ores and vegetation, after neighboring terrain passes finish.
             BlockPos center = groundSurface(level, x0 + 4 + random.nextInt(8), z0 + 4 + random.nextInt(8));
             int rarity = theme.equals("cypress_fields") ? 14 : 9;
-            if (biomes.apply(center).is(ReduxBiomes.byName(theme)) && random.nextInt(rarity) == 0) {
+            if (biomes.apply(center).is(ReduxBiomes.byName(theme)) && random.nextInt(rarity) == 1) {
                 spring(level, center, theme.equals("tropical_basin"), noise);
             }
             return true;
@@ -63,7 +63,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
             // Earlier tree features can raise the heightmap into their crowns. Landmarks belong on soil.
             if (biomes.apply(center).is(ReduxBiomes.byName(theme))) {
                 if (theme.equals("ancient_forest")) ancientTree(level, center, random);
-                if (theme.equals("petrified_badlands") && random.nextInt(7) == 0) fossil(level, center);
+                if (theme.equals("petrified_badlands") && random.nextInt(42) == 0) fossil(level, center);
             }
         }
         return true;
@@ -86,7 +86,6 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
     private static java.util.function.Function<BlockPos, net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> biomeQuery(
             WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator) {
         var manager = level.getBiomeManager();
-        if (manager == null) return level::getBiome; // Bounded test terrain has its own explicit biome map.
         var sampler = level.getLevel().getChunkSource().randomState().sampler();
         var source = generator.getBiomeSource();
         java.util.Map<BlockPos, net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> cache = new java.util.HashMap<>();
@@ -167,7 +166,12 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
                 column(level, pos, (int)Math.round(mix(height, valley, weight)), Blocks.GRASS_BLOCK, Blocks.DIRT, 1, depth + 3);
             }
             case "scorched_dunes" -> column(level, pos, height, Blocks.RED_SAND, Blocks.RED_SANDSTONE, depth + 1, 3);
-            case "petrified_badlands" -> column(level, pos, height, noise.field(x, z, 35, 20) > 0 ? Blocks.GRAVEL : Blocks.WHITE_TERRACOTTA, Blocks.CLAY, depth + 1, 3);
+            case "petrified_badlands" -> {
+                boolean grassy = noise.field(x, z, 18, 49) + noise.field(x, z, 9, 50) * 0.25 > 0.3;
+                Block cover = grassy ? Blocks.GRASS_BLOCK
+                        : noise.field(x, z, 35, 20) > 0 ? Blocks.SAND : Blocks.SANDSTONE;
+                column(level, pos, height, cover, grassy ? Blocks.DIRT : Blocks.CLAY, grassy ? 1 : depth + 1, 3);
+            }
             case "ancient_forest" -> column(level, pos, height, Blocks.PODZOL, Blocks.DIRT, 1, depth + 2);
             case "charred_forest" -> column(level, pos, height, Blocks.COARSE_DIRT, Blocks.DIRT, depth, 3);
             case "alpine_meadows", "golden_wilds" -> {
@@ -346,8 +350,10 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
                 }
             }
             case "petrified_badlands" -> {
-                if (random.nextInt(180) == 0) for (int y = 0, height = 3 + random.nextInt(4); y < height; y++) set(level, pos.above(y), ThemedBlocks.CHARRED_WOOD);
-                else if (random.nextInt(3) == 0) set(level, pos, ThemedBlocks.ASH);
+                if (ground.is(Blocks.GRASS_BLOCK)) {
+                    if (random.nextInt(4) == 0) plant(level, pos, Blocks.SHORT_GRASS);
+                } else if (random.nextInt(180) == 0) for (int y = 0, height = 3 + random.nextInt(4); y < height; y++) set(level, pos.above(y), ThemedBlocks.CHARRED_WOOD);
+                else if (random.nextInt(7) == 0) set(level, pos, ThemedBlocks.ASH);
             }
             default -> { }
         }

@@ -49,6 +49,8 @@ public class MinecraftRedux implements ModInitializer {
         com.haugen.redux.content.plant.BiomePlants.register();
         ReduxWorldGeneration.register();
         SpearContent.register();
+        com.haugen.redux.content.food.FoodContent.register();
+        com.haugen.redux.content.food.FishingContent.register();
         LOGGER.info("Initialized {}", MOD_ID);
     }
 }
