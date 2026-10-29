@@ -1,6 +1,13 @@
 {
   "replace": false,
   "values": [
+    "minecraft-redux:sandstone_valley",
+    "minecraft-redux:desert_spires",
+    "minecraft-redux:desert_oasis",
+    "minecraft-redux:ancient_sands",
+    "minecraft-redux:desert_canyon",
+    "minecraft-redux:lush_desert",
+    "minecraft-redux:red_oasis",
     "minecraft-redux:scorched_dunes"
   ]
 }

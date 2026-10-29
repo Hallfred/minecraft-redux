@@ -37,8 +37,6 @@ import java.util.Optional;
  */
 @Mixin(StructureTemplate.class)
 public final class StructureEntityProcessorMixin {
-    @Unique
-    private static final ThreadLocal<StructureProcessingContext> friendsandfoes_context = new ThreadLocal<>();
     @Shadow
     @Final
     private List<StructureEntityInfo> entityInfoList;
@@ -64,55 +62,6 @@ public final class StructureEntityProcessorMixin {
 
                     target = "Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate;placeEntities(Lnet/minecraft/world/level/ServerLevelAccessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Mirror;Lnet/minecraft/world/level/block/Rotation;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/levelgen/structure/BoundingBox;Z)V"
 
-            )
-    )
-    private void friendsandfoes_captureContext(
-            ServerLevelAccessor world,
-            BlockPos pos,
-            BlockPos pivot,
-            StructurePlaceSettings placementData,
-            RandomSource random,
-            int flags,
-            CallbackInfoReturnable<Boolean> cir
-    ) {
-        friendsandfoes_context.set(new StructureProcessingContext(
-                world,
-                placementData,
-                pos,
-                pivot,
-                entityInfoList
-        ));
-    }
-
-    @Inject(
-            method = "placeInWorld",
-            at = @At(
-                    value = "INVOKE",
-                    shift = At.Shift.AFTER,
-
-                    target = "Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate;placeEntities(Lnet/minecraft/world/level/ServerLevelAccessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Mirror;Lnet/minecraft/world/level/block/Rotation;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/levelgen/structure/BoundingBox;Z)V"
-
-            )
-    )
-    private void friendsandfoes_clearContext(
-            ServerLevelAccessor serverLevelAccessor,
-            BlockPos structurePiecePos,
-            BlockPos structurePiecePivotPos,
-            StructurePlaceSettings structurePlaceSettings,
-            RandomSource randomSource,
-            int i,
-            CallbackInfoReturnable<Boolean> cir
-    ) {
-        friendsandfoes_context.remove();
-    }
-
-    @Inject(
-            method = "placeInWorld",
-            at = @At(
-                    value = "INVOKE",
-
-                    target = "Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate;placeEntities(Lnet/minecraft/world/level/ServerLevelAccessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Mirror;Lnet/minecraft/world/level/block/Rotation;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/levelgen/structure/BoundingBox;Z)V"
-
             ),
             cancellable = true
     )
@@ -125,7 +74,10 @@ public final class StructureEntityProcessorMixin {
             int flags,
             CallbackInfoReturnable<Boolean> cir
     ) {
-        StructureProcessingContext ctx = friendsandfoes_context.get();
+        // Keep context on the stack: cancellation, exceptions and nested placements
+        // cannot leave a world retained by a generation worker.
+        StructureProcessingContext ctx = new StructureProcessingContext(serverWorldAccess,
+                structurePlacementData, structurePiecePos, structurePieceBottomCenterPos, entityInfoList);
 
         if (ctx.structurePlacementData().getProcessors().stream().noneMatch(p -> p instanceof StructureEntityProcessor)) {
             return;
@@ -162,7 +114,7 @@ public final class StructureEntityProcessorMixin {
             }
         }
 
-        cir.cancel();
+        cir.setReturnValue(true);
     }
 
     @Unique

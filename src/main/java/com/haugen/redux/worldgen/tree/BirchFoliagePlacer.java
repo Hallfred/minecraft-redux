@@ -14,15 +14,11 @@ import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerTy
 
 public class BirchFoliagePlacer extends FoliagePlacer {
 
-  public static final MapCodec<BirchFoliagePlacer> CODEC = RecordCodecBuilder.mapCodec((instance) -> {
-    return createCodec(instance).apply(instance, BirchFoliagePlacer::new);
-  });
+  public static final MapCodec<BirchFoliagePlacer> CODEC = RecordCodecBuilder.mapCodec((instance) -> createCodec(instance).apply(instance, BirchFoliagePlacer::new));
   protected final int height;
 
   protected static <P extends BirchFoliagePlacer> Products.P3<RecordCodecBuilder.Mu<P>, IntProvider, IntProvider, Integer> createCodec(RecordCodecBuilder.Instance<P> builder) {
-    return foliagePlacerParts(builder).and(Codec.intRange(0, 16).fieldOf("height").forGetter((placer) -> {
-      return placer.height;
-    }));
+    return foliagePlacerParts(builder).and(Codec.intRange(0, 16).fieldOf("height").forGetter((placer) -> placer.height));
   }
 
   public BirchFoliagePlacer(IntProvider radius, IntProvider offset, int height) {
@@ -37,10 +33,10 @@ public class BirchFoliagePlacer extends FoliagePlacer {
   protected void createFoliage(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, int trunkHeight, FoliageAttachment treeNode,
       int foliageHeight, int radius, int offset) {
     for (int i = offset; i >= offset - foliageHeight; --i) {
-      int j = Math.max(Math.min(radius + treeNode.radiusOffset() - 1 - i / 2, 3), 0);
+      int j = Math.clamp(radius + treeNode.radiusOffset() - 1 - i / 2, 0, 3);
       if (i == offset - foliageHeight) {
         this.generateDiagonal(world, placer, random, config, treeNode.pos(), radius, i, treeNode.doubleTrunk());
-      } else if (j == 2 && Math.max(Math.min(radius + treeNode.radiusOffset() - 2 - i / 2, 3), 0) == 1) {
+      } else if (j == 2 && Math.clamp(radius + treeNode.radiusOffset() - 2 - i / 2, 0, 3) == 1) {
         this.generateCircle(world, placer, random, config, treeNode.pos(), j, i, treeNode.doubleTrunk());
       } else if (j == 3) {
         this.generateCircularSquare(world, placer, random, config, treeNode.pos(), j, i, treeNode.doubleTrunk());

@@ -2,7 +2,6 @@ package com.haugen.redux.datagen;
 
 import com.google.gson.*;
 import com.haugen.redux.MinecraftRedux;
-import com.haugen.redux.registry.ReduxBiomes;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.CachedOutput;
@@ -104,7 +103,7 @@ final class ReduxContentProvider {
         var removal = com.haugen.redux.content.removal.ReduxContentRemovalPolicy.INSTANCE;
         for (var set : List.of(com.haugen.redux.content.wood.WoodContent.CYPRESS)) {
             language.addProperty("tag.item.minecraft-redux." + set.name + "_logs", title(set.name) + " Logs");
-            var treeBlocks = Set.of(set.log, set.leaves, set.sapling, set.pottedSapling);
+            var treeBlocks = Set.of(set.log, set.wood, set.leaves, set.sapling, set.pottedSapling);
             for (var entry : set.blocks.entrySet()) {
                 if (!treeBlocks.contains(entry.getValue())) continue;
                 String name = entry.getKey(), sourceName = name.replace(set.name, "oak");
@@ -138,14 +137,18 @@ final class ReduxContentProvider {
         }
     }
     private void biomeTags(ZipFile vanilla) throws IOException {
-        var definitions = ReduxBiomes.definitions();
-        tag("worldgen/biome", "is_overworld", definitions.stream().map(definition -> definition.key().location().toString()).sorted().toList());
+        var definitions = ReduxBiomeTagCatalog.load();
+        var ids = definitions.keySet().stream().map(Object::toString).sorted().toList();
+        tag("worldgen/biome", "is_overworld", ids);
+        tag("worldgen/biome", "minecraft-redux:all_biomes", ids);
+        definitions.forEach((id, definition) -> definition.tags().forEach(name ->
+                tag("worldgen/biome", name, List.of(id.toString()))));
         String prefix = "data/minecraft/tags/worldgen/biome/";
         for (var entry : vanilla.stream().filter(entry -> entry.getName().startsWith(prefix) && entry.getName().endsWith(".json")).toList()) {
             try (var reader = new InputStreamReader(vanilla.getInputStream(entry), StandardCharsets.UTF_8)) {
                 var values = JsonParser.parseReader(reader).getAsJsonObject().getAsJsonArray("values");
-                var additions = definitions.stream().filter(definition -> values.contains(new JsonPrimitive(definition.vanillaSource().location().toString())))
-                        .map(definition -> definition.key().location().toString()).sorted().toList();
+                var additions = definitions.entrySet().stream().filter(definition -> values.contains(new JsonPrimitive(definition.getValue().vanillaSource().toString())))
+                        .map(definition -> definition.getKey().toString()).sorted().toList();
                 if (!additions.isEmpty()) tag("worldgen/biome", entry.getName().substring(prefix.length(), entry.getName().length() - 5), additions);
             }
         }

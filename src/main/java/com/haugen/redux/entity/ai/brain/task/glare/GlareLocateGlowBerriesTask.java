@@ -2,87 +2,39 @@ package com.haugen.redux.entity.ai.brain.task.glare;
 
 import com.haugen.redux.entity.GlareEntity;
 import com.haugen.redux.entity.ai.brain.GlareBrain;
+import com.haugen.redux.entity.ai.brain.task.RandomBlockSearchTask;
 import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.TimeUtil;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.ai.behavior.Behavior;
 import net.minecraft.world.entity.ai.memory.MemoryStatus;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.CaveVines;
-import net.minecraft.world.level.block.state.BlockState;
-
-import java.util.ArrayList;
-import java.util.List;
+import org.jetbrains.annotations.Nullable;
 import java.util.Map;
-import java.util.function.Predicate;
 
-public final class GlareLocateGlowBerriesTask extends Behavior<GlareEntity> {
+public final class GlareLocateGlowBerriesTask extends RandomBlockSearchTask<GlareEntity> {
     public GlareLocateGlowBerriesTask() {
         super(Map.of(
                 ReduxMemoryModuleTypes.GLARE_LOCATING_GLOW_BERRIES_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT,
-                ReduxMemoryModuleTypes.GLARE_GLOW_BERRIES_POS.get(), MemoryStatus.VALUE_ABSENT
-        ));
+                ReduxMemoryModuleTypes.GLARE_GLOW_BERRIES_POS.get(), MemoryStatus.VALUE_ABSENT), 16, 8);
     }
 
     @Override
-    protected boolean checkExtraStartConditions(ServerLevel world, GlareEntity glare) {
-        return !glare.isLeashed()
-                && !glare.isOrderedToSit()
-                && !glare.isPassenger()
-                && glare.getItemBySlot(EquipmentSlot.MAINHAND).isEmpty();
+    protected boolean checkExtraStartConditions(ServerLevel level, GlareEntity mob) {
+        return !mob.isLeashed() && !mob.isOrderedToSit() && !mob.isPassenger()
+                && mob.getItemBySlot(EquipmentSlot.MAINHAND).isEmpty();
     }
 
     @Override
-    protected void start(ServerLevel world, GlareEntity glare, long time) {
-        BlockPos glowBerriesPos = this.findNearestGlowBerries(glare);
-
-        if (glowBerriesPos == null) {
-            GlareBrain.setLocatingGlowBerriesCooldown(glare, TimeUtil.rangeOfSeconds(10, 10));
-            return;
-        }
-
-        ResourceKey<Level> registryKey = glare.level().dimension();
-        glare.getBrain().setMemory(ReduxMemoryModuleTypes.GLARE_GLOW_BERRIES_POS.get(), GlobalPos.of(registryKey, glowBerriesPos));
+    protected boolean isCandidate(ServerLevel level, GlareEntity mob, BlockPos pos) {
+        return CaveVines.hasGlowBerries(level.getBlockState(pos));
     }
 
-    private BlockPos findNearestGlowBerries(GlareEntity glare) {
-        int horizontalRange = 16;
-        int verticalRange = 8;
-
-        List<BlockPos> glowBerries = this.findAllGlowBerriesInRange(glare.blockPosition(), horizontalRange, verticalRange, (blockPos) -> {
-            BlockState blockState = glare.level().getBlockState(blockPos);
-            return CaveVines.hasGlowBerries(blockState);
-        });
-
-        if (glowBerries.isEmpty()) {
-            return null;
-        }
-
-        return glowBerries.get(glare.getRandom().nextInt(glowBerries.size()));
-    }
-
-    private List<BlockPos> findAllGlowBerriesInRange(
-            BlockPos glarePos,
-            int horizontalRange,
-            int verticalRange,
-            Predicate<BlockPos> condition
-    ) {
-        List<BlockPos> buttons = new ArrayList<>();
-
-        for (BlockPos blockPos : BlockPos.withinManhattan(glarePos, horizontalRange, verticalRange, horizontalRange)) {
-            BlockPos possibleGlowBerriesBlockPos = blockPos.mutable();
-
-            if (!condition.test(possibleGlowBerriesBlockPos)) {
-                continue;
-            }
-
-            buttons.add(possibleGlowBerriesBlockPos);
-        }
-
-        return buttons;
+    @Override
+    protected void onResult(ServerLevel level, GlareEntity mob, @Nullable BlockPos pos) {
+        if (pos == null) GlareBrain.setLocatingGlowBerriesCooldown(mob, TimeUtil.rangeOfSeconds(10, 10));
+        else mob.getBrain().setMemory(ReduxMemoryModuleTypes.GLARE_GLOW_BERRIES_POS.get(), GlobalPos.of(level.dimension(), pos));
     }
 }

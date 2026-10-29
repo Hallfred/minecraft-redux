@@ -152,10 +152,10 @@ public final class ReduxEntities {
 
     private static <T extends Entity> EntityType<T> register(String path, EntityType.Builder<T> builder) {
         var id = MinecraftRedux.id(path);
-        return Registry.register(BuiltInRegistries.ENTITY_TYPE, id, builder.build(id.toString()));
+        return Registry.register(BuiltInRegistries.ENTITY_TYPE, id, EntityTypeRegistration.build(builder, id.toString()));
     }
 
-    public static void register() {
+    public static void registerAdditionalAttributes() {
         FabricDefaultAttributeRegistry.register(HEROBRINE, Herobrine.createAttributes());
         FabricDefaultAttributeRegistry.register(ZOMBIE_NAUTILUS, ZombieNautilus.createAttributes());
         FabricDefaultAttributeRegistry.register(NAUTILUS, AbstractNautilus.createAttributes());

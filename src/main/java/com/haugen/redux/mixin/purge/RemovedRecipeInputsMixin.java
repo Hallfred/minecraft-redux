@@ -25,7 +25,7 @@ public abstract class RemovedRecipeInputsMixin {
         var manager = getRecipeManager();
         var registries = fullRegistries().get();
         var retained = manager.getRecipes().stream().filter(holder -> ReduxContentRemovalPolicy.INSTANCE
-                .removesRecipe(holder.id(), holder.value(), registries)).toList();
+                .retainsRecipe(holder.id(), holder.value(), registries)).toList();
         manager.replaceRecipes(retained);
     }
 }

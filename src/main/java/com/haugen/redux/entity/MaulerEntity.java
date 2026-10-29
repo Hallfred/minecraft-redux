@@ -60,7 +60,6 @@ import java.util.ArrayList;
 import java.util.Objects;
 import java.util.UUID;
 
-@SuppressWarnings({"rawtypes", "unchecked"})
 public final class MaulerEntity extends Animal implements NeutralMob, AnimatedEntity {
     public static final int MIN_TICKS_UNTIL_NEXT_BURROWING = 3000;
     public static final int MAX_TICKS_UNTIL_NEXT_BURROWING = 6000;

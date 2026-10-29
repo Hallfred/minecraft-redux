@@ -4,7 +4,6 @@ import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.worldgen.ReduxConfiguredFeatures;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder;
-import net.fabricmc.fabric.api.registry.StrippableBlockRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.*;
@@ -19,7 +18,6 @@ import java.util.Collections;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.registry.CompostingChanceRegistry;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 
 /** Cypress tree blocks, including legacy building blocks retained for saved worlds. */
 public final class CypressTree {

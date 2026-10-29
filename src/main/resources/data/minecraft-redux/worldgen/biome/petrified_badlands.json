@@ -23,7 +23,8 @@
   },
   "features": [
     [
-      "minecraft-redux:theme_petrified_badlands_terrain"
+      "minecraft-redux:theme_petrified_badlands_terrain",
+      "minecraft-redux:desert/sandstone"
     ],
     [
       "minecraft:lake_lava_underground"
@@ -41,12 +42,6 @@
     [
       "minecraft:ore_dirt",
       "minecraft:ore_gravel",
-      "minecraft:ore_granite_upper",
-      "minecraft:ore_granite_lower",
-      "minecraft:ore_diorite_upper",
-      "minecraft:ore_diorite_lower",
-      "minecraft:ore_andesite_upper",
-      "minecraft:ore_andesite_lower",
       "minecraft:ore_tuff",
       "minecraft:ore_coal_upper",
       "minecraft:ore_coal_lower",
@@ -74,6 +69,7 @@
       "minecraft:spring_lava"
     ],
     [
+      "minecraft-redux:desert/lush/cacti",
       "minecraft:glow_lichen",
       "minecraft:patch_dead_bush_badlands",
       "minecraft-redux:theme_petrified_badlands_vegetation"

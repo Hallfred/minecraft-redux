@@ -1,6 +1,5 @@
 package com.haugen.redux.entity.animation.animator.loader.json;
 
-import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.entity.animation.AnimationDefinition;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
@@ -19,21 +18,9 @@ public final class AnimationHolder {
     public static final AnimationDefinition EMPTY_ANIMATION = new AnimationDefinition("empty", 0f, false, Map.of());
 
     private final ResourceLocation key;
-    @Nullable
-    private AnimationDefinition value;
-    private boolean absentWarned;
 
     AnimationHolder(ResourceLocation key) {
         this.key = key;
-    }
-
-    void unbind() {
-        value = null;
-        absentWarned = false;
-    }
-
-    void bind(AnimationDefinition value) {
-        this.value = value;
     }
 
     /**
@@ -47,15 +34,8 @@ public final class AnimationHolder {
      * Gets the currently loaded animation. If the animation has not been loaded, returns {@link #EMPTY_ANIMATION}.
      */
     public AnimationDefinition get() {
-        final var result = value;
-        if (result == null) {
-            if (!absentWarned) {
-                absentWarned = true;
-                MinecraftRedux.LOGGER.warn("Missing entity animation {}", key);
-            }
-            return EMPTY_ANIMATION;
-        }
-        return result;
+        final var result = getOrNull();
+        return result == null ? EMPTY_ANIMATION : result;
     }
 
     /**
@@ -63,13 +43,13 @@ public final class AnimationHolder {
      */
     @Nullable
     public AnimationDefinition getOrNull() {
-        return value;
+        return AnimationLoader.current().getAnimation(key);
     }
 
     /**
      * Returns whether the animation has been loaded.
      */
     public boolean isBound() {
-        return value != null;
+        return getOrNull() != null;
     }
 }

@@ -3,12 +3,13 @@
   "group": "chest",
   "category": "misc",
   "key": {
-    "#": { "tag": "minecraft:logs" }
+    "#": {
+      "tag": "minecraft:logs"
+    }
   },
   "pattern": [
     "###",
-    "# #",
-    "###"
+    "# #"
   ],
   "result": {
     "count": 4,

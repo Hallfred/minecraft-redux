@@ -9,12 +9,21 @@ on: [pull_request, push]
 jobs:
   build:
     runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        runtime: [21, 25]
     steps:
       - name: checkout repository
         uses: actions/checkout@v6
       - name: validate gradle wrapper
         uses: gradle/actions/wrapper-validation@v6
-      - name: setup jdk
+      - name: setup game runtime
+        id: runtime
+        uses: actions/setup-java@v5
+        with:
+          java-version: '${{ matrix.runtime }}'
+          distribution: 'microsoft'
+      - name: setup build jdk
         uses: actions/setup-java@v5
         with:
           java-version: '25'
@@ -23,10 +32,18 @@ jobs:
         run: chmod +x ./gradlew
       - name: generate and validate data
         run: xvfb-run -a ./gradlew runDatagen
+      - name: verify generated data is committed
+        run: |
+          changes=$(git status --porcelain --untracked-files=all -- src/main/generated)
+          if [ -n "$changes" ]; then
+            printf '%s\n' "$changes"
+            git diff -- src/main/generated
+            exit 1
+          fi
       - name: build
-        run: ./gradlew build
+        run: ./gradlew build -PgameTestJavaVersion=${{ matrix.runtime }} "-Dorg.gradle.java.installations.paths=${{ steps.runtime.outputs.path }}"
       - name: capture build artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: Artifacts
+          name: Artifacts-java-${{ matrix.runtime }}
           path: build/libs/

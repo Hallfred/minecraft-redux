@@ -10,6 +10,7 @@ import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -37,13 +38,46 @@ import java.util.Map;
 
 public class ThemedBiomeGameTests implements FabricGameTest {
     @GameTest(template = EMPTY_STRUCTURE)
+    public void explicitOverworldAndBiomeTagsIncludeThemedBiomes(GameTestHelper helper) throws Exception {
+        var resources = helper.getLevel().getServer().getResourceManager();
+        var registries = helper.getLevel().registryAccess();
+        var biomeRegistry = registries.registryOrThrow(Registries.BIOME);
+        try (var reader = resources.getResourceOrThrow(net.minecraft.resources.ResourceLocation.withDefaultNamespace("dimension/overworld.json")).openAsReader()) {
+            var json = com.google.gson.JsonParser.parseReader(reader).getAsJsonObject().getAsJsonObject("generator").get("biome_source");
+            var source = net.minecraft.world.level.biome.BiomeSource.CODEC.parse(registries.createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE), json).getOrThrow();
+            for (var key : ReduxBiomes.keys())
+                helper.assertTrue(source.possibleBiomes().stream().anyMatch(biome -> biome.is(key)), "Explicit Overworld source needs " + key.location());
+            net.minecraft.world.level.biome.FeatureSorter.buildFeaturesPerStep(source.possibleBiomes().stream().toList(), biome -> biome.value().getGenerationSettings().features(), true);
+        }
+        try (var input = ThemedBiomeGameTests.class.getResourceAsStream("/redux/biome-tags.json")) {
+            helper.assertTrue(input != null, "Every authored biome needs tag metadata");
+            var catalog = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(input, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+            for (var entry : catalog.entrySet()) {
+                var id = MinecraftRedux.id(entry.getKey());
+                var biome = biomeRegistry.getHolderOrThrow(net.minecraft.resources.ResourceKey.create(Registries.BIOME, id));
+                helper.assertTrue(biome.is(net.minecraft.tags.BiomeTags.IS_OVERWORLD), "Authored biome must be an Overworld biome: " + id);
+                for (var tag : entry.getValue().getAsJsonObject().getAsJsonArray("tags")) {
+                    var key = net.minecraft.tags.TagKey.create(Registries.BIOME, net.minecraft.resources.ResourceLocation.parse(tag.getAsString()));
+                    helper.assertTrue(biome.is(key), "Biome " + id + " needs its declared tag " + key.location());
+                }
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
     public void biomeCatalogMatchesLoadedDataAndRejectsRetiredThemes(GameTestHelper helper) {
         var biomes = helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME);
         var loaded = biomes.keySet().stream().filter(id -> id.getNamespace().equals(MinecraftRedux.MOD_ID))
                 .collect(java.util.stream.Collectors.toSet());
         var declared = ReduxBiomes.keys().stream().map(net.minecraft.resources.ResourceKey::location)
                 .collect(java.util.stream.Collectors.toSet());
-        helper.assertTrue(loaded.equals(declared), "Loaded biomes and the catalog must agree");
+        var authored = helper.getLevel().getServer().getResourceManager().listResources("worldgen/biome",
+                        id -> id.getNamespace().equals(MinecraftRedux.MOD_ID) && id.getPath().endsWith(".json"))
+                .keySet().stream().map(id -> MinecraftRedux.id(id.getPath().substring("worldgen/biome/".length(), id.getPath().length() - 5)))
+                .collect(java.util.stream.Collectors.toSet());
+        helper.assertTrue(loaded.equals(authored), "Loaded biomes must match the authored biome JSON definitions");
+        helper.assertTrue(loaded.containsAll(declared), "Every landscape theme needs a loaded biome definition");
         for (var definition : ReduxBiomes.definitions()) {
             helper.assertTrue(biomes.containsKey(definition.vanillaSource()), "Missing tag-inheritance source for " + definition.name());
             helper.assertTrue(ReduxBiomes.byName(definition.name()).equals(definition.key()), "Biome lookup must retain its registry key");
@@ -122,9 +156,17 @@ public class ThemedBiomeGameTests implements FabricGameTest {
                 MinecraftRedux.LOGGER.info("Generating a real {} chunk through the full noise, terrain, and decoration pipeline", wetland.location());
                 var chunk = level.getChunk(0, 0);
                 helper.assertTrue(chunk.getNoiseBiome(0, 16, 0).is(wetland), "Chunk must use the requested wetland biome: " + wetland.location());
+                var sampledChunks = new java.util.ArrayList<net.minecraft.world.level.chunk.LevelChunk>();
+                sampledChunks.add(chunk);
+                // Bamboo grows in noise patches. Feature additions change its placement seed,
+                // so sample a neighborhood instead of requiring a stalk in one particular chunk.
+                if (wetland.equals(ReduxBiomes.BAMBOO_WETLANDS)) {
+                    for (int cx = -1; cx <= 1; cx++) for (int cz = -1; cz <= 1; cz++)
+                        if (cx != 0 || cz != 0) sampledChunks.add(level.getChunk(cx, cz));
+                }
                 long peat = 0, bamboo = 0;
-                for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) for (int y = level.getMinBuildHeight(); y < level.getMaxBuildHeight(); y++) {
-                    var state = chunk.getBlockState(new BlockPos(x, y, z));
+                for (var sampled : sampledChunks) for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) for (int y = level.getMinBuildHeight(); y < level.getMaxBuildHeight(); y++) {
+                    var state = sampled.getBlockState(new BlockPos(x, y, z));
                     if (state.is(ThemedBlocks.PEAT_MUD)) peat++;
                     if (state.is(Blocks.BAMBOO)) bamboo++;
                 }
@@ -532,7 +574,7 @@ public class ThemedBiomeGameTests implements FabricGameTest {
     public void marshDeltasAreAttachedAndFormWaterWithMudBanks(GameTestHelper helper) {
         var marsh = helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME).getOrThrow(ReduxBiomes.MARSH);
         var configured = net.minecraft.resources.ResourceKey.create(Registries.CONFIGURED_FEATURE, MinecraftRedux.id("marsh_delta"));
-        var attached = marsh.getGenerationSettings().features().stream().flatMap(set -> set.stream())
+        var attached = marsh.getGenerationSettings().features().stream().flatMap(HolderSet::stream)
                 .filter(holder -> holder.value().feature().is(configured)).findFirst();
         helper.assertTrue(attached.isPresent(), "Marsh deltas must be attached to biome generation");
         var delta = attached.orElseThrow().value();

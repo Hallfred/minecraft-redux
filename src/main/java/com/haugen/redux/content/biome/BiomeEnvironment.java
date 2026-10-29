@@ -7,7 +7,6 @@ import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -45,8 +44,9 @@ public final class BiomeEnvironment {
                 }
             });
     public static final EntityType<Tumbleweed> TUMBLEWEED = Registry.register(BuiltInRegistries.ENTITY_TYPE,
-            MinecraftRedux.id("tumbleweed"), EntityType.Builder.<Tumbleweed>of(Tumbleweed::new, MobCategory.MISC)
-                    .sized(0.5F, 0.5F).clientTrackingRange(8).updateInterval(3).build("minecraft-redux:tumbleweed"));
+            MinecraftRedux.id("tumbleweed"), com.haugen.redux.registry.EntityTypeRegistration.build(
+                    EntityType.Builder.of(Tumbleweed::new, MobCategory.MISC)
+                            .sized(0.5F, 0.5F).clientTrackingRange(8).updateInterval(3), "minecraft-redux:tumbleweed"));
 
     public static boolean goldenHaze(Level level, Holder<Biome> biome) {
         return biome.is(ReduxBiomes.GOLDEN_WILDS) && (level.isRaining() || Math.floorMod(level.getDayTime(), 48000) >= 30000);
@@ -54,7 +54,7 @@ public final class BiomeEnvironment {
     public static void register() {
         UseBlockCallback.EVENT.register((player, world, hand, hit) -> {
             BlockPos pos = hit.getBlockPos();
-            if (!world.getBlockState(pos).is(ThemedBlocks.PEAT_MUD) || !player.getItemInHand(hand).is(ItemTags.HOES)
+            if (player.isSpectator() || !world.getBlockState(pos).is(ThemedBlocks.PEAT_MUD) || !player.getItemInHand(hand).is(ItemTags.HOES)
                     || !world.getBlockState(pos.above()).isAir() || !player.mayUseItemAt(pos, hit.getDirection(), player.getItemInHand(hand)))
                 return InteractionResult.PASS;
             if (!world.isClientSide) {
@@ -73,8 +73,9 @@ public final class BiomeEnvironment {
         var visited = new HashSet<Integer>();
         for (var player : level.players()) {
             if (player.isSpectator()) continue;
-            for (var entity : level.getEntitiesOfClass(Entity.class, player.getBoundingBox().inflate(12, 4, 12))) {
-                if (!visited.add(entity.getId()) || !entity.isInWater()) continue;
+            for (var entity : level.getEntitiesOfClass(Entity.class, player.getBoundingBox().inflate(12, 4, 12),
+                    candidate -> candidate.isInWater() && !visited.contains(candidate.getId()))) {
+                visited.add(entity.getId());
                 applyWaterEffects(level, entity, tick);
             }
             if (tick % 200 != 0) continue;

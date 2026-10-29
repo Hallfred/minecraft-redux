@@ -1,18 +1,6 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:scorched_dunes",
-    {
-      "id": "minecraft-redux:stratified_desert",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:lively_dunes",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:drylands",
-      "required": false
-    }
+    "minecraft-redux:scorched_dunes"
   ]
 }

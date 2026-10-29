@@ -1,5 +1,4 @@
 {
-  "name": "minecraft-redux:citadel/base_plate",
   "fallback": "minecraft:empty",
   "elements": [
     {

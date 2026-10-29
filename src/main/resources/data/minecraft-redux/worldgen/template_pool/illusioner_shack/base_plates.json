@@ -1,5 +1,4 @@
 {
-  "name": "minecraft-redux:illusioner_shack/base_plates",
   "fallback": "minecraft:empty",
   "elements": [
     {

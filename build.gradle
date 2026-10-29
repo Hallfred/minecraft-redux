@@ -4,7 +4,10 @@ plugins {
 }
 
 repositories {
-    maven { url = 'https://maven.resourcefulbees.com/repository/maven-public/' }
+    maven {
+        url = 'https://maven.resourcefulbees.com/repository/maven-public/'
+        content { includeGroupByRegex 'com\\.teamresourceful(\\..*)?' }
+    }
     maven {
         name = 'GeckoLib'
         url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
@@ -73,6 +76,62 @@ java {
     sourceCompatibility = JavaVersion.VERSION_21
     targetCompatibility = JavaVersion.VERSION_21
 }
+
+// Datagen and sources packaging can be requested together; package its completed output.
+tasks.named('sourcesJar') {
+    mustRunAfter tasks.named('runDatagen')
+}
+
+// Datagen itself needs processed resources, so use two Gradle invocations for a
+// release (scripts/release.*). Ordinary builds reject stale merged tag inputs.
+def authoredTagRoot = file('src/main/resources')
+def generatedTagRoot = file('src/main/generated')
+def authoredTagFiles = fileTree(authoredTagRoot).matching { include '**/tags/**/*.json' }
+def verifyGeneratedTags = tasks.register('verifyGeneratedTags') {
+    group = 'verification'
+    description = 'Rejects generated tags that omit authored contributions.'
+    inputs.dir('src/main/resources')
+    inputs.dir('src/main/generated')
+    doLast {
+        def parser = new groovy.json.JsonSlurper()
+        authoredTagFiles.each { authored ->
+            def relative = authoredTagRoot.toPath().relativize(authored.toPath()).toString()
+            def generated = new File(generatedTagRoot, relative)
+            if (generated.isFile()) {
+                def source = parser.parse(authored)
+                def merged = parser.parse(generated)
+                if (!merged.values.containsAll(source.values) || (source.replace == true && merged.replace != true)) {
+                    throw new GradleException("Stale generated tag: ${relative}. Run ./gradlew runDatagen before building.")
+                }
+            }
+        }
+    }
+}
+tasks.named('jar') { dependsOn verifyGeneratedTags }
+tasks.named('check') { dependsOn verifyGeneratedTags }
+
+// Gradle/Loom run on 25; CI also exercises the mod's advertised Java 21 runtime.
+tasks.named('runGameTest', JavaExec) {
+    def runtimeVersion = providers.gradleProperty('gameTestJavaVersion').getOrElse('25').toInteger()
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(runtimeVersion) }
+}
+
+// Rendering math and client lifecycle checks without launching a graphics window.
+sourceSets {
+    clientRegression {
+        compileClasspath += sourceSets.main.output + sourceSets.client.output + sourceSets.client.compileClasspath
+        runtimeClasspath += output + compileClasspath + sourceSets.client.runtimeClasspath
+    }
+}
+def clientRegressionCheck = tasks.register('clientRegressionCheck', JavaExec) {
+    group = 'verification'
+    description = 'Runs headless client rendering and animation lifecycle regression checks.'
+    dependsOn tasks.named('clientRegressionClasses')
+    classpath = sourceSets.clientRegression.runtimeClasspath
+    mainClass = 'com.haugen.redux.client.ClientRegressionChecks'
+    jvmArgs '-ea', '-Djava.awt.headless=true'
+}
+tasks.named('check') { dependsOn clientRegressionCheck }
 
 jar {
     def projectName = project.name

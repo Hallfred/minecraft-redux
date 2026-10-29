@@ -41,12 +41,6 @@
     [
       "minecraft:ore_dirt",
       "minecraft:ore_gravel",
-      "minecraft:ore_granite_upper",
-      "minecraft:ore_granite_lower",
-      "minecraft:ore_diorite_upper",
-      "minecraft:ore_diorite_lower",
-      "minecraft:ore_andesite_upper",
-      "minecraft:ore_andesite_lower",
       "minecraft:ore_tuff",
       "minecraft:ore_coal_upper",
       "minecraft:ore_coal_lower",
@@ -75,8 +69,11 @@
     ],
     [
       "minecraft:glow_lichen",
+      "minecraft-redux:swamp/orchid/dripleaf",
+      "minecraft-redux:coastal/trees_hawaii",
       "minecraft:trees_jungle",
       "minecraft:patch_large_fern",
+      "minecraft-redux:jungle/patch_melon",
       "minecraft-redux:theme_tropical_basin_vegetation"
     ],
     []

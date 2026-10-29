@@ -67,6 +67,69 @@ final class ReduxContentValidation {
         FeatureSorter.buildFeaturesPerStep(biomes, biome -> biome.value().getGenerationSettings().features(), true);
         MinecraftRedux.LOGGER.info("Validated natural placement for all {} Redux biomes and feature ordering across {} Overworld biomes",
                 ReduxBiomes.definitions().size(), biomes.size());
+        verifyAuthoredOverworld(resources, registries);
+    }
+
+    private static void verifyAuthoredOverworld(ResourceManager resources, RegistryAccess registries) {
+        var catalog = ReduxBiomeTagCatalog.load();
+        var registry = registries.registryOrThrow(Registries.BIOME);
+        var loaded = registry.keySet().stream().filter(id -> id.getNamespace().equals(MinecraftRedux.MOD_ID))
+                .collect(java.util.stream.Collectors.toSet());
+        if (!loaded.equals(catalog.keySet())) throw new IllegalStateException("Biome tag catalog must cover exactly the authored biomes");
+        catalog.forEach((id, entry) -> {
+            if (!registry.containsKey(entry.vanillaSource())) throw new IllegalStateException("Unknown tag-inheritance biome " + entry.vanillaSource());
+            var tags = new java.util.ArrayList<>(entry.tags());
+            tags.add("minecraft:is_overworld");
+            for (String tag : tags) {
+                var location = ResourceLocation.parse(tag);
+                var path = ResourceLocation.fromNamespaceAndPath(location.getNamespace(), "tags/worldgen/biome/" + location.getPath() + ".json");
+                try (var reader = resources.getResourceOrThrow(path).openAsReader()) {
+                    var values = JsonParser.parseReader(reader).getAsJsonObject().getAsJsonArray("values");
+                    if (!values.contains(new com.google.gson.JsonPrimitive(id.toString())))
+                        throw new IllegalStateException("Biome " + id + " is missing from tag " + tag);
+                } catch (IOException exception) { throw new UncheckedIOException(exception); }
+            }
+        });
+        var dimension = ResourceLocation.withDefaultNamespace("dimension/overworld.json");
+        try (var reader = resources.getResourceOrThrow(dimension).openAsReader()) {
+            var json = JsonParser.parseReader(reader).getAsJsonObject().getAsJsonObject("generator").getAsJsonObject("biome_source");
+            var source = (net.minecraft.world.level.biome.MultiNoiseBiomeSource) net.minecraft.world.level.biome.BiomeSource.CODEC
+                    .parse(registries.createSerializationContext(JsonOps.INSTANCE), json).getOrThrow();
+            FeatureSorter.buildFeaturesPerStep(source.possibleBiomes().stream().toList(), biome -> biome.value().getGenerationSettings().features(), true);
+            var reached = new java.util.HashSet<ResourceLocation>();
+            var themes = ReduxBiomes.keys().stream().map(net.minecraft.resources.ResourceKey::location).collect(java.util.stream.Collectors.toSet());
+            for (var element : json.getAsJsonArray("biomes")) {
+                var cell = element.getAsJsonObject();
+                var id = ResourceLocation.parse(cell.get("biome").getAsString());
+                if (!themes.contains(id) || reached.contains(id)) continue;
+                var parameters = cell.getAsJsonObject("parameters");
+                // Check interior climate points: merely listing a biome can leave it shadowed by another cell.
+                search: for (float t : new float[]{0.5F, 0.2F, 0.8F}) for (float h : new float[]{0.5F, 0.2F, 0.8F})
+                    for (float c : new float[]{0.5F, 0.2F, 0.8F}) for (float e : new float[]{0.5F, 0.2F, 0.8F}) for (float w : new float[]{0.5F, 0.2F, 0.8F}) {
+                        var point = net.minecraft.world.level.biome.Climate.target(
+                                climateValue(parameters, "temperature", t), climateValue(parameters, "humidity", h),
+                                climateValue(parameters, "continentalness", c), climateValue(parameters, "erosion", e),
+                                climateValue(parameters, "depth", 0.5F), climateValue(parameters, "weirdness", w));
+                        if (source.getNoiseBiome(point).is(net.minecraft.resources.ResourceKey.create(Registries.BIOME, id))) {
+                            reached.add(id);
+                            break search;
+                        }
+                    }
+            }
+            if (!reached.containsAll(themes)) {
+                themes.removeAll(reached);
+                throw new IllegalStateException("Unreachable original biomes in overworld.json: " + themes);
+            }
+            MinecraftRedux.LOGGER.info("Validated tag coverage for {} authored biomes, explicit climate placement for all 13 themes, and feature ordering across {} dimension biomes",
+                    loaded.size(), source.possibleBiomes().size());
+        } catch (IOException exception) { throw new UncheckedIOException(exception); }
+    }
+
+    private static float climateValue(JsonObject parameters, String name, float fraction) {
+        var value = parameters.get(name);
+        if (!value.isJsonArray()) return value.getAsFloat();
+        var range = value.getAsJsonArray();
+        return range.get(0).getAsFloat() + (range.get(1).getAsFloat() - range.get(0).getAsFloat()) * fraction;
     }
 
     private static void verifyFoodAndRecipes(ResourceManager resources, RegistryAccess registries) {

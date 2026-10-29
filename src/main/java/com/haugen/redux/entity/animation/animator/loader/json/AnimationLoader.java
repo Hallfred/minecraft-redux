@@ -1,6 +1,5 @@
 package com.haugen.redux.entity.animation.animator.loader.json;
 
-import com.google.common.collect.MapMaker;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.haugen.redux.MinecraftRedux;
@@ -12,93 +11,69 @@ import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 /**
- * A loader for entity animations written in JSON. You can also get parsed animations from this class.
- * Animation loading related code is based on NeoForge code
- *
- * @author NeoForge team
- * <a href="https://github.com/neoforged/NeoForge/tree/1.21.x/src/main/java/net/neoforged/neoforge/client/entity/animation">https://github.com/neoforged/NeoForge/tree/1.21.x/src/main/java/net/neoforged/neoforge/client/entity/animation</a>
+ * Atomically published animation snapshots, separate for each logical side.
+ * Animation loading adapted from the NeoForge team:
+ * https://github.com/neoforged/NeoForge/tree/1.21.x/src/main/java/net/neoforged/neoforge/client/entity/animation
  */
-
 public final class AnimationLoader extends SimpleJsonResourceReloadListener {
+    public static final int MAX_ANIMATIONS = 512;
     public static final AnimationLoader INSTANCE = new AnimationLoader();
-    @SuppressWarnings("MismatchedQueryAndUpdateOfCollection")
-    private final List<AnimationHolder> strongHolderReferences = new ArrayList<>();
-    private Map<ResourceLocation, AnimationHolder> animations = new MapMaker().weakValues().concurrencyLevel(1).makeMap();
+    public static final AnimationLoader CLIENT = new AnimationLoader();
+    private static volatile Thread clientThread;
+    private volatile Map<ResourceLocation, AnimationDefinition> animations = Map.of();
 
     private AnimationLoader() {
-
         super(new Gson(), "animations/entity");
-
     }
 
-    public Map<ResourceLocation, AnimationHolder> getAnimations() {
+    /** Common entity animation holders also serve models in an integrated server. */
+    public static void registerClientThread() {
+        clientThread = Thread.currentThread();
+    }
+
+    static AnimationLoader current() {
+        return Thread.currentThread() == clientThread ? CLIENT : INSTANCE;
+    }
+
+    public Map<ResourceLocation, AnimationDefinition> getAnimations() {
         return animations;
     }
 
-    public void setAnimations(Map<ResourceLocation, AnimationHolder> animations) {
-        this.animations = animations;
-    }
-
-    /**
-     * Gets a loaded {@link AnimationDefinition} with the specified {@code key}.
-     */
     @Nullable
     public AnimationDefinition getAnimation(ResourceLocation key) {
-        final var holder = animations.get(key);
-        return holder != null ? holder.getOrNull() : null;
+        return animations.get(key);
     }
 
-    /**
-     * Returns an {@link AnimationHolder} for an animation. If the specified animation has not been loaded, the holder
-     * will be unbound, but may be bound in the future.
-     */
     public AnimationHolder getAnimationHolder(ResourceLocation key) {
-        return animations.computeIfAbsent(key, AnimationHolder::new);
+        return new AnimationHolder(key);
+    }
+
+    public void clear() {
+        animations = Map.of();
     }
 
     @Override
-
-    protected void apply(Map<ResourceLocation, JsonElement> entityAnimationsJson, ResourceManager resourceManager, ProfilerFiller profiler) {
-
-        Map<ResourceLocation, AnimationDefinition> entityAnimations = new HashMap<>();
-
-        for (Map.Entry<ResourceLocation, JsonElement> entry : entityAnimationsJson.entrySet()) {
-            ResourceLocation resourceLocation = entry.getKey();
-            JsonElement animationDefinitionJson = entry.getValue();
-
-            AnimationDefinition animationDefinition = AnimationParser.CODEC.parse(JsonOps.INSTANCE, animationDefinitionJson).getOrThrow();
-
-            entityAnimations.put(resourceLocation, animationDefinition);
-        }
-
-        apply(entityAnimations);
+    protected void apply(Map<ResourceLocation, JsonElement> json, ResourceManager resources, ProfilerFiller profiler) {
+        if (json.size() > MAX_ANIMATIONS) throw new IllegalArgumentException("Too many entity animations");
+        Map<ResourceLocation, AnimationDefinition> parsed = new HashMap<>();
+        json.forEach((id, value) -> parsed.put(id, AnimationParser.CODEC.parse(JsonOps.INSTANCE, value)
+                .getOrThrow(error -> new IllegalArgumentException("Invalid animation " + id + ": " + error))));
+        apply(parsed);
     }
 
-    public void apply(Map<ResourceLocation, AnimationDefinition> entityAnimations) {
-        animations.values().forEach(AnimationHolder::unbind);
-        strongHolderReferences.clear();
-        int loaded = 0;
-        for (final var entry : entityAnimations.entrySet()) {
-            try {
-                String animationName = entry.getKey().getPath().substring(entry.getKey().getPath().lastIndexOf('/') + 1);
-                final var animationHolder = getAnimationHolder(entry.getKey());
-                AnimationDefinition animation;
-
-                var parsedAnimation = entry.getValue();
-                animation = new AnimationDefinition(animationName, parsedAnimation.lengthInSeconds(), parsedAnimation.looping(), parsedAnimation.boneAnimations());
-                animationHolder.bind(animation);
-                strongHolderReferences.add(animationHolder);
-                loaded++;
-            } catch (Exception e) {
-                MinecraftRedux.LOGGER.error("Failed to load animation {}", entry.getKey(), e);
-            }
-        }
-        MinecraftRedux.LOGGER.info("Loaded {} entity animations", loaded);
+    public void apply(Map<ResourceLocation, AnimationDefinition> definitions) {
+        if (definitions.size() > MAX_ANIMATIONS) throw new IllegalArgumentException("Too many entity animations");
+        Map<ResourceLocation, AnimationDefinition> snapshot = new HashMap<>();
+        definitions.forEach((id, definition) -> {
+            String path = id.getPath();
+            snapshot.put(id, new AnimationDefinition(path.substring(path.lastIndexOf('/') + 1),
+                    definition.lengthInSeconds(), definition.looping(), definition.boneAnimations()));
+        });
+        animations = Map.copyOf(snapshot);
+        MinecraftRedux.LOGGER.info("Loaded {} entity animations", snapshot.size());
     }
 }

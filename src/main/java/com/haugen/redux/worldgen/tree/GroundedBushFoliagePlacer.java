@@ -15,13 +15,7 @@ import java.util.function.Predicate;
 
 public class GroundedBushFoliagePlacer extends FoliagePlacer {
 
-  public static final MapCodec<GroundedBushFoliagePlacer> CODEC = RecordCodecBuilder.mapCodec((instance) -> {
-    return foliagePlacerParts(instance).and(instance.group(IntProvider.codec(1, 512).fieldOf("foliage_height").forGetter((placer) -> {
-      return placer.foliageHeight;
-    }), Codec.intRange(0, 256).fieldOf("leaf_placement_attempts").forGetter((placer) -> {
-      return placer.leafPlacementAttempts;
-    }))).apply(instance, GroundedBushFoliagePlacer::new);
-  });
+  public static final MapCodec<GroundedBushFoliagePlacer> CODEC = RecordCodecBuilder.mapCodec((instance) -> foliagePlacerParts(instance).and(instance.group(IntProvider.codec(1, 512).fieldOf("foliage_height").forGetter((placer) -> placer.foliageHeight), Codec.intRange(0, 256).fieldOf("leaf_placement_attempts").forGetter((placer) -> placer.leafPlacementAttempts))).apply(instance, GroundedBushFoliagePlacer::new));
   private final IntProvider foliageHeight;
   private final int leafPlacementAttempts;
 

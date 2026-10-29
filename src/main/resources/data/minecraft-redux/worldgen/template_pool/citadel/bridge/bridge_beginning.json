@@ -1,5 +1,4 @@
 {
-  "name": "minecraft-redux:citadel/bridge/bridge_beginning",
   "fallback": "minecraft:empty",
   "elements": [
     {

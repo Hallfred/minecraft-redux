@@ -1,4 +1,8 @@
 {
   "feature": "minecraft-redux:theme_ancient_forest_terrain",
-  "placement": []
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
 }

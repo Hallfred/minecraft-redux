@@ -194,7 +194,7 @@ public final class BarnacleBrain {
     }
 
     private static RunOne<BarnacleEntity> makeRandomWanderTask() {
-        return new RunOne(
+        return new RunOne<>(
                 ImmutableList.of(
                         Pair.of(RandomStroll.swim(0.5F), 2),
                         Pair.of(SetWalkTargetFromLookTarget.create(0.5F, 3), 1),

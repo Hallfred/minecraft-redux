@@ -1,5 +1,4 @@
 {
-  "name": "minecraft-redux:iceologer_cabin/entity/goats",
   "fallback": "minecraft:empty",
   "elements": [
     {

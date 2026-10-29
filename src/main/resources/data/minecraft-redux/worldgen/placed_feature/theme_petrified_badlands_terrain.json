@@ -1,4 +1,8 @@
 {
   "feature": "minecraft-redux:theme_petrified_badlands_terrain",
-  "placement": []
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
 }

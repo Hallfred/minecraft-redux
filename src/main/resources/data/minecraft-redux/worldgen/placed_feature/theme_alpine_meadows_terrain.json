@@ -1,4 +1,8 @@
 {
   "feature": "minecraft-redux:theme_alpine_meadows_terrain",
-  "placement": []
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
 }

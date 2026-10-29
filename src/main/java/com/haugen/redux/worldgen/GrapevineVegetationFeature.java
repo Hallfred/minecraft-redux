@@ -141,11 +141,11 @@ public final class GrapevineVegetationFeature extends Feature<NoneFeatureConfigu
 	}
 
 	private static boolean clearForCactus(WorldGenLevel level, BlockPos pos) {
-		if (!level.isEmptyBlock(pos)) return false;
+		if (!level.isEmptyBlock(pos)) return true;
 		for (Direction direction : Direction.Plane.HORIZONTAL) {
-			if (!level.isEmptyBlock(pos.relative(direction))) return false;
+			if (!level.isEmptyBlock(pos.relative(direction))) return true;
 		}
-		return true;
+		return false;
 	}
 
 	private boolean placeDryPatch(WorldGenLevel level, BlockPos pos, RandomSource random) {
@@ -181,7 +181,7 @@ public final class GrapevineVegetationFeature extends Feature<NoneFeatureConfigu
 		int target = 2 + random.nextInt(3);
 		for (int attempt = 0, cacti = 0; attempt < 32 && cacti < target; attempt++) {
 			BlockPos base = patch.get(random.nextInt(patch.size())).above();
-			if (!level.getBlockState(base.below()).is(Blocks.SAND) || !clearForCactus(level, base)) continue;
+			if (!level.getBlockState(base.below()).is(Blocks.SAND) || clearForCactus(level, base)) continue;
 			int nearbySand = 0;
 			for (int dx = -2; dx <= 2; dx++) {
 				for (int dz = -2; dz <= 2; dz++) {
@@ -191,7 +191,7 @@ public final class GrapevineVegetationFeature extends Feature<NoneFeatureConfigu
 			if (nearbySand < 5) continue;
 			for (int y = 0, height = 1 + random.nextInt(3); y < height; y++) {
 				BlockPos segment = base.above(y);
-				if (!clearForCactus(level, segment) || !Blocks.CACTUS.defaultBlockState().canSurvive(level, segment)) break;
+				if (clearForCactus(level, segment) || !Blocks.CACTUS.defaultBlockState().canSurvive(level, segment)) break;
 				level.setBlock(segment, Blocks.CACTUS.defaultBlockState(), 2);
 			}
 			cacti++;

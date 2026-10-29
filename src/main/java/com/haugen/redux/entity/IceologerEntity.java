@@ -84,9 +84,6 @@ public final class IceologerEntity extends SpellcasterIllager {
         return ReduxSoundEvents.ENTITY_ICEOLOGER_CAST_SPELL.get();
     }
 
-    public void addBonusForWave(int wave, boolean unused) {
-    }
-
     private class SummonIceChunkGoal extends SpellcasterUseSpellGoal {
         @Override
         protected void performSpellCasting() {

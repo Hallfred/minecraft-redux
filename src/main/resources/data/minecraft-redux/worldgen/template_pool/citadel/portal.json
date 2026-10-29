@@ -1,5 +1,4 @@
 {
-  "name": "minecraft-redux:citadel/portal",
   "fallback": "minecraft:empty",
   "elements": [
     {

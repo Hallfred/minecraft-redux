@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:peat_mud"
+    "minecraft-redux:peat_mud",
+    "minecraft:moss_block"
   ]
 }

@@ -1,5 +1,4 @@
 {
-  "name": "minecraft-redux:illusioner_shack/entity/illusioner",
   "fallback": "minecraft:empty",
   "elements": [
     {

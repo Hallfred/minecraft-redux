@@ -1,5 +1,4 @@
 {
-  "name": "minecraft-redux:illusioner_shack/entity/villager",
   "fallback": "minecraft:empty",
   "elements": [
     {

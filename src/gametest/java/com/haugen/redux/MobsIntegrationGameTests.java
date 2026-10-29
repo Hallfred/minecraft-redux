@@ -38,6 +38,7 @@ import net.minecraft.world.phys.AABB;
 import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.stream.Stream;
 
 public class MobsIntegrationGameTests implements FabricGameTest {
     @GameTest(template = EMPTY_STRUCTURE)
@@ -136,8 +137,8 @@ public class MobsIntegrationGameTests implements FabricGameTest {
                 "has_desert_mauler", List.of(2, 1, 1),
                 "has_savanna_mauler", List.of(2, 1, 1),
                 "has_rascal", List.of(1, 1, 1))), "Removing config must preserve declared spawn values");
-        helper.assertTrue(List.of(ReduxPotions.REACHING, ReduxPotions.LONG_REACHING, ReduxPotions.STRONG_REACHING,
-                                ReduxPotions.GLIDING, ReduxPotions.LONG_GLIDING, ReduxPotions.STRONG_GLIDING).stream()
+        helper.assertTrue(Stream.of(ReduxPotions.REACHING, ReduxPotions.LONG_REACHING, ReduxPotions.STRONG_REACHING,
+                                ReduxPotions.GLIDING, ReduxPotions.LONG_GLIDING, ReduxPotions.STRONG_GLIDING)
                         .map(potion -> potion.get().getEffects().getFirst().getDuration()).toList()
                         .equals(List.of(72000, 144000, 36000, 3600, 9600, 1800)),
                 "Removing config must preserve potion durations in ticks");

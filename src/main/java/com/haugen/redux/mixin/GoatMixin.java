@@ -25,7 +25,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Goat.class)
 abstract class GoatMixin extends Animal implements WarmGoat {
 	@Unique
-	private static final EntityDataAccessor<Boolean> REDUX_WARM = SynchedEntityData.defineId(Goat.class, EntityDataSerializers.BOOLEAN);
+	private static final EntityDataAccessor<Boolean> REDUX_WARM = SynchedEntityData.defineId(GoatMixin.class, EntityDataSerializers.BOOLEAN);
 
 	protected GoatMixin(EntityType<? extends Animal> type, Level level) {
 		super(type, level);

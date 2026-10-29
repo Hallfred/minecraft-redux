@@ -1,10 +1,6 @@
 {
   "replace": false,
   "values": [
-    {
-      "id": "minecraft-redux:arid_savanna",
-      "required": false
-    },
     "minecraft-redux:scorched_dunes"
   ]
 }

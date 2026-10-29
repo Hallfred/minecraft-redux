@@ -2,6 +2,11 @@
   "replace": false,
   "values": [
     "minecraft-redux:grapevine_fields",
-    "minecraft-redux:marble_cliffs"
+    "minecraft-redux:marble_cliffs",
+    "minecraft-redux:arid_highlands",
+    "minecraft-redux:jungle_mountains",
+    "minecraft-redux:painted_mountains",
+    "minecraft-redux:savanna_slopes",
+    "minecraft-redux:volcanic_peaks"
   ]
 }

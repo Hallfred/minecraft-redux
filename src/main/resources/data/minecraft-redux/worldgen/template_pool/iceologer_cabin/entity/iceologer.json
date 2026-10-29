@@ -1,5 +1,4 @@
 {
-  "name": "minecraft-redux:iceologer_cabin/entity/iceologer",
   "fallback": "minecraft:empty",
   "elements": [
     {

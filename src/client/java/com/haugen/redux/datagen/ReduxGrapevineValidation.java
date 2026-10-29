@@ -36,7 +36,7 @@ import java.util.stream.Collectors;
 final class ReduxGrapevineValidation {
 	static void verify(ResourceManager resources, RegistryAccess registries) {
 		verifyClimate(registries);
-		var tags = new TagLoader<Holder<Block>>(id -> BuiltInRegistries.BLOCK.getHolder(id).map(holder -> holder), "tags/block")
+		var tags = new TagLoader<Holder<Block>>(BuiltInRegistries.BLOCK::getHolder, "tags/block")
 				.loadAndBuild(resources);
 		BuiltInRegistries.BLOCK.bindTags(tags.entrySet().stream().collect(Collectors.toMap(
 				entry -> TagKey.create(Registries.BLOCK, entry.getKey()), entry -> List.copyOf(entry.getValue()))));
@@ -121,38 +121,36 @@ final class ReduxGrapevineValidation {
 			origin = new BlockPos((index % 12) * 16, 64, (index / 12) * 16);
 			Holder<Biome> biome = registries.registryOrThrow(Registries.BIOME)
 					.getHolderOrThrow(ReduxBiomes.GRAPEVINE_FIELDS);
-			level = (WorldGenLevel) Proxy.newProxyInstance(WorldGenLevel.class.getClassLoader(), new Class<?>[]{WorldGenLevel.class}, (proxy, method, args) -> {
-				return switch (method.getName()) {
-					case "getSeed" -> 8675309L;
-					case "ensureCanWrite" -> true;
-					case "getMinBuildHeight" -> -64;
-					case "getMaxBuildHeight" -> 320;
-					case "getHeight" -> heights.getOrDefault(BlockPos.asLong((int)args[1], 0, (int)args[2]), 64);
-					case "getBlockState" -> state((BlockPos)args[0]);
-					case "getFluidState" -> state((BlockPos)args[0]).getFluidState();
-					case "isEmptyBlock" -> state((BlockPos)args[0]).isAir();
-					case "isWaterAt" -> state((BlockPos)args[0]).is(Blocks.WATER);
-					case "isStateAtPosition" -> ((Predicate<BlockState>)args[1]).test(state((BlockPos)args[0]));
-					case "isFluidAtPosition" -> ((Predicate<FluidState>)args[1]).test(state((BlockPos)args[0]).getFluidState());
-					case "getBiome" -> grapevineBiome ? biome : registries.registryOrThrow(Registries.BIOME).getHolderOrThrow(Biomes.PLAINS);
-					case "registryAccess" -> registries;
-					case "setBlock" -> {
-						BlockPos pos = ((BlockPos)args[0]).immutable();
-						if (pos.getX() < origin.getX() - 16 || pos.getX() >= origin.getX() + 32
-								|| pos.getZ() < origin.getZ() - 16 || pos.getZ() >= origin.getZ() + 32) {
-							throw new IllegalStateException("Feature wrote outside neighboring chunks: " + pos);
-						}
-						BlockState value = (BlockState)args[1];
-						blocks.put(pos, value);
-						if ((value.blocksMotion() && !value.is(BlockTags.LEAVES)) || !value.getFluidState().isEmpty()) {
-							heights.merge(BlockPos.asLong(pos.getX(), 0, pos.getZ()), pos.getY() + 1, Math::max);
-						}
-						yield true;
-					}
-					case "scheduleTick" -> null;
-					default -> throw new UnsupportedOperationException("Terrain test requires implementation of " + method);
-				};
-			});
+			level = (WorldGenLevel) Proxy.newProxyInstance(WorldGenLevel.class.getClassLoader(), new Class<?>[]{WorldGenLevel.class}, (proxy, method, args) -> switch (method.getName()) {
+                case "getSeed" -> 8675309L;
+                case "ensureCanWrite" -> true;
+                case "getMinBuildHeight" -> -64;
+                case "getMaxBuildHeight" -> 320;
+                case "getHeight" -> heights.getOrDefault(BlockPos.asLong((int)args[1], 0, (int)args[2]), 64);
+                case "getBlockState" -> state((BlockPos)args[0]);
+                case "getFluidState" -> state((BlockPos)args[0]).getFluidState();
+                case "isEmptyBlock" -> state((BlockPos)args[0]).isAir();
+                case "isWaterAt" -> state((BlockPos)args[0]).is(Blocks.WATER);
+                case "isStateAtPosition" -> ((Predicate<BlockState>)args[1]).test(state((BlockPos)args[0]));
+                case "isFluidAtPosition" -> ((Predicate<FluidState>)args[1]).test(state((BlockPos)args[0]).getFluidState());
+                case "getBiome" -> grapevineBiome ? biome : registries.registryOrThrow(Registries.BIOME).getHolderOrThrow(Biomes.PLAINS);
+                case "registryAccess" -> registries;
+                case "setBlock" -> {
+                    BlockPos pos = ((BlockPos)args[0]).immutable();
+                    if (pos.getX() < origin.getX() - 16 || pos.getX() >= origin.getX() + 32
+                            || pos.getZ() < origin.getZ() - 16 || pos.getZ() >= origin.getZ() + 32) {
+                        throw new IllegalStateException("Feature wrote outside neighboring chunks: " + pos);
+                    }
+                    BlockState value = (BlockState)args[1];
+                    blocks.put(pos, value);
+                    if ((value.blocksMotion() && !value.is(BlockTags.LEAVES)) || !value.getFluidState().isEmpty()) {
+                        heights.merge(BlockPos.asLong(pos.getX(), 0, pos.getZ()), pos.getY() + 1, Math::max);
+                    }
+                    yield true;
+                }
+                case "scheduleTick" -> null;
+                default -> throw new UnsupportedOperationException("Terrain test requires implementation of " + method);
+            });
 		}
 
 		BlockState state(BlockPos pos) {

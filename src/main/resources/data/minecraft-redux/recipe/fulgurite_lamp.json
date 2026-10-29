@@ -3,8 +3,7 @@
   "category": "building",
   "pattern": [
     " F ",
-    "FRF",
-    " F "
+    "FRF"
   ],
   "key": {
     "F": {
