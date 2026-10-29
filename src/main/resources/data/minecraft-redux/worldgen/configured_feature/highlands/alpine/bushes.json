@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": "minecraft-redux:highlands/steppe/bush_small",
+    "features": [
+      {
+        "chance": 0.08,
+        "feature": "minecraft-redux:highlands/alpine/spruce_pine"
+      },
+      {
+        "chance": 0.12,
+        "feature": "minecraft-redux:highlands/alpine/pine"
+      },
+      {
+        "chance": 0.7,
+        "feature": "minecraft-redux:highlands/steppe/bush_medium"
+      }
+    ]
+  }
+}

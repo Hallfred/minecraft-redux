@@ -1,4 +1,8 @@
 {
   "feature": "minecraft-redux:theme_marsh_vegetation",
-  "placement": []
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
 }

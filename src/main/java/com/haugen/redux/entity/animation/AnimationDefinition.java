@@ -15,6 +15,12 @@ import java.util.Map;
 public record AnimationDefinition(String name, float lengthInSeconds, boolean looping,
                                   Map<String, List<AnimationChannel>> boneAnimations) {
 
+    public AnimationDefinition {
+        Map<String, List<AnimationChannel>> copy = new java.util.HashMap<>();
+        boneAnimations.forEach((bone, channels) -> copy.put(bone, List.copyOf(channels)));
+        boneAnimations = Map.copyOf(copy);
+    }
+
     public String name() {
         return this.name;
     }

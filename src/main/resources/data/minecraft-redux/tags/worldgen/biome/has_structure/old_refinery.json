@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft-redux:cave/fungal_caves",
+    "minecraft-redux:cave/infested_caves",
+    "minecraft-redux:cave/deep_caves"
+  ]
+}

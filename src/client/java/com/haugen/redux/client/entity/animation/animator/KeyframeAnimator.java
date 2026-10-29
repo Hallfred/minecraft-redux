@@ -11,8 +11,18 @@ import org.joml.Vector3f;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.HashMap;
+import java.util.WeakHashMap;
 
 public final class KeyframeAnimator {
+    // ModelPart does not retain its model, so weak keys release old baked models.
+    private static final Map<HierarchicalModel<?>, Map<String, Optional<ModelPart>>> BONES = new WeakHashMap<>();
+    private static Object boundSnapshot;
+
+    public static void clearBindings() {
+        BONES.clear();
+        boundSnapshot = null;
+    }
     public static void animateKeyframe(
 
             HierarchicalModel<?> model,
@@ -23,16 +33,24 @@ public final class KeyframeAnimator {
             Vector3f vector3f,
             float speedModifier
     ) {
+        if (!Float.isFinite(speedModifier) || speedModifier <= 0 || !Float.isFinite(scale)) return;
+        var snapshot = com.haugen.redux.entity.animation.animator.loader.json.AnimationLoader.CLIENT.getAnimations();
+        if (snapshot != boundSnapshot) {
+            BONES.clear();
+            boundSnapshot = snapshot;
+        }
         float g = getElapsedSeconds(animationDefinition, runningTime, speedModifier);
+        var bones = BONES.computeIfAbsent(model, ignored -> new HashMap<>());
 
         for (Map.Entry<String, List<AnimationChannel>> entry : animationDefinition.boneAnimations().entrySet()) {
 
-            Optional<ModelPart> optional = model.getAnyDescendantWithName(entry.getKey());
+            Optional<ModelPart> optional = bones.computeIfAbsent(entry.getKey(), model::getAnyDescendantWithName);
 
             List<AnimationChannel> channels = entry.getValue();
 
             optional.ifPresent(modelPart -> channels.forEach(animationChannel -> {
                 Keyframe[] keyframes = animationChannel.keyframes();
+                if (keyframes.length == 0) return;
                 int i = Math.max(0, Mth.binarySearch(0, keyframes.length, ix -> g <= keyframes[ix].timestamp() * speedModifier) - 1);
                 int j = Math.min(keyframes.length - 1, i + 1);
 
@@ -65,6 +83,7 @@ public final class KeyframeAnimator {
 
     private static float getElapsedSeconds(AnimationDefinition animationDefinition, long l, float speedModifier) {
         float f = (float) l / 1000.0F;
-        return animationDefinition.looping() ? f % (animationDefinition.lengthInSeconds() * speedModifier) : f;
+        float duration = animationDefinition.lengthInSeconds() * speedModifier;
+        return animationDefinition.looping() && Float.isFinite(duration) && duration > 0 ? f % duration : f;
     }
 }

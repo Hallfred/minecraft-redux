@@ -23,7 +23,8 @@
   },
   "features": [
     [
-      "minecraft-redux:theme_cypress_fields_terrain"
+      "minecraft-redux:theme_cypress_fields_terrain",
+      "minecraft-redux:brushland/boulders"
     ],
     [
       "minecraft:lake_lava_underground",
@@ -42,12 +43,6 @@
     [
       "minecraft:ore_dirt",
       "minecraft:ore_gravel",
-      "minecraft:ore_granite_upper",
-      "minecraft:ore_granite_lower",
-      "minecraft:ore_diorite_upper",
-      "minecraft:ore_diorite_lower",
-      "minecraft:ore_andesite_upper",
-      "minecraft:ore_andesite_lower",
       "minecraft:ore_tuff",
       "minecraft:ore_coal_upper",
       "minecraft:ore_coal_lower",
@@ -79,6 +74,9 @@
       "minecraft-redux:dense_cypress_placed",
       "minecraft-redux:flower_cypress_placed",
       "minecraft-redux:subtle_birches",
+      "minecraft-redux:highlands/flowers",
+      "minecraft-redux:highlands/forest/tall_flowers",
+      "minecraft-redux:highlands/lichen",
       "minecraft-redux:theme_cypress_fields_vegetation"
     ],
     []

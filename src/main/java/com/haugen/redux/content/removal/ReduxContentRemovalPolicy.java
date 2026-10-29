@@ -120,7 +120,7 @@ public final class ReduxContentRemovalPolicy {
         return false;
     }
 
-    public boolean removesRecipe(ResourceLocation id, Recipe<?> recipe, HolderLookup.Provider registries) {
+    public boolean retainsRecipe(ResourceLocation id, Recipe<?> recipe, HolderLookup.Provider registries) {
         if (recipes.contains(id) || removesItem(recipe.getResultItem(registries))) return false;
         if (disableRecipesUsingRemovedItems) {
             for (Ingredient ingredient : recipe.getIngredients()) {

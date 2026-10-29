@@ -1,0 +1,10 @@
+{
+    "values": [
+        "minecraft-redux:rubble_forest",
+        "minecraft-redux:rubble_taiga",
+        "minecraft-redux:rubble_jungle",
+        "minecraft-redux:rubble_mesa",
+        "minecraft-redux:rubble_mountain",
+        "minecraft-redux:rubble_desert"
+    ]
+}

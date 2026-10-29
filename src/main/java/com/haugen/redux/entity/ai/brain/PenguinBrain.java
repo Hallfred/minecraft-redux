@@ -27,7 +27,7 @@ import java.util.List;
 import java.util.function.Predicate;
 
 
-@SuppressWarnings({"deprecation", "unchecked"})
+@SuppressWarnings({"deprecation"})
 public final class PenguinBrain {
     public static final List<MemoryModuleType<?>> MEMORY_MODULES;
     public static final List<SensorType<? extends Sensor<? super PenguinEntity>>> SENSORS;

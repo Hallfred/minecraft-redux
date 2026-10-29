@@ -83,6 +83,7 @@ public final class MobsContent {
     }
 
     private static void initEvents() {
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> AnimationLoader.INSTANCE.clear());
         RegisterReloadListenerEvent.EVENT.invoke(new RegisterReloadListenerEvent((id, listener) -> ResourceManagerHelper.get(PackType.SERVER_DATA).registerReloadListener(new FabricReloadListener(id, listener))));
 
         ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((player, joined) ->

@@ -202,7 +202,10 @@ public final class CopperGolemEntity extends AbstractGolem implements AnimatedEn
         this.setEntityPose(entityPose);
 
         this.setCurrentAnimationTick(VersionedNbt.getInt(nbt, POSE_TICKS_NBT_NAME, 0));
-        this.setOxidationLevel(WeatheringCopper.WeatherState.values()[VersionedNbt.getInt(nbt, OXIDATION_LEVEL_NBT_NAME, 0)]);
+        int oxidation = VersionedNbt.getInt(nbt, OXIDATION_LEVEL_NBT_NAME, 0);
+        var oxidationStates = WeatheringCopper.WeatherState.values();
+        this.setOxidationLevel(oxidation >= 0 && oxidation < oxidationStates.length
+                ? oxidationStates[oxidation] : WeatheringCopper.WeatherState.UNAFFECTED);
         this.setIsWaxed(VersionedNbt.getBoolean(nbt, IS_WAXED_NBT_NAME, false));
 
         this.setEntitySnapshot(EntitySnapshot.fromNbt(VersionedNbt.getCompound(nbt, ENTITY_SNAPSHOT_NBT_NAME)));

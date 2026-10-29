@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft-redux:collections/snowy",
+    "minecraft-redux:alpine_massif"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": "minecraft-redux:highlands/steppe/bush_small",
+    "features": [
+      {
+        "chance": 0.2,
+        "feature": "minecraft-redux:highlands/steppe/bush_small"
+      }
+    ]
+  }
+}

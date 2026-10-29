@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:alpine_massif"
+    "minecraft-redux:alpine_massif",
+    "minecraft-redux:emerald_peaks",
+    "minecraft-redux:glacial_chasm",
+    "minecraft-redux:wintry_forest",
+    "minecraft-redux:wintry_lowlands"
   ]
 }

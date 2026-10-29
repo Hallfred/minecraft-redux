@@ -12,6 +12,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.FogType;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -25,8 +26,9 @@ public abstract class ReduxFogMixin {
         BiomeFog.apply(camera, mode, renderDistance, partialTick);
     }
 
+    @Unique
     private static void redux$applyDistanceFog(Camera camera, FogRenderer.FogMode mode, float renderDistance,
-                                              boolean thickFog, float partialTick) {
+                                               boolean thickFog, float partialTick) {
         AtmosphereConfig config = AtmosphereConfig.INSTANCE;
         Minecraft client = Minecraft.getInstance();
         FogType fluid = camera.getFluidInCamera();

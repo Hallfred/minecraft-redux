@@ -1,4 +1,8 @@
 {
   "feature": "minecraft-redux:theme_cypress_fields_pools",
-  "placement": []
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
 }

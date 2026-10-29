@@ -6,7 +6,7 @@ public final class BetaLightCurve {
 
     /** Client daylight is about 1 at noon and 0.2 at midnight. */
     public static float skyDarken(float daylight) {
-        float clamped = Math.max(0.0F, Math.min(1.0F, daylight));
+        float clamped = Math.clamp(daylight, 0.0F, 1.0F);
         // Keep fractional levels so dusk and dawn do not jump between whole light levels.
         return (1.0F - clamped) * 15.0F;
     }

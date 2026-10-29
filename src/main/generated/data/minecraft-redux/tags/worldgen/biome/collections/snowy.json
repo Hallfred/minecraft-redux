@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft-redux:collections/snowy_forest",
+    "#minecraft-redux:collections/snowy_mountains",
+    "#minecraft-redux:collections/snowy_plains",
+    {
+      "id": "#c:snowy",
+      "required": false
+    },
+    {
+      "id": "#c:snowy_plains",
+      "required": false
+    },
+    "minecraft-redux:alpine_massif",
+    "minecraft-redux:emerald_peaks",
+    "minecraft-redux:frozen_cliffs",
+    "minecraft-redux:glacial_chasm",
+    "minecraft-redux:ice_marsh",
+    "minecraft-redux:rocky_shrubland",
+    "minecraft-redux:wintry_forest",
+    "minecraft-redux:wintry_lowlands"
+  ]
+}

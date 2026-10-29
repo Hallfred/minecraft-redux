@@ -1,9 +1,27 @@
 {
   "replace": false,
   "values": [
+    "minecraft-redux:ancient_sands",
+    "minecraft-redux:arid_highlands",
+    "minecraft-redux:ashen_savanna",
+    "minecraft-redux:brushland",
+    "minecraft-redux:bryce_canyon",
+    "minecraft-redux:desert_canyon",
+    "minecraft-redux:desert_oasis",
+    "minecraft-redux:desert_spires",
     "minecraft-redux:golden_wilds",
     "minecraft-redux:grapevine_fields",
+    "minecraft-redux:hot_shrubland",
+    "minecraft-redux:lush_desert",
+    "minecraft-redux:painted_mountains",
     "minecraft-redux:petrified_badlands",
-    "minecraft-redux:scorched_dunes"
+    "minecraft-redux:red_oasis",
+    "minecraft-redux:sandstone_valley",
+    "minecraft-redux:savanna_badlands",
+    "minecraft-redux:savanna_slopes",
+    "minecraft-redux:scorched_dunes",
+    "minecraft-redux:shrubland",
+    "minecraft-redux:warped_mesa",
+    "minecraft-redux:white_mesa"
   ]
 }

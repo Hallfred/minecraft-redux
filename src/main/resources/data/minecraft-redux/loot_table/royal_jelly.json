@@ -1,0 +1,61 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "count": 1,
+              "function": "minecraft:set_count"
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "custom_color": 16762880,
+                  "custom_effects": [
+                    {
+                      "id": "minecraft:absorption",
+                      "duration": 1000
+                    },
+                    {
+                      "id": "minecraft:glowing",
+                      "duration": 300
+                    },
+                    {
+                      "id": "minecraft:haste",
+                      "duration": 6000,
+                      "amplifier": 1
+                    },
+                    {
+                      "id": "minecraft:saturation",
+                      "duration": 1,
+                      "amplifier": 40
+                    },
+                    {
+                      "id": "minecraft:speed",
+                      "duration": 6000
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "entity": "this",
+              "function": "minecraft:set_name",
+              "name": {
+                "bold": false,
+                "color": "light_purple",
+                "italic": false,
+                "text": "Royal Jelly"
+              }
+            }
+          ],
+          "name": "minecraft:potion"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

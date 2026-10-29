@@ -1,0 +1,19 @@
+{
+  "values": [
+    "minecraft:birch_forest",
+    "minecraft:dark_forest",
+    "minecraft:flower_forest",
+    "minecraft:forest",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:windswept_forest",
+    "minecraft-redux:brushland",
+    "minecraft-redux:forested_highlands",
+    "minecraft-redux:lavender_forest",
+    "minecraft-redux:moonlight_grove",
+    "minecraft-redux:temperate_highlands",
+    "minecraft-redux:valley_clearing",
+    "minecraft-redux:ancient_forest",
+    "minecraft-redux:cypress_fields",
+    "minecraft-redux:golden_wilds"
+  ]
+}

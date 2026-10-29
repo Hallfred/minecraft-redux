@@ -1,0 +1,48 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": "minecraft-redux:dark/oak",
+    "features": [
+      {
+        "chance": 0.025,
+        "feature": "minecraft-redux:mushroom/vanilla_huge_brown_mushroom"
+      },
+      {
+        "chance": 0.0125,
+        "feature": "minecraft-redux:dark/brown_mushroom"
+      },
+      {
+        "chance": 0.0125,
+        "feature": "minecraft-redux:dark/brown_mushroom_2"
+      },
+      {
+        "chance": 0.025,
+        "feature": "minecraft-redux:mushroom/vanilla_huge_red_mushroom"
+      },
+      {
+        "chance": 0.025,
+        "feature": "minecraft-redux:dark/red_mushroom"
+      },
+      {
+        "chance": 0.34,
+        "feature": {
+          "feature": "minecraft-redux:dark/dark_oak",
+          "placement": [
+            {
+              "type": "minecraft:heightmap",
+              "heightmap": "WORLD_SURFACE"
+            }
+          ]
+        }
+      },
+      {
+        "chance": 0.175,
+        "feature": "minecraft-redux:dark/birch"
+      },
+      {
+        "chance": 0.34,
+        "feature": "minecraft-redux:dark/twilight_tree"
+      }
+    ]
+  }
+}

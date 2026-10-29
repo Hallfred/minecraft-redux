@@ -1,4 +1,8 @@
 {
   "feature": "minecraft-redux:theme_bamboo_wetlands_terrain",
-  "placement": []
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
 }

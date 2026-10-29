@@ -1,0 +1,30 @@
+{
+    "structures": [
+        {
+            "structure": "minecraft-redux:witch_hut",
+            "weight": 1
+        },
+        {
+            "structure": "minecraft-redux:desert_outpost",
+            "weight": 1
+        },
+        {
+            "structure": "minecraft-redux:valley_lodge",
+            "weight": 1
+        },
+        {
+            "structure": "minecraft-redux:glacial_hut",
+            "weight": 1
+        },
+        {
+            "structure": "minecraft-redux:igloo",
+            "weight": 1
+        }
+    ],
+    "placement": {
+        "type": "minecraft:random_spread",
+        "salt": 2358902,
+        "spacing": 27,
+        "separation": 15
+    }
+}

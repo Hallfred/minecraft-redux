@@ -2,28 +2,31 @@ package com.haugen.redux.entity.animation.animator.context;
 
 import com.haugen.redux.entity.animation.animator.ModelPartAnimationType;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationHolder;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.HashMap;
 import java.util.Map;
 
 public final class AnimationContextTracker {
-    private final Map<String, KeyframeAnimationContext> animationKeyframeContext = new HashMap<>();
+    private final Map<ResourceLocation, KeyframeAnimationContext> animationKeyframeContext = new HashMap<>();
     private final Map<String, ModelPartAnimationContext> animationPositionContext = new HashMap<>();
     private final Map<String, ModelPartAnimationContext> animationRotationContext = new HashMap<>();
 
     public KeyframeAnimationContext get(AnimationHolder animationHolder) {
-        var animationName = animationHolder.get().name();
-        KeyframeAnimationContext keyframeAnimationContext = this.animationKeyframeContext.get(animationName);
+        // The resource key is stable before sync, across reloads and when a
+        // definition is temporarily absent. Its display name is not.
+        var animationKey = animationHolder.key();
+        KeyframeAnimationContext keyframeAnimationContext = this.animationKeyframeContext.get(animationKey);
 
         if (keyframeAnimationContext == null) {
-            throw new RuntimeException(String.format("Keyframe animation '%s' is not added.", animationName));
+            throw new RuntimeException(String.format("Keyframe animation '%s' is not added.", animationKey));
         }
 
         return keyframeAnimationContext;
     }
 
     public void add(AnimationHolder animationHolder) {
-        this.animationKeyframeContext.put(animationHolder.get().name(), new KeyframeAnimationContext());
+        this.animationKeyframeContext.put(animationHolder.key(), new KeyframeAnimationContext());
     }
 
     public boolean contains(String modelPartName, ModelPartAnimationType type) {

@@ -1,5 +1,4 @@
 {
-  "name": "minecraft-redux:citadel/entity/wildfire",
   "fallback": "minecraft:empty",
   "elements": [
     {

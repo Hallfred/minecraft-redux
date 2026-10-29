@@ -1,0 +1,8 @@
+{
+  "values": [
+    {
+      "id": "minecraft-redux:setup",
+      "required": false
+    }
+  ]
+}

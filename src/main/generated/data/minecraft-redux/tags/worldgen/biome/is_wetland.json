@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft-redux:marsh",
+    "minecraft-redux:bamboo_wetlands",
+    "minecraft-redux:tropical_basin",
+    "minecraft-redux:ice_marsh",
+    "minecraft-redux:orchid_swamp"
+  ]
+}

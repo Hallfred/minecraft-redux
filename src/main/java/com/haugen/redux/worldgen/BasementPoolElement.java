@@ -31,10 +31,10 @@ import java.util.Optional;
 /** Keeps underground floors below the space reserved for buildings inside village road pieces. */
 public final class BasementPoolElement extends SinglePoolElement {
     public static final MapCodec<BasementPoolElement> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            BasementPoolElement.<BasementPoolElement>templateCodec(),
-            BasementPoolElement.<BasementPoolElement>processorsCodec(),
-            BasementPoolElement.<BasementPoolElement>projectionCodec(),
-            BasementPoolElement.<BasementPoolElement>overrideLiquidSettingsCodec(),
+            BasementPoolElement.templateCodec(),
+            BasementPoolElement.processorsCodec(),
+            BasementPoolElement.projectionCodec(),
+            BasementPoolElement.overrideLiquidSettingsCodec(),
             Codec.intRange(1, 16).fieldOf("basement_depth").forGetter(element -> element.basementDepth)
     ).apply(instance, BasementPoolElement::new));
     public static final StructurePoolElementType<BasementPoolElement> TYPE = Registry.register(

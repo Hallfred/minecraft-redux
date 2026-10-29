@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:cache_once",
+  "argument": {
+    "type": "minecraft:max",
+    "argument1": "minecraft-redux:overworld/arch/total",
+    "argument2": {
+      "type": "minecraft:max",
+      "argument1": "minecraft-redux:overworld/dune/total",
+      "argument2": "minecraft-redux:overworld/spikes/tendrils"
+    }
+  }
+}

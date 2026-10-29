@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": "minecraft-redux:swamp/orchid/small/swamp_small",
+    "features": [
+      {
+        "chance": 0.2,
+        "feature": "minecraft-redux:swamp/orchid/small/swamp_special_small"
+      }
+    ]
+  }
+}

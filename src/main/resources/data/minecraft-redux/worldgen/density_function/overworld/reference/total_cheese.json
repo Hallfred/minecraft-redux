@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:min",
+  "argument1": "minecraft-redux:overworld/reference/megacave",
+  "argument2": "minecraft-redux:overworld/reference/cave_cheese"
+}

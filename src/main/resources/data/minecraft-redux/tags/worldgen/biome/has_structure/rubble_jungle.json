@@ -1,0 +1,11 @@
+{
+  "values": [
+    "minecraft:bamboo_jungle",
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
+    "minecraft-redux:jungle_mountains",
+    "minecraft-redux:rocky_jungle",
+    "minecraft-redux:stony_spires",
+    "minecraft-redux:tropical_jungle"
+  ]
+}

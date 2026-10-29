@@ -1,5 +1,4 @@
 {
-  "name": "minecraft-redux:citadel/platform/platform_damaged",
   "fallback": "minecraft:empty",
   "elements": [
     {

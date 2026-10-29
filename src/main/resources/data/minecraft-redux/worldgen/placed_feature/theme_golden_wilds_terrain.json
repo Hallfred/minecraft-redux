@@ -1,4 +1,8 @@
 {
   "feature": "minecraft-redux:theme_golden_wilds_terrain",
-  "placement": []
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
 }

@@ -1,5 +1,4 @@
 {
-  "name": "minecraft-redux:iceologer_cabin/feature/campfire",
   "fallback": "minecraft:empty",
   "elements": [
     {

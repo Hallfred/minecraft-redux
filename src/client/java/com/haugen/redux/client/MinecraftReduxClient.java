@@ -46,6 +46,11 @@ public class MinecraftReduxClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        com.haugen.redux.entity.animation.animator.loader.json.AnimationLoader.registerClientThread();
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
+            com.haugen.redux.entity.animation.animator.loader.json.AnimationLoader.CLIENT.clear();
+            com.haugen.redux.client.entity.animation.animator.KeyframeAnimator.clearBindings();
+        });
         FoodHud.register();
         var atmosphere = com.haugen.redux.client.atmosphere.AtmosphereConfig.INSTANCE;
         MinecraftRedux.LOGGER.info("Redux atmosphere loaded (enabled={})", atmosphere.enabled);

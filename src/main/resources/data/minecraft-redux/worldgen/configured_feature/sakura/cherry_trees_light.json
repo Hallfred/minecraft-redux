@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": "minecraft-redux:sakura/bush",
+    "features": [
+      {
+        "chance": 0.8,
+        "feature": "minecraft-redux:sakura/tree_roof"
+      }
+    ]
+  }
+}

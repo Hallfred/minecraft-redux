@@ -1,4 +1,8 @@
 {
   "feature": "minecraft-redux:theme_scorched_dunes_terrain",
-  "placement": []
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
 }

@@ -1,5 +1,4 @@
 {
-  "name": "minecraft-redux:citadel/chain",
   "fallback": "minecraft:empty",
   "elements": [
     {

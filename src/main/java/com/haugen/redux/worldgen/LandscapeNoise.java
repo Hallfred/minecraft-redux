@@ -5,22 +5,45 @@ import net.minecraft.world.level.levelgen.synth.SimplexNoise;
 
 /** World-coordinate fields: independent of chunk borders, feature RNG and generation order. */
 final class LandscapeNoise {
+    private record Noise(long seed, SimplexNoise broad, SimplexNoise detail) {}
+    // One seed per worker; these kernels retain no world or chunk references.
+    private static final ThreadLocal<Noise> NOISE = new ThreadLocal<>();
     private final SimplexNoise broad;
     private final SimplexNoise detail;
     private final long seed;
+    // Per-placement cache: never shared across generation workers or world seeds.
+    private final it.unimi.dsi.fastutil.longs.Long2ObjectMap<double[]> warps = new it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap<>();
 
     LandscapeNoise(long seed) {
         this.seed = seed;
-        broad = new SimplexNoise(RandomSource.create(seed ^ 0x6C616E6473636170L));
-        detail = new SimplexNoise(RandomSource.create(seed ^ 0x736564696D656E74L));
+        Noise noise = NOISE.get();
+        if (noise == null || noise.seed() != seed) {
+            noise = new Noise(seed, new SimplexNoise(RandomSource.create(seed ^ 0x6C616E6473636170L)),
+                    new SimplexNoise(RandomSource.create(seed ^ 0x736564696D656E74L)));
+            NOISE.set(noise);
+        }
+        broad = noise.broad();
+        detail = noise.detail();
     }
     double field(double x, double z, double scale, int channel) {
-        double warpX = broad.getValue(x / 180.0 + 31, z / 180.0) * 12;
-        double warpZ = broad.getValue(x / 180.0, z / 180.0 - 47) * 12;
+        double[] warp;
+        if (x == (int)x && z == (int)z) {
+            long key = net.minecraft.world.level.ChunkPos.asLong((int)x, (int)z);
+            warp = warps.get(key);
+            if (warp == null) {
+                warp = warp(x, z);
+                if (warps.size() < 4096) warps.put(key, warp);
+            }
+        } else warp = warp(x, z);
+        double warpX = warp[0], warpZ = warp[1];
         double u = (x + warpX) / scale + channel * 37.13;
         double v = (z + warpZ) / scale - channel * 19.71;
         return (broad.getValue(u, v) + 0.35 * detail.getValue(u * 2, v * 2)
                 + 0.12 * detail.getValue(u * 4, v * 4)) / 1.47;
+    }
+    private double[] warp(double x, double z) {
+        return new double[]{broad.getValue(x / 180.0 + 31, z / 180.0) * 12,
+                broad.getValue(x / 180.0, z / 180.0 - 47) * 12};
     }
     double unit(double x, double z, double scale, int channel) {
         return clamp(0.5 + field(x, z, scale, channel) * 0.9, 0, 1);

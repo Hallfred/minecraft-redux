@@ -41,12 +41,6 @@
     [
       "minecraft:ore_dirt",
       "minecraft:ore_gravel",
-      "minecraft:ore_granite_upper",
-      "minecraft:ore_granite_lower",
-      "minecraft:ore_diorite_upper",
-      "minecraft:ore_diorite_lower",
-      "minecraft:ore_andesite_upper",
-      "minecraft:ore_andesite_lower",
       "minecraft:ore_tuff",
       "minecraft:ore_coal_upper",
       "minecraft:ore_coal_lower",
@@ -76,12 +70,15 @@
     [
       "minecraft:glow_lichen",
       "minecraft-redux:subtle_birches",
-      "minecraft-redux:theme_alpine_meadows_vegetation",
+      "minecraft-redux:highlands/flowers",
+      "minecraft-redux:highlands/tall_flowers",
+      "minecraft-redux:highlands/lichen",
       "minecraft:patch_large_fern",
       "minecraft:flower_default",
       "minecraft:patch_grass_taiga_2",
       "minecraft:patch_pumpkin",
-      "minecraft:patch_berry_rare"
+      "minecraft:patch_berry_rare",
+      "minecraft-redux:theme_alpine_meadows_vegetation"
     ],
     [
       "minecraft:freeze_top_layer"

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:snowy_slopes",
+    "minecraft-redux:alpine_massif",
+    "minecraft-redux:emerald_peaks",
+    "minecraft-redux:frozen_cliffs",
+    "minecraft-redux:glacial_chasm"
+  ]
+}

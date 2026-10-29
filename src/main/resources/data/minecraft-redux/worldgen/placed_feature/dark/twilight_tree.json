@@ -1,0 +1,9 @@
+{
+  "feature": "minecraft-redux:dark/twilight_tree",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 3
+    }
+  ]
+}

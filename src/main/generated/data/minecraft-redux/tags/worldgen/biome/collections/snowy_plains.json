@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:snowy_plains",
+    {
+      "id": "#c:snowy_plains",
+      "required": false
+    },
+    "minecraft-redux:wintry_lowlands"
+  ]
+}

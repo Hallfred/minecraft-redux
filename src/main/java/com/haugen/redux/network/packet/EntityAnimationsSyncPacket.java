@@ -19,7 +19,6 @@ import net.minecraft.resources.ResourceLocation;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 public record EntityAnimationsSyncPacket(
         Map<ResourceLocation, AnimationDefinition> entityAnimations) implements Packet<EntityAnimationsSyncPacket> {
@@ -27,12 +26,7 @@ public record EntityAnimationsSyncPacket(
     public static final ClientboundPacketType<EntityAnimationsSyncPacket> TYPE = new EntityAnimationsSyncPacket.Handler();
 
     public static void sendToClient(DatapackSyncEvent event) {
-        Map<ResourceLocation, AnimationDefinition> entityAnimations = AnimationLoader.INSTANCE.getAnimations().entrySet().stream()
-                .collect(Collectors.toMap(
-                        Map.Entry::getKey,
-                        entry -> entry.getValue().get()
-                ));
-        MessageHandler.DEFAULT_CHANNEL.sendToPlayer(new EntityAnimationsSyncPacket(entityAnimations), event.player());
+        MessageHandler.DEFAULT_CHANNEL.sendToPlayer(new EntityAnimationsSyncPacket(AnimationLoader.INSTANCE.getAnimations()), event.player());
     }
 
     @Override
@@ -48,7 +42,7 @@ public record EntityAnimationsSyncPacket(
 
         @Override
         public Runnable handle(final EntityAnimationsSyncPacket packet) {
-            return () -> AnimationLoader.INSTANCE.apply(packet.entityAnimations());
+            return () -> AnimationLoader.CLIENT.apply(packet.entityAnimations());
         }
 
         public EntityAnimationsSyncPacket decode(final RegistryFriendlyByteBuf buf) {
@@ -62,6 +56,8 @@ public record EntityAnimationsSyncPacket(
             }
 
             ListTag entityAnimations = data.getList("entity_animations", Tag.TAG_COMPOUND);
+            if (entityAnimations.size() > AnimationLoader.MAX_ANIMATIONS)
+                throw new io.netty.handler.codec.DecoderException("Too many entity animations");
 
             for (int i = 0; i < entityAnimations.size(); i++) {
 

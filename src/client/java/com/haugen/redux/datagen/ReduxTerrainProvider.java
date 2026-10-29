@@ -53,10 +53,8 @@ public final class ReduxTerrainProvider implements DataProvider {
 							placement.addProperty("separation", placement.get("separation").getAsInt() * 2);
 						}
 					}
-					case "minecraft:concentric_rings" -> {
-						// Keep all strongholds and End access, spreading the rings over four times the area.
-						placement.addProperty("distance", placement.get("distance").getAsInt() * 2);
-					}
+					case "minecraft:concentric_rings" -> // Keep all strongholds and End access, spreading the rings over four times the area.
+                            placement.addProperty("distance", placement.get("distance").getAsInt() * 2);
 					default -> throw new IllegalStateException("Unsupported structure placement: " + placement);
 				}
 				save(saves, cache, "minecraft", path, structureSet);

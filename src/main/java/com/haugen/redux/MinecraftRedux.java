@@ -34,15 +34,26 @@ public class MinecraftRedux implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        registerMobContent();
+        registerWorldContent();
+        registerGameplay();
+        LOGGER.info("Initialized {}", MOD_ID);
+    }
+
+    /** Registry owners run before features and gameplay callbacks reference them. */
+    private static void registerMobContent() {
         MobsContent.register();
         // Entity types and attributes must exist before feature content uses them.
-        ReduxEntities.register();
+        ReduxEntities.registerAdditionalAttributes();
         com.haugen.redux.content.mobs.WildlifeContent.register();
         HerobrineSightings.register();
         NautilusContent.register();
         OceanCreeperContent.register();
         AlligatorSpawning.registerBiomeSpawns();
         AlligatorItems.register();
+    }
+
+    private static void registerWorldContent() {
         ReduxBlocks.register();
         WoodContent.register();
         StoneContent.register();
@@ -52,9 +63,11 @@ public class MinecraftRedux implements ModInitializer {
         com.haugen.redux.content.biome.BiomeEnvironment.register();
         com.haugen.redux.content.plant.BiomePlants.register();
         ReduxWorldGeneration.register();
+    }
+
+    private static void registerGameplay() {
         SpearContent.register();
         com.haugen.redux.content.food.FoodContent.register();
         com.haugen.redux.content.food.FishingContent.register();
-        LOGGER.info("Initialized {}", MOD_ID);
     }
 }

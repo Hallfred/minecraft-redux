@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:cache_2d",
+    "argument": {
+      "type": "minecraft:mul",
+      "argument1": -0.75,
+      "argument2": {
+        "type": "minecraft:add",
+        "argument1": "minecraft-redux:overworld/special/crater_explosion",
+        "argument2": "minecraft-redux:overworld/special/caldera_explosion"
+      }
+    }
+  }
+}

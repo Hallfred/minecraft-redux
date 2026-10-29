@@ -13,11 +13,7 @@ import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerTy
 
 public class CypressFoliagePlacer extends FoliagePlacer {
 
-  public static final MapCodec<CypressFoliagePlacer> CODEC = RecordCodecBuilder.mapCodec((instance) -> {
-    return foliagePlacerParts(instance).and(IntProvider.codec(0, 24).fieldOf("trunk_height").forGetter((placer) -> {
-      return placer.trunkHeight;
-    })).apply(instance, CypressFoliagePlacer::new);
-  });
+  public static final MapCodec<CypressFoliagePlacer> CODEC = RecordCodecBuilder.mapCodec((instance) -> foliagePlacerParts(instance).and(IntProvider.codec(0, 24).fieldOf("trunk_height").forGetter((placer) -> placer.trunkHeight)).apply(instance, CypressFoliagePlacer::new));
   private final IntProvider trunkHeight;
 
   public CypressFoliagePlacer(IntProvider intProvider, IntProvider intProvider2, IntProvider trunkHeight) {

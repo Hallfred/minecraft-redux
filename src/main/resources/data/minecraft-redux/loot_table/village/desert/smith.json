@@ -1,0 +1,19 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "weight": 19,
+          "value": "minecraft-redux:village/fortified/smith/novice"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "weight": 1,
+          "value": "minecraft-redux:village/fortified/smith/expert"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

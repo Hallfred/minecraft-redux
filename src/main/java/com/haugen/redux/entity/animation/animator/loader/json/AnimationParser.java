@@ -34,6 +34,11 @@ import org.joml.Vector3fc;
  * <a href="https://github.com/neoforged/NeoForge/tree/1.21.x/src/main/java/net/neoforged/neoforge/client/entity/animation">https://github.com/neoforged/NeoForge/tree/1.21.x/src/main/java/net/neoforged/neoforge/client/entity/animation</a>
  */
 public final class AnimationParser {
+    public static final int MAX_CHANNELS = 256;
+    public static final int MAX_KEYFRAMES = 4096;
+    private static final Codec<Float> TIME_CODEC = Codec.FLOAT.validate(value ->
+            Float.isFinite(value) && value >= 0 && value <= 3600
+                    ? DataResult.success(value) : DataResult.error(() -> "Animation time must be finite and within 0..3600 seconds"));
     /**
      * {@snippet lang = JSON : "minecraft:rotation"
      * }
@@ -95,7 +100,8 @@ public final class AnimationParser {
             target -> DataResult.success(
                     Optional.ofNullable(AnimationTypeManager.getKeyframeCodec(target))
                             .orElseGet(() -> keyframeCodec(target))
-                            .listOf()
+                            .listOf(1, MAX_KEYFRAMES)
+                            .validate(AnimationParser::validateKeyframes)
                             .xmap(
                                     keyframes -> new AnimationChannel(target.channelTarget(), keyframes.toArray(Keyframe[]::new)),
                                     channel -> Arrays.asList(channel.keyframes()))
@@ -118,7 +124,7 @@ public final class AnimationParser {
      */
     private static final Codec<Pair<String, AnimationChannel>> NAMED_CHANNEL_CODEC = RecordCodecBuilder.create(
             instance -> instance.group(
-                    Codec.STRING.fieldOf("bone").forGetter(Pair::getFirst),
+                    Codec.string(1, 128).fieldOf("bone").forGetter(Pair::getFirst),
                     CHANNEL_CODEC.forGetter(Pair::getSecond)).apply(instance, Pair::of));
 
     /**
@@ -141,11 +147,11 @@ public final class AnimationParser {
      * }
      * }
      */
-    public static final Codec<AnimationDefinition> CODEC = RecordCodecBuilder.create(
+    public static final Codec<AnimationDefinition> CODEC = RecordCodecBuilder.<AnimationDefinition>create(
             instance -> instance.group(
-                            Codec.FLOAT.fieldOf("length").forGetter(AnimationDefinition::lengthInSeconds),
+                            TIME_CODEC.fieldOf("length").forGetter(AnimationDefinition::lengthInSeconds),
                             Codec.BOOL.optionalFieldOf("loop", false).forGetter(AnimationDefinition::looping),
-                            NAMED_CHANNEL_CODEC.listOf()
+                            NAMED_CHANNEL_CODEC.listOf(0, MAX_CHANNELS)
                                     .<Map<String, List<AnimationChannel>>>xmap(
                                             list -> {
                                                 final var result = new HashMap<String, List<AnimationChannel>>();
@@ -165,7 +171,31 @@ public final class AnimationParser {
                                             })
                                     .fieldOf("animations")
                                     .forGetter(AnimationDefinition::boneAnimations))
-                    .apply(instance, (lengthInSeconds, looping, boneAnimations) -> new AnimationDefinition("", lengthInSeconds, looping, boneAnimations)));
+                    .apply(instance, (lengthInSeconds, looping, boneAnimations) -> new AnimationDefinition("", lengthInSeconds, looping, boneAnimations)))
+            .validate(AnimationParser::validateAnimation);
+
+    private static DataResult<AnimationDefinition> validateAnimation(AnimationDefinition animation) {
+        if (animation.looping() && animation.lengthInSeconds() <= 0)
+            return DataResult.error(() -> "Looping animations require a positive duration");
+        int frames = 0;
+        for (var channels : animation.boneAnimations().values()) {
+            for (var channel : channels) {
+                frames += channel.keyframes().length;
+                if (frames > 32768) return DataResult.error(() -> "Too many keyframes in one animation");
+            }
+        }
+        return DataResult.success(animation);
+    }
+
+    private static DataResult<List<Keyframe>> validateKeyframes(List<Keyframe> keyframes) {
+        float previous = -1;
+        for (Keyframe keyframe : keyframes) {
+            if (keyframe.timestamp() <= previous)
+                return DataResult.error(() -> "Keyframe timestamps must be strictly increasing");
+            previous = keyframe.timestamp();
+        }
+        return DataResult.success(keyframes);
+    }
 
     private AnimationParser() {}
 
@@ -181,7 +211,7 @@ public final class AnimationParser {
     static Codec<Keyframe> keyframeCodec(AnimationTarget target) {
         return RecordCodecBuilder.create(
                 instance -> instance.group(
-                        Codec.FLOAT.fieldOf("timestamp").forGetter(Keyframe::timestamp),
+                        TIME_CODEC.fieldOf("timestamp").forGetter(Keyframe::timestamp),
                         Codec.mapEither(
                                 Codec.mapPair(
                                         targetCodec(target).fieldOf("preTarget"),
@@ -200,7 +230,10 @@ public final class AnimationParser {
                 .xmap(vec -> (Vector3fc) vec, vec -> vec instanceof Vector3f vector3f ? vector3f : new Vector3f(vec))
                 .xmap(
                         keyframeTargetToUnaryOp(target.keyframeTarget()),
-                        keyframeTargetToUnaryOp(target.inverseKeyframeTarget()));
+                        keyframeTargetToUnaryOp(target.inverseKeyframeTarget()))
+                .validate(vector -> Float.isFinite(vector.x()) && Float.isFinite(vector.y()) && Float.isFinite(vector.z())
+                        && Math.abs(vector.x()) <= 1_000_000 && Math.abs(vector.y()) <= 1_000_000 && Math.abs(vector.z()) <= 1_000_000
+                        ? DataResult.success(vector) : DataResult.error(() -> "Animation vectors must be finite and bounded"));
     }
 
     private static Keyframe constructKeyframe(float timestamp, Either<Pair<Vector3fc, Vector3fc>, Vector3fc> target, AnimationChannel.Interpolation interpolation) {

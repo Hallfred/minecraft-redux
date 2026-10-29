@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft-redux:temperate_highlands",
+    "minecraft-redux:forested_highlands",
+    "minecraft-redux:brushland",
+    "minecraft:meadow"
+  ]
+}

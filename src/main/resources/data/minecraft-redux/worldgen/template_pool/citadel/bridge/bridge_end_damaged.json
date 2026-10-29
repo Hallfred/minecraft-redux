@@ -1,5 +1,4 @@
 {
-  "name": "minecraft-redux:citadel/bridge/bridge_end_damaged",
   "fallback": "minecraft:empty",
   "elements": [
     {

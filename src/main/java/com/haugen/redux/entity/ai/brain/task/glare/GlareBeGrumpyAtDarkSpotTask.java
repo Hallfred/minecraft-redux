@@ -36,15 +36,15 @@ public final class GlareBeGrumpyAtDarkSpotTask extends Behavior<GlareEntity> {
     }
 
     public static boolean canBeGrumpyAtDarkSpot(GlareEntity glare) {
-        return GlareTravelToDarkSpotTask.canTravelToDarkSpot(glare)
-                && glare.getOwner() != null;
+        return !GlareTravelToDarkSpotTask.canTravelToDarkSpot(glare)
+                || glare.getOwner() == null;
     }
 
     @Override
     protected boolean checkExtraStartConditions(ServerLevel world, GlareEntity glare) {
         GlobalPos darkSpotPos = glare.getDarkSpotPos();
 
-        if (!GlareBeGrumpyAtDarkSpotTask.canBeGrumpyAtDarkSpot(glare)) return false;
+        if (GlareBeGrumpyAtDarkSpotTask.canBeGrumpyAtDarkSpot(glare)) return false;
         assert darkSpotPos != null;
         return darkSpotPos.pos().closerToCenterThan(glare.position(), WITHING_DISTANCE);
     }
@@ -61,7 +61,7 @@ public final class GlareBeGrumpyAtDarkSpotTask extends Behavior<GlareEntity> {
     protected boolean canStillUse(ServerLevel world, GlareEntity glare, long time) {
         GlobalPos darkSpotPos = glare.getDarkSpotPos();
 
-        if (!GlareBeGrumpyAtDarkSpotTask.canBeGrumpyAtDarkSpot(glare)) return false;
+        if (GlareBeGrumpyAtDarkSpotTask.canBeGrumpyAtDarkSpot(glare)) return false;
         assert darkSpotPos != null;
         return darkSpotPos.pos().closerToCenterThan(glare.position(), WITHING_DISTANCE);
     }

@@ -117,10 +117,9 @@ public final class RascalWaitForPlayerTask extends Behavior<RascalEntity> {
             ObjectArrayList<ItemStack> rascalGoodRewards = rascalGoodItemsLootTable.getRandomItems(lootContextParameterSet);
 
             for (ItemStack rascalReward : rascalGoodRewards) {
-                ItemStack thrownStack = rascalReward;
 
-                BehaviorUtils.throwItem(rascal, thrownStack, nearestTarget.position().add(0.0, 1.0, 0.0));
-                ReduxCriterias.COMPLETE_HIDE_AND_SEEK_GAME.get().trigger((ServerPlayer) this.nearestTarget, rascal, thrownStack);
+                BehaviorUtils.throwItem(rascal, rascalReward, nearestTarget.position().add(0.0, 1.0, 0.0));
+                ReduxCriterias.COMPLETE_HIDE_AND_SEEK_GAME.get().trigger((ServerPlayer) this.nearestTarget, rascal, rascalReward);
             }
         }
 

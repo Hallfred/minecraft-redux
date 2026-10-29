@@ -28,7 +28,8 @@ final class AuthoredWorldgenBootstrap {
         var ops = RegistryOps.create(JsonOps.INSTANCE, new RegistryOps.RegistryInfoLookup() {
             @Override public <E> java.util.Optional<RegistryOps.RegistryInfo<E>> lookup(ResourceKey<? extends Registry<? extends E>> key) {
                 // Decoding needs the bootstrap's forward-reference getter; these registry owners are never used to encode.
-                return java.util.Optional.of(new RegistryOps.RegistryInfo<>(new HolderOwner<E>() {}, context.lookup(key), Lifecycle.stable()));
+                return java.util.Optional.of(new RegistryOps.RegistryInfo<>(new HolderOwner<>() {
+                }, context.lookup(key), Lifecycle.stable()));
             }
         });
         Set<ResourceLocation> loaded = new HashSet<>();

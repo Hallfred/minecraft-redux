@@ -1,0 +1,640 @@
+{
+  "alpine_massif": {
+    "vanilla_source": "minecraft:jagged_peaks",
+    "tags": [
+      "minecraft-redux:is_alpine",
+      "minecraft-redux:collections/snowy",
+      "minecraft-redux:collections/snowy_mountains",
+      "minecraft-redux:has_structure/rubble_mountain",
+      "minecraft-redux:has_structure/iceologer_cabin"
+    ]
+  },
+  "alpine_meadows": {
+    "vanilla_source": "minecraft:meadow",
+    "tags": [
+      "minecraft-redux:is_alpine",
+      "minecraft-redux:is_highlands",
+      "minecraft-redux:highlands",
+      "minecraft-redux:has_structure/rubble_mountain",
+      "minecraft-redux:has_structure/valley_lodge"
+    ]
+  },
+  "ancient_forest": {
+    "vanilla_source": "minecraft:old_growth_spruce_taiga",
+    "tags": [
+      "minecraft-redux:mystical",
+      "minecraft-redux:collections/taigas",
+      "minecraft-redux:has_glare",
+      "minecraft-redux:has_structure/mage_complex",
+      "minecraft-redux:has_structure/rubble_forest"
+    ]
+  },
+  "ancient_sands": {
+    "vanilla_source": "minecraft:desert",
+    "tags": [
+      "minecraft-redux:is_desert",
+      "minecraft-redux:is_hot",
+      "minecraft-redux:has_lizard",
+      "minecraft-redux:has_vulture",
+      "minecraft-redux:has_desert_mauler"
+    ]
+  },
+  "arid_highlands": {
+    "vanilla_source": "minecraft:savanna",
+    "tags": [
+      "minecraft-redux:is_hot",
+      "minecraft-redux:is_highlands",
+      "minecraft-redux:highlands",
+      "minecraft-redux:has_lizard",
+      "minecraft-redux:has_vulture",
+      "minecraft-redux:spawns_warm_goats"
+    ]
+  },
+  "ashen_savanna": {
+    "vanilla_source": "minecraft:savanna",
+    "tags": [
+      "minecraft-redux:is_hot",
+      "minecraft-redux:is_scorched",
+      "minecraft-redux:has_lizard",
+      "minecraft-redux:has_vulture"
+    ]
+  },
+  "bamboo_wetlands": {
+    "vanilla_source": "minecraft:mangrove_swamp",
+    "tags": [
+      "minecraft-redux:is_wetland",
+      "minecraft-redux:is_tropical",
+      "minecraft-redux:has_bass",
+      "minecraft-redux:has_catfish",
+      "minecraft-redux:has_alligator",
+      "minecraft-redux:has_structure/witch_hut",
+      "minecraft-redux:has_crab"
+    ]
+  },
+  "basalt_cliffs": {
+    "vanilla_source": "minecraft:stony_shore",
+    "tags": [
+      "minecraft-redux:is_coast",
+      "minecraft-redux:cliffs",
+      "minecraft-redux:has_crab"
+    ]
+  },
+  "birch_taiga": {
+    "vanilla_source": "minecraft:taiga",
+    "tags": [
+      "minecraft-redux:collections/taigas"
+    ]
+  },
+  "blooming_plateau": {
+    "vanilla_source": "minecraft:meadow",
+    "tags": []
+  },
+  "blooming_valley": {
+    "vanilla_source": "minecraft:forest",
+    "tags": []
+  },
+  "brushland": {
+    "vanilla_source": "minecraft:savanna",
+    "tags": [
+      "minecraft-redux:is_hot",
+      "minecraft-redux:shrublands",
+      "minecraft-redux:is_frontier",
+      "minecraft-redux:has_lizard",
+      "minecraft-redux:has_vulture"
+    ]
+  },
+  "bryce_canyon": {
+    "vanilla_source": "minecraft:badlands",
+    "tags": [
+      "minecraft-redux:is_hot",
+      "minecraft-redux:has_lizard",
+      "minecraft-redux:has_vulture"
+    ]
+  },
+  "caldera": {
+    "vanilla_source": "minecraft:stony_peaks",
+    "tags": [
+      "minecraft-redux:volcanic"
+    ]
+  },
+  "cave/crystal_caves": {
+    "vanilla_source": "minecraft:lush_caves",
+    "tags": [
+      "minecraft-redux:is_cave",
+      "minecraft-redux:is_hot"
+    ]
+  },
+  "cave/deep_caves": {
+    "vanilla_source": "minecraft:dripstone_caves",
+    "tags": [
+      "minecraft-redux:is_cave"
+    ]
+  },
+  "cave/desert_caves": {
+    "vanilla_source": "minecraft:lush_caves",
+    "tags": [
+      "minecraft-redux:is_cave"
+    ]
+  },
+  "cave/frostfire_caves": {
+    "vanilla_source": "minecraft:dripstone_caves",
+    "tags": [
+      "minecraft-redux:is_cave"
+    ]
+  },
+  "cave/fungal_caves": {
+    "vanilla_source": "minecraft:lush_caves",
+    "tags": [
+      "minecraft-redux:is_cave",
+      "minecraft-redux:is_hot"
+    ]
+  },
+  "cave/ice_caves": {
+    "vanilla_source": "minecraft:dripstone_caves",
+    "tags": [
+      "minecraft-redux:is_cave",
+      "minecraft-redux:is_hot"
+    ]
+  },
+  "cave/infested_caves": {
+    "vanilla_source": "minecraft:dripstone_caves",
+    "tags": [
+      "minecraft-redux:is_cave",
+      "minecraft-redux:is_hot"
+    ]
+  },
+  "cave/mantle_caves": {
+    "vanilla_source": "minecraft:dripstone_caves",
+    "tags": [
+      "minecraft-redux:is_cave",
+      "minecraft-redux:is_hot",
+      "minecraft-redux:is_scorched",
+      "minecraft-redux:volcanic"
+    ]
+  },
+  "cave/thermal_caves": {
+    "vanilla_source": "minecraft:lush_caves",
+    "tags": [
+      "minecraft-redux:is_cave"
+    ]
+  },
+  "cave/tuff_caves": {
+    "vanilla_source": "minecraft:dripstone_caves",
+    "tags": [
+      "minecraft-redux:is_cave",
+      "minecraft-redux:is_hot"
+    ]
+  },
+  "cave/underground_jungle": {
+    "vanilla_source": "minecraft:lush_caves",
+    "tags": [
+      "minecraft-redux:is_cave"
+    ]
+  },
+  "charred_forest": {
+    "vanilla_source": "minecraft:taiga",
+    "tags": [
+      "minecraft-redux:is_scorched",
+      "minecraft-redux:collections/taigas",
+      "minecraft-redux:has_structure/rubble_taiga"
+    ]
+  },
+  "cypress_fields": {
+    "vanilla_source": "minecraft:forest",
+    "tags": [
+      "minecraft-redux:has_structure/fortified_village",
+      "minecraft-redux:has_structure/rubble_forest",
+      "minecraft-redux:has_structure/valley_lodge"
+    ]
+  },
+  "desert_canyon": {
+    "vanilla_source": "minecraft:desert",
+    "tags": [
+      "minecraft-redux:is_desert",
+      "minecraft-redux:is_hot",
+      "minecraft-redux:has_lizard",
+      "minecraft-redux:has_vulture",
+      "minecraft-redux:has_desert_mauler"
+    ]
+  },
+  "desert_oasis": {
+    "vanilla_source": "minecraft:desert",
+    "tags": [
+      "minecraft-redux:is_desert",
+      "minecraft-redux:is_hot",
+      "minecraft-redux:has_lizard",
+      "minecraft-redux:has_vulture",
+      "minecraft-redux:has_desert_mauler"
+    ]
+  },
+  "desert_spires": {
+    "vanilla_source": "minecraft:desert",
+    "tags": [
+      "minecraft-redux:is_desert",
+      "minecraft-redux:is_hot",
+      "minecraft-redux:has_lizard",
+      "minecraft-redux:has_vulture",
+      "minecraft-redux:has_desert_mauler"
+    ]
+  },
+  "emerald_peaks": {
+    "vanilla_source": "minecraft:jagged_peaks",
+    "tags": [
+      "minecraft-redux:is_alpine",
+      "minecraft-redux:collections/snowy",
+      "minecraft-redux:collections/snowy_mountains"
+    ]
+  },
+  "forested_highlands": {
+    "vanilla_source": "minecraft:taiga",
+    "tags": [
+      "minecraft-redux:is_highlands",
+      "minecraft-redux:highlands",
+      "minecraft-redux:collections/taigas"
+    ]
+  },
+  "frozen_cliffs": {
+    "vanilla_source": "minecraft:stony_shore",
+    "tags": [
+      "minecraft-redux:is_coast",
+      "minecraft-redux:cliffs",
+      "minecraft-redux:collections/snowy",
+      "minecraft-redux:collections/snowy_mountains",
+      "minecraft-redux:has_penguin"
+    ]
+  },
+  "glacial_chasm": {
+    "vanilla_source": "minecraft:snowy_slopes",
+    "tags": [
+      "minecraft-redux:is_alpine",
+      "minecraft-redux:collections/snowy",
+      "minecraft-redux:collections/snowy_mountains"
+    ]
+  },
+  "golden_wilds": {
+    "vanilla_source": "minecraft:savanna",
+    "tags": [
+      "minecraft-redux:is_hot",
+      "minecraft-redux:shrublands",
+      "minecraft-redux:is_frontier",
+      "minecraft-redux:has_structure/fortified_village",
+      "minecraft-redux:has_structure/rubble_forest",
+      "minecraft-redux:has_lizard",
+      "minecraft-redux:has_vulture"
+    ]
+  },
+  "grapevine_fields": {
+    "vanilla_source": "minecraft:savanna",
+    "tags": [
+      "minecraft-redux:is_hot",
+      "minecraft-redux:is_frontier",
+      "minecraft-redux:has_structure/fortified_village",
+      "minecraft-redux:has_structure/valley_lodge",
+      "minecraft-redux:has_lizard",
+      "minecraft-redux:has_vulture",
+      "minecraft-redux:spawns_warm_goats"
+    ]
+  },
+  "haze_mountain": {
+    "vanilla_source": "minecraft:windswept_hills",
+    "tags": [
+      "minecraft-redux:is_highlands",
+      "minecraft-redux:highlands"
+    ]
+  },
+  "highlands": {
+    "vanilla_source": "minecraft:windswept_hills",
+    "tags": [
+      "minecraft-redux:is_highlands",
+      "minecraft-redux:highlands"
+    ]
+  },
+  "hot_shrubland": {
+    "vanilla_source": "minecraft:savanna",
+    "tags": [
+      "minecraft-redux:shrublands",
+      "minecraft-redux:has_lizard",
+      "minecraft-redux:has_vulture"
+    ]
+  },
+  "ice_marsh": {
+    "vanilla_source": "minecraft:swamp",
+    "tags": [
+      "minecraft-redux:is_wetland",
+      "minecraft-redux:collections/snowy",
+      "minecraft-redux:has_bass",
+      "minecraft-redux:has_catfish"
+    ]
+  },
+  "jungle_mountains": {
+    "vanilla_source": "minecraft:jungle",
+    "tags": [
+      "minecraft-redux:is_tropical",
+      "minecraft-redux:has_lizard",
+      "minecraft-redux:spawns_warm_goats"
+    ]
+  },
+  "lavender_forest": {
+    "vanilla_source": "minecraft:forest",
+    "tags": [
+      "minecraft-redux:mystical",
+      "minecraft-redux:has_glare"
+    ]
+  },
+  "lavender_valley": {
+    "vanilla_source": "minecraft:forest",
+    "tags": [
+      "minecraft-redux:mystical",
+      "minecraft-redux:has_glare"
+    ]
+  },
+  "lush_desert": {
+    "vanilla_source": "minecraft:desert",
+    "tags": [
+      "minecraft-redux:is_desert",
+      "minecraft-redux:is_hot",
+      "minecraft-redux:has_lizard",
+      "minecraft-redux:has_vulture",
+      "minecraft-redux:has_desert_mauler"
+    ]
+  },
+  "lush_valley": {
+    "vanilla_source": "minecraft:taiga",
+    "tags": [
+      "minecraft-redux:collections/taigas"
+    ]
+  },
+  "marble_cliffs": {
+    "vanilla_source": "minecraft:stony_shore",
+    "tags": [
+      "minecraft-redux:is_coast",
+      "minecraft-redux:cliffs",
+      "minecraft-redux:has_structure/rubble_mountain",
+      "minecraft-redux:has_crab",
+      "minecraft-redux:spawns_warm_goats"
+    ]
+  },
+  "marsh": {
+    "vanilla_source": "minecraft:swamp",
+    "tags": [
+      "minecraft-redux:is_wetland",
+      "minecraft-redux:has_bass",
+      "minecraft-redux:has_catfish",
+      "minecraft-redux:has_alligator",
+      "minecraft-redux:has_structure/witch_hut",
+      "minecraft-redux:has_crab"
+    ]
+  },
+  "mirage_isles": {
+    "vanilla_source": "minecraft:forest",
+    "tags": [
+      "minecraft-redux:mystical",
+      "minecraft-redux:has_glare"
+    ]
+  },
+  "moonlight_grove": {
+    "vanilla_source": "minecraft:forest",
+    "tags": [
+      "minecraft-redux:mystical",
+      "minecraft-redux:has_glare"
+    ]
+  },
+  "moonlight_valley": {
+    "vanilla_source": "minecraft:forest",
+    "tags": [
+      "minecraft-redux:mystical",
+      "minecraft-redux:has_glare"
+    ]
+  },
+  "mountain_steppe": {
+    "vanilla_source": "minecraft:meadow",
+    "tags": [
+      "minecraft-redux:is_highlands",
+      "minecraft-redux:highlands",
+      "minecraft-redux:is_frontier"
+    ]
+  },
+  "orchid_swamp": {
+    "vanilla_source": "minecraft:swamp",
+    "tags": [
+      "minecraft-redux:is_wetland",
+      "minecraft-redux:has_bass",
+      "minecraft-redux:has_catfish",
+      "minecraft-redux:has_alligator",
+      "minecraft-redux:has_crab"
+    ]
+  },
+  "painted_mountains": {
+    "vanilla_source": "minecraft:badlands",
+    "tags": [
+      "minecraft-redux:is_hot",
+      "minecraft-redux:mystical",
+      "minecraft-redux:has_lizard",
+      "minecraft-redux:has_vulture",
+      "minecraft-redux:spawns_warm_goats"
+    ]
+  },
+  "petrified_badlands": {
+    "vanilla_source": "minecraft:badlands",
+    "tags": [
+      "minecraft-redux:is_hot",
+      "minecraft-redux:has_structure/rubble_mesa",
+      "minecraft-redux:has_lizard",
+      "minecraft-redux:has_vulture"
+    ]
+  },
+  "red_oasis": {
+    "vanilla_source": "minecraft:desert",
+    "tags": [
+      "minecraft-redux:is_desert",
+      "minecraft-redux:is_hot",
+      "minecraft-redux:has_lizard",
+      "minecraft-redux:has_vulture",
+      "minecraft-redux:has_desert_mauler"
+    ]
+  },
+  "rocky_jungle": {
+    "vanilla_source": "minecraft:jungle",
+    "tags": [
+      "minecraft-redux:is_tropical",
+      "minecraft-redux:has_lizard"
+    ]
+  },
+  "rocky_mountains": {
+    "vanilla_source": "minecraft:stony_peaks",
+    "tags": [
+      "minecraft-redux:is_highlands",
+      "minecraft-redux:highlands"
+    ]
+  },
+  "rocky_shrubland": {
+    "vanilla_source": "minecraft:taiga",
+    "tags": [
+      "minecraft-redux:shrublands",
+      "minecraft-redux:collections/taigas",
+      "minecraft-redux:collections/snowy"
+    ]
+  },
+  "sandstone_valley": {
+    "vanilla_source": "minecraft:desert",
+    "tags": [
+      "minecraft-redux:is_desert",
+      "minecraft-redux:is_hot",
+      "minecraft-redux:has_lizard",
+      "minecraft-redux:has_vulture",
+      "minecraft-redux:has_desert_mauler"
+    ]
+  },
+  "savanna_badlands": {
+    "vanilla_source": "minecraft:badlands",
+    "tags": [
+      "minecraft-redux:is_hot",
+      "minecraft-redux:has_lizard",
+      "minecraft-redux:has_vulture"
+    ]
+  },
+  "savanna_slopes": {
+    "vanilla_source": "minecraft:savanna",
+    "tags": [
+      "minecraft-redux:is_hot",
+      "minecraft-redux:is_frontier",
+      "minecraft-redux:has_lizard",
+      "minecraft-redux:has_vulture",
+      "minecraft-redux:spawns_warm_goats"
+    ]
+  },
+  "scorched_dunes": {
+    "vanilla_source": "minecraft:desert",
+    "tags": [
+      "minecraft-redux:is_desert",
+      "minecraft-redux:is_hot",
+      "minecraft-redux:is_scorched",
+      "minecraft-redux:has_structure/desert_outpost",
+      "minecraft-redux:has_structure/fortified_desert_village",
+      "minecraft-redux:has_structure/rubble_desert",
+      "minecraft-redux:has_lizard",
+      "minecraft-redux:has_vulture",
+      "minecraft-redux:has_desert_mauler"
+    ]
+  },
+  "shrubland": {
+    "vanilla_source": "minecraft:savanna",
+    "tags": [
+      "minecraft-redux:is_hot",
+      "minecraft-redux:shrublands",
+      "minecraft-redux:has_lizard",
+      "minecraft-redux:has_vulture"
+    ]
+  },
+  "steppe": {
+    "vanilla_source": "minecraft:meadow",
+    "tags": [
+      "minecraft-redux:is_frontier"
+    ]
+  },
+  "stony_spires": {
+    "vanilla_source": "minecraft:stony_peaks",
+    "tags": []
+  },
+  "temperate_highlands": {
+    "vanilla_source": "minecraft:forest",
+    "tags": [
+      "minecraft-redux:is_highlands",
+      "minecraft-redux:highlands"
+    ]
+  },
+  "tropical_basin": {
+    "vanilla_source": "minecraft:jungle",
+    "tags": [
+      "minecraft-redux:is_wetland",
+      "minecraft-redux:is_tropical",
+      "minecraft-redux:has_bass",
+      "minecraft-redux:has_catfish",
+      "minecraft-redux:has_alligator",
+      "minecraft-redux:has_structure/rubble_jungle",
+      "minecraft-redux:has_lizard",
+      "minecraft-redux:has_crab"
+    ]
+  },
+  "tropical_jungle": {
+    "vanilla_source": "minecraft:jungle",
+    "tags": [
+      "minecraft-redux:is_tropical",
+      "minecraft-redux:has_lizard"
+    ]
+  },
+  "valley_clearing": {
+    "vanilla_source": "minecraft:meadow",
+    "tags": []
+  },
+  "volcanic_crater": {
+    "vanilla_source": "minecraft:stony_peaks",
+    "tags": [
+      "minecraft-redux:is_hot",
+      "minecraft-redux:is_scorched",
+      "minecraft-redux:volcanic"
+    ]
+  },
+  "volcanic_peaks": {
+    "vanilla_source": "minecraft:stony_peaks",
+    "tags": [
+      "minecraft-redux:is_hot",
+      "minecraft-redux:is_scorched",
+      "minecraft-redux:volcanic",
+      "minecraft-redux:spawns_warm_goats"
+    ]
+  },
+  "warm_river": {
+    "vanilla_source": "minecraft:river",
+    "tags": [
+      "minecraft-redux:has_bass",
+      "minecraft-redux:has_catfish"
+    ]
+  },
+  "warped_mesa": {
+    "vanilla_source": "minecraft:badlands",
+    "tags": [
+      "minecraft-redux:is_hot",
+      "minecraft-redux:mystical",
+      "minecraft-redux:has_lizard",
+      "minecraft-redux:has_vulture"
+    ]
+  },
+  "white_mesa": {
+    "vanilla_source": "minecraft:badlands",
+    "tags": [
+      "minecraft-redux:is_hot",
+      "minecraft-redux:has_lizard",
+      "minecraft-redux:has_vulture"
+    ]
+  },
+  "windswept_spires": {
+    "vanilla_source": "minecraft:windswept_hills",
+    "tags": [
+      "minecraft-redux:is_highlands",
+      "minecraft-redux:highlands"
+    ]
+  },
+  "wintry_forest": {
+    "vanilla_source": "minecraft:snowy_taiga",
+    "tags": [
+      "minecraft-redux:collections/taigas",
+      "minecraft-redux:collections/snowy",
+      "minecraft-redux:collections/snowy_forest"
+    ]
+  },
+  "wintry_lowlands": {
+    "vanilla_source": "minecraft:snowy_plains",
+    "tags": [
+      "minecraft-redux:collections/snowy",
+      "minecraft-redux:collections/snowy_plains"
+    ]
+  },
+  "yellowstone": {
+    "vanilla_source": "minecraft:taiga",
+    "tags": [
+      "minecraft-redux:volcanic",
+      "minecraft-redux:collections/taigas"
+    ]
+  }
+}

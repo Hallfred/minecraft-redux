@@ -46,9 +46,7 @@ public final class WildlifeContent {
                     ReduxItems.COOKED_EGG))
                 entries.accept(item);
         });
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(entries -> {
-            entries.accept(ReduxBlocks.ALLIGATOR_EGG);
-        });
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(entries -> entries.accept(ReduxBlocks.ALLIGATOR_EGG));
 
         SpawnPlacements.register(ReduxEntities.BASS, SpawnPlacementTypes.IN_WATER,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WildlifeContent::checkFishSpawnRules);

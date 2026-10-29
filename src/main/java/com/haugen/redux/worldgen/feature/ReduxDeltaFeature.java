@@ -15,14 +15,12 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.DeltaFeatureConfiguration;
 import net.minecraft.world.level.material.Fluids;
-import java.util.Iterator;
 
 public class ReduxDeltaFeature extends Feature<DeltaFeatureConfiguration> {
 
     private static final ImmutableList<Block> CANNOT_REPLACE;
     private static final ImmutableList<Block> CAN_REPLACE;
     private static final Direction[] DIRECTIONS;
-    private static final double RIM_SPAWN_CHANCE = 1D;
 
     static {
         CANNOT_REPLACE = ImmutableList.of(

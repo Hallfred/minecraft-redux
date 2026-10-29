@@ -1,6 +1,5 @@
 package com.haugen.redux.client.mixin;
 
-import com.haugen.redux.item.SpearItem;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.client.player.LocalPlayer;
 import org.spongepowered.asm.mixin.Mixin;

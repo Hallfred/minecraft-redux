@@ -71,6 +71,8 @@ public class CrabEntity extends Animal implements FlyingAnimal, AnimatedEntity {
     private static final EntityDataAccessor<Boolean> IS_DANCING = SynchedEntityData.defineId(CrabEntity.class, EntityDataSerializers.BOOLEAN);
     private AnimationContextTracker animationContextTracker;
     private int climbingTicks = 0;
+    @Nullable
+    private BlockPos dancingJukebox;
     private Home home = new Home(0, 0, 0);
 
     public CrabEntity(EntityType<? extends CrabEntity> entityType, Level world) {
@@ -307,33 +309,35 @@ public class CrabEntity extends Animal implements FlyingAnimal, AnimatedEntity {
     public void aiStep() {
         super.aiStep();
 
-        if (this.tickCount % 5 == 0) {
-            boolean isDancing = false;
-
-            for (BlockPos blockPos : BlockPos.withinManhattan(this.blockPosition(), 7, 7, 7)) {
-                BlockPos possibleJukeboxBlockPos = blockPos.mutable();
-                BlockState possibleJukeboxBlockState = this.level().getBlockState(possibleJukeboxBlockPos);
-
-                if (
-                        !possibleJukeboxBlockState.is(Blocks.JUKEBOX)
-                                || !possibleJukeboxBlockState.hasBlockEntity()
-                ) {
-                    continue;
-                }
-
-                BlockEntity possibleJukeboxBlockEntity = this.level().getBlockEntity(possibleJukeboxBlockPos);
-                if (!(possibleJukeboxBlockEntity instanceof JukeboxBlockEntity)) {
-                    continue;
-                }
-
-                if (((JukeboxBlockEntity) possibleJukeboxBlockEntity).getSongPlayer().isPlaying()) {
-                    isDancing = true;
-                    break;
+        if (!(level() instanceof ServerLevel server)) return;
+        long phase = level().getGameTime() + getId();
+        if (phase % 5 != 0) return;
+        if (dancingJukebox != null && !isNearbyPlayingJukebox(dancingJukebox)) dancingJukebox = null;
+        if (dancingJukebox == null && phase % 20 == 0) {
+            BlockPos center = blockPosition();
+            search:
+            for (int cx = (center.getX() - 7) >> 4; cx <= (center.getX() + 7) >> 4; cx++) {
+                for (int cz = (center.getZ() - 7) >> 4; cz <= (center.getZ() + 7) >> 4; cz++) {
+                    var chunk = server.getChunkSource().getChunkNow(cx, cz);
+                    if (chunk == null) continue;
+                    for (var entry : chunk.getBlockEntities().entrySet()) {
+                        if (entry.getValue() instanceof JukeboxBlockEntity && isNearbyPlayingJukebox(entry.getKey())) {
+                            dancingJukebox = entry.getKey().immutable();
+                            break search;
+                        }
+                    }
                 }
             }
-
-            this.setIsDancing(isDancing);
         }
+        setIsDancing(dancingJukebox != null);
+    }
+
+    private boolean isNearbyPlayingJukebox(BlockPos pos) {
+        BlockPos center = blockPosition();
+        return Math.abs(pos.getX() - center.getX()) <= 7 && Math.abs(pos.getY() - center.getY()) <= 7
+                && Math.abs(pos.getZ() - center.getZ()) <= 7 && level().hasChunkAt(pos)
+                && level().getBlockEntity(pos) instanceof JukeboxBlockEntity jukebox
+                && jukebox.getSongPlayer().isPlaying();
     }
 
     private void updateKeyframeAnimations() {

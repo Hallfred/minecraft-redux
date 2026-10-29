@@ -17,7 +17,7 @@ final class ReduxGrapevineProvider {
 		save(output, cache, saves, "data/minecraft-redux/worldgen/configured_feature/grapevine_fields_vegetation.json",
 				json("{ 'type': 'minecraft-redux:grapevine_fields_vegetation', 'config': {} }"));
 		save(output, cache, saves, "data/minecraft-redux/worldgen/placed_feature/grapevine_fields_vegetation.json",
-				json("{ 'feature': 'minecraft-redux:grapevine_fields_vegetation', 'placement': [] }"));
+				json("{ 'feature': 'minecraft-redux:grapevine_fields_vegetation', 'placement': [{ 'type': 'minecraft:biome' }] }"));
 		save(output, cache, saves, "data/minecraft/tags/block/sword_efficient.json", blockTag());
 		save(output, cache, saves, "data/minecraft/tags/block/maintains_farmland.json", blockTag());
 		save(output, cache, saves, "data/minecraft-redux/tags/worldgen/biome/spawns_warm_goats.json",

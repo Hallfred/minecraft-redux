@@ -1,9 +1,29 @@
 {
   "replace": false,
   "values": [
+    "minecraft-redux:yellowstone",
+    "minecraft-redux:lush_valley",
+    "minecraft-redux:lavender_forest",
+    "minecraft-redux:ancient_sands",
+    "minecraft-redux:arid_highlands",
+    "minecraft-redux:ashen_savanna",
+    "minecraft-redux:birch_taiga",
+    "minecraft-redux:brushland",
     "minecraft-redux:charred_forest",
+    "minecraft-redux:desert_canyon",
+    "minecraft-redux:desert_oasis",
+    "minecraft-redux:desert_spires",
+    "minecraft-redux:forested_highlands",
     "minecraft-redux:golden_wilds",
     "minecraft-redux:grapevine_fields",
-    "minecraft-redux:scorched_dunes"
+    "minecraft-redux:hot_shrubland",
+    "minecraft-redux:lush_desert",
+    "minecraft-redux:red_oasis",
+    "minecraft-redux:rocky_shrubland",
+    "minecraft-redux:sandstone_valley",
+    "minecraft-redux:savanna_slopes",
+    "minecraft-redux:scorched_dunes",
+    "minecraft-redux:shrubland",
+    "minecraft-redux:wintry_lowlands"
   ]
 }

@@ -1,0 +1,8 @@
+{
+  "reset": false,
+  "values": [
+    "minecraft-redux:basalt_cliffs",
+    "minecraft-redux:frozen_cliffs",
+    "minecraft-redux:marble_cliffs"
+  ]
+}

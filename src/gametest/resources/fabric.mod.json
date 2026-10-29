@@ -12,7 +12,8 @@
                                                 "com.haugen.redux.test.GrapevineGameTests",
                                                 "com.haugen.redux.ThemedBiomeGameTests",
                                                 "com.haugen.redux.MobInteractionsGameTests",
-                                                "com.haugen.redux.PlainsVillageGameTests"
+                                                "com.haugen.redux.PlainsVillageGameTests",
+                                                "com.haugen.redux.RobustnessGameTests"
                                             ]
                     }
 }

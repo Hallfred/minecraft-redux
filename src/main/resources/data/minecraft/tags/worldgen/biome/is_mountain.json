@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:meadow",
+    "minecraft:frozen_peaks",
+    "minecraft:jagged_peaks",
+    "minecraft:stony_peaks",
+    "minecraft:snowy_slopes",
+    "minecraft-redux:emerald_peaks",
+    "minecraft-redux:rocky_mountains",
+    "minecraft-redux:caldera",
+    "minecraft-redux:volcanic_peaks"
+  ]
+}

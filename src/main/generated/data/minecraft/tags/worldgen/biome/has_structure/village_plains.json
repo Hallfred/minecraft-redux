@@ -1,6 +1,13 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:alpine_meadows"
+    "minecraft-redux:blooming_plateau",
+    "minecraft-redux:steppe",
+    "minecraft-redux:birch_taiga",
+    "minecraft-redux:lavender_forest",
+    "minecraft-redux:temperate_highlands",
+    "minecraft-redux:alpine_meadows",
+    "minecraft-redux:mountain_steppe",
+    "minecraft-redux:valley_clearing"
   ]
 }
