@@ -417,8 +417,5 @@
   "subtitles.minecraft-redux.fishing.1_star": "1 star catch",
   "subtitles.minecraft-redux.fishing.2_star": "2 star catch",
   "subtitles.minecraft-redux.fishing.3_star": "3 star catch",
-  "subtitles.minecraft-redux.fishing.4_star": "4 star catch",
-  "tooltip.minecraft-redux.cleanse_all": "Clears all effects",
-  "tooltip.minecraft-redux.cleanse_harmful": "Clears harmful effects",
-  "tooltip.minecraft-redux.healing": "Restores %s hearts"
+  "subtitles.minecraft-redux.fishing.4_star": "4 star catch"
 }

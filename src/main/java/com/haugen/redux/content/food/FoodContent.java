@@ -10,7 +10,6 @@ import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -37,7 +36,8 @@ public final class FoodContent {
                 if (definition.get("edible").getAsBoolean()) properties.food(properties(definition));
                 if (definition.has("splash")) {
                     var potion = PotionContents.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, definition.get("splash")).getOrThrow();
-                    properties.component(DataComponents.POTION_CONTENTS, potion).stacksTo(16);
+                    properties.component(DataComponents.POTION_CONTENTS, potion)
+                            .component(DataComponents.HIDE_ADDITIONAL_TOOLTIP, net.minecraft.util.Unit.INSTANCE).stacksTo(16);
                     item = ReduxItems.register(id.getPath(), new SplashPotionItem(properties));
                 } else item = ReduxItems.register(id.getPath(), new MealItem(properties, definition.has("drink") && definition.get("drink").getAsBoolean()));
                 ADDED.add(item);
@@ -113,23 +113,7 @@ public final class FoodContent {
         private final boolean drink;
         private MealItem(Properties properties, boolean drink) { super(properties); this.drink = drink; }
         @Override public UseAnim getUseAnimation(ItemStack stack) { return drink ? UseAnim.DRINK : super.getUseAnimation(stack); }
-        @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-            var definition = DEFINITIONS.get(this);
-            if (definition == null) return;
-            if (definition.has("fish")) lines.add(Component.literal("★".repeat(definition.get("fish").getAsInt())).withStyle(net.minecraft.ChatFormatting.GOLD));
-            for (var action : definition.getAsJsonArray("effects")) {
-                JsonObject value = action.getAsJsonObject();
-                if (value.get("type").getAsString().equals("minecraft:clear_all_effects")) lines.add(Component.translatable("tooltip.minecraft-redux.cleanse_all"));
-                if (value.get("type").getAsString().equals("minecraft:remove_effects")) lines.add(Component.translatable("tooltip.minecraft-redux.cleanse_harmful"));
-                if (value.has("effects") && value.get("effects").isJsonArray()) for (var effect : value.getAsJsonArray("effects")) {
-                    var e = effect.getAsJsonObject();
-                    var instance = MobEffectInstance.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, e).getOrThrow();
-                    if (instance.getAmplifier() >= 2 && e.has("show_icon") && !e.get("show_icon").getAsBoolean())
-                        lines.add(Component.translatable("tooltip.minecraft-redux.healing", (instance.getDuration() / Math.max(1, 50 >> instance.getAmplifier())) / 2.0F).withStyle(net.minecraft.ChatFormatting.RED));
-                    else lines.add(Component.translatable(instance.getDescriptionId()).append(" " + (instance.getAmplifier()+1) + " (" + instance.getDuration()/20 + "s)"));
-                }
-            }
-        }
+
     }
 
     private FoodContent() {}

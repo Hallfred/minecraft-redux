@@ -61,9 +61,6 @@ final class ReduxFoodProvider implements DataProvider {
             model.add("textures", textures);
             writes.add(DataProvider.saveStable(cache, model, output.getOutputFolder().resolve("assets/minecraft-redux/models/item/" + name + ".json")));
         }
-        language.addProperty("tooltip.minecraft-redux.healing", "Restores %s hearts");
-        language.addProperty("tooltip.minecraft-redux.cleanse_all", "Clears all effects");
-        language.addProperty("tooltip.minecraft-redux.cleanse_harmful", "Clears harmful effects");
         language.addProperty("hud.minecraft-redux.hunger", "Healing blocked: %ss");
         language.addProperty("item.minecraft-redux.anglers_almanac", "Angler's Almanac");
         for (int stars = 1; stars <= 4; stars++) language.addProperty("subtitles.minecraft-redux.fishing." + stars + "_star", stars + " star catch");
