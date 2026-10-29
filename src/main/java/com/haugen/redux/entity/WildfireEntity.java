@@ -3,16 +3,15 @@ package com.haugen.redux.entity;
 import com.haugen.redux.compat.version.VersionedEntity;
 import com.haugen.redux.compat.version.VersionedNbt;
 import com.haugen.redux.compat.version.VersionedProfilerProvider;
-import com.haugen.redux.content.mobs.FriendsAndFoes;
 import com.haugen.redux.entity.ai.brain.WildfireBrain;
 import com.haugen.redux.entity.animation.AnimatedEntity;
 import com.haugen.redux.entity.animation.WildfireAnimations;
 import com.haugen.redux.entity.animation.animator.context.AnimationContextTracker;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationHolder;
-import com.haugen.redux.entity.pose.FriendsAndFoesEntityPose;
-import com.haugen.redux.registry.FriendsAndFoesEntityDataSerializers;
+import com.haugen.redux.entity.pose.ReduxEntityPose;
+import com.haugen.redux.registry.ReduxEntityDataSerializers;
 import com.haugen.redux.registry.ReduxSoundEvents;
-import com.haugen.redux.registry.tag.FriendsAndFoesTags;
+import com.haugen.redux.registry.ReduxTags;
 import com.mojang.serialization.Dynamic;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -59,7 +58,7 @@ public final class WildfireEntity extends Monster implements AnimatedEntity {
     private static final EntityDataAccessor<Integer> TICKS_UNTIL_SHIELD_REGENERATION = SynchedEntityData.defineId(WildfireEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> SUMMONED_BLAZES_COUNT = SynchedEntityData.defineId(WildfireEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> POSE_TICKS = SynchedEntityData.defineId(WildfireEntity.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<FriendsAndFoesEntityPose> ENTITY_POSE = SynchedEntityData.defineId(WildfireEntity.class, FriendsAndFoesEntityDataSerializers.ENTITY_POSE);
+    private static final EntityDataAccessor<ReduxEntityPose> ENTITY_POSE = SynchedEntityData.defineId(WildfireEntity.class, ReduxEntityDataSerializers.ENTITY_POSE);
     private AnimationContextTracker animationContextTracker;
     private float damageAmountCounter = 0.0F;
 
@@ -93,7 +92,7 @@ public final class WildfireEntity extends Monster implements AnimatedEntity {
 
             @Nullable SpawnGroupData entityData
     ) {
-        this.setEntityPose(FriendsAndFoesEntityPose.IDLE);
+        this.setEntityPose(ReduxEntityPose.IDLE);
         this.setActiveShieldsCount(DEFAULT_ACTIVE_SHIELDS_COUNT);
         this.setSummonedBlazesCount(DEFAULT_SUMMONED_BLAZES_COUNT);
         return super.finalizeSpawn(world, difficulty, spawnReason, entityData);
@@ -170,7 +169,7 @@ public final class WildfireEntity extends Monster implements AnimatedEntity {
         builder.define(TICKS_UNTIL_SHIELD_REGENERATION, DEFAULT_TICKS_UNTIL_SHIELD_REGENERATION);
         builder.define(SUMMONED_BLAZES_COUNT, DEFAULT_SUMMONED_BLAZES_COUNT);
         builder.define(POSE_TICKS, 0);
-        builder.define(ENTITY_POSE, FriendsAndFoesEntityPose.IDLE);
+        builder.define(ENTITY_POSE, ReduxEntityPose.IDLE);
     }
 
     @Override
@@ -297,9 +296,6 @@ public final class WildfireEntity extends Monster implements AnimatedEntity {
 
     @Override
     public void tick() {
-        if (!FriendsAndFoes.getConfig().enableWildfire) {
-            this.discard();
-        }
 
         if (this.walkAnimation.isMoving()) {
             this.emitGroundParticles(20);
@@ -346,9 +342,9 @@ public final class WildfireEntity extends Monster implements AnimatedEntity {
     public AnimationHolder getAnimationByPose() {
         AnimationHolder animation = null;
 
-        if (this.isInEntityPose(FriendsAndFoesEntityPose.IDLE) && !this.walkAnimation.isMoving()) {
+        if (this.isInEntityPose(ReduxEntityPose.IDLE) && !this.walkAnimation.isMoving()) {
             animation = WildfireAnimations.IDLE;
-        } else if (this.isInEntityPose(FriendsAndFoesEntityPose.SHOCKWAVE)) {
+        } else if (this.isInEntityPose(ReduxEntityPose.SHOCKWAVE)) {
             animation = WildfireAnimations.SHOCKWAVE;
         }
 
@@ -380,20 +376,20 @@ public final class WildfireEntity extends Monster implements AnimatedEntity {
     }
 
     public void startShockwaveAnimation() {
-        if (this.isInEntityPose(FriendsAndFoesEntityPose.SHOCKWAVE)) {
+        if (this.isInEntityPose(ReduxEntityPose.SHOCKWAVE)) {
             return;
         }
 
         this.gameEvent(GameEvent.ENTITY_ACTION);
         this.playShockwaveSound();
-        this.setEntityPose(FriendsAndFoesEntityPose.SHOCKWAVE);
+        this.setEntityPose(ReduxEntityPose.SHOCKWAVE);
     }
 
-    public FriendsAndFoesEntityPose getEntityPose() {
+    public ReduxEntityPose getEntityPose() {
         return this.entityData.get(ENTITY_POSE);
     }
 
-    public void setEntityPose(FriendsAndFoesEntityPose pose) {
+    public void setEntityPose(ReduxEntityPose pose) {
         if (this.level().isClientSide()) {
             return;
         }
@@ -401,7 +397,7 @@ public final class WildfireEntity extends Monster implements AnimatedEntity {
         this.entityData.set(ENTITY_POSE, pose);
     }
 
-    public boolean isInEntityPose(FriendsAndFoesEntityPose pose) {
+    public boolean isInEntityPose(ReduxEntityPose pose) {
         return this.getEntityPose() == pose;
     }
 
@@ -443,7 +439,7 @@ public final class WildfireEntity extends Monster implements AnimatedEntity {
     public boolean isAlliedTo(Entity entity) {
         if (super.isAlliedTo(entity)) {
             return true;
-        } else if (!entity.getType().is(FriendsAndFoesTags.WILDFIRE_ALLIES)) {
+        } else if (!entity.getType().is(ReduxTags.EntityTypes.WILDFIRE_ALLIES)) {
             return false;
         } else {
             return this.getTeam() == null && entity.getTeam() == null;
@@ -464,7 +460,7 @@ public final class WildfireEntity extends Monster implements AnimatedEntity {
 
         Entity attacker = damageSource.getEntity();
 
-        if (damageSource == this.damageSources().inFire() || VersionedEntity.isEntityType(attacker, FriendsAndFoesTags.WILDFIRE_ALLIES)) {
+        if (damageSource == this.damageSources().inFire() || VersionedEntity.isEntityType(attacker, ReduxTags.EntityTypes.WILDFIRE_ALLIES)) {
             return false;
         }
 

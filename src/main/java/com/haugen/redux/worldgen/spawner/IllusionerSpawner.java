@@ -1,9 +1,8 @@
 package com.haugen.redux.worldgen.spawner;
 
 import com.haugen.redux.compat.version.VersionedEntitySpawnReason;
-import com.haugen.redux.content.mobs.FriendsAndFoes;
-import com.haugen.redux.registry.FriendsAndFoesEntityTypes;
-import com.haugen.redux.registry.tag.FriendsAndFoesTags;
+import com.haugen.redux.registry.ReduxEntities;
+import com.haugen.redux.registry.ReduxTags;
 import net.minecraft.core.BlockPos.MutableBlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -25,8 +24,6 @@ public final class IllusionerSpawner implements CustomSpawner {
     public int tick(ServerLevel world, boolean spawnMonsters, boolean spawnAnimals) {
         if (
                 !spawnMonsters
-                        || !FriendsAndFoes.getConfig().enableIllusioner
-                        || !FriendsAndFoes.getConfig().enableIllusionerSpawn
         ) {
             return 0;
         }
@@ -78,7 +75,7 @@ public final class IllusionerSpawner implements CustomSpawner {
             return 0;
         }
 
-        if (!world.getBiome(mutable).is(FriendsAndFoesTags.HAS_ILLUSIONER)) {
+        if (!world.getBiome(mutable).is(ReduxTags.Biomes.HAS_ILLUSIONER)) {
             return 0;
         }
 
@@ -86,13 +83,13 @@ public final class IllusionerSpawner implements CustomSpawner {
         BlockState blockState = world.getBlockState(mutable);
 
         if (
-                !NaturalSpawner.isValidEmptySpawnBlock(world, mutable, blockState, blockState.getFluidState(), FriendsAndFoesEntityTypes.ILLUSIONER.get())
-                        || !PatrollingMonster.checkPatrollingMonsterSpawnRules(FriendsAndFoesEntityTypes.ILLUSIONER.get(), world, VersionedEntitySpawnReason.PATROL, mutable, random)
+                !NaturalSpawner.isValidEmptySpawnBlock(world, mutable, blockState, blockState.getFluidState(), ReduxEntities.ILLUSIONER.get())
+                        || !PatrollingMonster.checkPatrollingMonsterSpawnRules(ReduxEntities.ILLUSIONER.get(), world, VersionedEntitySpawnReason.PATROL, mutable, random)
         ) {
             return 0;
         }
 
-        var illusioner = FriendsAndFoesEntityTypes.ILLUSIONER.get().create(world);
+        var illusioner = ReduxEntities.ILLUSIONER.get().create(world);
 
         if (illusioner == null) {
             return 0;

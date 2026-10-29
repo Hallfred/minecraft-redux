@@ -1,6 +1,5 @@
 package com.haugen.redux.mixin.mobs;
 
-import com.haugen.redux.content.mobs.FriendsAndFoes;
 import net.minecraft.world.entity.raid.Raid;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -26,19 +25,6 @@ public final class RaidMemberMixin {
     private static int[] friendsandfoes_updateCountInWave(
             int[] countInWave
     ) {
-        if (
-                (
-                        FriendsAndFoes.getConfig().enableIllusioner
-                                && FriendsAndFoes.getConfig().enableIllusionerInRaids
-                )
-                        || (
-                        FriendsAndFoes.getConfig().enableIceologer
-                                && FriendsAndFoes.getConfig().enableIceologerInRaids
-                )
-        ) {
-            return new int[]{0, 0, 0, 0, 0, 1, 1, 1};
-        }
-
-        return new int[]{0, 0, 0, 0, 0, 1, 1, 2};
+        return new int[]{0, 0, 0, 0, 0, 1, 1, 1};
     }
 }

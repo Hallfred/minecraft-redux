@@ -9,7 +9,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
-public final class OxidizableButtonBlock extends CopperButtonBlock implements FriendsAndFoesOxidizable {
+public final class OxidizableButtonBlock extends CopperButtonBlock implements ReduxOxidizable {
     private final WeatherState oxidationLevel;
 
     public OxidizableButtonBlock(

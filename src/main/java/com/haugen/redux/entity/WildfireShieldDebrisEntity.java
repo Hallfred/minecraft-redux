@@ -4,7 +4,7 @@ import com.haugen.redux.compat.version.VersionedEntity;
 import com.haugen.redux.compat.version.VersionedEntityType;
 import com.haugen.redux.compat.version.VersionedGameRulesProvider;
 import com.haugen.redux.registry.ReduxSoundEvents;
-import com.haugen.redux.registry.tag.FriendsAndFoesTags;
+import com.haugen.redux.registry.ReduxTags;
 import com.haugen.redux.util.RandomGenerator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -40,7 +40,7 @@ public final class WildfireShieldDebrisEntity extends Fireball {
 
         Entity target = entityHitResult.getEntity();
 
-        if (VersionedEntity.isEntityType(target, FriendsAndFoesTags.WILDFIRE_ALLIES)) {
+        if (VersionedEntity.isEntityType(target, ReduxTags.EntityTypes.WILDFIRE_ALLIES)) {
             return;
         }
 

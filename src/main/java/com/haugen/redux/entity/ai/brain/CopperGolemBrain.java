@@ -7,9 +7,9 @@ import com.haugen.redux.entity.ai.brain.task.coppergolem.CopperGolemLocateButton
 import com.haugen.redux.entity.ai.brain.task.coppergolem.CopperGolemPressButtonTask;
 import com.haugen.redux.entity.ai.brain.task.coppergolem.CopperGolemSpinHeadTask;
 import com.haugen.redux.entity.ai.brain.task.coppergolem.CopperGolemTravelToButtonTask;
-import com.haugen.redux.registry.FriendsAndFoesActivities;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
-import com.haugen.redux.registry.FriendsAndFoesSensorTypes;
+import com.haugen.redux.registry.ReduxActivities;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxSensorTypes;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Dynamic;
 import net.minecraft.util.TimeUtil;
@@ -35,8 +35,8 @@ public final class CopperGolemBrain {
 
     static {
         SENSORS = List.of(
-                FriendsAndFoesSensorTypes.COPPER_GOLEM_TEMPTATIONS.get(),
-                FriendsAndFoesSensorTypes.COPPER_GOLEM_SPECIFIC_SENSOR.get()
+                ReduxSensorTypes.COPPER_GOLEM_TEMPTATIONS.get(),
+                ReduxSensorTypes.COPPER_GOLEM_SPECIFIC_SENSOR.get()
         );
         MEMORY_MODULES = List.of(
                 MemoryModuleType.TEMPTING_PLAYER,
@@ -48,10 +48,10 @@ public final class CopperGolemBrain {
                 MemoryModuleType.WALK_TARGET,
                 MemoryModuleType.AVOID_TARGET,
                 MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE,
-                FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_IS_OXIDIZED.get(),
-                FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_BUTTON_POS.get(),
-                FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_SPIN_HEAD_COOLDOWN.get(),
-                FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_PRESS_BUTTON_COOLDOWN.get()
+                ReduxMemoryModuleTypes.COPPER_GOLEM_IS_OXIDIZED.get(),
+                ReduxMemoryModuleTypes.COPPER_GOLEM_BUTTON_POS.get(),
+                ReduxMemoryModuleTypes.COPPER_GOLEM_SPIN_HEAD_COOLDOWN.get(),
+                ReduxMemoryModuleTypes.COPPER_GOLEM_PRESS_BUTTON_COOLDOWN.get()
         );
         SPIN_HEAD_COOLDOWN_PROVIDER = TimeUtil.rangeOfSeconds(8, 16);
         PRESS_BUTTON_COOLDOWN_PROVIDER = TimeUtil.rangeOfSeconds(15, 30);
@@ -84,8 +84,8 @@ public final class CopperGolemBrain {
                         new LookAtTargetSink(45, 90),
                         new MoveToTargetSink(),
                         new CountDownCooldownTicks(MemoryModuleType.TEMPTATION_COOLDOWN_TICKS),
-                        new CountDownCooldownTicks(FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_SPIN_HEAD_COOLDOWN.get()),
-                        new CountDownCooldownTicks(FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_PRESS_BUTTON_COOLDOWN.get())
+                        new CountDownCooldownTicks(ReduxMemoryModuleTypes.COPPER_GOLEM_SPIN_HEAD_COOLDOWN.get()),
+                        new CountDownCooldownTicks(ReduxMemoryModuleTypes.COPPER_GOLEM_PRESS_BUTTON_COOLDOWN.get())
                 )
         );
     }
@@ -94,7 +94,7 @@ public final class CopperGolemBrain {
             Brain<CopperGolemEntity> brain
     ) {
         brain.addActivityWithConditions(
-                FriendsAndFoesActivities.COPPER_GOLEM_PRESS_BUTTON.get(),
+                ReduxActivities.COPPER_GOLEM_PRESS_BUTTON.get(),
                 ImmutableList.of(
                         Pair.of(0, new CopperGolemLocateButtonTask()),
                         Pair.of(1, new CopperGolemTravelToButtonTask()),
@@ -102,8 +102,8 @@ public final class CopperGolemBrain {
                 ),
                 ImmutableSet.of(
                         Pair.of(MemoryModuleType.TEMPTING_PLAYER, MemoryStatus.VALUE_ABSENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_IS_OXIDIZED.get(), MemoryStatus.VALUE_ABSENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_PRESS_BUTTON_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT)
+                        Pair.of(ReduxMemoryModuleTypes.COPPER_GOLEM_IS_OXIDIZED.get(), MemoryStatus.VALUE_ABSENT),
+                        Pair.of(ReduxMemoryModuleTypes.COPPER_GOLEM_PRESS_BUTTON_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT)
                 )
         );
     }
@@ -112,16 +112,16 @@ public final class CopperGolemBrain {
             Brain<CopperGolemEntity> brain
     ) {
         brain.addActivityWithConditions(
-                FriendsAndFoesActivities.COPPER_GOLEM_SPIN_HEAD.get(),
+                ReduxActivities.COPPER_GOLEM_SPIN_HEAD.get(),
                 ImmutableList.of(
                         Pair.of(0, new CopperGolemSpinHeadTask())
                 ),
                 ImmutableSet.of(
                         Pair.of(MemoryModuleType.TEMPTING_PLAYER, MemoryStatus.VALUE_ABSENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_IS_OXIDIZED.get(), MemoryStatus.VALUE_ABSENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_BUTTON_POS.get(), MemoryStatus.VALUE_ABSENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_SPIN_HEAD_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_PRESS_BUTTON_COOLDOWN.get(), MemoryStatus.VALUE_PRESENT)
+                        Pair.of(ReduxMemoryModuleTypes.COPPER_GOLEM_IS_OXIDIZED.get(), MemoryStatus.VALUE_ABSENT),
+                        Pair.of(ReduxMemoryModuleTypes.COPPER_GOLEM_BUTTON_POS.get(), MemoryStatus.VALUE_ABSENT),
+                        Pair.of(ReduxMemoryModuleTypes.COPPER_GOLEM_SPIN_HEAD_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT),
+                        Pair.of(ReduxMemoryModuleTypes.COPPER_GOLEM_PRESS_BUTTON_COOLDOWN.get(), MemoryStatus.VALUE_PRESENT)
                 )
         );
     }
@@ -151,9 +151,9 @@ public final class CopperGolemBrain {
                         ))
                 ),
                 ImmutableSet.of(
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_IS_OXIDIZED.get(), MemoryStatus.VALUE_ABSENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_SPIN_HEAD_COOLDOWN.get(), MemoryStatus.VALUE_PRESENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_PRESS_BUTTON_COOLDOWN.get(), MemoryStatus.VALUE_PRESENT)
+                        Pair.of(ReduxMemoryModuleTypes.COPPER_GOLEM_IS_OXIDIZED.get(), MemoryStatus.VALUE_ABSENT),
+                        Pair.of(ReduxMemoryModuleTypes.COPPER_GOLEM_SPIN_HEAD_COOLDOWN.get(), MemoryStatus.VALUE_PRESENT),
+                        Pair.of(ReduxMemoryModuleTypes.COPPER_GOLEM_PRESS_BUTTON_COOLDOWN.get(), MemoryStatus.VALUE_PRESENT)
                 )
         );
     }
@@ -161,8 +161,8 @@ public final class CopperGolemBrain {
     public static void updateActivities(CopperGolemEntity copperGolem) {
         copperGolem.getBrain().setActiveActivityToFirstValid(
                 ImmutableList.of(
-                        FriendsAndFoesActivities.COPPER_GOLEM_PRESS_BUTTON.get(),
-                        FriendsAndFoesActivities.COPPER_GOLEM_SPIN_HEAD.get(),
+                        ReduxActivities.COPPER_GOLEM_PRESS_BUTTON.get(),
+                        ReduxActivities.COPPER_GOLEM_SPIN_HEAD.get(),
                         Activity.AVOID,
                         Activity.IDLE
                 )
@@ -170,15 +170,15 @@ public final class CopperGolemBrain {
     }
 
     public static void setSpinHeadCooldown(CopperGolemEntity copperGolem) {
-        copperGolem.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_SPIN_HEAD_COOLDOWN.get(), SPIN_HEAD_COOLDOWN_PROVIDER.sample(copperGolem.getRandom()));
+        copperGolem.getBrain().setMemory(ReduxMemoryModuleTypes.COPPER_GOLEM_SPIN_HEAD_COOLDOWN.get(), SPIN_HEAD_COOLDOWN_PROVIDER.sample(copperGolem.getRandom()));
     }
 
     public static void setPressButtonCooldown(CopperGolemEntity copperGolem) {
-        copperGolem.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_PRESS_BUTTON_COOLDOWN.get(), PRESS_BUTTON_COOLDOWN_PROVIDER.sample(copperGolem.getRandom()));
+        copperGolem.getBrain().setMemory(ReduxMemoryModuleTypes.COPPER_GOLEM_PRESS_BUTTON_COOLDOWN.get(), PRESS_BUTTON_COOLDOWN_PROVIDER.sample(copperGolem.getRandom()));
     }
 
     public static void setPressButtonCooldown(CopperGolemEntity copperGolem, UniformInt cooldown) {
-        copperGolem.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_PRESS_BUTTON_COOLDOWN.get(), cooldown.sample(copperGolem.getRandom()));
+        copperGolem.getBrain().setMemory(ReduxMemoryModuleTypes.COPPER_GOLEM_PRESS_BUTTON_COOLDOWN.get(), cooldown.sample(copperGolem.getRandom()));
     }
 
     public static Ingredient getTemptItems() {

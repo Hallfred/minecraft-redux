@@ -82,7 +82,7 @@ public final class OnUseOxidizable {
             }
         } else if (itemInHand instanceof AxeItem) {
             Optional<BlockState> possibleUnWaxedState = OnUseOxidizable.getUnWaxedState(blockState);
-            Optional<BlockState> possibleOxidationState = FriendsAndFoesOxidizable.getPrevious(blockState);
+            Optional<BlockState> possibleOxidationState = ReduxOxidizable.getPrevious(blockState);
             Optional<BlockState> possibleState = Optional.empty();
 
             if (possibleUnWaxedState.isPresent()) {

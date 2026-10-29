@@ -3,14 +3,13 @@ package com.haugen.redux.entity;
 import com.haugen.redux.compat.version.VersionedGameRulesProvider;
 import com.haugen.redux.compat.version.VersionedNbt;
 import com.haugen.redux.compat.version.VersionedProfilerProvider;
-import com.haugen.redux.content.mobs.FriendsAndFoes;
 import com.haugen.redux.entity.ai.brain.PenguinBrain;
-import com.haugen.redux.entity.pose.FriendsAndFoesEntityPose;
-import com.haugen.redux.registry.FriendsAndFoesEntityDataSerializers;
-import com.haugen.redux.registry.FriendsAndFoesEntityTypes;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.entity.pose.ReduxEntityPose;
+import com.haugen.redux.registry.ReduxEntityDataSerializers;
+import com.haugen.redux.registry.ReduxEntities;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import com.haugen.redux.registry.ReduxSoundEvents;
-import com.haugen.redux.registry.tag.FriendsAndFoesTags;
+import com.haugen.redux.registry.ReduxTags;
 import com.haugen.redux.util.RandomGenerator;
 import com.mojang.serialization.Dynamic;
 import net.minecraft.advancements.CriteriaTriggers;
@@ -58,7 +57,7 @@ public final class PenguinEntity extends Animal {
     public static final float GENERIC_ATTACK_DAMAGE = 8.0F;
     public static final float GENERIC_FOLLOW_RANGE = 32.0F;
     private static final String HAS_EGG_NBT_NAME = "HasEgg";
-    private static final EntityDataAccessor<FriendsAndFoesEntityPose> ENTITY_POSE = SynchedEntityData.defineId(PenguinEntity.class, FriendsAndFoesEntityDataSerializers.ENTITY_POSE);
+    private static final EntityDataAccessor<ReduxEntityPose> ENTITY_POSE = SynchedEntityData.defineId(PenguinEntity.class, ReduxEntityDataSerializers.ENTITY_POSE);
     private static final EntityDataAccessor<Boolean> HAS_EGG = SynchedEntityData.defineId(PenguinEntity.class, EntityDataSerializers.BOOLEAN);
     private static final float MOVEMENT_SPEED = 0.2F;
     public final AnimationState wingFlapAnimationState = new AnimationState();
@@ -73,7 +72,7 @@ public final class PenguinEntity extends Animal {
         this.moveControl = new PenguinSmoothSwimmingMoveControl(this, 85, 10, 0.1f, 0.5f, false);
         this.jumpControl = new PenguinJumpControl(this);
         this.lookControl = new SmoothSwimmingLookControl(this, 10);
-        this.setEntityPose(FriendsAndFoesEntityPose.IDLE);
+        this.setEntityPose(ReduxEntityPose.IDLE);
     }
 
     public static AttributeSupplier.Builder createPenguinAttributes() {
@@ -100,7 +99,7 @@ public final class PenguinEntity extends Animal {
             BlockPos pos,
             RandomSource random
     ) {
-        return world.getBlockState(pos.below()).is(FriendsAndFoesTags.PENGUINS_SPAWNABLE_ON) && isBrightEnoughToSpawn(world, pos);
+        return world.getBlockState(pos.below()).is(ReduxTags.BlockTags.PENGUINS_SPAWNABLE_ON) && isBrightEnoughToSpawn(world, pos);
     }
 
     @Override
@@ -117,7 +116,7 @@ public final class PenguinEntity extends Animal {
 
         );
 
-        this.setEntityPose(FriendsAndFoesEntityPose.IDLE);
+        this.setEntityPose(ReduxEntityPose.IDLE);
         this.setAirSupply(this.getMaxAirSupply());
         PenguinBrain.setWingFlapCooldown(this);
 
@@ -137,7 +136,7 @@ public final class PenguinEntity extends Animal {
         super.defineSynchedData(builder);
 
 
-        builder.define(ENTITY_POSE, FriendsAndFoesEntityPose.IDLE);
+        builder.define(ENTITY_POSE, ReduxEntityPose.IDLE);
         builder.define(HAS_EGG, false);
     }
 
@@ -193,9 +192,6 @@ public final class PenguinEntity extends Animal {
 
     @Override
     public void tick() {
-        if (!this.level().isClientSide() && !FriendsAndFoes.getConfig().enablePenguin) {
-            this.discard();
-        }
 
         if (this.level().isClientSide()) {
             this.idleAnimationState.animateWhen(!this.isInWater() && !this.walkAnimation.isMoving(), this.tickCount);
@@ -246,7 +242,7 @@ public final class PenguinEntity extends Animal {
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> dataAccessor) {
         if (!this.firstTick && ENTITY_POSE.equals(dataAccessor)) {
-            if (this.isInEntityPose(FriendsAndFoesEntityPose.WING_FLAP)) {
+            if (this.isInEntityPose(ReduxEntityPose.WING_FLAP)) {
                 this.wingFlapAnimationState.start(this.tickCount);
             } else {
                 this.wingFlapAnimationState.stop();
@@ -288,7 +284,7 @@ public final class PenguinEntity extends Animal {
 
     @Override
     public @NotNull AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob entity) {
-        PenguinEntity penguin = FriendsAndFoesEntityTypes.PENGUIN.get().create(serverWorld);
+        PenguinEntity penguin = ReduxEntities.PENGUIN.get().create(serverWorld);
 
         PenguinBrain.setWingFlapCooldown(penguin);
 
@@ -387,7 +383,7 @@ public final class PenguinEntity extends Animal {
 
     @Nullable
     public GlobalPos getEggSpotPos() {
-        return Objects.requireNonNull(this.getBrain().getMemoryInternal(FriendsAndFoesMemoryModuleTypes.PENGUIN_EGG_POS.get())).orElse(null);
+        return Objects.requireNonNull(this.getBrain().getMemoryInternal(ReduxMemoryModuleTypes.PENGUIN_EGG_POS.get())).orElse(null);
     }
 
     public boolean isEggSpotAccessible(BlockPos pos) {
@@ -412,7 +408,7 @@ public final class PenguinEntity extends Animal {
     }
 
     public void startWingFlapAnimation() {
-        if (this.isInEntityPose(FriendsAndFoesEntityPose.WING_FLAP)) {
+        if (this.isInEntityPose(ReduxEntityPose.WING_FLAP)) {
             return;
         }
 
@@ -420,14 +416,14 @@ public final class PenguinEntity extends Animal {
         this.gameEvent(GameEvent.ENTITY_ACTION);
 
         this.playWingFlapSound();
-        this.setEntityPose(FriendsAndFoesEntityPose.WING_FLAP);
+        this.setEntityPose(ReduxEntityPose.WING_FLAP);
     }
 
-    public FriendsAndFoesEntityPose getEntityPose() {
+    public ReduxEntityPose getEntityPose() {
         return this.entityData.get(ENTITY_POSE);
     }
 
-    public void setEntityPose(FriendsAndFoesEntityPose pose) {
+    public void setEntityPose(ReduxEntityPose pose) {
         if (this.level().isClientSide()) {
             return;
         }
@@ -435,7 +431,7 @@ public final class PenguinEntity extends Animal {
         this.entityData.set(ENTITY_POSE, pose);
     }
 
-    public boolean isInEntityPose(FriendsAndFoesEntityPose pose) {
+    public boolean isInEntityPose(ReduxEntityPose pose) {
         return this.getEntityPose() == pose;
     }
 
@@ -446,7 +442,7 @@ public final class PenguinEntity extends Animal {
 
         @Override
         public void tick() {
-            if (PenguinEntity.this.isInEntityPose(FriendsAndFoesEntityPose.WING_FLAP)) {
+            if (PenguinEntity.this.isInEntityPose(ReduxEntityPose.WING_FLAP)) {
                 return;
             }
 
@@ -460,7 +456,7 @@ public final class PenguinEntity extends Animal {
         }
 
         public void tick() {
-            if (PenguinEntity.this.isInEntityPose(FriendsAndFoesEntityPose.WING_FLAP)) {
+            if (PenguinEntity.this.isInEntityPose(ReduxEntityPose.WING_FLAP)) {
                 PenguinEntity.this.setJumping(false);
             }
 

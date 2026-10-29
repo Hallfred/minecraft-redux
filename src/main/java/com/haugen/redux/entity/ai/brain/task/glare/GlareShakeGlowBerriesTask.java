@@ -1,10 +1,9 @@
 package com.haugen.redux.entity.ai.brain.task.glare;
 
 import com.haugen.redux.compat.version.VersionedGameRulesProvider;
-import com.haugen.redux.content.mobs.FriendsAndFoes;
 import com.haugen.redux.entity.GlareEntity;
 import com.haugen.redux.entity.ai.brain.GlareBrain;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -23,7 +22,7 @@ public final class GlareShakeGlowBerriesTask extends Behavior<GlareEntity> {
     public GlareShakeGlowBerriesTask() {
         super(
                 Map.of(
-                        FriendsAndFoesMemoryModuleTypes.GLARE_GLOW_BERRIES_POS.get(), MemoryStatus.VALUE_PRESENT
+                        ReduxMemoryModuleTypes.GLARE_GLOW_BERRIES_POS.get(), MemoryStatus.VALUE_PRESENT
                 ), MAX_SHAKING_TICKS
         );
     }
@@ -33,7 +32,6 @@ public final class GlareShakeGlowBerriesTask extends Behavior<GlareEntity> {
         GlobalPos glowBerriesPos = glare.getGlowBerriesPos();
 
         return VersionedGameRulesProvider.getBoolean(glare, VersionedGameRulesProvider.MOB_GRIEFING)
-                && FriendsAndFoes.getConfig().enableGlareGriefing
                 && !glare.isLeashed()
                 && !glare.isOrderedToSit()
                 && glare.getItemBySlot(EquipmentSlot.MAINHAND).isEmpty()
@@ -52,7 +50,6 @@ public final class GlareShakeGlowBerriesTask extends Behavior<GlareEntity> {
         GlobalPos glowBerriesPos = glare.getGlowBerriesPos();
 
         return VersionedGameRulesProvider.getBoolean(glare, VersionedGameRulesProvider.MOB_GRIEFING)
-                && FriendsAndFoes.getConfig().enableGlareGriefing
                 && !glare.isLeashed()
                 && !glare.isOrderedToSit()
                 && glare.getItemBySlot(EquipmentSlot.MAINHAND).isEmpty()
@@ -77,13 +74,12 @@ public final class GlareShakeGlowBerriesTask extends Behavior<GlareEntity> {
 
     @Override
     protected void stop(ServerLevel world, GlareEntity glare, long time) {
-        glare.getBrain().eraseMemory(FriendsAndFoesMemoryModuleTypes.GLARE_GLOW_BERRIES_POS.get());
+        glare.getBrain().eraseMemory(ReduxMemoryModuleTypes.GLARE_GLOW_BERRIES_POS.get());
     }
 
     private void shakeOffGlowBerries(GlareEntity glare) {
         if (
                 !VersionedGameRulesProvider.getBoolean(glare, VersionedGameRulesProvider.MOB_GRIEFING)
-                        || !FriendsAndFoes.getConfig().enableGlareGriefing
         ) {
             return;
         }

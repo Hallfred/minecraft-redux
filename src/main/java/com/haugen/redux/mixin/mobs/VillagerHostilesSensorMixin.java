@@ -1,7 +1,6 @@
 package com.haugen.redux.mixin.mobs;
 
 import com.google.common.collect.ImmutableMap;
-import com.haugen.redux.registry.FriendsAndFoesEntityTypes;
 import com.haugen.redux.registry.ReduxEntities;
 import com.haugen.redux.entity.AlligatorEntity;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
@@ -16,8 +15,8 @@ import org.spongepowered.asm.mixin.Unique;
 public final class VillagerHostilesSensorMixin {
     @Unique
     private static final ImmutableMap<EntityType<?>, Float> FRIENDSANDFOES_SQUARED_DISTANCES_FOR_DANGER = ImmutableMap.<EntityType<?>, Float>builder()
-            .put(FriendsAndFoesEntityTypes.ILLUSIONER.get(), 12.0F)
-            .put(FriendsAndFoesEntityTypes.ICEOLOGER.get(), 12.0F)
+            .put(ReduxEntities.ILLUSIONER.get(), 12.0F)
+            .put(ReduxEntities.ICEOLOGER.get(), 12.0F)
             .put(ReduxEntities.ALLIGATOR, 12.0F).build();
 
     @WrapMethod(

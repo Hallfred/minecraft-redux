@@ -2,7 +2,7 @@ package com.haugen.redux.entity.ai.brain.task.crab;
 
 import com.google.common.collect.ImmutableMap;
 import com.haugen.redux.entity.CrabEntity;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.behavior.Behavior;
@@ -17,7 +17,7 @@ public final class CrabGoToHomePositionTask extends Behavior<CrabEntity> {
         super(ImmutableMap.of(
                 MemoryModuleType.LOOK_TARGET, MemoryStatus.VALUE_ABSENT,
                 MemoryModuleType.WALK_TARGET, MemoryStatus.VALUE_ABSENT,
-                FriendsAndFoesMemoryModuleTypes.CRAB_HAS_EGG.get(), MemoryStatus.VALUE_PRESENT
+                ReduxMemoryModuleTypes.CRAB_HAS_EGG.get(), MemoryStatus.VALUE_PRESENT
         ), GO_TO_HOME_POSITION_DURATION);
     }
 

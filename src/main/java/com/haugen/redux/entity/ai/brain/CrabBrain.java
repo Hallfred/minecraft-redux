@@ -4,11 +4,11 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.haugen.redux.entity.CrabEntity;
 import com.haugen.redux.entity.ai.brain.task.crab.*;
-import com.haugen.redux.registry.FriendsAndFoesActivities;
-import com.haugen.redux.registry.FriendsAndFoesEntityTypes;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
-import com.haugen.redux.registry.FriendsAndFoesSensorTypes;
-import com.haugen.redux.registry.tag.FriendsAndFoesTags;
+import com.haugen.redux.registry.ReduxActivities;
+import com.haugen.redux.registry.ReduxEntities;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxSensorTypes;
+import com.haugen.redux.registry.ReduxTags;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Dynamic;
 import net.minecraft.util.TimeUtil;
@@ -36,7 +36,7 @@ public final class CrabBrain {
                 SensorType.NEAREST_LIVING_ENTITIES,
                 SensorType.NEAREST_PLAYERS,
                 SensorType.NEAREST_ADULT,
-                FriendsAndFoesSensorTypes.CRAB_TEMPTATIONS.get()
+                ReduxSensorTypes.CRAB_TEMPTATIONS.get()
         );
         MEMORY_MODULES = List.of(
                 MemoryModuleType.TEMPTING_PLAYER,
@@ -51,10 +51,10 @@ public final class CrabBrain {
                 MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE,
                 MemoryModuleType.NEAREST_VISIBLE_PLAYER,
                 MemoryModuleType.NEAREST_VISIBLE_WANTED_ITEM,
-                FriendsAndFoesMemoryModuleTypes.CRAB_HAS_EGG.get(),
-                FriendsAndFoesMemoryModuleTypes.CRAB_IS_DANCING.get(),
-                FriendsAndFoesMemoryModuleTypes.CRAB_BURROW_POS.get(),
-                FriendsAndFoesMemoryModuleTypes.CRAB_WAVE_COOLDOWN.get()
+                ReduxMemoryModuleTypes.CRAB_HAS_EGG.get(),
+                ReduxMemoryModuleTypes.CRAB_IS_DANCING.get(),
+                ReduxMemoryModuleTypes.CRAB_BURROW_POS.get(),
+                ReduxMemoryModuleTypes.CRAB_WAVE_COOLDOWN.get()
         );
         BRAIN_PROVIDER = Brain.provider(
                 MEMORY_MODULES,
@@ -97,7 +97,7 @@ public final class CrabBrain {
                         new LookAtTargetSink(45, 90),
                         new MoveToTargetSink(),
                         new CountDownCooldownTicks(MemoryModuleType.TEMPTATION_COOLDOWN_TICKS),
-                        new CountDownCooldownTicks(FriendsAndFoesMemoryModuleTypes.CRAB_WAVE_COOLDOWN.get())
+                        new CountDownCooldownTicks(ReduxMemoryModuleTypes.CRAB_WAVE_COOLDOWN.get())
                 )
         );
     }
@@ -106,7 +106,7 @@ public final class CrabBrain {
 
         brain.addActivityWithConditions(
 
-                FriendsAndFoesActivities.CRAB_LAY_EGG.get(),
+                ReduxActivities.CRAB_LAY_EGG.get(),
                 ImmutableList.of(
                         Pair.of(0, new CrabGoToHomePositionTask()),
                         Pair.of(1, new CrabLocateBurrowSpotTask()),
@@ -114,7 +114,7 @@ public final class CrabBrain {
                         Pair.of(3, new CrabLayEggTask())
                 ),
                 ImmutableSet.of(
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.CRAB_HAS_EGG.get(), MemoryStatus.VALUE_PRESENT)
+                        Pair.of(ReduxMemoryModuleTypes.CRAB_HAS_EGG.get(), MemoryStatus.VALUE_PRESENT)
                 )
         );
     }
@@ -123,16 +123,16 @@ public final class CrabBrain {
 
         brain.addActivityWithConditions(
 
-                FriendsAndFoesActivities.CRAB_DANCE.get(),
+                ReduxActivities.CRAB_DANCE.get(),
                 ImmutableList.of(
                         Pair.of(0, new CrabDanceTask())
                 ),
                 ImmutableSet.of(
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.CRAB_IS_DANCING.get(), MemoryStatus.VALUE_PRESENT),
+                        Pair.of(ReduxMemoryModuleTypes.CRAB_IS_DANCING.get(), MemoryStatus.VALUE_PRESENT),
                         Pair.of(MemoryModuleType.BREED_TARGET, MemoryStatus.VALUE_ABSENT),
                         Pair.of(MemoryModuleType.TEMPTING_PLAYER, MemoryStatus.VALUE_ABSENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.CRAB_HAS_EGG.get(), MemoryStatus.VALUE_ABSENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.CRAB_BURROW_POS.get(), MemoryStatus.VALUE_ABSENT)
+                        Pair.of(ReduxMemoryModuleTypes.CRAB_HAS_EGG.get(), MemoryStatus.VALUE_ABSENT),
+                        Pair.of(ReduxMemoryModuleTypes.CRAB_BURROW_POS.get(), MemoryStatus.VALUE_ABSENT)
                 )
         );
     }
@@ -141,7 +141,7 @@ public final class CrabBrain {
 
         brain.addActivityWithConditions(
 
-                FriendsAndFoesActivities.CRAB_WAVE.get(),
+                ReduxActivities.CRAB_WAVE.get(),
                 ImmutableList.of(
                         Pair.of(0, new CrabWaveTask())
                 ),
@@ -149,10 +149,10 @@ public final class CrabBrain {
                         Pair.of(MemoryModuleType.NEAREST_VISIBLE_PLAYER, MemoryStatus.VALUE_PRESENT),
                         Pair.of(MemoryModuleType.BREED_TARGET, MemoryStatus.VALUE_ABSENT),
                         Pair.of(MemoryModuleType.TEMPTING_PLAYER, MemoryStatus.VALUE_ABSENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.CRAB_WAVE_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.CRAB_HAS_EGG.get(), MemoryStatus.VALUE_ABSENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.CRAB_IS_DANCING.get(), MemoryStatus.VALUE_ABSENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.CRAB_BURROW_POS.get(), MemoryStatus.VALUE_ABSENT)
+                        Pair.of(ReduxMemoryModuleTypes.CRAB_WAVE_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT),
+                        Pair.of(ReduxMemoryModuleTypes.CRAB_HAS_EGG.get(), MemoryStatus.VALUE_ABSENT),
+                        Pair.of(ReduxMemoryModuleTypes.CRAB_IS_DANCING.get(), MemoryStatus.VALUE_ABSENT),
+                        Pair.of(ReduxMemoryModuleTypes.CRAB_BURROW_POS.get(), MemoryStatus.VALUE_ABSENT)
                 )
         );
     }
@@ -164,7 +164,7 @@ public final class CrabBrain {
                 Activity.IDLE,
                 ImmutableList.of(
                         Pair.of(0, new FollowTemptation(crab -> 1.25f)),
-                        Pair.of(1, new CrabBreedTask(FriendsAndFoesEntityTypes.CRAB.get())),
+                        Pair.of(1, new CrabBreedTask(ReduxEntities.CRAB.get())),
                         Pair.of(2, BabyFollowAdult.create(UniformInt.of(5, 16), 1.25f)),
                         Pair.of(3, new RunOne(
                                 ImmutableList.of(
@@ -174,19 +174,19 @@ public final class CrabBrain {
                         )
                 ),
                 ImmutableSet.of(
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.CRAB_WAVE_COOLDOWN.get(), MemoryStatus.VALUE_PRESENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.CRAB_HAS_EGG.get(), MemoryStatus.VALUE_ABSENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.CRAB_IS_DANCING.get(), MemoryStatus.VALUE_ABSENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.CRAB_BURROW_POS.get(), MemoryStatus.VALUE_ABSENT)
+                        Pair.of(ReduxMemoryModuleTypes.CRAB_WAVE_COOLDOWN.get(), MemoryStatus.VALUE_PRESENT),
+                        Pair.of(ReduxMemoryModuleTypes.CRAB_HAS_EGG.get(), MemoryStatus.VALUE_ABSENT),
+                        Pair.of(ReduxMemoryModuleTypes.CRAB_IS_DANCING.get(), MemoryStatus.VALUE_ABSENT),
+                        Pair.of(ReduxMemoryModuleTypes.CRAB_BURROW_POS.get(), MemoryStatus.VALUE_ABSENT)
                 ));
     }
 
     public static void updateActivities(CrabEntity crab) {
         crab.getBrain().setActiveActivityToFirstValid(
                 ImmutableList.of(
-                        FriendsAndFoesActivities.CRAB_LAY_EGG.get(),
-                        FriendsAndFoesActivities.CRAB_DANCE.get(),
-                        FriendsAndFoesActivities.CRAB_WAVE.get(),
+                        ReduxActivities.CRAB_LAY_EGG.get(),
+                        ReduxActivities.CRAB_DANCE.get(),
+                        ReduxActivities.CRAB_WAVE.get(),
                         Activity.IDLE
                 )
         );
@@ -194,24 +194,24 @@ public final class CrabBrain {
 
     public static void updateMemories(CrabEntity crab) {
         if (crab.hasEgg()) {
-            crab.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.CRAB_HAS_EGG.get(), true);
+            crab.getBrain().setMemory(ReduxMemoryModuleTypes.CRAB_HAS_EGG.get(), true);
         } else {
-            crab.getBrain().eraseMemory(FriendsAndFoesMemoryModuleTypes.CRAB_HAS_EGG.get());
+            crab.getBrain().eraseMemory(ReduxMemoryModuleTypes.CRAB_HAS_EGG.get());
         }
 
         if (crab.isDancing() && !crab.onClimbable()) {
-            crab.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.CRAB_IS_DANCING.get(), true);
+            crab.getBrain().setMemory(ReduxMemoryModuleTypes.CRAB_IS_DANCING.get(), true);
         } else {
-            crab.getBrain().eraseMemory(FriendsAndFoesMemoryModuleTypes.CRAB_IS_DANCING.get());
+            crab.getBrain().eraseMemory(ReduxMemoryModuleTypes.CRAB_IS_DANCING.get());
         }
     }
 
     public static void setWaveCooldown(CrabEntity crab) {
-        crab.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.CRAB_WAVE_COOLDOWN.get(), WAVE_COOLDOWN_PROVIDER.sample(crab.getRandom()));
+        crab.getBrain().setMemory(ReduxMemoryModuleTypes.CRAB_WAVE_COOLDOWN.get(), WAVE_COOLDOWN_PROVIDER.sample(crab.getRandom()));
     }
 
     public static Predicate<ItemStack> getTemptations() {
-        return itemStack -> itemStack.is(FriendsAndFoesTags.CRAB_TEMPT_ITEMS);
+        return itemStack -> itemStack.is(ReduxTags.ItemTags.CRAB_TEMPT_ITEMS);
     }
 }
 

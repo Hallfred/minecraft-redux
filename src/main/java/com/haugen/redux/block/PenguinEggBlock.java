@@ -2,7 +2,7 @@ package com.haugen.redux.block;
 
 import com.haugen.redux.compat.version.VersionedEntity;
 import com.haugen.redux.entity.PenguinEntity;
-import com.haugen.redux.registry.FriendsAndFoesEntityTypes;
+import com.haugen.redux.registry.ReduxEntities;
 import com.haugen.redux.registry.ReduxSoundEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -57,7 +57,7 @@ public final class PenguinEggBlock extends Block {
             world.playSound(null, pos, ReduxSoundEvents.ENTITY_PENGUIN_EGG_CRACK.get(), SoundSource.BLOCKS, 0.7F, 0.9F + random.nextFloat() * 0.2F);
             world.setBlock(pos, state.setValue(HATCH, hatchProgress + 1), 2);
         } else {
-            PenguinEntity penguin = FriendsAndFoesEntityTypes.PENGUIN.get().create(world);
+            PenguinEntity penguin = ReduxEntities.PENGUIN.get().create(world);
 
             if (penguin == null) {
                 return;

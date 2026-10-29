@@ -1,15 +1,14 @@
 package com.haugen.redux.entity;
 
 import com.haugen.redux.compat.version.*;
-import com.haugen.redux.content.mobs.FriendsAndFoes;
 import com.haugen.redux.entity.ai.brain.TuffGolemBrain;
 import com.haugen.redux.entity.animation.AnimatedEntity;
 import com.haugen.redux.entity.animation.TuffGolemAnimations;
 import com.haugen.redux.entity.animation.animator.context.AnimationContextTracker;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationHolder;
-import com.haugen.redux.entity.pose.FriendsAndFoesEntityPose;
-import com.haugen.redux.registry.FriendsAndFoesEntityDataSerializers;
-import com.haugen.redux.registry.FriendsAndFoesSoundEvents;
+import com.haugen.redux.entity.pose.ReduxEntityPose;
+import com.haugen.redux.registry.ReduxEntityDataSerializers;
+import com.haugen.redux.registry.ReduxSoundEvents;
 import com.haugen.redux.util.MovementUtil;
 import com.haugen.redux.util.particle.ParticleSpawner;
 import com.mojang.serialization.Codec;
@@ -67,8 +66,8 @@ public final class TuffGolemEntity extends AbstractGolem implements AnimatedEnti
 
     private static final EntityDataAccessor<String> COLOR = SynchedEntityData.defineId(TuffGolemEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> POSE_TICKS = SynchedEntityData.defineId(TuffGolemEntity.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<FriendsAndFoesEntityPose> ENTITY_POSE = SynchedEntityData.defineId(TuffGolemEntity.class, FriendsAndFoesEntityDataSerializers.ENTITY_POSE);
-    private static final EntityDataAccessor<FriendsAndFoesEntityPose> PREV_ENTITY_POSE = SynchedEntityData.defineId(TuffGolemEntity.class, FriendsAndFoesEntityDataSerializers.ENTITY_POSE);
+    private static final EntityDataAccessor<ReduxEntityPose> ENTITY_POSE = SynchedEntityData.defineId(TuffGolemEntity.class, ReduxEntityDataSerializers.ENTITY_POSE);
+    private static final EntityDataAccessor<ReduxEntityPose> PREV_ENTITY_POSE = SynchedEntityData.defineId(TuffGolemEntity.class, ReduxEntityDataSerializers.ENTITY_POSE);
     private static final EntityDataAccessor<Boolean> IS_GLUED = SynchedEntityData.defineId(TuffGolemEntity.class, EntityDataSerializers.BOOLEAN);
 
     private int inactiveTicksAfterSpawn = 0;
@@ -143,8 +142,8 @@ public final class TuffGolemEntity extends AbstractGolem implements AnimatedEnti
             this.setSpawnYaw(randomSpawnYaw);
         }
 
-        this.setPrevEntityPose(FriendsAndFoesEntityPose.STANDING);
-        this.setEntityPoseWithoutPrevPose(FriendsAndFoesEntityPose.STANDING);
+        this.setPrevEntityPose(ReduxEntityPose.STANDING);
+        this.setEntityPoseWithoutPrevPose(ReduxEntityPose.STANDING);
         this.setHome(this.getNewHome());
         TuffGolemBrain.setSleepCooldown(this);
         this.inactiveTicksAfterSpawn = INACTIVE_TICKS_AFTER_SPAWN;
@@ -186,9 +185,9 @@ public final class TuffGolemEntity extends AbstractGolem implements AnimatedEnti
         super.defineSynchedData(builder);
 
         builder.define(COLOR, Color.RED.getName());
-        builder.define(PREV_ENTITY_POSE, FriendsAndFoesEntityPose.STANDING);
+        builder.define(PREV_ENTITY_POSE, ReduxEntityPose.STANDING);
         builder.define(POSE_TICKS, 0);
-        builder.define(ENTITY_POSE, FriendsAndFoesEntityPose.STANDING);
+        builder.define(ENTITY_POSE, ReduxEntityPose.STANDING);
         builder.define(IS_GLUED, false);
     }
 
@@ -228,22 +227,22 @@ public final class TuffGolemEntity extends AbstractGolem implements AnimatedEnti
 
         if (!Objects.equals(prevSavedPose, "")) {
             try {
-                this.setPrevEntityPose(FriendsAndFoesEntityPose.valueOf(prevSavedPose));
+                this.setPrevEntityPose(ReduxEntityPose.valueOf(prevSavedPose));
             } catch (Exception ignored) {
             }
         }
 
         String savedPose = VersionedNbt.getString(nbt, POSE_NBT_NAME, "");
         if (!Objects.equals(savedPose, "")) {
-            FriendsAndFoesEntityPose entityPose;
+            ReduxEntityPose entityPose;
 
             try {
-                entityPose = FriendsAndFoesEntityPose.valueOf(savedPose);
+                entityPose = ReduxEntityPose.valueOf(savedPose);
             } catch (Exception e) {
                 if (this.isHoldingItem()) {
-                    entityPose = FriendsAndFoesEntityPose.STANDING_WITH_ITEM;
+                    entityPose = ReduxEntityPose.STANDING_WITH_ITEM;
                 } else {
-                    entityPose = FriendsAndFoesEntityPose.STANDING;
+                    entityPose = ReduxEntityPose.STANDING;
                 }
             }
 
@@ -252,8 +251,8 @@ public final class TuffGolemEntity extends AbstractGolem implements AnimatedEnti
             if (
                     !this.level().isClientSide()
                             && (
-                            entityPose == FriendsAndFoesEntityPose.SLEEPING
-                                    || entityPose == FriendsAndFoesEntityPose.SLEEPING_WITH_ITEM
+                            entityPose == ReduxEntityPose.SLEEPING
+                                    || entityPose == ReduxEntityPose.SLEEPING_WITH_ITEM
                     )
             ) {
                 this.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
@@ -264,7 +263,7 @@ public final class TuffGolemEntity extends AbstractGolem implements AnimatedEnti
     }
 
     private SoundEvent getGlueOnSound() {
-        return FriendsAndFoesSoundEvents.ENTITY_TUFF_GOLEM_GLUE_ON.get();
+        return ReduxSoundEvents.ENTITY_TUFF_GOLEM_GLUE_ON.get();
     }
 
     private void playGlueOnSound() {
@@ -272,7 +271,7 @@ public final class TuffGolemEntity extends AbstractGolem implements AnimatedEnti
     }
 
     private SoundEvent getGlueOffSound() {
-        return FriendsAndFoesSoundEvents.ENTITY_TUFF_GOLEM_GLUE_OFF.get();
+        return ReduxSoundEvents.ENTITY_TUFF_GOLEM_GLUE_OFF.get();
     }
 
     private void playGlueOffSound() {
@@ -280,7 +279,7 @@ public final class TuffGolemEntity extends AbstractGolem implements AnimatedEnti
     }
 
     public SoundEvent getMoveSound() {
-        return FriendsAndFoesSoundEvents.ENTITY_TUFF_GOLEM_MOVE.get();
+        return ReduxSoundEvents.ENTITY_TUFF_GOLEM_MOVE.get();
     }
 
     public void playMoveSound() {
@@ -288,7 +287,7 @@ public final class TuffGolemEntity extends AbstractGolem implements AnimatedEnti
     }
 
     public SoundEvent getHoldItemSound() {
-        return FriendsAndFoesSoundEvents.ENTITY_TUFF_GOLEM_HOLD_ITEM.get();
+        return ReduxSoundEvents.ENTITY_TUFF_GOLEM_HOLD_ITEM.get();
     }
 
     public void playHoldItemSound() {
@@ -296,7 +295,7 @@ public final class TuffGolemEntity extends AbstractGolem implements AnimatedEnti
     }
 
     public SoundEvent getDropItemSound() {
-        return FriendsAndFoesSoundEvents.ENTITY_TUFF_GOLEM_DROP_ITEM.get();
+        return ReduxSoundEvents.ENTITY_TUFF_GOLEM_DROP_ITEM.get();
     }
 
     public void playDropItemSound() {
@@ -304,7 +303,7 @@ public final class TuffGolemEntity extends AbstractGolem implements AnimatedEnti
     }
 
     private SoundEvent getRepairSound() {
-        return FriendsAndFoesSoundEvents.ENTITY_TUFF_GOLEM_REPAIR.get();
+        return ReduxSoundEvents.ENTITY_TUFF_GOLEM_REPAIR.get();
     }
 
     private void playRepairSound() {
@@ -312,7 +311,7 @@ public final class TuffGolemEntity extends AbstractGolem implements AnimatedEnti
     }
 
     public SoundEvent getWakeSound() {
-        return FriendsAndFoesSoundEvents.ENTITY_TUFF_GOLEM_WAKE.get();
+        return ReduxSoundEvents.ENTITY_TUFF_GOLEM_WAKE.get();
     }
 
     public void playWakeSound() {
@@ -320,7 +319,7 @@ public final class TuffGolemEntity extends AbstractGolem implements AnimatedEnti
     }
 
     public SoundEvent getSleepSound() {
-        return FriendsAndFoesSoundEvents.ENTITY_TUFF_GOLEM_SLEEP.get();
+        return ReduxSoundEvents.ENTITY_TUFF_GOLEM_SLEEP.get();
     }
 
     public void playSleepSound() {
@@ -329,7 +328,7 @@ public final class TuffGolemEntity extends AbstractGolem implements AnimatedEnti
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return FriendsAndFoesSoundEvents.ENTITY_TUFF_GOLEM_HURT.get();
+        return ReduxSoundEvents.ENTITY_TUFF_GOLEM_HURT.get();
     }
 
     @Override
@@ -352,7 +351,7 @@ public final class TuffGolemEntity extends AbstractGolem implements AnimatedEnti
 
         BlockState blockState = this.level().getBlockState(pos.above());
         SoundType blockSoundGroup = blockState.is(BlockTags.INSIDE_STEP_SOUND_BLOCKS) ? blockState.getSoundType() : state.getSoundType();
-        this.playSound(FriendsAndFoesSoundEvents.ENTITY_TUFF_GOLEM_STEP.get(), blockSoundGroup.getVolume(), 0.75F + this.getRandom().nextFloat() * 0.15F);
+        this.playSound(ReduxSoundEvents.ENTITY_TUFF_GOLEM_STEP.get(), blockSoundGroup.getVolume(), 0.75F + this.getRandom().nextFloat() * 0.15F);
     }
 
     @Override
@@ -534,11 +533,11 @@ public final class TuffGolemEntity extends AbstractGolem implements AnimatedEnti
         this.entityData.set(COLOR, color.getName());
     }
 
-    public FriendsAndFoesEntityPose getEntityPose() {
+    public ReduxEntityPose getEntityPose() {
         return this.entityData.get(ENTITY_POSE);
     }
 
-    public void setEntityPose(FriendsAndFoesEntityPose pose) {
+    public void setEntityPose(ReduxEntityPose pose) {
         if (this.level().isClientSide()) {
             return;
         }
@@ -547,11 +546,11 @@ public final class TuffGolemEntity extends AbstractGolem implements AnimatedEnti
         this.entityData.set(ENTITY_POSE, pose);
     }
 
-    public boolean isInEntityPose(FriendsAndFoesEntityPose pose) {
+    public boolean isInEntityPose(ReduxEntityPose pose) {
         return this.getEntityPose() == pose;
     }
 
-    public void setEntityPoseWithoutPrevPose(FriendsAndFoesEntityPose pose) {
+    public void setEntityPoseWithoutPrevPose(ReduxEntityPose pose) {
         if (this.level().isClientSide()) {
             return;
         }
@@ -559,11 +558,11 @@ public final class TuffGolemEntity extends AbstractGolem implements AnimatedEnti
         this.setEntityPose(pose);
     }
 
-    public FriendsAndFoesEntityPose getPrevEntityPose() {
+    public ReduxEntityPose getPrevEntityPose() {
         return this.entityData.get(PREV_ENTITY_POSE);
     }
 
-    public void setPrevEntityPose(FriendsAndFoesEntityPose pose) {
+    public void setPrevEntityPose(ReduxEntityPose pose) {
         if (this.level().isClientSide()) {
             return;
         }
@@ -571,26 +570,26 @@ public final class TuffGolemEntity extends AbstractGolem implements AnimatedEnti
         this.entityData.set(PREV_ENTITY_POSE, pose);
     }
 
-    public boolean wasInEntityPose(FriendsAndFoesEntityPose pose) {
+    public boolean wasInEntityPose(ReduxEntityPose pose) {
         return this.getPrevEntityPose() == pose;
     }
 
     public boolean isInStandingPose() {
         return
-                this.isInEntityPose(FriendsAndFoesEntityPose.STANDING)
-                        || this.isInEntityPose(FriendsAndFoesEntityPose.STANDING_WITH_ITEM);
+                this.isInEntityPose(ReduxEntityPose.STANDING)
+                        || this.isInEntityPose(ReduxEntityPose.STANDING_WITH_ITEM);
     }
 
     public boolean isInSleepingPose() {
         return
-                this.isInEntityPose(FriendsAndFoesEntityPose.SLEEPING)
-                        || this.isInEntityPose(FriendsAndFoesEntityPose.SLEEPING_WITH_ITEM);
+                this.isInEntityPose(ReduxEntityPose.SLEEPING)
+                        || this.isInEntityPose(ReduxEntityPose.SLEEPING_WITH_ITEM);
     }
 
     public boolean isInHoldingItemPose() {
         return
-                this.isInEntityPose(FriendsAndFoesEntityPose.STANDING_WITH_ITEM)
-                        || this.isInEntityPose(FriendsAndFoesEntityPose.SLEEPING_WITH_ITEM);
+                this.isInEntityPose(ReduxEntityPose.STANDING_WITH_ITEM)
+                        || this.isInEntityPose(ReduxEntityPose.SLEEPING_WITH_ITEM);
     }
 
     public boolean isGlued() {
@@ -666,44 +665,41 @@ public final class TuffGolemEntity extends AbstractGolem implements AnimatedEnti
     }
 
     public void startSleeping() {
-        if (this.isInEntityPose(FriendsAndFoesEntityPose.SLEEPING)) {
+        if (this.isInEntityPose(ReduxEntityPose.SLEEPING)) {
             return;
         }
 
         this.playSleepSound();
-        this.setEntityPose(FriendsAndFoesEntityPose.SLEEPING);
+        this.setEntityPose(ReduxEntityPose.SLEEPING);
     }
 
     public void startSleepingWithItem() {
-        if (this.isInEntityPose(FriendsAndFoesEntityPose.SLEEPING_WITH_ITEM)) {
+        if (this.isInEntityPose(ReduxEntityPose.SLEEPING_WITH_ITEM)) {
             return;
         }
 
         this.playSleepSound();
-        this.setEntityPose(FriendsAndFoesEntityPose.SLEEPING_WITH_ITEM);
+        this.setEntityPose(ReduxEntityPose.SLEEPING_WITH_ITEM);
     }
 
     public void startStanding() {
-        if (this.isInEntityPose(FriendsAndFoesEntityPose.STANDING)) {
+        if (this.isInEntityPose(ReduxEntityPose.STANDING)) {
             return;
         }
 
-        this.setEntityPose(FriendsAndFoesEntityPose.STANDING);
+        this.setEntityPose(ReduxEntityPose.STANDING);
     }
 
     public void startStandingWithItem() {
-        if (this.isInEntityPose(FriendsAndFoesEntityPose.STANDING_WITH_ITEM)) {
+        if (this.isInEntityPose(ReduxEntityPose.STANDING_WITH_ITEM)) {
             return;
         }
 
-        this.setEntityPose(FriendsAndFoesEntityPose.STANDING_WITH_ITEM);
+        this.setEntityPose(ReduxEntityPose.STANDING_WITH_ITEM);
     }
 
     @Override
     public void tick() {
-        if (!this.level().isClientSide() && !FriendsAndFoes.getConfig().enableTuffGolem) {
-            this.discard();
-        }
 
         if (!this.level().isClientSide() && this.inactiveTicksAfterSpawn > 0) {
             this.inactiveTicksAfterSpawn--;
@@ -761,32 +757,32 @@ public final class TuffGolemEntity extends AbstractGolem implements AnimatedEnti
 
         AnimationHolder animationHolder = null;
 
-        if (this.wasInEntityPose(FriendsAndFoesEntityPose.STANDING)) {
-            if (this.isInEntityPose(FriendsAndFoesEntityPose.STANDING_WITH_ITEM)) {
+        if (this.wasInEntityPose(ReduxEntityPose.STANDING)) {
+            if (this.isInEntityPose(ReduxEntityPose.STANDING_WITH_ITEM)) {
                 animationHolder = TuffGolemAnimations.SHOW_ITEM;
-            } else if (this.isInEntityPose(FriendsAndFoesEntityPose.SLEEPING)) {
+            } else if (this.isInEntityPose(ReduxEntityPose.SLEEPING)) {
                 animationHolder = TuffGolemAnimations.SLEEP;
             }
-        } else if (this.wasInEntityPose(FriendsAndFoesEntityPose.STANDING_WITH_ITEM)) {
-            if (this.isInEntityPose(FriendsAndFoesEntityPose.STANDING)) {
+        } else if (this.wasInEntityPose(ReduxEntityPose.STANDING_WITH_ITEM)) {
+            if (this.isInEntityPose(ReduxEntityPose.STANDING)) {
                 animationHolder = TuffGolemAnimations.HIDE_ITEM;
-            } else if (this.isInEntityPose(FriendsAndFoesEntityPose.SLEEPING_WITH_ITEM)) {
+            } else if (this.isInEntityPose(ReduxEntityPose.SLEEPING_WITH_ITEM)) {
                 animationHolder = TuffGolemAnimations.SLEEP_WITH_ITEM;
             }
-        } else if (this.wasInEntityPose(FriendsAndFoesEntityPose.SLEEPING)) {
-            if (this.isInEntityPose(FriendsAndFoesEntityPose.SLEEPING_WITH_ITEM)) {
+        } else if (this.wasInEntityPose(ReduxEntityPose.SLEEPING)) {
+            if (this.isInEntityPose(ReduxEntityPose.SLEEPING_WITH_ITEM)) {
                 animationHolder = TuffGolemAnimations.SHOW_ITEM;
-            } else if (this.isInEntityPose(FriendsAndFoesEntityPose.STANDING_WITH_ITEM)) {
+            } else if (this.isInEntityPose(ReduxEntityPose.STANDING_WITH_ITEM)) {
                 animationHolder = TuffGolemAnimations.WAKE_AND_SHOW_ITEM;
-            } else if (this.isInEntityPose(FriendsAndFoesEntityPose.STANDING)) {
+            } else if (this.isInEntityPose(ReduxEntityPose.STANDING)) {
                 animationHolder = TuffGolemAnimations.WAKE;
             }
-        } else if (this.wasInEntityPose(FriendsAndFoesEntityPose.SLEEPING_WITH_ITEM)) {
-            if (this.isInEntityPose(FriendsAndFoesEntityPose.SLEEPING)) {
+        } else if (this.wasInEntityPose(ReduxEntityPose.SLEEPING_WITH_ITEM)) {
+            if (this.isInEntityPose(ReduxEntityPose.SLEEPING)) {
                 animationHolder = TuffGolemAnimations.HIDE_ITEM;
-            } else if (this.isInEntityPose(FriendsAndFoesEntityPose.STANDING)) {
+            } else if (this.isInEntityPose(ReduxEntityPose.STANDING)) {
                 animationHolder = TuffGolemAnimations.WAKE_AND_HIDE_ITEM;
-            } else if (this.isInEntityPose(FriendsAndFoesEntityPose.STANDING_WITH_ITEM)) {
+            } else if (this.isInEntityPose(ReduxEntityPose.STANDING_WITH_ITEM)) {
                 animationHolder = TuffGolemAnimations.WAKE_WITH_ITEM;
             }
         }

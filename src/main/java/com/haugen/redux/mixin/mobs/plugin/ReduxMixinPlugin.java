@@ -2,7 +2,7 @@ package com.haugen.redux.mixin.mobs.plugin;
 
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 
-public class FriendsAndFoesMixinPlugin implements IMixinConfigPlugin {
+public class ReduxMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {

@@ -3,8 +3,8 @@ package com.haugen.redux.entity.ai.brain.task.coppergolem;
 import com.haugen.redux.entity.CopperGolemEntity;
 import com.haugen.redux.entity.ai.brain.CopperGolemBrain;
 import com.haugen.redux.entity.animation.CopperGolemAnimations;
-import com.haugen.redux.entity.pose.FriendsAndFoesEntityPose;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.entity.pose.ReduxEntityPose;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
@@ -30,8 +30,8 @@ public final class CopperGolemPressButtonTask extends Behavior<CopperGolemEntity
     public CopperGolemPressButtonTask() {
         super(
                 Map.of(
-                        FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_BUTTON_POS.get(), MemoryStatus.VALUE_PRESENT,
-                        FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_IS_OXIDIZED.get(), MemoryStatus.VALUE_ABSENT
+                        ReduxMemoryModuleTypes.COPPER_GOLEM_BUTTON_POS.get(), MemoryStatus.VALUE_PRESENT,
+                        ReduxMemoryModuleTypes.COPPER_GOLEM_IS_OXIDIZED.get(), MemoryStatus.VALUE_ABSENT
                 ), 100
         );
     }
@@ -108,8 +108,8 @@ public final class CopperGolemPressButtonTask extends Behavior<CopperGolemEntity
 
     @Override
     protected void stop(ServerLevel world, CopperGolemEntity copperGolem, long time) {
-        copperGolem.setEntityPose(FriendsAndFoesEntityPose.IDLE);
-        copperGolem.getBrain().eraseMemory(FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_BUTTON_POS.get());
+        copperGolem.setEntityPose(ReduxEntityPose.IDLE);
+        copperGolem.getBrain().eraseMemory(ReduxMemoryModuleTypes.COPPER_GOLEM_BUTTON_POS.get());
         CopperGolemBrain.setPressButtonCooldown(copperGolem);
     }
 

@@ -2,8 +2,8 @@ package com.haugen.redux.entity;
 
 import com.haugen.redux.compat.version.VersionedEntity;
 import com.haugen.redux.compat.version.VersionedNbt;
-import com.haugen.redux.registry.FriendsAndFoesEntityTypes;
-import com.haugen.redux.registry.FriendsAndFoesSoundEvents;
+import com.haugen.redux.registry.ReduxEntities;
+import com.haugen.redux.registry.ReduxSoundEvents;
 import com.haugen.redux.util.RandomGenerator;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
@@ -79,7 +79,7 @@ public final class IceologerIceChunkEntity extends Entity {
             LivingEntity target
     ) {
         var chunkEntity = new IceologerIceChunkEntity(
-                FriendsAndFoesEntityTypes.ICE_CHUNK.get(),
+                ReduxEntities.ICE_CHUNK.get(),
                 world
         );
 
@@ -308,7 +308,7 @@ public final class IceologerIceChunkEntity extends Entity {
     }
 
     private SoundEvent getAmbientSound() {
-        return FriendsAndFoesSoundEvents.ENTITY_ICE_CHUNK_AMBIENT.get();
+        return ReduxSoundEvents.ENTITY_ICE_CHUNK_AMBIENT.get();
     }
 
     private void playAmbientSound() {
@@ -317,7 +317,7 @@ public final class IceologerIceChunkEntity extends Entity {
     }
 
     private SoundEvent getHitSound() {
-        return FriendsAndFoesSoundEvents.ENTITY_ICE_CHUNK_HIT.get();
+        return ReduxSoundEvents.ENTITY_ICE_CHUNK_HIT.get();
     }
 
     private void playHitSound() {
@@ -326,7 +326,7 @@ public final class IceologerIceChunkEntity extends Entity {
     }
 
     private SoundEvent getSummonSound() {
-        return FriendsAndFoesSoundEvents.ENTITY_ICE_CHUNK_SUMMON.get();
+        return ReduxSoundEvents.ENTITY_ICE_CHUNK_SUMMON.get();
     }
 
     private void playSummonSound() {

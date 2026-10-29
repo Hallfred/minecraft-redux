@@ -1,8 +1,8 @@
 package com.haugen.redux.client.entity.renderer;
 
 import com.haugen.redux.client.entity.model.WildfireEntityModel;
-import com.haugen.redux.client.registry.FriendsAndFoesEntityModelLayers;
-import com.haugen.redux.content.mobs.FriendsAndFoes;
+import com.haugen.redux.client.registry.ReduxEntityModelLayers;
+import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.entity.WildfireEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -14,10 +14,10 @@ import net.minecraft.resources.ResourceLocation;
 
 public final class WildfireEntityRenderer extends MobRenderer<WildfireEntity, WildfireEntityModel<WildfireEntity>> {
     public static final float SCALE = WildfireEntity.SCALE;
-    private static final ResourceLocation WILDFIRE_TEXTURE = FriendsAndFoes.makeID("textures/entity/wildfire/wildfire.png");
+    private static final ResourceLocation WILDFIRE_TEXTURE = MinecraftRedux.id("textures/entity/wildfire/wildfire.png");
 
     public WildfireEntityRenderer(EntityRendererProvider.Context context) {
-        super(context, new WildfireEntityModel(context.bakeLayer(FriendsAndFoesEntityModelLayers.WILDFIRE_CROWN_LAYER)), 0.35F);
+        super(context, new WildfireEntityModel(context.bakeLayer(ReduxEntityModelLayers.WILDFIRE_CROWN_LAYER)), 0.35F);
     }
 
     @Override

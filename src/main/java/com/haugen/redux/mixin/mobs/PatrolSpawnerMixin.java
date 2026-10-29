@@ -1,7 +1,7 @@
 package com.haugen.redux.mixin.mobs;
 
-import com.haugen.redux.registry.FriendsAndFoesEntityTypes;
-import com.haugen.redux.registry.tag.FriendsAndFoesTags;
+import com.haugen.redux.registry.ReduxEntities;
+import com.haugen.redux.registry.ReduxTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
@@ -39,10 +39,10 @@ public final class PatrolSpawnerMixin {
         Holder<Biome> biomeEntry = world.getBiome(pos);
 
         if (!this.friendsandfoes$isBiomeSpecificIllagerSpawned) {
-            if (biomeEntry.is(FriendsAndFoesTags.HAS_ILLUSIONER)) {
-                patrolEntity = FriendsAndFoesEntityTypes.ILLUSIONER.get().create(world);
-            } else if (biomeEntry.is(FriendsAndFoesTags.HAS_ICEOLOGER)) {
-                patrolEntity = FriendsAndFoesEntityTypes.ICEOLOGER.get().create(world);
+            if (biomeEntry.is(ReduxTags.Biomes.HAS_ILLUSIONER)) {
+                patrolEntity = ReduxEntities.ILLUSIONER.get().create(world);
+            } else if (biomeEntry.is(ReduxTags.Biomes.HAS_ICEOLOGER)) {
+                patrolEntity = ReduxEntities.ICEOLOGER.get().create(world);
             }
         }
 

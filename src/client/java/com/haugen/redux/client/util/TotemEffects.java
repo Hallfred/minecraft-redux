@@ -1,8 +1,8 @@
 package com.haugen.redux.client.util;
 
 import com.haugen.redux.network.packet.TotemEffectPacket;
-import com.haugen.redux.registry.FriendsAndFoesItems;
-import com.haugen.redux.registry.FriendsAndFoesParticleTypes;
+import com.haugen.redux.registry.ReduxItems;
+import com.haugen.redux.registry.ReduxParticleTypes;
 import net.minecraft.client.Minecraft;
 import net.minecraft.sounds.SoundEvents;
 
@@ -20,11 +20,11 @@ public final class TotemEffects {
             return;
         }
         var item = packet.item();
-        if (item != FriendsAndFoesItems.TOTEM_OF_FREEZING.get()
-                && item != FriendsAndFoesItems.TOTEM_OF_ILLUSION.get()) {
+        if (item != ReduxItems.TOTEM_OF_FREEZING.get()
+                && item != ReduxItems.TOTEM_OF_ILLUSION.get()) {
             return;
         }
-        client.particleEngine.createTrackingEmitter(entity, FriendsAndFoesParticleTypes.TOTEM_OF_FREEZING.get(), 30);
+        client.particleEngine.createTrackingEmitter(entity, ReduxParticleTypes.TOTEM_OF_FREEZING.get(), 30);
         client.level.playLocalSound(entity.getX(), entity.getY(), entity.getZ(), SoundEvents.TOTEM_USE,
                 entity.getSoundSource(), 1.0F, 1.0F, false);
         if (entity == client.player) {

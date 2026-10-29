@@ -2,7 +2,7 @@ package com.haugen.redux.entity.ai.brain.task.glare;
 
 import com.haugen.redux.entity.GlareEntity;
 import com.haugen.redux.entity.ai.brain.GlareBrain;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import com.haugen.redux.util.particle.ParticleSpawner;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -30,7 +30,7 @@ public final class GlareBeGrumpyAtDarkSpotTask extends Behavior<GlareEntity> {
     public GlareBeGrumpyAtDarkSpotTask() {
         super(
                 Map.of(
-                        FriendsAndFoesMemoryModuleTypes.GLARE_DARK_SPOT_POS.get(), MemoryStatus.VALUE_PRESENT
+                        ReduxMemoryModuleTypes.GLARE_DARK_SPOT_POS.get(), MemoryStatus.VALUE_PRESENT
                 ), MAX_GRUMPY_TICKS
         );
     }
@@ -91,7 +91,7 @@ public final class GlareBeGrumpyAtDarkSpotTask extends Behavior<GlareEntity> {
     @Override
     protected void stop(ServerLevel world, GlareEntity glare, long time) {
         glare.setGrumpy(false);
-        glare.getBrain().eraseMemory(FriendsAndFoesMemoryModuleTypes.GLARE_DARK_SPOT_POS.get());
+        glare.getBrain().eraseMemory(ReduxMemoryModuleTypes.GLARE_DARK_SPOT_POS.get());
         GlareBrain.setDarkSpotLocatingCooldown(glare);
     }
 

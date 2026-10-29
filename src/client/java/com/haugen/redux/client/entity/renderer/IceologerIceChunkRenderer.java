@@ -1,8 +1,8 @@
 package com.haugen.redux.client.entity.renderer;
 
 import com.haugen.redux.client.entity.model.IceologerIceChunkModel;
-import com.haugen.redux.client.registry.FriendsAndFoesEntityModelLayers;
-import com.haugen.redux.content.mobs.FriendsAndFoes;
+import com.haugen.redux.client.registry.ReduxEntityModelLayers;
+import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.entity.IceologerIceChunkEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -18,13 +18,13 @@ import net.minecraft.util.Mth;
 @SuppressWarnings({"rawtypes", "unchecked"})
 
 public final class IceologerIceChunkRenderer extends EntityRenderer<IceologerIceChunkEntity> {
-    private static final ResourceLocation TEXTURE = FriendsAndFoes.makeID("textures/entity/illager/ice_chunk.png");
+    private static final ResourceLocation TEXTURE = MinecraftRedux.id("textures/entity/illager/ice_chunk.png");
 
     private final IceologerIceChunkModel<IceologerIceChunkEntity> model;
 
     public IceologerIceChunkRenderer(Context context) {
         super(context);
-        this.model = new IceologerIceChunkModel(context.bakeLayer(FriendsAndFoesEntityModelLayers.ICEOLOGER_ICE_CHUNK_LAYER));
+        this.model = new IceologerIceChunkModel(context.bakeLayer(ReduxEntityModelLayers.ICEOLOGER_ICE_CHUNK_LAYER));
     }
 
     public void render(IceologerIceChunkEntity iceChunk, float f, float tickDelta, PoseStack poseStack, MultiBufferSource multiBufferSource, int i) {

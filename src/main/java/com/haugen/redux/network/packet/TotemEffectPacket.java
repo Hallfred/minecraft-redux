@@ -1,6 +1,6 @@
 package com.haugen.redux.network.packet;
 
-import com.haugen.redux.content.mobs.FriendsAndFoes;
+import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.network.MessageHandler;
 import com.teamresourceful.resourcefullib.common.network.Packet;
 import com.teamresourceful.resourcefullib.common.network.base.ClientboundPacketType;
@@ -14,7 +14,7 @@ import java.util.function.Consumer;
 
 public record TotemEffectPacket(Item item, int entityId) implements Packet<TotemEffectPacket>
 {
-    public static final ResourceLocation ID = FriendsAndFoes.makeID("totem_effect_packet");
+    public static final ResourceLocation ID = MinecraftRedux.id("totem_effect_packet");
     public static final ClientboundPacketType<TotemEffectPacket> TYPE = new TotemEffectPacket.Handler();
     private static Consumer<TotemEffectPacket> clientHandler = packet -> {};
 

@@ -1,7 +1,7 @@
 package com.haugen.redux.client.entity.feature;
 
 import com.haugen.redux.client.entity.model.BarnacleEntityModel;
-import com.haugen.redux.content.mobs.FriendsAndFoes;
+import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.entity.BarnacleEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -11,7 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 
 
 public final class BarnacleKelpFeatureRenderer extends RenderLayer<BarnacleEntity, BarnacleEntityModel<BarnacleEntity>> {
-    private static final ResourceLocation KELP_TEXTURE = FriendsAndFoes.makeID("textures/entity/barnacle/barnacle_kelp.png");
+    private static final ResourceLocation KELP_TEXTURE = MinecraftRedux.id("textures/entity/barnacle/barnacle_kelp.png");
 
 
     public BarnacleKelpFeatureRenderer(RenderLayerParent<BarnacleEntity, BarnacleEntityModel<BarnacleEntity>> featureRendererContext) {

@@ -2,7 +2,7 @@ package com.haugen.redux.entity.ai.brain.task.glare;
 
 import com.haugen.redux.entity.GlareEntity;
 import com.haugen.redux.entity.ai.brain.GlareBrain;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.resources.ResourceKey;
@@ -20,8 +20,8 @@ import java.util.Map;
 public final class GlareLocateDarkSpotTask extends Behavior<GlareEntity> {
     public GlareLocateDarkSpotTask() {
         super(Map.of(
-                FriendsAndFoesMemoryModuleTypes.GLARE_DARK_SPOT_LOCATING_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT,
-                FriendsAndFoesMemoryModuleTypes.GLARE_DARK_SPOT_POS.get(), MemoryStatus.VALUE_ABSENT
+                ReduxMemoryModuleTypes.GLARE_DARK_SPOT_LOCATING_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT,
+                ReduxMemoryModuleTypes.GLARE_DARK_SPOT_POS.get(), MemoryStatus.VALUE_ABSENT
         ), 1);
     }
 
@@ -55,7 +55,7 @@ public final class GlareLocateDarkSpotTask extends Behavior<GlareEntity> {
         }
 
         ResourceKey<Level> registryKey = glare.level().dimension();
-        glare.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.GLARE_DARK_SPOT_POS.get(), GlobalPos.of(registryKey, darkSpotPos));
+        glare.getBrain().setMemory(ReduxMemoryModuleTypes.GLARE_DARK_SPOT_POS.get(), GlobalPos.of(registryKey, darkSpotPos));
     }
 
     private ArrayList<BlockPos> findDarkSpots(GlareEntity glare) {

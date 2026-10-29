@@ -1,9 +1,17 @@
 package com.haugen.redux.content.mobs;
 
+import com.haugen.redux.MinecraftRedux;
+import com.haugen.redux.entity.animation.animator.loader.json.AnimationLoader;
+import com.haugen.redux.entity.event.IllusionerOnEntitySpawn;
 import com.haugen.redux.event.AddItemGroupEntriesEvent;
+import com.haugen.redux.event.entity.EntitySpawnEvent;
 import com.haugen.redux.event.fabric.FabricReloadListener;
 import com.haugen.redux.event.item.RegisterBrewingRecipesEvent;
 import com.haugen.redux.event.lifecycle.*;
+import com.haugen.redux.item.ReduxItemGroups;
+import com.haugen.redux.network.MessageHandler;
+import com.haugen.redux.network.packet.EntityAnimationsSyncPacket;
+import com.haugen.redux.registry.*;
 import com.haugen.redux.util.ServerWorldSpawnersUtil;
 import com.haugen.redux.worldgen.spawner.IceologerSpawner;
 import com.haugen.redux.worldgen.spawner.IllusionerSpawner;
@@ -25,10 +33,53 @@ import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
 
 public final class MobsContent {
     public static void register() {
-        FriendsAndFoes.init();
+        initRegistries();
         initEvents();
-        FriendsAndFoes.lateInit();
+        ReduxBlockEntityTypes.lateInit();
 
+    }
+
+    private static void initRegistries() {
+        RegisterReloadListenerEvent.EVENT.addListener(MobsContent::registerServerDataListeners);
+        SetupEvent.EVENT.addListener(MobsContent::setup);
+
+        SetupEvent.EVENT.addListener(ReduxItems::registerSpawnEggs);
+
+        DatapackSyncEvent.EVENT.addListener(EntityAnimationsSyncPacket::sendToClient);
+        RegisterEntityAttributesEvent.EVENT.addListener(ReduxEntities::registerEntityAttributes);
+        RegisterEntitySpawnRestrictionsEvent.EVENT.addListener(ReduxEntities::registerEntitySpawnRestrictions);
+        AddSpawnBiomeModificationsEvent.EVENT.addListener(ReduxEntities::addSpawnBiomeModifications);
+        RegisterBrewingRecipesEvent.EVENT.addListener(ReduxRecipes::registerBrewingRecipes);
+
+        AddItemGroupEntriesEvent.EVENT.addListener(ReduxItemGroups::addItemGroupEntries);
+        EntitySpawnEvent.EVENT.addListener(IllusionerOnEntitySpawn::handleEntitySpawn);
+
+        ReduxActivities.ACTIVITIES.init();
+
+        ReduxArmorMaterials.ARMOR_MATERIALS.init();
+
+        ReduxBlocks.BLOCKS.init();
+        ReduxCriterias.CRITERIAS.init();
+        ReduxEntityDataSerializers.init();
+        ReduxEntities.ENTITY_TYPES.init();
+        ReduxItems.ITEMS.init();
+        ReduxMemoryModuleTypes.MEMORY_MODULE_TYPES.init();
+        ReduxParticleTypes.PARTICLE_TYPES.init();
+        ReduxPotions.POTIONS.init();
+        ReduxSensorTypes.SENSOR_TYPES.init();
+        ReduxSoundEvents.SOUND_EVENTS.init();
+        ReduxStatusEffects.STATUS_EFFECTS.init();
+        ReduxStructureProcessorTypes.init();
+        ReduxStructureTypes.STRUCTURE_TYPES.init();
+
+    }
+
+    private static void registerServerDataListeners(final RegisterReloadListenerEvent event) {
+        event.register(MinecraftRedux.id("entity_animations"), AnimationLoader.INSTANCE);
+    }
+
+    private static void setup(final SetupEvent event) {
+        MessageHandler.init();
     }
 
     private static void initEvents() {

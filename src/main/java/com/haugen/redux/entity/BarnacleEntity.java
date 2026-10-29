@@ -4,13 +4,12 @@ import com.haugen.redux.compat.version.VersionedBlockPathType;
 import com.haugen.redux.compat.version.VersionedEntity;
 import com.haugen.redux.compat.version.VersionedLevel;
 import com.haugen.redux.compat.version.VersionedProfilerProvider;
-import com.haugen.redux.content.mobs.FriendsAndFoes;
 import com.haugen.redux.entity.ai.brain.BarnacleBrain;
-import com.haugen.redux.entity.pose.FriendsAndFoesEntityPose;
-import com.haugen.redux.registry.FriendsAndFoesEntityDataSerializers;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.entity.pose.ReduxEntityPose;
+import com.haugen.redux.registry.ReduxEntityDataSerializers;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import com.haugen.redux.registry.ReduxSoundEvents;
-import com.haugen.redux.registry.tag.FriendsAndFoesTags;
+import com.haugen.redux.registry.ReduxTags;
 import com.haugen.redux.util.RandomGenerator;
 import com.haugen.redux.util.animation.AnimationMath;
 import com.mojang.serialization.Dynamic;
@@ -58,7 +57,7 @@ public final class BarnacleEntity extends Monster {
     public static final float TENTACLE_HOLD_DISTANCE = 1.0F;
     public static final int TENTACLE_GRAB_DURATION = 14;
     public static final float AMBIENT_SOUND_RANGE = 32.0F;
-    private static final EntityDataAccessor<FriendsAndFoesEntityPose> ENTITY_POSE = SynchedEntityData.defineId(BarnacleEntity.class, FriendsAndFoesEntityDataSerializers.ENTITY_POSE);
+    private static final EntityDataAccessor<ReduxEntityPose> ENTITY_POSE = SynchedEntityData.defineId(BarnacleEntity.class, ReduxEntityDataSerializers.ENTITY_POSE);
     private static final EntityDataAccessor<OptionalInt> TENTACLE_TARGET_ID = SynchedEntityData.defineId(BarnacleEntity.class, EntityDataSerializers.OPTIONAL_UNSIGNED_INT);
     private static final int TENTACLE_RETRACT_SPEED = 3;
     private static final int ATTACK_ANIMATION_DURATION = AnimationMath.toLengthInTicks(0.3333F);
@@ -78,7 +77,7 @@ public final class BarnacleEntity extends Monster {
         this.setPathfindingMalus(VersionedBlockPathType.WATER, 0.0F);
         this.moveControl = new SmoothSwimmingMoveControl(this, 85, 10, 0.1f, 0.5f, false);
         this.lookControl = new SmoothSwimmingLookControl(this, 20);
-        this.setEntityPose(FriendsAndFoesEntityPose.IDLE);
+        this.setEntityPose(ReduxEntityPose.IDLE);
     }
 
     public static AttributeSupplier.Builder createBarnacleAttributes() {
@@ -177,7 +176,7 @@ public final class BarnacleEntity extends Monster {
     }
 
     public static boolean isHidingSpot(LevelReader level, BlockPos pos) {
-        return level.getBlockState(pos).is(FriendsAndFoesTags.BARNACLE_HIDING_SPOT_BLOCKS)
+        return level.getBlockState(pos).is(ReduxTags.BlockTags.BARNACLE_HIDING_SPOT_BLOCKS)
                 && level.getFluidState(pos.above()).is(FluidTags.WATER)
                 && !level.getFluidState(pos.below()).is(FluidTags.WATER);
     }
@@ -196,7 +195,7 @@ public final class BarnacleEntity extends Monster {
 
         );
 
-        this.setEntityPose(FriendsAndFoesEntityPose.IDLE);
+        this.setEntityPose(ReduxEntityPose.IDLE);
         return superEntityData;
     }
 
@@ -207,7 +206,7 @@ public final class BarnacleEntity extends Monster {
         super.defineSynchedData(builder);
 
 
-        builder.define(ENTITY_POSE, FriendsAndFoesEntityPose.IDLE);
+        builder.define(ENTITY_POSE, ReduxEntityPose.IDLE);
         builder.define(TENTACLE_TARGET_ID, OptionalInt.empty());
     }
 
@@ -238,8 +237,8 @@ public final class BarnacleEntity extends Monster {
         BarnacleBrain.updateActivities(this);
         profiler.pop();
 
-        if (this.isInEntityPose(FriendsAndFoesEntityPose.ATTACK) && --this.attackAnimationTicks <= 0) {
-            this.setEntityPose(FriendsAndFoesEntityPose.IDLE);
+        if (this.isInEntityPose(ReduxEntityPose.ATTACK) && --this.attackAnimationTicks <= 0) {
+            this.setEntityPose(ReduxEntityPose.IDLE);
         }
 
         super.customServerAiStep();
@@ -269,9 +268,6 @@ public final class BarnacleEntity extends Monster {
 
     @Override
     public void tick() {
-        if (!this.level().isClientSide() && !FriendsAndFoes.getConfig().enableBarnacle) {
-            this.discard();
-        }
 
         if (this.level().isClientSide()) {
             this.idleAnimationState.animateWhen(this.isInWater(), this.tickCount);
@@ -298,14 +294,14 @@ public final class BarnacleEntity extends Monster {
         }
 
         if (ENTITY_POSE.equals(key)) {
-            if (this.isInEntityPose(FriendsAndFoesEntityPose.TENTACLE_ATTACK)) {
+            if (this.isInEntityPose(ReduxEntityPose.TENTACLE_ATTACK)) {
                 int animationStartTick = this.firstTick ? this.tickCount - TENTACLE_GRAB_DURATION * 2 : this.tickCount;
                 this.tentacleAttackAnimationState.start(animationStartTick);
             } else {
                 this.tentacleAttackAnimationState.stop();
             }
 
-            if (this.isInEntityPose(FriendsAndFoesEntityPose.ATTACK)) {
+            if (this.isInEntityPose(ReduxEntityPose.ATTACK)) {
                 this.attackAnimationState.start(this.tickCount);
             } else {
                 this.attackAnimationState.stop();
@@ -315,8 +311,8 @@ public final class BarnacleEntity extends Monster {
 
     @Override
     public boolean doHurtTarget(Entity target) {
-        if (!this.isInEntityPose(FriendsAndFoesEntityPose.TENTACLE_ATTACK)) {
-            this.setEntityPose(FriendsAndFoesEntityPose.ATTACK);
+        if (!this.isInEntityPose(ReduxEntityPose.TENTACLE_ATTACK)) {
+            this.setEntityPose(ReduxEntityPose.ATTACK);
             this.attackAnimationTicks = ATTACK_ANIMATION_DURATION;
         }
 
@@ -364,7 +360,7 @@ public final class BarnacleEntity extends Monster {
 
     @Override
     public float getWalkTargetValue(BlockPos pos, LevelReader level) {
-        if (level.getBlockState(pos).is(FriendsAndFoesTags.BARNACLE_HIDING_SPOT_BLOCKS)) {
+        if (level.getBlockState(pos).is(ReduxTags.BlockTags.BARNACLE_HIDING_SPOT_BLOCKS)) {
             return 20.0F;
         }
 
@@ -382,7 +378,7 @@ public final class BarnacleEntity extends Monster {
 
     @Override
     public int getMaxSpawnClusterSize() {
-        return FriendsAndFoes.getConfig().barnacleSpawnMaxGroupSize;
+        return 1;
     }
 
     @Override
@@ -439,19 +435,19 @@ public final class BarnacleEntity extends Monster {
     }
 
     public void startTentacleAttackAnimation() {
-        if (this.isInEntityPose(FriendsAndFoesEntityPose.TENTACLE_ATTACK)) {
+        if (this.isInEntityPose(ReduxEntityPose.TENTACLE_ATTACK)) {
             return;
         }
 
-        this.setEntityPose(FriendsAndFoesEntityPose.TENTACLE_ATTACK);
+        this.setEntityPose(ReduxEntityPose.TENTACLE_ATTACK);
     }
 
     public void stopTentacleAttackAnimation() {
-        if (!this.isInEntityPose(FriendsAndFoesEntityPose.TENTACLE_ATTACK)) {
+        if (!this.isInEntityPose(ReduxEntityPose.TENTACLE_ATTACK)) {
             return;
         }
 
-        this.setEntityPose(FriendsAndFoesEntityPose.IDLE);
+        this.setEntityPose(ReduxEntityPose.IDLE);
     }
 
     @Override
@@ -532,14 +528,14 @@ public final class BarnacleEntity extends Monster {
 
     @Nullable
     public GlobalPos getHidingSpotPos() {
-        return this.getBrain().getMemory(FriendsAndFoesMemoryModuleTypes.BARNACLE_HIDING_SPOT_POS.get()).orElse(null);
+        return this.getBrain().getMemory(ReduxMemoryModuleTypes.BARNACLE_HIDING_SPOT_POS.get()).orElse(null);
     }
 
-    public FriendsAndFoesEntityPose getEntityPose() {
+    public ReduxEntityPose getEntityPose() {
         return this.entityData.get(ENTITY_POSE);
     }
 
-    public void setEntityPose(FriendsAndFoesEntityPose pose) {
+    public void setEntityPose(ReduxEntityPose pose) {
         if (this.level().isClientSide()) {
             return;
         }
@@ -547,7 +543,7 @@ public final class BarnacleEntity extends Monster {
         this.entityData.set(ENTITY_POSE, pose);
     }
 
-    public boolean isInEntityPose(FriendsAndFoesEntityPose pose) {
+    public boolean isInEntityPose(ReduxEntityPose pose) {
         return this.getEntityPose() == pose;
     }
 }

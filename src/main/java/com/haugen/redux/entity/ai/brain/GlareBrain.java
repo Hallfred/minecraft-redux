@@ -4,11 +4,11 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.haugen.redux.entity.GlareEntity;
 import com.haugen.redux.entity.ai.brain.task.glare.*;
-import com.haugen.redux.registry.FriendsAndFoesActivities;
-import com.haugen.redux.registry.FriendsAndFoesEntityTypes;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
-import com.haugen.redux.registry.FriendsAndFoesSensorTypes;
-import com.haugen.redux.registry.tag.FriendsAndFoesTags;
+import com.haugen.redux.registry.ReduxActivities;
+import com.haugen.redux.registry.ReduxEntities;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxSensorTypes;
+import com.haugen.redux.registry.ReduxTags;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Dynamic;
 import net.minecraft.util.TimeUtil;
@@ -40,8 +40,8 @@ public final class GlareBrain {
                 SensorType.NEAREST_PLAYERS,
                 SensorType.NEAREST_ITEMS,
                 SensorType.NEAREST_ADULT,
-                FriendsAndFoesSensorTypes.GLARE_TEMPTATIONS.get(),
-                FriendsAndFoesSensorTypes.GLARE_SPECIFIC_SENSOR.get()
+                ReduxSensorTypes.GLARE_TEMPTATIONS.get(),
+                ReduxSensorTypes.GLARE_SPECIFIC_SENSOR.get()
         );
         MEMORY_MODULES = List.of(
                 MemoryModuleType.IS_PANICKING,
@@ -59,12 +59,12 @@ public final class GlareBrain {
                 MemoryModuleType.AVOID_TARGET,
                 MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE,
                 MemoryModuleType.NEAREST_VISIBLE_WANTED_ITEM,
-                FriendsAndFoesMemoryModuleTypes.GLARE_DARK_SPOT_POS.get(),
-                FriendsAndFoesMemoryModuleTypes.GLARE_GLOW_BERRIES_POS.get(),
-                FriendsAndFoesMemoryModuleTypes.GLARE_IS_IDLE.get(),
-                FriendsAndFoesMemoryModuleTypes.GLARE_IS_TAMED.get(),
-                FriendsAndFoesMemoryModuleTypes.GLARE_DARK_SPOT_LOCATING_COOLDOWN.get(),
-                FriendsAndFoesMemoryModuleTypes.GLARE_LOCATING_GLOW_BERRIES_COOLDOWN.get()
+                ReduxMemoryModuleTypes.GLARE_DARK_SPOT_POS.get(),
+                ReduxMemoryModuleTypes.GLARE_GLOW_BERRIES_POS.get(),
+                ReduxMemoryModuleTypes.GLARE_IS_IDLE.get(),
+                ReduxMemoryModuleTypes.GLARE_IS_TAMED.get(),
+                ReduxMemoryModuleTypes.GLARE_DARK_SPOT_LOCATING_COOLDOWN.get(),
+                ReduxMemoryModuleTypes.GLARE_LOCATING_GLOW_BERRIES_COOLDOWN.get()
         );
         BRAIN_PROVIDER = Brain.provider(
                 MEMORY_MODULES,
@@ -112,8 +112,8 @@ public final class GlareBrain {
                         new MoveToTargetSink(),
                         new CountDownCooldownTicks(MemoryModuleType.TEMPTATION_COOLDOWN_TICKS),
                         new CountDownCooldownTicks(MemoryModuleType.ITEM_PICKUP_COOLDOWN_TICKS),
-                        new CountDownCooldownTicks(FriendsAndFoesMemoryModuleTypes.GLARE_LOCATING_GLOW_BERRIES_COOLDOWN.get()),
-                        new CountDownCooldownTicks(FriendsAndFoesMemoryModuleTypes.GLARE_DARK_SPOT_LOCATING_COOLDOWN.get())
+                        new CountDownCooldownTicks(ReduxMemoryModuleTypes.GLARE_LOCATING_GLOW_BERRIES_COOLDOWN.get()),
+                        new CountDownCooldownTicks(ReduxMemoryModuleTypes.GLARE_DARK_SPOT_LOCATING_COOLDOWN.get())
                 )
         );
     }
@@ -122,7 +122,7 @@ public final class GlareBrain {
 
         brain.addActivityWithConditions(
 
-                FriendsAndFoesActivities.GLARE_SHOW_DARK_SPOT.get(),
+                ReduxActivities.GLARE_SHOW_DARK_SPOT.get(),
                 ImmutableList.of(
                         Pair.of(0, new GlareLocateDarkSpotTask()),
                         Pair.of(1, new GlareTravelToDarkSpotTask()),
@@ -132,9 +132,9 @@ public final class GlareBrain {
                         Pair.of(MemoryModuleType.AVOID_TARGET, MemoryStatus.VALUE_ABSENT),
                         Pair.of(MemoryModuleType.BREED_TARGET, MemoryStatus.VALUE_ABSENT),
                         Pair.of(MemoryModuleType.TEMPTING_PLAYER, MemoryStatus.VALUE_ABSENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.GLARE_IS_TAMED.get(), MemoryStatus.VALUE_PRESENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.GLARE_IS_IDLE.get(), MemoryStatus.VALUE_ABSENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.GLARE_DARK_SPOT_LOCATING_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT)
+                        Pair.of(ReduxMemoryModuleTypes.GLARE_IS_TAMED.get(), MemoryStatus.VALUE_PRESENT),
+                        Pair.of(ReduxMemoryModuleTypes.GLARE_IS_IDLE.get(), MemoryStatus.VALUE_ABSENT),
+                        Pair.of(ReduxMemoryModuleTypes.GLARE_DARK_SPOT_LOCATING_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT)
                 )
         );
     }
@@ -143,7 +143,7 @@ public final class GlareBrain {
 
         brain.addActivityWithConditions(
 
-                FriendsAndFoesActivities.GLARE_EAT_GLOW_BERRIES.get(),
+                ReduxActivities.GLARE_EAT_GLOW_BERRIES.get(),
                 ImmutableList.of(
                         Pair.of(0, GoToWantedItem.create(glare -> true, 1.25F, true, 32)),
                         Pair.of(1, new GlareLocateGlowBerriesTask()),
@@ -154,8 +154,8 @@ public final class GlareBrain {
                         Pair.of(MemoryModuleType.AVOID_TARGET, MemoryStatus.VALUE_ABSENT),
                         Pair.of(MemoryModuleType.BREED_TARGET, MemoryStatus.VALUE_ABSENT),
                         Pair.of(MemoryModuleType.TEMPTING_PLAYER, MemoryStatus.VALUE_ABSENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.GLARE_IS_IDLE.get(), MemoryStatus.VALUE_ABSENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.GLARE_LOCATING_GLOW_BERRIES_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT)
+                        Pair.of(ReduxMemoryModuleTypes.GLARE_IS_IDLE.get(), MemoryStatus.VALUE_ABSENT),
+                        Pair.of(ReduxMemoryModuleTypes.GLARE_LOCATING_GLOW_BERRIES_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT)
                 )
         );
     }
@@ -170,8 +170,8 @@ public final class GlareBrain {
                 ),
                 ImmutableSet.of(
                         Pair.of(MemoryModuleType.AVOID_TARGET, MemoryStatus.VALUE_PRESENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.GLARE_IS_TAMED.get(), MemoryStatus.VALUE_ABSENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.GLARE_IS_IDLE.get(), MemoryStatus.VALUE_ABSENT)
+                        Pair.of(ReduxMemoryModuleTypes.GLARE_IS_TAMED.get(), MemoryStatus.VALUE_ABSENT),
+                        Pair.of(ReduxMemoryModuleTypes.GLARE_IS_IDLE.get(), MemoryStatus.VALUE_ABSENT)
                 )
         );
     }
@@ -183,7 +183,7 @@ public final class GlareBrain {
                 Activity.IDLE,
                 ImmutableList.of(
                         Pair.of(0, new FollowTemptation(glare -> 1.25f)),
-                        Pair.of(1, new AnimalMakeLove(FriendsAndFoesEntityTypes.GLARE.get())),
+                        Pair.of(1, new AnimalMakeLove(ReduxEntities.GLARE.get())),
                         Pair.of(2, BabyFollowAdult.create(UniformInt.of(5, 16), 1.25f)),
                         Pair.of(3, new GlareTeleportToOwnerTask()),
                         Pair.of(4, StayCloseToTarget.create(glare -> getOwner((GlareEntity) glare), (glare) -> true, 3, 8, 2.0f)),
@@ -198,9 +198,9 @@ public final class GlareBrain {
                 ),
                 ImmutableSet.of(
                         Pair.of(MemoryModuleType.AVOID_TARGET, MemoryStatus.VALUE_ABSENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.GLARE_IS_IDLE.get(), MemoryStatus.VALUE_ABSENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.GLARE_DARK_SPOT_LOCATING_COOLDOWN.get(), MemoryStatus.VALUE_PRESENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.GLARE_LOCATING_GLOW_BERRIES_COOLDOWN.get(), MemoryStatus.VALUE_PRESENT)
+                        Pair.of(ReduxMemoryModuleTypes.GLARE_IS_IDLE.get(), MemoryStatus.VALUE_ABSENT),
+                        Pair.of(ReduxMemoryModuleTypes.GLARE_DARK_SPOT_LOCATING_COOLDOWN.get(), MemoryStatus.VALUE_PRESENT),
+                        Pair.of(ReduxMemoryModuleTypes.GLARE_LOCATING_GLOW_BERRIES_COOLDOWN.get(), MemoryStatus.VALUE_PRESENT)
                 )
         );
     }
@@ -219,8 +219,8 @@ public final class GlareBrain {
     public static void updateActivities(GlareEntity glare) {
         glare.getBrain().setActiveActivityToFirstValid(
                 ImmutableList.of(
-                        FriendsAndFoesActivities.GLARE_SHOW_DARK_SPOT.get(),
-                        FriendsAndFoesActivities.GLARE_EAT_GLOW_BERRIES.get(),
+                        ReduxActivities.GLARE_SHOW_DARK_SPOT.get(),
+                        ReduxActivities.GLARE_EAT_GLOW_BERRIES.get(),
                         Activity.AVOID,
                         Activity.IDLE
                 )
@@ -233,7 +233,7 @@ public final class GlareBrain {
                         (!glare.isBaby() && !glare.isTame())
                                 || !GlareLocateDarkSpotTask.canLocateDarkSpot(glare)
                 )
-                        && glare.getBrain().checkMemory(FriendsAndFoesMemoryModuleTypes.GLARE_DARK_SPOT_LOCATING_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT)
+                        && glare.getBrain().checkMemory(ReduxMemoryModuleTypes.GLARE_DARK_SPOT_LOCATING_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT)
         ) {
             GlareBrain.setDarkSpotLocatingCooldown(glare);
         }
@@ -243,32 +243,32 @@ public final class GlareBrain {
                         || glare.isLeashed()
                         || glare.isPassenger()
         ) {
-            glare.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.GLARE_IS_IDLE.get(), true);
+            glare.getBrain().setMemory(ReduxMemoryModuleTypes.GLARE_IS_IDLE.get(), true);
         } else {
-            glare.getBrain().eraseMemory(FriendsAndFoesMemoryModuleTypes.GLARE_IS_IDLE.get());
+            glare.getBrain().eraseMemory(ReduxMemoryModuleTypes.GLARE_IS_IDLE.get());
         }
 
         if (glare.isTame()) {
-            glare.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.GLARE_IS_TAMED.get(), true);
+            glare.getBrain().setMemory(ReduxMemoryModuleTypes.GLARE_IS_TAMED.get(), true);
         } else {
-            glare.getBrain().eraseMemory(FriendsAndFoesMemoryModuleTypes.GLARE_IS_TAMED.get());
+            glare.getBrain().eraseMemory(ReduxMemoryModuleTypes.GLARE_IS_TAMED.get());
         }
     }
 
     public static void setDarkSpotLocatingCooldown(GlareEntity glare) {
-        glare.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.GLARE_DARK_SPOT_LOCATING_COOLDOWN.get(), DARK_SPOT_LOCATING_COOLDOWN_PROVIDER.sample(glare.getRandom()));
+        glare.getBrain().setMemory(ReduxMemoryModuleTypes.GLARE_DARK_SPOT_LOCATING_COOLDOWN.get(), DARK_SPOT_LOCATING_COOLDOWN_PROVIDER.sample(glare.getRandom()));
     }
 
     public static void setDarkSpotLocatingCooldown(GlareEntity glare, UniformInt cooldown) {
-        glare.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.GLARE_DARK_SPOT_LOCATING_COOLDOWN.get(), cooldown.sample(glare.getRandom()));
+        glare.getBrain().setMemory(ReduxMemoryModuleTypes.GLARE_DARK_SPOT_LOCATING_COOLDOWN.get(), cooldown.sample(glare.getRandom()));
     }
 
     public static void setLocatingGlowBerriesCooldown(GlareEntity glare) {
-        glare.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.GLARE_LOCATING_GLOW_BERRIES_COOLDOWN.get(), EAT_GLOW_BERRIES_COOLDOWN_PROVIDER.sample(glare.getRandom()));
+        glare.getBrain().setMemory(ReduxMemoryModuleTypes.GLARE_LOCATING_GLOW_BERRIES_COOLDOWN.get(), EAT_GLOW_BERRIES_COOLDOWN_PROVIDER.sample(glare.getRandom()));
     }
 
     public static void setLocatingGlowBerriesCooldown(GlareEntity glare, UniformInt cooldown) {
-        glare.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.GLARE_LOCATING_GLOW_BERRIES_COOLDOWN.get(), cooldown.sample(glare.getRandom()));
+        glare.getBrain().setMemory(ReduxMemoryModuleTypes.GLARE_LOCATING_GLOW_BERRIES_COOLDOWN.get(), cooldown.sample(glare.getRandom()));
     }
 
     public static void setItemPickupCooldown(GlareEntity glare) {
@@ -276,6 +276,6 @@ public final class GlareBrain {
     }
 
     public static Predicate<ItemStack> getTemptations() {
-        return itemStack -> itemStack.is(FriendsAndFoesTags.GLARE_TEMPT_ITEMS);
+        return itemStack -> itemStack.is(ReduxTags.ItemTags.GLARE_TEMPT_ITEMS);
     }
 }

@@ -1,6 +1,6 @@
 package com.haugen.redux.registry;
 
-import com.haugen.redux.content.mobs.FriendsAndFoes;
+import com.haugen.redux.MinecraftRedux;
 import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
 import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistries;
 import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistry;
@@ -10,8 +10,8 @@ import net.minecraft.world.entity.schedule.Activity;
 /**
  * @see Activity
  */
-public final class FriendsAndFoesActivities {
-    public static final ResourcefulRegistry<Activity> ACTIVITIES = ResourcefulRegistries.create(BuiltInRegistries.ACTIVITY, FriendsAndFoes.MOD_ID);
+public final class ReduxActivities {
+    public static final ResourcefulRegistry<Activity> ACTIVITIES = ResourcefulRegistries.create(BuiltInRegistries.ACTIVITY, MinecraftRedux.MOD_ID);
 
 
     public final static RegistryEntry<Activity> COPPER_GOLEM_SPIN_HEAD = ACTIVITIES.register("copper_golem_spin_head", () -> new Activity("copper_golem_spin_head"));
@@ -27,6 +27,6 @@ public final class FriendsAndFoesActivities {
     public final static RegistryEntry<Activity> TUFF_GOLEM_HOME = ACTIVITIES.register("tuff_golem_home", () -> new Activity("tuff_golem_home"));
     public final static RegistryEntry<Activity> RASCAL_WAIT = ACTIVITIES.register("rascal_wait", () -> new Activity("rascal_wait"));
 
-    private FriendsAndFoesActivities() {
+    private ReduxActivities() {
     }
 }

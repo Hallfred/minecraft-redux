@@ -5,16 +5,15 @@ import com.haugen.redux.compat.version.VersionedEntity;
 import com.haugen.redux.compat.version.VersionedGameRulesProvider;
 import com.haugen.redux.compat.version.VersionedNbt;
 import com.haugen.redux.compat.version.VersionedProfilerProvider;
-import com.haugen.redux.content.mobs.FriendsAndFoes;
 import com.haugen.redux.entity.ai.brain.CrabBrain;
 import com.haugen.redux.entity.ai.control.WallClimbNavigation;
 import com.haugen.redux.entity.animation.AnimatedEntity;
 import com.haugen.redux.entity.animation.CrabAnimations;
 import com.haugen.redux.entity.animation.animator.context.AnimationContextTracker;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationHolder;
-import com.haugen.redux.entity.pose.FriendsAndFoesEntityPose;
+import com.haugen.redux.entity.pose.ReduxEntityPose;
 import com.haugen.redux.registry.*;
-import com.haugen.redux.registry.tag.FriendsAndFoesTags;
+import com.haugen.redux.registry.ReduxTags;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.Dynamic;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -65,7 +64,7 @@ public class CrabEntity extends Animal implements FlyingAnimal, AnimatedEntity {
     private static final String HOME_NBT_NAME_Z = "z";
     private static final String HAS_EGG_NBT_NAME = "HasEgg";
     private static final EntityDataAccessor<Integer> POSE_TICKS = SynchedEntityData.defineId(CrabEntity.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<FriendsAndFoesEntityPose> ENTITY_POSE = SynchedEntityData.defineId(CrabEntity.class, FriendsAndFoesEntityDataSerializers.ENTITY_POSE);
+    private static final EntityDataAccessor<ReduxEntityPose> ENTITY_POSE = SynchedEntityData.defineId(CrabEntity.class, ReduxEntityDataSerializers.ENTITY_POSE);
     private static final EntityDataAccessor<Boolean> IS_CLIMBING_WALL = SynchedEntityData.defineId(CrabEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<String> SIZE = SynchedEntityData.defineId(CrabEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Boolean> HAS_EGG = SynchedEntityData.defineId(CrabEntity.class, EntityDataSerializers.BOOLEAN);
@@ -77,7 +76,7 @@ public class CrabEntity extends Animal implements FlyingAnimal, AnimatedEntity {
     public CrabEntity(EntityType<? extends CrabEntity> entityType, Level world) {
         super(entityType, world);
 
-        this.setEntityPose(FriendsAndFoesEntityPose.IDLE);
+        this.setEntityPose(ReduxEntityPose.IDLE);
         this.setPathfindingMalus(PathType.WATER, 0.0F);
         this.setPathfindingMalus(PathType.DOOR_IRON_CLOSED, -1.0F);
         this.setPathfindingMalus(PathType.DOOR_WOOD_CLOSED, -1.0F);
@@ -107,7 +106,7 @@ public class CrabEntity extends Animal implements FlyingAnimal, AnimatedEntity {
             BlockPos pos,
             RandomSource random
     ) {
-        return world.getBlockState(pos.below()).is(FriendsAndFoesTags.CRABS_SPAWNABLE_ON) && CrabEggBlock.isSuitableBelow(world, pos) && isBrightEnoughToSpawn(world, pos);
+        return world.getBlockState(pos.below()).is(ReduxTags.BlockTags.CRABS_SPAWNABLE_ON) && CrabEggBlock.isSuitableBelow(world, pos) && isBrightEnoughToSpawn(world, pos);
     }
 
     @Override
@@ -123,7 +122,7 @@ public class CrabEntity extends Animal implements FlyingAnimal, AnimatedEntity {
 
         this.setHome(this.getNewHome());
         this.setSize(CrabSize.getRandomCrabSize(world.getRandom()));
-        this.setEntityPose(FriendsAndFoesEntityPose.IDLE);
+        this.setEntityPose(ReduxEntityPose.IDLE);
         CrabBrain.setWaveCooldown(this);
 
         return superEntityData;
@@ -193,7 +192,7 @@ public class CrabEntity extends Animal implements FlyingAnimal, AnimatedEntity {
         super.defineSynchedData(builder);
 
         builder.define(POSE_TICKS, 0);
-        builder.define(ENTITY_POSE, FriendsAndFoesEntityPose.IDLE);
+        builder.define(ENTITY_POSE, ReduxEntityPose.IDLE);
         builder.define(IS_CLIMBING_WALL, false);
         builder.define(SIZE, CrabSize.getDefaultCrabSize().getName());
         builder.define(HAS_EGG, false);
@@ -256,12 +255,12 @@ public class CrabEntity extends Animal implements FlyingAnimal, AnimatedEntity {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return FriendsAndFoesSoundEvents.ENTITY_CRAB_HURT.get();
+        return ReduxSoundEvents.ENTITY_CRAB_HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return FriendsAndFoesSoundEvents.ENTITY_CRAB_DEATH.get();
+        return ReduxSoundEvents.ENTITY_CRAB_DEATH.get();
     }
 
     @Override
@@ -273,14 +272,11 @@ public class CrabEntity extends Animal implements FlyingAnimal, AnimatedEntity {
             return;
         }
 
-        this.playSound(FriendsAndFoesSoundEvents.ENTITY_CRAB_STEP.get(), 0.15f, 1.0f + this.random.nextFloat() * 0.2f);
+        this.playSound(ReduxSoundEvents.ENTITY_CRAB_STEP.get(), 0.15f, 1.0f + this.random.nextFloat() * 0.2f);
     }
 
     @Override
     public void tick() {
-        if (!this.level().isClientSide() && !FriendsAndFoes.getConfig().enableCrab) {
-            this.discard();
-        }
 
         this.updateKeyframeAnimations();
         this.calculateSize();
@@ -356,11 +352,11 @@ public class CrabEntity extends Animal implements FlyingAnimal, AnimatedEntity {
     public AnimationHolder getAnimationByPose() {
         AnimationHolder animation = null;
 
-        if (this.isInEntityPose(FriendsAndFoesEntityPose.IDLE) && !this.isMoving()) {
+        if (this.isInEntityPose(ReduxEntityPose.IDLE) && !this.isMoving()) {
             animation = CrabAnimations.IDLE;
-        } else if (this.isInEntityPose(FriendsAndFoesEntityPose.WAVE)) {
+        } else if (this.isInEntityPose(ReduxEntityPose.WAVE)) {
             animation = CrabAnimations.WAVE;
-        } else if (this.isInEntityPose(FriendsAndFoesEntityPose.DANCE)) {
+        } else if (this.isInEntityPose(ReduxEntityPose.DANCE)) {
             animation = CrabAnimations.DANCE;
         }
 
@@ -392,26 +388,26 @@ public class CrabEntity extends Animal implements FlyingAnimal, AnimatedEntity {
     }
 
     public void startWaveAnimation() {
-        if (this.isInEntityPose(FriendsAndFoesEntityPose.WAVE)) {
+        if (this.isInEntityPose(ReduxEntityPose.WAVE)) {
             return;
         }
 
-        this.setEntityPose(FriendsAndFoesEntityPose.WAVE);
+        this.setEntityPose(ReduxEntityPose.WAVE);
     }
 
     public void startDanceAnimation() {
-        if (this.isInEntityPose(FriendsAndFoesEntityPose.DANCE)) {
+        if (this.isInEntityPose(ReduxEntityPose.DANCE)) {
             return;
         }
 
-        this.setEntityPose(FriendsAndFoesEntityPose.DANCE);
+        this.setEntityPose(ReduxEntityPose.DANCE);
     }
 
-    public FriendsAndFoesEntityPose getEntityPose() {
+    public ReduxEntityPose getEntityPose() {
         return this.entityData.get(ENTITY_POSE);
     }
 
-    public void setEntityPose(FriendsAndFoesEntityPose pose) {
+    public void setEntityPose(ReduxEntityPose pose) {
         if (this.level().isClientSide()) {
             return;
         }
@@ -419,7 +415,7 @@ public class CrabEntity extends Animal implements FlyingAnimal, AnimatedEntity {
         this.entityData.set(ENTITY_POSE, pose);
     }
 
-    public boolean isInEntityPose(FriendsAndFoesEntityPose pose) {
+    public boolean isInEntityPose(ReduxEntityPose pose) {
         return this.getEntityPose() == pose;
     }
 
@@ -449,7 +445,7 @@ public class CrabEntity extends Animal implements FlyingAnimal, AnimatedEntity {
         super.ageBoundaryReached();
 
         if (!this.isBaby() && VersionedGameRulesProvider.getBoolean(this, VersionedGameRulesProvider.MOB_DROPS)) {
-            VersionedEntity.spawnAtLocation(this, FriendsAndFoesItems.CRAB_CLAW.get().getDefaultInstance(), 1);
+            VersionedEntity.spawnAtLocation(this, ReduxItems.CRAB_CLAW.get().getDefaultInstance(), 1);
         }
     }
 
@@ -465,7 +461,7 @@ public class CrabEntity extends Animal implements FlyingAnimal, AnimatedEntity {
     @Override
     @Nullable
     public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob entity) {
-        CrabEntity crab = FriendsAndFoesEntityTypes.CRAB.get().create(serverWorld);
+        CrabEntity crab = ReduxEntities.CRAB.get().create(serverWorld);
 
         assert crab != null;
         CrabBrain.setWaveCooldown(crab);
@@ -498,12 +494,12 @@ public class CrabEntity extends Animal implements FlyingAnimal, AnimatedEntity {
 
     @Nullable
     public GlobalPos getBurrowSpotPos() {
-        return Objects.requireNonNull(this.getBrain().getMemoryInternal(FriendsAndFoesMemoryModuleTypes.CRAB_BURROW_POS.get())).orElse(null);
+        return Objects.requireNonNull(this.getBrain().getMemoryInternal(ReduxMemoryModuleTypes.CRAB_BURROW_POS.get())).orElse(null);
     }
 
     public boolean isBurrowSpotAccessible(BlockPos pos) {
         var world = this.level();
-        boolean isBlockSand = world.getBlockState(pos.below()).is(FriendsAndFoesTags.CRAB_BURROW_SPOT_BLOCKS);
+        boolean isBlockSand = world.getBlockState(pos.below()).is(ReduxTags.BlockTags.CRAB_BURROW_SPOT_BLOCKS);
         boolean isBlockAccessible = world.isEmptyBlock(pos) && world.isEmptyBlock(pos.above());
 
         return isBlockSand && isBlockAccessible;

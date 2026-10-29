@@ -2,14 +2,13 @@ package com.haugen.redux.entity;
 
 import com.haugen.redux.compat.version.VersionedEntitySpawnReason;
 import com.haugen.redux.compat.version.VersionedProfilerProvider;
-import com.haugen.redux.content.mobs.FriendsAndFoes;
 import com.haugen.redux.entity.ai.brain.RascalBrain;
 import com.haugen.redux.entity.animation.AnimatedEntity;
 import com.haugen.redux.entity.animation.RascalAnimations;
 import com.haugen.redux.entity.animation.animator.context.AnimationContextTracker;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationHolder;
-import com.haugen.redux.entity.pose.FriendsAndFoesEntityPose;
-import com.haugen.redux.registry.FriendsAndFoesEntityDataSerializers;
+import com.haugen.redux.entity.pose.ReduxEntityPose;
+import com.haugen.redux.registry.ReduxEntityDataSerializers;
 import com.haugen.redux.registry.ReduxSoundEvents;
 import com.haugen.redux.util.RandomGenerator;
 import com.haugen.redux.util.particle.ParticleSpawner;
@@ -50,7 +49,7 @@ import java.util.Objects;
 
 public final class RascalEntity extends AgeableMob implements AnimatedEntity {
     private static final EntityDataAccessor<Integer> POSE_TICKS = SynchedEntityData.defineId(RascalEntity.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<FriendsAndFoesEntityPose> ENTITY_POSE = SynchedEntityData.defineId(RascalEntity.class, FriendsAndFoesEntityDataSerializers.ENTITY_POSE);
+    private static final EntityDataAccessor<ReduxEntityPose> ENTITY_POSE = SynchedEntityData.defineId(RascalEntity.class, ReduxEntityDataSerializers.ENTITY_POSE);
     private static final EntityDataAccessor<Integer> CAUGHT_COUNT = SynchedEntityData.defineId(RascalEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DAMAGE_COUNT = SynchedEntityData.defineId(RascalEntity.class, EntityDataSerializers.INT);
     private AnimationContextTracker animationContextTracker;
@@ -58,7 +57,7 @@ public final class RascalEntity extends AgeableMob implements AnimatedEntity {
 
     public RascalEntity(EntityType<? extends AgeableMob> entityType, Level world) {
         super(entityType, world);
-        this.setEntityPose(FriendsAndFoesEntityPose.IDLE);
+        this.setEntityPose(ReduxEntityPose.IDLE);
         this.enableAmbientSounds();
         this.setPathfindingMalus(PathType.RAIL, 0.0F);
         this.setPathfindingMalus(PathType.UNPASSABLE_RAIL, 0.0F);
@@ -126,7 +125,7 @@ public final class RascalEntity extends AgeableMob implements AnimatedEntity {
     ) {
         SpawnGroupData superEntityData = super.finalizeSpawn(world, difficulty, spawnReason, entityData);
 
-        this.setEntityPose(FriendsAndFoesEntityPose.IDLE);
+        this.setEntityPose(ReduxEntityPose.IDLE);
         RascalBrain.setNodCooldown(this);
 
         return superEntityData;
@@ -169,7 +168,7 @@ public final class RascalEntity extends AgeableMob implements AnimatedEntity {
         super.defineSynchedData(builder);
 
         builder.define(POSE_TICKS, 0);
-        builder.define(ENTITY_POSE, FriendsAndFoesEntityPose.IDLE);
+        builder.define(ENTITY_POSE, ReduxEntityPose.IDLE);
         builder.define(CAUGHT_COUNT, 0);
         builder.define(DAMAGE_COUNT, 0);
     }
@@ -211,9 +210,6 @@ public final class RascalEntity extends AgeableMob implements AnimatedEntity {
 
     @Override
     public void tick() {
-        if (!FriendsAndFoes.getConfig().enableRascal) {
-            this.discard();
-        }
 
         MobEffectInstance invisibilityStatusEffect = this.getEffect(MobEffects.INVISIBILITY);
 
@@ -242,11 +238,11 @@ public final class RascalEntity extends AgeableMob implements AnimatedEntity {
     public AnimationHolder getAnimationByPose() {
         AnimationHolder animation = null;
 
-        if (this.isInEntityPose(FriendsAndFoesEntityPose.IDLE) && !this.isMoving()) {
+        if (this.isInEntityPose(ReduxEntityPose.IDLE) && !this.isMoving()) {
             animation = RascalAnimations.IDLE;
-        } else if (this.isInEntityPose(FriendsAndFoesEntityPose.NOD)) {
+        } else if (this.isInEntityPose(ReduxEntityPose.NOD)) {
             animation = RascalAnimations.NOD;
-        } else if (this.isInEntityPose(FriendsAndFoesEntityPose.GIVE_REWARD)) {
+        } else if (this.isInEntityPose(ReduxEntityPose.GIVE_REWARD)) {
             animation = RascalAnimations.GIVE_REWARD;
         }
 
@@ -277,11 +273,11 @@ public final class RascalEntity extends AgeableMob implements AnimatedEntity {
         this.startKeyframeAnimation(animationToStart, this.tickCount);
     }
 
-    public FriendsAndFoesEntityPose getEntityPose() {
+    public ReduxEntityPose getEntityPose() {
         return this.entityData.get(ENTITY_POSE);
     }
 
-    public void setEntityPose(FriendsAndFoesEntityPose pose) {
+    public void setEntityPose(ReduxEntityPose pose) {
         if (this.level().isClientSide()) {
             return;
         }
@@ -289,28 +285,28 @@ public final class RascalEntity extends AgeableMob implements AnimatedEntity {
         this.entityData.set(ENTITY_POSE, pose);
     }
 
-    public boolean isInEntityPose(FriendsAndFoesEntityPose pose) {
+    public boolean isInEntityPose(ReduxEntityPose pose) {
         return this.getEntityPose() == pose;
     }
 
     public void startNodAnimation() {
-        if (this.isInEntityPose(FriendsAndFoesEntityPose.NOD)) {
+        if (this.isInEntityPose(ReduxEntityPose.NOD)) {
             return;
         }
 
         this.playNodSound();
         this.gameEvent(GameEvent.ENTITY_ACTION);
-        this.setEntityPose(FriendsAndFoesEntityPose.NOD);
+        this.setEntityPose(ReduxEntityPose.NOD);
     }
 
     public void startGiveRewardAnimation() {
-        if (this.isInEntityPose(FriendsAndFoesEntityPose.GIVE_REWARD)) {
+        if (this.isInEntityPose(ReduxEntityPose.GIVE_REWARD)) {
             return;
         }
 
         this.playRewardSound();
         this.gameEvent(GameEvent.ENTITY_ACTION);
-        this.setEntityPose(FriendsAndFoesEntityPose.GIVE_REWARD);
+        this.setEntityPose(ReduxEntityPose.GIVE_REWARD);
     }
 
     @Override

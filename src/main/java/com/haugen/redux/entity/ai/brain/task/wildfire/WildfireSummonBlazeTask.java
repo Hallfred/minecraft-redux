@@ -7,7 +7,7 @@ import com.haugen.redux.compat.version.VersionedEntityType;
 import com.haugen.redux.entity.BlazeEntityAccess;
 import com.haugen.redux.entity.WildfireEntity;
 import com.haugen.redux.entity.ai.brain.WildfireBrain;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
@@ -28,7 +28,7 @@ public final class WildfireSummonBlazeTask extends Behavior<WildfireEntity> {
     public WildfireSummonBlazeTask() {
         super(ImmutableMap.of(
                 MemoryModuleType.ATTACK_TARGET, MemoryStatus.VALUE_PRESENT,
-                FriendsAndFoesMemoryModuleTypes.WILDFIRE_SUMMON_BLAZE_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT
+                ReduxMemoryModuleTypes.WILDFIRE_SUMMON_BLAZE_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT
         ), SUMMON_BLAZES_DURATION);
     }
 

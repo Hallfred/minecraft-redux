@@ -1,7 +1,7 @@
 package com.haugen.redux.mixin.mobs;
 
-import com.haugen.redux.block.FriendsAndFoesOxidizable;
-import com.haugen.redux.registry.tag.FriendsAndFoesTags;
+import com.haugen.redux.block.ReduxOxidizable;
+import com.haugen.redux.registry.ReduxTags;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.core.BlockPos;
@@ -37,11 +37,11 @@ public abstract class LightningEntityMixin extends Entity {
         BlockState blockState = level.getBlockState(blockPos);
         Block block = blockState.getBlock();
 
-        if (blockState.is(net.minecraft.world.level.block.Blocks.LIGHTNING_ROD) || blockState.is(FriendsAndFoesTags.COPPER_BUTTONS)) {
-            level.setBlockAndUpdate(blockPos, FriendsAndFoesOxidizable.getFirst(level.getBlockState(blockPos)));
+        if (blockState.is(net.minecraft.world.level.block.Blocks.LIGHTNING_ROD) || blockState.is(ReduxTags.BlockTags.COPPER_BUTTONS)) {
+            level.setBlockAndUpdate(blockPos, ReduxOxidizable.getFirst(level.getBlockState(blockPos)));
         }
 
-        if ((block instanceof WeatheringCopper && !blockState.is(net.minecraft.world.level.block.Blocks.LIGHTNING_ROD)) || blockState.is(FriendsAndFoesTags.COPPER_BUTTONS)) {
+        if ((block instanceof WeatheringCopper && !blockState.is(net.minecraft.world.level.block.Blocks.LIGHTNING_ROD)) || blockState.is(ReduxTags.BlockTags.COPPER_BUTTONS)) {
             BlockPos.MutableBlockPos mutableBlockPos = blockPos.mutable();
             int i = level.random.nextInt(3) + 3;
 
@@ -74,8 +74,8 @@ public abstract class LightningEntityMixin extends Entity {
             BlockState blockState = level.getBlockState(blockPos);
             Block block = blockState.getBlock();
 
-            if (blockState.is(net.minecraft.world.level.block.Blocks.LIGHTNING_ROD) || blockState.is(FriendsAndFoesTags.COPPER_BUTTONS)) {
-                FriendsAndFoesOxidizable.getPrevious(blockState).ifPresent((blockStatex) -> level.setBlockAndUpdate(blockPos, blockStatex));
+            if (blockState.is(net.minecraft.world.level.block.Blocks.LIGHTNING_ROD) || blockState.is(ReduxTags.BlockTags.COPPER_BUTTONS)) {
+                ReduxOxidizable.getPrevious(blockState).ifPresent((blockStatex) -> level.setBlockAndUpdate(blockPos, blockStatex));
                 level.levelEvent(3002, blockPos, -1);
                 return Optional.of(blockPos);
             }

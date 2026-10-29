@@ -1,6 +1,6 @@
 package com.haugen.redux.registry;
 
-import com.haugen.redux.content.mobs.FriendsAndFoes;
+import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.entity.effect.PenguinsGlideStatusEffect;
 import com.haugen.redux.entity.effect.ReachStatusEffect;
 import com.teamresourceful.resourcefullib.common.registry.HolderRegistryEntry;
@@ -13,8 +13,8 @@ import net.minecraft.world.effect.MobEffectCategory;
 /**
  * @see net.minecraft.world.effect.MobEffects
  */
-public final class FriendsAndFoesStatusEffects {
-    public static final ResourcefulRegistry<MobEffect> STATUS_EFFECTS = ResourcefulRegistries.create(BuiltInRegistries.MOB_EFFECT, FriendsAndFoes.MOD_ID);
+public final class ReduxStatusEffects {
+    public static final ResourcefulRegistry<MobEffect> STATUS_EFFECTS = ResourcefulRegistries.create(BuiltInRegistries.MOB_EFFECT, MinecraftRedux.MOD_ID);
 
     public static final HolderRegistryEntry<MobEffect> GLIDE = STATUS_EFFECTS.registerHolder("glide", () -> new PenguinsGlideStatusEffect(MobEffectCategory.BENEFICIAL, 0x745784));
     public static final HolderRegistryEntry<MobEffect> PENGUINS_GLIDE = STATUS_EFFECTS.registerHolder("penguins_glide", () -> new PenguinsGlideStatusEffect(MobEffectCategory.BENEFICIAL, 0x745784));

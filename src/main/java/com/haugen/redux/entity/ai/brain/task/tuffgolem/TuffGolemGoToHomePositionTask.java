@@ -2,7 +2,7 @@ package com.haugen.redux.entity.ai.brain.task.tuffgolem;
 
 import com.google.common.collect.ImmutableMap;
 import com.haugen.redux.entity.TuffGolemEntity;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import com.haugen.redux.util.MovementUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -21,7 +21,7 @@ public final class TuffGolemGoToHomePositionTask extends Behavior<TuffGolemEntit
         super(ImmutableMap.of(
                 MemoryModuleType.LOOK_TARGET, MemoryStatus.VALUE_ABSENT,
                 MemoryModuleType.WALK_TARGET, MemoryStatus.VALUE_ABSENT,
-                FriendsAndFoesMemoryModuleTypes.TUFF_GOLEM_SLEEP_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT
+                ReduxMemoryModuleTypes.TUFF_GOLEM_SLEEP_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT
         ), GO_TO_SLEEP_POSITION_DURATION);
     }
 
@@ -35,7 +35,7 @@ public final class TuffGolemGoToHomePositionTask extends Behavior<TuffGolemEntit
                 && !tuffGolem.isGlued()
                 && !tuffGolem.isLeashed()
                 && !tuffGolem.isPassenger()
-                && Objects.requireNonNull(tuffGolem.getBrain().getMemoryInternal(FriendsAndFoesMemoryModuleTypes.TUFF_GOLEM_SLEEP_COOLDOWN.get())).isEmpty();
+                && Objects.requireNonNull(tuffGolem.getBrain().getMemoryInternal(ReduxMemoryModuleTypes.TUFF_GOLEM_SLEEP_COOLDOWN.get())).isEmpty();
     }
 
     @Override
@@ -57,7 +57,7 @@ public final class TuffGolemGoToHomePositionTask extends Behavior<TuffGolemEntit
                 && !tuffGolem.isGlued()
                 && !tuffGolem.isLeashed()
                 && !tuffGolem.isPassenger()
-                && Objects.requireNonNull(tuffGolem.getBrain().getMemoryInternal(FriendsAndFoesMemoryModuleTypes.TUFF_GOLEM_SLEEP_COOLDOWN.get())).isEmpty();
+                && Objects.requireNonNull(tuffGolem.getBrain().getMemoryInternal(ReduxMemoryModuleTypes.TUFF_GOLEM_SLEEP_COOLDOWN.get())).isEmpty();
     }
 
     @Override

@@ -3,8 +3,8 @@ package com.haugen.redux.client.entity.renderer;
 import com.haugen.redux.client.entity.feature.BarnacleKelpFeatureRenderer;
 import com.haugen.redux.client.entity.feature.BarnacleKelpHeadFeatureRenderer;
 import com.haugen.redux.client.entity.model.BarnacleEntityModel;
-import com.haugen.redux.client.registry.FriendsAndFoesEntityModelLayers;
-import com.haugen.redux.content.mobs.FriendsAndFoes;
+import com.haugen.redux.client.registry.ReduxEntityModelLayers;
+import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.entity.BarnacleEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.culling.Frustum;
@@ -19,10 +19,10 @@ import net.minecraft.world.phys.AABB;
 
 public final class BarnacleEntityRenderer extends MobRenderer<BarnacleEntity, BarnacleEntityModel<BarnacleEntity>> {
     public static final float SCALE = BarnacleEntity.SCALE;
-    private static final ResourceLocation BARNACLE_TEXTURE = FriendsAndFoes.makeID("textures/entity/barnacle/barnacle.png");
+    private static final ResourceLocation BARNACLE_TEXTURE = MinecraftRedux.id("textures/entity/barnacle/barnacle.png");
 
     public BarnacleEntityRenderer(EntityRendererProvider.Context context) {
-        super(context, new BarnacleEntityModel(context.bakeLayer(FriendsAndFoesEntityModelLayers.BARNACLE_LAYER)), 0.5F);
+        super(context, new BarnacleEntityModel(context.bakeLayer(ReduxEntityModelLayers.BARNACLE_LAYER)), 0.5F);
 
         this.addLayer(new BarnacleKelpFeatureRenderer(this));
         this.addLayer(new BarnacleKelpHeadFeatureRenderer(this));

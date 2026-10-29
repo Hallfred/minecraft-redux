@@ -1,7 +1,6 @@
 package com.haugen.redux.worldgen.structures;
 
-import com.haugen.redux.content.mobs.FriendsAndFoes;
-import com.haugen.redux.registry.FriendsAndFoesStructureTypes;
+import com.haugen.redux.registry.ReduxStructureTypes;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -69,8 +68,7 @@ public final class CitadelStructure extends Structure {
         BlockPos blockPos = new BlockPos(context.chunkPos().getMinBlockX(), offsetY, context.chunkPos().getMinBlockZ());
 
         if (
-                !FriendsAndFoes.getConfig().generateCitadelStructure
-                        || !extraSpawningChecks(context, blockPos)
+                !extraSpawningChecks(context, blockPos)
         ) {
             return Optional.empty();
         }
@@ -113,6 +111,6 @@ public final class CitadelStructure extends Structure {
 
     @Override
     public StructureType<?> type() {
-        return FriendsAndFoesStructureTypes.CITADEL_STRUCTURE.get();
+        return ReduxStructureTypes.CITADEL_STRUCTURE.get();
     }
 }

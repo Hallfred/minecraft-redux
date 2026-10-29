@@ -1,7 +1,7 @@
 package com.haugen.redux.client.entity.renderer;
 
-import com.haugen.redux.client.registry.FriendsAndFoesEntityModelLayers;
-import com.haugen.redux.content.mobs.FriendsAndFoes;
+import com.haugen.redux.client.registry.ReduxEntityModelLayers;
+import com.haugen.redux.MinecraftRedux;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.IllagerModel;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -13,10 +13,10 @@ import net.minecraft.world.entity.monster.SpellcasterIllager;
 
 
 public final class IceologerEntityRenderer<T extends SpellcasterIllager> extends IllagerRenderer<T> {
-    private static final ResourceLocation TEXTURE = FriendsAndFoes.makeID("textures/entity/illager/iceologer.png");
+    private static final ResourceLocation TEXTURE = MinecraftRedux.id("textures/entity/illager/iceologer.png");
 
     public IceologerEntityRenderer(Context context) {
-        super(context, new IllagerModel<>(context.bakeLayer(FriendsAndFoesEntityModelLayers.ICEOLOGER_LAYER)), 0.5F);
+        super(context, new IllagerModel<>(context.bakeLayer(ReduxEntityModelLayers.ICEOLOGER_LAYER)), 0.5F);
 
         this.addLayer(new ItemInHandLayer<>(this, context.getItemInHandRenderer()) {
             public void render(PoseStack matrixStack, MultiBufferSource vertexConsumerProvider, int i, T spellcastingIllagerEntity, float f, float g, float h, float j, float k, float l) {

@@ -1,7 +1,6 @@
 package com.haugen.redux.mixin.mobs;
 
-import com.haugen.redux.content.mobs.FriendsAndFoes;
-import com.haugen.redux.registry.FriendsAndFoesEntityTypes;
+import com.haugen.redux.registry.ReduxEntities;
 import com.haugen.redux.util.CustomRaidMember;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.raid.Raid;
@@ -50,27 +49,23 @@ public final class AddCustomRaidMemberMixin {
         var raidMembers = new ArrayList<>(Arrays.asList($VALUES));
         var lastRaidMember = raidMembers.getLast();
 
-        if (FriendsAndFoes.getConfig().enableIceologerInRaids) {
-            var iceologerRaidMember = newRaidMember(
-                    CustomRaidMember.ICEOLOGER_INTERNAL_NAME,
-                    lastRaidMember.ordinal() + 1,
-                    FriendsAndFoesEntityTypes.ICEOLOGER.get(),
-                    CustomRaidMember.ICEOLOGER_COUNT_IN_WAVE
-            );
-            CustomRaidMember.ICEOLOGER = iceologerRaidMember;
-            raidMembers.add(iceologerRaidMember);
-        }
+        var iceologerRaidMember = newRaidMember(
+                CustomRaidMember.ICEOLOGER_INTERNAL_NAME,
+                lastRaidMember.ordinal() + 1,
+                ReduxEntities.ICEOLOGER.get(),
+                CustomRaidMember.ICEOLOGER_COUNT_IN_WAVE
+        );
+        CustomRaidMember.ICEOLOGER = iceologerRaidMember;
+        raidMembers.add(iceologerRaidMember);
 
-        if (FriendsAndFoes.getConfig().enableIllusionerInRaids) {
-            var illusionerRaidMember = newRaidMember(
-                    CustomRaidMember.ILLUSIONER_INTERNAL_NAME,
-                    lastRaidMember.ordinal() + 2,
-                    FriendsAndFoesEntityTypes.ILLUSIONER.get(),
-                    CustomRaidMember.ILLUSIONER_COUNT_IN_WAVE
-            );
-            CustomRaidMember.ILLUSIONER = illusionerRaidMember;
-            raidMembers.add(illusionerRaidMember);
-        }
+        var illusionerRaidMember = newRaidMember(
+                CustomRaidMember.ILLUSIONER_INTERNAL_NAME,
+                lastRaidMember.ordinal() + 2,
+                ReduxEntities.ILLUSIONER.get(),
+                CustomRaidMember.ILLUSIONER_COUNT_IN_WAVE
+        );
+        CustomRaidMember.ILLUSIONER = illusionerRaidMember;
+        raidMembers.add(illusionerRaidMember);
 
         $VALUES = raidMembers.toArray(new Raid.RaiderType[0]);
     }

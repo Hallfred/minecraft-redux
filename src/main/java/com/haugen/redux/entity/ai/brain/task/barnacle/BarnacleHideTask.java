@@ -2,7 +2,7 @@ package com.haugen.redux.entity.ai.brain.task.barnacle;
 
 import com.haugen.redux.entity.BarnacleEntity;
 import com.haugen.redux.entity.ai.brain.BarnacleBrain;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.behavior.Behavior;
@@ -18,7 +18,7 @@ public final class BarnacleHideTask extends Behavior<BarnacleEntity> {
 
     public BarnacleHideTask() {
         super(Map.of(
-                FriendsAndFoesMemoryModuleTypes.BARNACLE_HIDING_SPOT_POS.get(), MemoryStatus.VALUE_PRESENT,
+                ReduxMemoryModuleTypes.BARNACLE_HIDING_SPOT_POS.get(), MemoryStatus.VALUE_PRESENT,
                 MemoryModuleType.ATTACK_TARGET, MemoryStatus.VALUE_ABSENT,
                 MemoryModuleType.AVOID_TARGET, MemoryStatus.VALUE_ABSENT
         ), MIN_HIDING_TICKS, MAX_HIDING_TICKS);
@@ -52,7 +52,7 @@ public final class BarnacleHideTask extends Behavior<BarnacleEntity> {
 
     @Override
     protected void stop(ServerLevel world, BarnacleEntity barnacle, long time) {
-        barnacle.getBrain().eraseMemory(FriendsAndFoesMemoryModuleTypes.BARNACLE_HIDING_SPOT_POS.get());
+        barnacle.getBrain().eraseMemory(ReduxMemoryModuleTypes.BARNACLE_HIDING_SPOT_POS.get());
         BarnacleBrain.setHidingSpotLocatingCooldown(barnacle);
     }
 }

@@ -5,11 +5,11 @@ import com.google.common.collect.ImmutableSet;
 import com.haugen.redux.compat.version.VersionedEntityType;
 import com.haugen.redux.entity.PenguinEntity;
 import com.haugen.redux.entity.ai.brain.task.penguin.*;
-import com.haugen.redux.registry.FriendsAndFoesActivities;
-import com.haugen.redux.registry.FriendsAndFoesEntityTypes;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
-import com.haugen.redux.registry.FriendsAndFoesSensorTypes;
-import com.haugen.redux.registry.tag.FriendsAndFoesTags;
+import com.haugen.redux.registry.ReduxActivities;
+import com.haugen.redux.registry.ReduxEntities;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxSensorTypes;
+import com.haugen.redux.registry.ReduxTags;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Dynamic;
 import net.minecraft.util.TimeUtil;
@@ -39,8 +39,8 @@ public final class PenguinBrain {
                 SensorType.NEAREST_LIVING_ENTITIES,
                 SensorType.NEAREST_PLAYERS,
                 SensorType.NEAREST_ADULT,
-                FriendsAndFoesSensorTypes.PENGUIN_SPECIFIC_SENSOR.get(),
-                FriendsAndFoesSensorTypes.PENGUIN_TEMPTATIONS.get()
+                ReduxSensorTypes.PENGUIN_SPECIFIC_SENSOR.get(),
+                ReduxSensorTypes.PENGUIN_TEMPTATIONS.get()
         );
         MEMORY_MODULES = List.of(
                 MemoryModuleType.TEMPTING_PLAYER,
@@ -58,9 +58,9 @@ public final class PenguinBrain {
                 MemoryModuleType.NEAREST_VISIBLE_PLAYER,
                 MemoryModuleType.NEAREST_VISIBLE_WANTED_ITEM,
                 MemoryModuleType.AVOID_TARGET,
-                FriendsAndFoesMemoryModuleTypes.PENGUIN_HAS_EGG.get(),
-                FriendsAndFoesMemoryModuleTypes.PENGUIN_EGG_POS.get(),
-                FriendsAndFoesMemoryModuleTypes.PENGUIN_WING_FLAP_COOLDOWN.get()
+                ReduxMemoryModuleTypes.PENGUIN_HAS_EGG.get(),
+                ReduxMemoryModuleTypes.PENGUIN_EGG_POS.get(),
+                ReduxMemoryModuleTypes.PENGUIN_WING_FLAP_COOLDOWN.get()
         );
         BRAIN_PROVIDER = Brain.provider(
                 MEMORY_MODULES,
@@ -103,7 +103,7 @@ public final class PenguinBrain {
                         new MoveToTargetSink(),
                         new PenguinSwimToAirTask(),
                         new CountDownCooldownTicks(MemoryModuleType.TEMPTATION_COOLDOWN_TICKS),
-                        new CountDownCooldownTicks(FriendsAndFoesMemoryModuleTypes.PENGUIN_WING_FLAP_COOLDOWN.get())
+                        new CountDownCooldownTicks(ReduxMemoryModuleTypes.PENGUIN_WING_FLAP_COOLDOWN.get())
                 )
         );
     }
@@ -125,14 +125,14 @@ public final class PenguinBrain {
 
         brain.addActivityWithConditions(
 
-                FriendsAndFoesActivities.PENGUIN_LAY_EGG.get(),
+                ReduxActivities.PENGUIN_LAY_EGG.get(),
                 ImmutableList.of(
                         Pair.of(0, new PenguinLocateEggSpotTask()),
                         Pair.of(1, new PenguinTravelToEggSpotTask()),
                         Pair.of(2, new PenguinLayEggTask())
                 ),
                 ImmutableSet.of(
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.PENGUIN_HAS_EGG.get(), MemoryStatus.VALUE_PRESENT)
+                        Pair.of(ReduxMemoryModuleTypes.PENGUIN_HAS_EGG.get(), MemoryStatus.VALUE_PRESENT)
                 )
         );
     }
@@ -145,7 +145,7 @@ public final class PenguinBrain {
                 ImmutableList.of(
                         Pair.of(0, SetEntityLookTargetSometimes.create(VersionedEntityType.PLAYER, 6.0F, UniformInt.of(30, 60))),
                         Pair.of(1, new FollowTemptation(penguin -> 1.25f)),
-                        Pair.of(2, new PenguinBreedTask(FriendsAndFoesEntityTypes.PENGUIN.get())),
+                        Pair.of(2, new PenguinBreedTask(ReduxEntities.PENGUIN.get())),
                         Pair.of(3, BabyFollowAdult.create(UniformInt.of(5, 16), 1.25f)),
                         Pair.of(4, new RunOne<>(
                                 ImmutableList.of(
@@ -158,8 +158,8 @@ public final class PenguinBrain {
                         ))
                 ),
                 ImmutableSet.of(
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.PENGUIN_HAS_EGG.get(), MemoryStatus.VALUE_ABSENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.PENGUIN_EGG_POS.get(), MemoryStatus.VALUE_ABSENT)
+                        Pair.of(ReduxMemoryModuleTypes.PENGUIN_HAS_EGG.get(), MemoryStatus.VALUE_ABSENT),
+                        Pair.of(ReduxMemoryModuleTypes.PENGUIN_EGG_POS.get(), MemoryStatus.VALUE_ABSENT)
                 ));
     }
 
@@ -168,7 +168,7 @@ public final class PenguinBrain {
                 ImmutableList.of(
                         Activity.AVOID,
                         Activity.FIGHT,
-                        FriendsAndFoesActivities.PENGUIN_LAY_EGG.get(),
+                        ReduxActivities.PENGUIN_LAY_EGG.get(),
                         Activity.IDLE
                 )
         );
@@ -176,17 +176,17 @@ public final class PenguinBrain {
 
     public static void updateMemories(PenguinEntity penguin) {
         if (penguin.hasEgg()) {
-            penguin.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.PENGUIN_HAS_EGG.get(), true);
+            penguin.getBrain().setMemory(ReduxMemoryModuleTypes.PENGUIN_HAS_EGG.get(), true);
         } else {
-            penguin.getBrain().eraseMemory(FriendsAndFoesMemoryModuleTypes.PENGUIN_HAS_EGG.get());
+            penguin.getBrain().eraseMemory(ReduxMemoryModuleTypes.PENGUIN_HAS_EGG.get());
         }
     }
 
     public static void setWingFlapCooldown(PenguinEntity penguin) {
-        penguin.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.PENGUIN_WING_FLAP_COOLDOWN.get(), WING_FLAP_COOLDOWN.sample(penguin.getRandom()));
+        penguin.getBrain().setMemory(ReduxMemoryModuleTypes.PENGUIN_WING_FLAP_COOLDOWN.get(), WING_FLAP_COOLDOWN.sample(penguin.getRandom()));
     }
 
     public static Predicate<ItemStack> getTemptations() {
-        return itemStack -> itemStack.is(FriendsAndFoesTags.PENGUIN_TEMPT_ITEMS);
+        return itemStack -> itemStack.is(ReduxTags.ItemTags.PENGUIN_TEMPT_ITEMS);
     }
 }

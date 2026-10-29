@@ -1,7 +1,7 @@
 package com.haugen.redux.entity.ai.brain.task.crab;
 
 import com.haugen.redux.entity.CrabEntity;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
@@ -19,8 +19,8 @@ public final class CrabTravelToBurrowSpotTask extends Behavior<CrabEntity> {
 
     public CrabTravelToBurrowSpotTask() {
         super(Map.of(
-                FriendsAndFoesMemoryModuleTypes.CRAB_HAS_EGG.get(), MemoryStatus.VALUE_PRESENT,
-                FriendsAndFoesMemoryModuleTypes.CRAB_BURROW_POS.get(), MemoryStatus.VALUE_PRESENT
+                ReduxMemoryModuleTypes.CRAB_HAS_EGG.get(), MemoryStatus.VALUE_PRESENT,
+                ReduxMemoryModuleTypes.CRAB_BURROW_POS.get(), MemoryStatus.VALUE_PRESENT
         ), MAX_TRAVELLING_TICKS);
     }
 
@@ -65,12 +65,12 @@ public final class CrabTravelToBurrowSpotTask extends Behavior<CrabEntity> {
         ) {
             crab.setHasEgg(false);
             crab.setInLoveTime(600);
-            crab.getBrain().eraseMemory(FriendsAndFoesMemoryModuleTypes.CRAB_BURROW_POS.get());
+            crab.getBrain().eraseMemory(ReduxMemoryModuleTypes.CRAB_BURROW_POS.get());
         }
     }
 
     private void walkTowardsBurrowSpot(CrabEntity crab) {
-        GlobalPos burrowSpotPos = Objects.requireNonNull(crab.getBrain().getMemoryInternal(FriendsAndFoesMemoryModuleTypes.CRAB_BURROW_POS.get())).orElse(null);
+        GlobalPos burrowSpotPos = Objects.requireNonNull(crab.getBrain().getMemoryInternal(ReduxMemoryModuleTypes.CRAB_BURROW_POS.get())).orElse(null);
 
         if (burrowSpotPos == null) {
             return;

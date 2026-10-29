@@ -13,13 +13,13 @@ import java.util.Set;
 /**
  * @see BlockEntityType
  */
-public final class FriendsAndFoesBlockEntityTypes {
-    private FriendsAndFoesBlockEntityTypes() {
+public final class ReduxBlockEntityTypes {
+    private ReduxBlockEntityTypes() {
     }
 
     public static void lateInit() {
         Set<Block> beehiveBlocks = new HashSet<>(VersionedBlockEntityType.BEEHIVE.validBlocks);
-        Set<Block> modBeehiveBlocks = FriendsAndFoesBlocks.BLOCKS.stream()
+        Set<Block> modBeehiveBlocks = ReduxBlocks.BLOCKS.stream()
                 .map(RegistryEntry::get)
                 .filter(item -> item instanceof BeehiveBlock)
                 .map(block -> (BeehiveBlock) block).collect(ImmutableSet.toImmutableSet());

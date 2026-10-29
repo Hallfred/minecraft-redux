@@ -1,7 +1,7 @@
 package com.haugen.redux.client.entity.feature;
 
 import com.haugen.redux.client.entity.model.BarnacleEntityModel;
-import com.haugen.redux.content.mobs.FriendsAndFoes;
+import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.entity.BarnacleEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -16,7 +16,7 @@ import java.util.stream.IntStream;
 public final class BarnacleKelpHeadFeatureRenderer extends RenderLayer<BarnacleEntity, BarnacleEntityModel<BarnacleEntity>> {
     private static final int KELP_HEAD_TEXTURE_FRAMES = 20;
     private static final List<ResourceLocation> KELP_HEAD_TEXTURE_MAP = IntStream.rangeClosed(1, KELP_HEAD_TEXTURE_FRAMES)
-            .mapToObj(frame -> FriendsAndFoes.makeID("textures/entity/barnacle/barnacle_kelp_head_" + frame + ".png"))
+            .mapToObj(frame -> MinecraftRedux.id("textures/entity/barnacle/barnacle_kelp_head_" + frame + ".png"))
             .toList();
 
 

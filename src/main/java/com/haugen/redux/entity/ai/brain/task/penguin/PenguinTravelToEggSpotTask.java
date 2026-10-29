@@ -1,7 +1,7 @@
 package com.haugen.redux.entity.ai.brain.task.penguin;
 
 import com.haugen.redux.entity.PenguinEntity;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.behavior.Behavior;
@@ -18,8 +18,8 @@ public final class PenguinTravelToEggSpotTask extends Behavior<PenguinEntity> {
 
     public PenguinTravelToEggSpotTask() {
         super(Map.of(
-                FriendsAndFoesMemoryModuleTypes.PENGUIN_HAS_EGG.get(), MemoryStatus.VALUE_PRESENT,
-                FriendsAndFoesMemoryModuleTypes.PENGUIN_EGG_POS.get(), MemoryStatus.VALUE_PRESENT
+                ReduxMemoryModuleTypes.PENGUIN_HAS_EGG.get(), MemoryStatus.VALUE_PRESENT,
+                ReduxMemoryModuleTypes.PENGUIN_EGG_POS.get(), MemoryStatus.VALUE_PRESENT
         ), MAX_TRAVELLING_TICKS);
     }
 
@@ -62,12 +62,12 @@ public final class PenguinTravelToEggSpotTask extends Behavior<PenguinEntity> {
         ) {
             penguin.setHasEgg(false);
             penguin.setInLoveTime(600);
-            penguin.getBrain().eraseMemory(FriendsAndFoesMemoryModuleTypes.PENGUIN_EGG_POS.get());
+            penguin.getBrain().eraseMemory(ReduxMemoryModuleTypes.PENGUIN_EGG_POS.get());
         }
     }
 
     private void walkTowardsEggSpot(PenguinEntity penguin) {
-        GlobalPos eggSpotPos = Objects.requireNonNull(penguin.getBrain().getMemoryInternal(FriendsAndFoesMemoryModuleTypes.PENGUIN_EGG_POS.get())).orElse(null);
+        GlobalPos eggSpotPos = Objects.requireNonNull(penguin.getBrain().getMemoryInternal(ReduxMemoryModuleTypes.PENGUIN_EGG_POS.get())).orElse(null);
 
         if (eggSpotPos == null) {
             return;

@@ -4,9 +4,9 @@ import com.haugen.redux.compat.version.VersionedEntity;
 import com.haugen.redux.compat.version.VersionedGameRulesProvider;
 import com.haugen.redux.entity.PenguinEntity;
 import com.haugen.redux.entity.ai.brain.PenguinBrain;
-import com.haugen.redux.entity.pose.FriendsAndFoesEntityPose;
-import com.haugen.redux.registry.FriendsAndFoesItems;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.entity.pose.ReduxEntityPose;
+import com.haugen.redux.registry.ReduxItems;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import com.haugen.redux.util.MovementUtil;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
@@ -36,9 +36,9 @@ public final class PenguinWingFlapTask extends Behavior<PenguinEntity> {
                         MemoryModuleType.NEAREST_VISIBLE_PLAYER, MemoryStatus.VALUE_PRESENT,
                         MemoryModuleType.BREED_TARGET, MemoryStatus.VALUE_ABSENT,
                         MemoryModuleType.TEMPTING_PLAYER, MemoryStatus.VALUE_ABSENT,
-                        FriendsAndFoesMemoryModuleTypes.PENGUIN_WING_FLAP_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT,
-                        FriendsAndFoesMemoryModuleTypes.PENGUIN_HAS_EGG.get(), MemoryStatus.VALUE_ABSENT,
-                        FriendsAndFoesMemoryModuleTypes.PENGUIN_EGG_POS.get(), MemoryStatus.VALUE_ABSENT
+                        ReduxMemoryModuleTypes.PENGUIN_WING_FLAP_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT,
+                        ReduxMemoryModuleTypes.PENGUIN_HAS_EGG.get(), MemoryStatus.VALUE_ABSENT,
+                        ReduxMemoryModuleTypes.PENGUIN_EGG_POS.get(), MemoryStatus.VALUE_ABSENT
                 ), WING_FLAP_TASK_DURATION
         );
     }
@@ -86,7 +86,7 @@ public final class PenguinWingFlapTask extends Behavior<PenguinEntity> {
         if (wingFlapTicks % 10 == 0 && penguin.getRandom().nextFloat() > 0.99 && !this.hasDroppedFeather) {
             if (VersionedGameRulesProvider.getBoolean(penguin, VersionedGameRulesProvider.MOB_DROPS)) {
                 this.hasDroppedFeather = true;
-                VersionedEntity.spawnAtLocation(penguin, FriendsAndFoesItems.PENGUIN_FEATHER.get().getDefaultInstance(), 1);
+                VersionedEntity.spawnAtLocation(penguin, ReduxItems.PENGUIN_FEATHER.get().getDefaultInstance(), 1);
             }
         }
 
@@ -94,7 +94,7 @@ public final class PenguinWingFlapTask extends Behavior<PenguinEntity> {
 
     @Override
     protected void stop(ServerLevel world, PenguinEntity penguin, long time) {
-        penguin.setEntityPose(FriendsAndFoesEntityPose.IDLE);
+        penguin.setEntityPose(ReduxEntityPose.IDLE);
         PenguinBrain.setWingFlapCooldown(penguin);
     }
 }

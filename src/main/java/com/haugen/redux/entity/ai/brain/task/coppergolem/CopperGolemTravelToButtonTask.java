@@ -1,7 +1,7 @@
 package com.haugen.redux.entity.ai.brain.task.coppergolem;
 
 import com.haugen.redux.entity.CopperGolemEntity;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
@@ -18,8 +18,8 @@ public final class CopperGolemTravelToButtonTask extends Behavior<CopperGolemEnt
 
     public CopperGolemTravelToButtonTask() {
         super(Map.of(
-                FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_BUTTON_POS.get(), MemoryStatus.VALUE_PRESENT,
-                FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_IS_OXIDIZED.get(), MemoryStatus.VALUE_ABSENT
+                ReduxMemoryModuleTypes.COPPER_GOLEM_BUTTON_POS.get(), MemoryStatus.VALUE_PRESENT,
+                ReduxMemoryModuleTypes.COPPER_GOLEM_IS_OXIDIZED.get(), MemoryStatus.VALUE_ABSENT
         ), MAX_TRAVELLING_TICKS);
     }
 
@@ -67,7 +67,7 @@ public final class CopperGolemTravelToButtonTask extends Behavior<CopperGolemEnt
                                         || !copperGolem.isButtonValidToBePressed(buttonPos.pos())
                         )
         ) {
-            copperGolem.getBrain().eraseMemory(FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_BUTTON_POS.get());
+            copperGolem.getBrain().eraseMemory(ReduxMemoryModuleTypes.COPPER_GOLEM_BUTTON_POS.get());
         }
     }
 

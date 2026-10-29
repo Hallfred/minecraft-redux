@@ -2,17 +2,16 @@ package com.haugen.redux.entity;
 
 import com.haugen.redux.compat.version.VersionedInteractionResult;
 import com.haugen.redux.compat.version.VersionedProfilerProvider;
-import com.haugen.redux.content.mobs.FriendsAndFoes;
 import com.haugen.redux.entity.ai.brain.GlareBrain;
 import com.haugen.redux.entity.ai.pathing.CachedPathHolder;
 import com.haugen.redux.entity.animation.AnimatedEntity;
 import com.haugen.redux.entity.animation.animator.context.AnimationContextTracker;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationHolder;
-import com.haugen.redux.registry.FriendsAndFoesCriterias;
-import com.haugen.redux.registry.FriendsAndFoesEntityTypes;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
-import com.haugen.redux.registry.FriendsAndFoesSoundEvents;
-import com.haugen.redux.registry.tag.FriendsAndFoesTags;
+import com.haugen.redux.registry.ReduxCriterias;
+import com.haugen.redux.registry.ReduxEntities;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxSoundEvents;
+import com.haugen.redux.registry.ReduxTags;
 import com.haugen.redux.util.MovementUtil;
 import com.haugen.redux.util.RandomGenerator;
 import com.haugen.redux.util.particle.ParticleSpawner;
@@ -75,7 +74,7 @@ import java.util.function.Predicate;
 public final class GlareEntity extends TamableAnimal implements FlyingAnimal, AnimatedEntity {
     public static final float ADULT_SCALE = 0.8F;
     public static final float BABY_SCALE = 0.4F;
-    public static final Predicate<ItemEntity> PICKABLE_FOOD_FILTER = (itemEntity) -> itemEntity.getItem().is(FriendsAndFoesTags.GLARE_FOOD_ITEMS) && itemEntity.isAlive() && !itemEntity.hasPickUpDelay();
+    public static final Predicate<ItemEntity> PICKABLE_FOOD_FILTER = (itemEntity) -> itemEntity.getItem().is(ReduxTags.ItemTags.GLARE_FOOD_ITEMS) && itemEntity.isAlive() && !itemEntity.hasPickUpDelay();
     public static final int MIN_EYE_ANIMATION_TICK_AMOUNT = 10;
     public static final int LIGHT_THRESHOLD = 5;
     private static final Vec3i ITEM_PICKUP_RANGE_EXPANDER = new Vec3i(1, 1, 1);
@@ -120,7 +119,7 @@ public final class GlareEntity extends TamableAnimal implements FlyingAnimal, An
         boolean isAncientForest = serverWorldAccess.getBiome(blockPos).is(com.haugen.redux.registry.ReduxBiomes.ANCIENT_FOREST);
         boolean isSkyHidden = !serverWorldAccess.canSeeSky(blockPos);
         boolean isBlockPosLightEnough = serverWorldAccess.getMaxLocalRawBrightness(blockPos, 0) > LIGHT_THRESHOLD;
-        boolean isRelatedBlock = blockState.is(FriendsAndFoesTags.GLARES_SPAWNABLE_ON);
+        boolean isRelatedBlock = blockState.is(ReduxTags.BlockTags.GLARES_SPAWNABLE_ON);
 
         boolean glowingForestFloor = isAncientForest
                 && blockState.is(com.haugen.redux.content.biome.ThemedBlocks.LUMINOUS_MOSS)
@@ -221,9 +220,6 @@ public final class GlareEntity extends TamableAnimal implements FlyingAnimal, An
 
     @Override
     public void tick() {
-        if (!FriendsAndFoes.getConfig().enableGlare) {
-            this.discard();
-        }
 
         super.tick();
         this.updateTargetEyesPositionOffset();
@@ -396,7 +392,7 @@ public final class GlareEntity extends TamableAnimal implements FlyingAnimal, An
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return FriendsAndFoesSoundEvents.ENTITY_GLARE_AMBIENT.get();
+        return ReduxSoundEvents.ENTITY_GLARE_AMBIENT.get();
     }
 
     @Override
@@ -406,7 +402,7 @@ public final class GlareEntity extends TamableAnimal implements FlyingAnimal, An
     }
 
     private SoundEvent getGrumpinessSound() {
-        return FriendsAndFoesSoundEvents.ENTITY_GLARE_GRUMPINESS.get();
+        return ReduxSoundEvents.ENTITY_GLARE_GRUMPINESS.get();
     }
 
     public void playGrumpinessSound() {
@@ -415,7 +411,7 @@ public final class GlareEntity extends TamableAnimal implements FlyingAnimal, An
     }
 
     private SoundEvent getGrumpinessShortSound() {
-        return FriendsAndFoesSoundEvents.ENTITY_GLARE_GRUMPINESS_SHORT.get();
+        return ReduxSoundEvents.ENTITY_GLARE_GRUMPINESS_SHORT.get();
     }
 
     public void playGrumpinessShortSound() {
@@ -424,7 +420,7 @@ public final class GlareEntity extends TamableAnimal implements FlyingAnimal, An
     }
 
     private SoundEvent getRustleSound() {
-        return FriendsAndFoesSoundEvents.ENTITY_GLARE_RUSTLE.get();
+        return ReduxSoundEvents.ENTITY_GLARE_RUSTLE.get();
     }
 
     public void playRustleSound() {
@@ -433,7 +429,7 @@ public final class GlareEntity extends TamableAnimal implements FlyingAnimal, An
     }
 
     private SoundEvent getShakeSound() {
-        return FriendsAndFoesSoundEvents.ENTITY_GLARE_SHAKE.get();
+        return ReduxSoundEvents.ENTITY_GLARE_SHAKE.get();
     }
 
     public void playShakeSound() {
@@ -442,7 +438,7 @@ public final class GlareEntity extends TamableAnimal implements FlyingAnimal, An
     }
 
     public SoundEvent getEatSound(ItemStack stack) {
-        return FriendsAndFoesSoundEvents.ENTITY_GLARE_EAT.get();
+        return ReduxSoundEvents.ENTITY_GLARE_EAT.get();
     }
 
     public void playEatSound(ItemStack stack) {
@@ -451,7 +447,7 @@ public final class GlareEntity extends TamableAnimal implements FlyingAnimal, An
     }
 
     protected SoundEvent getHurtSound(DamageSource source) {
-        return FriendsAndFoesSoundEvents.ENTITY_GLARE_HURT.get();
+        return ReduxSoundEvents.ENTITY_GLARE_HURT.get();
     }
 
     @Override
@@ -461,7 +457,7 @@ public final class GlareEntity extends TamableAnimal implements FlyingAnimal, An
     }
 
     protected SoundEvent getDeathSound() {
-        return FriendsAndFoesSoundEvents.ENTITY_GLARE_DEATH.get();
+        return ReduxSoundEvents.ENTITY_GLARE_DEATH.get();
     }
 
     protected float getSoundVolume() {
@@ -572,7 +568,7 @@ public final class GlareEntity extends TamableAnimal implements FlyingAnimal, An
 
     @Nullable
     public GlobalPos getGlowBerriesPos() {
-        return Objects.requireNonNull(this.getBrain().getMemoryInternal(FriendsAndFoesMemoryModuleTypes.GLARE_GLOW_BERRIES_POS.get())).orElse(null);
+        return Objects.requireNonNull(this.getBrain().getMemoryInternal(ReduxMemoryModuleTypes.GLARE_GLOW_BERRIES_POS.get())).orElse(null);
     }
 
     public boolean canEatGlowBerriesAt(BlockPos pos) {
@@ -582,7 +578,7 @@ public final class GlareEntity extends TamableAnimal implements FlyingAnimal, An
 
     @Nullable
     public GlobalPos getDarkSpotPos() {
-        return Objects.requireNonNull(this.getBrain().getMemoryInternal(FriendsAndFoesMemoryModuleTypes.GLARE_DARK_SPOT_POS.get())).orElse(null);
+        return Objects.requireNonNull(this.getBrain().getMemoryInternal(ReduxMemoryModuleTypes.GLARE_DARK_SPOT_POS.get())).orElse(null);
     }
 
     public boolean isDarkSpotDark(BlockPos pos) {
@@ -645,7 +641,7 @@ public final class GlareEntity extends TamableAnimal implements FlyingAnimal, An
         this.setOwnerUUID(owner.getUUID());
 
         if (owner instanceof ServerPlayer) {
-            FriendsAndFoesCriterias.TAME_GLARE.get().trigger((ServerPlayer) owner, this);
+            ReduxCriterias.TAME_GLARE.get().trigger((ServerPlayer) owner, this);
         }
     }
 
@@ -657,7 +653,7 @@ public final class GlareEntity extends TamableAnimal implements FlyingAnimal, An
     @Override
     @Nullable
     public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob entity) {
-        GlareEntity glareEntity = FriendsAndFoesEntityTypes.GLARE.get().create(serverWorld);
+        GlareEntity glareEntity = ReduxEntities.GLARE.get().create(serverWorld);
 
         GlareBrain.setDarkSpotLocatingCooldown(this);
         GlareBrain.setLocatingGlowBerriesCooldown(this);

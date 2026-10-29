@@ -5,8 +5,8 @@ import com.google.common.collect.ImmutableSet;
 import com.haugen.redux.entity.RascalEntity;
 import com.haugen.redux.entity.ai.brain.task.rascal.RascalFindInteractionTargetTask;
 import com.haugen.redux.entity.ai.brain.task.rascal.RascalWaitForPlayerTask;
-import com.haugen.redux.registry.FriendsAndFoesActivities;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxActivities;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Dynamic;
 import net.minecraft.util.TimeUtil;
@@ -46,7 +46,7 @@ public final class RascalBrain {
                 MemoryModuleType.NEAREST_VISIBLE_ATTACKABLE_PLAYER,
                 MemoryModuleType.NEAREST_PLAYERS,
                 MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE,
-                FriendsAndFoesMemoryModuleTypes.RASCAL_NOD_COOLDOWN.get()
+                ReduxMemoryModuleTypes.RASCAL_NOD_COOLDOWN.get()
         );
         BRAIN_PROVIDER = Brain.provider(
                 MEMORY_MODULES,
@@ -88,7 +88,7 @@ public final class RascalBrain {
                         new Swim(0.8F),
                         new LookAtTargetSink(45, 90),
                         new MoveToTargetSink(),
-                        new CountDownCooldownTicks(FriendsAndFoesMemoryModuleTypes.RASCAL_NOD_COOLDOWN.get())
+                        new CountDownCooldownTicks(ReduxMemoryModuleTypes.RASCAL_NOD_COOLDOWN.get())
                 )
         );
     }
@@ -109,7 +109,7 @@ public final class RascalBrain {
 
         brain.addActivityAndRemoveMemoryWhenStopped(
 
-                FriendsAndFoesActivities.RASCAL_WAIT.get(),
+                ReduxActivities.RASCAL_WAIT.get(),
                 10,
                 ImmutableList.of(
                         new RascalWaitForPlayerTask()
@@ -133,7 +133,7 @@ public final class RascalBrain {
     public static void updateActivities(RascalEntity rascal) {
         rascal.getBrain().setActiveActivityToFirstValid(
                 ImmutableList.of(
-                        FriendsAndFoesActivities.RASCAL_WAIT.get(),
+                        ReduxActivities.RASCAL_WAIT.get(),
                         Activity.AVOID,
                         Activity.IDLE
                 )
@@ -150,12 +150,12 @@ public final class RascalBrain {
     }
 
     public static void setNodCooldown(RascalEntity rascal) {
-        rascal.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.RASCAL_NOD_COOLDOWN.get(), NOD_COOLDOWN_PROVIDER.sample(rascal.getRandom()));
+        rascal.getBrain().setMemory(ReduxMemoryModuleTypes.RASCAL_NOD_COOLDOWN.get(), NOD_COOLDOWN_PROVIDER.sample(rascal.getRandom()));
         onCooldown(rascal);
     }
 
     public static boolean shouldRunAway(RascalEntity rascal) {
-        return Objects.requireNonNull(rascal.getBrain().getMemoryInternal(FriendsAndFoesMemoryModuleTypes.RASCAL_NOD_COOLDOWN.get())).isPresent();
+        return Objects.requireNonNull(rascal.getBrain().getMemoryInternal(ReduxMemoryModuleTypes.RASCAL_NOD_COOLDOWN.get())).isPresent();
     }
 
     public static void onCooldown(RascalEntity rascal) {

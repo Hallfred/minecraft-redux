@@ -2,7 +2,6 @@ package com.haugen.redux.content.mobs;
 
 import com.haugen.redux.entity.*;
 import com.haugen.redux.registry.ReduxTags;
-import com.haugen.redux.registry.tag.FriendsAndFoesTags;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.GoalSelector;
@@ -12,7 +11,6 @@ import net.minecraft.world.entity.animal.frog.Frog;
 import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.npc.AbstractVillager;
-import net.minecraft.world.entity.npc.WanderingTrader;
 import net.minecraft.world.entity.player.Player;
 
 /** Shared predator/prey rules keep hunting, flight, and village protection consistent. */
@@ -20,7 +18,7 @@ public final class MobInteractions {
     private MobInteractions() { }
 
     public static boolean isMaulerPrey(LivingEntity prey) {
-        return prey.getType().is(FriendsAndFoesTags.MAULER_PREY)
+        return prey.getType().is(ReduxTags.EntityTypes.MAULER_PREY)
                 && (!(prey instanceof Slime slime) || slime.getSize() == Slime.MIN_SIZE)
                 && (!(prey instanceof Zombie zombie) || zombie.isBaby());
     }
@@ -33,7 +31,7 @@ public final class MobInteractions {
         if (predator instanceof Catfish catfish)
             return !catfish.isBaby() && prey.isInWater() && prey.getType().is(ReduxTags.EntityTypes.CATFISH_HOSTILES);
         if (predator instanceof BarnacleEntity)
-            return prey.isInWater() && prey.getType().is(FriendsAndFoesTags.BARNACLE_PREY);
+            return prey.isInWater() && prey.getType().is(ReduxTags.EntityTypes.BARNACLE_PREY);
         return false;
     }
 
@@ -61,9 +59,9 @@ public final class MobInteractions {
                 @Override public boolean canUse() {
                     var type = animal.getType();
                     return (type.is(ReduxTags.EntityTypes.ALLIGATOR_HOSTILES)
-                            || type.is(FriendsAndFoesTags.MAULER_PREY)
+                            || type.is(ReduxTags.EntityTypes.MAULER_PREY)
                             || type.is(ReduxTags.EntityTypes.CATFISH_HOSTILES)
-                            || type.is(FriendsAndFoesTags.BARNACLE_PREY)) && super.canUse();
+                            || type.is(ReduxTags.EntityTypes.BARNACLE_PREY)) && super.canUse();
                 }
             });
         }

@@ -1,7 +1,7 @@
 package com.haugen.redux.entity.ai.brain.task.penguin;
 
 import com.haugen.redux.entity.PenguinEntity;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.resources.ResourceKey;
@@ -19,8 +19,8 @@ public final class PenguinLocateEggSpotTask extends Behavior<PenguinEntity> {
 
     public PenguinLocateEggSpotTask() {
         super(Map.of(
-                FriendsAndFoesMemoryModuleTypes.PENGUIN_HAS_EGG.get(), MemoryStatus.VALUE_PRESENT,
-                FriendsAndFoesMemoryModuleTypes.PENGUIN_EGG_POS.get(), MemoryStatus.VALUE_ABSENT
+                ReduxMemoryModuleTypes.PENGUIN_HAS_EGG.get(), MemoryStatus.VALUE_PRESENT,
+                ReduxMemoryModuleTypes.PENGUIN_EGG_POS.get(), MemoryStatus.VALUE_ABSENT
         ));
     }
 
@@ -35,7 +35,7 @@ public final class PenguinLocateEggSpotTask extends Behavior<PenguinEntity> {
         }
 
         ResourceKey<Level> registryKey = penguin.level().dimension();
-        penguin.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.PENGUIN_EGG_POS.get(), GlobalPos.of(registryKey, eggSpotPos));
+        penguin.getBrain().setMemory(ReduxMemoryModuleTypes.PENGUIN_EGG_POS.get(), GlobalPos.of(registryKey, eggSpotPos));
     }
 
     private ArrayList<BlockPos> findEggSpots(PenguinEntity penguin) {

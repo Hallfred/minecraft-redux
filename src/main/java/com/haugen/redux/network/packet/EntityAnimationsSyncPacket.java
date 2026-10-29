@@ -1,6 +1,6 @@
 package com.haugen.redux.network.packet;
 
-import com.haugen.redux.content.mobs.FriendsAndFoes;
+import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.entity.animation.AnimationDefinition;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationLoader;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationParser;
@@ -23,7 +23,7 @@ import java.util.stream.Collectors;
 
 public record EntityAnimationsSyncPacket(
         Map<ResourceLocation, AnimationDefinition> entityAnimations) implements Packet<EntityAnimationsSyncPacket> {
-    public static final ResourceLocation ID = FriendsAndFoes.makeID("entity_animations_sync_packet");
+    public static final ResourceLocation ID = MinecraftRedux.id("entity_animations_sync_packet");
     public static final ClientboundPacketType<EntityAnimationsSyncPacket> TYPE = new EntityAnimationsSyncPacket.Handler();
 
     public static void sendToClient(DatapackSyncEvent event) {
@@ -57,7 +57,7 @@ public record EntityAnimationsSyncPacket(
             CompoundTag data = buf.readNbt();
 
             if (data == null) {
-                FriendsAndFoes.getLogger().error("Entity Animation packet is empty");
+                MinecraftRedux.LOGGER.error("Entity Animation packet is empty");
                 return new EntityAnimationsSyncPacket(parsedEntityAnimations);
             }
 
@@ -71,19 +71,19 @@ public record EntityAnimationsSyncPacket(
                 Tag animationDefinitionTag = entityAnimation.get("animation_definition");
 
                 if (resourceLocationTag == null || animationDefinitionTag == null) {
-                    FriendsAndFoes.getLogger().error("Entity Animation packet is invalid");
+                    MinecraftRedux.LOGGER.error("Entity Animation packet is invalid");
                     continue;
                 }
 
                 // Parse using NbtOps and actual NBT tags
                 DataResult<ResourceLocation> parsedResourceLocation = ResourceLocation.CODEC.parse(NbtOps.INSTANCE, resourceLocationTag);
                 parsedResourceLocation.error().ifPresent(error ->
-                        FriendsAndFoes.getLogger().error("Failed to parse Resource Location packet entry: {}", error.message())
+                        MinecraftRedux.LOGGER.error("Failed to parse Resource Location packet entry: {}", error.message())
                 );
 
                 DataResult<AnimationDefinition> parsedAnimationDefinition = AnimationParser.CODEC.parse(NbtOps.INSTANCE, animationDefinitionTag);
                 parsedAnimationDefinition.error().ifPresent(error ->
-                        FriendsAndFoes.getLogger().error("Failed to parse Animation Definition packet entry: {}", error.message())
+                        MinecraftRedux.LOGGER.error("Failed to parse Animation Definition packet entry: {}", error.message())
                 );
 
                 parsedResourceLocation.result().ifPresent(validResourceLocation ->
@@ -107,7 +107,7 @@ public record EntityAnimationsSyncPacket(
 
                 DataResult<Tag> encodedDefinition = AnimationParser.CODEC.encodeStart(NbtOps.INSTANCE, entry.getValue());
                 encodedDefinition.error().ifPresent(error ->
-                        FriendsAndFoes.getLogger().error("Failed to encode Animation Definition for {}: {}", entry.getKey(), error.message())
+                        MinecraftRedux.LOGGER.error("Failed to encode Animation Definition for {}: {}", entry.getKey(), error.message())
                 );
 
                 encodedDefinition.result().ifPresent(tag ->

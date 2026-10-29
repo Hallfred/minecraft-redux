@@ -1,6 +1,5 @@
 package com.haugen.redux.entity;
 
-import com.haugen.redux.content.mobs.FriendsAndFoes;
 import com.haugen.redux.registry.ReduxSoundEvents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -30,9 +29,6 @@ public final class IceologerEntity extends SpellcasterIllager {
     public IceologerEntity(EntityType<? extends IceologerEntity> entityType, Level world) {
         super(entityType, world);
 
-        if (!FriendsAndFoes.getConfig().enableIceologer && !this.level().isClientSide()) {
-            this.discard();
-        }
 
         this.xpReward = 10;
     }
@@ -46,9 +42,7 @@ public final class IceologerEntity extends SpellcasterIllager {
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(1, new SpellcasterCastingSpellGoal());
         this.goalSelector.addGoal(2, new AvoidEntityGoal(this, Player.class, 8.0F, 0.6D, 1.0D));
-        if (FriendsAndFoes.getConfig().fleeAwayFromIronGolems) {
-            this.goalSelector.addGoal(2, new AvoidEntityGoal(this, IronGolem.class, 8.0F, 0.6D, 1.0D));
-        }
+        this.goalSelector.addGoal(2, new AvoidEntityGoal(this, IronGolem.class, 8.0F, 0.6D, 1.0D));
         this.goalSelector.addGoal(3, new SummonIceChunkGoal());
         this.goalSelector.addGoal(4, new SlowTargetGoal());
         this.goalSelector.addGoal(5, new RandomStrollGoal(this, 0.6D));
@@ -70,9 +64,6 @@ public final class IceologerEntity extends SpellcasterIllager {
 
     @Override
     public void tick() {
-        if (!FriendsAndFoes.getConfig().enableIceologer) {
-            this.discard();
-        }
 
         super.tick();
     }

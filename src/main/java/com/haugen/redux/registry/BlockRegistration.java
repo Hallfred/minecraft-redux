@@ -20,7 +20,8 @@ public final class BlockRegistration {
 
     public static <T extends Block> T withItem(String path, T block, Item.Properties itemProperties) {
         withoutItem(path, block);
-        ReduxItems.register(path, new BlockItem(block, itemProperties));
+        // Register directly so block initialization cannot recursively initialize ReduxItems.
+        Registry.register(BuiltInRegistries.ITEM, MinecraftRedux.id(path), new BlockItem(block, itemProperties));
         return block;
     }
 

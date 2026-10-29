@@ -1,6 +1,6 @@
 package com.haugen.redux.registry;
 
-import com.haugen.redux.content.mobs.FriendsAndFoes;
+import com.haugen.redux.MinecraftRedux;
 import com.mojang.serialization.Codec;
 import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
 import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistries;
@@ -14,8 +14,8 @@ import java.util.Optional;
 /**
  * @see MemoryModuleType
  */
-public final class FriendsAndFoesMemoryModuleTypes {
-    public static final ResourcefulRegistry<MemoryModuleType<?>> MEMORY_MODULE_TYPES = ResourcefulRegistries.create(BuiltInRegistries.MEMORY_MODULE_TYPE, FriendsAndFoes.MOD_ID);
+public final class ReduxMemoryModuleTypes {
+    public static final ResourcefulRegistry<MemoryModuleType<?>> MEMORY_MODULE_TYPES = ResourcefulRegistries.create(BuiltInRegistries.MEMORY_MODULE_TYPE, MinecraftRedux.MOD_ID);
 
 
     public static final RegistryEntry<MemoryModuleType<Boolean>> COPPER_GOLEM_IS_OXIDIZED = MEMORY_MODULE_TYPES.register("copper_golem_is_oxidized", () -> new MemoryModuleType<>(Optional.of(Codec.BOOL)));
@@ -45,6 +45,6 @@ public final class FriendsAndFoesMemoryModuleTypes {
     public static final RegistryEntry<MemoryModuleType<Integer>> TUFF_GOLEM_SLEEP_COOLDOWN = MEMORY_MODULE_TYPES.register("tuff_golem_sleep_cooldown", () -> new MemoryModuleType<>(Optional.of(Codec.INT)));
     public static final RegistryEntry<MemoryModuleType<Integer>> RASCAL_NOD_COOLDOWN = MEMORY_MODULE_TYPES.register("rascal_nod_cooldown", () -> new MemoryModuleType<>(Optional.of(Codec.INT)));
 
-    private FriendsAndFoesMemoryModuleTypes() {
+    private ReduxMemoryModuleTypes() {
     }
 }

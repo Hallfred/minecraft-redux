@@ -2,7 +2,7 @@ package com.haugen.redux.entity.ai.brain.task.penguin;
 
 import com.haugen.redux.compat.version.VersionedRegistryHolder;
 import com.haugen.redux.entity.PenguinEntity;
-import com.haugen.redux.registry.FriendsAndFoesStatusEffects;
+import com.haugen.redux.registry.ReduxStatusEffects;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
@@ -51,7 +51,7 @@ public class PenguinSwimWithPlayerTask extends Behavior<PenguinEntity> {
     protected void start(ServerLevel world, PenguinEntity penguin, long time) {
         BehaviorUtils.lookAtEntity(penguin, this.player);
         penguin.getLookControl().setLookAt(this.player);
-        this.player.addEffect(new MobEffectInstance(VersionedRegistryHolder.get(FriendsAndFoesStatusEffects.PENGUINS_GLIDE), 100), penguin);
+        this.player.addEffect(new MobEffectInstance(VersionedRegistryHolder.get(ReduxStatusEffects.PENGUINS_GLIDE), 100), penguin);
     }
 
     @Override
@@ -87,7 +87,7 @@ public class PenguinSwimWithPlayerTask extends Behavior<PenguinEntity> {
 
                         && this.player.level().getRandom().nextInt(6) == 0
         ) {
-            this.player.addEffect(new MobEffectInstance(VersionedRegistryHolder.get(FriendsAndFoesStatusEffects.PENGUINS_GLIDE), 100), penguin);
+            this.player.addEffect(new MobEffectInstance(VersionedRegistryHolder.get(ReduxStatusEffects.PENGUINS_GLIDE), 100), penguin);
         }
 
     }

@@ -30,7 +30,6 @@ public final class WildlifeContent {
     }
 
     public static void register() {
-        ReduxSoundEvents.SOUND_EVENTS.init();
         List<Item> eggs = List.of(
                 egg("bass", ReduxEntities.BASS, 0x667344, 0xB4C395),
                 egg("catfish", ReduxEntities.CATFISH, 0x4D5548, 0xADA78A),

@@ -1,6 +1,5 @@
 package com.haugen.redux.util;
 
-import com.haugen.redux.content.mobs.FriendsAndFoes;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -26,7 +25,7 @@ public final class AdvancementHelper {
             return;
         }
 
-        ResourceLocation advancementId = FriendsAndFoes.makeNamespacedId(stringAdvancementId);
+        ResourceLocation advancementId = net.minecraft.resources.ResourceLocation.tryParse(stringAdvancementId);
 
         var advancement = server.getAdvancements().get(advancementId);
 

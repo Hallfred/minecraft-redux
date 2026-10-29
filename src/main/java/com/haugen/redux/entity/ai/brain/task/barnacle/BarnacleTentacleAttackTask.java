@@ -4,7 +4,7 @@ import com.haugen.redux.compat.version.VersionedEntity;
 import com.haugen.redux.entity.BarnacleEntity;
 import com.haugen.redux.entity.BoatEntityAccess;
 import com.haugen.redux.entity.ai.brain.BarnacleBrain;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
@@ -37,7 +37,7 @@ public final class BarnacleTentacleAttackTask extends Behavior<BarnacleEntity> {
                 MemoryModuleType.LOOK_TARGET, MemoryStatus.REGISTERED,
                 MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE, MemoryStatus.REGISTERED,
                 MemoryModuleType.ATTACK_COOLING_DOWN, MemoryStatus.REGISTERED,
-                FriendsAndFoesMemoryModuleTypes.BARNACLE_TENTACLE_ATTACK_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT
+                ReduxMemoryModuleTypes.BARNACLE_TENTACLE_ATTACK_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT
         ), MAX_DURATION);
     }
 
@@ -96,7 +96,7 @@ public final class BarnacleTentacleAttackTask extends Behavior<BarnacleEntity> {
         return this.state != State.DONE
                 && this.target.isAlive()
                 && barnacle.getBrain().hasMemoryValue(MemoryModuleType.ATTACK_TARGET)
-                && !barnacle.getBrain().hasMemoryValue(FriendsAndFoesMemoryModuleTypes.BARNACLE_TENTACLE_ATTACK_COOLDOWN.get());
+                && !barnacle.getBrain().hasMemoryValue(ReduxMemoryModuleTypes.BARNACLE_TENTACLE_ATTACK_COOLDOWN.get());
     }
 
     @Override
@@ -131,7 +131,7 @@ public final class BarnacleTentacleAttackTask extends Behavior<BarnacleEntity> {
         barnacle.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
         barnacle.getBrain().eraseMemory(MemoryModuleType.ATTACK_COOLING_DOWN);
 
-        if (!barnacle.getBrain().hasMemoryValue(FriendsAndFoesMemoryModuleTypes.BARNACLE_TENTACLE_ATTACK_COOLDOWN.get())) {
+        if (!barnacle.getBrain().hasMemoryValue(ReduxMemoryModuleTypes.BARNACLE_TENTACLE_ATTACK_COOLDOWN.get())) {
             if (this.hasGrabbed) {
                 BarnacleBrain.setTentacleAttackCooldown(barnacle);
             } else {

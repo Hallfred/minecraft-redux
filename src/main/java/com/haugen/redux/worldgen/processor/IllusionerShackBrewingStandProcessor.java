@@ -1,7 +1,7 @@
 package com.haugen.redux.worldgen.processor;
 
 import com.haugen.redux.compat.version.VersionedNbt;
-import com.haugen.redux.registry.FriendsAndFoesStructureProcessorTypes;
+import com.haugen.redux.registry.ReduxStructureProcessorTypes;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
@@ -99,7 +99,7 @@ public final class IllusionerShackBrewingStandProcessor extends StructureProcess
     @Override
 
     protected @NotNull StructureProcessorType<?> getType() {
-        return FriendsAndFoesStructureProcessorTypes.ILLUSIONER_SHACK_BREWING_STAND_PROCESSOR.get();
+        return ReduxStructureProcessorTypes.ILLUSIONER_SHACK_BREWING_STAND_PROCESSOR.get();
     }
 
 }

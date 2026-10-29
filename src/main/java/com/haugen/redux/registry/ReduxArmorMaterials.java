@@ -1,7 +1,6 @@
 package com.haugen.redux.registry;
 
-import com.haugen.redux.content.mobs.FriendsAndFoes;
-import com.haugen.redux.registry.tag.FriendsAndFoesTags;
+import com.haugen.redux.MinecraftRedux;
 import com.teamresourceful.resourcefullib.common.registry.HolderRegistryEntry;
 import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistries;
 import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistry;
@@ -17,8 +16,8 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.function.Supplier;
 
-public final class FriendsAndFoesArmorMaterials {
-    public static final ResourcefulRegistry<ArmorMaterial> ARMOR_MATERIALS = ResourcefulRegistries.create(BuiltInRegistries.ARMOR_MATERIAL, FriendsAndFoes.MOD_ID);
+public final class ReduxArmorMaterials {
+    public static final ResourcefulRegistry<ArmorMaterial> ARMOR_MATERIALS = ResourcefulRegistries.create(BuiltInRegistries.ARMOR_MATERIAL, MinecraftRedux.MOD_ID);
 
     public final static HolderRegistryEntry<ArmorMaterial> WILDFIRE = ARMOR_MATERIALS.registerHolder("wildfire_crown", () -> createArmorMaterial(
             Util.make(new EnumMap<>(ArmorItem.Type.class), enumMap -> {
@@ -28,11 +27,11 @@ public final class FriendsAndFoesArmorMaterials {
                 enumMap.put(ArmorItem.Type.HELMET, 3);
                 enumMap.put(ArmorItem.Type.BODY, 11);
             }),
-            FriendsAndFoesSoundEvents.ITEM_EQUIP_WILDFIRE_CROWN.holder(),
-            () -> Ingredient.of(FriendsAndFoesTags.REPAIRS_WILDFIRE_CROWN))
+            ReduxSoundEvents.ITEM_EQUIP_WILDFIRE_CROWN.holder(),
+            () -> Ingredient.of(ReduxTags.ItemTags.REPAIRS_WILDFIRE_CROWN))
     );
 
-    private FriendsAndFoesArmorMaterials() {
+    private ReduxArmorMaterials() {
     }
 
     private static ArmorMaterial createArmorMaterial(
@@ -46,7 +45,7 @@ public final class FriendsAndFoesArmorMaterials {
             defenseMap.put(type, enumMap.get(type));
         }
 
-        List<ArmorMaterial.Layer> layers = List.of(new ArmorMaterial.Layer(FriendsAndFoes.makeID("wildfire_crown")));
+        List<ArmorMaterial.Layer> layers = List.of(new ArmorMaterial.Layer(MinecraftRedux.id("wildfire_crown")));
 
         return new ArmorMaterial(defenseMap, 9, equipSound, repairIngredient, layers, (float) 1.0, (float) 0.0);
     }

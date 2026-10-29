@@ -2,7 +2,7 @@ package com.haugen.redux.entity.ai.brain.task.barnacle;
 
 import com.haugen.redux.entity.BarnacleEntity;
 import com.haugen.redux.entity.ai.brain.BarnacleBrain;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.behavior.Behavior;
@@ -18,7 +18,7 @@ public final class BarnacleTravelToHidingSpotTask extends Behavior<BarnacleEntit
 
     public BarnacleTravelToHidingSpotTask() {
         super(Map.of(
-                FriendsAndFoesMemoryModuleTypes.BARNACLE_HIDING_SPOT_POS.get(), MemoryStatus.VALUE_PRESENT,
+                ReduxMemoryModuleTypes.BARNACLE_HIDING_SPOT_POS.get(), MemoryStatus.VALUE_PRESENT,
                 MemoryModuleType.WALK_TARGET, MemoryStatus.REGISTERED,
                 MemoryModuleType.LOOK_TARGET, MemoryStatus.REGISTERED,
                 MemoryModuleType.ATTACK_TARGET, MemoryStatus.VALUE_ABSENT,
@@ -78,7 +78,7 @@ public final class BarnacleTravelToHidingSpotTask extends Behavior<BarnacleEntit
                                 || !BarnacleEntity.isHidingSpot(world, hidingSpotPos.pos())
                 )
         ) {
-            barnacle.getBrain().eraseMemory(FriendsAndFoesMemoryModuleTypes.BARNACLE_HIDING_SPOT_POS.get());
+            barnacle.getBrain().eraseMemory(ReduxMemoryModuleTypes.BARNACLE_HIDING_SPOT_POS.get());
             BarnacleBrain.setHidingSpotLocatingCooldown(barnacle);
         }
     }

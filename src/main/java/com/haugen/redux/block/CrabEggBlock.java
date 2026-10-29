@@ -3,10 +3,10 @@ package com.haugen.redux.block;
 import com.haugen.redux.compat.version.VersionedEntity;
 import com.haugen.redux.compat.version.VersionedGameRulesProvider;
 import com.haugen.redux.entity.CrabEntity;
-import com.haugen.redux.registry.FriendsAndFoesBlocks;
-import com.haugen.redux.registry.FriendsAndFoesEntityTypes;
+import com.haugen.redux.registry.ReduxBlocks;
+import com.haugen.redux.registry.ReduxEntities;
 import com.haugen.redux.registry.ReduxSoundEvents;
-import com.haugen.redux.registry.tag.FriendsAndFoesTags;
+import com.haugen.redux.registry.ReduxTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -50,7 +50,7 @@ public final class CrabEggBlock extends Block {
     }
 
     public static boolean isSuitableBelow(BlockGetter world, BlockPos pos) {
-        return world.getBlockState(pos.below()).is(FriendsAndFoesTags.CRAB_BURROW_SPOT_BLOCKS);
+        return world.getBlockState(pos.below()).is(ReduxTags.BlockTags.CRAB_BURROW_SPOT_BLOCKS);
     }
 
     public void stepOn(Level world, BlockPos pos, BlockState state, Entity entity) {
@@ -70,7 +70,7 @@ public final class CrabEggBlock extends Block {
     }
 
     private void tryBreakEgg(Level level, BlockState state, BlockPos pos, Entity entity, int inverseChance) {
-        if (state.is(FriendsAndFoesBlocks.CRAB_EGG.get()) && level instanceof ServerLevel serverLevel && this.canBreaksEgg(serverLevel, entity) && level.getRandom().nextInt(inverseChance) == 0) {
+        if (state.is(ReduxBlocks.CRAB_EGG.get()) && level instanceof ServerLevel serverLevel && this.canBreaksEgg(serverLevel, entity) && level.getRandom().nextInt(inverseChance) == 0) {
             this.breakEgg(level, pos, state);
         }
     }
@@ -101,7 +101,7 @@ public final class CrabEggBlock extends Block {
 
                 for (int j = 0; j < state.getValue(EGGS); ++j) {
                     world.levelEvent(2001, pos, Block.getId(state));
-                    CrabEntity crab = FriendsAndFoesEntityTypes.CRAB.get().create(world);
+                    CrabEntity crab = ReduxEntities.CRAB.get().create(world);
                     assert crab != null;
                     crab.setAge(-24000);
                     VersionedEntity.moveTo(crab, (double) pos.getX() + 0.3 + (double) j * 0.2, pos.getY(), (double) pos.getZ() + 0.3, 0.0F, 0.0F);

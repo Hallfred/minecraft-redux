@@ -6,7 +6,7 @@ import com.haugen.redux.entity.animation.AnimationState;
 import com.haugen.redux.entity.animation.animator.context.AnimationContextTracker;
 import com.haugen.redux.entity.animation.animator.context.KeyframeAnimationContext;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationHolder;
-import com.haugen.redux.entity.pose.FriendsAndFoesEntityPose;
+import com.haugen.redux.entity.pose.ReduxEntityPose;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -89,7 +89,7 @@ public final class CopperGolemEntityModel<T extends CopperGolemEntity> extends H
     }
 
     private void updateStatueAnimations(CopperGolemEntity copperGolem) {
-        if (copperGolem.isInEntityPose(FriendsAndFoesEntityPose.IDLE)) {
+        if (copperGolem.isInEntityPose(ReduxEntityPose.IDLE)) {
             return;
         }
 

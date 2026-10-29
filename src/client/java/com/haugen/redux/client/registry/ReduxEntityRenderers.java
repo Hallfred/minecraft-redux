@@ -4,7 +4,7 @@ import com.google.common.collect.ImmutableMap;
 import com.haugen.redux.client.entity.renderer.*;
 import com.haugen.redux.client.event.RegisterEntityRenderersEvent;
 import com.haugen.redux.entity.PlayerIllusionEntity;
-import com.haugen.redux.registry.FriendsAndFoesEntityTypes;
+import com.haugen.redux.registry.ReduxEntities;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRenderers;
@@ -16,7 +16,7 @@ import java.util.Map;
  * @see EntityRenderers
  */
 @SuppressWarnings({"rawtypes", "unchecked"})
-public final class FriendsAndFoesEntityRenderers {
+public final class ReduxEntityRenderers {
 
     private static final Map<PlayerSkin.Model, EntityRendererProvider<PlayerIllusionEntity>> PLAYER_ILLUSION_RENDERER_FACTORIES = Map.of(
             PlayerSkin.Model.WIDE,
@@ -25,24 +25,24 @@ public final class FriendsAndFoesEntityRenderers {
             (EntityRendererProvider) context -> new PlayerIllusionEntityRenderer(context, true)
     );
 
-    private FriendsAndFoesEntityRenderers() {
+    private ReduxEntityRenderers() {
     }
 
     public static void registerEntityRenderers(RegisterEntityRenderersEvent event) {
-        event.register(FriendsAndFoesEntityTypes.BARNACLE.get(), BarnacleEntityRenderer::new);
-        event.register(FriendsAndFoesEntityTypes.PENGUIN.get(), PenguinEntityRenderer::new);
+        event.register(ReduxEntities.BARNACLE.get(), BarnacleEntityRenderer::new);
+        event.register(ReduxEntities.PENGUIN.get(), PenguinEntityRenderer::new);
 
-        event.register(FriendsAndFoesEntityTypes.COPPER_GOLEM.get(), CopperGolemEntityRenderer::new);
+        event.register(ReduxEntities.COPPER_GOLEM.get(), CopperGolemEntityRenderer::new);
 
-        event.register(FriendsAndFoesEntityTypes.CRAB.get(), CrabEntityRenderer::new);
-        event.register(FriendsAndFoesEntityTypes.GLARE.get(), GlareEntityRenderer::new);
-        event.register(FriendsAndFoesEntityTypes.ICEOLOGER.get(), IceologerEntityRenderer::new);
-        event.register(FriendsAndFoesEntityTypes.ICE_CHUNK.get(), IceologerIceChunkRenderer::new);
-        event.register(FriendsAndFoesEntityTypes.ILLUSIONER.get(), IllusionerEntityRenderer::new);
-        event.register(FriendsAndFoesEntityTypes.MAULER.get(), MaulerEntityRenderer::new);
-        event.register(FriendsAndFoesEntityTypes.RASCAL.get(), RascalEntityRenderer::new);
-        event.register(FriendsAndFoesEntityTypes.TUFF_GOLEM.get(), TuffGolemEntityRenderer::new);
-        event.register(FriendsAndFoesEntityTypes.WILDFIRE.get(), WildfireEntityRenderer::new);
+        event.register(ReduxEntities.CRAB.get(), CrabEntityRenderer::new);
+        event.register(ReduxEntities.GLARE.get(), GlareEntityRenderer::new);
+        event.register(ReduxEntities.ICEOLOGER.get(), IceologerEntityRenderer::new);
+        event.register(ReduxEntities.ICE_CHUNK.get(), IceologerIceChunkRenderer::new);
+        event.register(ReduxEntities.ILLUSIONER.get(), IllusionerEntityRenderer::new);
+        event.register(ReduxEntities.MAULER.get(), MaulerEntityRenderer::new);
+        event.register(ReduxEntities.RASCAL.get(), RascalEntityRenderer::new);
+        event.register(ReduxEntities.TUFF_GOLEM.get(), TuffGolemEntityRenderer::new);
+        event.register(ReduxEntities.WILDFIRE.get(), WildfireEntityRenderer::new);
     }
 
     public static Map<PlayerSkin.Model, EntityRenderer<? extends PlayerIllusionEntity>> reloadPlayerIllusionRenderers(EntityRendererProvider.Context ctx) {

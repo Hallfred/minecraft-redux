@@ -1,8 +1,8 @@
 package com.haugen.redux.entity.ai.brain.task.crab;
 
 import com.haugen.redux.entity.CrabEntity;
-import com.haugen.redux.registry.FriendsAndFoesBlocks;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxBlocks;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import com.haugen.redux.registry.ReduxSoundEvents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -20,8 +20,8 @@ public final class CrabLayEggTask extends Behavior<CrabEntity> {
     public CrabLayEggTask() {
         super(
                 Map.of(
-                        FriendsAndFoesMemoryModuleTypes.CRAB_HAS_EGG.get(), MemoryStatus.VALUE_PRESENT,
-                        FriendsAndFoesMemoryModuleTypes.CRAB_BURROW_POS.get(), MemoryStatus.VALUE_PRESENT
+                        ReduxMemoryModuleTypes.CRAB_HAS_EGG.get(), MemoryStatus.VALUE_PRESENT,
+                        ReduxMemoryModuleTypes.CRAB_BURROW_POS.get(), MemoryStatus.VALUE_PRESENT
                 ), 100
         );
     }
@@ -61,11 +61,11 @@ public final class CrabLayEggTask extends Behavior<CrabEntity> {
 
         if (burrowSpotPos != null) {
             world.playSound(null, burrowSpotPos.pos(), ReduxSoundEvents.ENTITY_CRAB_LAY_EGG.get(), SoundSource.BLOCKS, 0.3f, 0.9f + world.getRandom().nextFloat() * 0.2f);
-            world.setBlock(burrowSpotPos.pos(), FriendsAndFoesBlocks.CRAB_EGG.get().defaultBlockState().setValue(TurtleEggBlock.EGGS, crab.getRandom().nextInt(4) + 1), Block.UPDATE_ALL);
+            world.setBlock(burrowSpotPos.pos(), ReduxBlocks.CRAB_EGG.get().defaultBlockState().setValue(TurtleEggBlock.EGGS, crab.getRandom().nextInt(4) + 1), Block.UPDATE_ALL);
         }
 
         crab.setHasEgg(false);
         crab.setInLoveTime(600);
-        crab.getBrain().eraseMemory(FriendsAndFoesMemoryModuleTypes.CRAB_BURROW_POS.get());
+        crab.getBrain().eraseMemory(ReduxMemoryModuleTypes.CRAB_BURROW_POS.get());
     }
 }

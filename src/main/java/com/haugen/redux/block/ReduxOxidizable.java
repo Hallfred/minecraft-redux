@@ -3,7 +3,7 @@ package com.haugen.redux.block;
 import com.google.common.base.Suppliers;
 import com.google.common.collect.BiMap;
 import com.google.common.collect.ImmutableBiMap;
-import com.haugen.redux.registry.FriendsAndFoesBlocks;
+import com.haugen.redux.registry.ReduxBlocks;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.state.BlockState;
@@ -12,11 +12,11 @@ import java.util.Optional;
 import java.util.function.Supplier;
 
 @SuppressWarnings({"rawtypes", "unchecked"})
-public interface FriendsAndFoesOxidizable extends WeatheringCopper {
+public interface ReduxOxidizable extends WeatheringCopper {
     Supplier<BiMap<Block, Block>> NEXT_BY_BLOCK = Suppliers.memoize(() -> (BiMap) ImmutableBiMap.builder()
-            .put(FriendsAndFoesBlocks.COPPER_BUTTON.get(), FriendsAndFoesBlocks.EXPOSED_COPPER_BUTTON.get())
-            .put(FriendsAndFoesBlocks.EXPOSED_COPPER_BUTTON.get(), FriendsAndFoesBlocks.WEATHERED_COPPER_BUTTON.get())
-            .put(FriendsAndFoesBlocks.WEATHERED_COPPER_BUTTON.get(), FriendsAndFoesBlocks.OXIDIZED_COPPER_BUTTON.get())
+            .put(ReduxBlocks.COPPER_BUTTON.get(), ReduxBlocks.EXPOSED_COPPER_BUTTON.get())
+            .put(ReduxBlocks.EXPOSED_COPPER_BUTTON.get(), ReduxBlocks.WEATHERED_COPPER_BUTTON.get())
+            .put(ReduxBlocks.WEATHERED_COPPER_BUTTON.get(), ReduxBlocks.OXIDIZED_COPPER_BUTTON.get())
 
 
             .build());

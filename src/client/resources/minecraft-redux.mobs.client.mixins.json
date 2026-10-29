@@ -3,7 +3,7 @@
   "package": "com.haugen.redux.client.mixin.mobs",
   "compatibilityLevel": "JAVA_21",
   "minVersion": "0.8",
-  "plugin": "com.haugen.redux.mixin.mobs.plugin.FriendsAndFoesMixinPlugin",
+  "plugin": "com.haugen.redux.mixin.mobs.plugin.ReduxMixinPlugin",
   "injectors": {
     "defaultRequire": 1
   },

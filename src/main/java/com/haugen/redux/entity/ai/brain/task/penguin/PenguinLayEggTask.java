@@ -1,8 +1,8 @@
 package com.haugen.redux.entity.ai.brain.task.penguin;
 
 import com.haugen.redux.entity.PenguinEntity;
-import com.haugen.redux.registry.FriendsAndFoesBlocks;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxBlocks;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import com.haugen.redux.registry.ReduxSoundEvents;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
@@ -20,8 +20,8 @@ public final class PenguinLayEggTask extends Behavior<PenguinEntity> {
     public PenguinLayEggTask() {
         super(
                 Map.of(
-                        FriendsAndFoesMemoryModuleTypes.PENGUIN_HAS_EGG.get(), MemoryStatus.VALUE_PRESENT,
-                        FriendsAndFoesMemoryModuleTypes.PENGUIN_EGG_POS.get(), MemoryStatus.VALUE_PRESENT
+                        ReduxMemoryModuleTypes.PENGUIN_HAS_EGG.get(), MemoryStatus.VALUE_PRESENT,
+                        ReduxMemoryModuleTypes.PENGUIN_EGG_POS.get(), MemoryStatus.VALUE_PRESENT
                 )
         );
     }
@@ -56,11 +56,11 @@ public final class PenguinLayEggTask extends Behavior<PenguinEntity> {
         if (eggSpotPos != null) {
             world.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, eggSpotPos.pos(), Block.getId(world.getBlockState(eggSpotPos.pos().below())));
             world.playSound(null, eggSpotPos.pos(), ReduxSoundEvents.ENTITY_PENGUIN_LAY_EGG.get(), SoundSource.BLOCKS, 0.3f, 0.9f + world.getRandom().nextFloat() * 0.2f);
-            world.setBlock(eggSpotPos.pos(), FriendsAndFoesBlocks.PENGUIN_EGG.get().defaultBlockState(), Block.UPDATE_ALL);
+            world.setBlock(eggSpotPos.pos(), ReduxBlocks.PENGUIN_EGG.get().defaultBlockState(), Block.UPDATE_ALL);
         }
 
         penguin.setHasEgg(false);
         penguin.setInLoveTime(600);
-        penguin.getBrain().eraseMemory(FriendsAndFoesMemoryModuleTypes.PENGUIN_EGG_POS.get());
+        penguin.getBrain().eraseMemory(ReduxMemoryModuleTypes.PENGUIN_EGG_POS.get());
     }
 }

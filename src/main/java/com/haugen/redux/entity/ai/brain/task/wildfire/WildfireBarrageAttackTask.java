@@ -4,7 +4,7 @@ import com.google.common.collect.ImmutableMap;
 import com.haugen.redux.entity.WildfireEntity;
 import com.haugen.redux.entity.WildfireShieldDebrisEntity;
 import com.haugen.redux.entity.ai.brain.WildfireBrain;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -27,7 +27,7 @@ public final class WildfireBarrageAttackTask extends Behavior<WildfireEntity> {
     public WildfireBarrageAttackTask() {
         super(ImmutableMap.of(
                 MemoryModuleType.ATTACK_TARGET, MemoryStatus.VALUE_PRESENT,
-                FriendsAndFoesMemoryModuleTypes.WILDFIRE_BARRAGE_ATTACK_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT
+                ReduxMemoryModuleTypes.WILDFIRE_BARRAGE_ATTACK_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT
         ), BARRAGE_ATTACK_DURATION);
     }
 
@@ -96,7 +96,7 @@ public final class WildfireBarrageAttackTask extends Behavior<WildfireEntity> {
         return nearestVisibleTargetablePlayer == null
                 || !nearestVisibleTargetablePlayer.isAlive()
                 || !(wildfire.distanceTo(nearestVisibleTargetablePlayer) <= WildfireShockwaveAttackTask.SHOCKWAVE_ATTACK_RANGE)
-                || !wildfire.getBrain().checkMemory(FriendsAndFoesMemoryModuleTypes.WILDFIRE_SHOCKWAVE_ATTACK_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT);
+                || !wildfire.getBrain().checkMemory(ReduxMemoryModuleTypes.WILDFIRE_SHOCKWAVE_ATTACK_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT);
     }
 
     @Override

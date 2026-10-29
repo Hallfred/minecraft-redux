@@ -1,7 +1,7 @@
 package com.haugen.redux.util;
 
 import com.haugen.redux.compat.version.VersionedMobEffects;
-import com.haugen.redux.registry.FriendsAndFoesEntityTypes;
+import com.haugen.redux.registry.ReduxEntities;
 import com.haugen.redux.registry.ReduxSoundEvents;
 import com.haugen.redux.util.particle.ParticleSpawner;
 import net.minecraft.core.particles.ParticleTypes;
@@ -95,7 +95,7 @@ public final class TotemUtil {
     @Nullable
     private static LivingEntity createIllusion(Player player, ServerLevel serverLevel, int x, int y, int z) {
 
-        var playerIllusion = FriendsAndFoesEntityTypes.PLAYER_ILLUSION.get().create(serverLevel);
+        var playerIllusion = ReduxEntities.PLAYER_ILLUSION.get().create(serverLevel);
 
         if (playerIllusion == null) {
             return null;

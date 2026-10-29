@@ -1,7 +1,6 @@
 package com.haugen.redux.registry;
 
 import com.haugen.redux.MinecraftRedux;
-import com.haugen.redux.content.mobs.FriendsAndFoes;
 import com.haugen.redux.entity.BarnacleEntity;
 import com.teamresourceful.resourcefullib.common.registry.HolderRegistryEntry;
 import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
@@ -122,18 +121,19 @@ public class ReduxSoundEvents {
     public static final RegistryEntry<SoundEvent> ENTITY_WILDFIRE_SUMMON_BLAZE = registerSoundEvent("entity.wildfire.summon_blaze");
     public static final HolderRegistryEntry<SoundEvent> ITEM_EQUIP_WILDFIRE_CROWN = registerHolderSoundEvent("item.armor.equip_wildfire_crown");
 
+
     private ReduxSoundEvents() {
     }
 
     private static RegistryEntry<SoundEvent> registerSoundEvent(String path, float range) {
-        return SOUND_EVENTS.register(path, () -> SoundEvent.createFixedRangeEvent(FriendsAndFoes.makeID(path), range));
+        return SOUND_EVENTS.register(path, () -> SoundEvent.createFixedRangeEvent(MinecraftRedux.id(path), range));
     }
 
     private static RegistryEntry<SoundEvent> registerSoundEvent(String path) {
-        return SOUND_EVENTS.register(path, () -> SoundEvent.createVariableRangeEvent(FriendsAndFoes.makeID(path)));
+        return SOUND_EVENTS.register(path, () -> SoundEvent.createVariableRangeEvent(MinecraftRedux.id(path)));
     }
 
     private static HolderRegistryEntry<SoundEvent> registerHolderSoundEvent(String path) {
-        return SOUND_EVENTS.registerHolder(path, () -> SoundEvent.createVariableRangeEvent(FriendsAndFoes.makeID(path)));
+        return SOUND_EVENTS.registerHolder(path, () -> SoundEvent.createVariableRangeEvent(MinecraftRedux.id(path)));
     }
 }

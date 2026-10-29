@@ -3,8 +3,8 @@ package com.haugen.redux.entity.ai.brain.task.tuffgolem;
 import com.google.common.collect.ImmutableMap;
 import com.haugen.redux.entity.TuffGolemEntity;
 import com.haugen.redux.entity.ai.brain.TuffGolemBrain;
-import com.haugen.redux.entity.pose.FriendsAndFoesEntityPose;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.entity.pose.ReduxEntityPose;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import com.haugen.redux.util.MovementUtil;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.behavior.Behavior;
@@ -18,7 +18,7 @@ public final class TuffGolemSleepTask extends Behavior<TuffGolemEntity> {
 
     public TuffGolemSleepTask() {
         super(ImmutableMap.of(
-                FriendsAndFoesMemoryModuleTypes.TUFF_GOLEM_SLEEP_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT
+                ReduxMemoryModuleTypes.TUFF_GOLEM_SLEEP_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT
         ), MIN_TICKS_TO_SLEEP, MAX_TICKS_TO_SLEEP);
     }
 
@@ -29,7 +29,7 @@ public final class TuffGolemSleepTask extends Behavior<TuffGolemEntity> {
     ) {
         return tuffGolem.isAtHome()
                 && tuffGolem.getCurrentAnimationTick() == 0
-                && Objects.requireNonNull(tuffGolem.getBrain().getMemoryInternal(FriendsAndFoesMemoryModuleTypes.TUFF_GOLEM_SLEEP_COOLDOWN.get())).isEmpty();
+                && Objects.requireNonNull(tuffGolem.getBrain().getMemoryInternal(ReduxMemoryModuleTypes.TUFF_GOLEM_SLEEP_COOLDOWN.get())).isEmpty();
     }
 
     @Override
@@ -41,9 +41,9 @@ public final class TuffGolemSleepTask extends Behavior<TuffGolemEntity> {
         tuffGolem.setPos(tuffGolem.getHomePos());
         tuffGolem.setSpawnYaw(tuffGolem.getHomeYaw());
 
-        if (tuffGolem.isInEntityPose(FriendsAndFoesEntityPose.STANDING)) {
+        if (tuffGolem.isInEntityPose(ReduxEntityPose.STANDING)) {
             tuffGolem.startSleeping();
-        } else if (tuffGolem.isInEntityPose(FriendsAndFoesEntityPose.STANDING_WITH_ITEM)) {
+        } else if (tuffGolem.isInEntityPose(ReduxEntityPose.STANDING_WITH_ITEM)) {
             tuffGolem.startSleepingWithItem();
         }
     }
@@ -54,7 +54,7 @@ public final class TuffGolemSleepTask extends Behavior<TuffGolemEntity> {
             TuffGolemEntity tuffGolem,
             long time
     ) {
-        return tuffGolem.isInSleepingPose() && Objects.requireNonNull(tuffGolem.getBrain().getMemoryInternal(FriendsAndFoesMemoryModuleTypes.TUFF_GOLEM_SLEEP_COOLDOWN.get())).isEmpty();
+        return tuffGolem.isInSleepingPose() && Objects.requireNonNull(tuffGolem.getBrain().getMemoryInternal(ReduxMemoryModuleTypes.TUFF_GOLEM_SLEEP_COOLDOWN.get())).isEmpty();
     }
 
     @Override
@@ -66,7 +66,7 @@ public final class TuffGolemSleepTask extends Behavior<TuffGolemEntity> {
         TuffGolemBrain.setSleepCooldown(tuffGolem);
         MovementUtil.stopMovement(tuffGolem);
 
-        if (tuffGolem.isInEntityPose(FriendsAndFoesEntityPose.SLEEPING)) {
+        if (tuffGolem.isInEntityPose(ReduxEntityPose.SLEEPING)) {
             tuffGolem.startStanding();
 
             if (tuffGolem.isInSleepingPose()) {
@@ -74,7 +74,7 @@ public final class TuffGolemSleepTask extends Behavior<TuffGolemEntity> {
             } else {
                 tuffGolem.playMoveSound();
             }
-        } else if (tuffGolem.isInEntityPose(FriendsAndFoesEntityPose.SLEEPING_WITH_ITEM)) {
+        } else if (tuffGolem.isInEntityPose(ReduxEntityPose.SLEEPING_WITH_ITEM)) {
             tuffGolem.startStandingWithItem();
 
             if (tuffGolem.isInSleepingPose()) {

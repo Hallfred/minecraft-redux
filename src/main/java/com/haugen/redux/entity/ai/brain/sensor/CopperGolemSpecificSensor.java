@@ -2,7 +2,7 @@ package com.haugen.redux.entity.ai.brain.sensor;
 
 import com.google.common.collect.ImmutableSet;
 import com.haugen.redux.entity.CopperGolemEntity;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.TimeUtil;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -59,7 +59,7 @@ public class CopperGolemSpecificSensor extends Sensor<CopperGolemEntity> {
 
         brain.eraseMemory(MemoryModuleType.ATTACK_TARGET);
         brain.eraseMemory(MemoryModuleType.WALK_TARGET);
-        brain.eraseMemory(FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_BUTTON_POS.get());
+        brain.eraseMemory(ReduxMemoryModuleTypes.COPPER_GOLEM_BUTTON_POS.get());
         brain.setMemoryWithExpiry(MemoryModuleType.AVOID_TARGET, nearest, AVOID_MEMORY_DURATION.sample(copperGolem.getRandom()));
     }
 }

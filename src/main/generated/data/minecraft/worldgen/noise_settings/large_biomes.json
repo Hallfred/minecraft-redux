@@ -961,7 +961,7 @@
                         {
                           "type": "minecraft:block",
                           "result_state": {
-                            "Name": "minecraft:white_terracotta"
+                            "Name": "minecraft:sandstone"
                           }
                         }
                       ]

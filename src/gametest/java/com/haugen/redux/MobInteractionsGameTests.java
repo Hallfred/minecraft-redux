@@ -2,9 +2,8 @@ package com.haugen.redux;
 
 import com.haugen.redux.content.mobs.MobInteractions;
 import com.haugen.redux.mixin.mobs.MobAccessor;
-import com.haugen.redux.registry.FriendsAndFoesEntityTypes;
 import com.haugen.redux.registry.ReduxEntities;
-import com.haugen.redux.registry.tag.FriendsAndFoesTags;
+import com.haugen.redux.registry.ReduxTags;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -50,7 +49,7 @@ public class MobInteractionsGameTests implements FabricGameTest {
         var level = helper.getLevel();
         var alligator = ReduxEntities.ALLIGATOR.create(level);
         var chicken = EntityType.CHICKEN.create(level);
-        var mauler = FriendsAndFoesEntityTypes.MAULER.get().create(level);
+        var mauler = ReduxEntities.MAULER.get().create(level);
         var lizard = ReduxEntities.LIZARD.create(level);
         var cow = EntityType.COW.create(level);
         helper.assertTrue(MobInteractions.isPredatorOf(alligator, chicken), "Livestock recognize adult alligators");
@@ -91,9 +90,9 @@ public class MobInteractionsGameTests implements FabricGameTest {
         helper.assertTrue(golem.getTarget() == alligator, "The real golem goal must acquire the predator attacking its villager");
         alligator.setBaby(true);
         helper.assertTrue(!MobInteractions.threatensVillage(alligator), "Babies should not be hunted by golems");
-        helper.assertTrue(ReduxEntities.NAUTILUS.is(FriendsAndFoesTags.BARNACLE_AVOID_TARGETS),
+        helper.assertTrue(ReduxEntities.NAUTILUS.is(ReduxTags.EntityTypes.BARNACLE_AVOID_TARGETS),
                 "Barnacles must recognize Redux nautiluses rather than an absent vanilla ID");
-        helper.assertTrue(ReduxEntities.BASS.is(FriendsAndFoesTags.BARNACLE_PREY), "Barnacles recognize new fish");
+        helper.assertTrue(ReduxEntities.BASS.is(ReduxTags.EntityTypes.BARNACLE_PREY), "Barnacles recognize new fish");
         helper.succeed();
     }
 }

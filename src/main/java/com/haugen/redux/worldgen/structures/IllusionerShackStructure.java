@@ -1,7 +1,6 @@
 package com.haugen.redux.worldgen.structures;
 
-import com.haugen.redux.content.mobs.FriendsAndFoes;
-import com.haugen.redux.registry.FriendsAndFoesStructureTypes;
+import com.haugen.redux.registry.ReduxStructureTypes;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -66,9 +65,6 @@ public final class IllusionerShackStructure extends Structure {
         int offsetY = this.startHeight.sample(context.random(), new WorldGenerationContext(context.chunkGenerator(), context.heightAccessor()));
         BlockPos blockPos = new BlockPos(context.chunkPos().getMinBlockX(), offsetY, context.chunkPos().getMinBlockZ());
 
-        if (!FriendsAndFoes.getConfig().generateIllusionerShackStructure) {
-            return Optional.empty();
-        }
 
         return JigsawPlacement.addPieces(
                 context,
@@ -87,6 +83,6 @@ public final class IllusionerShackStructure extends Structure {
 
     @Override
     public StructureType<?> type() {
-        return FriendsAndFoesStructureTypes.ILLUSIONER_SHACK_STRUCTURE.get();
+        return ReduxStructureTypes.ILLUSIONER_SHACK_STRUCTURE.get();
     }
 }

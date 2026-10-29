@@ -9,9 +9,9 @@ import com.haugen.redux.entity.ai.brain.task.tuffgolem.TuffGolemGoToHomePosition
 import com.haugen.redux.entity.ai.brain.task.tuffgolem.TuffGolemLookAroundTask;
 import com.haugen.redux.entity.ai.brain.task.tuffgolem.TuffGolemSleepTask;
 import com.haugen.redux.entity.ai.brain.task.tuffgolem.TuffGolemWanderAroundTask;
-import com.haugen.redux.registry.FriendsAndFoesActivities;
-import com.haugen.redux.registry.FriendsAndFoesEntityTypes;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxActivities;
+import com.haugen.redux.registry.ReduxEntities;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Dynamic;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -44,7 +44,7 @@ public final class TuffGolemBrain {
                 MemoryModuleType.LOOK_TARGET,
                 MemoryModuleType.WALK_TARGET,
                 MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE,
-                FriendsAndFoesMemoryModuleTypes.TUFF_GOLEM_SLEEP_COOLDOWN.get()
+                ReduxMemoryModuleTypes.TUFF_GOLEM_SLEEP_COOLDOWN.get()
         );
         BRAIN_PROVIDER = Brain.provider(
                 MEMORY_MODULES,
@@ -83,7 +83,7 @@ public final class TuffGolemBrain {
                 ImmutableList.of(
                         new TuffGolemLookAroundTask(45, 90),
                         new TuffGolemWanderAroundTask(),
-                        new CountDownCooldownTicks(FriendsAndFoesMemoryModuleTypes.TUFF_GOLEM_SLEEP_COOLDOWN.get())
+                        new CountDownCooldownTicks(ReduxMemoryModuleTypes.TUFF_GOLEM_SLEEP_COOLDOWN.get())
                 ));
     }
 
@@ -91,7 +91,7 @@ public final class TuffGolemBrain {
 
         brain.addActivityWithConditions(
 
-                FriendsAndFoesActivities.TUFF_GOLEM_HOME.get(),
+                ReduxActivities.TUFF_GOLEM_HOME.get(),
                 ImmutableList.of(
                         Pair.of(0, new TuffGolemGoToHomePositionTask()),
                         Pair.of(1, new TuffGolemSleepTask())
@@ -99,7 +99,7 @@ public final class TuffGolemBrain {
                 ImmutableSet.of(
                         Pair.of(MemoryModuleType.LOOK_TARGET, MemoryStatus.VALUE_ABSENT),
                         Pair.of(MemoryModuleType.WALK_TARGET, MemoryStatus.VALUE_ABSENT),
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.TUFF_GOLEM_SLEEP_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT)
+                        Pair.of(ReduxMemoryModuleTypes.TUFF_GOLEM_SLEEP_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT)
                 )
         );
     }
@@ -115,9 +115,9 @@ public final class TuffGolemBrain {
                                         ImmutableList.of(
                                                 Pair.of(SetEntityLookTargetSometimes.create(VersionedEntityType.PLAYER, 6.0F, UniformInt.of(30, 60)), 3),
 
-                                                Pair.of(SetEntityLookTargetSometimes.create(FriendsAndFoesEntityTypes.COPPER_GOLEM.get(), 6.0F, UniformInt.of(30, 60)), 2),
+                                                Pair.of(SetEntityLookTargetSometimes.create(ReduxEntities.COPPER_GOLEM.get(), 6.0F, UniformInt.of(30, 60)), 2),
 
-                                                Pair.of(SetEntityLookTargetSometimes.create(FriendsAndFoesEntityTypes.TUFF_GOLEM.get(), 6.0F, UniformInt.of(30, 60)), 2),
+                                                Pair.of(SetEntityLookTargetSometimes.create(ReduxEntities.TUFF_GOLEM.get(), 6.0F, UniformInt.of(30, 60)), 2),
                                                 Pair.of(SetEntityLookTargetSometimes.create(VersionedEntityType.IRON_GOLEM, 6.0F, UniformInt.of(30, 60)), 1)
                                         )
                                 )
@@ -136,7 +136,7 @@ public final class TuffGolemBrain {
                         )
                 ),
                 ImmutableSet.of(
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.TUFF_GOLEM_SLEEP_COOLDOWN.get(), MemoryStatus.VALUE_PRESENT)
+                        Pair.of(ReduxMemoryModuleTypes.TUFF_GOLEM_SLEEP_COOLDOWN.get(), MemoryStatus.VALUE_PRESENT)
                 )
         );
     }
@@ -144,18 +144,18 @@ public final class TuffGolemBrain {
     public static void updateActivities(TuffGolemEntity tuffGolem) {
         tuffGolem.getBrain().setActiveActivityToFirstValid(
                 ImmutableList.of(
-                        FriendsAndFoesActivities.TUFF_GOLEM_HOME.get(),
+                        ReduxActivities.TUFF_GOLEM_HOME.get(),
                         Activity.IDLE
                 )
         );
     }
 
     public static void resetSleepCooldown(TuffGolemEntity tuffGolem) {
-        tuffGolem.getBrain().eraseMemory(FriendsAndFoesMemoryModuleTypes.TUFF_GOLEM_SLEEP_COOLDOWN.get());
+        tuffGolem.getBrain().eraseMemory(ReduxMemoryModuleTypes.TUFF_GOLEM_SLEEP_COOLDOWN.get());
     }
 
     public static void setSleepCooldown(TuffGolemEntity tuffGolem) {
-        tuffGolem.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.TUFF_GOLEM_SLEEP_COOLDOWN.get(), SLEEP_COOLDOWN_PROVIDER.sample(tuffGolem.getRandom()));
+        tuffGolem.getBrain().setMemory(ReduxMemoryModuleTypes.TUFF_GOLEM_SLEEP_COOLDOWN.get(), SLEEP_COOLDOWN_PROVIDER.sample(tuffGolem.getRandom()));
     }
 
     private static boolean isNotImmobilized(TuffGolemEntity tuffGolem) {

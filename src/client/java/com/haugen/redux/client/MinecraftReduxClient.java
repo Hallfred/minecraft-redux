@@ -7,9 +7,19 @@ import com.haugen.redux.client.entity.base.BaseCreeperRenderer;
 import com.haugen.redux.client.entity.nautilus.NautilusRendering;
 import com.haugen.redux.client.entity.renderer.HerobrineRenderer;
 import com.haugen.redux.client.entity.renderer.ReduxSquidRenderer;
+import com.haugen.redux.client.event.RegisterEntityLayersEvent;
+import com.haugen.redux.client.event.RegisterEntityRenderersEvent;
+import com.haugen.redux.client.event.RegisterParticlesEvent;
+import com.haugen.redux.client.particle.FreezingTotemParticle;
+import com.haugen.redux.client.particle.IllusionTotemParticle;
+import com.haugen.redux.client.registry.ReduxEntityModelLayers;
+import com.haugen.redux.client.registry.ReduxEntityRenderers;
+import com.haugen.redux.client.util.TotemEffects;
 import com.haugen.redux.content.plant.ReduxPlants;
 import com.haugen.redux.content.wood.WoodContent;
 import com.haugen.redux.content.wood.WoodSet;
+import com.haugen.redux.network.packet.TotemEffectPacket;
+import com.haugen.redux.registry.ReduxParticleTypes;
 import com.haugen.redux.registry.ReduxBlocks;
 import com.haugen.redux.registry.ReduxEntities;
 import net.minecraft.client.renderer.BiomeColors;
@@ -23,6 +33,17 @@ import software.bernie.geckolib.model.DefaultedEntityGeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class MinecraftReduxClient implements ClientModInitializer {
+    public static void init() {
+        TotemEffectPacket.registerClientHandler(TotemEffects::handle);
+        RegisterParticlesEvent.EVENT.addListener(event -> {
+            event.register(ReduxParticleTypes.TOTEM_OF_FREEZING.get(), FreezingTotemParticle.Factory::new);
+            event.register(ReduxParticleTypes.TOTEM_OF_ILLUSION.get(), IllusionTotemParticle.Factory::new);
+        });
+        RegisterEntityRenderersEvent.EVENT.addListener(ReduxEntityRenderers::registerEntityRenderers);
+
+        RegisterEntityLayersEvent.EVENT.addListener(ReduxEntityModelLayers::registerEntityLayers);
+    }
+
     @Override
     public void onInitializeClient() {
         FoodHud.register();

@@ -1,6 +1,6 @@
 package com.haugen.redux.compat.platform.fabric;
 
-import com.haugen.redux.content.mobs.FriendsAndFoes;
+import com.haugen.redux.MinecraftRedux;
 
 public final class PlatformCompat implements com.haugen.redux.compat.platform.PlatformCompat {
     @Override
@@ -11,7 +11,7 @@ public final class PlatformCompat implements com.haugen.redux.compat.platform.Pl
             modId = "trinkets";
 
         } catch (Throwable e) {
-            FriendsAndFoes.getLogger().error("Failed to setup compat with {}", modId);
+            MinecraftRedux.LOGGER.error("Failed to setup compat with {}", modId);
             e.printStackTrace();
         }
     }

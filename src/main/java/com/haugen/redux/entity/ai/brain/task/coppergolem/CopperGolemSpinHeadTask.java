@@ -3,8 +3,8 @@ package com.haugen.redux.entity.ai.brain.task.coppergolem;
 import com.haugen.redux.entity.CopperGolemEntity;
 import com.haugen.redux.entity.ai.brain.CopperGolemBrain;
 import com.haugen.redux.entity.animation.CopperGolemAnimations;
-import com.haugen.redux.entity.pose.FriendsAndFoesEntityPose;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.entity.pose.ReduxEntityPose;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.behavior.Behavior;
 import net.minecraft.world.entity.ai.memory.MemoryStatus;
@@ -17,8 +17,8 @@ public final class CopperGolemSpinHeadTask extends Behavior<CopperGolemEntity> {
 
     public CopperGolemSpinHeadTask() {
         super(Map.of(
-                FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_SPIN_HEAD_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT,
-                FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_IS_OXIDIZED.get(), MemoryStatus.VALUE_ABSENT
+                ReduxMemoryModuleTypes.COPPER_GOLEM_SPIN_HEAD_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT,
+                ReduxMemoryModuleTypes.COPPER_GOLEM_IS_OXIDIZED.get(), MemoryStatus.VALUE_ABSENT
         ), 40);
     }
 
@@ -45,7 +45,7 @@ public final class CopperGolemSpinHeadTask extends Behavior<CopperGolemEntity> {
     }
 
     protected void stop(ServerLevel world, CopperGolemEntity copperGolem, long time) {
-        copperGolem.setEntityPose(FriendsAndFoesEntityPose.IDLE);
+        copperGolem.setEntityPose(ReduxEntityPose.IDLE);
         CopperGolemBrain.setSpinHeadCooldown(copperGolem);
     }
 }

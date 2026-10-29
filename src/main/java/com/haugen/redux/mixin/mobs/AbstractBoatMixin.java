@@ -1,9 +1,8 @@
 package com.haugen.redux.mixin.mobs;
 
 import com.haugen.redux.compat.version.VersionedRegistryHolder;
-import com.haugen.redux.content.mobs.FriendsAndFoes;
 import com.haugen.redux.entity.BoatEntityAccess;
-import com.haugen.redux.registry.FriendsAndFoesStatusEffects;
+import com.haugen.redux.registry.ReduxStatusEffects;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -65,10 +64,10 @@ public abstract class AbstractBoatMixin implements BoatEntityAccess {
         LivingEntity controllingPassenger = ((Boat) (Object) this).getControllingPassenger();
 
 
-        if (controllingPassenger != null && controllingPassenger.hasEffect(VersionedRegistryHolder.get(FriendsAndFoesStatusEffects.PENGUINS_GLIDE))) {
-            MobEffectInstance effectInstance = controllingPassenger.getEffect(VersionedRegistryHolder.get(FriendsAndFoesStatusEffects.PENGUINS_GLIDE));
+        if (controllingPassenger != null && controllingPassenger.hasEffect(VersionedRegistryHolder.get(ReduxStatusEffects.PENGUINS_GLIDE))) {
+            MobEffectInstance effectInstance = controllingPassenger.getEffect(VersionedRegistryHolder.get(ReduxStatusEffects.PENGUINS_GLIDE));
             int amplifier = effectInstance == null ? 0 : effectInstance.getAmplifier();
-            double bonusPerLevel = FriendsAndFoes.getConfig().penguinsGlideStatusEffectModifier;
+            double bonusPerLevel = 0.5F;
             multiplier += bonusPerLevel * (amplifier + 1);
         }
 

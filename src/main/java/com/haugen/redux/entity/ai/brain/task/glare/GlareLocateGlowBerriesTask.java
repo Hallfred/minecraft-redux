@@ -1,9 +1,8 @@
 package com.haugen.redux.entity.ai.brain.task.glare;
 
-import com.haugen.redux.content.mobs.FriendsAndFoes;
 import com.haugen.redux.entity.GlareEntity;
 import com.haugen.redux.entity.ai.brain.GlareBrain;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.resources.ResourceKey;
@@ -24,15 +23,14 @@ import java.util.function.Predicate;
 public final class GlareLocateGlowBerriesTask extends Behavior<GlareEntity> {
     public GlareLocateGlowBerriesTask() {
         super(Map.of(
-                FriendsAndFoesMemoryModuleTypes.GLARE_LOCATING_GLOW_BERRIES_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT,
-                FriendsAndFoesMemoryModuleTypes.GLARE_GLOW_BERRIES_POS.get(), MemoryStatus.VALUE_ABSENT
+                ReduxMemoryModuleTypes.GLARE_LOCATING_GLOW_BERRIES_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT,
+                ReduxMemoryModuleTypes.GLARE_GLOW_BERRIES_POS.get(), MemoryStatus.VALUE_ABSENT
         ));
     }
 
     @Override
     protected boolean checkExtraStartConditions(ServerLevel world, GlareEntity glare) {
-        return FriendsAndFoes.getConfig().enableGlareGriefing
-                && !glare.isLeashed()
+        return !glare.isLeashed()
                 && !glare.isOrderedToSit()
                 && !glare.isPassenger()
                 && glare.getItemBySlot(EquipmentSlot.MAINHAND).isEmpty();
@@ -48,7 +46,7 @@ public final class GlareLocateGlowBerriesTask extends Behavior<GlareEntity> {
         }
 
         ResourceKey<Level> registryKey = glare.level().dimension();
-        glare.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.GLARE_GLOW_BERRIES_POS.get(), GlobalPos.of(registryKey, glowBerriesPos));
+        glare.getBrain().setMemory(ReduxMemoryModuleTypes.GLARE_GLOW_BERRIES_POS.get(), GlobalPos.of(registryKey, glowBerriesPos));
     }
 
     private BlockPos findNearestGlowBerries(GlareEntity glare) {

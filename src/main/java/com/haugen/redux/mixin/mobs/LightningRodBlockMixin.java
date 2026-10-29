@@ -1,12 +1,11 @@
 package com.haugen.redux.mixin.mobs;
 
-import com.haugen.redux.content.mobs.FriendsAndFoes;
 import com.haugen.redux.entity.CopperGolemEntity;
 import com.haugen.redux.entity.ai.brain.CopperGolemBrain;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationHolder;
-import com.haugen.redux.entity.pose.FriendsAndFoesEntityPose;
-import com.haugen.redux.registry.FriendsAndFoesEntityTypes;
-import com.haugen.redux.registry.FriendsAndFoesSoundEvents;
+import com.haugen.redux.entity.pose.ReduxEntityPose;
+import com.haugen.redux.registry.ReduxEntities;
+import com.haugen.redux.registry.ReduxSoundEvents;
 import com.haugen.redux.util.CopperGolemBuildPatternPredicates;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
@@ -54,9 +53,6 @@ public abstract class LightningRodBlockMixin {
             Level world,
             BlockPos pos
     ) {
-        if (!FriendsAndFoes.getConfig().enableCopperGolem) {
-            return;
-        }
 
         BlockPattern.BlockPatternMatch patternSearchResult = this.friendsandfoes_getCopperGolemPattern().find(world, pos);
 
@@ -87,7 +83,7 @@ public abstract class LightningRodBlockMixin {
         BlockPos cachedBlockPosition = patternSearchResult.getBlock(0, 2, 0).getPos();
         float copperGolemYaw = headBlockState.getValue(CarvedPumpkinBlock.FACING).toYRot();
 
-        CopperGolemEntity copperGolem = FriendsAndFoesEntityTypes.COPPER_GOLEM.get().create(world);
+        CopperGolemEntity copperGolem = ReduxEntities.COPPER_GOLEM.get().create(world);
 
         assert copperGolem != null;
         copperGolem.setPos(
@@ -99,13 +95,13 @@ public abstract class LightningRodBlockMixin {
         copperGolem.setOxidationLevel(bodyOxidationLevel);
 
         if (bodyOxidationLevel == WeatheringCopper.WeatherState.OXIDIZED) {
-            ArrayList<FriendsAndFoesEntityPose> possiblePoses = new ArrayList<>() {{
-                add(FriendsAndFoesEntityPose.SPIN_HEAD);
-                add(FriendsAndFoesEntityPose.PRESS_BUTTON_UP);
-                add(FriendsAndFoesEntityPose.PRESS_BUTTON_DOWN);
+            ArrayList<ReduxEntityPose> possiblePoses = new ArrayList<>() {{
+                add(ReduxEntityPose.SPIN_HEAD);
+                add(ReduxEntityPose.PRESS_BUTTON_UP);
+                add(ReduxEntityPose.PRESS_BUTTON_DOWN);
             }};
             int randomPoseIndex = copperGolem.getRandom().nextInt(possiblePoses.size());
-            FriendsAndFoesEntityPose randomPose = possiblePoses.get(randomPoseIndex);
+            ReduxEntityPose randomPose = possiblePoses.get(randomPoseIndex);
             copperGolem.setEntityPose(randomPose);
             AnimationHolder animation = copperGolem.getAnimationByPose();
 
@@ -122,7 +118,7 @@ public abstract class LightningRodBlockMixin {
         CopperGolemBrain.setPressButtonCooldown(copperGolem);
 
         world.addFreshEntity(copperGolem);
-        copperGolem.playSound(FriendsAndFoesSoundEvents.ENTITY_COPPER_GOLEM_SPAWN.get(), 1.0F, copperGolem.getVoicePitch());
+        copperGolem.playSound(ReduxSoundEvents.ENTITY_COPPER_GOLEM_SPAWN.get(), 1.0F, copperGolem.getVoicePitch());
 
         for (ServerPlayer serverPlayerEntity : world.getEntitiesOfClass(
                 ServerPlayer.class,

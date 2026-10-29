@@ -1,6 +1,6 @@
 package com.haugen.redux.worldgen.processor;
 
-import com.haugen.redux.registry.FriendsAndFoesStructureProcessorTypes;
+import com.haugen.redux.registry.ReduxStructureProcessorTypes;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -96,7 +96,7 @@ public final class CitadelBottomProcessor extends StructureProcessor {
     @Override
 
     protected StructureProcessorType<?> getType() {
-        return FriendsAndFoesStructureProcessorTypes.CITADEL_BOTTOM_PROCESSOR.get();
+        return ReduxStructureProcessorTypes.CITADEL_BOTTOM_PROCESSOR.get();
     }
 
 }

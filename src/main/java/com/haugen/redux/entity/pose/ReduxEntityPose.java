@@ -7,7 +7,7 @@ import net.minecraft.util.ByIdMap;
 
 import java.util.function.IntFunction;
 
-public enum FriendsAndFoesEntityPose {
+public enum ReduxEntityPose {
     IDLE(0),
     SPIN_HEAD(1),
     PRESS_BUTTON_UP(2),
@@ -25,14 +25,14 @@ public enum FriendsAndFoesEntityPose {
     TENTACLE_ATTACK(14),
     ATTACK(15);
 
-    public static final IntFunction<FriendsAndFoesEntityPose> BY_ID = ByIdMap.continuous(FriendsAndFoesEntityPose::id, values(), ByIdMap.OutOfBoundsStrategy.ZERO);
+    public static final IntFunction<ReduxEntityPose> BY_ID = ByIdMap.continuous(ReduxEntityPose::id, values(), ByIdMap.OutOfBoundsStrategy.ZERO);
 
-    public static final StreamCodec<ByteBuf, FriendsAndFoesEntityPose> STREAM_CODEC = ByteBufCodecs.idMapper(BY_ID, FriendsAndFoesEntityPose::id);
+    public static final StreamCodec<ByteBuf, ReduxEntityPose> STREAM_CODEC = ByteBufCodecs.idMapper(BY_ID, ReduxEntityPose::id);
 
 
     private final int id;
 
-    FriendsAndFoesEntityPose(int id) {
+    ReduxEntityPose(int id) {
         this.id = id;
     }
 

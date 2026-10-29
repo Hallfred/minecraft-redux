@@ -9,10 +9,10 @@ import com.haugen.redux.entity.ai.brain.task.barnacle.BarnacleHideTask;
 import com.haugen.redux.entity.ai.brain.task.barnacle.BarnacleLocateHidingSpotTask;
 import com.haugen.redux.entity.ai.brain.task.barnacle.BarnacleTentacleAttackTask;
 import com.haugen.redux.entity.ai.brain.task.barnacle.BarnacleTravelToHidingSpotTask;
-import com.haugen.redux.registry.FriendsAndFoesActivities;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
-import com.haugen.redux.registry.FriendsAndFoesSensorTypes;
-import com.haugen.redux.registry.tag.FriendsAndFoesTags;
+import com.haugen.redux.registry.ReduxActivities;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxSensorTypes;
+import com.haugen.redux.registry.ReduxTags;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Dynamic;
 import net.minecraft.server.level.ServerLevel;
@@ -45,8 +45,8 @@ public final class BarnacleBrain {
                 SensorType.NEAREST_LIVING_ENTITIES,
                 SensorType.NEAREST_PLAYERS,
                 SensorType.HURT_BY,
-                FriendsAndFoesSensorTypes.BARNACLE_ATTACKABLES_SENSOR.get(),
-                FriendsAndFoesSensorTypes.BARNACLE_SPECIFIC_SENSOR.get()
+                ReduxSensorTypes.BARNACLE_ATTACKABLES_SENSOR.get(),
+                ReduxSensorTypes.BARNACLE_SPECIFIC_SENSOR.get()
         );
         MEMORY_MODULES = List.of(
                 MemoryModuleType.NEAREST_LIVING_ENTITIES,
@@ -66,9 +66,9 @@ public final class BarnacleBrain {
                 MemoryModuleType.ATTACK_TARGET,
                 MemoryModuleType.ATTACK_COOLING_DOWN,
                 MemoryModuleType.HAS_HUNTING_COOLDOWN,
-                FriendsAndFoesMemoryModuleTypes.BARNACLE_TENTACLE_ATTACK_COOLDOWN.get(),
-                FriendsAndFoesMemoryModuleTypes.BARNACLE_HIDING_SPOT_POS.get(),
-                FriendsAndFoesMemoryModuleTypes.BARNACLE_HIDING_SPOT_LOCATING_COOLDOWN.get()
+                ReduxMemoryModuleTypes.BARNACLE_TENTACLE_ATTACK_COOLDOWN.get(),
+                ReduxMemoryModuleTypes.BARNACLE_HIDING_SPOT_POS.get(),
+                ReduxMemoryModuleTypes.BARNACLE_HIDING_SPOT_LOCATING_COOLDOWN.get()
         );
         BRAIN_PROVIDER = Brain.provider(
                 MEMORY_MODULES,
@@ -115,8 +115,8 @@ public final class BarnacleBrain {
                 ImmutableList.of(
                         new LookAtTargetSink(45, 90),
                         new MoveToTargetSink(),
-                        new CountDownCooldownTicks(FriendsAndFoesMemoryModuleTypes.BARNACLE_TENTACLE_ATTACK_COOLDOWN.get()),
-                        new CountDownCooldownTicks(FriendsAndFoesMemoryModuleTypes.BARNACLE_HIDING_SPOT_LOCATING_COOLDOWN.get())
+                        new CountDownCooldownTicks(ReduxMemoryModuleTypes.BARNACLE_TENTACLE_ATTACK_COOLDOWN.get()),
+                        new CountDownCooldownTicks(ReduxMemoryModuleTypes.BARNACLE_HIDING_SPOT_LOCATING_COOLDOWN.get())
                 )
         );
     }
@@ -138,14 +138,14 @@ public final class BarnacleBrain {
 
         brain.addActivityWithConditions(
 
-                FriendsAndFoesActivities.BARNACLE_HIDE.get(),
+                ReduxActivities.BARNACLE_HIDE.get(),
                 ImmutableList.of(
                         Pair.of(0, makeStartAttackingTask()),
                         Pair.of(1, new BarnacleTravelToHidingSpotTask()),
                         Pair.of(2, new BarnacleHideTask())
                 ),
                 ImmutableSet.of(
-                        Pair.of(FriendsAndFoesMemoryModuleTypes.BARNACLE_HIDING_SPOT_POS.get(), MemoryStatus.VALUE_PRESENT)
+                        Pair.of(ReduxMemoryModuleTypes.BARNACLE_HIDING_SPOT_POS.get(), MemoryStatus.VALUE_PRESENT)
                 )
         );
     }
@@ -188,7 +188,7 @@ public final class BarnacleBrain {
         barnacle.getBrain().setActiveActivityToFirstValid(ImmutableList.of(
                 Activity.FIGHT,
                 Activity.AVOID,
-                FriendsAndFoesActivities.BARNACLE_HIDE.get(),
+                ReduxActivities.BARNACLE_HIDE.get(),
                 Activity.IDLE
         ));
     }
@@ -245,7 +245,7 @@ public final class BarnacleBrain {
     }
 
     public static boolean isPrey(LivingEntity entity) {
-        return VersionedEntity.isEntityType(entity, FriendsAndFoesTags.BARNACLE_PREY);
+        return VersionedEntity.isEntityType(entity, ReduxTags.EntityTypes.BARNACLE_PREY);
     }
 
     public static void onHurt(BarnacleEntity barnacle) {
@@ -264,11 +264,11 @@ public final class BarnacleBrain {
     }
 
     public static void setTentacleAttackCooldown(BarnacleEntity barnacle) {
-        barnacle.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.BARNACLE_TENTACLE_ATTACK_COOLDOWN.get(), TENTACLE_ATTACK_COOLDOWN.sample(barnacle.getRandom()));
+        barnacle.getBrain().setMemory(ReduxMemoryModuleTypes.BARNACLE_TENTACLE_ATTACK_COOLDOWN.get(), TENTACLE_ATTACK_COOLDOWN.sample(barnacle.getRandom()));
     }
 
     public static void setTentacleAttackRetryCooldown(BarnacleEntity barnacle) {
-        barnacle.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.BARNACLE_TENTACLE_ATTACK_COOLDOWN.get(), TENTACLE_ATTACK_RETRY_COOLDOWN.sample(barnacle.getRandom()));
+        barnacle.getBrain().setMemory(ReduxMemoryModuleTypes.BARNACLE_TENTACLE_ATTACK_COOLDOWN.get(), TENTACLE_ATTACK_RETRY_COOLDOWN.sample(barnacle.getRandom()));
     }
 
     public static void setHuntingCooldown(BarnacleEntity barnacle) {
@@ -276,6 +276,6 @@ public final class BarnacleBrain {
     }
 
     public static void setHidingSpotLocatingCooldown(BarnacleEntity barnacle) {
-        barnacle.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.BARNACLE_HIDING_SPOT_LOCATING_COOLDOWN.get(), HIDING_SPOT_LOCATING_COOLDOWN.sample(barnacle.getRandom()));
+        barnacle.getBrain().setMemory(ReduxMemoryModuleTypes.BARNACLE_HIDING_SPOT_LOCATING_COOLDOWN.get(), HIDING_SPOT_LOCATING_COOLDOWN.sample(barnacle.getRandom()));
     }
 }

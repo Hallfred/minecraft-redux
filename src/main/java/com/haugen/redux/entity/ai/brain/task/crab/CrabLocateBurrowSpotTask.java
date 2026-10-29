@@ -1,7 +1,7 @@
 package com.haugen.redux.entity.ai.brain.task.crab;
 
 import com.haugen.redux.entity.CrabEntity;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.resources.ResourceKey;
@@ -17,8 +17,8 @@ import java.util.Map;
 public final class CrabLocateBurrowSpotTask extends Behavior<CrabEntity> {
     public CrabLocateBurrowSpotTask() {
         super(Map.of(
-                FriendsAndFoesMemoryModuleTypes.CRAB_HAS_EGG.get(), MemoryStatus.VALUE_PRESENT,
-                FriendsAndFoesMemoryModuleTypes.CRAB_BURROW_POS.get(), MemoryStatus.VALUE_ABSENT
+                ReduxMemoryModuleTypes.CRAB_HAS_EGG.get(), MemoryStatus.VALUE_PRESENT,
+                ReduxMemoryModuleTypes.CRAB_BURROW_POS.get(), MemoryStatus.VALUE_ABSENT
         ));
     }
 
@@ -41,7 +41,7 @@ public final class CrabLocateBurrowSpotTask extends Behavior<CrabEntity> {
         }
 
         ResourceKey<Level> registryKey = crab.level().dimension();
-        crab.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.CRAB_BURROW_POS.get(), GlobalPos.of(registryKey, burrowSpotPos));
+        crab.getBrain().setMemory(ReduxMemoryModuleTypes.CRAB_BURROW_POS.get(), GlobalPos.of(registryKey, burrowSpotPos));
     }
 
     private ArrayList<BlockPos> findBurrowSpots(CrabEntity crab) {

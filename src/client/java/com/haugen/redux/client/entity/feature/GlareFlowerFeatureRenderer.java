@@ -1,7 +1,7 @@
 package com.haugen.redux.client.entity.feature;
 
 import com.haugen.redux.client.entity.model.GlareEntityModel;
-import com.haugen.redux.content.mobs.FriendsAndFoes;
+import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.entity.GlareEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.resources.ResourceLocation;
 
 public final class GlareFlowerFeatureRenderer extends RenderLayer<GlareEntity, GlareEntityModel<GlareEntity>> {
-    private static final ResourceLocation FLOWERING_TEXTURE = FriendsAndFoes.makeID("textures/entity/glare/flowering_glare.png");
+    private static final ResourceLocation FLOWERING_TEXTURE = MinecraftRedux.id("textures/entity/glare/flowering_glare.png");
 
     public GlareFlowerFeatureRenderer(RenderLayerParent<GlareEntity, GlareEntityModel<GlareEntity>> featureRendererContext) {
         super(featureRendererContext);

@@ -2,7 +2,7 @@ package com.haugen.redux.entity.ai.brain.task.glare;
 
 import com.haugen.redux.entity.GlareEntity;
 import com.haugen.redux.entity.ai.brain.GlareBrain;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
@@ -20,7 +20,7 @@ public final class GlareTravelToDarkSpotTask extends Behavior<GlareEntity> {
 
     public GlareTravelToDarkSpotTask() {
         super(Map.of(
-                FriendsAndFoesMemoryModuleTypes.GLARE_DARK_SPOT_POS.get(), MemoryStatus.VALUE_PRESENT
+                ReduxMemoryModuleTypes.GLARE_DARK_SPOT_POS.get(), MemoryStatus.VALUE_PRESENT
         ), MAX_TRAVELLING_TICKS);
     }
 
@@ -79,7 +79,7 @@ public final class GlareTravelToDarkSpotTask extends Behavior<GlareEntity> {
                                         || !glare.isDarkSpotDark(darkSpotPos.pos())
                         )
         ) {
-            glare.getBrain().eraseMemory(FriendsAndFoesMemoryModuleTypes.GLARE_DARK_SPOT_POS.get());
+            glare.getBrain().eraseMemory(ReduxMemoryModuleTypes.GLARE_DARK_SPOT_POS.get());
             GlareBrain.setDarkSpotLocatingCooldown(glare, TimeUtil.rangeOfSeconds(10, 20));
         }
     }

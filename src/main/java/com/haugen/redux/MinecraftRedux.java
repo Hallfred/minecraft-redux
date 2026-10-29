@@ -28,6 +28,10 @@ public class MinecraftRedux implements ModInitializer {
         return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
     }
 
+    public static String stringId(String path) {
+        return id(path).toString();
+    }
+
     @Override
     public void onInitialize() {
         MobsContent.register();

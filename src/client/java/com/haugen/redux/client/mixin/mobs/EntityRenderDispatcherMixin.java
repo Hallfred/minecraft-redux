@@ -1,7 +1,7 @@
 package com.haugen.redux.client.mixin.mobs;
 
 import com.google.common.collect.ImmutableMap;
-import com.haugen.redux.client.registry.FriendsAndFoesEntityRenderers;
+import com.haugen.redux.client.registry.ReduxEntityRenderers;
 import com.haugen.redux.client.util.PlayerSkinProvider;
 import com.haugen.redux.entity.PlayerIllusionEntity;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
@@ -51,7 +51,7 @@ public abstract class EntityRenderDispatcherMixin {
     public EntityRendererProvider.Context friendsandfoes$reload(
             EntityRendererProvider.Context context
     ) {
-        this.friendsandfoes$illusionModelRenderers = FriendsAndFoesEntityRenderers.reloadPlayerIllusionRenderers(context);
+        this.friendsandfoes$illusionModelRenderers = ReduxEntityRenderers.reloadPlayerIllusionRenderers(context);
         return context;
     }
 }

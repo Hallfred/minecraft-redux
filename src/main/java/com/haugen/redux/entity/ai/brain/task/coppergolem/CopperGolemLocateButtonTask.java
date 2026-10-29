@@ -2,8 +2,8 @@ package com.haugen.redux.entity.ai.brain.task.coppergolem;
 
 import com.haugen.redux.entity.CopperGolemEntity;
 import com.haugen.redux.entity.ai.brain.CopperGolemBrain;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
-import com.haugen.redux.registry.tag.FriendsAndFoesTags;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.resources.ResourceKey;
@@ -21,9 +21,9 @@ import java.util.function.Predicate;
 public final class CopperGolemLocateButtonTask extends Behavior<CopperGolemEntity> {
     public CopperGolemLocateButtonTask() {
         super(Map.of(
-                FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_PRESS_BUTTON_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT,
-                FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_BUTTON_POS.get(), MemoryStatus.VALUE_ABSENT,
-                FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_IS_OXIDIZED.get(), MemoryStatus.VALUE_ABSENT
+                ReduxMemoryModuleTypes.COPPER_GOLEM_PRESS_BUTTON_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT,
+                ReduxMemoryModuleTypes.COPPER_GOLEM_BUTTON_POS.get(), MemoryStatus.VALUE_ABSENT,
+                ReduxMemoryModuleTypes.COPPER_GOLEM_IS_OXIDIZED.get(), MemoryStatus.VALUE_ABSENT
         ));
     }
 
@@ -37,14 +37,14 @@ public final class CopperGolemLocateButtonTask extends Behavior<CopperGolemEntit
         }
 
         ResourceKey<Level> registryKey = copperGolem.level().dimension();
-        copperGolem.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_BUTTON_POS.get(), GlobalPos.of(registryKey, buttonBlockPos));
+        copperGolem.getBrain().setMemory(ReduxMemoryModuleTypes.COPPER_GOLEM_BUTTON_POS.get(), GlobalPos.of(registryKey, buttonBlockPos));
     }
 
     private BlockPos findNearestRandomButton(CopperGolemEntity copperGolem) {
         int horizontalRange = 16;
         int verticalRange = 8;
 
-        List<BlockPos> buttons = this.findAllButtonsInRange(copperGolem.blockPosition(), horizontalRange, verticalRange, (blockPos) -> copperGolem.level().getBlockState(blockPos).is(FriendsAndFoesTags.COPPER_BUTTONS));
+        List<BlockPos> buttons = this.findAllButtonsInRange(copperGolem.blockPosition(), horizontalRange, verticalRange, (blockPos) -> copperGolem.level().getBlockState(blockPos).is(ReduxTags.BlockTags.COPPER_BUTTONS));
 
         if (buttons.isEmpty()) {
             return null;

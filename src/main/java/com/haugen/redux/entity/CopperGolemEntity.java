@@ -1,18 +1,17 @@
 package com.haugen.redux.entity;
 
 import com.haugen.redux.compat.version.*;
-import com.haugen.redux.content.mobs.FriendsAndFoes;
 import com.haugen.redux.entity.ai.brain.CopperGolemBrain;
 import com.haugen.redux.entity.animation.AnimatedEntity;
 import com.haugen.redux.entity.animation.CopperGolemAnimations;
 import com.haugen.redux.entity.animation.animator.context.AnimationContextTracker;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationHolder;
-import com.haugen.redux.entity.pose.FriendsAndFoesEntityPose;
+import com.haugen.redux.entity.pose.ReduxEntityPose;
 import com.haugen.redux.mixin.mobs.LimbAnimatorAccessor;
-import com.haugen.redux.registry.FriendsAndFoesEntityDataSerializers;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
-import com.haugen.redux.registry.FriendsAndFoesSoundEvents;
-import com.haugen.redux.registry.tag.FriendsAndFoesTags;
+import com.haugen.redux.registry.ReduxEntityDataSerializers;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxSoundEvents;
+import com.haugen.redux.registry.ReduxTags;
 import com.haugen.redux.util.MovementUtil;
 import com.haugen.redux.util.particle.ParticleSpawner;
 import com.mojang.serialization.Codec;
@@ -70,7 +69,7 @@ public final class CopperGolemEntity extends AbstractGolem implements AnimatedEn
     private static final String IS_WAXED_NBT_NAME = "IsWaxed";
     private static final String ENTITY_SNAPSHOT_NBT_NAME = "EntitySnapshot";
     private static final EntityDataAccessor<Integer> POSE_TICKS = SynchedEntityData.defineId(CopperGolemEntity.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<FriendsAndFoesEntityPose> ENTITY_POSE = SynchedEntityData.defineId(CopperGolemEntity.class, FriendsAndFoesEntityDataSerializers.ENTITY_POSE);
+    private static final EntityDataAccessor<ReduxEntityPose> ENTITY_POSE = SynchedEntityData.defineId(CopperGolemEntity.class, ReduxEntityDataSerializers.ENTITY_POSE);
     private static final EntityDataAccessor<Integer> OXIDATION_LEVEL = SynchedEntityData.defineId(CopperGolemEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> STRUCT_BY_LIGHTNING_TICKS = SynchedEntityData.defineId(CopperGolemEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> WAS_STATUE = SynchedEntityData.defineId(CopperGolemEntity.class, EntityDataSerializers.BOOLEAN);
@@ -148,7 +147,7 @@ public final class CopperGolemEntity extends AbstractGolem implements AnimatedEn
             return superEntityData;
         }
 
-        this.setEntityPose(FriendsAndFoesEntityPose.IDLE);
+        this.setEntityPose(ReduxEntityPose.IDLE);
         CopperGolemBrain.setSpinHeadCooldown(this);
         CopperGolemBrain.setPressButtonCooldown(this);
 
@@ -160,7 +159,7 @@ public final class CopperGolemEntity extends AbstractGolem implements AnimatedEn
         super.defineSynchedData(builder);
 
         builder.define(POSE_TICKS, 0);
-        builder.define(ENTITY_POSE, FriendsAndFoesEntityPose.IDLE);
+        builder.define(ENTITY_POSE, ReduxEntityPose.IDLE);
         builder.define(OXIDATION_LEVEL, WeatheringCopper.WeatherState.UNAFFECTED.ordinal());
         builder.define(STRUCT_BY_LIGHTNING_TICKS, 0);
         builder.define(WAS_STATUE, false);
@@ -191,13 +190,13 @@ public final class CopperGolemEntity extends AbstractGolem implements AnimatedEn
     public void readAdditionalSaveData(CompoundTag nbt) {
         super.readAdditionalSaveData(nbt);
 
-        String savedEntityPose = VersionedNbt.getString(nbt, POSE_NBT_NAME, FriendsAndFoesEntityPose.IDLE.name());
-        FriendsAndFoesEntityPose entityPose;
+        String savedEntityPose = VersionedNbt.getString(nbt, POSE_NBT_NAME, ReduxEntityPose.IDLE.name());
+        ReduxEntityPose entityPose;
 
         try {
-            entityPose = FriendsAndFoesEntityPose.valueOf(savedEntityPose);
+            entityPose = ReduxEntityPose.valueOf(savedEntityPose);
         } catch (Exception e) {
-            entityPose = FriendsAndFoesEntityPose.IDLE;
+            entityPose = ReduxEntityPose.IDLE;
         }
 
         this.setEntityPose(entityPose);
@@ -283,12 +282,12 @@ public final class CopperGolemEntity extends AbstractGolem implements AnimatedEn
         var oxidationLevel = this.getOxidationLevel();
 
         if (oxidationLevel == WeatheringCopper.WeatherState.OXIDIZED) {
-            return FriendsAndFoesSoundEvents.ENTITY_COPPER_GOLEM_OXIDIZED_HURT.get();
+            return ReduxSoundEvents.ENTITY_COPPER_GOLEM_OXIDIZED_HURT.get();
         } else if (oxidationLevel == WeatheringCopper.WeatherState.WEATHERED) {
-            return FriendsAndFoesSoundEvents.ENTITY_COPPER_GOLEM_WEATHERED_HURT.get();
+            return ReduxSoundEvents.ENTITY_COPPER_GOLEM_WEATHERED_HURT.get();
         }
 
-        return FriendsAndFoesSoundEvents.ENTITY_COPPER_GOLEM_HURT.get();
+        return ReduxSoundEvents.ENTITY_COPPER_GOLEM_HURT.get();
     }
 
     @Override
@@ -296,12 +295,12 @@ public final class CopperGolemEntity extends AbstractGolem implements AnimatedEn
         var oxidationLevel = this.getOxidationLevel();
 
         if (oxidationLevel == WeatheringCopper.WeatherState.OXIDIZED) {
-            return FriendsAndFoesSoundEvents.ENTITY_COPPER_GOLEM_OXIDIZED_DEATH.get();
+            return ReduxSoundEvents.ENTITY_COPPER_GOLEM_OXIDIZED_DEATH.get();
         } else if (oxidationLevel == WeatheringCopper.WeatherState.WEATHERED) {
-            return FriendsAndFoesSoundEvents.ENTITY_COPPER_GOLEM_WEATHERED_DEATH.get();
+            return ReduxSoundEvents.ENTITY_COPPER_GOLEM_WEATHERED_DEATH.get();
         }
 
-        return FriendsAndFoesSoundEvents.ENTITY_COPPER_GOLEM_DEATH.get();
+        return ReduxSoundEvents.ENTITY_COPPER_GOLEM_DEATH.get();
     }
 
     @Override
@@ -323,11 +322,11 @@ public final class CopperGolemEntity extends AbstractGolem implements AnimatedEn
         SoundEvent stepSound;
 
         if (oxidationLevel == WeatheringCopper.WeatherState.OXIDIZED) {
-            stepSound = FriendsAndFoesSoundEvents.ENTITY_COPPER_GOLEM_OXIDIZED_STEP.get();
+            stepSound = ReduxSoundEvents.ENTITY_COPPER_GOLEM_OXIDIZED_STEP.get();
         } else if (oxidationLevel == WeatheringCopper.WeatherState.WEATHERED) {
-            stepSound = FriendsAndFoesSoundEvents.ENTITY_COPPER_GOLEM_WEATHERED_STEP.get();
+            stepSound = ReduxSoundEvents.ENTITY_COPPER_GOLEM_WEATHERED_STEP.get();
         } else {
-            stepSound = FriendsAndFoesSoundEvents.ENTITY_COPPER_GOLEM_STEP.get();
+            stepSound = ReduxSoundEvents.ENTITY_COPPER_GOLEM_STEP.get();
         }
 
         this.playSound(stepSound, blockSoundGroup.getVolume() * 0.15F, this.getVoicePitch());
@@ -413,7 +412,7 @@ public final class CopperGolemEntity extends AbstractGolem implements AnimatedEn
         if (this.level() instanceof ServerLevel serverLevel) {
             this.heal(COPPER_INGOT_HEAL_AMOUNT);
             itemStack.consume(1, player);
-            this.playSound(FriendsAndFoesSoundEvents.ENTITY_COPPER_GOLEM_REPAIR.get(), 1.0F, this.getVoicePitch() - 1.0F);
+            this.playSound(ReduxSoundEvents.ENTITY_COPPER_GOLEM_REPAIR.get(), 1.0F, this.getVoicePitch() - 1.0F);
         }
 
         return true;
@@ -488,21 +487,21 @@ public final class CopperGolemEntity extends AbstractGolem implements AnimatedEn
             }};
             int randomPoseIndex = this.getRandom().nextInt(possibleAnimations.size());
             AnimationHolder randomAnimation = possibleAnimations.get(randomPoseIndex);
-            var copperGolemEntityPose = FriendsAndFoesEntityPose.IDLE;
+            var copperGolemEntityPose = ReduxEntityPose.IDLE;
 
             if (randomAnimation == CopperGolemAnimations.SPIN_HEAD) {
-                copperGolemEntityPose = FriendsAndFoesEntityPose.SPIN_HEAD;
+                copperGolemEntityPose = ReduxEntityPose.SPIN_HEAD;
             } else if (randomAnimation == CopperGolemAnimations.PRESS_BUTTON_UP) {
-                copperGolemEntityPose = FriendsAndFoesEntityPose.PRESS_BUTTON_UP;
+                copperGolemEntityPose = ReduxEntityPose.PRESS_BUTTON_UP;
             } else if (randomAnimation == CopperGolemAnimations.PRESS_BUTTON_DOWN) {
-                copperGolemEntityPose = FriendsAndFoesEntityPose.PRESS_BUTTON_DOWN;
+                copperGolemEntityPose = ReduxEntityPose.PRESS_BUTTON_DOWN;
             }
 
             this.setEntityPose(copperGolemEntityPose);
             int keyFrameAnimationLengthInTicks = randomAnimation.get().lengthInTicks();
             int randomKeyframeAnimationTick = this.getRandom().nextIntBetweenInclusive(0, keyFrameAnimationLengthInTicks);
             this.setCurrentAnimationTick(randomKeyframeAnimationTick);
-            this.playSound(FriendsAndFoesSoundEvents.ENTITY_COPPER_GOLEM_OXIDATION.get(), this.getSoundVolume(), this.getVoicePitch());
+            this.playSound(ReduxSoundEvents.ENTITY_COPPER_GOLEM_OXIDATION.get(), this.getSoundVolume(), this.getVoicePitch());
         }
 
         return true;
@@ -542,9 +541,6 @@ public final class CopperGolemEntity extends AbstractGolem implements AnimatedEn
 
     @Override
     public void tick() {
-        if (!FriendsAndFoes.getConfig().enableCopperGolem) {
-            this.discard();
-        }
 
         this.updateKeyframeAnimations();
         super.tick();
@@ -632,7 +628,7 @@ public final class CopperGolemEntity extends AbstractGolem implements AnimatedEn
                         && this.wasStatue()
                         && this.getCurrentAnimationTick() == 1
         ) {
-            this.setEntityPose(FriendsAndFoesEntityPose.IDLE);
+            this.setEntityPose(ReduxEntityPose.IDLE);
             this.setWasStatue(false);
         }
 
@@ -658,13 +654,13 @@ public final class CopperGolemEntity extends AbstractGolem implements AnimatedEn
     public AnimationHolder getAnimationByPose() {
         AnimationHolder animationHolder = null;
 
-        if (this.isInEntityPose(FriendsAndFoesEntityPose.IDLE)) {
+        if (this.isInEntityPose(ReduxEntityPose.IDLE)) {
             animationHolder = CopperGolemAnimations.IDLE;
-        } else if (this.isInEntityPose(FriendsAndFoesEntityPose.SPIN_HEAD)) {
+        } else if (this.isInEntityPose(ReduxEntityPose.SPIN_HEAD)) {
             animationHolder = CopperGolemAnimations.SPIN_HEAD;
-        } else if (this.isInEntityPose(FriendsAndFoesEntityPose.PRESS_BUTTON_UP)) {
+        } else if (this.isInEntityPose(ReduxEntityPose.PRESS_BUTTON_UP)) {
             animationHolder = CopperGolemAnimations.PRESS_BUTTON_UP;
-        } else if (this.isInEntityPose(FriendsAndFoesEntityPose.PRESS_BUTTON_DOWN)) {
+        } else if (this.isInEntityPose(ReduxEntityPose.PRESS_BUTTON_DOWN)) {
             animationHolder = CopperGolemAnimations.PRESS_BUTTON_DOWN;
         }
 
@@ -696,11 +692,11 @@ public final class CopperGolemEntity extends AbstractGolem implements AnimatedEn
         this.startKeyframeAnimation(animationToStart, initialTick);
     }
 
-    public FriendsAndFoesEntityPose getEntityPose() {
+    public ReduxEntityPose getEntityPose() {
         return this.entityData.get(ENTITY_POSE);
     }
 
-    public void setEntityPose(FriendsAndFoesEntityPose pose) {
+    public void setEntityPose(ReduxEntityPose pose) {
         if (this.level().isClientSide()) {
             return;
         }
@@ -708,12 +704,12 @@ public final class CopperGolemEntity extends AbstractGolem implements AnimatedEn
         this.entityData.set(ENTITY_POSE, pose);
     }
 
-    public boolean isInEntityPose(FriendsAndFoesEntityPose pose) {
+    public boolean isInEntityPose(ReduxEntityPose pose) {
         return this.getEntityPose() == pose;
     }
 
     public void startSpinHeadAnimation() {
-        if (this.isInEntityPose(FriendsAndFoesEntityPose.SPIN_HEAD)) {
+        if (this.isInEntityPose(ReduxEntityPose.SPIN_HEAD)) {
             return;
         }
 
@@ -721,34 +717,34 @@ public final class CopperGolemEntity extends AbstractGolem implements AnimatedEn
         SoundEvent spinHeadSound;
 
         if (oxidationLevel == WeatheringCopper.WeatherState.OXIDIZED) {
-            spinHeadSound = FriendsAndFoesSoundEvents.ENTITY_COPPER_GOLEM_OXIDIZED_SPIN.get();
+            spinHeadSound = ReduxSoundEvents.ENTITY_COPPER_GOLEM_OXIDIZED_SPIN.get();
         } else if (oxidationLevel == WeatheringCopper.WeatherState.WEATHERED) {
-            spinHeadSound = FriendsAndFoesSoundEvents.ENTITY_COPPER_GOLEM_WEATHERED_SPIN.get();
+            spinHeadSound = ReduxSoundEvents.ENTITY_COPPER_GOLEM_WEATHERED_SPIN.get();
         } else {
-            spinHeadSound = FriendsAndFoesSoundEvents.ENTITY_COPPER_GOLEM_SPIN.get();
+            spinHeadSound = ReduxSoundEvents.ENTITY_COPPER_GOLEM_SPIN.get();
         }
 
         this.playSound(spinHeadSound, this.getSoundVolume(), this.getVoicePitch());
         this.gameEvent(GameEvent.ENTITY_ACTION);
-        this.setEntityPose(FriendsAndFoesEntityPose.SPIN_HEAD);
+        this.setEntityPose(ReduxEntityPose.SPIN_HEAD);
     }
 
     public void startPressButtonUpAnimation() {
-        if (this.isInEntityPose(FriendsAndFoesEntityPose.PRESS_BUTTON_UP)) {
+        if (this.isInEntityPose(ReduxEntityPose.PRESS_BUTTON_UP)) {
             return;
         }
 
         this.gameEvent(GameEvent.ENTITY_ACTION);
-        this.setEntityPose(FriendsAndFoesEntityPose.PRESS_BUTTON_UP);
+        this.setEntityPose(ReduxEntityPose.PRESS_BUTTON_UP);
     }
 
     public void startPressButtonDownAnimation() {
-        if (this.isInEntityPose(FriendsAndFoesEntityPose.PRESS_BUTTON_DOWN)) {
+        if (this.isInEntityPose(ReduxEntityPose.PRESS_BUTTON_DOWN)) {
             return;
         }
 
         this.gameEvent(GameEvent.ENTITY_ACTION);
-        this.setEntityPose(FriendsAndFoesEntityPose.PRESS_BUTTON_DOWN);
+        this.setEntityPose(ReduxEntityPose.PRESS_BUTTON_DOWN);
     }
 
     public void handleOxidationIncrease() {
@@ -760,7 +756,7 @@ public final class CopperGolemEntity extends AbstractGolem implements AnimatedEn
             int degradedOxidationLevelOrdinal = getOxidationLevel().ordinal() + 1;
             WeatheringCopper.WeatherState[] OxidationLevels = WeatheringCopper.WeatherState.values();
             this.setOxidationLevel(OxidationLevels[degradedOxidationLevelOrdinal]);
-            this.playSound(FriendsAndFoesSoundEvents.ENTITY_COPPER_GOLEM_OXIDATION.get(), this.getSoundVolume(), this.getVoicePitch());
+            this.playSound(ReduxSoundEvents.ENTITY_COPPER_GOLEM_OXIDATION.get(), this.getSoundVolume(), this.getVoicePitch());
         }
     }
 
@@ -784,11 +780,11 @@ public final class CopperGolemEntity extends AbstractGolem implements AnimatedEn
             this.setWasStatue(true);
         }
 
-        if (this.isOxidized() && Objects.requireNonNull(this.getBrain().getMemoryInternal(FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_IS_OXIDIZED.get())).isEmpty()) {
-            this.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_IS_OXIDIZED.get(), true);
+        if (this.isOxidized() && Objects.requireNonNull(this.getBrain().getMemoryInternal(ReduxMemoryModuleTypes.COPPER_GOLEM_IS_OXIDIZED.get())).isEmpty()) {
+            this.getBrain().setMemory(ReduxMemoryModuleTypes.COPPER_GOLEM_IS_OXIDIZED.get(), true);
             this.becomeStatue();
-        } else if (!this.isOxidized() && Objects.requireNonNull(this.getBrain().getMemoryInternal(FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_IS_OXIDIZED.get())).isPresent()) {
-            this.getBrain().eraseMemory(FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_IS_OXIDIZED.get());
+        } else if (!this.isOxidized() && Objects.requireNonNull(this.getBrain().getMemoryInternal(ReduxMemoryModuleTypes.COPPER_GOLEM_IS_OXIDIZED.get())).isPresent()) {
+            this.getBrain().eraseMemory(ReduxMemoryModuleTypes.COPPER_GOLEM_IS_OXIDIZED.get());
             this.becomeEntity();
         }
     }
@@ -811,11 +807,11 @@ public final class CopperGolemEntity extends AbstractGolem implements AnimatedEn
 
     @Nullable
     public GlobalPos getButtonPos() {
-        return Objects.requireNonNull(this.getBrain().getMemoryInternal(FriendsAndFoesMemoryModuleTypes.COPPER_GOLEM_BUTTON_POS.get())).orElse(null);
+        return Objects.requireNonNull(this.getBrain().getMemoryInternal(ReduxMemoryModuleTypes.COPPER_GOLEM_BUTTON_POS.get())).orElse(null);
     }
 
     public boolean isButtonValidToBePressed(BlockPos pos) {
-        return this.level().getBlockState(pos).is(FriendsAndFoesTags.COPPER_BUTTONS);
+        return this.level().getBlockState(pos).is(ReduxTags.BlockTags.COPPER_BUTTONS);
     }
 
     private void becomeStatue() {

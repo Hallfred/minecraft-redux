@@ -551,7 +551,7 @@ public class ThemedBiomeGameTests implements FabricGameTest {
             helper.setBlock(new BlockPos(x, 2, z), Blocks.POWDER_SNOW);
             helper.setBlock(new BlockPos(x, 3, z), Blocks.POWDER_SNOW);
         }
-        var penguin = helper.spawn(com.haugen.redux.registry.FriendsAndFoesEntityTypes.PENGUIN.get(), new BlockPos(2, 2, 2));
+        var penguin = helper.spawn(com.haugen.redux.registry.ReduxEntities.PENGUIN.get(), new BlockPos(2, 2, 2));
         var pig = helper.spawn(EntityType.PIG, new BlockPos(5, 2, 2));
         // Freezing runs in the AI-enabled living tick; immobilize them without disabling that tick.
         penguin.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).setBaseValue(0);

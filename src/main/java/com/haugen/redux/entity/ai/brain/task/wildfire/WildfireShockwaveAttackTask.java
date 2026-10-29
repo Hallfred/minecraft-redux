@@ -5,9 +5,9 @@ import com.haugen.redux.compat.version.VersionedEntity;
 import com.haugen.redux.entity.WildfireEntity;
 import com.haugen.redux.entity.ai.brain.WildfireBrain;
 import com.haugen.redux.entity.animation.WildfireAnimations;
-import com.haugen.redux.entity.pose.FriendsAndFoesEntityPose;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
-import com.haugen.redux.registry.tag.FriendsAndFoesTags;
+import com.haugen.redux.entity.pose.ReduxEntityPose;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxTags;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
@@ -31,7 +31,7 @@ public final class WildfireShockwaveAttackTask extends Behavior<WildfireEntity> 
         super(ImmutableMap.of(
                 MemoryModuleType.NEAREST_VISIBLE_ATTACKABLE_PLAYER, MemoryStatus.VALUE_PRESENT,
                 MemoryModuleType.ATTACK_TARGET, MemoryStatus.REGISTERED,
-                FriendsAndFoesMemoryModuleTypes.WILDFIRE_SHOCKWAVE_ATTACK_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT
+                ReduxMemoryModuleTypes.WILDFIRE_SHOCKWAVE_ATTACK_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT
         ), SHOCKWAVE_DURATION);
     }
 
@@ -92,7 +92,7 @@ public final class WildfireShockwaveAttackTask extends Behavior<WildfireEntity> 
             );
 
             for (Entity closeEntity : closeEntities) {
-                if (VersionedEntity.isEntityType(closeEntity, FriendsAndFoesTags.WILDFIRE_ALLIES)) {
+                if (VersionedEntity.isEntityType(closeEntity, ReduxTags.EntityTypes.WILDFIRE_ALLIES)) {
                     continue;
                 }
 
@@ -140,7 +140,7 @@ public final class WildfireShockwaveAttackTask extends Behavior<WildfireEntity> 
 
     @Override
     protected void stop(ServerLevel world, WildfireEntity wildfire, long time) {
-        wildfire.setEntityPose(FriendsAndFoesEntityPose.IDLE);
+        wildfire.setEntityPose(ReduxEntityPose.IDLE);
         WildfireBrain.setShockwaveAttackCooldown(wildfire);
     }
 }

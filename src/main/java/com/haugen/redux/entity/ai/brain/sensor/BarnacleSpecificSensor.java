@@ -3,7 +3,7 @@ package com.haugen.redux.entity.ai.brain.sensor;
 import com.google.common.collect.ImmutableSet;
 import com.haugen.redux.compat.version.VersionedEntity;
 import com.haugen.redux.entity.BarnacleEntity;
-import com.haugen.redux.registry.tag.FriendsAndFoesTags;
+import com.haugen.redux.registry.ReduxTags;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.TimeUtil;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -26,7 +26,7 @@ public class BarnacleSpecificSensor extends Sensor<BarnacleEntity> {
     }
 
     private static boolean isAvoidTarget(BarnacleEntity barnacle, LivingEntity livingEntity) {
-        return VersionedEntity.isEntityType(livingEntity, FriendsAndFoesTags.BARNACLE_AVOID_TARGETS)
+        return VersionedEntity.isEntityType(livingEntity, ReduxTags.EntityTypes.BARNACLE_AVOID_TARGETS)
                 && livingEntity.distanceToSqr(barnacle) <= AVOID_TARGET_DETECTION_DISTANCE * AVOID_TARGET_DETECTION_DISTANCE;
     }
 

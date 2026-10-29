@@ -6,7 +6,7 @@ import com.haugen.redux.entity.WildfireEntity;
 import com.haugen.redux.entity.ai.brain.task.wildfire.WildfireBarrageAttackTask;
 import com.haugen.redux.entity.ai.brain.task.wildfire.WildfireShockwaveAttackTask;
 import com.haugen.redux.entity.ai.brain.task.wildfire.WildfireSummonBlazeTask;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Dynamic;
 import net.minecraft.util.TimeUtil;
@@ -48,9 +48,9 @@ public final class WildfireBrain {
                 MemoryModuleType.WALK_TARGET,
                 MemoryModuleType.AVOID_TARGET,
                 MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE,
-                FriendsAndFoesMemoryModuleTypes.WILDFIRE_SUMMON_BLAZE_COOLDOWN.get(),
-                FriendsAndFoesMemoryModuleTypes.WILDFIRE_BARRAGE_ATTACK_COOLDOWN.get(),
-                FriendsAndFoesMemoryModuleTypes.WILDFIRE_SHOCKWAVE_ATTACK_COOLDOWN.get()
+                ReduxMemoryModuleTypes.WILDFIRE_SUMMON_BLAZE_COOLDOWN.get(),
+                ReduxMemoryModuleTypes.WILDFIRE_BARRAGE_ATTACK_COOLDOWN.get(),
+                ReduxMemoryModuleTypes.WILDFIRE_SHOCKWAVE_ATTACK_COOLDOWN.get()
         );
         BRAIN_PROVIDER = Brain.provider(
                 MEMORY_MODULES,
@@ -93,9 +93,9 @@ public final class WildfireBrain {
                 ImmutableList.of(
                         new LookAtTargetSink(45, 90),
                         new MoveToTargetSink(),
-                        new CountDownCooldownTicks(FriendsAndFoesMemoryModuleTypes.WILDFIRE_BARRAGE_ATTACK_COOLDOWN.get()),
-                        new CountDownCooldownTicks(FriendsAndFoesMemoryModuleTypes.WILDFIRE_SHOCKWAVE_ATTACK_COOLDOWN.get()),
-                        new CountDownCooldownTicks(FriendsAndFoesMemoryModuleTypes.WILDFIRE_SUMMON_BLAZE_COOLDOWN.get())
+                        new CountDownCooldownTicks(ReduxMemoryModuleTypes.WILDFIRE_BARRAGE_ATTACK_COOLDOWN.get()),
+                        new CountDownCooldownTicks(ReduxMemoryModuleTypes.WILDFIRE_SHOCKWAVE_ATTACK_COOLDOWN.get()),
+                        new CountDownCooldownTicks(ReduxMemoryModuleTypes.WILDFIRE_SUMMON_BLAZE_COOLDOWN.get())
                 )
         );
     }
@@ -160,25 +160,25 @@ public final class WildfireBrain {
     }
 
     public static void setBarrageAttackCooldown(WildfireEntity wildfire) {
-        wildfire.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.WILDFIRE_BARRAGE_ATTACK_COOLDOWN.get(), BARRAGE_ATTACK_COOLDOWN_PROVIDER.sample(wildfire.getRandom()));
+        wildfire.getBrain().setMemory(ReduxMemoryModuleTypes.WILDFIRE_BARRAGE_ATTACK_COOLDOWN.get(), BARRAGE_ATTACK_COOLDOWN_PROVIDER.sample(wildfire.getRandom()));
         onCooldown(wildfire);
     }
 
     public static void setShockwaveAttackCooldown(WildfireEntity wildfire) {
-        wildfire.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.WILDFIRE_SHOCKWAVE_ATTACK_COOLDOWN.get(), SHOCKWAVE_ATTACK_COOLDOWN_PROVIDER.sample(wildfire.getRandom()));
+        wildfire.getBrain().setMemory(ReduxMemoryModuleTypes.WILDFIRE_SHOCKWAVE_ATTACK_COOLDOWN.get(), SHOCKWAVE_ATTACK_COOLDOWN_PROVIDER.sample(wildfire.getRandom()));
         onCooldown(wildfire);
     }
 
     public static void setSummonBlazeCooldown(WildfireEntity wildfire) {
-        wildfire.getBrain().setMemory(FriendsAndFoesMemoryModuleTypes.WILDFIRE_SUMMON_BLAZE_COOLDOWN.get(), SUMMON_BLAZE_COOLDOWN_PROVIDER.sample(wildfire.getRandom()));
+        wildfire.getBrain().setMemory(ReduxMemoryModuleTypes.WILDFIRE_SUMMON_BLAZE_COOLDOWN.get(), SUMMON_BLAZE_COOLDOWN_PROVIDER.sample(wildfire.getRandom()));
         onCooldown(wildfire);
     }
 
     public static boolean shouldRunAway(WildfireEntity wildfire) {
-        return wildfire.getBrain().getMemory(FriendsAndFoesMemoryModuleTypes.WILDFIRE_BARRAGE_ATTACK_COOLDOWN.get()).isPresent()
-                && wildfire.getBrain().getMemory(FriendsAndFoesMemoryModuleTypes.WILDFIRE_SHOCKWAVE_ATTACK_COOLDOWN.get()).isPresent()
+        return wildfire.getBrain().getMemory(ReduxMemoryModuleTypes.WILDFIRE_BARRAGE_ATTACK_COOLDOWN.get()).isPresent()
+                && wildfire.getBrain().getMemory(ReduxMemoryModuleTypes.WILDFIRE_SHOCKWAVE_ATTACK_COOLDOWN.get()).isPresent()
                 && (
-                wildfire.getBrain().getMemory(FriendsAndFoesMemoryModuleTypes.WILDFIRE_SUMMON_BLAZE_COOLDOWN.get()).isPresent()
+                wildfire.getBrain().getMemory(ReduxMemoryModuleTypes.WILDFIRE_SUMMON_BLAZE_COOLDOWN.get()).isPresent()
                         || wildfire.getSummonedBlazesCount() == WildfireEntity.MAXIMUM_SUMMONED_BLAZES_COUNT
         );
     }

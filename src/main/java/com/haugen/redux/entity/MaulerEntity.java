@@ -3,16 +3,15 @@ package com.haugen.redux.entity;
 import com.haugen.redux.compat.version.VersionedEntity;
 import com.haugen.redux.compat.version.VersionedInteractionResult;
 import com.haugen.redux.compat.version.VersionedNbt;
-import com.haugen.redux.content.mobs.FriendsAndFoes;
 import com.haugen.redux.entity.ai.goal.mauler.*;
 import com.haugen.redux.entity.animation.AnimatedEntity;
 import com.haugen.redux.entity.animation.MaulerAnimations;
 import com.haugen.redux.entity.animation.animator.context.AnimationContextTracker;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationHolder;
-import com.haugen.redux.entity.pose.FriendsAndFoesEntityPose;
-import com.haugen.redux.registry.FriendsAndFoesEntityDataSerializers;
+import com.haugen.redux.entity.pose.ReduxEntityPose;
+import com.haugen.redux.registry.ReduxEntityDataSerializers;
 import com.haugen.redux.registry.ReduxSoundEvents;
-import com.haugen.redux.registry.tag.FriendsAndFoesTags;
+import com.haugen.redux.registry.ReduxTags;
 import com.haugen.redux.util.RandomGenerator;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.minecraft.core.BlockPos;
@@ -40,8 +39,6 @@ import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.monster.Slime;
-import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -89,7 +86,7 @@ public final class MaulerEntity extends Animal implements NeutralMob, AnimatedEn
     private static final EntityDataAccessor<Integer> TICKS_UNTIL_NEXT_BURROWING_DOWN = SynchedEntityData.defineId(MaulerEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> BURROWING_DOWN_ANIMATION_PROGRESS = SynchedEntityData.defineId(MaulerEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> POSE_TICKS = SynchedEntityData.defineId(MaulerEntity.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<FriendsAndFoesEntityPose> ENTITY_POSE = SynchedEntityData.defineId(MaulerEntity.class, FriendsAndFoesEntityDataSerializers.ENTITY_POSE);
+    private static final EntityDataAccessor<ReduxEntityPose> ENTITY_POSE = SynchedEntityData.defineId(MaulerEntity.class, ReduxEntityDataSerializers.ENTITY_POSE);
     public MaulerBurrowDownGoal burrowDownGoal;
     @Nullable
     private UUID angryAt;
@@ -108,7 +105,7 @@ public final class MaulerEntity extends Animal implements NeutralMob, AnimatedEn
             BlockPos blockPos,
             RandomSource random
     ) {
-        return serverWorldAccess.getBlockState(blockPos.below()).is(FriendsAndFoesTags.MAULERS_SPAWNABLE_ON)
+        return serverWorldAccess.getBlockState(blockPos.below()).is(ReduxTags.BlockTags.MAULERS_SPAWNABLE_ON)
                 && serverWorldAccess.canSeeSky(blockPos)
                 && random.nextInt(4) == 0;
     }
@@ -164,7 +161,7 @@ public final class MaulerEntity extends Animal implements NeutralMob, AnimatedEn
     public AnimationHolder getAnimationByPose() {
         AnimationHolder animation = null;
 
-        if (this.isInEntityPose(FriendsAndFoesEntityPose.IDLE) && !this.walkAnimation.isMoving()) {
+        if (this.isInEntityPose(ReduxEntityPose.IDLE) && !this.walkAnimation.isMoving()) {
             animation = MaulerAnimations.IDLE;
         }
 
@@ -183,7 +180,7 @@ public final class MaulerEntity extends Animal implements NeutralMob, AnimatedEn
         builder.define(TICKS_UNTIL_NEXT_BURROWING_DOWN, this.getRandom().nextIntBetweenInclusive(MIN_TICKS_UNTIL_NEXT_BURROWING, MAX_TICKS_UNTIL_NEXT_BURROWING));
         builder.define(BURROWING_DOWN_ANIMATION_PROGRESS, 0.0F);
         builder.define(POSE_TICKS, 0);
-        builder.define(ENTITY_POSE, FriendsAndFoesEntityPose.IDLE);
+        builder.define(ENTITY_POSE, ReduxEntityPose.IDLE);
 
     }
 
@@ -237,7 +234,7 @@ public final class MaulerEntity extends Animal implements NeutralMob, AnimatedEn
         ResourceKey<Biome> biomeKey = world.getBiome(this.blockPosition()).unwrapKey().orElse(Biomes.SAVANNA);
         Type type = Type.getTypeByBiome(biomeKey);
 
-        this.setEntityPose(FriendsAndFoesEntityPose.IDLE);
+        this.setEntityPose(ReduxEntityPose.IDLE);
         this.setType(type);
         this.setSize();
 
@@ -270,9 +267,6 @@ public final class MaulerEntity extends Animal implements NeutralMob, AnimatedEn
 
     @Override
     public void tick() {
-        if (!FriendsAndFoes.getConfig().enableMauler) {
-            this.discard();
-        }
 
         this.setSize();
 
@@ -444,11 +438,11 @@ public final class MaulerEntity extends Animal implements NeutralMob, AnimatedEn
         super.doPush(entity);
     }
 
-    public FriendsAndFoesEntityPose getEntityPose() {
+    public ReduxEntityPose getEntityPose() {
         return this.entityData.get(ENTITY_POSE);
     }
 
-    public void setEntityPose(FriendsAndFoesEntityPose pose) {
+    public void setEntityPose(ReduxEntityPose pose) {
         if (this.level().isClientSide()) {
             return;
         }
@@ -456,7 +450,7 @@ public final class MaulerEntity extends Animal implements NeutralMob, AnimatedEn
         this.entityData.set(ENTITY_POSE, pose);
     }
 
-    public boolean isInEntityPose(FriendsAndFoesEntityPose pose) {
+    public boolean isInEntityPose(ReduxEntityPose pose) {
         return this.getEntityPose() == pose;
     }
 

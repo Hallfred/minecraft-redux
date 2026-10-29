@@ -3,7 +3,7 @@ package com.haugen.redux.entity.animation.animator.loader.json;
 import com.google.common.collect.MapMaker;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
-import com.haugen.redux.content.mobs.FriendsAndFoes;
+import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.entity.animation.AnimationDefinition;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.resources.ResourceLocation;
@@ -96,9 +96,9 @@ public final class AnimationLoader extends SimpleJsonResourceReloadListener {
                 strongHolderReferences.add(animationHolder);
                 loaded++;
             } catch (Exception e) {
-                FriendsAndFoes.getLogger().error("Failed to load animation {}", entry.getKey(), e);
+                MinecraftRedux.LOGGER.error("Failed to load animation {}", entry.getKey(), e);
             }
         }
-        FriendsAndFoes.getLogger().info("Loaded {} entity animations", loaded);
+        MinecraftRedux.LOGGER.info("Loaded {} entity animations", loaded);
     }
 }

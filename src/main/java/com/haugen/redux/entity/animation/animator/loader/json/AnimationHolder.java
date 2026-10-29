@@ -1,6 +1,6 @@
 package com.haugen.redux.entity.animation.animator.loader.json;
 
-import com.haugen.redux.content.mobs.FriendsAndFoes;
+import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.entity.animation.AnimationDefinition;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
@@ -51,7 +51,7 @@ public final class AnimationHolder {
         if (result == null) {
             if (!absentWarned) {
                 absentWarned = true;
-                FriendsAndFoes.getLogger().warn("Missing entity animation {}", key);
+                MinecraftRedux.LOGGER.warn("Missing entity animation {}", key);
             }
             return EMPTY_ANIMATION;
         }

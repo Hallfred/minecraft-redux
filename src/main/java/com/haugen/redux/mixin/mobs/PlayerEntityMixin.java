@@ -2,8 +2,8 @@ package com.haugen.redux.mixin.mobs;
 
 import com.haugen.redux.compat.version.VersionedMobEffects;
 import com.haugen.redux.network.packet.TotemEffectPacket;
-import com.haugen.redux.registry.FriendsAndFoesItems;
-import com.haugen.redux.registry.tag.FriendsAndFoesTags;
+import com.haugen.redux.registry.ReduxItems;
+import com.haugen.redux.registry.ReduxTags;
 import com.haugen.redux.util.TotemUtil;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.server.level.ServerLevel;
@@ -64,7 +64,7 @@ public abstract class PlayerEntityMixin extends LivingEntity {
 
     @Unique
     private static boolean friendsandfoes$isTotem(ItemStack itemStack) {
-        return itemStack.is(FriendsAndFoesTags.TOTEMS);
+        return itemStack.is(ReduxTags.ItemTags.TOTEMS);
     }
 
     @Shadow
@@ -82,7 +82,7 @@ public abstract class PlayerEntityMixin extends LivingEntity {
     private void friendsandfoes$updateWildfireCrown() {
         ItemStack itemStack = this.getItemBySlot(EquipmentSlot.HEAD);
 
-        if (itemStack.is(FriendsAndFoesItems.WILDFIRE_CROWN.get()) && (!this.isEyeInFluid(FluidTags.LAVA) && !this.isOnFire())) {
+        if (itemStack.is(ReduxItems.WILDFIRE_CROWN.get()) && (!this.isEyeInFluid(FluidTags.LAVA) && !this.isOnFire())) {
             this.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 160, 0, false, false, true));
         }
     }
@@ -121,10 +121,10 @@ public abstract class PlayerEntityMixin extends LivingEntity {
                 if ((Object) this instanceof ServerPlayer) {
                     ServerPlayer serverPlayerEntity = (ServerPlayer) (Entity) this;
 
-                    if (totemItemStack.getItem() == FriendsAndFoesItems.TOTEM_OF_FREEZING.get()) {
-                        serverPlayerEntity.awardStat(Stats.ITEM_USED.get(FriendsAndFoesItems.TOTEM_OF_FREEZING.get()));
-                    } else if (totemItemStack.getItem() == FriendsAndFoesItems.TOTEM_OF_ILLUSION.get()) {
-                        serverPlayerEntity.awardStat(Stats.ITEM_USED.get(FriendsAndFoesItems.TOTEM_OF_ILLUSION.get()));
+                    if (totemItemStack.getItem() == ReduxItems.TOTEM_OF_FREEZING.get()) {
+                        serverPlayerEntity.awardStat(Stats.ITEM_USED.get(ReduxItems.TOTEM_OF_FREEZING.get()));
+                    } else if (totemItemStack.getItem() == ReduxItems.TOTEM_OF_ILLUSION.get()) {
+                        serverPlayerEntity.awardStat(Stats.ITEM_USED.get(ReduxItems.TOTEM_OF_ILLUSION.get()));
                     }
 
                     CriteriaTriggers.USED_TOTEM.trigger(serverPlayerEntity, totemItemStack);
@@ -135,10 +135,10 @@ public abstract class PlayerEntityMixin extends LivingEntity {
                 TotemEffectPacket.sendToClient(player, totemItem);
                 totemItemStack.shrink(1);
 
-                if (totemItem == FriendsAndFoesItems.TOTEM_OF_FREEZING.get()) {
+                if (totemItem == ReduxItems.TOTEM_OF_FREEZING.get()) {
                     TotemUtil.freezeEntities(player, serverLevel);
                     this.addEffect(new MobEffectInstance(VersionedMobEffects.MOVEMENT_SPEED, TotemUtil.POSITIVE_EFFECT_TICKS, 1));
-                } else if (totemItem == FriendsAndFoesItems.TOTEM_OF_ILLUSION.get()) {
+                } else if (totemItem == ReduxItems.TOTEM_OF_ILLUSION.get()) {
                     TotemUtil.createIllusions(player, serverLevel);
                 }
             }

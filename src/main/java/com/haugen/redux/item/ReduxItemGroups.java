@@ -2,13 +2,15 @@ package com.haugen.redux.item;
 
 import com.haugen.redux.content.stone.StoneContent;
 import com.haugen.redux.content.wood.WoodContent;
+import com.haugen.redux.event.AddItemGroupEntriesEvent;
+import com.haugen.redux.registry.ReduxItems;
 import com.haugen.redux.registry.ReduxBlocks;
+
+import java.util.stream.Stream;
+
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.world.item.CreativeModeTabs;
 
-/**
- * Creative entries for shared material families; feature-specific tabs stay with their feature.
- */
 public final class ReduxItemGroups {
     private ReduxItemGroups() {
     }
@@ -27,5 +29,53 @@ public final class ReduxItemGroups {
             entries.accept(ReduxBlocks.COCONUT_CROP);
             for (var set : StoneContent.sets()) set.blocks().forEach(entries::accept);
         });
+    }
+
+    public static void addItemGroupEntries(AddItemGroupEntriesEvent event) {
+        if (event.type() == AddItemGroupEntriesEvent.Type.SPAWN_EGGS) {
+            Stream.of(
+
+                    ReduxItems.COPPER_GOLEM_SPAWN_EGG,
+                    ReduxItems.CRAB_SPAWN_EGG,
+                    ReduxItems.BARNACLE_SPAWN_EGG,
+                    ReduxItems.PENGUIN_SPAWN_EGG,
+                    ReduxItems.GLARE_SPAWN_EGG,
+                    ReduxItems.ICEOLOGER_SPAWN_EGG,
+                    ReduxItems.ILLUSIONER_SPAWN_EGG,
+                    ReduxItems.MAULER_SPAWN_EGG,
+                    ReduxItems.TUFF_GOLEM_SPAWN_EGG,
+                    ReduxItems.RASCAL_SPAWN_EGG,
+                    ReduxItems.WILDFIRE_SPAWN_EGG
+            ).map(item -> item.get().getDefaultInstance()).forEach(event::add);
+        } else if (event.type() == AddItemGroupEntriesEvent.Type.NATURAL) {
+            Stream.of(
+                    ReduxItems.PENGUIN_EGG,
+                    ReduxItems.CRAB_EGG
+            ).map(item -> item.get().getDefaultInstance()).forEach(event::add);
+        } else if (event.type() == AddItemGroupEntriesEvent.Type.REDSTONE) {
+            Stream.of(
+                    ReduxItems.COPPER_BUTTON,
+                    ReduxItems.EXPOSED_COPPER_BUTTON,
+                    ReduxItems.WEATHERED_COPPER_BUTTON,
+                    ReduxItems.OXIDIZED_COPPER_BUTTON,
+                    ReduxItems.WAXED_COPPER_BUTTON,
+                    ReduxItems.WAXED_EXPOSED_COPPER_BUTTON,
+                    ReduxItems.WAXED_WEATHERED_COPPER_BUTTON,
+                    ReduxItems.WAXED_OXIDIZED_COPPER_BUTTON
+            ).map(item -> item.get().getDefaultInstance()).forEach(event::add);
+        } else if (event.type() == AddItemGroupEntriesEvent.Type.INGREDIENTS) {
+            Stream.of(
+                    ReduxItems.WILDFIRE_CROWN_FRAGMENT,
+                    ReduxItems.BARNACLE_TOOTH,
+                    ReduxItems.PENGUIN_FEATHER,
+                    ReduxItems.CRAB_CLAW
+            ).map(item -> item.get().getDefaultInstance()).forEach(event::add);
+        } else if (event.type() == AddItemGroupEntriesEvent.Type.COMBAT) {
+            Stream.of(
+                    ReduxItems.WILDFIRE_CROWN,
+                    ReduxItems.TOTEM_OF_FREEZING,
+                    ReduxItems.TOTEM_OF_ILLUSION
+            ).map(item -> item.get().getDefaultInstance()).forEach(event::add);
+        }
     }
 }

@@ -1,9 +1,8 @@
 package com.haugen.redux.entity.ai.brain.task.glare;
 
-import com.haugen.redux.content.mobs.FriendsAndFoes;
 import com.haugen.redux.entity.GlareEntity;
 import com.haugen.redux.entity.ai.brain.GlareBrain;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
@@ -22,7 +21,7 @@ public final class GlareTravelToGlowBerriesTask extends Behavior<GlareEntity> {
 
     public GlareTravelToGlowBerriesTask() {
         super(Map.of(
-                FriendsAndFoesMemoryModuleTypes.GLARE_GLOW_BERRIES_POS.get(), MemoryStatus.VALUE_PRESENT
+                ReduxMemoryModuleTypes.GLARE_GLOW_BERRIES_POS.get(), MemoryStatus.VALUE_PRESENT
         ), MAX_TRAVELLING_TICKS);
     }
 
@@ -30,7 +29,7 @@ public final class GlareTravelToGlowBerriesTask extends Behavior<GlareEntity> {
     protected boolean checkExtraStartConditions(ServerLevel world, GlareEntity glare) {
         GlobalPos glowBerriesPos = glare.getGlowBerriesPos();
 
-        if (!FriendsAndFoes.getConfig().enableGlareGriefing || glare.isLeashed() || glare.isOrderedToSit() || !glare.getItemBySlot(EquipmentSlot.MAINHAND).isEmpty())
+        if (glare.isLeashed() || glare.isOrderedToSit() || !glare.getItemBySlot(EquipmentSlot.MAINHAND).isEmpty())
             return false;
         assert glowBerriesPos != null;
         return glare.canEatGlowBerriesAt(glowBerriesPos.pos()) && !glowBerriesPos.pos().closerToCenterThan(glare.position(), WITHING_DISTANCE);
@@ -49,7 +48,6 @@ public final class GlareTravelToGlowBerriesTask extends Behavior<GlareEntity> {
                 && glare.canEatGlowBerriesAt(glowBerriesPos.pos())
                 && (!glowBerriesPos.pos().closerToCenterThan(glare.position(), WITHING_DISTANCE)
                 || glare.getNavigation().isInProgress())
-                && FriendsAndFoes.getConfig().enableGlareGriefing
                 && !glare.isLeashed()
                 && !glare.isOrderedToSit()
                 && glare.getItemBySlot(EquipmentSlot.MAINHAND).isEmpty();
@@ -75,7 +73,7 @@ public final class GlareTravelToGlowBerriesTask extends Behavior<GlareEntity> {
                                         || !glare.canEatGlowBerriesAt(glowBerriesPos.pos())
                         )
         ) {
-            glare.getBrain().eraseMemory(FriendsAndFoesMemoryModuleTypes.GLARE_GLOW_BERRIES_POS.get());
+            glare.getBrain().eraseMemory(ReduxMemoryModuleTypes.GLARE_GLOW_BERRIES_POS.get());
             GlareBrain.setLocatingGlowBerriesCooldown(glare, TimeUtil.rangeOfSeconds(10, 20));
         }
     }

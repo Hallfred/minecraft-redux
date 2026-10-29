@@ -1,9 +1,8 @@
 package com.haugen.redux.worldgen.spawner;
 
 import com.haugen.redux.compat.version.VersionedEntitySpawnReason;
-import com.haugen.redux.content.mobs.FriendsAndFoes;
-import com.haugen.redux.registry.FriendsAndFoesEntityTypes;
-import com.haugen.redux.registry.tag.FriendsAndFoesTags;
+import com.haugen.redux.registry.ReduxEntities;
+import com.haugen.redux.registry.ReduxTags;
 import net.minecraft.core.BlockPos.MutableBlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -25,7 +24,6 @@ public final class IceologerSpawner implements CustomSpawner {
     public int tick(ServerLevel world, boolean spawnMonsters, boolean spawnAnimals) {
         if (
                 !spawnMonsters
-                        || !FriendsAndFoes.getConfig().enableIceologerSpawn
         ) {
             return 0;
         }
@@ -78,7 +76,7 @@ public final class IceologerSpawner implements CustomSpawner {
             return 0;
         }
 
-        if (!world.getBiome(mutable).is(FriendsAndFoesTags.HAS_ICEOLOGER)) {
+        if (!world.getBiome(mutable).is(ReduxTags.Biomes.HAS_ICEOLOGER)) {
             return 0;
         }
 
@@ -86,13 +84,13 @@ public final class IceologerSpawner implements CustomSpawner {
         BlockState blockState = world.getBlockState(mutable);
 
         if (
-                !NaturalSpawner.isValidEmptySpawnBlock(world, mutable, blockState, blockState.getFluidState(), FriendsAndFoesEntityTypes.ICEOLOGER.get())
-                        || !PatrollingMonster.checkPatrollingMonsterSpawnRules(FriendsAndFoesEntityTypes.ICEOLOGER.get(), world, VersionedEntitySpawnReason.PATROL, mutable, random)
+                !NaturalSpawner.isValidEmptySpawnBlock(world, mutable, blockState, blockState.getFluidState(), ReduxEntities.ICEOLOGER.get())
+                        || !PatrollingMonster.checkPatrollingMonsterSpawnRules(ReduxEntities.ICEOLOGER.get(), world, VersionedEntitySpawnReason.PATROL, mutable, random)
         ) {
             return 0;
         }
 
-        var iceologer = FriendsAndFoesEntityTypes.ICEOLOGER.get().create(world);
+        var iceologer = ReduxEntities.ICEOLOGER.get().create(world);
 
         if (iceologer == null) {
             return 0;

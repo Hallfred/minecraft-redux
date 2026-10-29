@@ -2,8 +2,7 @@ package com.haugen.redux.entity;
 
 import com.haugen.redux.compat.version.VersionedEntity;
 import com.haugen.redux.compat.version.VersionedNbt;
-import com.haugen.redux.content.mobs.FriendsAndFoes;
-import com.haugen.redux.registry.FriendsAndFoesEntityTypes;
+import com.haugen.redux.registry.ReduxEntities;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -44,9 +43,9 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 public class IllusionerEntity extends SpellcasterIllager implements RangedAttackMob {
-    private static final int MAX_ILLUSIONS_COUNT = FriendsAndFoes.getConfig().illusionerMaxIllusionsCount;
-    private static final int ILLUSION_LIFETIME_TICKS = FriendsAndFoes.getConfig().illusionerIllusionLifetimeTicks;
-    private static final int INVISIBILITY_TICKS = FriendsAndFoes.getConfig().illusionerInvisibilityTicks;
+    private static final int MAX_ILLUSIONS_COUNT = 9;
+    private static final int ILLUSION_LIFETIME_TICKS = 600;
+    private static final int INVISIBILITY_TICKS = 60;
 
     private static final String IS_ILLUSION_NBT_NAME = "IsIllusion";
     private static final String WAS_ATTACKED_NBT_NAME = "WasAttacked";
@@ -128,9 +127,6 @@ public class IllusionerEntity extends SpellcasterIllager implements RangedAttack
 
     @Override
     public void tick() {
-        if (!FriendsAndFoes.getConfig().enableIllusioner) {
-            this.discard();
-        }
 
         super.tick();
     }
@@ -326,7 +322,7 @@ public class IllusionerEntity extends SpellcasterIllager implements RangedAttack
 
     private void createIllusion(int x, int y, int z) {
         IllusionerEntity illusioner = this;
-        IllusionerEntity illusion = FriendsAndFoesEntityTypes.ILLUSIONER.get().create(this.level());
+        IllusionerEntity illusion = ReduxEntities.ILLUSIONER.get().create(this.level());
 
         assert illusion != null;
         illusion.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.BOW));

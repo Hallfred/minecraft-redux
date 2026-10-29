@@ -1,6 +1,6 @@
 package com.haugen.redux.util;
 
-import com.haugen.redux.content.mobs.FriendsAndFoes;
+import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.mixin.mobs.StructurePoolAccessor;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.Registry;
@@ -27,7 +27,7 @@ public final class StructurePoolHelper {
             return;
         }
 
-        SinglePoolElement piece = SinglePoolElement.legacy(FriendsAndFoes.makeStringID(name)).apply(StructureTemplatePool.Projection.RIGID);
+        SinglePoolElement piece = SinglePoolElement.legacy(MinecraftRedux.stringId(name)).apply(StructureTemplatePool.Projection.RIGID);
 
         for (int i = 0; i < weight; i++) {
             ((StructurePoolAccessor) pool).getElements().add(piece);
@@ -52,7 +52,7 @@ public final class StructurePoolHelper {
             return;
         }
 
-        SinglePoolElement piece = SinglePoolElement.single(FriendsAndFoes.makeStringID(name)).apply(StructureTemplatePool.Projection.RIGID);
+        SinglePoolElement piece = SinglePoolElement.single(MinecraftRedux.stringId(name)).apply(StructureTemplatePool.Projection.RIGID);
 
         for (int i = 0; i < weight; i++) {
             ((StructurePoolAccessor) pool).getElements().add(piece);

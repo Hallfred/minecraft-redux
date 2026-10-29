@@ -1,7 +1,7 @@
 package com.haugen.redux.client.entity.feature;
 
 import com.haugen.redux.client.entity.model.TuffGolemEntityModel;
-import com.haugen.redux.content.mobs.FriendsAndFoes;
+import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.entity.TuffGolemEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -21,7 +21,7 @@ public final class TuffGolemClothFeatureRenderer extends RenderLayer<TuffGolemEn
             return;
         }
 
-        ResourceLocation clothTexture = FriendsAndFoes.makeID("textures/entity/tuff_golem/" + tuffGolem.getColor().getName() + ".png");
+        ResourceLocation clothTexture = MinecraftRedux.id("textures/entity/tuff_golem/" + tuffGolem.getColor().getName() + ".png");
 
         renderColoredCutoutModel(
                 this.getParentModel(),

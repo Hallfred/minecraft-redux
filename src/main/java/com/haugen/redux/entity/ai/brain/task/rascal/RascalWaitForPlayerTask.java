@@ -1,16 +1,15 @@
 package com.haugen.redux.entity.ai.brain.task.rascal;
 
 import com.google.common.collect.ImmutableMap;
-import com.haugen.redux.content.mobs.FriendsAndFoes;
+import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.entity.RascalEntity;
 import com.haugen.redux.entity.ai.brain.RascalBrain;
-import com.haugen.redux.entity.pose.FriendsAndFoesEntityPose;
-import com.haugen.redux.registry.FriendsAndFoesCriterias;
-import com.haugen.redux.registry.FriendsAndFoesMemoryModuleTypes;
+import com.haugen.redux.entity.pose.ReduxEntityPose;
+import com.haugen.redux.registry.ReduxCriterias;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import com.haugen.redux.util.MovementUtil;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -26,8 +25,6 @@ import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.memory.MemoryStatus;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.BundleContents;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -45,7 +42,7 @@ public final class RascalWaitForPlayerTask extends Behavior<RascalEntity> {
         super(ImmutableMap.of(
                 MemoryModuleType.NEAREST_VISIBLE_ATTACKABLE_PLAYER, MemoryStatus.REGISTERED,
                 MemoryModuleType.INTERACTION_TARGET, MemoryStatus.VALUE_PRESENT,
-                FriendsAndFoesMemoryModuleTypes.RASCAL_NOD_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT
+                ReduxMemoryModuleTypes.RASCAL_NOD_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT
         ), NOD_DURATION);
     }
 
@@ -112,7 +109,7 @@ public final class RascalWaitForPlayerTask extends Behavior<RascalEntity> {
 
         if (nodTicks == 62 && rascal.shouldGiveReward()) {
             Vec3 targetPos = nearestTarget.position().add(0.0, 1.0, 0.0);
-            LootTable rascalGoodItemsLootTable = world.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, FriendsAndFoes.makeID("rewards/rascal_good_reward")));
+            LootTable rascalGoodItemsLootTable = world.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, MinecraftRedux.id("rewards/rascal_good_reward")));
             LootParams lootContextParameterSet = new LootParams.Builder(world)
                     .withParameter(LootContextParams.ORIGIN, targetPos)
                     .withParameter(LootContextParams.THIS_ENTITY, this.nearestTarget)
@@ -120,26 +117,10 @@ public final class RascalWaitForPlayerTask extends Behavior<RascalEntity> {
             ObjectArrayList<ItemStack> rascalGoodRewards = rascalGoodItemsLootTable.getRandomItems(lootContextParameterSet);
 
             for (ItemStack rascalReward : rascalGoodRewards) {
-                ItemStack thrownStack;
-
-                if (FriendsAndFoes.getConfig().rascalGiveRewardInBundle) {
-                    ItemStack bundleItemStack = Items.BUNDLE.getDefaultInstance();
-                    BundleContents bundleContentsComponent = bundleItemStack.get(DataComponents.BUNDLE_CONTENTS);
-
-                    if (bundleContentsComponent == null) {
-                        break;
-                    }
-
-                    BundleContents.Mutable builder = new BundleContents.Mutable(bundleContentsComponent);
-                    builder.tryInsert(rascalReward);
-                    bundleItemStack.set(DataComponents.BUNDLE_CONTENTS, builder.toImmutable());
-                    thrownStack = bundleItemStack;
-                } else {
-                    thrownStack = rascalReward;
-                }
+                ItemStack thrownStack = rascalReward;
 
                 BehaviorUtils.throwItem(rascal, thrownStack, nearestTarget.position().add(0.0, 1.0, 0.0));
-                FriendsAndFoesCriterias.COMPLETE_HIDE_AND_SEEK_GAME.get().trigger((ServerPlayer) this.nearestTarget, rascal, thrownStack);
+                ReduxCriterias.COMPLETE_HIDE_AND_SEEK_GAME.get().trigger((ServerPlayer) this.nearestTarget, rascal, thrownStack);
             }
         }
 
@@ -161,7 +142,7 @@ public final class RascalWaitForPlayerTask extends Behavior<RascalEntity> {
             this.tryToTeleport(world, rascal);
         }
 
-        rascal.setEntityPose(FriendsAndFoesEntityPose.IDLE);
+        rascal.setEntityPose(ReduxEntityPose.IDLE);
         RascalBrain.setNodCooldown(rascal);
         rascal.enableAmbientSounds();
     }

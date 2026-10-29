@@ -1,9 +1,8 @@
 package com.haugen.redux.mixin.mobs;
 
 import com.haugen.redux.compat.version.VersionedEntitySpawnReason;
-import com.haugen.redux.content.mobs.FriendsAndFoes;
 import com.haugen.redux.entity.TuffGolemEntity;
-import com.haugen.redux.registry.FriendsAndFoesEntityTypes;
+import com.haugen.redux.registry.ReduxEntities;
 import com.haugen.redux.util.CopperGolemBuildPatternPredicates;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
@@ -97,9 +96,6 @@ public abstract class CarvedPumpkinBlockMixin extends HorizontalDirectionalBlock
             Level world,
             BlockPos pos
     ) {
-        if (!FriendsAndFoes.getConfig().enableTuffGolem) {
-            return;
-        }
 
         BlockPattern.BlockPatternMatch patternSearchResult = this.friendsandfoes_getTuffGolemPattern().find(world, pos);
 
@@ -115,7 +111,7 @@ public abstract class CarvedPumpkinBlockMixin extends HorizontalDirectionalBlock
         BlockPos cachedBlockPosition = patternSearchResult.getBlock(0, 2, 0).getPos();
         float tuffGolemYaw = headBlockState.getValue(CarvedPumpkinBlock.FACING).toYRot();
 
-        TuffGolemEntity tuffGolem = FriendsAndFoesEntityTypes.TUFF_GOLEM.get().create(world);
+        TuffGolemEntity tuffGolem = ReduxEntities.TUFF_GOLEM.get().create(world);
 
         assert tuffGolem != null;
         tuffGolem.setPos(

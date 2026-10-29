@@ -1,6 +1,6 @@
 package com.haugen.redux.registry;
 
-import com.haugen.redux.content.mobs.FriendsAndFoes;
+import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.entity.ai.brain.CopperGolemBrain;
 import com.haugen.redux.entity.ai.brain.CrabBrain;
 import com.haugen.redux.entity.ai.brain.GlareBrain;
@@ -17,8 +17,8 @@ import net.minecraft.world.entity.ai.sensing.TemptingSensor;
 /**
  * @see net.minecraft.world.entity.ai.sensing.SensorType
  */
-public final class FriendsAndFoesSensorTypes {
-    public static final ResourcefulRegistry<SensorType<?>> SENSOR_TYPES = ResourcefulRegistries.create(BuiltInRegistries.SENSOR_TYPE, FriendsAndFoes.MOD_ID);
+public final class ReduxSensorTypes {
+    public static final ResourcefulRegistry<SensorType<?>> SENSOR_TYPES = ResourcefulRegistries.create(BuiltInRegistries.SENSOR_TYPE, MinecraftRedux.MOD_ID);
 
 
     public static final RegistryEntry<SensorType<TemptingSensor>> COPPER_GOLEM_TEMPTATIONS = SENSOR_TYPES.register("copper_golem_temptations", () -> new SensorType<>(() -> new TemptingSensor(CopperGolemBrain.getTemptItems())));
@@ -32,6 +32,6 @@ public final class FriendsAndFoesSensorTypes {
     public static final RegistryEntry<SensorType<PenguinSpecificSensor>> PENGUIN_SPECIFIC_SENSOR = SENSOR_TYPES.register("penguin_specific_sensor", () -> new SensorType<>(PenguinSpecificSensor::new));
     public static final RegistryEntry<SensorType<TemptingSensor>> PENGUIN_TEMPTATIONS = SENSOR_TYPES.register("penguin_temptations", () -> new SensorType<>(() -> new TemptingSensor(PenguinBrain.getTemptations())));
 
-    private FriendsAndFoesSensorTypes() {
+    private ReduxSensorTypes() {
     }
 }
