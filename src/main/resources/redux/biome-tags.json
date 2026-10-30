@@ -5,7 +5,6 @@
       "minecraft-redux:is_alpine",
       "minecraft-redux:collections/snowy",
       "minecraft-redux:collections/snowy_mountains",
-      "minecraft-redux:has_structure/rubble_mountain",
       "minecraft-redux:has_structure/iceologer_cabin"
     ]
   },
@@ -14,8 +13,7 @@
     "tags": [
       "minecraft-redux:is_alpine",
       "minecraft-redux:is_highlands",
-      "minecraft-redux:highlands",
-      "minecraft-redux:has_structure/rubble_mountain"
+      "minecraft-redux:highlands"
     ]
   },
   "ancient_forest": {
@@ -23,8 +21,7 @@
     "tags": [
       "minecraft-redux:mystical",
       "minecraft-redux:collections/taigas",
-      "minecraft-redux:has_glare",
-      "minecraft-redux:has_structure/rubble_forest"
+      "minecraft-redux:has_glare"
     ]
   },
   "ancient_sands": {
@@ -184,15 +181,13 @@
     "vanilla_source": "minecraft:taiga",
     "tags": [
       "minecraft-redux:is_scorched",
-      "minecraft-redux:collections/taigas",
-      "minecraft-redux:has_structure/rubble_taiga"
+      "minecraft-redux:collections/taigas"
     ]
   },
   "cypress_fields": {
     "vanilla_source": "minecraft:forest",
     "tags": [
-      "minecraft-redux:has_structure/fortified_village",
-      "minecraft-redux:has_structure/rubble_forest"
+      "minecraft-redux:has_structure/fortified_village"
     ]
   },
   "desert_oasis": {
@@ -256,7 +251,6 @@
       "minecraft-redux:shrublands",
       "minecraft-redux:is_frontier",
       "minecraft-redux:has_structure/fortified_village",
-      "minecraft-redux:has_structure/rubble_forest",
       "minecraft-redux:has_lizard",
       "minecraft-redux:has_vulture"
     ]
@@ -337,7 +331,6 @@
     "tags": [
       "minecraft-redux:is_coast",
       "minecraft-redux:cliffs",
-      "minecraft-redux:has_structure/rubble_mountain",
       "minecraft-redux:has_crab",
       "minecraft-redux:spawns_warm_goats"
     ]
@@ -406,7 +399,6 @@
     "vanilla_source": "minecraft:badlands",
     "tags": [
       "minecraft-redux:is_hot",
-      "minecraft-redux:has_structure/rubble_mesa",
       "minecraft-redux:has_lizard",
       "minecraft-redux:has_vulture"
     ]
@@ -479,7 +471,6 @@
       "minecraft-redux:is_scorched",
       "minecraft-redux:has_structure/desert_outpost",
       "minecraft-redux:has_structure/fortified_desert_village",
-      "minecraft-redux:has_structure/rubble_desert",
       "minecraft-redux:has_lizard",
       "minecraft-redux:has_vulture",
       "minecraft-redux:has_desert_mauler"
@@ -519,7 +510,6 @@
       "minecraft-redux:has_bass",
       "minecraft-redux:has_catfish",
       "minecraft-redux:has_alligator",
-      "minecraft-redux:has_structure/rubble_jungle",
       "minecraft-redux:has_lizard",
       "minecraft-redux:has_crab"
     ]
