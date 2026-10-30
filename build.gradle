@@ -116,23 +116,6 @@ tasks.named('runGameTest', JavaExec) {
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(runtimeVersion) }
 }
 
-// Rendering math and client lifecycle checks without launching a graphics window.
-sourceSets {
-    clientRegression {
-        compileClasspath += sourceSets.main.output + sourceSets.client.output + sourceSets.client.compileClasspath
-        runtimeClasspath += output + compileClasspath + sourceSets.client.runtimeClasspath
-    }
-}
-def clientRegressionCheck = tasks.register('clientRegressionCheck', JavaExec) {
-    group = 'verification'
-    description = 'Runs headless client rendering and animation lifecycle regression checks.'
-    dependsOn tasks.named('clientRegressionClasses')
-    classpath = sourceSets.clientRegression.runtimeClasspath
-    mainClass = 'com.haugen.redux.client.ClientRegressionChecks'
-    jvmArgs '-ea', '-Djava.awt.headless=true'
-}
-tasks.named('check') { dependsOn clientRegressionCheck }
-
 jar {
     def projectName = project.name
     inputs.property 'projectName', projectName

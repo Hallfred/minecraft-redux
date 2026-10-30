@@ -1,18 +1,10 @@
 {
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:not",
-      "value": {
-        "condition": "fabric:true"
-      }
-    }
-  ],
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "group": "hanging_sign",
   "key": {
     "#": {
-      "item": "minecraft:stripped_jungle_log"
+      "item": "minecraft:jungle_log"
     },
     "X": {
       "item": "minecraft:chain"
