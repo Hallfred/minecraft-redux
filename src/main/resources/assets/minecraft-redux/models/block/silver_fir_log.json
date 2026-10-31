@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "side": "minecraft-redux:block/fir_log",
-    "end": "minecraft-redux:block/fir_log_top"
-  }
-}

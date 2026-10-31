@@ -34,14 +34,9 @@ final class ReduxThemedDataProvider implements DataProvider {
         tag("block", "minecraft", "mineable/shovel", "scree", "peat_mud", "peat_farmland", "ash", "hot_ash");
         tag("block", "minecraft", "mineable/pickaxe", "marble", "marble_bricks", "marble_pillar", "spring_limestone", "steam_vent", "charred_wood", "fulgurite");
         tag("block", "minecraft", "needs_diamond_tool", "charred_wood");
-        tag("block", "minecraft", "mineable/axe", "silver_fir_log");
-        tag("block", "minecraft", "mineable/hoe", "silver_fir_leaves", "ancient_leaves");
-        tag("block", "minecraft", "logs_that_burn", "silver_fir_log");
-        tag("item", "minecraft", "logs_that_burn", "silver_fir_log");
-        tag("block", "minecraft", "leaves", "silver_fir_leaves", "ancient_leaves");
-        tag("item", "minecraft", "leaves", "silver_fir_leaves", "ancient_leaves");
-        tag("block", "minecraft", "saplings", "silver_fir_sapling");
-        tag("item", "minecraft", "saplings", "silver_fir_sapling");
+        tag("block", "minecraft", "mineable/hoe", "ancient_leaves");
+        tag("block", "minecraft", "leaves", "ancient_leaves");
+        tag("item", "minecraft", "leaves", "ancient_leaves");
         tag("block", "minecraft", "dirt", "luminous_moss", "peat_mud");
         tag("block", "minecraft", "bamboo_plantable_on", "peat_mud");
         tag("block", "minecraft", "replaceable_by_trees", "ash", "hot_ash");

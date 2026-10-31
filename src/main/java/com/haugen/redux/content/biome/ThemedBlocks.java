@@ -3,7 +3,6 @@ package com.haugen.redux.content.biome;
 import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.registry.BlockRegistration;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.particles.ParticleTypes;
@@ -17,24 +16,17 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.Optional;
 
 /** Biome materials and building blocks backed by the supplied texture set. */
 public final class ThemedBlocks {
     public static final Map<String, Block> ALL = new LinkedHashMap<>();
     public static final Block SCREE = add("scree", new Block(copy(Blocks.PACKED_MUD)));
-    public static final Block SILVER_FIR_LOG = add("silver_fir_log", new RotatedPillarBlock(copy(Blocks.SPRUCE_LOG)));
-    public static final Block SILVER_FIR_LEAVES = add("silver_fir_leaves", new LeavesBlock(copy(Blocks.SPRUCE_LEAVES)));
-    public static final Block SILVER_FIR_SAPLING = add("silver_fir_sapling", new SaplingBlock(
-            new TreeGrower("minecraft-redux:silver_fir", Optional.empty(),
-                    Optional.of(com.haugen.redux.worldgen.ReduxConfiguredFeatures.key("silver_fir_tree")), Optional.empty()), copy(Blocks.SPRUCE_SAPLING)));
     public static final Block ANCIENT_LOG = add("ancient_log", new RotatedPillarBlock(copy(Blocks.DARK_OAK_LOG).strength(-1.0F, 3600000.0F)));
     public static final Block LUMINOUS_MOSS = add("luminous_moss", new NocturnalPlants.Moss(copy(Blocks.MOSS_BLOCK).randomTicks()
             .lightLevel(state -> state.getValue(NocturnalPlants.LIT) ? 4 : 0)));
@@ -88,8 +80,6 @@ public final class ThemedBlocks {
     public static void register() {
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(entries -> ALL.values().forEach(entries::accept));
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(entries -> entries.accept(PETRIFIED_SHARD));
-        FlammableBlockRegistry.getDefaultInstance().add(SILVER_FIR_LOG, 5, 5);
-        FlammableBlockRegistry.getDefaultInstance().add(SILVER_FIR_LEAVES, 30, 60);
     }
 
     private static class Ash extends SnowLayerBlock {

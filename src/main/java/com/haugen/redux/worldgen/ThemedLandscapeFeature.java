@@ -28,7 +28,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
     public record Config(String theme, boolean terrain, boolean pools) implements FeatureConfiguration {
         public Config(String theme, boolean terrain) { this(theme, terrain, false); }
         public static final Codec<Config> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                Codec.STRING.validate(theme -> theme.equals("silver_fir") || ReduxBiomes.contains(theme)
+                Codec.STRING.validate(theme -> ReduxBiomes.contains(theme)
                         ? DataResult.success(theme) : DataResult.error(() -> "Unknown Redux landscape theme: " + theme))
                         .fieldOf("theme").forGetter(Config::theme),
                 Codec.BOOL.optionalFieldOf("terrain", false).forGetter(Config::terrain),
@@ -42,7 +42,6 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
         String theme = context.config().theme();
         RandomSource random = context.random();
         int x0 = context.origin().getX() & ~15, z0 = context.origin().getZ() & ~15;
-        if (theme.equals("silver_fir")) return fir(level, context.origin(), random);
         LandscapeNoise noise = new LandscapeNoise(level.getSeed());
         var biomes = biomeQuery(level, context.chunkGenerator());
         if (context.config().pools()) {
@@ -60,7 +59,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
                     : groundSurface(level, x, z);
             if (!biomes.apply(pos).is(ReduxBiomes.byName(theme))) continue;
             if (context.config().terrain()) terrain(level, pos, theme, noise, biomes);
-            else decorate(level, pos, theme, random, noise);
+            else decorate(level, pos, theme, random, noise, context.chunkGenerator());
         }
         if (!context.config().terrain()) {
             BlockPos center = groundSurface(level, x0 + 4 + random.nextInt(8), z0 + 4 + random.nextInt(8));
@@ -288,7 +287,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
         return pos;
     }
 
-    private static void decorate(WorldGenLevel level, BlockPos pos, String theme, RandomSource random, LandscapeNoise noise) {
+    private static void decorate(WorldGenLevel level, BlockPos pos, String theme, RandomSource random, LandscapeNoise noise, net.minecraft.world.level.chunk.ChunkGenerator generator) {
         BlockState ground = level.getBlockState(pos.below());
         if ((theme.equals("tropical_basin") || theme.equals("ancient_forest")) && random.nextInt(20) == 0)
             canopyVines(level, pos, random);
@@ -324,10 +323,10 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
                     else plant(level, pos, Blocks.SHORT_GRASS);
                 }
             }
-            case "alpine_massif" -> { if (pos.getY() < 205 && random.nextInt(115) == 0) fir(level, pos, random); }
+            case "alpine_massif" -> { if (pos.getY() < 205 && random.nextInt(115) == 0) tallSpruce(level, pos, random, generator); }
             case "alpine_meadows" -> {
                 if (random.nextInt(12) == 0) plant(level, pos, random.nextBoolean() ? Blocks.ALLIUM : Blocks.AZURE_BLUET);
-                else if (random.nextInt(130) == 0) fir(level, pos, random);
+                else if (random.nextInt(130) == 0) tallSpruce(level, pos, random, generator);
                 else if (random.nextInt(6) == 0) plant(level, pos, Blocks.SHORT_GRASS);
             }
             case "golden_wilds" -> {
@@ -395,26 +394,12 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
             }
         }
     }
-    public static boolean fir(WorldGenLevel level, BlockPos pos, RandomSource random) {
-        int height = 11 + random.nextInt(8);
-        if (pos.getY() + height + 2 >= level.getMaxBuildHeight() || !natural(level.getBlockState(pos.below()))) return false;
-        for (int y = 0; y <= height; y++) for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) {
-            BlockState state = level.getBlockState(pos.offset(x, y, z));
-            if (!state.isAir() && !state.is(BlockTags.REPLACEABLE_BY_TREES) && !state.is(ThemedBlocks.SILVER_FIR_SAPLING)) return false;
-        }
-        for (int y = 3; y <= height; y++) {
-            int radius = y == height ? 0 : Math.min(3, 1 + (height - y) / 5);
-            if (y % 3 == 0) radius = Math.max(1, radius - 1);
-            for (int x = -radius; x <= radius; x++) for (int z = -radius; z <= radius; z++) {
-                if (Math.abs(x) + Math.abs(z) > radius + 1) continue;
-                BlockPos at = pos.offset(x, y, z);
-                if (level.getBlockState(at).canBeReplaced()) level.setBlock(at, ThemedBlocks.SILVER_FIR_LEAVES.defaultBlockState()
-                        .setValue(LeavesBlock.DISTANCE, Math.clamp(Math.abs(x) + Math.abs(z), 1, 6)), 2);
-            }
-        }
-        for (int y = 0; y < height; y++) set(level, pos.above(y), ThemedBlocks.SILVER_FIR_LOG);
-        set(level, pos.below(), Blocks.DIRT);
-        return true;
+    /** Reuse the taiga's tall spruce, keeping alpine density and elevation limits. */
+    public static boolean tallSpruce(WorldGenLevel level, BlockPos pos, RandomSource random,
+                                     net.minecraft.world.level.chunk.ChunkGenerator generator) {
+        return level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.CONFIGURED_FEATURE)
+                .getHolderOrThrow(ReduxConfiguredFeatures.key("taiga/tall/spruce_tall"))
+                .value().place(level, generator, random, pos);
     }
     public static void ancientTree(WorldGenLevel level, BlockPos pos, RandomSource random) {
         int height = 27 + random.nextInt(12);

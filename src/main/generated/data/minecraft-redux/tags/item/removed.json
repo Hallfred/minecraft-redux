@@ -250,6 +250,10 @@
       "required": false
     },
     {
+      "id": "minecraft:jungle_wood",
+      "required": false
+    },
+    {
       "id": "minecraft:light_blue_concrete",
       "required": false
     },
@@ -411,6 +415,14 @@
     },
     {
       "id": "minecraft:stripped_dark_oak_wood",
+      "required": false
+    },
+    {
+      "id": "minecraft:stripped_jungle_log",
+      "required": false
+    },
+    {
+      "id": "minecraft:stripped_jungle_wood",
       "required": false
     },
     {

@@ -149,17 +149,13 @@ public class ThemedBiomeGameTests implements FabricGameTest {
             helper.assertTrue(ThemedLandscapeFeature.Config.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, json).result().isPresent(),
                     "Declared landscape themes must decode: " + definition.name());
         }
-        for (String name : java.util.List.of("grapevine_shrublands", "blooming_dunes", "missing_theme")) {
+        for (String name : java.util.List.of("grapevine_shrublands", "blooming_dunes", "silver_fir", "missing_theme")) {
             var json = new com.google.gson.JsonObject();
             json.addProperty("theme", name);
             var result = ThemedLandscapeFeature.Config.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, json);
             helper.assertTrue(result.error().isPresent() && result.error().orElseThrow().message().contains(name),
                     "Unknown themes need a descriptive codec error: " + name);
         }
-        var sapling = new com.google.gson.JsonObject();
-        sapling.addProperty("theme", "silver_fir");
-        helper.assertTrue(ThemedLandscapeFeature.Config.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, sapling).result().isPresent(),
-                "The standalone fir sapling theme must remain valid");
         helper.succeed();
     }
 
@@ -544,11 +540,22 @@ public class ThemedBiomeGameTests implements FabricGameTest {
     }
 
     @GameTest(template = EMPTY_STRUCTURE)
-    public void firsHaveSilverWoodAndSurvivingFoliage(GameTestHelper helper) {
-        Terrain terrain = new Terrain(helper.getLevel(), "alpine_meadows", 125, Blocks.GRASS_BLOCK);
-        helper.assertTrue(ThemedLandscapeFeature.fir(terrain.level, new BlockPos(8, 125, 8), RandomSource.create(3)), "Fir should grow on an open meadow");
-        helper.assertTrue(terrain.count(ThemedBlocks.SILVER_FIR_LOG) >= 11 && terrain.count(ThemedBlocks.SILVER_FIR_LEAVES) > 40,
-                "Firs must use custom wood and a tall evergreen canopy");
+    public void alpineTreesReuseTallTaigaSpruce(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockPos base = helper.absolutePos(new BlockPos(5, 2, 5));
+        for (BlockPos pos : BlockPos.betweenClosed(base.offset(-4, -1, -4), base.offset(4, 26, 4))) {
+            level.setBlock(pos, pos.getY() < base.getY() ? Blocks.GRASS_BLOCK.defaultBlockState() : Blocks.AIR.defaultBlockState(), 2);
+        }
+        helper.assertTrue(ThemedLandscapeFeature.tallSpruce(level, base, RandomSource.create(3), level.getChunkSource().getGenerator()),
+                "The reused taiga feature must grow on alpine soil");
+        int logs = 0;
+        for (int y = 0; y < 26; y++) if (level.getBlockState(base.above(y)).is(Blocks.SPRUCE_LOG)) logs++;
+        helper.assertTrue(logs >= 15, "Alpine spruce must use the tall taiga trunk");
+        for (String name : java.util.List.of("silver_fir_log", "silver_fir_leaves", "silver_fir_sapling")) {
+            var id = com.haugen.redux.MinecraftRedux.id(name);
+            helper.assertTrue(!net.minecraft.core.registries.BuiltInRegistries.BLOCK.containsKey(id)
+                    && !net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(id), "Silver fir blocks and items must be removed");
+        }
         helper.succeed();
     }
 
