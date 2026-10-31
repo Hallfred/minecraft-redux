@@ -19,6 +19,7 @@ public final class ReduxBiomes {
     public static final ResourceKey<Biome> GOLDEN_WILDS = register("golden_wilds", Biomes.SAVANNA);
     public static final ResourceKey<Biome> CYPRESS_FIELDS = register("cypress_fields", Biomes.FOREST);
     public static final ResourceKey<Biome> MARBLE_CLIFFS = register("marble_cliffs", Biomes.STONY_SHORE);
+    public static final ResourceKey<Biome> WOODED_MARBLE_CLIFFS = register("wooded_marble_cliffs", Biomes.STONY_SHORE);
     public static final ResourceKey<Biome> ALPINE_MASSIF = register("alpine_massif", Biomes.JAGGED_PEAKS);
     public static final ResourceKey<Biome> ALPINE_MEADOWS = register("alpine_meadows", Biomes.MEADOW);
     public static final ResourceKey<Biome> TROPICAL_BASIN = register("tropical_basin", Biomes.JUNGLE);

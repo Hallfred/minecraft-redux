@@ -105,7 +105,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
         int depth = noise.depth(x, z, 2);
         // Fade elevation changes toward neighboring biomes instead of making a raised biome-sized platform.
         double edge = switch (theme) {
-            case "grapevine_fields", "cypress_fields", "marsh", "bamboo_wetlands", "marble_cliffs", "tropical_basin" -> biomeEdge(pos, theme, biomes);
+            case "grapevine_fields", "cypress_fields", "marsh", "bamboo_wetlands", "marble_cliffs", "wooded_marble_cliffs", "tropical_basin" -> biomeEdge(pos, theme, biomes);
             default -> 1;
         };
         switch (theme) {
@@ -137,9 +137,11 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
                 column(level, pos, (int)Math.round(mix(height, lowlands, weight)), cover, Blocks.DIRT, 1, depth + 3);
             }
             case "marsh", "bamboo_wetlands" -> wetland(level, pos, theme.equals("bamboo_wetlands"), noise, edge, depth);
-            case "marble_cliffs" -> {
+            case "marble_cliffs", "wooded_marble_cliffs" -> {
                 double lift = Math.max(0, 83 + noise.field(x, z, 74, 12) * 10 - height);
-                int top = (int)Math.round(height + lift * (1 - smooth(88, 112, height)) * edge);
+                // A shallow three-block apron leads into the steeper upper face.
+                int top = (int)Math.round(height + (Math.min(3, lift) * smooth(0, 0.45, edge)
+                        + Math.max(0, lift - 3) * smooth(0.25, 1, edge)) * (1 - smooth(88, 112, height)));
                 if (height >= 60 && height < 112) {
                     double warp = noise.field(x, z, 55, 13) * 5;
                     for (int y = Math.max(level.getMinBuildHeight(), height - 8 - depth); y < top; y++) {
@@ -164,7 +166,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
                 // Grass and dirt cap a stone horizon above the exposed marble bands.
                 if (top > level.getSeaLevel() && level.isEmptyBlock(pos.atY(top))) {
                     column(level, pos.atY(top), top, Blocks.STONE, Blocks.STONE, depth + 4, 0);
-                    column(level, pos.atY(top), top, Blocks.GRASS_BLOCK, Blocks.DIRT, 1, depth + 1);
+                    column(level, pos.atY(top), top, Blocks.GRASS_BLOCK, Blocks.DIRT, 1, 1 + depth / 4);
                 }
             }
             case "tropical_basin" -> {
@@ -217,6 +219,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
     private static double biomeEdge(BlockPos pos, String theme,
                                     java.util.function.Function<BlockPos, net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> biomes) {
         double weight = 1;
+        boolean cliffs = theme.equals("marble_cliffs") || theme.equals("wooded_marble_cliffs");
         boolean wetland = theme.equals("marsh") || theme.equals("bamboo_wetlands");
         int radius = wetland ? 48 : 12;
         int step = wetland ? 4 : 2;
@@ -224,6 +227,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
             for (int distance = step; distance <= radius; distance += step) {
                 var biome = biomes.apply(pos.relative(direction, distance));
                 boolean same = wetland ? biome.is(ReduxBiomes.MARSH) || biome.is(ReduxBiomes.BAMBOO_WETLANDS)
+                        : cliffs ? biome.is(ReduxBiomes.MARBLE_CLIFFS) || biome.is(ReduxBiomes.WOODED_MARBLE_CLIFFS)
                         : biome.is(ReduxBiomes.byName(theme));
                 if (!same) {
                     int boundary = distance;
@@ -344,7 +348,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
                 } else if (random.nextInt(90) == 0) plant(level, pos, Blocks.BROWN_MUSHROOM);
             }
             case "marsh" -> { if (random.nextInt(14) == 0) plant(level, pos, random.nextInt(4) == 0 ? Blocks.FERN : Blocks.SHORT_GRASS); }
-            case "marble_cliffs" -> {
+            case "marble_cliffs", "wooded_marble_cliffs" -> {
                 if (ground.is(Blocks.GRASS_BLOCK) && random.nextInt(10) == 0)
                     plant(level, pos, random.nextInt(18) == 0 ? com.haugen.redux.content.plant.BiomePlants.LAVENDER : Blocks.SHORT_GRASS);
             }

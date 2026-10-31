@@ -863,15 +863,17 @@ public class ThemedBiomeGameTests implements FabricGameTest {
 
     @GameTest(template = EMPTY_STRUCTURE)
     public void marbleCliffsHaveGrassOverDirtOverStone(GameTestHelper helper) {
-        for (int height : new int[]{75, 100, 120}) {
-            Terrain terrain = new Terrain(helper.getLevel(), "marble_cliffs", height, Blocks.STONE);
+        for (String theme : java.util.List.of("marble_cliffs", "wooded_marble_cliffs")) for (int height : new int[]{75, 100, 120}) {
+            Terrain terrain = new Terrain(helper.getLevel(), theme, height, Blocks.STONE);
             terrain.place(true, 7);
             for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) {
                 BlockPos top = new BlockPos(x, terrain.surface(x, z) - 1, z);
                 helper.assertTrue(terrain.get(top).is(Blocks.GRASS_BLOCK), "Cliffs need a grass surface");
                 BlockPos below = top.below();
                 helper.assertTrue(terrain.get(below).is(Blocks.DIRT), "Cliff grass needs dirt below it");
-                while (terrain.get(below).is(Blocks.DIRT)) below = below.below();
+                int dirt = 0;
+                while (terrain.get(below).is(Blocks.DIRT)) { dirt++; below = below.below(); }
+                helper.assertTrue(dirt <= 2, "Cliff soil must be only one or two dirt blocks thick");
                 helper.assertTrue(terrain.get(below).is(Blocks.STONE), "Cliff dirt needs a stone horizon below it");
             }
         }
@@ -889,6 +891,37 @@ public class ThemedBiomeGameTests implements FabricGameTest {
             logs += terrain.count(Blocks.OAK_LOG);
         }
         helper.assertTrue(logs >= 100, "Golden Wilds should have several oaks per chunk, not occasional plains trees: logs=" + logs);
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void woodedMarbleCliffsHaveDenseForestsAndNaturalPlacement(GameTestHelper helper) {
+        var trees = helper.getLevel().registryAccess().registryOrThrow(Registries.PLACED_FEATURE)
+                .getOrThrow(net.minecraft.resources.ResourceKey.create(Registries.PLACED_FEATURE, MinecraftRedux.id("wooded_marble_cliff_trees")));
+        long logs = 0, leaves = 0;
+        for (int seed = 0; seed < 8; seed++) {
+            Terrain terrain = new Terrain(helper.getLevel(), "wooded_marble_cliffs", 82, Blocks.GRASS_BLOCK);
+            terrain.place(true, seed);
+            trees.placeWithBiomeCheck(terrain.level, helper.getLevel().getChunkSource().getGenerator(), RandomSource.create(seed), new BlockPos(0, 82, 0));
+            logs += terrain.count(Blocks.OAK_LOG) + terrain.count(Blocks.BIRCH_LOG);
+            leaves += terrain.count(Blocks.OAK_LEAVES) + terrain.count(Blocks.BIRCH_LEAVES);
+        }
+        helper.assertTrue(logs > 250 && leaves > 1000, "Wooded cliffs need dense forest on their soil cap: logs=" + logs + " leaves=" + leaves);
+        helper.assertTrue(com.haugen.redux.worldgen.ReduxBiomePlacement.select(Biomes.STONY_SHORE, 0.5F, 0.5F, 0.5F).equals(ReduxBiomes.WOODED_MARBLE_CLIFFS), "Humid warm shores must select wooded cliffs");
+        helper.assertTrue(com.haugen.redux.worldgen.ReduxBiomePlacement.select(Biomes.STONY_SHORE, 0.5F, -0.5F, 0.5F).equals(ReduxBiomes.MARBLE_CLIFFS), "Dry warm shores must retain open cliffs");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void marbleCliffFootSlopesGentlyBeforeTheUpperFace(GameTestHelper helper) {
+        for (String theme : java.util.List.of("marble_cliffs", "wooded_marble_cliffs")) {
+            Terrain terrain = new Terrain(helper.getLevel(), theme, 65, Blocks.CALCITE);
+            terrain.biomeBoundaryX = 16;
+            terrain.place(true, 7);
+            int foot = terrain.surface(13, 8), edge = terrain.surface(15, 8), inland = terrain.surface(3, 8);
+            helper.assertTrue(foot > edge && foot - edge <= 3, "The bottom should rise in a short gentle apron");
+            helper.assertTrue(inland - foot >= 5, "The upper cliff must remain pronounced above its foot");
+        }
         helper.succeed();
     }
 

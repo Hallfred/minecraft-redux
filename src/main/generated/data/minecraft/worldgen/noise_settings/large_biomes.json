@@ -596,7 +596,8 @@
               "if_true": {
                 "type": "minecraft:biome",
                 "biome_is": [
-                  "minecraft-redux:marble_cliffs"
+                  "minecraft-redux:marble_cliffs",
+                  "minecraft-redux:wooded_marble_cliffs"
                 ]
               },
               "then_run": {

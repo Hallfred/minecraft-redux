@@ -43176,7 +43176,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:marble_cliffs",
+          "biome": "minecraft-redux:wooded_marble_cliffs",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -43252,6 +43252,36 @@
             ],
             "humidity": [
               -1,
+              0.1
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.15,
+              0.2
+            ],
+            "weirdness": [
+              0.56666666,
+              1
+            ]
+          }
+        },
+        {
+          "biome": "minecraft-redux:wooded_marble_cliffs",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -1,
+              -0.375
+            ],
+            "humidity": [
+              0.1,
               1
             ],
             "offset": 0,
@@ -47632,6 +47662,36 @@
             ],
             "humidity": [
               -1,
+              0.1
+            ],
+            "offset": 0,
+            "temperature": [
+              -0.15,
+              0.2
+            ],
+            "weirdness": [
+              0.93333334,
+              1
+            ]
+          }
+        },
+        {
+          "biome": "minecraft-redux:wooded_marble_cliffs",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.375,
+              -0.2225
+            ],
+            "humidity": [
+              0.1,
               1
             ],
             "offset": 0,
@@ -47662,6 +47722,36 @@
             ],
             "humidity": [
               -1,
+              0.1
+            ],
+            "offset": 0,
+            "temperature": [
+              0.2,
+              0.4
+            ],
+            "weirdness": [
+              0.93333334,
+              1
+            ]
+          }
+        },
+        {
+          "biome": "minecraft-redux:wooded_marble_cliffs",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.375,
+              -0.2225
+            ],
+            "humidity": [
+              0.1,
               1
             ],
             "offset": 0,
@@ -47692,6 +47782,36 @@
             ],
             "humidity": [
               -1,
+              0.1
+            ],
+            "offset": 0,
+            "temperature": [
+              0.4,
+              0.55
+            ],
+            "weirdness": [
+              0.93333334,
+              1
+            ]
+          }
+        },
+        {
+          "biome": "minecraft-redux:wooded_marble_cliffs",
+          "parameters": {
+            "continentalness": [
+              -0.2,
+              -0.11
+            ],
+            "depth": [
+              -0.005,
+              0
+            ],
+            "erosion": [
+              -0.375,
+              -0.2225
+            ],
+            "humidity": [
+              0.1,
               1
             ],
             "offset": 0,

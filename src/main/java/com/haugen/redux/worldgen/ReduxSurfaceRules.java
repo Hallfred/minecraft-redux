@@ -14,7 +14,7 @@ public final class ReduxSurfaceRules {
     public static RuleSource makeRules() {
         var wet = isBiome(ReduxBiomes.MARSH, ReduxBiomes.TROPICAL_BASIN, ReduxBiomes.BAMBOO_WETLANDS);
         var scorched = isBiome(ReduxBiomes.SCORCHED_DUNES);
-        var cliffs = isBiome(ReduxBiomes.MARBLE_CLIFFS);
+        var cliffs = isBiome(ReduxBiomes.MARBLE_CLIFFS, ReduxBiomes.WOODED_MARBLE_CLIFFS);
         var alpine = isBiome(ReduxBiomes.ALPINE_MASSIF);
         return ifTrue(abovePreliminarySurface(), sequence(
             ifTrue(wet, sequence(

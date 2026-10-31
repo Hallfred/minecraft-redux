@@ -335,6 +335,16 @@
       "minecraft-redux:spawns_warm_goats"
     ]
   },
+  "wooded_marble_cliffs": {
+    "vanilla_source": "minecraft:stony_shore",
+    "tags": [
+      "minecraft-redux:is_coast",
+      "minecraft-redux:cliffs",
+      "minecraft:is_forest",
+      "minecraft-redux:has_crab",
+      "minecraft-redux:spawns_warm_goats"
+    ]
+  },
   "marsh": {
     "vanilla_source": "minecraft:swamp",
     "tags": [

@@ -33,6 +33,7 @@
     "minecraft-redux:savanna_slopes",
     "minecraft-redux:scorched_dunes",
     "minecraft-redux:shrubland",
-    "minecraft-redux:wintry_lowlands"
+    "minecraft-redux:wintry_lowlands",
+    "minecraft-redux:wooded_marble_cliffs"
   ]
 }

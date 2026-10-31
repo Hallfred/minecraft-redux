@@ -22,7 +22,7 @@ final class ReduxGrapevineProvider {
 		save(output, cache, saves, "data/minecraft/tags/block/sword_efficient.json", blockTag());
 		save(output, cache, saves, "data/minecraft/tags/block/maintains_farmland.json", blockTag());
 		save(output, cache, saves, "data/minecraft-redux/tags/worldgen/biome/spawns_warm_goats.json",
-				json("{ 'replace': false, 'values': ['minecraft-redux:grapevine_fields', 'minecraft-redux:marble_cliffs'] }"));
+				json("{ 'replace': false, 'values': ['minecraft-redux:grapevine_fields', 'minecraft-redux:marble_cliffs', 'minecraft-redux:wooded_marble_cliffs'] }"));
 		ReduxGrapevineAssets.generate(output, cache);
 
 		save(output, cache, saves, "assets/minecraft-redux/blockstates/golden_grass.json",

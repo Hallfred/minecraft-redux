@@ -120,7 +120,7 @@ final class ReduxContentValidation {
                 themes.removeAll(reached);
                 throw new IllegalStateException("Unreachable original biomes in overworld.json: " + themes);
             }
-            MinecraftRedux.LOGGER.info("Validated tag coverage for {} authored biomes, explicit climate placement for all 13 themes, and feature ordering across {} dimension biomes",
+            MinecraftRedux.LOGGER.info("Validated tag coverage for {} authored biomes, explicit climate placement for all landscape themes, and feature ordering across {} dimension biomes",
                     loaded.size(), source.possibleBiomes().size());
         } catch (IOException exception) { throw new UncheckedIOException(exception); }
     }

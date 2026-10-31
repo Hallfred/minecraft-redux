@@ -7,6 +7,7 @@
     },
     "minecraft-redux:basalt_cliffs",
     "minecraft-redux:frozen_cliffs",
-    "minecraft-redux:marble_cliffs"
+    "minecraft-redux:marble_cliffs",
+    "minecraft-redux:wooded_marble_cliffs"
   ]
 }

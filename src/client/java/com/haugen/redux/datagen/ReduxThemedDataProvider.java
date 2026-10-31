@@ -45,8 +45,8 @@ final class ReduxThemedDataProvider implements DataProvider {
         tag("worldgen/biome", "minecraft-redux", "has_bass", "marsh", "bamboo_wetlands", "tropical_basin", "cypress_fields");
         tag("worldgen/biome", "minecraft-redux", "has_catfish", "marsh", "bamboo_wetlands", "tropical_basin");
         tag("worldgen/biome", "minecraft-redux", "has_lizard", "golden_wilds", "scorched_dunes", "cypress_fields", "grapevine_fields", "petrified_badlands");
-        tag("worldgen/biome", "minecraft-redux", "has_vulture", "scorched_dunes", "petrified_badlands", "golden_wilds", "marble_cliffs", "charred_forest");
-        tag("worldgen/biome", "minecraft-redux", "spawns_warm_goats", "grapevine_fields", "marble_cliffs");
+        tag("worldgen/biome", "minecraft-redux", "has_vulture", "scorched_dunes", "petrified_badlands", "golden_wilds", "marble_cliffs", "wooded_marble_cliffs", "charred_forest");
+        tag("worldgen/biome", "minecraft-redux", "spawns_warm_goats", "grapevine_fields", "marble_cliffs", "wooded_marble_cliffs");
         JsonObject lang = new JsonObject();
         ThemedBlocks.ALL.keySet().forEach(name -> lang.addProperty("block.minecraft-redux." + name, title(name)));
         ReduxBiomes.definitions().forEach(definition -> lang.addProperty("biome.minecraft-redux." + definition.name(), title(definition.name())));

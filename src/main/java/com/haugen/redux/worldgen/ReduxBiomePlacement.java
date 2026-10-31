@@ -45,19 +45,20 @@ public final class ReduxBiomePlacement {
                 return true;
             }
         }
-        // Shore entries can span several temperature bands. Keep their colder part intact.
+        // Split shore temperature and humidity so both cliff variants have natural climate cells.
         if (w > 0 && original.equals(Biomes.STONY_SHORE)) {
-            long boundary = Climate.quantizeCoord(-0.15F);
-            if (temperature.min() < boundary && temperature.max() > boundary) {
-                var warm = ReduxBiomes.MARBLE_CLIFFS;
-                for (float depth : new float[]{0, 1}) {
-                    output.accept(Pair.of(Climate.parameters(new Climate.Parameter(temperature.min(), boundary), humidity,
-                            continents, erosion, Climate.Parameter.point(depth), weirdness, offset), original));
-                    output.accept(Pair.of(Climate.parameters(new Climate.Parameter(boundary, temperature.max()), humidity,
-                            continents, erosion, Climate.Parameter.point(depth), weirdness, offset), warm));
-                }
-                return true;
+            long[] temperatures = {temperature.min(), Math.clamp(Climate.quantizeCoord(-0.15F), temperature.min(), temperature.max()), temperature.max()};
+            long[] humidities = {humidity.min(), Math.clamp(Climate.quantizeCoord(0.1F), humidity.min(), humidity.max()), humidity.max()};
+            for (int ti = 0; ti < 2; ti++) for (int hi = 0; hi < 2; hi++) {
+                if (temperatures[ti] == temperatures[ti + 1] || humidities[hi] == humidities[hi + 1]) continue;
+                var temp = new Climate.Parameter(temperatures[ti], temperatures[ti + 1]);
+                var humid = new Climate.Parameter(humidities[hi], humidities[hi + 1]);
+                var shore = select(original, Climate.unquantizeCoord((temp.min() + temp.max()) / 2),
+                        Climate.unquantizeCoord((humid.min() + humid.max()) / 2), w);
+                for (float depth : new float[]{0, 1}) output.accept(Pair.of(Climate.parameters(temp, humid,
+                        continents, erosion, Climate.Parameter.point(depth), weirdness, offset), shore));
             }
+            return true;
         }
         var selected = select(original, t, h, w);
         if (selected.equals(original)) return false;
@@ -81,7 +82,7 @@ public final class ReduxBiomePlacement {
         if ((original.equals(Biomes.BADLANDS) || original.equals(Biomes.ERODED_BADLANDS) || original.equals(Biomes.WOODED_BADLANDS)) && w < 0)
             return ReduxBiomes.PETRIFIED_BADLANDS;
         if (original.equals(Biomes.DESERT) && h < -0.1 && w > 0) return ReduxBiomes.SCORCHED_DUNES;
-        if (original.equals(Biomes.STONY_SHORE) && t > -0.15 && w > 0) return ReduxBiomes.MARBLE_CLIFFS;
+        if (original.equals(Biomes.STONY_SHORE) && t > -0.15 && w > 0) return h > 0.1F ? ReduxBiomes.WOODED_MARBLE_CLIFFS : ReduxBiomes.MARBLE_CLIFFS;
         if (original.equals(Biomes.MEADOW) && w < 0) return ReduxBiomes.ALPINE_MEADOWS;
         if ((original.equals(Biomes.JAGGED_PEAKS) || original.equals(Biomes.FROZEN_PEAKS) || original.equals(Biomes.STONY_PEAKS)) && w > 0)
             return ReduxBiomes.ALPINE_MASSIF;

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft-redux:themed_landscape",
+  "config": {
+    "theme": "wooded_marble_cliffs",
+    "terrain": true
+  }
+}
