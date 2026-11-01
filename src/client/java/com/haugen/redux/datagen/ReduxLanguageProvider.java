@@ -17,6 +17,11 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
 
     @Override
     public void generateTranslations(HolderLookup.Provider registryLookup, TranslationBuilder translationBuilder) {
+        translationBuilder.add("entity.minecraft-redux.end_enderman", "End Enderman");
+        translationBuilder.add("entity.minecraft-redux.end_islands_enderman", "End Islands Enderman");
+        translationBuilder.add("entity.minecraft-redux.ender_bullet", "Ender Bullet");
+        translationBuilder.add("item.minecraft-redux.end_enderman_spawn_egg", "End Enderman Spawn Egg");
+        translationBuilder.add("item.minecraft-redux.end_islands_enderman_spawn_egg", "End Islands Enderman Spawn Egg");
         ReduxMobTranslations.addTranslations(translationBuilder);
         WildlifeTranslations.addTranslations(translationBuilder);
         translationBuilder.add("message.minecraft-redux.surface_safe", "Evil has been banished from the surface.");

@@ -23,14 +23,12 @@ public class BaseEndermanModel<T extends GeoAnimatable> extends DefaultedEntityG
     public void setCustomAnimations(T animatable, long instanceId, AnimationState<T> animationState) {
         if (!turnsHead) return;
 
-        GeoBone head = getAnimationProcessor().getBone("head");
-        if (head == null) return;
-        if (head.getChildBones().isEmpty()) return;
-        GeoBone headRotation = head.getChildBones().getFirst();
+        // Only this joint is intended for looking around. Other children can be jaws.
+        GeoBone headRotation = getAnimationProcessor().getBone("head_rotation");
         if (headRotation == null) return;
 
         EntityModelData entityData = animationState.getData(DataTickets.ENTITY_MODEL_DATA);
-        assert entityData != null;
+        if (entityData == null) return;
         headRotation.setRotX(entityData.headPitch() * Mth.DEG_TO_RAD);
         headRotation.setRotY(entityData.netHeadYaw() * Mth.DEG_TO_RAD);
     }

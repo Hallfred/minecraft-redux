@@ -30,20 +30,29 @@ public class BaseEndermanEntityRenderer<T extends BaseEnderman> extends GeoEntit
                 animation,
                 getGlowTexture(enderman),
                 turnsHead);
+        if (enderman == com.haugen.redux.registry.ReduxEntities.END_ISLANDS_ENDERMAN) {
+            addRenderLayer(new EndermanGlowLayer<>(this, MinecraftRedux.id(
+                    "textures/entity/end_islands_enderman/end_islands_enderman_glow_2.png")));
+            addRenderLayer(new EndermanGlowLayer<>(this, MinecraftRedux.id(
+                    "textures/entity/end_islands_enderman/end_islands_enderman_glow_3.png")));
+        }
     }
 
     public BaseEndermanEntityRenderer(EntityRendererProvider.Context renderManager, ResourceLocation assetPath, ResourceLocation texture, ResourceLocation animation, ResourceLocation glow, boolean turnsHead) {
         super(renderManager, new BaseEndermanModel<>(assetPath, turnsHead, texture, animation));
+        shadowRadius = 0.5F;
+        addRenderLayer(new EndermanGlowLayer<>(this, glow));
+        addRenderLayer(new EndermanHeldBlockLayer<>(this, this::getAnimatable));
     }
 
     public static ResourceLocation getTexture(EntityType<?> enderman) {
         String name = BuiltInRegistries.ENTITY_TYPE.getKey(enderman).getPath();
-        return ResourceLocation.fromNamespaceAndPath(MinecraftRedux.MOD_ID, "%s/%s".formatted(name.replace("_enderman", ""), name));
+        return ResourceLocation.fromNamespaceAndPath(MinecraftRedux.MOD_ID, "%s/%s".formatted(name, name));
     }
 
     public static ResourceLocation getGlowTexture(EntityType<?> enderman) {
         String name = BuiltInRegistries.ENTITY_TYPE.getKey(enderman).getPath();
-        return ResourceLocation.fromNamespaceAndPath(MinecraftRedux.MOD_ID, "textures/entity/%s/%s_glow.png".formatted(name.replace("_enderman", ""), name));
+        return ResourceLocation.fromNamespaceAndPath(MinecraftRedux.MOD_ID, "textures/entity/%s/%s_glow.png".formatted(name, name));
     }
 
     @Override

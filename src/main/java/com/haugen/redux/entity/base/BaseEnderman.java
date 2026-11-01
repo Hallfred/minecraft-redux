@@ -64,12 +64,14 @@ public abstract class BaseEnderman extends EnderMan implements GeoEntity {
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this, 5, state -> {
+            EndermanMovementAnimation.updateSpeed(state, this, isCreepy() && playRunAnimWhenAngry());
+            boolean carrying = getCarriedBlock() != null;
             if (state.isMoving()) {
                 state.getController().setAnimation(isCreepy() && playRunAnimWhenAngry() ?
-                        EndermanConstantAnimations.RUN :
-                        EndermanConstantAnimations.WALK);
+                        (carrying ? EndermanConstantAnimations.RUN_HOLDING : EndermanConstantAnimations.RUN) :
+                        (carrying ? EndermanConstantAnimations.WALK_HOLDING : EndermanConstantAnimations.WALK));
             } else {
-                state.getController().setAnimation(EndermanConstantAnimations.IDLE);
+                state.getController().setAnimation(carrying ? EndermanConstantAnimations.IDLE_HOLDING : EndermanConstantAnimations.IDLE);
             }
             return PlayState.CONTINUE;
         }));
@@ -81,15 +83,8 @@ public abstract class BaseEnderman extends EnderMan implements GeoEntity {
             return PlayState.CONTINUE;
         }));
 
-        controllers.add(new AnimationController<>(this, "hold_controller", 5, state -> {
-            if (canPickupBlocks()) return PlayState.STOP;
-            if (getCarriedBlock() == null) return PlayState.STOP;
-            state.getController().setAnimation(EndermanConstantAnimations.HOLDING);
-            return PlayState.CONTINUE;
-        }));
-
         controllers.add(new AnimationController<>(this, "attack_controller", 5, state -> {
-            if (!playArmSwingAnimWhenAttacking()) return PlayState.STOP;
+            if (!playArmSwingAnimWhenAttacking() || getCarriedBlock() != null) return PlayState.STOP;
             if (getAttackAnim(state.getPartialTick()) == 0) return PlayState.STOP;
             state.getController().setAnimation(EndermanConstantAnimations.ATTACK);
             return PlayState.CONTINUE;

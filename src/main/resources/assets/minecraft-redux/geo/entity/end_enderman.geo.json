@@ -261,7 +261,8 @@
               ]
             }
           ]
-        }
+        },
+        {"name": "held_block", "parent": "left_arm", "pivot": [0, 3, 3]}
       ]
     }
   ]
