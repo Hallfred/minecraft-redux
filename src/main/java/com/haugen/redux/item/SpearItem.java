@@ -1,4 +1,3 @@
-// Adapted from VanillaBackport's SpearItem and kinetic weapon settings. See THIRD_PARTY_NOTICES.md.
 package com.haugen.redux.item;
 
 import com.haugen.redux.content.spear.SpearCombat;

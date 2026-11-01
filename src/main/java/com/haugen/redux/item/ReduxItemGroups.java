@@ -76,7 +76,8 @@ public final class ReduxItemGroups {
             Stream.of(
                     ReduxItems.WILDFIRE_CROWN,
                     ReduxItems.TOTEM_OF_FREEZING,
-                    ReduxItems.TOTEM_OF_ILLUSION
+                    ReduxItems.TOTEM_OF_ILLUSION,
+                    ReduxItems.SILVER_SWORD
             ).map(item -> item.get().getDefaultInstance()).forEach(event::add);
         }
     }
