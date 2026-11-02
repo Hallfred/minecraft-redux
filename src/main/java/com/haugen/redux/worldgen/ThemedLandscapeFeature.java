@@ -48,7 +48,8 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
             // Lake-stage excavation precedes ores and vegetation, after neighboring terrain passes finish.
             BlockPos center = groundSurface(level, x0 + 4 + random.nextInt(8), z0 + 4 + random.nextInt(8));
             int rarity = theme.equals("cypress_fields") ? 14 : 9;
-            if (biomes.apply(center).is(ReduxBiomes.byName(theme)) && random.nextInt(rarity) == 1) {
+            if (!StructureClearance.blocksOrigin(level, center)
+                    && biomes.apply(center).is(ReduxBiomes.byName(theme)) && random.nextInt(rarity) == 1) {
                 spring(level, center, theme.equals("tropical_basin"), noise);
             }
             return true;
@@ -57,14 +58,14 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
             BlockPos pos = context.config().terrain()
                     ? level.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR_WG, new BlockPos(x, 0, z))
                     : groundSurface(level, x, z);
-            if (!biomes.apply(pos).is(ReduxBiomes.byName(theme))) continue;
+            if (StructureClearance.blocksOrigin(level, pos) || !biomes.apply(pos).is(ReduxBiomes.byName(theme))) continue;
             if (context.config().terrain()) terrain(level, pos, theme, noise, biomes);
             else decorate(level, pos, theme, random, noise, context.chunkGenerator());
         }
         if (!context.config().terrain()) {
             BlockPos center = groundSurface(level, x0 + 4 + random.nextInt(8), z0 + 4 + random.nextInt(8));
             // Earlier tree features can raise the heightmap into their crowns. Landmarks belong on soil.
-            if (biomes.apply(center).is(ReduxBiomes.byName(theme))) {
+            if (!StructureClearance.blocksOrigin(level, center) && biomes.apply(center).is(ReduxBiomes.byName(theme))) {
                 if (theme.equals("ancient_forest")) ancientTree(level, center, random);
                 if (theme.equals("petrified_badlands") && random.nextInt(42) == 0) fossil(level, center);
             }

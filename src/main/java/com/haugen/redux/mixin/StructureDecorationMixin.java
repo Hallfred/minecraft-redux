@@ -1,0 +1,20 @@
+package com.haugen.redux.mixin;
+
+import com.haugen.redux.worldgen.StructureClearance;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import org.spongepowered.asm.mixin.Mixin;
+
+@Mixin(ChunkGenerator.class)
+public abstract class StructureDecorationMixin {
+    @WrapMethod(method = "applyBiomeDecoration")
+    private void redux$reserveStructures(WorldGenLevel world, ChunkAccess chunk, StructureManager manager, Operation<Void> original) {
+        try (var ignored = StructureClearance.begin(world, chunk.getPos(), manager)) {
+            original.call(world, chunk, manager);
+        }
+    }
+}

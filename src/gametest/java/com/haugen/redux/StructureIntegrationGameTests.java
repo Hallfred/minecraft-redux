@@ -387,7 +387,9 @@ public class StructureIntegrationGameTests implements FabricGameTest {
                 var generator = level.getChunkSource().getGenerator();
                 var context = new Structure.GenerationContext(level.registryAccess(), generator, generator.getBiomeSource(),
                         level.getChunkSource().randomState(), level.getStructureManager(), seed, new ChunkPos(100, 100), level, biome -> true);
-                var stub = structure.findValidGenerationPoint(context);
+                // Exercise assembly separately from production terrain rejection, which has dedicated tests.
+                var stub = structure instanceof net.minecraft.world.level.levelgen.structure.structures.JigsawStructure jigsaw
+                        ? jigsaw.findGenerationPoint(context) : structure.findValidGenerationPoint(context);
                 if (stub.isEmpty()) continue;
                 int pieces = stub.get().getPiecesBuilder().build().pieces().size();
                 largest = Math.max(largest, pieces);

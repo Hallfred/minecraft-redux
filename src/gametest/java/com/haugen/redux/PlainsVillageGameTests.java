@@ -291,10 +291,11 @@ public class PlainsVillageGameTests implements FabricGameTest {
         var remaining = new HashSet<>(expected);
         var ops = level.registryAccess().createSerializationContext(JsonOps.INSTANCE);
         for (int seed = 0; seed < 512 && !remaining.isEmpty(); seed++) {
-            var start = village.generate(level.registryAccess(), generator, generator.getBiomeSource(),
-                    level.getChunkSource().randomState(), level.getStructureManager(), seed,
-                    new ChunkPos(0, 0), 0, level, biome -> true);
-            for (var piece : start.getPieces()) {
+            var context = new Structure.GenerationContext(level.registryAccess(), generator, generator.getBiomeSource(),
+                    level.getChunkSource().randomState(), level.getStructureManager(), seed, new ChunkPos(0, 0), level, biome -> true);
+            // This is a pool-coverage test; terrain acceptance is checked separately on safe-height fixtures.
+            var stub = ((JigsawStructure) village).findGenerationPoint(context).orElseThrow();
+            for (var piece : stub.getPiecesBuilder().build().pieces()) {
                 if (!(piece instanceof PoolElementStructurePiece poolPiece)) continue;
                 var encoded = StructurePoolElement.CODEC.encodeStart(ops, poolPiece.getElement()).getOrThrow().getAsJsonObject();
                 if (encoded.has("location")) {

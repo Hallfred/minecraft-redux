@@ -17,7 +17,8 @@
                                                 "com.haugen.redux.RobustnessGameTests",
                                                 "com.haugen.redux.WorldgenBoundaryGameTests",
                                                 "com.haugen.redux.WorldPresetGameTests",
-                                                "com.haugen.redux.StructureIntegrationGameTests"
+                                                "com.haugen.redux.StructureIntegrationGameTests",
+                                                "com.haugen.redux.StructureTerrainGameTests"
                                             ]
                     }
 }
