@@ -1,0 +1,41 @@
+{
+  "parent": "minecraft-redux:redux/digging_deeper",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond"
+    },
+    "title": {
+      "text": "DIAMONDS!"
+    },
+    "description": {
+      "text": "Obtain a Diamond"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:diamond"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ],
+  "redux_position": [
+    -10,
+    8
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft-redux:redux/hot_topic",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_ingot"
+    },
+    "title": {
+      "text": "Silver Lining"
+    },
+    "description": {
+      "text": "Obtain a Silver Ingot (Coming soon)"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "minecraft:impossible",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ],
+  "redux_position": [
+    -10,
+    0
+  ]
+}

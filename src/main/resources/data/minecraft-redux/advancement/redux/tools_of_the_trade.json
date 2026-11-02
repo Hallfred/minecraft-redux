@@ -1,0 +1,49 @@
+{
+  "parent": "minecraft-redux:redux/steel_yourself",
+  "display": {
+    "icon": {
+      "id": "minecraft-redux:steel_mattock"
+    },
+    "title": {
+      "text": "Tools of the Trade"
+    },
+    "description": {
+      "text": "Craft any specialized Steel tool"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mattock": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft-redux:steel_mattock"
+      }
+    },
+    "bow": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft-redux:compound_bow"
+      }
+    },
+    "shears": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:shears"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "mattock",
+      "bow",
+      "shears"
+    ]
+  ],
+  "redux_position": [
+    -14,
+    4
+  ]
+}

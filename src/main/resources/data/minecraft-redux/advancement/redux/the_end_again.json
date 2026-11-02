@@ -1,0 +1,37 @@
+{
+  "parent": "minecraft-redux:redux/the_end",
+  "display": {
+    "icon": {
+      "id": "minecraft:end_crystal"
+    },
+    "title": {
+      "text": "The End... Again..."
+    },
+    "description": {
+      "text": "Respawn the Ender Dragon"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "minecraft:summoned_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:ender_dragon"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ],
+  "redux_position": [
+    2,
+    28
+  ]
+}

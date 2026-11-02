@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft-redux:redux/enchanter",
+  "display": {
+    "icon": {
+      "id": "minecraft:bookshelf"
+    },
+    "title": {
+      "text": "Librarian"
+    },
+    "description": {
+      "text": "Craft a Bookshelf"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:bookshelf"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ],
+  "redux_position": [
+    -12,
+    10
+  ]
+}

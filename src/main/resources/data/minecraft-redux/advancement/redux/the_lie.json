@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft-redux:redux/bake_bread",
+  "display": {
+    "icon": {
+      "id": "minecraft:cake"
+    },
+    "title": {
+      "text": "The Lie"
+    },
+    "description": {
+      "text": "Craft a Cake"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:cake"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ],
+  "redux_position": [
+    -8,
+    -4
+  ]
+}

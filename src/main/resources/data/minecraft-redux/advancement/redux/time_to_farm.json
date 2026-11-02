@@ -1,0 +1,70 @@
+{
+  "parent": "minecraft-redux:redux/benchmarking",
+  "display": {
+    "icon": {
+      "id": "minecraft:wooden_hoe"
+    },
+    "title": {
+      "text": "Time to Farm!"
+    },
+    "description": {
+      "text": "Craft a Hoe"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "wooden": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:wooden_hoe"
+      }
+    },
+    "stone": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:stone_hoe"
+      }
+    },
+    "iron": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:iron_hoe"
+      }
+    },
+    "golden": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:golden_hoe"
+      }
+    },
+    "diamond": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:diamond_hoe"
+      }
+    },
+    "netherite": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:netherite_hoe"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "wooden",
+      "stone",
+      "iron",
+      "golden",
+      "diamond",
+      "netherite"
+    ]
+  ],
+  "redux_position": [
+    -4,
+    -4
+  ]
+}

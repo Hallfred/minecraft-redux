@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft-redux:redux/under_pressure",
+  "display": {
+    "icon": {
+      "id": "minecraft:lantern"
+    },
+    "title": {
+      "text": "Light the Way"
+    },
+    "description": {
+      "text": "Craft a Copper Lantern (Coming soon)"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "minecraft:impossible",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ],
+  "redux_position": [
+    -12,
+    2
+  ]
+}

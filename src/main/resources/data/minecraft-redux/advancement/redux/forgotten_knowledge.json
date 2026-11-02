@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft-redux:redux/a_wider_world",
+  "display": {
+    "icon": {
+      "id": "minecraft:paper"
+    },
+    "title": {
+      "text": "Forgotten Knowledge"
+    },
+    "description": {
+      "text": "Discover a rare equipment schematic in a structure (Coming soon)"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "minecraft:impossible",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ],
+  "redux_position": [
+    6,
+    2
+  ]
+}

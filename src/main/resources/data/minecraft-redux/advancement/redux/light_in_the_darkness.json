@@ -1,0 +1,76 @@
+{
+  "parent": "minecraft-redux:redux/benchmarking",
+  "display": {
+    "icon": {
+      "id": "minecraft:campfire"
+    },
+    "title": {
+      "text": "Light in the Darkness"
+    },
+    "description": {
+      "text": "Light a Campfire"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "campfire": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "minecraft:campfire",
+            "properties": {
+              "lit": "true"
+            }
+          },
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "minecraft:flint_and_steel",
+                "minecraft:fire_charge"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "soul_campfire": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "minecraft:soul_campfire",
+            "properties": {
+              "lit": "true"
+            }
+          },
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "minecraft:flint_and_steel",
+                "minecraft:fire_charge"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "campfire",
+      "soul_campfire"
+    ]
+  ],
+  "redux_position": [
+    -6,
+    -2
+  ]
+}

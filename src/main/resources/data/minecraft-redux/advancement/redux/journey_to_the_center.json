@@ -1,0 +1,49 @@
+{
+  "parent": "minecraft-redux:redux/stranger_in_a_strange_land",
+  "display": {
+    "icon": {
+      "id": "minecraft:ender_pearl"
+    },
+    "title": {
+      "text": "Journey to the Center"
+    },
+    "description": {
+      "text": "Reach the Central End Island"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "dimension": "minecraft:the_end",
+            "position": {
+              "x": {
+                "min": -128,
+                "max": 128
+              },
+              "z": {
+                "min": -128,
+                "max": 128
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ],
+  "redux_position": [
+    0,
+    24
+  ]
+}

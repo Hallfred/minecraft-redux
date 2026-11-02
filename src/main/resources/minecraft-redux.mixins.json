@@ -3,6 +3,10 @@
   "package": "com.haugen.redux.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "ReduxAdvancementTreeMixin",
+    "AdvancementFurnaceResultMixin",
+    "AdvancementPlayerTravelMixin",
+    "AdvancementCampfireMixin",
     "SteelBlastingMixin",
     "SinglePoolElementAccessor",
     "VillageTerrainMixin",

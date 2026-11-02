@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft-redux:redux/repopulation",
+  "display": {
+    "icon": {
+      "id": "minecraft:saddle"
+    },
+    "title": {
+      "text": "When Pigs Fly"
+    },
+    "description": {
+      "text": "Ride a Pig off a cliff at least five blocks high"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "minecraft:impossible",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ],
+  "redux_position": [
+    -2,
+    -6
+  ]
+}

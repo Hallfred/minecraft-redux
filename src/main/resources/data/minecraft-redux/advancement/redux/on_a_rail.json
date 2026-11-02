@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft-redux:redux/getting_serious",
+  "display": {
+    "icon": {
+      "id": "minecraft:rail"
+    },
+    "title": {
+      "text": "On a Rail"
+    },
+    "description": {
+      "text": "Travel at least 1,000 blocks from your starting point in one Minecart ride"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "minecraft:impossible",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ],
+  "redux_position": [
+    -10,
+    6
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft-redux:redux/into_fire",
+  "display": {
+    "icon": {
+      "id": "minecraft:potion"
+    },
+    "title": {
+      "text": "Local Brewery"
+    },
+    "description": {
+      "text": "Brew a Potion"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "minecraft:brewed_potion",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ],
+  "redux_position": [
+    0,
+    16
+  ]
+}

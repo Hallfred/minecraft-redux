@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft-redux:redux/time_to_farm",
+  "display": {
+    "icon": {
+      "id": "minecraft-redux:cooked_fish"
+    },
+    "title": {
+      "text": "Delicious Fish"
+    },
+    "description": {
+      "text": "Cook a Fish"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "minecraft:impossible",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ],
+  "redux_position": [
+    -4,
+    -6
+  ]
+}

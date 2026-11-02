@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft-redux:redux/hot_topic",
+  "display": {
+    "icon": {
+      "id": "minecraft:copper_ingot"
+    },
+    "title": {
+      "text": "Under Pressure"
+    },
+    "description": {
+      "text": "Smelt Copper"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "minecraft:impossible",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ],
+  "redux_position": [
+    -10,
+    2
+  ]
+}

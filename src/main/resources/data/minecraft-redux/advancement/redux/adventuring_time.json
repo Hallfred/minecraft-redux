@@ -1,0 +1,198 @@
+{
+  "parent": "minecraft-redux:redux/a_wider_world",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_boots"
+    },
+    "title": {
+      "text": "Adventuring Time"
+    },
+    "description": {
+      "text": "Visit all biomes"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "marsh": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biomes": "minecraft-redux:marsh"
+          }
+        }
+      }
+    },
+    "bamboo_wetlands": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biomes": "minecraft-redux:bamboo_wetlands"
+          }
+        }
+      }
+    },
+    "golden_wilds": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biomes": "minecraft-redux:golden_wilds"
+          }
+        }
+      }
+    },
+    "cypress_fields": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biomes": "minecraft-redux:cypress_fields"
+          }
+        }
+      }
+    },
+    "marble_cliffs": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biomes": [
+              "minecraft-redux:marble_cliffs",
+              "minecraft-redux:wooded_marble_cliffs"
+            ]
+          }
+        }
+      }
+    },
+    "alpine_massif": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biomes": "minecraft-redux:alpine_massif"
+          }
+        }
+      }
+    },
+    "alpine_meadows": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biomes": "minecraft-redux:alpine_meadows"
+          }
+        }
+      }
+    },
+    "tropical_basin": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biomes": "minecraft-redux:tropical_basin"
+          }
+        }
+      }
+    },
+    "scorched_dunes": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biomes": "minecraft-redux:scorched_dunes"
+          }
+        }
+      }
+    },
+    "grapevine_fields": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biomes": "minecraft-redux:grapevine_fields"
+          }
+        }
+      }
+    },
+    "ancient_forest": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biomes": "minecraft-redux:ancient_forest"
+          }
+        }
+      }
+    },
+    "charred_forest": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biomes": "minecraft-redux:charred_forest"
+          }
+        }
+      }
+    },
+    "petrified_badlands": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biomes": "minecraft-redux:petrified_badlands"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "marsh"
+    ],
+    [
+      "bamboo_wetlands"
+    ],
+    [
+      "golden_wilds"
+    ],
+    [
+      "cypress_fields"
+    ],
+    [
+      "marble_cliffs"
+    ],
+    [
+      "alpine_massif"
+    ],
+    [
+      "alpine_meadows"
+    ],
+    [
+      "tropical_basin"
+    ],
+    [
+      "scorched_dunes"
+    ],
+    [
+      "grapevine_fields"
+    ],
+    [
+      "ancient_forest"
+    ],
+    [
+      "charred_forest"
+    ],
+    [
+      "petrified_badlands"
+    ]
+  ],
+  "redux_position": [
+    4,
+    0
+  ]
+}

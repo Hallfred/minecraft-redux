@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft-redux:redux/acquire_hardware",
+  "display": {
+    "icon": {
+      "id": "minecraft-redux:steel_ingot"
+    },
+    "title": {
+      "text": "Steel Yourself"
+    },
+    "description": {
+      "text": "Produce a Steel Ingot"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "minecraft:impossible",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ],
+  "redux_position": [
+    -12,
+    4
+  ]
+}

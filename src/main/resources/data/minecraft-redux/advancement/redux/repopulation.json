@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft-redux:redux/time_to_farm",
+  "display": {
+    "icon": {
+      "id": "minecraft:wheat"
+    },
+    "title": {
+      "text": "Repopulation"
+    },
+    "description": {
+      "text": "Breed two animals"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "minecraft:bred_animals",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ],
+  "redux_position": [
+    -2,
+    -4
+  ]
+}

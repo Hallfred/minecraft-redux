@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft-redux:redux/stranger_in_a_strange_land",
+  "display": {
+    "icon": {
+      "id": "minecraft:enchanting_table"
+    },
+    "title": {
+      "text": "Beyond Lapis"
+    },
+    "description": {
+      "text": "Enchant equipment using the new End mineral (Coming soon)"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "minecraft:impossible",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ],
+  "redux_position": [
+    -2,
+    24
+  ]
+}

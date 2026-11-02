@@ -1,0 +1,52 @@
+{
+  "parent": "minecraft-redux:redux/the_end_question",
+  "display": {
+    "icon": {
+      "id": "minecraft:chorus_fruit"
+    },
+    "title": {
+      "text": "Stranger in a Strange Land"
+    },
+    "description": {
+      "text": "Obtain or eat a Chorus Fruit"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:chorus_fruit"
+            ]
+          }
+        ]
+      }
+    },
+    "eat": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:chorus_fruit"
+          ]
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "obtain",
+      "eat"
+    ]
+  ],
+  "redux_position": [
+    0,
+    22
+  ]
+}

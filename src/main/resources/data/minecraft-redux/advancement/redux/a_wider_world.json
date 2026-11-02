@@ -1,0 +1,39 @@
+{
+  "parent": "minecraft-redux:redux/benchmarking",
+  "display": {
+    "icon": {
+      "id": "minecraft:map"
+    },
+    "title": {
+      "text": "A Wider World"
+    },
+    "description": {
+      "text": "Discover a new biome"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biomes": "#minecraft-redux:advancement_biomes"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ],
+  "redux_position": [
+    2,
+    0
+  ]
+}

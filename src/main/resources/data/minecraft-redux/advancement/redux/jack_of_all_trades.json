@@ -1,0 +1,58 @@
+{
+  "parent": "minecraft-redux:redux/tools_of_the_trade",
+  "display": {
+    "icon": {
+      "id": "minecraft-redux:compound_bow"
+    },
+    "title": {
+      "text": "Jack of All Trades"
+    },
+    "description": {
+      "text": "Craft a Mattock, Compound Bow, Scythe, and Snow Shovel (Coming soon)"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "mattock": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft-redux:steel_mattock"
+      }
+    },
+    "bow": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft-redux:compound_bow"
+      }
+    },
+    "scythe": {
+      "trigger": "minecraft:impossible",
+      "conditions": {}
+    },
+    "snow_shovel": {
+      "trigger": "minecraft:impossible",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "mattock"
+    ],
+    [
+      "bow"
+    ],
+    [
+      "scythe"
+    ],
+    [
+      "snow_shovel"
+    ]
+  ],
+  "redux_position": [
+    -16,
+    4
+  ]
+}

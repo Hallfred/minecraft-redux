@@ -1,0 +1,88 @@
+{
+  "parent": "minecraft-redux:redux/acquire_hardware",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_chestplate"
+    },
+    "title": {
+      "text": "Suit Up"
+    },
+    "description": {
+      "text": "Equip a piece of Iron Armor"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "head": {
+      "trigger": "minecraft:tick",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "head": {
+              "items": [
+                "minecraft:iron_helmet"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "chest": {
+      "trigger": "minecraft:tick",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "chest": {
+              "items": [
+                "minecraft:iron_chestplate"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "legs": {
+      "trigger": "minecraft:tick",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "legs": {
+              "items": [
+                "minecraft:iron_leggings"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "feet": {
+      "trigger": "minecraft:tick",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "feet": {
+              "items": [
+                "minecraft:iron_boots"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "head",
+      "chest",
+      "legs",
+      "feet"
+    ]
+  ],
+  "redux_position": [
+    -10,
+    4
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "parent": "minecraft-redux:redux/monster_hunter",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_sword"
+    },
+    "title": {
+      "text": "Overkill"
+    },
+    "description": {
+      "text": "Deal at least nine hearts of damage in one attack"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "damage": {
+          "taken": {
+            "min": 18
+          },
+          "type": {
+            "is_direct": true,
+            "direct_entity": {
+              "type": "minecraft:player"
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ],
+  "redux_position": [
+    6,
+    -2
+  ]
+}
