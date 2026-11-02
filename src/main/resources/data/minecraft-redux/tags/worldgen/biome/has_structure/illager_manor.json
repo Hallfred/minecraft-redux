@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:dark_forest",
+    "minecraft-redux:ancient_forest",
+    "minecraft-redux:moonlight_grove",
+    "minecraft-redux:moonlight_valley",
+    "minecraft-redux:mirage_isles",
+    "minecraft-redux:lavender_forest"
+  ]
+}

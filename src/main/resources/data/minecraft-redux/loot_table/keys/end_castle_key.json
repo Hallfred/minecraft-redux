@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:empty",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:trial_key",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": "{\"fallback\":\"End Castle Key\",\"translate\":\"item.dnt.end_castle_key\"}",
+                "minecraft:custom_model_data": 721
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:empty",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:ominous_trial_key",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": "{\"fallback\":\"End Ship Key\",\"translate\":\"item.dnt.end_ship_key\"}",
+                "minecraft:custom_model_data": 720
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

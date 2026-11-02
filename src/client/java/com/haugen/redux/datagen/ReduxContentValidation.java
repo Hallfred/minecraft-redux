@@ -90,9 +90,9 @@ final class ReduxContentValidation {
                 } catch (IOException exception) { throw new UncheckedIOException(exception); }
             }
         });
-        var dimension = ResourceLocation.withDefaultNamespace("dimension/overworld.json");
+        var dimension = ResourceLocation.withDefaultNamespace("worldgen/world_preset/normal.json");
         try (var reader = resources.getResourceOrThrow(dimension).openAsReader()) {
-            var json = JsonParser.parseReader(reader).getAsJsonObject().getAsJsonObject("generator").getAsJsonObject("biome_source");
+            var json = JsonParser.parseReader(reader).getAsJsonObject().getAsJsonObject("dimensions").getAsJsonObject("minecraft:overworld").getAsJsonObject("generator").getAsJsonObject("biome_source");
             var source = (net.minecraft.world.level.biome.MultiNoiseBiomeSource) net.minecraft.world.level.biome.BiomeSource.CODEC
                     .parse(registries.createSerializationContext(JsonOps.INSTANCE), json).getOrThrow();
             FeatureSorter.buildFeaturesPerStep(source.possibleBiomes().stream().toList(), biome -> biome.value().getGenerationSettings().features(), true);
@@ -118,7 +118,7 @@ final class ReduxContentValidation {
             }
             if (!reached.containsAll(themes)) {
                 themes.removeAll(reached);
-                throw new IllegalStateException("Unreachable original biomes in overworld.json: " + themes);
+                throw new IllegalStateException("Unreachable original biomes in the normal world preset: " + themes);
             }
             MinecraftRedux.LOGGER.info("Validated tag coverage for {} authored biomes, explicit climate placement for all landscape themes, and feature ordering across {} dimension biomes",
                     loaded.size(), source.possibleBiomes().size());

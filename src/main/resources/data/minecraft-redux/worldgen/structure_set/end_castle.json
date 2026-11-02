@@ -1,0 +1,16 @@
+{
+  "placement": {
+    "type": "minecraft:concentric_rings",
+	"count": 219,
+    "distance": 32,
+	"preferred_biomes": "#minecraft-redux:collections/end_voids",
+    "salt": 0,
+    "spread": 3
+  },
+  "structures": [
+    {
+      "structure": "minecraft-redux:end_castle",
+      "weight": 1
+    }
+  ]
+}

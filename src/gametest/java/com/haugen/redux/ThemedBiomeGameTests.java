@@ -105,8 +105,8 @@ public class ThemedBiomeGameTests implements FabricGameTest {
         var resources = helper.getLevel().getServer().getResourceManager();
         var registries = helper.getLevel().registryAccess();
         var biomeRegistry = registries.registryOrThrow(Registries.BIOME);
-        try (var reader = resources.getResourceOrThrow(net.minecraft.resources.ResourceLocation.withDefaultNamespace("dimension/overworld.json")).openAsReader()) {
-            var json = com.google.gson.JsonParser.parseReader(reader).getAsJsonObject().getAsJsonObject("generator").get("biome_source");
+        try (var reader = resources.getResourceOrThrow(net.minecraft.resources.ResourceLocation.withDefaultNamespace("worldgen/world_preset/normal.json")).openAsReader()) {
+            var json = com.google.gson.JsonParser.parseReader(reader).getAsJsonObject().getAsJsonObject("dimensions").getAsJsonObject("minecraft:overworld").getAsJsonObject("generator").get("biome_source");
             var source = net.minecraft.world.level.biome.BiomeSource.CODEC.parse(registries.createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE), json).getOrThrow();
             for (var key : ReduxBiomes.keys())
                 helper.assertTrue(source.possibleBiomes().stream().anyMatch(biome -> biome.is(key)), "Explicit Overworld source needs " + key.location());

@@ -1,0 +1,24 @@
+{
+  "name": "minecraft-redux:end_castle/docks_fallback",
+  "fallback": "minecraft-redux:end_castle/docks_fallback",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:end_castle/dock/dock_bridge_a_fallback",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:end_castle/dock/dock_bridge_b_fallback",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    }
+  ]
+}

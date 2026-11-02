@@ -9,6 +9,7 @@
     "AdvancementCampfireMixin",
     "SteelBlastingMixin",
     "SinglePoolElementAccessor",
+    "StructureChorusCompatibilityMixin",
     "VillageTerrainMixin",
     "VillageTempleLimitMixin",
     "SurfaceSpawnPlacementMixin",

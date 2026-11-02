@@ -1,0 +1,15 @@
+{
+	"name": "minecraft-redux:illager_camp_fire",
+	"fallback": "minecraft:empty",
+	"elements": [
+		{
+			"weight": 4,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"location": "minecraft-redux:illager_camp/illager_camp_fire",
+				"projection": "rigid",
+				"processors": "minecraft:empty"
+			}
+		}
+	]
+}

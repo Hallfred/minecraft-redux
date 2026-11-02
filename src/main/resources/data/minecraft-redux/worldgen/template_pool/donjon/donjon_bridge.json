@@ -1,0 +1,60 @@
+{
+	"name": "minecraft-redux:donjon/donjon_bridge",
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/donjon_bridge",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/donjon_rail_part",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/donjon_rail_part_straight_only",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 3
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/donjon_rail_part_curve",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 3
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/donjon_rail_part_t_curve",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/donjon_rail_part_crossroad",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft-redux:donjon/donjon_bridge_lock"
+}

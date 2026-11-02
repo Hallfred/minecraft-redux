@@ -1,0 +1,51 @@
+{
+  "name": "minecraft-redux:donjon/donjon_spawner",
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/spawner/spawner_donjon_ghast",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/spawner/spawner_donjon_hoglin",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/spawner/spawner_donjon_skeleton",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/spawner/spawner_donjon_wither_skeleton",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/spawner/spawner_donjon_magma_slime",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty"
+}

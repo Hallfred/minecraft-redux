@@ -1,0 +1,31 @@
+{
+  "structures": [
+    {
+      "structure": "minecraft-redux:remnant_bee_keeper",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:remnant_bunny_base",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:remnant_classic_village",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:remnant_taiga_castle",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 10
+    },
+    "spacing": 120,
+    "separation": 30,
+    "salt": 1195802790,
+    "type": "minecraft:random_spread",
+    "frequency": 0.25
+  }
+}

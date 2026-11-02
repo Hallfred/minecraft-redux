@@ -39,6 +39,11 @@ public final class ReduxTerrainProvider implements DataProvider {
 					&& entry.getName().endsWith(".json")).toList()) {
 				String path = entry.getName().substring("data/minecraft/worldgen/".length(), entry.getName().length() - 5);
 				JsonObject structureSet = read(vanilla, path);
+				if (path.equals("structure_set/woodland_mansions")) {
+					// Keep Redux's rarity policy while replacing the disabled vanilla mansion.
+					structureSet.getAsJsonArray("structures").get(0).getAsJsonObject()
+							.addProperty("structure", "minecraft-redux:illager_manor");
+				}
 				JsonObject placement = structureSet.getAsJsonObject("placement");
 				switch (placement.get("type").getAsString()) {
 					case "minecraft:random_spread" -> {

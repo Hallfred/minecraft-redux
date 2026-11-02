@@ -1,0 +1,15 @@
+{
+  "name": "minecraft-redux:remnant/classic_village_well",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:remnant/classic_village/well",
+        "projection": "rigid",
+        "processors": "minecraft-redux:house_classic_village"
+      }
+    }
+  ]
+}

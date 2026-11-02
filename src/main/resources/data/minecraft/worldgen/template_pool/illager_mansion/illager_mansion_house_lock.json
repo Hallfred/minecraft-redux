@@ -1,0 +1,78 @@
+{
+  "name": "minecraft:illager_mansion/illager_mansion_house_lock",
+  "fallback": "minecraft:illager_mansion/illager_mansion_house_lock",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "location": "minecraft:illager_mansion/mansion_house_lock",
+        "processors": "minecraft:illager_manor_generic_degradation",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "minecraft:illager_mansion/mansion_house_lock1",
+        "processors": "minecraft:illager_manor_generic_degradation",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "minecraft:illager_mansion/mansion_house_lock2",
+        "processors": "minecraft:illager_manor_generic_degradation",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "minecraft:illager_mansion/mansion_house_lock3",
+        "processors": "minecraft:illager_manor_generic_degradation",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "minecraft:illager_mansion/mansion_house_lock1_lock",
+        "processors": "minecraft:illager_manor_generic_degradation",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "minecraft:illager_mansion/mansion_house_lock2_lock",
+        "processors": "minecraft:illager_manor_generic_degradation",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "minecraft:illager_mansion/mansion_house_lock3_lock",
+        "processors": "minecraft:illager_manor_generic_degradation",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "minecraft:illager_mansion/mansion_house_lock4",
+        "processors": "minecraft:illager_manor_generic_degradation",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    }
+  ]
+}

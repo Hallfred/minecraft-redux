@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:equipment",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "minecraft-redux:equipment/nether_fortress/equipment_fortress"
+        }
+      ]
+    }
+  ]
+}

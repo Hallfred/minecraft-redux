@@ -1,0 +1,60 @@
+{
+	"name": "minecraft-redux:donjon/donjon_chest",
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/chest/donjon_chest_stable",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/chest/donjon_chest_hamlet",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/chest/donjon_chest_hamlet_fail",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 8
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/chest/donjon_chest_other",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/chest/donjon_chest_other_fail",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 3
+    },
+	{
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/chest/donjon_chest_stable_fail",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 2
+    }
+  ],
+  "fallback": "minecraft:empty"
+}

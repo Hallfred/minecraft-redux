@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:meadow",
+    "minecraft-redux:alpine_meadows",
+    "minecraft-redux:blooming_plateau",
+    "minecraft-redux:mountain_steppe",
+    "minecraft-redux:steppe",
+    "minecraft-redux:valley_clearing"
+  ]
+}

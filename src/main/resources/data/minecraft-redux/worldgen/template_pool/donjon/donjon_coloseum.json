@@ -1,0 +1,204 @@
+{
+  "name": "minecraft-redux:donjon/donjon_coloseum",
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/coloseum_part/center_1",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/coloseum_part/corner_1",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/coloseum_part/corner_2",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/coloseum_part/corner_3",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/coloseum_part/corner_4",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/coloseum_part/deco_1",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/coloseum_part/deco_2",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/coloseum_part/deco_3",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/coloseum_part/deco_4",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/coloseum_part/deco_5",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/coloseum_part/deco_6",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/coloseum_part/deco_7",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/coloseum_part/deco_8",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/coloseum_part/deco_9",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/coloseum_part/deco_10",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/coloseum_part/deco_11",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/coloseum_part/deco_12",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/coloseum_part/deco_13",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/coloseum_part/middle_deco_1",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/coloseum_part/middle_deco_2",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/coloseum_part/middle_deco_3",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:donjon/coloseum_part/middle_deco_4",
+        "processors": "minecraft-redux:donjon_generic_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty"
+}
