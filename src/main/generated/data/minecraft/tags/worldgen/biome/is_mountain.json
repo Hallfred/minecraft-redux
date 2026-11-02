@@ -8,8 +8,6 @@
     "minecraft:snowy_slopes",
     "minecraft-redux:emerald_peaks",
     "minecraft-redux:rocky_mountains",
-    "minecraft-redux:caldera",
-    "minecraft-redux:volcanic_peaks",
     "minecraft-redux:alpine_massif",
     "minecraft-redux:alpine_meadows",
     "minecraft-redux:blooming_plateau",
@@ -17,7 +15,6 @@
     "minecraft-redux:mountain_steppe",
     "minecraft-redux:steppe",
     "minecraft-redux:stony_spires",
-    "minecraft-redux:valley_clearing",
-    "minecraft-redux:volcanic_crater"
+    "minecraft-redux:valley_clearing"
   ]
 }

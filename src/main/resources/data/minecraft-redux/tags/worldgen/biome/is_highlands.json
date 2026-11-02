@@ -1,9 +1,4 @@
 {
   "replace": false,
-  "values": [
-    {
-      "id": "minecraft-redux:arid_highlands",
-      "required": false
-    }
-  ]
+  "values": []
 }

@@ -2,7 +2,6 @@
   "replace": false,
   "values": [
     "minecraft-redux:highlands",
-    "minecraft-redux:arid_highlands",
     "minecraft-redux:forested_highlands",
     "minecraft-redux:temperate_highlands",
     "minecraft-redux:alpine_meadows",

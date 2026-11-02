@@ -206,7 +206,7 @@
       0.725
     ]
   },
-  "biome": "minecraft-redux:cave/infested_caves"
+  "biome": "minecraft:dripstone_caves"
 },
 {
   "parameters": {
@@ -416,5 +416,5 @@
       0.9
     ]
   },
-  "biome": "minecraft-redux:cave/mantle_caves"
+  "biome": "minecraft:dripstone_caves"
 }

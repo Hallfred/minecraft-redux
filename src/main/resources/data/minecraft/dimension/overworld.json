@@ -2676,7 +2676,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:caldera",
+          "biome": "minecraft:stony_peaks",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -2826,7 +2826,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:volcanic_crater",
+          "biome": "minecraft:stony_peaks",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -2976,7 +2976,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:bryce_canyon",
+          "biome": "minecraft:badlands",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -5526,7 +5526,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:caldera",
+          "biome": "minecraft:stony_peaks",
           "parameters": {
             "continentalness": [
               0.03,
@@ -5736,7 +5736,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:bryce_canyon",
+          "biome": "minecraft:badlands",
           "parameters": {
             "continentalness": [
               0.03,
@@ -7356,7 +7356,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:arid_highlands",
+          "biome": "minecraft:savanna",
           "parameters": {
             "continentalness": [
               0.03,
@@ -7536,7 +7536,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:lush_desert",
+          "biome": "minecraft:desert",
           "parameters": {
             "continentalness": [
               0.03,
@@ -7626,7 +7626,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:lush_desert",
+          "biome": "minecraft:desert",
           "parameters": {
             "continentalness": [
               0.03,
@@ -7896,7 +7896,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:lush_valley",
+          "biome": "minecraft:taiga",
           "parameters": {
             "continentalness": [
               0.03,
@@ -9276,7 +9276,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:bryce_canyon",
+          "biome": "minecraft:badlands",
           "parameters": {
             "continentalness": [
               0.62,
@@ -10356,7 +10356,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:red_oasis",
+          "biome": "minecraft:desert",
           "parameters": {
             "continentalness": [
               0.62,
@@ -12906,7 +12906,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:caldera",
+          "biome": "minecraft:stony_peaks",
           "parameters": {
             "continentalness": [
               0.03,
@@ -14526,7 +14526,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:volcanic_peaks",
+          "biome": "minecraft:stony_peaks",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -14856,7 +14856,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:bryce_canyon",
+          "biome": "minecraft:badlands",
           "parameters": {
             "continentalness": [
               0.03,
@@ -14916,7 +14916,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:bryce_canyon",
+          "biome": "minecraft:badlands",
           "parameters": {
             "continentalness": [
               0.3,
@@ -15126,7 +15126,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:bryce_canyon",
+          "biome": "minecraft:badlands",
           "parameters": {
             "continentalness": [
               0.62,
@@ -16086,7 +16086,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:bryce_canyon",
+          "biome": "minecraft:badlands",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -16986,7 +16986,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:volcanic_peaks",
+          "biome": "minecraft:stony_peaks",
           "parameters": {
             "continentalness": [
               0.03,
@@ -17106,7 +17106,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:bryce_canyon",
+          "biome": "minecraft:badlands",
           "parameters": {
             "continentalness": [
               0.03,
@@ -18036,7 +18036,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:volcanic_peaks",
+          "biome": "minecraft:stony_peaks",
           "parameters": {
             "continentalness": [
               0.3,
@@ -18486,7 +18486,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:bryce_canyon",
+          "biome": "minecraft:badlands",
           "parameters": {
             "continentalness": [
               0.3,
@@ -20466,7 +20466,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:bryce_canyon",
+          "biome": "minecraft:badlands",
           "parameters": {
             "continentalness": [
               0.3,
@@ -21456,7 +21456,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:bryce_canyon",
+          "biome": "minecraft:badlands",
           "parameters": {
             "continentalness": [
               0.62,
@@ -27396,7 +27396,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:arid_highlands",
+          "biome": "minecraft:savanna",
           "parameters": {
             "continentalness": [
               0.62,
@@ -27546,7 +27546,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:lush_desert",
+          "biome": "minecraft:desert",
           "parameters": {
             "continentalness": [
               0.62,
@@ -27636,7 +27636,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:lush_desert",
+          "biome": "minecraft:desert",
           "parameters": {
             "continentalness": [
               0.62,
@@ -27816,7 +27816,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:lush_valley",
+          "biome": "minecraft:taiga",
           "parameters": {
             "continentalness": [
               0.62,
@@ -28836,7 +28836,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:bryce_canyon",
+          "biome": "minecraft:badlands",
           "parameters": {
             "continentalness": [
               -0.2,
@@ -32196,7 +32196,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:arid_highlands",
+          "biome": "minecraft:savanna",
           "parameters": {
             "continentalness": [
               0.03,
@@ -32346,7 +32346,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:lush_desert",
+          "biome": "minecraft:desert",
           "parameters": {
             "continentalness": [
               0.03,
@@ -32406,7 +32406,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:lush_desert",
+          "biome": "minecraft:desert",
           "parameters": {
             "continentalness": [
               0.03,
@@ -32586,7 +32586,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:lush_valley",
+          "biome": "minecraft:taiga",
           "parameters": {
             "continentalness": [
               0.03,
@@ -44706,7 +44706,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:bryce_canyon",
+          "biome": "minecraft:badlands",
           "parameters": {
             "continentalness": [
               0.3,
@@ -45816,7 +45816,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:caldera",
+          "biome": "minecraft:stony_peaks",
           "parameters": {
             "continentalness": [
               -0.11,
@@ -46956,7 +46956,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:caldera",
+          "biome": "minecraft:stony_peaks",
           "parameters": {
             "continentalness": [
               0.03,
@@ -47466,7 +47466,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:bryce_canyon",
+          "biome": "minecraft:badlands",
           "parameters": {
             "continentalness": [
               0.3,
@@ -47586,7 +47586,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:bryce_canyon",
+          "biome": "minecraft:badlands",
           "parameters": {
             "continentalness": [
               0.62,
@@ -48336,7 +48336,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:caldera",
+          "biome": "minecraft:stony_peaks",
           "parameters": {
             "continentalness": [
               0.03,
@@ -50316,7 +50316,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:cave/infested_caves",
+          "biome": "minecraft:dripstone_caves",
           "parameters": {
             "continentalness": [
               0.05,
@@ -50436,7 +50436,7 @@
           }
         },
         {
-          "biome": "minecraft-redux:cave/mantle_caves",
+          "biome": "minecraft:dripstone_caves",
           "parameters": {
             "continentalness": [
               -1,

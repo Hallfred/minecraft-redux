@@ -1,7 +1,4 @@
 {
   "replace": false,
-  "values": [
-    "minecraft-redux:volcanic_crater",
-    "minecraft-redux:volcanic_peaks"
-  ]
+  "values": []
 }

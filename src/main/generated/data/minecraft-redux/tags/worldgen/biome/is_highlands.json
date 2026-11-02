@@ -1,12 +1,7 @@
 {
   "replace": false,
   "values": [
-    {
-      "id": "minecraft-redux:arid_highlands",
-      "required": false
-    },
     "minecraft-redux:alpine_meadows",
-    "minecraft-redux:arid_highlands",
     "minecraft-redux:forested_highlands",
     "minecraft-redux:haze_mountain",
     "minecraft-redux:highlands",

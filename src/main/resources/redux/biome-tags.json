@@ -34,17 +34,6 @@
       "minecraft-redux:has_desert_mauler"
     ]
   },
-  "arid_highlands": {
-    "vanilla_source": "minecraft:savanna",
-    "tags": [
-      "minecraft-redux:is_hot",
-      "minecraft-redux:is_highlands",
-      "minecraft-redux:highlands",
-      "minecraft-redux:has_lizard",
-      "minecraft-redux:has_vulture",
-      "minecraft-redux:spawns_warm_goats"
-    ]
-  },
   "bamboo_wetlands": {
     "vanilla_source": "minecraft:mangrove_swamp",
     "tags": [
@@ -89,20 +78,6 @@
       "minecraft-redux:has_vulture"
     ]
   },
-  "bryce_canyon": {
-    "vanilla_source": "minecraft:badlands",
-    "tags": [
-      "minecraft-redux:is_hot",
-      "minecraft-redux:has_lizard",
-      "minecraft-redux:has_vulture"
-    ]
-  },
-  "caldera": {
-    "vanilla_source": "minecraft:stony_peaks",
-    "tags": [
-      "minecraft-redux:volcanic"
-    ]
-  },
   "cave/crystal_caves": {
     "vanilla_source": "minecraft:lush_caves",
     "tags": [
@@ -140,22 +115,6 @@
     "tags": [
       "minecraft-redux:is_cave",
       "minecraft-redux:is_hot"
-    ]
-  },
-  "cave/infested_caves": {
-    "vanilla_source": "minecraft:dripstone_caves",
-    "tags": [
-      "minecraft-redux:is_cave",
-      "minecraft-redux:is_hot"
-    ]
-  },
-  "cave/mantle_caves": {
-    "vanilla_source": "minecraft:dripstone_caves",
-    "tags": [
-      "minecraft-redux:is_cave",
-      "minecraft-redux:is_hot",
-      "minecraft-redux:is_scorched",
-      "minecraft-redux:volcanic"
     ]
   },
   "cave/thermal_caves": {
@@ -306,22 +265,6 @@
       "minecraft-redux:has_glare"
     ]
   },
-  "lush_desert": {
-    "vanilla_source": "minecraft:desert",
-    "tags": [
-      "minecraft-redux:is_desert",
-      "minecraft-redux:is_hot",
-      "minecraft-redux:has_lizard",
-      "minecraft-redux:has_vulture",
-      "minecraft-redux:has_desert_mauler"
-    ]
-  },
-  "lush_valley": {
-    "vanilla_source": "minecraft:taiga",
-    "tags": [
-      "minecraft-redux:collections/taigas"
-    ]
-  },
   "marble_cliffs": {
     "vanilla_source": "minecraft:stony_shore",
     "tags": [
@@ -407,16 +350,6 @@
       "minecraft-redux:is_hot",
       "minecraft-redux:has_lizard",
       "minecraft-redux:has_vulture"
-    ]
-  },
-  "red_oasis": {
-    "vanilla_source": "minecraft:desert",
-    "tags": [
-      "minecraft-redux:is_desert",
-      "minecraft-redux:is_hot",
-      "minecraft-redux:has_lizard",
-      "minecraft-redux:has_vulture",
-      "minecraft-redux:has_desert_mauler"
     ]
   },
   "rocky_jungle": {
@@ -529,23 +462,6 @@
   "valley_clearing": {
     "vanilla_source": "minecraft:meadow",
     "tags": []
-  },
-  "volcanic_crater": {
-    "vanilla_source": "minecraft:stony_peaks",
-    "tags": [
-      "minecraft-redux:is_hot",
-      "minecraft-redux:is_scorched",
-      "minecraft-redux:volcanic"
-    ]
-  },
-  "volcanic_peaks": {
-    "vanilla_source": "minecraft:stony_peaks",
-    "tags": [
-      "minecraft-redux:is_hot",
-      "minecraft-redux:is_scorched",
-      "minecraft-redux:volcanic",
-      "minecraft-redux:spawns_warm_goats"
-    ]
   },
   "warm_river": {
     "vanilla_source": "minecraft:river",

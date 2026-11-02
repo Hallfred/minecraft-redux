@@ -1,10 +1,6 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:volcanic_crater",
-    "minecraft-redux:volcanic_peaks",
-    "minecraft-redux:caldera",
-    "minecraft-redux:cave/mantle_caves",
     "minecraft-redux:yellowstone"
   ]
 }

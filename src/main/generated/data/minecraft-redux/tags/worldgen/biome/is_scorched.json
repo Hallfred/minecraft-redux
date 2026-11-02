@@ -2,9 +2,6 @@
   "replace": false,
   "values": [
     "minecraft-redux:scorched_dunes",
-    "minecraft-redux:cave/mantle_caves",
-    "minecraft-redux:charred_forest",
-    "minecraft-redux:volcanic_crater",
-    "minecraft-redux:volcanic_peaks"
+    "minecraft-redux:charred_forest"
   ]
 }

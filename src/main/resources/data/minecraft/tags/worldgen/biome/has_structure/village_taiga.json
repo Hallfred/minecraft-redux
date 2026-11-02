@@ -3,7 +3,6 @@
   "values": [
     "minecraft-redux:highlands",
     "minecraft-redux:forested_highlands",
-    "minecraft-redux:rocky_shrubland",
-    "minecraft-redux:lush_valley"
+    "minecraft-redux:rocky_shrubland"
   ]
 }

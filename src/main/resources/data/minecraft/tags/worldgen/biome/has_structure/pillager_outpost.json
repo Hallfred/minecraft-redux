@@ -2,7 +2,6 @@
   "replace": false,
   "values": [
     "minecraft-redux:yellowstone",
-    "minecraft-redux:lush_valley",
     "minecraft-redux:lavender_forest"
   ]
 }
