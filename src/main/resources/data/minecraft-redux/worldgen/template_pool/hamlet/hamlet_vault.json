@@ -1,0 +1,15 @@
+{
+  "name": "minecraft-redux:hamlet/hamlet_vault",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:hamlet/vault_hamlet",
+        "projection": "rigid",
+        "processors": "minecraft-redux:hamlet_generic_degradation"
+      }
+    }
+  ]
+}

@@ -77,7 +77,6 @@ add('the_warden','The Warden','ancient_history','Defeat a Warden','sculk_shrieke
 // D: Nether.
 add('we_need_to_go_deeper','We Need to Go Deeper','acquire_hardware','Enter the Nether','obsidian',0,12,trigger('changed_dimension',{to:'minecraft:the_nether'}),'goal');
 add('return_to_sender','Return to Sender','we_need_to_go_deeper','Kill a Ghast with its own fireball','fire_charge',-4,14,kill('ghast',{killing_blow:{direct_entity:{type:'minecraft:fireball'}}}),'challenge');
-add('those_were_the_days','Those Were the Days','we_need_to_go_deeper','Enter a Bastion Remnant','polished_blackstone_bricks',-2,14,location({structures:'minecraft:bastion_remnant'}));
 add('into_fire','Into Fire','we_need_to_go_deeper','Obtain a Blaze Rod','blaze_rod',0,14,inventory('blaze_rod'));
 add('blazing_fury','Blazing Fury','into_fire','Defeat a Wildfire',ns+'wildfire_crown',-2,16,kill(ns+'wildfire'),'goal');
 add('local_brewery','Local Brewery','into_fire','Brew a Potion','potion',0,16,trigger('brewed_potion'));

@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "minecraft-redux:hamlet",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 1349722831,
+    "spacing": 48,
+    "separation": 16,
+    "exclusion_zone": {
+      "other_set": "minecraft:nether_complexes",
+      "chunk_count": 8
+    }
+  }
+}

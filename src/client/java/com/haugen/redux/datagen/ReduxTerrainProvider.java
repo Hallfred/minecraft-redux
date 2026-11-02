@@ -45,6 +45,24 @@ public final class ReduxTerrainProvider implements DataProvider {
 							.addProperty("structure", "minecraft-redux:illager_manor");
 				}
 				JsonObject placement = structureSet.getAsJsonObject("placement");
+				if (path.equals("structure_set/nether_complexes")) {
+					var remaining = new com.google.gson.JsonArray();
+					int totalWeight = 0;
+					int remainingWeight = 0;
+					for (var element : structureSet.getAsJsonArray("structures")) {
+						var candidate = element.getAsJsonObject();
+						int weight = candidate.get("weight").getAsInt();
+						totalWeight += weight;
+						if (!candidate.get("structure").getAsString().equals("minecraft:bastion_remnant")) {
+							remaining.add(candidate);
+							remainingWeight += weight;
+						}
+					}
+					structureSet.add("structures", remaining);
+					// Removing the bastion's three shares must not turn every candidate into a fortress.
+					double frequency = placement.has("frequency") ? placement.get("frequency").getAsDouble() : 1;
+					placement.addProperty("frequency", frequency * remainingWeight / totalWeight);
+				}
 				switch (placement.get("type").getAsString()) {
 					case "minecraft:random_spread" -> {
 						int spacing = placement.get("spacing").getAsInt();

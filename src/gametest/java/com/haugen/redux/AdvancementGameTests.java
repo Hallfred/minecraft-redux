@@ -32,7 +32,7 @@ public class AdvancementGameTests implements FabricGameTest {
         var manager = helper.getLevel().getServer().getAdvancements();
         var redux = manager.getAllAdvancements().stream().filter(a -> a.id().getNamespace().equals(MinecraftRedux.MOD_ID)
                 && a.id().getPath().startsWith("redux/")).toList();
-        helper.assertTrue(redux.size() == 66, "All 65 named advancements and the root must decode successfully; loaded " + redux.size());
+        helper.assertTrue(redux.size() == 65, "All 64 named advancements and the root must decode successfully; loaded " + redux.size());
         helper.assertTrue(redux.stream().filter(a -> a.value().parent().isEmpty()).count() == 1, "Exactly one Redux root");
         helper.assertTrue(manager.getAllAdvancements().stream().noneMatch(a -> a.id().getNamespace().equals("minecraft")
                 && a.value().display().isPresent()), "Vanilla advancement tabs must be replaced");

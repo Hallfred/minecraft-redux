@@ -143,7 +143,17 @@ public final class ReduxWorldgenValidation {
 					int baseline = countCandidates(before);
 					int reduced = countCandidates(after);
 					double ratio = reduced / (double) baseline;
-					if (ratio < 0.18 || ratio > 0.32) throw new IllegalStateException("Unexpected structure density for " + id + ": " + ratio);
+					double retainedShare = 1;
+					if (modified.structures().size() < original.structures().size()) {
+						var retained = modified.structures().stream().map(StructureSet.StructureSelectionEntry::structure)
+								.collect(java.util.stream.Collectors.toSet());
+						int originalWeight = original.structures().stream().mapToInt(StructureSet.StructureSelectionEntry::weight).sum();
+						int retainedWeight = original.structures().stream().filter(candidate -> retained.contains(candidate.structure()))
+								.mapToInt(StructureSet.StructureSelectionEntry::weight).sum();
+						retainedShare = retainedWeight / (double) originalWeight;
+					}
+					if (ratio < 0.18 * retainedShare || ratio > 0.32 * retainedShare)
+						throw new IllegalStateException("Unexpected structure density for " + id + ": " + ratio);
 				} else if (original.placement() instanceof ConcentricRingsStructurePlacement before
 						&& modified.placement() instanceof ConcentricRingsStructurePlacement after) {
 					if (after.distance() != before.distance() * 2 || after.count() != before.count()) {

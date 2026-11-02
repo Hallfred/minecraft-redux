@@ -1,6 +1,7 @@
 {
   "placement": {
     "type": "minecraft:random_spread",
+    "frequency": 0.4,
     "salt": 30084232,
     "separation": 8,
     "spacing": 54
@@ -9,10 +10,6 @@
     {
       "structure": "minecraft:fortress",
       "weight": 2
-    },
-    {
-      "structure": "minecraft:bastion_remnant",
-      "weight": 3
     }
   ]
 }

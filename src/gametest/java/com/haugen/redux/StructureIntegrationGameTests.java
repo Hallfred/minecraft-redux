@@ -29,6 +29,132 @@ import java.util.Set;
 
 public class StructureIntegrationGameTests implements FabricGameTest {
     @GameTest(template = EMPTY_STRUCTURE)
+    public void bastionsAreRemovedWithoutDisablingOtherNetherStructures(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var access = level.registryAccess();
+        var structures = access.registryOrThrow(Registries.STRUCTURE);
+        var bastion = ResourceLocation.withDefaultNamespace("bastion_remnant");
+        helper.assertTrue(structures.get(bastion) != null && structures.get(bastion).biomes().size() == 0,
+                "The saved-world compatibility entry must not have any generating biomes");
+        var sets = access.registryOrThrow(Registries.STRUCTURE_SET);
+        for (var set : sets) helper.assertTrue(set.structures().stream().noneMatch(entry -> entry.structure().is(
+                ResourceKey.create(Registries.STRUCTURE, bastion))), "No placement set may select a bastion");
+        var complexes = sets.get(ResourceLocation.withDefaultNamespace("nether_complexes"));
+        helper.assertTrue(complexes.structures().size() == 1 && complexes.structures().getFirst().structure().is(
+                ResourceKey.create(Registries.STRUCTURE, ResourceLocation.withDefaultNamespace("fortress"))),
+                "Nether complexes must select only the revamped fortress");
+        var placement = net.minecraft.world.level.levelgen.structure.placement.StructurePlacement.CODEC
+                .encodeStart(access.createSerializationContext(JsonOps.INSTANCE), complexes.placement()).getOrThrow().getAsJsonObject();
+        helper.assertTrue(Math.abs(placement.get("frequency").getAsDouble() - 0.4) < 0.00001 && placement.get("spacing").getAsInt() == 54,
+                "Fortresses must retain their former two-of-five share and existing spacing");
+        var biomes = access.registryOrThrow(Registries.BIOME);
+        var expected = Set.of(net.minecraft.world.level.biome.Biomes.NETHER_WASTES, net.minecraft.world.level.biome.Biomes.CRIMSON_FOREST,
+                net.minecraft.world.level.biome.Biomes.WARPED_FOREST, net.minecraft.world.level.biome.Biomes.SOUL_SAND_VALLEY);
+        for (String name : List.of("hamlet", "piglin_camp", "piglin_donjon")) {
+            var structure = structures.get(MinecraftRedux.id(name));
+            helper.assertTrue(structure != null && structure.biomes().size() == expected.size()
+                    && expected.stream().allMatch(key -> structure.biomes().contains(biomes.getHolderOrThrow(key))),
+                    name + " must retain its Nether biome range after removing the bastion dependency");
+        }
+        var piglins = structures.getTag(net.minecraft.tags.TagKey.create(Registries.STRUCTURE, MinecraftRedux.id("piglin_structures"))).orElseThrow();
+        helper.assertTrue(piglins.stream().noneMatch(holder -> holder.is(ResourceKey.create(Registries.STRUCTURE, bastion))),
+                "Piglin structure grouping must no longer advertise bastions");
+        helper.assertTrue(level.getServer().getResourceManager().getResource(MinecraftRedux.id("tags/worldgen/structure/bastion_remnant.json")).isEmpty(),
+                "The obsolete bastion map tag must not be packaged");
+        helper.assertTrue(level.getServer().getAdvancements().get(MinecraftRedux.id("redux/those_were_the_days")) == null,
+                "The unreachable bastion advancement must be removed");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 1200)
+    public void allHamletCentersGrowAndPlaceTheirVillagePieces(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var generator = level.getChunkSource().getGenerator();
+        var pools = level.registryAccess().registryOrThrow(Registries.TEMPLATE_POOL);
+        var centers = pools.get(MinecraftRedux.id("hamlet/hamlet_center"));
+        var distinctCenters = new java.util.HashSet<>(centers.getShuffledTemplates(RandomSource.create(0)));
+        helper.assertTrue(distinctCenters.size() == 4, "All four uploaded Hamlet centers must be registered");
+        var origin = helper.absolutePos(new BlockPos(0, 180, 0));
+        var observed = new java.util.HashSet<String>();
+        boolean placed = false;
+        for (var center : distinctCenters) {
+            var forced = net.minecraft.core.Holder.direct(new net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool(
+                    centers.getFallback(), List.of(com.mojang.datafixers.util.Pair.of(center, 1))));
+            boolean spawnerAttached = false;
+            for (int seed = 0; seed < 4; seed++) {
+                var context = new Structure.GenerationContext(level.registryAccess(), generator, generator.getBiomeSource(),
+                        level.getChunkSource().randomState(), level.getStructureManager(), seed, new ChunkPos(origin), level, biome -> true);
+                var stub = net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement.addPieces(context, forced,
+                        java.util.Optional.empty(), 4, origin, false, java.util.Optional.empty(), 100,
+                        net.minecraft.world.level.levelgen.structure.pools.alias.PoolAliasLookup.EMPTY,
+                        net.minecraft.world.level.levelgen.structure.structures.JigsawStructure.DEFAULT_DIMENSION_PADDING,
+                        net.minecraft.world.level.levelgen.structure.structures.JigsawStructure.DEFAULT_LIQUID_SETTINGS).orElseThrow();
+                var pieces = stub.getPiecesBuilder().build().pieces();
+                helper.assertTrue(pieces.size() > 1, "Every Hamlet center must grow connected village pieces");
+                boolean hasSpawner = false;
+                for (var piece : pieces) {
+                    if (!(piece instanceof net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece poolPiece)) continue;
+                    var json = StructurePoolElement.CODEC.encodeStart(level.registryAccess().createSerializationContext(JsonOps.INSTANCE), poolPiece.getElement())
+                            .getOrThrow().getAsJsonObject();
+                    if (!json.has("location")) continue;
+                    String location = json.get("location").getAsString();
+                    observed.add(location);
+                    hasSpawner |= location.equals("minecraft-redux:hamlet/hamlet_spawner");
+                }
+                spawnerAttached |= hasSpawner;
+                if (!placed && hasSpawner) {
+                    var bounds = net.minecraft.world.level.levelgen.structure.BoundingBox.fromCorners(origin.offset(-128, -32, -128), origin.offset(128, 64, 128));
+                    for (var piece : pieces) piece.postProcess(level, level.structureManager(), generator, RandomSource.create(seed), bounds, new ChunkPos(origin), origin);
+                    placed = true;
+                }
+            }
+            helper.assertTrue(spawnerAttached, "The local piglin trial spawner must attach to every Hamlet center variant");
+        }
+        helper.assertTrue(placed && observed.contains("minecraft-redux:hamlet/vault_hamlet")
+                && observed.stream().anyMatch(id -> id.contains("hamlet_conect")), "Hamlets must include connectors, a spawner and an obtainable vault reward");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void hamletSpawnerAndBiomePlacementWork(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var access = level.registryAccess();
+        var structure = access.registryOrThrow(Registries.STRUCTURE).get(MinecraftRedux.id("hamlet"));
+        var nether = level.getServer().getLevel(Level.NETHER).getChunkSource().getGenerator().getBiomeSource().possibleBiomes();
+        helper.assertTrue(structure != null && structure.biomes().size() > 0 && structure.biomes().stream().allMatch(nether::contains),
+                "Hamlets must be restricted to naturally available Nether biomes");
+        var biomes = access.registryOrThrow(Registries.BIOME);
+        for (var key : List.of(net.minecraft.world.level.biome.Biomes.NETHER_WASTES, net.minecraft.world.level.biome.Biomes.CRIMSON_FOREST))
+            helper.assertTrue(structure.biomes().contains(biomes.getHolderOrThrow(key)), "Hamlets must reach piglin-friendly Nether biomes");
+        helper.assertTrue(!structure.biomes().contains(biomes.getHolderOrThrow(net.minecraft.world.level.biome.Biomes.BASALT_DELTAS)),
+                "Piglin settlements must exclude Basalt Deltas");
+        var set = access.registryOrThrow(Registries.STRUCTURE_SET).get(MinecraftRedux.id("hamlets"));
+        helper.assertTrue(set != null && set.structures().size() == 1 && set.structures().getFirst().structure().value() == structure,
+                "Hamlets need a natural placement set");
+        helper.assertTrue(access.registryOrThrow(Registries.STRUCTURE).getTag(net.minecraft.tags.TagKey.create(Registries.STRUCTURE,
+                MinecraftRedux.id("piglin_structures"))).orElseThrow().stream().anyMatch(holder -> holder.value() == structure),
+                "Hamlets must be discoverable through piglin structure tags");
+        var spawner = access.registryOrThrow(Registries.TEMPLATE_POOL).get(MinecraftRedux.id("hamlet/hamlet_spawner"))
+                .getShuffledTemplates(RandomSource.create(0)).getFirst();
+        var origin = helper.absolutePos(new BlockPos(1, 3, 1));
+        helper.assertTrue(spawner.place(level.getStructureManager(), level, level.structureManager(), level.getChunkSource().getGenerator(),
+                origin, origin, net.minecraft.world.level.block.Rotation.NONE,
+                net.minecraft.world.level.levelgen.structure.BoundingBox.fromCorners(origin, origin.offset(1, 3, 1)), RandomSource.create(0),
+                net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings.APPLY_WATERLOGGING, false), "Hamlet spawner must place");
+        var block = level.getBlockEntity(origin.above());
+        helper.assertTrue(block instanceof net.minecraft.world.level.block.entity.TrialSpawnerBlockEntity, "Hamlet connector must place a real trial spawner");
+        var saved = block.saveWithFullMetadata(access);
+        for (var entry : java.util.Map.of("normal_config", "minecraft:piglin", "ominous_config", "minecraft:piglin_brute").entrySet()) {
+            var config = saved.getCompound(entry.getKey());
+            helper.assertTrue(config.getList("spawn_potentials", Tag.TAG_COMPOUND).getCompound(0).getCompound("data").getCompound("entity")
+                    .getString("id").equals(entry.getValue()), "Hamlet spawner must retain its parsed piglin spawn configuration");
+            helper.assertTrue(config.getList("loot_tables_to_eject", Tag.TAG_COMPOUND).getCompound(0).getString("data").equals("minecraft-redux:keys/hamlet_key"),
+                    "Completing either Hamlet trial must supply a vault key");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
     public void savedEndChorusPiecesReloadWithSafePlacement(GameTestHelper helper) {
         var level = helper.getLevel();
         var origin = helper.absolutePos(new BlockPos(1, 12, 1));
@@ -84,7 +210,7 @@ public class StructureIntegrationGameTests implements FabricGameTest {
         helper.succeed();
     }
 
-    private static final List<String> STRUCTURES = List.of("piglin_donjon", "piglin_camp", "illager_camp",
+    private static final List<String> STRUCTURES = List.of("piglin_donjon", "piglin_camp", "hamlet", "illager_camp",
             "end_castle", "end_lighthouse", "end_ship", "illager_manor", "remnant_bee_keeper",
             "remnant_bunny_base", "remnant_classic_village", "remnant_taiga_castle");
 
@@ -93,7 +219,7 @@ public class StructureIntegrationGameTests implements FabricGameTest {
         if (id.getNamespace().equals("minecraft")) return path.startsWith("illager_mansion/") || path.startsWith("nether_fortress/") || path.equals("end_city/ship");
         return id.getNamespace().equals(MinecraftRedux.MOD_ID) && (path.startsWith("donjon/")
                 || path.startsWith("end_castle/") || path.startsWith("end_lighthouse/") || path.startsWith("end_ships/")
-                || path.startsWith("piglin_camp/") || path.startsWith("illager_camp") || path.startsWith("remnant/"));
+                || path.startsWith("piglin_camp/") || path.startsWith("hamlet/") || path.startsWith("illager_camp") || path.startsWith("remnant/"));
     }
 
     @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 1200)
@@ -151,6 +277,7 @@ public class StructureIntegrationGameTests implements FabricGameTest {
                         case "End Ship Key" -> "end_ship_key";
                         case "Piglin Donjon Key" -> "piglin_donjon_key";
                         case "Nether Keep Key" -> "nether_keep_key";
+                        case "Hamlet Key" -> "hamlet_key";
                         default -> throw new IllegalStateException("Unexpected vault key " + name + " in " + id);
                     };
                     var table = level.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE,
@@ -165,7 +292,7 @@ public class StructureIntegrationGameTests implements FabricGameTest {
                 }
             }
         }
-        helper.assertTrue(checked >= 4 && checkedKeys.containsAll(List.of("end_castle_key", "end_ship_key", "piglin_donjon_key", "nether_keep_key")),
+        helper.assertTrue(checked >= 5 && checkedKeys.containsAll(List.of("end_castle_key", "end_ship_key", "piglin_donjon_key", "nether_keep_key", "hamlet_key")),
                 "Check every imported vault key family");
         helper.succeed();
     }
@@ -234,6 +361,7 @@ public class StructureIntegrationGameTests implements FabricGameTest {
                             .containsKey(ResourceLocation.parse(value)), "Missing jigsaw pool " + value + " in " + source);
                     if (key.equals("LootTable") || key.equals("loot_table") || key.equals("DeathLootTable")
                             || key.equals("items_to_drop_when_ominous") || (key.equals("data") && value.startsWith("minecraft-redux:"))) {
+                        helper.assertTrue(!value.startsWith("minecraft:chests/bastion_"), "Donjon rewards must use local tables after bastion removal: " + source);
                         var table = helper.getLevel().getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.parse(value)));
                         helper.assertTrue(table != LootTable.EMPTY, "Missing loot table " + value + " in " + source);
                     }
@@ -251,7 +379,7 @@ public class StructureIntegrationGameTests implements FabricGameTest {
             var id = ResourceLocation.parse(name);
             var structure = registry.get(id);
             helper.assertTrue(structure != null && structure.biomes().size() > 0, "Structure must have eligible biomes: " + id);
-            var dimension = name.contains("end_") ? Level.END : name.contains("piglin") || name.equals("minecraft:fortress") ? Level.NETHER : Level.OVERWORLD;
+            var dimension = name.contains("end_") ? Level.END : name.contains("piglin") || id.getPath().equals("hamlet") || name.equals("minecraft:fortress") ? Level.NETHER : Level.OVERWORLD;
             ServerLevel level = server.getLevel(dimension);
             boolean connected = false;
             int largest = 0;
