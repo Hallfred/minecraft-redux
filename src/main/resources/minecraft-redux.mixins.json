@@ -3,6 +3,7 @@
   "package": "com.haugen.redux.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "SteelBlastingMixin",
     "SinglePoolElementAccessor",
     "VillageTerrainMixin",
     "VillageTempleLimitMixin",

@@ -17,6 +17,11 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
 
     @Override
     public void generateTranslations(HolderLookup.Provider registryLookup, TranslationBuilder translationBuilder) {
+        translationBuilder.add("item.minecraft-redux.steel_ingot", "Steel Ingot");
+        translationBuilder.add("item.minecraft-redux.steel_nugget", "Steel Nugget");
+        translationBuilder.add("item.minecraft-redux.steel_mattock", "Steel Mattock");
+        translationBuilder.add("item.minecraft-redux.compound_bow", "Compound Bow");
+        translationBuilder.add("item.minecraft.shears", "Steel Shears");
         translationBuilder.add("entity.minecraft-redux.end_enderman", "End Enderman");
         translationBuilder.add("entity.minecraft-redux.end_islands_enderman", "End Islands Enderman");
         translationBuilder.add("entity.minecraft-redux.ender_bullet", "Ender Bullet");

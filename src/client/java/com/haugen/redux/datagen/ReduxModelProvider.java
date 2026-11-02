@@ -88,8 +88,46 @@ public class ReduxModelProvider extends FabricModelProvider {
 
     @Override
     public void generateItemModels(ItemModelGenerators gen) {
+        ModelTemplates.FLAT_HANDHELD_ITEM.create(ModelLocationUtils.getModelLocation(com.haugen.redux.content.steel.SteelContent.MATTOCK),
+                TextureMapping.layer0(MinecraftRedux.id("item/steel/steel_mattock")), gen.output);
+        compoundBowModels(gen);
+        for (var item : java.util.List.of(com.haugen.redux.content.steel.SteelContent.INGOT,
+                com.haugen.redux.content.steel.SteelContent.NUGGET,
+                com.haugen.redux.content.steel.SteelContent.SHEARS)) {
+            String name = item == net.minecraft.world.item.Items.SHEARS ? "steel_shears"
+                    : net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).getPath();
+            ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(item),
+                    TextureMapping.layer0(MinecraftRedux.id("item/steel/" + name)), gen.output);
+        }
         gen.generateFlatItem(ReduxBlocks.COCONUT_CROP.asItem(), ModelTemplates.FLAT_ITEM);
         ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(ReduxPlants.GOLDEN_GRASS.asItem()),
                 TextureMapping.layer0(MinecraftRedux.id("block/golden_grass")), gen.output);
+    }
+
+    private static void compoundBowModels(ItemModelGenerators gen) {
+        var base = new com.google.gson.JsonObject();
+        base.addProperty("parent", "minecraft:item/bow");
+        var textures = new com.google.gson.JsonObject();
+        textures.addProperty("layer0", "minecraft-redux:item/steel/compound_bow");
+        base.add("textures", textures);
+        var overrides = new com.google.gson.JsonArray();
+        for (int stage = 0; stage < 3; stage++) {
+            String name = "compound_bow_pulling_" + stage;
+            var pulling = new com.google.gson.JsonObject();
+            pulling.addProperty("parent", "minecraft:item/bow");
+            var layer = new com.google.gson.JsonObject();
+            layer.addProperty("layer0", "minecraft-redux:item/steel/" + name);
+            pulling.add("textures", layer);
+            gen.output.accept(MinecraftRedux.id("item/" + name), () -> pulling);
+            var predicate = new com.google.gson.JsonObject();
+            predicate.addProperty("pulling", 1);
+            if (stage > 0) predicate.addProperty("pull", stage == 1 ? 0.65F : 0.9F);
+            var override = new com.google.gson.JsonObject();
+            override.add("predicate", predicate);
+            override.addProperty("model", "minecraft-redux:item/" + name);
+            overrides.add(override);
+        }
+        base.add("overrides", overrides);
+        gen.output.accept(MinecraftRedux.id("item/compound_bow"), () -> base);
     }
 }

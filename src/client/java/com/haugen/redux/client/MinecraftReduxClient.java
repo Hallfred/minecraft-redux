@@ -94,6 +94,7 @@ public class MinecraftReduxClient implements ClientModInitializer {
         ColorProviderRegistry.BLOCK.register(
                 (state, world, pos, index) -> 0x5C8F40, ReduxPlants.GRAPEVINE);
         SpearRendering.register();
+        com.haugen.redux.client.content.steel.SteelRendering.register();
         BlockRenderLayerMap.INSTANCE.putBlock(ReduxBlocks.DRIED_GHAST, RenderType.cutout());
         NautilusRendering.register();
         EntityRendererRegistry.register(ReduxEntities.ALLIGATOR,

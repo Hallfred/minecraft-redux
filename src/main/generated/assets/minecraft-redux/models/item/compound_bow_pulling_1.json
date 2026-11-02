@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/bow",
+  "textures": {
+    "layer0": "minecraft-redux:item/steel/compound_bow_pulling_1"
+  }
+}

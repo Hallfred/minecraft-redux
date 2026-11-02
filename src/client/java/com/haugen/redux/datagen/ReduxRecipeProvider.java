@@ -46,6 +46,32 @@ public class ReduxRecipeProvider extends FabricRecipeProvider {
 
     @Override
     public void buildRecipes(RecipeOutput output) {
+        var steel = com.haugen.redux.content.steel.SteelContent.INGOT;
+        var nugget = com.haugen.redux.content.steel.SteelContent.NUGGET;
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, com.haugen.redux.content.steel.SteelContent.MATTOCK)
+                .pattern("III").pattern("IS ").pattern(" S ")
+                .define('I', steel).define('S', Items.STICK)
+                .unlockedBy("has_steel_ingot", has(steel)).save(output, MinecraftRedux.id("steel_mattock"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, com.haugen.redux.content.steel.SteelContent.COMPOUND_BOW)
+                .pattern("NSR").pattern("SIR").pattern("NSR")
+                .define('N', nugget).define('S', Items.STICK).define('I', steel).define('R', Items.STRING)
+                .unlockedBy("has_steel_ingot", has(steel)).save(output, MinecraftRedux.id("compound_bow"));
+        SimpleCookingRecipeBuilder.blasting(Ingredient.of(Items.IRON_INGOT), RecipeCategory.MISC, steel, 0.1F, 100)
+                .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
+                .save(output, MinecraftRedux.id("steel_ingot_from_blasting"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, nugget, 9).requires(steel)
+                .unlockedBy("has_steel_ingot", has(steel)).save(output, MinecraftRedux.id("steel_nugget"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, steel)
+                .pattern("###").pattern("###").pattern("###").define('#', nugget)
+                .unlockedBy("has_steel_nugget", has(nugget)).save(output, MinecraftRedux.id("steel_ingot_from_nuggets"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, Items.SHEARS)
+                .pattern(" #").pattern("# ").define('#', steel)
+                .unlockedBy("has_steel_ingot", has(steel))
+                .save(output, ResourceLocation.withDefaultNamespace("shears"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, Items.FLINT_AND_STEEL)
+                .requires(Items.FLINT).requires(steel)
+                .unlockedBy("has_steel_ingot", has(steel))
+                .save(output, ResourceLocation.withDefaultNamespace("flint_and_steel"));
         for (var log : java.util.List.of(Items.DARK_OAK_LOG, Items.ACACIA_LOG, com.haugen.redux.content.wood.WoodContent.CYPRESS.log.asItem())) {
             ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.OAK_PLANKS, 4)
                     .requires(log).group("planks")

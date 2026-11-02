@@ -6,6 +6,7 @@
     "environment":  "*",
     "entrypoints":  {
                         "fabric-gametest":  [
+                                                "com.haugen.redux.SteelGameTests",
                                                 "com.haugen.redux.FoodAndFishingGameTests",
                                                 "com.haugen.redux.EndermanGameTests",
                                                 "com.haugen.redux.MobsIntegrationGameTests",

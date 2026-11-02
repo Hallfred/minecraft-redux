@@ -20,6 +20,10 @@ public class ReduxItemTagProvider extends FabricTagProvider.ItemTagProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider registryLookup) {
+        var mattock = com.haugen.redux.content.steel.SteelContent.MATTOCK;
+        getOrCreateTagBuilder(ItemTags.AXES).add(mattock);
+        getOrCreateTagBuilder(ItemTags.PICKAXES).add(mattock);
+        getOrCreateTagBuilder(ItemTags.BOW_ENCHANTABLE).add(com.haugen.redux.content.steel.SteelContent.COMPOUND_BOW);
         for (var set : WoodContent.sets()) {
             getOrCreateTagBuilder(ItemTags.PLANKS).add(set.planks().asItem());
             getOrCreateTagBuilder(ItemTags.LOGS).add(set.log().asItem());
