@@ -17,6 +17,7 @@
                                                 "com.haugen.redux.MobInteractionsGameTests",
                                                 "com.haugen.redux.PlainsVillageGameTests",
                                                 "com.haugen.redux.RobustnessGameTests",
+                                                "com.haugen.redux.entity.VultureAiGameTests",
                                                 "com.haugen.redux.WorldgenBoundaryGameTests"
                                             ]
                     }

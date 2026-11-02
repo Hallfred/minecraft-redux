@@ -16,15 +16,27 @@ public abstract class RandomBlockSearchTask<E extends Mob> extends Behavior<E> {
     private static final int POSITIONS_PER_TICK = 256;
     private final int horizontalRange;
     private final int verticalRange;
+    private final int radius;
     private Iterator<BlockPos> positions;
     private BlockPos origin;
     private BlockPos selected;
     private int matches;
 
     protected RandomBlockSearchTask(Map<MemoryModuleType<?>, MemoryStatus> memories, int horizontalRange, int verticalRange) {
-        super(memories, 100);
+        this(memories, horizontalRange, verticalRange, 0);
+    }
+
+    /** Search the same strict-radius sphere as the original egg and dark-spot searches. */
+    protected RandomBlockSearchTask(Map<MemoryModuleType<?>, MemoryStatus> memories, int radius) {
+        this(memories, radius - 1, radius - 1, radius);
+    }
+
+    private RandomBlockSearchTask(Map<MemoryModuleType<?>, MemoryStatus> memories, int horizontalRange, int verticalRange, int radius) {
+        super(memories, Math.max(100, Math.toIntExact(((2L * horizontalRange + 1) * (2L * horizontalRange + 1)
+                * (2L * verticalRange + 1) + POSITIONS_PER_TICK - 1) / POSITIONS_PER_TICK) + 4));
         this.horizontalRange = horizontalRange;
         this.verticalRange = verticalRange;
+        this.radius = radius;
     }
 
     @Override
@@ -43,12 +55,12 @@ public abstract class RandomBlockSearchTask<E extends Mob> extends Behavior<E> {
     @Override
     protected void tick(ServerLevel level, E mob, long time) {
         if (!origin.closerThan(mob.blockPosition(), 4)) {
-            finish(level, mob, null);
+            cancel(level, mob);
             return;
         }
         for (int examined = 0; examined < POSITIONS_PER_TICK && positions.hasNext(); examined++) {
             BlockPos pos = positions.next();
-            if (level.hasChunkAt(pos) && isCandidate(level, mob, pos)
+            if ((radius == 0 || origin.closerThan(pos, radius)) && level.hasChunkAt(pos) && isCandidate(level, mob, pos)
                     && mob.getRandom().nextInt(++matches) == 0) selected = pos.immutable();
         }
         if (!positions.hasNext()) {
@@ -65,7 +77,18 @@ public abstract class RandomBlockSearchTask<E extends Mob> extends Behavior<E> {
 
     @Override
     protected void stop(ServerLevel level, E mob, long time) {
-        if (positions != null) finish(level, mob, null);
+        if (positions != null) cancel(level, mob);
+    }
+
+    private void cancel(ServerLevel level, E mob) {
+        positions = null;
+        selected = null;
+        onCancelled(level, mob);
+    }
+
+    /** Cancellation is distinct from completing a search with no matches. */
+    protected void onCancelled(ServerLevel level, E mob) {
+        onResult(level, mob, null);
     }
 
     protected abstract boolean isCandidate(ServerLevel level, E mob, BlockPos pos);

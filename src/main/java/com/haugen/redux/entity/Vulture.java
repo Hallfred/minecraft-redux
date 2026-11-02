@@ -330,11 +330,16 @@ public class Vulture extends PathfinderMob implements ReduxGeoEntity, FlyingAnim
     }
 
     static class VultureSearchForFoodGoal extends Goal {
+        private static final int SEARCH_INTERVAL = 20;
+        private static final int PATH_UPDATE_INTERVAL = 10;
         private final Vulture mob;
         private final double speedModifier;
         private final double horizontalSearchRange;
         private final double verticalSearchRange;
         private final Ingredient ingredient;
+        @Nullable private ItemEntity target;
+        private long nextSearchTime;
+        private long nextPathUpdate;
 
         public VultureSearchForFoodGoal(Vulture mob, double speedModifier, Ingredient ingredient, double horizontalSearchRange, double verticalSearchRange) {
             this.setFlags(EnumSet.of(Flag.MOVE));
@@ -347,28 +352,41 @@ public class Vulture extends PathfinderMob implements ReduxGeoEntity, FlyingAnim
 
         @Override
         public boolean canUse() {
-            if (!Vulture.FOOD_ITEMS.test(mob.getMainHandItem())) {
-                List<ItemEntity> list = mob.level().getEntitiesOfClass(ItemEntity.class, mob.getBoundingBox().inflate(horizontalSearchRange, verticalSearchRange, horizontalSearchRange), itemEntity -> ingredient.test(itemEntity.getItem()));
-                return !list.isEmpty() && !Vulture.FOOD_ITEMS.test(mob.getMainHandItem());
-            }
-            return false;
+            if (Vulture.FOOD_ITEMS.test(mob.getMainHandItem()) || mob.level().getGameTime() < nextSearchTime) return false;
+            nextSearchTime = mob.level().getGameTime() + SEARCH_INTERVAL;
+            List<ItemEntity> items = mob.level().getEntitiesOfClass(ItemEntity.class,
+                    mob.getBoundingBox().inflate(horizontalSearchRange, verticalSearchRange, horizontalSearchRange),
+                    item -> item.isAlive() && ingredient.test(item.getItem()));
+            target = items.isEmpty() ? null : items.getFirst();
+            return target != null;
         }
 
         @Override
-        public void tick() {
-            List<ItemEntity> list = mob.level().getEntitiesOfClass(ItemEntity.class, mob.getBoundingBox().inflate(horizontalSearchRange, verticalSearchRange, horizontalSearchRange), itemEntity -> ingredient.test(itemEntity.getItem()));
-            if (!Vulture.FOOD_ITEMS.test(mob.getMainHandItem()) && !list.isEmpty()) {
-                mob.getNavigation().moveTo(list.getFirst(), speedModifier);
-            }
-
+        public boolean canContinueToUse() {
+            return !Vulture.FOOD_ITEMS.test(mob.getMainHandItem()) && target != null && target.isAlive()
+                    && target.level() == mob.level() && ingredient.test(target.getItem())
+                    && mob.getBoundingBox().inflate(horizontalSearchRange, verticalSearchRange, horizontalSearchRange)
+                    .intersects(target.getBoundingBox());
         }
 
         @Override
         public void start() {
-            List<ItemEntity> list = mob.level().getEntitiesOfClass(ItemEntity.class, mob.getBoundingBox().inflate(horizontalSearchRange, verticalSearchRange, horizontalSearchRange), itemEntity -> ingredient.test(itemEntity.getItem()));
-            if (!list.isEmpty()) {
-                mob.getNavigation().moveTo(list.getFirst(), speedModifier);
+            nextPathUpdate = 0;
+            tick();
+        }
+
+        @Override
+        public void tick() {
+            if (canContinueToUse() && mob.level().getGameTime() >= nextPathUpdate) {
+                mob.getNavigation().moveTo(target, speedModifier);
+                nextPathUpdate = mob.level().getGameTime() + PATH_UPDATE_INTERVAL;
             }
+        }
+
+        @Override
+        public void stop() {
+            target = null;
+            mob.getNavigation().stop();
         }
     }
 

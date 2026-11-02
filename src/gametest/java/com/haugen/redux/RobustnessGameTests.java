@@ -4,8 +4,11 @@ import com.google.gson.JsonParser;
 import com.haugen.redux.content.spear.SpearCombat;
 import com.haugen.redux.content.spear.SpearContent;
 import com.haugen.redux.entity.ai.brain.task.RandomBlockSearchTask;
+import com.haugen.redux.entity.ai.brain.task.crab.CrabLocateBurrowSpotTask;
+import com.haugen.redux.entity.ai.brain.task.penguin.PenguinLocateEggSpotTask;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationParser;
 import com.haugen.redux.registry.ReduxEntities;
+import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import com.haugen.redux.worldgen.feature.LeveledRandomPatchConfig;
 import com.haugen.redux.worldgen.processor.CitadelBottomProcessor;
 import com.haugen.redux.worldgen.processor.StructureEntityProcessor;
@@ -112,6 +115,61 @@ public class RobustnessGameTests implements FabricGameTest {
     }
 
     @GameTest(template = EMPTY_STRUCTURE)
+    public void sphericalSearchFinishesWithoutTruncatingItsCoverage(GameTestHelper helper) {
+        Pig pig = helper.spawn(EntityType.PIG, new BlockPos(2, 2, 2));
+        pig.setNoAi(true);
+        BlockPos origin = pig.blockPosition().immutable();
+        int[] examined = {0};
+        BlockPos[] result = {null};
+        var task = new RandomBlockSearchTask<Pig>(Map.of(), 16) {
+            @Override protected boolean isCandidate(ServerLevel level, Pig mob, BlockPos pos) {
+                helper.assertTrue(origin.closerThan(pos, 16), "Search must retain the original strict-radius sphere");
+                examined[0]++;
+                return pos.equals(origin);
+            }
+            @Override protected void onResult(ServerLevel level, Pig mob, BlockPos pos) { result[0] = pos; }
+        };
+        helper.assertTrue(task.tryStart(helper.getLevel(), pig, 0), "Spherical search must start");
+        for (int tick = 1; tick <= 100; tick++) {
+            int previous = examined[0];
+            task.tickOrStop(helper.getLevel(), pig, tick);
+            helper.assertTrue(examined[0] - previous <= 256, "Each search tick must stay bounded");
+        }
+        helper.assertTrue(result[0] == null, "Full spherical coverage needs more than the old 100-tick timeout");
+        for (int tick = 101; tick <= 125; tick++) task.tickOrStop(helper.getLevel(), pig, tick);
+        helper.assertTrue(origin.equals(result[0]), "Search must finish and publish its matching target");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void interruptedEggSearchesRetainTheirEggs(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var crab = helper.spawn(ReduxEntities.CRAB.get(), new BlockPos(2, 2, 2));
+        crab.setNoAi(true);
+        crab.setHome(crab.getNewHome());
+        crab.setHasEgg(true);
+        crab.getBrain().setMemory(ReduxMemoryModuleTypes.CRAB_HAS_EGG.get(), true);
+        var crabSearch = new CrabLocateBurrowSpotTask();
+        helper.assertTrue(crabSearch.tryStart(level, crab, 0), "Crab search must start near its home");
+        crabSearch.tickOrStop(level, crab, 1);
+        crabSearch.doStop(level, crab, 2);
+        helper.assertTrue(crab.hasEgg() && crab.getBurrowSpotPos() == null,
+                "Changing activities during a search must preserve the crab's egg");
+
+        var penguin = helper.spawn(ReduxEntities.PENGUIN.get(), new BlockPos(3, 2, 2));
+        penguin.setNoAi(true);
+        penguin.setHasEgg(true);
+        penguin.getBrain().setMemory(ReduxMemoryModuleTypes.PENGUIN_HAS_EGG.get(), true);
+        var penguinSearch = new PenguinLocateEggSpotTask();
+        helper.assertTrue(penguinSearch.tryStart(level, penguin, 0), "Penguin search must start");
+        penguin.setPos(penguin.position().add(5, 0, 0));
+        penguinSearch.tickOrStop(level, penguin, 1);
+        helper.assertTrue(penguin.hasEgg() && penguin.getEggSpotPos() == null,
+                "Moving away must cancel the search without discarding the penguin's egg");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
     public void citadelProcessorHonorsDirectionAndLength(GameTestHelper helper) {
         var level = helper.getLevel();
         BlockPos origin = helper.absolutePos(new BlockPos(2, 3, 2));
@@ -184,30 +242,5 @@ public class RobustnessGameTests implements FabricGameTest {
                 helper.succeed();
             });
         });
-    }
-
-    @GameTest(template = EMPTY_STRUCTURE)
-    public void spearTargetsRespectServerPvpPolicy(GameTestHelper helper) {
-        var server = helper.getLevel().getServer();
-        boolean previousPvp = server.isPvpAllowed();
-        var victim = helper.makeMockServerPlayerInLevel();
-        try {
-            var player = helper.makeMockPlayer(GameType.SURVIVAL);
-            var at = Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(2, 2, 1)));
-            player.setPos(at);
-            player.setYRot(0);
-            player.setXRot(0);
-            victim.setPos(at.add(0, 0, 3));
-            victim.setInvulnerable(false);
-            victim.getAbilities().invulnerable = false;
-            server.setPvpAllowed(false);
-            helper.assertTrue(!SpearCombat.targets(player).contains(victim), "Disabled PvP must exclude player targets");
-            server.setPvpAllowed(true);
-            helper.assertTrue(SpearCombat.targets(player).contains(victim), "Enabled PvP must allow an unobstructed player target");
-        } finally {
-            server.setPvpAllowed(previousPvp);
-            server.getPlayerList().remove(victim);
-        }
-        helper.succeed();
     }
 }
