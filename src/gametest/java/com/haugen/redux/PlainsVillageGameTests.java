@@ -48,19 +48,20 @@ import java.util.zip.ZipFile;
 
 public class PlainsVillageGameTests implements FabricGameTest {
     @GameTest(template = EMPTY_STRUCTURE)
-    public void fortifiedVillagesAreExcludedFromGenerationAndMaps(GameTestHelper helper) {
+    public void fortifiedVillageResourcesAreRemoved(GameTestHelper helper) {
         var access = helper.getLevel().registryAccess();
         var structures = access.registryOrThrow(Registries.STRUCTURE);
         for (String name : List.of("fortified_village", "fortified_desert_village")) {
-            var structure = structures.get(MinecraftRedux.id(name));
-            helper.assertTrue(structure != null && structure.biomes().size() == 0,
-                    "Removed village must have no eligible biomes: " + name);
+            helper.assertTrue(!structures.containsKey(MinecraftRedux.id(name)),
+                    "Removed village must not be registered: " + name);
         }
-        var set = access.registryOrThrow(Registries.STRUCTURE_SET).get(MinecraftRedux.id("rare_village"));
-        var encoded = net.minecraft.world.level.levelgen.structure.StructureSet.DIRECT_CODEC
-                .encodeStart(access.createSerializationContext(JsonOps.INSTANCE), set).getOrThrow().getAsJsonObject();
-        helper.assertTrue(encoded.getAsJsonObject("placement").get("frequency").getAsDouble() == 0,
-                "Fortified village placement must be disabled");
+        helper.assertTrue(!access.registryOrThrow(Registries.STRUCTURE_SET).containsKey(MinecraftRedux.id("rare_village")),
+                "Removed village structure set must not be registered");
+        for (var id : access.registryOrThrow(Registries.TEMPLATE_POOL).keySet()) {
+            helper.assertTrue(!id.getNamespace().equals(MinecraftRedux.MOD_ID)
+                            || (!id.getPath().startsWith("village/fortified/") && !id.getPath().startsWith("village/desert/")),
+                    "Unused village pool remains registered: " + id);
+        }
         for (String name : List.of("on_plains_village_maps", "on_desert_village_maps")) {
             var tag = net.minecraft.tags.TagKey.create(Registries.STRUCTURE, ResourceLocation.withDefaultNamespace(name));
             for (var holder : structures.getTagOrEmpty(tag)) {

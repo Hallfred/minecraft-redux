@@ -186,9 +186,7 @@
   },
   "cypress_fields": {
     "vanilla_source": "minecraft:forest",
-    "tags": [
-      "minecraft-redux:has_structure/fortified_village"
-    ]
+    "tags": []
   },
   "desert_oasis": {
     "vanilla_source": "minecraft:desert",
@@ -250,7 +248,6 @@
       "minecraft-redux:is_hot",
       "minecraft-redux:shrublands",
       "minecraft-redux:is_frontier",
-      "minecraft-redux:has_structure/fortified_village",
       "minecraft-redux:has_lizard",
       "minecraft-redux:has_vulture"
     ]
@@ -260,7 +257,6 @@
     "tags": [
       "minecraft-redux:is_hot",
       "minecraft-redux:is_frontier",
-      "minecraft-redux:has_structure/fortified_village",
       "minecraft-redux:has_lizard",
       "minecraft-redux:has_vulture",
       "minecraft-redux:spawns_warm_goats"
@@ -480,7 +476,6 @@
       "minecraft-redux:is_hot",
       "minecraft-redux:is_scorched",
       "minecraft-redux:has_structure/desert_outpost",
-      "minecraft-redux:has_structure/fortified_desert_village",
       "minecraft-redux:has_lizard",
       "minecraft-redux:has_vulture",
       "minecraft-redux:has_desert_mauler"

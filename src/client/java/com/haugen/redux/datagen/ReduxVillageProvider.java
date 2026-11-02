@@ -48,6 +48,7 @@ final class ReduxVillageProvider {
 
     private void generate() throws IOException {
         for (String biome : new String[]{"plains", "desert"}) {
+            if (ReduxWorldgenRemovalPolicy.INSTANCE.structures().contains(ResourceLocation.withDefaultNamespace("village_" + biome))) continue;
             String path = "data/minecraft/worldgen/structure/village_" + biome + ".json";
             try (var reader = new InputStreamReader(vanilla.getInputStream(vanilla.getEntry(path)), StandardCharsets.UTF_8)) {
                 var structure = JsonParser.parseReader(reader).getAsJsonObject();

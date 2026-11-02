@@ -1,8 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "minecraft:desert",
-    "minecraft-redux:desert_oasis",
-    "minecraft-redux:lush_desert"
-  ]
-}
