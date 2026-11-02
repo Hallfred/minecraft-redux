@@ -912,7 +912,7 @@
             {
               "id": "minecraft:regeneration",
               "amplifier": 2,
-              "duration": 24,
+              "duration": 36,
               "show_particles": false,
               "show_icon": false
             }
@@ -3225,7 +3225,7 @@
       "source_name": "cooked_chicken"
     },
     {
-      "id": "minecraft:cooked_cod",
+      "id": "minecraft-redux:cooked_fish",
       "name": "Cooked Fish",
       "seconds": 1.6,
       "edible": true,
@@ -3244,7 +3244,8 @@
           ]
         }
       ],
-      "source_name": "cooked_fish"
+      "source_name": "cooked_fish",
+      "texture": "minecraft-redux:item/cooked_fish"
     },
     {
       "id": "minecraft:cooked_mutton",
@@ -3313,7 +3314,7 @@
       "source_name": "cooked_meat"
     },
     {
-      "id": "minecraft:cooked_salmon",
+      "id": "minecraft-redux:cooked_large_fish",
       "name": "Cooked Large Fish",
       "seconds": 1.6,
       "edible": true,
@@ -3332,7 +3333,8 @@
           ]
         }
       ],
-      "source_name": "cooked_large_fish"
+      "source_name": "cooked_large_fish",
+      "texture": "minecraft-redux:item/cooked_large_fish"
     },
     {
       "id": "minecraft:dried_kelp",
@@ -3522,6 +3524,121 @@
         }
       ],
       "source_name": "sweet_berries"
+    },
+    {
+      "id": "minecraft-redux:grapes",
+      "name": "Grapes",
+      "seconds": 1.6,
+      "edible": true,
+      "drink": false,
+      "effects": [
+        {
+          "type": "minecraft:apply_effects",
+          "effects": [
+            {
+              "id": "minecraft:regeneration",
+              "amplifier": 2,
+              "duration": 24,
+              "show_particles": false,
+              "show_icon": false
+            }
+          ]
+        }
+      ],
+      "source_name": "grapes",
+      "texture": "minecraft-redux:item/grapes"
+    },
+    {
+      "id": "minecraft-redux:prickly_pear_fruit",
+      "name": "Prickly Pear",
+      "seconds": 1.6,
+      "edible": true,
+      "drink": false,
+      "effects": [
+        {
+          "type": "minecraft:apply_effects",
+          "effects": [
+            {
+              "id": "minecraft:regeneration",
+              "amplifier": 2,
+              "duration": 24,
+              "show_particles": false,
+              "show_icon": false
+            }
+          ]
+        }
+      ],
+      "source_name": "prickly_pear_fruit",
+      "texture": "minecraft-redux:item/prickly_pear_fruit"
+    },
+    {
+      "id": "minecraft-redux:coconut",
+      "name": "Coconut",
+      "seconds": 1.6,
+      "edible": true,
+      "drink": false,
+      "effects": [
+        {
+          "type": "minecraft:apply_effects",
+          "effects": [
+            {
+              "id": "minecraft:regeneration",
+              "amplifier": 2,
+              "duration": 36,
+              "show_particles": false,
+              "show_icon": false
+            }
+          ]
+        }
+      ],
+      "source_name": "coconut",
+      "texture": "minecraft-redux:item/coconut"
+    },
+    {
+      "id": "minecraft-redux:lizard_tail",
+      "name": "Lizard Tail",
+      "seconds": 1.6,
+      "edible": true,
+      "drink": false,
+      "effects": [
+        {
+          "type": "minecraft:apply_effects",
+          "effects": [
+            {
+              "id": "minecraft:regeneration",
+              "amplifier": 2,
+              "duration": 12,
+              "show_particles": false,
+              "show_icon": false
+            }
+          ]
+        }
+      ],
+      "source_name": "lizard_tail",
+      "texture": "minecraft-redux:item/lizard_tail"
+    },
+    {
+      "id": "minecraft-redux:cooked_lizard_tail",
+      "name": "Cooked Lizard Tail",
+      "seconds": 1.6,
+      "edible": true,
+      "drink": false,
+      "effects": [
+        {
+          "type": "minecraft:apply_effects",
+          "effects": [
+            {
+              "id": "minecraft:regeneration",
+              "amplifier": 2,
+              "duration": 48,
+              "show_particles": false,
+              "show_icon": false
+            }
+          ]
+        }
+      ],
+      "source_name": "cooked_lizard_tail",
+      "texture": "minecraft-redux:item/cooked_lizard_tail"
     }
   ],
   "resources": {
@@ -3690,7 +3807,7 @@
         "tag": "minecraft-redux:fish_small"
       },
       "result": {
-        "id": "minecraft:cooked_cod",
+        "id": "minecraft-redux:cooked_fish",
         "count": 1
       }
     },
@@ -3703,7 +3820,7 @@
         "tag": "minecraft-redux:fish_large"
       },
       "result": {
-        "id": "minecraft:cooked_salmon",
+        "id": "minecraft-redux:cooked_large_fish",
         "count": 1
       }
     },
@@ -3755,7 +3872,7 @@
         "item": "minecraft:pufferfish"
       },
       "result": {
-        "id": "minecraft-redux:cooked_pufferfish",
+        "id": "minecraft-redux:cooked_fish",
         "count": 1
       }
     },
@@ -3824,19 +3941,6 @@
         "count": 1
       }
     },
-    "data/minecraft-redux/recipe/food/campfire/molasses.json": {
-      "type": "minecraft:campfire_cooking",
-      "group": "molasses",
-      "cookingtime": 100,
-      "experience": 0.01,
-      "ingredient": {
-        "item": "minecraft:sugar_cane"
-      },
-      "result": {
-        "id": "minecraft-redux:molasses",
-        "count": 1
-      }
-    },
     "data/minecraft-redux/recipe/food/campfire/popped_chorus_fruit.json": {
       "type": "minecraft:campfire_cooking",
       "category": "food",
@@ -3887,16 +3991,10 @@
         },
         [
           {
-            "item": "minecraft:cooked_cod"
+            "item": "minecraft-redux:cooked_fish"
           },
           {
-            "item": "minecraft:cooked_salmon"
-          },
-          {
-            "item": "minecraft-redux:cooked_bass"
-          },
-          {
-            "item": "minecraft-redux:cooked_catfish"
+            "item": "minecraft-redux:cooked_large_fish"
           }
         ],
         {
@@ -3988,7 +4086,7 @@
       "type": "minecraft:crafting_shaped",
       "key": {
         "A": {
-          "item": "minecraft-redux:milk_bottle"
+          "item": "minecraft:milk_bucket"
         },
         "B": {
           "item": "minecraft:sugar"
@@ -4081,7 +4179,7 @@
       "category": "misc",
       "ingredients": [
         {
-          "item": "minecraft-redux:milk_bottle"
+          "item": "minecraft:milk_bucket"
         },
         {
           "item": "minecraft:sugar"
@@ -4134,7 +4232,7 @@
           "item": "minecraft:sugar"
         },
         {
-          "item": "minecraft-redux:milk_bottle"
+          "item": "minecraft:milk_bucket"
         },
         {
           "item": "minecraft-redux:dough"
@@ -4159,7 +4257,7 @@
           "item": "minecraft-redux:dough"
         },
         {
-          "item": "minecraft-redux:milk_bottle"
+          "item": "minecraft:milk_bucket"
         },
         {
           "item": "minecraft:bowl"
@@ -4231,16 +4329,10 @@
         },
         [
           {
-            "item": "minecraft:cooked_salmon"
+            "item": "minecraft-redux:cooked_large_fish"
           },
           {
-            "item": "minecraft:cooked_cod"
-          },
-          {
-            "item": "minecraft-redux:cooked_bass"
-          },
-          {
-            "item": "minecraft-redux:cooked_catfish"
+            "item": "minecraft-redux:cooked_fish"
           }
         ],
         {
@@ -4342,7 +4434,7 @@
           "item": "minecraft:sugar"
         },
         {
-          "item": "minecraft-redux:milk_bottle"
+          "item": "minecraft:milk_bucket"
         },
         {
           "item": "minecraft-redux:dough"
@@ -4536,7 +4628,7 @@
           "item": "minecraft:snowball"
         },
         {
-          "item": "minecraft-redux:milk_bottle"
+          "item": "minecraft:milk_bucket"
         },
         {
           "item": "minecraft:sugar"
@@ -4568,16 +4660,10 @@
         },
         [
           {
-            "item": "minecraft:cooked_cod"
+            "item": "minecraft-redux:cooked_fish"
           },
           {
-            "item": "minecraft:cooked_salmon"
-          },
-          {
-            "item": "minecraft-redux:cooked_bass"
-          },
-          {
-            "item": "minecraft-redux:cooked_catfish"
+            "item": "minecraft-redux:cooked_large_fish"
           }
         ],
         {
@@ -4589,28 +4675,6 @@
       ],
       "result": {
         "id": "minecraft-redux:kontomire_stew",
-        "count": 1
-      }
-    },
-    "data/minecraft-redux/recipe/food/crafting/latke.json": {
-      "type": "minecraft:crafting_shapeless",
-      "category": "misc",
-      "ingredients": [
-        {
-          "item": "minecraft:baked_potato"
-        },
-        {
-          "tag": "minecraft-redux:eggs"
-        },
-        {
-          "item": "minecraft:bread"
-        },
-        {
-          "item": "minecraft-redux:milk_bottle"
-        }
-      ],
-      "result": {
-        "id": "minecraft-redux:latke",
         "count": 1
       }
     },
@@ -4749,31 +4813,6 @@
         "count": 1
       }
     },
-    "data/minecraft-redux/recipe/food/crafting/milk_bottle.json": {
-      "type": "minecraft:crafting_shapeless",
-      "category": "misc",
-      "ingredients": [
-        {
-          "item": "minecraft:milk_bucket"
-        },
-        {
-          "item": "minecraft:glass_bottle"
-        },
-        {
-          "item": "minecraft:glass_bottle"
-        },
-        {
-          "item": "minecraft:glass_bottle"
-        },
-        {
-          "item": "minecraft:glass_bottle"
-        }
-      ],
-      "result": {
-        "id": "minecraft-redux:milk_bottle",
-        "count": 4
-      }
-    },
     "data/minecraft-redux/recipe/food/crafting/mushroom_pizza.json": {
       "type": "minecraft:crafting_shaped",
       "group": "pizza",
@@ -4810,7 +4849,7 @@
           "item": "minecraft:honey_bottle"
         },
         {
-          "item": "minecraft-redux:milk_bottle"
+          "item": "minecraft:milk_bucket"
         },
         {
           "item": "minecraft:glowstone_dust"
@@ -4880,16 +4919,10 @@
         },
         [
           {
-            "item": "minecraft:cooked_cod"
+            "item": "minecraft-redux:cooked_fish"
           },
           {
-            "item": "minecraft:cooked_salmon"
-          },
-          {
-            "item": "minecraft-redux:cooked_bass"
-          },
-          {
-            "item": "minecraft-redux:cooked_catfish"
+            "item": "minecraft-redux:cooked_large_fish"
           }
         ],
         {
@@ -5125,7 +5158,7 @@
           "item": "minecraft-redux:dough"
         },
         {
-          "item": "minecraft-redux:milk_bottle"
+          "item": "minecraft:milk_bucket"
         },
         {
           "item": "minecraft:bowl"
@@ -5169,7 +5202,7 @@
           "item": "minecraft-redux:dough"
         },
         {
-          "item": "minecraft-redux:milk_bottle"
+          "item": "minecraft:milk_bucket"
         },
         {
           "item": "minecraft:bowl"
@@ -5187,19 +5220,6 @@
       "ingredients": [
         {
           "item": "minecraft:honey_bottle"
-        }
-      ],
-      "result": {
-        "id": "minecraft:sugar",
-        "count": 3
-      }
-    },
-    "data/minecraft-redux/recipe/food/crafting/sugar_from_molasses.json": {
-      "type": "minecraft:crafting_shapeless",
-      "group": "sugar",
-      "ingredients": [
-        {
-          "item": "minecraft-redux:molasses"
         }
       ],
       "result": {
@@ -5351,7 +5371,7 @@
           "item": "minecraft-redux:dough"
         },
         {
-          "item": "minecraft-redux:milk_bottle"
+          "item": "minecraft:milk_bucket"
         },
         {
           "item": "minecraft:bowl"
@@ -5359,59 +5379,6 @@
       ],
       "result": {
         "id": "minecraft-redux:warped_stroganoff",
-        "count": 1
-      }
-    },
-    "data/minecraft-redux/recipe/food/kiln/charred_fish.json": {
-      "type": "minecraft:smoking",
-      "category": "food",
-      "cookingtime": 100,
-      "experience": 0.35,
-      "ingredient": {
-        "tag": "minecraft:fishes"
-      },
-      "result": {
-        "id": "minecraft-redux:charred_fish",
-        "count": 1
-      }
-    },
-    "data/minecraft-redux/recipe/food/kiln/charred_meat.json": {
-      "type": "minecraft:smoking",
-      "category": "food",
-      "cookingtime": 100,
-      "experience": 0.35,
-      "ingredient": [
-        {
-          "item": "minecraft:rabbit"
-        },
-        {
-          "item": "minecraft:chicken"
-        },
-        {
-          "item": "minecraft:beef"
-        },
-        {
-          "item": "minecraft:porkchop"
-        },
-        {
-          "item": "minecraft:mutton"
-        }
-      ],
-      "result": {
-        "id": "minecraft-redux:charred_meat",
-        "count": 1
-      }
-    },
-    "data/minecraft-redux/recipe/food/kiln/charred_potato.json": {
-      "type": "minecraft:smoking",
-      "category": "food",
-      "cookingtime": 100,
-      "experience": 0.35,
-      "ingredient": {
-        "item": "minecraft:potato"
-      },
-      "result": {
-        "id": "minecraft-redux:charred_potato",
         "count": 1
       }
     },
@@ -5580,7 +5547,7 @@
         "tag": "minecraft-redux:fish_small"
       },
       "result": {
-        "id": "minecraft:cooked_cod",
+        "id": "minecraft-redux:cooked_fish",
         "count": 1
       }
     },
@@ -5593,7 +5560,7 @@
         "tag": "minecraft-redux:fish_large"
       },
       "result": {
-        "id": "minecraft:cooked_salmon",
+        "id": "minecraft-redux:cooked_large_fish",
         "count": 1
       }
     },
@@ -5645,7 +5612,7 @@
         "item": "minecraft:pufferfish"
       },
       "result": {
-        "id": "minecraft-redux:cooked_pufferfish",
+        "id": "minecraft-redux:cooked_fish",
         "count": 1
       }
     },
@@ -5711,19 +5678,6 @@
       },
       "result": {
         "id": "minecraft-redux:honey_ginger_tea",
-        "count": 1
-      }
-    },
-    "data/minecraft-redux/recipe/food/oven/molasses.json": {
-      "type": "minecraft:smelting",
-      "group": "molasses",
-      "cookingtime": 100,
-      "experience": 0.01,
-      "ingredient": {
-        "item": "minecraft:sugar_cane"
-      },
-      "result": {
-        "id": "minecraft-redux:molasses",
         "count": 1
       }
     },
@@ -6212,20 +6166,6 @@
         }
       ]
     },
-    "data/minecraft-redux/loot_table/fishing/fish/pale_fish.json": {
-      "type": "minecraft:fishing",
-      "pools": [
-        {
-          "rolls": 1,
-          "entries": [
-            {
-              "type": "minecraft:item",
-              "name": "minecraft-redux:pale_fish"
-            }
-          ]
-        }
-      ]
-    },
     "data/minecraft-redux/loot_table/fishing/fish/piranha.json": {
       "type": "minecraft:fishing",
       "pools": [
@@ -6517,19 +6457,6 @@
               "type": "minecraft:loot_table",
               "value": "minecraft-redux:fishing/fish/muskellunge",
               "weight": 1
-            },
-            {
-              "type": "minecraft:loot_table",
-              "value": "minecraft-redux:fishing/fish/pale_fish",
-              "weight": 3,
-              "conditions": [
-                {
-                  "condition": "minecraft:location_check",
-                  "predicate": {
-                    "biomes": "minecraft-redux:ancient_forest"
-                  }
-                }
-              ]
             }
           ]
         }
@@ -7180,13 +7107,14 @@
         "minecraft-redux:humpback_whitefish",
         "minecraft-redux:lamprey",
         "minecraft-redux:killifish",
-        "minecraft-redux:pale_fish",
         "minecraft-redux:piranha",
         "minecraft-redux:rainbow_wrasse",
         "minecraft-redux:shad",
         "minecraft-redux:spoonhead_sculpin",
         "minecraft-redux:striped_perch",
-        "minecraft:tropical_fish"
+        "minecraft:tropical_fish",
+        "minecraft-redux:freshwater_pufferfish",
+        "minecraft:pufferfish"
       ]
     },
     "data/minecraft-redux/tags/item/fish_large.json": {
@@ -7266,7 +7194,6 @@
         "minecraft-redux:monkfish",
         "minecraft-redux:northern_pike",
         "minecraft-redux:painted_moray",
-        "minecraft-redux:pale_fish",
         "minecraft-redux:sturgeon",
         "minecraft-redux:barb",
         "minecraft-redux:wolffish"
@@ -7294,7 +7221,7 @@
         "item": "minecraft-redux:freshwater_pufferfish"
       },
       "result": {
-        "id": "minecraft-redux:cooked_pufferfish"
+        "id": "minecraft-redux:cooked_fish"
       },
       "experience": 0.35,
       "cookingtime": 100
@@ -7347,7 +7274,6 @@
         "minecraft-redux:oarfish",
         "minecraft-redux:opah",
         "minecraft-redux:painted_moray",
-        "minecraft-redux:pale_fish",
         "minecraft-redux:piranha",
         "minecraft:pufferfish",
         "minecraft-redux:rainbow_wrasse",
@@ -7370,6 +7296,32 @@
       "values": [
         "minecraft:egg"
       ]
+    },
+    "data/minecraft-redux/recipe/food/smoker/cooked_fish.json": {
+      "type": "minecraft:smoking",
+      "category": "food",
+      "cookingtime": 50,
+      "experience": 0.35,
+      "ingredient": {
+        "tag": "minecraft-redux:fish_small"
+      },
+      "result": {
+        "id": "minecraft-redux:cooked_fish",
+        "count": 1
+      }
+    },
+    "data/minecraft-redux/recipe/food/smoker/cooked_large_fish.json": {
+      "type": "minecraft:smoking",
+      "category": "food",
+      "cookingtime": 50,
+      "experience": 0.35,
+      "ingredient": {
+        "tag": "minecraft-redux:fish_large"
+      },
+      "result": {
+        "id": "minecraft-redux:cooked_large_fish",
+        "count": 1
+      }
     }
   },
   "fishes": [
@@ -7564,12 +7516,6 @@
       "name": "painted_moray",
       "rarity": 3,
       "large": true
-    },
-    {
-      "id": "minecraft-redux:pale_fish",
-      "name": "pale_fish",
-      "rarity": 3,
-      "large": false
     },
     {
       "id": "minecraft-redux:piranha",

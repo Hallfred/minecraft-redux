@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "minecraft-redux:milk_bottle"
+            "items": "minecraft:milk_bucket"
           }
         ]
       },

@@ -57,15 +57,15 @@ public class FoodAndFishingGameTests implements FabricGameTest {
     }
 
     @GameTest(template = EMPTY_STRUCTURE)
-    public void hungerBlocksHealingAndMilkReturnsItsBottle(GameTestHelper helper) {
+    public void hungerBlocksHealingAndMilkReturnsItsBucket(GameTestHelper helper) {
         var player = helper.makeMockPlayer(GameType.SURVIVAL);
         player.setHealth(5);
         player.addEffect(new MobEffectInstance(MobEffects.HUNGER, 200));
         player.heal(5);
         helper.assertTrue(player.getHealth() == 5, "Hunger must prevent healing");
-        var milk = new ItemStack(BuiltInRegistries.ITEM.get(MinecraftRedux.id("milk_bottle")));
+        var milk = new ItemStack(Items.MILK_BUCKET);
         var remainder = milk.finishUsingItem(helper.getLevel(), player);
-        helper.assertTrue(remainder.is(Items.GLASS_BOTTLE), "Drinking the final milk bottle returns a glass bottle");
+        helper.assertTrue(remainder.is(Items.BUCKET), "Drinking milk returns its bucket");
         helper.assertTrue(!player.hasEffect(MobEffects.HUNGER), "Milk must cleanse hunger");
         player.heal(2);
         helper.assertTrue(player.getHealth() == 7, "Healing must resume after cleansing");
@@ -86,6 +86,7 @@ public class FoodAndFishingGameTests implements FabricGameTest {
             var definition = element.getAsJsonObject();
             var id = ResourceLocation.parse(definition.get("id").getAsString());
             helper.assertTrue(BuiltInRegistries.ITEM.containsKey(id), "Food or fish was not registered: " + id);
+            if (com.haugen.redux.content.removal.ReduxContentRemovalPolicy.INSTANCE.removesItem(new ItemStack(BuiltInRegistries.ITEM.get(id)))) continue;
             if (!definition.get("edible").getAsBoolean()) continue;
             var stack = new ItemStack(BuiltInRegistries.ITEM.get(id));
             helper.assertTrue(stack.has(DataComponents.FOOD), "Missing food properties for " + id);
@@ -131,16 +132,112 @@ public class FoodAndFishingGameTests implements FabricGameTest {
     }
 
     @GameTest(template = EMPTY_STRUCTURE)
-    public void existingCookedWildlifeFishWorkInPreparedDishes(GameTestHelper helper) {
+    public void genericCookedFishWorkInPreparedDishes(GameTestHelper helper) {
         var recipe = (net.minecraft.world.item.crafting.CraftingRecipe) helper.getLevel().getRecipeManager()
                 .byKey(MinecraftRedux.id("food/crafting/fish_and_chips")).orElseThrow().value();
-        for (var fish : java.util.List.of(com.haugen.redux.registry.ReduxItems.COOKED_BASS, com.haugen.redux.registry.ReduxItems.COOKED_CATFISH)) {
+        for (var name : java.util.List.of("cooked_fish", "cooked_large_fish")) {
+            var fish = BuiltInRegistries.ITEM.get(MinecraftRedux.id(name));
             var input = net.minecraft.world.item.crafting.CraftingInput.of(2, 2, java.util.List.of(
                     new ItemStack(Items.BAKED_POTATO), new ItemStack(fish),
                     new ItemStack(BuiltInRegistries.ITEM.get(MinecraftRedux.id("flour"))),
                     new ItemStack(BuiltInRegistries.ITEM.get(MinecraftRedux.id("oil")))));
-            helper.assertTrue(recipe.matches(input, helper.getLevel()), "Existing cooked fish must remain usable in fish and chips");
+            helper.assertTrue(recipe.matches(input, helper.getLevel()), "Both generic cooked fish must work in fish and chips");
         }
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void everyFishCooksAccordingToItsSize(GameTestHelper helper) {
+        var manager = helper.getLevel().getRecipeManager();
+        for (var element : FoodCatalog.DATA.getAsJsonArray("fishes")) {
+            var fish = element.getAsJsonObject();
+            var id = ResourceLocation.parse(fish.get("id").getAsString());
+            if (id.getPath().endsWith("_bucket")) continue; // The catch catalog also includes axolotls.
+            var raw = new ItemStack(BuiltInRegistries.ITEM.get(id));
+            boolean large = fish.get("large").getAsBoolean();
+            var result = BuiltInRegistries.ITEM.get(MinecraftRedux.id(large ? "cooked_large_fish" : "cooked_fish"));
+            var input = new net.minecraft.world.item.crafting.SingleRecipeInput(raw);
+            for (var type : java.util.List.of(net.minecraft.world.item.crafting.RecipeType.SMELTING,
+                    net.minecraft.world.item.crafting.RecipeType.SMOKING, net.minecraft.world.item.crafting.RecipeType.CAMPFIRE_COOKING)) {
+                var matches = manager.getAllRecipesFor(type).stream().filter(recipe -> recipe.value().matches(input, helper.getLevel())).toList();
+                helper.assertTrue(!matches.isEmpty(), "Missing " + type + " recipe for " + id);
+                for (var recipe : matches) helper.assertTrue(recipe.value().getResultItem(helper.getLevel().registryAccess()).is(result),
+                        "Every " + type + " recipe for " + id + " must yield its generic size category");
+            }
+        }
+        var policy = com.haugen.redux.content.removal.ReduxContentRemovalPolicy.INSTANCE;
+        for (var item : java.util.List.of(Items.COOKED_COD, Items.COOKED_SALMON,
+                com.haugen.redux.registry.ReduxItems.COOKED_BASS, com.haugen.redux.registry.ReduxItems.COOKED_CATFISH)) {
+            helper.assertTrue(policy.removesItem(new ItemStack(item)), "Species-specific cooked fish must be removed");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void largeCookedFishHasGreaterFoodBenefit(GameTestHelper helper) {
+        int[] restored = new int[2];
+        int i = 0;
+        for (String name : java.util.List.of("cooked_fish", "cooked_large_fish")) {
+            var player = helper.makeMockPlayer(GameType.SURVIVAL);
+            player.setHealth(2);
+            new ItemStack(BuiltInRegistries.ITEM.get(MinecraftRedux.id(name))).finishUsingItem(helper.getLevel(), player);
+            for (int tick = 0; tick < 60; tick++) ((MealHealing.Access) player).redux$mealHealing().tick(player);
+            restored[i++] = (int) player.getHealth() - 2;
+        }
+        helper.assertTrue(restored[0] == 4 && restored[1] == 5, "Large fish must retain its stronger meal healing benefit");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void nativeReduxFoodsHealAndRespectHunger(GameTestHelper helper) {
+        var foods = java.util.Map.of("grapes", 2, "cooked_egg", 3, "prickly_pear_fruit", 2,
+                "coconut", 3, "lizard_tail", 1, "cooked_lizard_tail", 4);
+        for (var entry : foods.entrySet()) {
+            var item = BuiltInRegistries.ITEM.get(MinecraftRedux.id(entry.getKey()));
+            var player = helper.makeMockPlayer(GameType.SURVIVAL);
+            player.setHealth(2);
+            player.getFoodData().setFoodLevel(20);
+            var stack = new ItemStack(item, 2);
+            helper.assertTrue(stack.get(DataComponents.FOOD).canAlwaysEat(), "Food must be usable at full hunger: " + entry.getKey());
+            stack.finishUsingItem(helper.getLevel(), player);
+            helper.assertTrue(stack.getCount() == 1, "Eating must consume one item: " + entry.getKey());
+            var meals = ((MealHealing.Access) player).redux$mealHealing();
+            for (int tick = 0; tick < 60; tick++) meals.tick(player);
+            helper.assertTrue(player.getHealth() == 2 + entry.getValue(), "Wrong healing for " + entry.getKey());
+            player.addEffect(new MobEffectInstance(MobEffects.HUNGER, 200));
+            stack.finishUsingItem(helper.getLevel(), player);
+            for (int tick = 0; tick < 60; tick++) meals.tick(player);
+            helper.assertTrue(player.getHealth() == 2 + entry.getValue(), "Hunger must block meal healing for " + entry.getKey());
+        }
+        for (var item : BuiltInRegistries.ITEM) {
+            var stack = new ItemStack(item);
+            if (stack.has(DataComponents.FOOD) && !com.haugen.redux.content.removal.ReduxContentRemovalPolicy.INSTANCE.removesItem(stack)) {
+                helper.assertTrue(com.haugen.redux.content.food.FoodContent.hasFoodFunction(item),
+                        "Edible item has no healing or effect handler: " + BuiltInRegistries.ITEM.getKey(item));
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void removedMealsAreUnavailableAndDairyUsesMilkBuckets(GameTestHelper helper) {
+        var policy = com.haugen.redux.content.removal.ReduxContentRemovalPolicy.INSTANCE;
+        for (var name : java.util.List.of("latke", "molasses", "milk_bottle", "pale_fish", "charred_fish", "charred_meat", "charred_potato")) {
+            var item = BuiltInRegistries.ITEM.get(MinecraftRedux.id(name));
+            helper.assertTrue(item != Items.AIR && policy.removesItem(new ItemStack(item)), "Removed item must be excluded: " + name);
+        }
+        for (var fish : FoodCatalog.DATA.getAsJsonArray("fishes")) {
+            helper.assertTrue(!fish.getAsJsonObject().get("id").getAsString().equals("minecraft-redux:pale_fish"), "Creaking Fish must leave the fishing guide");
+        }
+        for (var id : policy.recipes()) {
+            helper.assertTrue(helper.getLevel().getRecipeManager().byKey(id).isEmpty(), "Removed recipe must not load: " + id);
+        }
+        var input = net.minecraft.world.item.crafting.CraftingInput.of(3, 1, java.util.List.of(
+                new ItemStack(Items.MILK_BUCKET), new ItemStack(Items.SUGAR), new ItemStack(Items.BROWN_MUSHROOM)));
+        var recipe = (net.minecraft.world.item.crafting.CraftingRecipe) helper.getLevel().getRecipeManager()
+                .byKey(MinecraftRedux.id("food/crafting/cheese")).orElseThrow().value();
+        helper.assertTrue(recipe.matches(input, helper.getLevel()), "Cheese must use a milk bucket");
+        helper.assertTrue(recipe.getRemainingItems(input).getFirst().is(Items.BUCKET), "Dairy crafting must return the empty bucket");
         helper.succeed();
     }
 }

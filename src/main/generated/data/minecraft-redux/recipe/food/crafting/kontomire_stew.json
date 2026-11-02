@@ -13,16 +13,10 @@
     },
     [
       {
-        "item": "minecraft:cooked_cod"
+        "item": "minecraft-redux:cooked_fish"
       },
       {
-        "item": "minecraft:cooked_salmon"
-      },
-      {
-        "item": "minecraft-redux:cooked_bass"
-      },
-      {
-        "item": "minecraft-redux:cooked_catfish"
+        "item": "minecraft-redux:cooked_large_fish"
       }
     ],
     {

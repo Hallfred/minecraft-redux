@@ -41,8 +41,8 @@ public final class WildlifeContent {
             entries.accept(ReduxItems.CATFISH_BUCKET);
         });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(entries -> {
-            for (Item item : List.of(ReduxItems.BASS, ReduxItems.COOKED_BASS, ReduxItems.CATFISH,
-                    ReduxItems.COOKED_CATFISH, ReduxItems.LIZARD_TAIL, ReduxItems.COOKED_LIZARD_TAIL,
+            for (Item item : List.of(ReduxItems.BASS, ReduxItems.CATFISH,
+                    ReduxItems.LIZARD_TAIL, ReduxItems.COOKED_LIZARD_TAIL,
                     ReduxItems.COOKED_EGG))
                 entries.accept(item);
         });

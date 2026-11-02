@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "A": {
-      "item": "minecraft-redux:milk_bottle"
+      "item": "minecraft:milk_bucket"
     },
     "B": {
       "item": "minecraft:sugar"

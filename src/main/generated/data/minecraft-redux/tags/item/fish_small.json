@@ -14,12 +14,13 @@
     "minecraft-redux:humpback_whitefish",
     "minecraft-redux:lamprey",
     "minecraft-redux:killifish",
-    "minecraft-redux:pale_fish",
     "minecraft-redux:piranha",
     "minecraft-redux:rainbow_wrasse",
     "minecraft-redux:shad",
     "minecraft-redux:spoonhead_sculpin",
     "minecraft-redux:striped_perch",
-    "minecraft:tropical_fish"
+    "minecraft:tropical_fish",
+    "minecraft-redux:freshwater_pufferfish",
+    "minecraft:pufferfish"
   ]
 }

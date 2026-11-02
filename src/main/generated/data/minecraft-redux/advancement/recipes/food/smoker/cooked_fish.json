@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "minecraft:sugar_cane"
+            "items": "#minecraft-redux:fish_small"
           }
         ]
       },
@@ -14,7 +14,7 @@
   },
   "rewards": {
     "recipes": [
-      "minecraft-redux:food/campfire/molasses"
+      "minecraft-redux:food/smoker/cooked_fish"
     ]
   }
 }

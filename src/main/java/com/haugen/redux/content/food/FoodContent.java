@@ -25,6 +25,12 @@ public final class FoodContent {
     private static final Map<Item, Integer> FALLBACK_HEALING = new IdentityHashMap<>();
     private static final List<Item> ADDED = new ArrayList<>();
 
+    /** Includes native foods with preserved effects and nutrition-derived fallback healing. */
+    public static boolean hasFoodFunction(Item item) {
+        JsonObject definition = DEFINITIONS.get(item);
+        return definition != null && definition.get("edible").getAsBoolean() || FALLBACK_HEALING.containsKey(item);
+    }
+
     public static void register() {
         for (JsonElement element : FoodCatalog.DATA.getAsJsonArray("foods")) {
             JsonObject definition = element.getAsJsonObject();
@@ -44,9 +50,6 @@ public final class FoodContent {
             }
             DEFINITIONS.put(item, definition);
         }
-        // Existing species-specific cooking recipes remain equivalent to cooked large fish.
-        DEFINITIONS.put(ReduxItems.COOKED_BASS, DEFINITIONS.get(Items.COOKED_SALMON));
-        DEFINITIONS.put(ReduxItems.COOKED_CATFISH, DEFINITIONS.get(Items.COOKED_SALMON));
         DefaultItemComponentEvents.MODIFY.register(context -> {
             for (Item item : BuiltInRegistries.ITEM) {
                 JsonObject definition = DEFINITIONS.get(item);

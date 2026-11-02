@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 50,
+  "experience": 0.35,
+  "ingredient": {
+    "tag": "minecraft-redux:fish_small"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft-redux:cooked_fish"
+  }
+}

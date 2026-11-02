@@ -102,7 +102,39 @@
       "required": false
     },
     {
+      "id": "minecraft-redux:charred_fish",
+      "required": false
+    },
+    {
+      "id": "minecraft-redux:charred_meat",
+      "required": false
+    },
+    {
+      "id": "minecraft-redux:charred_potato",
+      "required": false
+    },
+    {
       "id": "minecraft:cherry_wood",
+      "required": false
+    },
+    {
+      "id": "minecraft-redux:cooked_bass",
+      "required": false
+    },
+    {
+      "id": "minecraft-redux:cooked_catfish",
+      "required": false
+    },
+    {
+      "id": "minecraft:cooked_cod",
+      "required": false
+    },
+    {
+      "id": "minecraft-redux:cooked_pufferfish",
+      "required": false
+    },
+    {
+      "id": "minecraft:cooked_salmon",
       "required": false
     },
     {
@@ -254,6 +286,10 @@
       "required": false
     },
     {
+      "id": "minecraft-redux:latke",
+      "required": false
+    },
+    {
       "id": "minecraft:light_blue_concrete",
       "required": false
     },
@@ -290,6 +326,14 @@
       "required": false
     },
     {
+      "id": "minecraft-redux:milk_bottle",
+      "required": false
+    },
+    {
+      "id": "minecraft-redux:molasses",
+      "required": false
+    },
+    {
       "id": "minecraft:oak_wood",
       "required": false
     },
@@ -299,6 +343,10 @@
     },
     {
       "id": "minecraft:orange_concrete_powder",
+      "required": false
+    },
+    {
+      "id": "minecraft-redux:pale_fish",
       "required": false
     },
     {
