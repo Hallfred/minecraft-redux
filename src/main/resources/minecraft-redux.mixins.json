@@ -3,6 +3,9 @@
   "package": "com.haugen.redux.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "SinglePoolElementAccessor",
+    "VillageTerrainMixin",
+    "VillageTempleLimitMixin",
     "SurfaceSpawnPlacementMixin",
     "SurfacePatrolMixin",
     "DragonSurfaceSafetyMixin",

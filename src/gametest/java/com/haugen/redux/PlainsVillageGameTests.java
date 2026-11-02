@@ -2,6 +2,7 @@ package com.haugen.redux;
 
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import com.haugen.redux.worldgen.BasementPoolElement;
+import com.haugen.redux.worldgen.VillagePlacement;
 import com.haugen.redux.content.removal.ReduxWorldgenRemovalPolicy;
 import com.mojang.serialization.JsonOps;
 import com.google.gson.JsonObject;
@@ -46,6 +47,114 @@ import java.nio.charset.StandardCharsets;
 import java.util.zip.ZipFile;
 
 public class PlainsVillageGameTests implements FabricGameTest {
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void fortifiedVillagesAreExcludedFromGenerationAndMaps(GameTestHelper helper) {
+        var access = helper.getLevel().registryAccess();
+        var structures = access.registryOrThrow(Registries.STRUCTURE);
+        for (String name : List.of("fortified_village", "fortified_desert_village")) {
+            var structure = structures.get(MinecraftRedux.id(name));
+            helper.assertTrue(structure != null && structure.biomes().size() == 0,
+                    "Removed village must have no eligible biomes: " + name);
+        }
+        var set = access.registryOrThrow(Registries.STRUCTURE_SET).get(MinecraftRedux.id("rare_village"));
+        var encoded = net.minecraft.world.level.levelgen.structure.StructureSet.DIRECT_CODEC
+                .encodeStart(access.createSerializationContext(JsonOps.INSTANCE), set).getOrThrow().getAsJsonObject();
+        helper.assertTrue(encoded.getAsJsonObject("placement").get("frequency").getAsDouble() == 0,
+                "Fortified village placement must be disabled");
+        for (String name : List.of("on_plains_village_maps", "on_desert_village_maps")) {
+            var tag = net.minecraft.tags.TagKey.create(Registries.STRUCTURE, ResourceLocation.withDefaultNamespace(name));
+            for (var holder : structures.getTagOrEmpty(tag)) {
+                helper.assertTrue(!holder.is(MinecraftRedux.id("fortified_village"))
+                                && !holder.is(MinecraftRedux.id("fortified_desert_village")),
+                        "Village maps must not target removed structures");
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 1200)
+    public void realTerrainVillageSitesRejectRoughGround(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var access = level.registryAccess();
+        var settings = access.registryOrThrow(Registries.NOISE_SETTINGS)
+                .getHolderOrThrow(net.minecraft.world.level.levelgen.NoiseGeneratorSettings.OVERWORLD);
+        var biome = access.registryOrThrow(Registries.BIOME).getHolderOrThrow(net.minecraft.world.level.biome.Biomes.PLAINS);
+        var generator = new net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator(
+                new net.minecraft.world.level.biome.FixedBiomeSource(biome), settings);
+        var randomState = net.minecraft.world.level.levelgen.RandomState.create(settings.value(),
+                access.registryOrThrow(Registries.NOISE).asLookup(), 8675309);
+        var structures = access.registryOrThrow(Registries.STRUCTURE);
+        int accepted = 0;
+        int rejected = 0;
+        int landSites = 0;
+        // This seed has a broad ocean near spawn; cover inland terrain as well.
+        for (int x = -8192; x <= 8192; x += 1024) for (int z = -8192; z <= 8192; z += 1024) {
+            var context = new Structure.GenerationContext(access, generator, generator.getBiomeSource(), randomState,
+                    level.getStructureManager(), 8675309, new ChunkPos(x >> 4, z >> 4), level, holder -> true);
+            boolean flat = VillagePlacement.hasFlatTerrain(context);
+            if (generator.getBaseHeight(x + 8, z + 8, Heightmap.Types.OCEAN_FLOOR_WG, level, randomState)
+                    >= generator.getSeaLevel()) landSites++;
+            for (String id : List.of("minecraft:village_plains", "minecraft:village_desert")) {
+                boolean generates = ((JigsawStructure) structures.get(ResourceLocation.parse(id))).findGenerationPoint(context).isPresent();
+                helper.assertTrue(generates == flat,
+                        "Suitable sites must still generate ordinary villages: " + id);
+            }
+            if (flat) accepted++;
+            else rejected++;
+        }
+        helper.assertTrue(accepted > 0 && rejected > 0, "Natural terrain must retain flat sites and reject rough sites: " + accepted + "/" + rejected);
+        helper.assertTrue(accepted >= landSites / 10, "The terrain filter must retain a useful share of dry sites: " + accepted + "/" + landSites);
+        MinecraftRedux.LOGGER.info("Village sites on real terrain: {} accepted, {} rejected, {} dry centers", accepted, rejected, landSites);
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void villageTerrainAllowsGentleHillsAndRejectsCliffsAndWater(GameTestHelper helper) {
+        helper.assertTrue(VillagePlacement.hasFlatTerrain((x, z) -> 70, 63), "Level dry terrain must be allowed");
+        helper.assertTrue(VillagePlacement.hasFlatTerrain((x, z) -> 75 + x / 16, 63), "Gentle hills must be allowed");
+        helper.assertTrue(!VillagePlacement.hasFlatTerrain((x, z) -> 75 + x / 4, 63), "Steep slopes must be rejected");
+        helper.assertTrue(!VillagePlacement.hasFlatTerrain((x, z) -> x == 64 ? 100 : 70, 63), "Cliffs around the village center must be rejected");
+        helper.assertTrue(!VillagePlacement.hasFlatTerrain((x, z) -> z == -64 ? 58 : 70, 63), "Submerged terrain must be rejected");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 1200)
+    public void largerVillagesGrowAndNeverRepeatTheBigTemple(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var generator = level.getChunkSource().getGenerator();
+        var pools = level.registryAccess().registryOrThrow(Registries.TEMPLATE_POOL);
+        var centers = pools.get(ResourceLocation.withDefaultNamespace("village/plains/town_centers"));
+        int oldCount = 0;
+        int newCount = 0;
+        int temples = 0;
+        boolean normalTemple = false;
+        boolean abandonedTemple = false;
+        for (int seed = 0; seed < 128; seed++) {
+            for (int size : new int[]{6, 8}) {
+                var context = new Structure.GenerationContext(level.registryAccess(), generator, generator.getBiomeSource(),
+                        level.getChunkSource().randomState(), level.getStructureManager(), seed, new ChunkPos(0, 0), level, biome -> true);
+                var stub = JigsawPlacement.addPieces(context, Holder.direct(centers), Optional.empty(), size, BlockPos.ZERO, true,
+                        Optional.of(Heightmap.Types.WORLD_SURFACE_WG), size == 6 ? 80 : 112, PoolAliasLookup.EMPTY,
+                        JigsawStructure.DEFAULT_DIMENSION_PADDING, JigsawStructure.DEFAULT_LIQUID_SETTINGS).orElseThrow();
+                var pieces = stub.getPiecesBuilder().build().pieces();
+                int count = 0;
+                for (var piece : pieces) {
+                    if (!(piece instanceof PoolElementStructurePiece placed) || !VillagePlacement.isBigTemple(placed.getElement())) continue;
+                    count++;
+                    if (location(level, placed.getElement()).contains("/zombie/")) abandonedTemple = true;
+                    else normalTemple = true;
+                }
+                helper.assertTrue(count <= 1, "A village must never contain multiple big temples: seed=" + seed + " depth=" + size);
+                temples += count;
+                if (size == 6) oldCount += pieces.size();
+                else newCount += pieces.size();
+            }
+        }
+        helper.assertTrue(newCount > oldCount * 1.2, "Larger settings must grow layouts by at least 20% on average: " + oldCount + " -> " + newCount);
+        helper.assertTrue(temples > 0 && normalTemple && abandonedTemple, "The cap must allow temples in both village variants");
+        helper.succeed();
+    }
+
     @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 1200)
     public void largeHouseAppearsInPlainsVillageLayouts(GameTestHelper helper) {
         var level = helper.getLevel();
@@ -138,6 +247,8 @@ public class PlainsVillageGameTests implements FabricGameTest {
                 var encoded = StructurePoolElement.CODEC.encodeStart(ops, poolPiece.getElement()).getOrThrow().getAsJsonObject();
                 if (encoded.has("location")) {
                     String id = normalize(encoded.get("location").getAsString());
+                    helper.assertTrue(!id.startsWith("minecraft:village/plains/houses/"),
+                            "A vanilla building still generated: " + id);
                     helper.assertTrue(!ReduxWorldgenRemovalPolicy.INSTANCE.structureTemplateReplacements().containsKey(ResourceLocation.parse(id)),
                             "A replaced vanilla structure still generated: " + id);
                     remaining.remove(id);
@@ -149,7 +260,7 @@ public class PlainsVillageGameTests implements FabricGameTest {
     }
 
     @GameTest(template = EMPTY_STRUCTURE)
-    public void replacementsRemoveOldPoolEntriesAndRetainWeights(GameTestHelper helper) throws Exception {
+    public void customHousePoolsRemoveVanillaBuildingsAndRetainReplacementWeights(GameTestHelper helper) throws Exception {
         var level = helper.getLevel();
         var registry = level.registryAccess().registryOrThrow(Registries.TEMPLATE_POOL);
         var ops = level.registryAccess().createSerializationContext(JsonOps.INSTANCE);
@@ -167,6 +278,8 @@ public class PlainsVillageGameTests implements FabricGameTest {
                     var element = entry.getAsJsonObject("element");
                     if (!element.has("location")) continue;
                     String location = element.get("location").getAsString();
+                    if (name.endsWith("houses")) helper.assertTrue(location.startsWith("minecraft-redux:"),
+                            "House pools must contain only custom buildings: " + location);
                     helper.assertTrue(loaded.put(location, entry) == null, "Duplicate template in " + poolName + ": " + location);
                 }
                 var resource = vanilla.getEntry("data/minecraft/worldgen/template_pool/" + poolName + ".json");
@@ -179,6 +292,10 @@ public class PlainsVillageGameTests implements FabricGameTest {
                         String source = element.get("location").getAsString();
                         var key = ResourceLocation.parse(normalize(source));
                         var replacement = replacements.get(key);
+                        if (name.endsWith("houses") && replacement == null) {
+                            helper.assertTrue(!loaded.containsKey(source), "Unreplaced vanilla building must leave the pool: " + source);
+                            continue;
+                        }
                         String target = replacement == null ? source : replacement.toString();
                         if (replacement != null) {
                             applied.add(key);
@@ -199,7 +316,8 @@ public class PlainsVillageGameTests implements FabricGameTest {
 
         var referenced = new HashSet<String>();
         for (var id : List.of(ResourceLocation.withDefaultNamespace("village/plains/houses"),
-                ResourceLocation.withDefaultNamespace("village/plains/town_centers"), MinecraftRedux.id("village/plains/temples"))) {
+                ResourceLocation.withDefaultNamespace("village/plains/town_centers"), MinecraftRedux.id("village/plains/temples"),
+                MinecraftRedux.id("village/plains/conjoined_houses"))) {
             for (var piece : new HashSet<>(registry.get(id).getShuffledTemplates(RandomSource.create(0)))) {
                 String location = location(level, piece);
                 if (location.startsWith("minecraft-redux:") && !location.contains("/zombie/")) referenced.add(location);
@@ -231,6 +349,8 @@ public class PlainsVillageGameTests implements FabricGameTest {
             for (var piece : pieces) {
                 if (!(piece instanceof PoolElementStructurePiece poolPiece)) continue;
                 String id = location(level, poolPiece.getElement());
+                helper.assertTrue(!normalize(id).startsWith("minecraft:village/plains/houses/"),
+                        "A vanilla building still generated: " + id);
                 if (id.contains("/streets/")) hasRoad = true;
                 // Some unchanged vanilla zombie entries intentionally reuse normal templates.
                 if (id.contains("/streets/") || id.startsWith("minecraft-redux:village/plains/")) helper.assertTrue(id.contains("/zombie/") == zombie,

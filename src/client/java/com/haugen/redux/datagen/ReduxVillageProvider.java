@@ -26,7 +26,7 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.zip.ZipFile;
 
-/** Replaces matching village pieces and adds new buildings without discarding vanilla pool weights. */
+/** Replaces plains village buildings, preserving weights for authored replacements. */
 final class ReduxVillageProvider {
     private static final String PLAINS = "village/plains/";
     private final FabricDataOutput output;
@@ -47,6 +47,15 @@ final class ReduxVillageProvider {
     }
 
     private void generate() throws IOException {
+        for (String biome : new String[]{"plains", "desert"}) {
+            String path = "data/minecraft/worldgen/structure/village_" + biome + ".json";
+            try (var reader = new InputStreamReader(vanilla.getInputStream(vanilla.getEntry(path)), StandardCharsets.UTF_8)) {
+                var structure = JsonParser.parseReader(reader).getAsJsonObject();
+                structure.addProperty("size", 8);
+                structure.addProperty("max_distance_from_center", 112);
+                saves.add(DataProvider.saveStable(cache, structure, output.getOutputFolder().resolve(path)));
+            }
+        }
         var replacements = ReduxWorldgenRemovalPolicy.INSTANCE.structureTemplateReplacements();
         var houseDirectory = FabricLoader.getInstance().getModContainer("minecraft-redux").orElseThrow()
                 .findPath("data/minecraft-redux/structure/" + PLAINS + "houses").orElseThrow();
@@ -55,7 +64,8 @@ final class ReduxVillageProvider {
             for (var file : files.filter(path -> path.toString().endsWith(".nbt")).sorted().toList()) {
                 String name = file.getFileName().toString().replaceFirst("\\.nbt$", "");
                 String location = "minecraft-redux:" + PLAINS + "houses/" + name;
-                if (!name.equals("big_temple") && !replacements.containsValue(ResourceLocation.parse(location))) additions.add(location);
+                if (!name.equals("big_temple") && !name.equals("conjoined_house")
+                        && !replacements.containsValue(ResourceLocation.parse(location))) additions.add(location);
             }
         }
         var centers = readPool(PLAINS + "town_centers");
@@ -65,6 +75,11 @@ final class ReduxVillageProvider {
             String variant = PLAINS + (zombie ? "zombie/" : "");
             var houses = readPool(variant + "houses");
             replaceEntries(houses, zombie);
+            // Keep authored replacements and empty lots; no vanilla building may remain selectable.
+            houses.getAsJsonArray("elements").asList().removeIf(entry -> {
+                var element = entry.getAsJsonObject().getAsJsonObject("element");
+                return element.has("location") && element.get("location").getAsString().startsWith("minecraft:");
+            });
             var mossify = new JsonPrimitive(zombie ? "minecraft:zombie_plains" : "minecraft:mossify_10_percent");
             for (String addition : additions) {
                 boolean farm = addition.contains("_farm_");
@@ -73,18 +88,22 @@ final class ReduxVillageProvider {
             }
             save("minecraft", variant + "houses", houses);
 
-            // The temple is wider than the lots contained inside vanilla road bounding boxes.
-            // An approach with its building socket outside its bounds lets it use the village's free space.
-            String temples = "minecraft-redux:" + variant + "temples";
-            var templePool = JsonParser.parseString("{\"fallback\":\"minecraft:empty\",\"elements\":[]}").getAsJsonObject();
-            add(templePool, building("minecraft-redux:" + PLAINS + "houses/big_temple", mossify, zombie), 1);
-            save("minecraft-redux", variant + "temples", templePool);
-            String approach = variant + "streets/temple_approach";
-            saveApproach(approach, temples);
             var streets = readPool(variant + "streets");
-            var approachElement = element("minecraft-redux:" + approach, mossify);
-            approachElement.addProperty("projection", "terrain_matching");
-            add(streets, approachElement, 1);
+            // Wide buildings cannot fit inside the lots reserved by vanilla road bounding boxes.
+            // Put their entrance beyond an approach's bounds so they can use the village's free space.
+            for (String wideBuilding : new String[]{"big_temple", "conjoined_house"}) {
+                boolean temple = wideBuilding.equals("big_temple");
+                String poolPath = variant + (temple ? "temples" : "conjoined_houses");
+                String poolId = "minecraft-redux:" + poolPath;
+                var pool = JsonParser.parseString("{\"fallback\":\"minecraft:empty\",\"elements\":[]}").getAsJsonObject();
+                add(pool, building("minecraft-redux:" + PLAINS + "houses/" + wideBuilding, mossify, zombie), 1);
+                save("minecraft-redux", poolPath, pool);
+                String approach = variant + "streets/" + (temple ? "temple" : wideBuilding) + "_approach";
+                saveApproach(approach, poolId);
+                var approachElement = element("minecraft-redux:" + approach, mossify);
+                approachElement.addProperty("projection", "terrain_matching");
+                add(streets, approachElement, 1);
+            }
             save("minecraft", variant + "streets", streets);
         }
         var unused = new HashSet<>(replacements.keySet());
@@ -179,7 +198,7 @@ final class ReduxVillageProvider {
         saves.add(DataProvider.saveStable(cache, pool, output.getOutputFolder().resolve("data/" + namespace + "/worldgen/template_pool/" + path + ".json")));
     }
 
-    private void saveApproach(String path, String templePool) throws IOException {
+    private void saveApproach(String path, String buildingPool) throws IOException {
         var root = new CompoundTag();
         root.putInt("DataVersion", SharedConstants.getCurrentVersion().getDataVersion().getVersion());
         root.put("size", ints(5, 2, 7));
@@ -208,7 +227,7 @@ final class ReduxVillageProvider {
                 jigsaw.putString("id", "minecraft:jigsaw");
                 jigsaw.putString("name", street ? "minecraft:street" : "minecraft:building_entrance");
                 jigsaw.putString("target", street ? "minecraft:street" : "minecraft:building_entrance");
-                jigsaw.putString("pool", street ? "minecraft:empty" : templePool);
+                jigsaw.putString("pool", street ? "minecraft:empty" : buildingPool);
                 jigsaw.putString("joint", "aligned");
                 jigsaw.putString("final_state", "minecraft:air");
                 block.put("nbt", jigsaw);

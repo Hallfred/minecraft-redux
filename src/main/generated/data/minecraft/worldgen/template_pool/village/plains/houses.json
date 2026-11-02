@@ -11,15 +11,6 @@
     },
     {
       "element": {
-        "element_type": "minecraft:legacy_single_pool_element",
-        "location": "minecraft:village/plains/houses/plains_small_house_2",
-        "processors": "minecraft:mossify_10_percent",
-        "projection": "rigid"
-      },
-      "weight": 2
-    },
-    {
-      "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "minecraft-redux:village/plains/houses/small_house_3",
         "processors": "minecraft:mossify_10_percent",
@@ -93,15 +84,6 @@
     },
     {
       "element": {
-        "element_type": "minecraft:legacy_single_pool_element",
-        "location": "minecraft:village/plains/houses/plains_big_house_1",
-        "processors": "minecraft:mossify_10_percent",
-        "projection": "rigid"
-      },
-      "weight": 2
-    },
-    {
-      "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "minecraft-redux:village/plains/houses/butcher_shop_1",
         "processors": "minecraft:mossify_10_percent",
@@ -120,29 +102,9 @@
     },
     {
       "element": {
-        "element_type": "minecraft:legacy_single_pool_element",
-        "location": "minecraft:village/plains/houses/plains_tool_smith_1",
-        "processors": "minecraft:mossify_10_percent",
-        "projection": "rigid"
-      },
-      "weight": 2
-    },
-    {
-      "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "minecraft-redux:village/plains/houses/fletcher_house_1",
         "processors": "minecraft:mossify_10_percent",
-        "projection": "rigid"
-      },
-      "weight": 2
-    },
-    {
-      "element": {
-        "element_type": "minecraft:legacy_single_pool_element",
-        "location": "minecraft:village/plains/houses/plains_shepherds_house_1",
-        "processors": {
-          "processors": []
-        },
         "projection": "rigid"
       },
       "weight": 2
@@ -168,15 +130,6 @@
     },
     {
       "element": {
-        "element_type": "minecraft:legacy_single_pool_element",
-        "location": "minecraft:village/plains/houses/plains_tannery_1",
-        "processors": "minecraft:mossify_10_percent",
-        "projection": "rigid"
-      },
-      "weight": 2
-    },
-    {
-      "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "minecraft-redux:village/plains/houses/cartographer_1",
         "processors": "minecraft:mossify_10_percent",
@@ -186,74 +139,9 @@
     },
     {
       "element": {
-        "element_type": "minecraft:legacy_single_pool_element",
-        "location": "minecraft:village/plains/houses/plains_library_1",
-        "processors": "minecraft:mossify_10_percent",
-        "projection": "rigid"
-      },
-      "weight": 5
-    },
-    {
-      "element": {
-        "element_type": "minecraft:legacy_single_pool_element",
-        "location": "minecraft:village/plains/houses/plains_library_2",
-        "processors": "minecraft:mossify_10_percent",
-        "projection": "rigid"
-      },
-      "weight": 1
-    },
-    {
-      "element": {
-        "element_type": "minecraft:legacy_single_pool_element",
-        "location": "minecraft:village/plains/houses/plains_masons_house_1",
-        "processors": "minecraft:mossify_10_percent",
-        "projection": "rigid"
-      },
-      "weight": 2
-    },
-    {
-      "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "minecraft-redux:village/plains/houses/blacksmith",
         "processors": "minecraft:mossify_10_percent",
-        "projection": "rigid"
-      },
-      "weight": 2
-    },
-    {
-      "element": {
-        "element_type": "minecraft:legacy_single_pool_element",
-        "location": "minecraft:village/plains/houses/plains_temple_3",
-        "processors": "minecraft:mossify_10_percent",
-        "projection": "rigid"
-      },
-      "weight": 2
-    },
-    {
-      "element": {
-        "element_type": "minecraft:legacy_single_pool_element",
-        "location": "minecraft:village/plains/houses/plains_temple_4",
-        "processors": "minecraft:mossify_10_percent",
-        "projection": "rigid"
-      },
-      "weight": 2
-    },
-    {
-      "element": {
-        "element_type": "minecraft:legacy_single_pool_element",
-        "location": "minecraft:village/plains/houses/plains_stable_1",
-        "processors": "minecraft:mossify_10_percent",
-        "projection": "rigid"
-      },
-      "weight": 2
-    },
-    {
-      "element": {
-        "element_type": "minecraft:legacy_single_pool_element",
-        "location": "minecraft:village/plains/houses/plains_stable_2",
-        "processors": {
-          "processors": []
-        },
         "projection": "rigid"
       },
       "weight": 2
@@ -275,50 +163,6 @@
         "projection": "rigid"
       },
       "weight": 4
-    },
-    {
-      "element": {
-        "element_type": "minecraft:legacy_single_pool_element",
-        "location": "minecraft:village/plains/houses/plains_animal_pen_1",
-        "processors": {
-          "processors": []
-        },
-        "projection": "rigid"
-      },
-      "weight": 1
-    },
-    {
-      "element": {
-        "element_type": "minecraft:legacy_single_pool_element",
-        "location": "minecraft:village/plains/houses/plains_animal_pen_2",
-        "processors": {
-          "processors": []
-        },
-        "projection": "rigid"
-      },
-      "weight": 1
-    },
-    {
-      "element": {
-        "element_type": "minecraft:legacy_single_pool_element",
-        "location": "minecraft:village/plains/houses/plains_animal_pen_3",
-        "processors": {
-          "processors": []
-        },
-        "projection": "rigid"
-      },
-      "weight": 5
-    },
-    {
-      "element": {
-        "element_type": "minecraft:legacy_single_pool_element",
-        "location": "minecraft:village/plains/houses/plains_accessory_1",
-        "processors": {
-          "processors": []
-        },
-        "projection": "rigid"
-      },
-      "weight": 1
     },
     {
       "element": {
@@ -414,6 +258,15 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "minecraft-redux:village/plains/houses/medium_house_4",
+        "processors": "minecraft:mossify_10_percent",
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft-redux:village/plains/houses/sideways_house",
         "processors": "minecraft:mossify_10_percent",
         "projection": "rigid"
       },

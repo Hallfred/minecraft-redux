@@ -10,6 +10,7 @@
     }
   ],
   "placement": {
+    "frequency": 0.0,
     "type": "minecraft:random_spread",
     "salt": 1798451114,
     "exclusion_zone": {
