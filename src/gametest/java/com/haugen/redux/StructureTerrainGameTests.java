@@ -199,6 +199,13 @@ public class StructureTerrainGameTests implements FabricGameTest {
             helper.assertTrue(!StructureClearance.protects(level,origin), "Normal structure and player writes must not be blocked");
             helper.assertTrue(!StructureClearance.biomeFeature(()->tree.place(level,level.getChunkSource().getGenerator(),RandomSource.create(0),origin)),
                     "Biome trees must not start inside a structure reservation");
+            level.setBlock(origin.below(),Blocks.GRASS_BLOCK.defaultBlockState(),3);
+            var grass = new net.minecraft.world.level.levelgen.feature.ConfiguredFeature<>(net.minecraft.world.level.levelgen.feature.Feature.SIMPLE_BLOCK,
+                    new net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration(
+                            net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider.simple(Blocks.SHORT_GRASS)));
+            helper.assertTrue(StructureClearance.biomeFeature(()->grass.place(level,level.getChunkSource().getGenerator(),RandomSource.create(0),origin)),
+                    "Ground-cover features must still reach their placements inside a reservation");
+            level.setBlock(origin,Blocks.AIR.defaultBlockState(),3);
             level.setBlock(origin.below(),Blocks.END_STONE.defaultBlockState(),3);
             var chorus = level.registryAccess().registryOrThrow(Registries.PLACED_FEATURE).get(MinecraftRedux.id("structure/chorus_plant"));
             helper.assertTrue(chorus.place(level,level.getChunkSource().getGenerator(),RandomSource.create(0),origin), "Structure-owned features must still place");
@@ -241,20 +248,47 @@ public class StructureTerrainGameTests implements FabricGameTest {
         helper.succeed();
     }
 
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 2400)
+    public void locatePredictionUsesTheSameTerrainRulesAsGeneration(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var access = level.registryAccess();
+        var settings = access.registryOrThrow(Registries.NOISE_SETTINGS).getHolderOrThrow(net.minecraft.world.level.levelgen.NoiseGeneratorSettings.OVERWORLD);
+        var plains = access.registryOrThrow(Registries.BIOME).getHolderOrThrow(net.minecraft.world.level.biome.Biomes.PLAINS);
+        var generator = new net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator(new net.minecraft.world.level.biome.FixedBiomeSource(plains),settings);
+        var random = RandomState.create(settings.value(),access.lookupOrThrow(Registries.NOISE),8675309);
+        var structure = structure(helper,"minecraft-redux:illager_camp");
+        var check = new net.minecraft.world.level.levelgen.structure.StructureCheck(
+                (pos,visitor)->java.util.concurrent.CompletableFuture.completedFuture(null),access,level.getStructureManager(),level.dimension(),
+                generator,random,level,generator.getBiomeSource(),8675309,level.getServer().getFixerUpper());
+        var placement = new net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement(32,8,
+                net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType.LINEAR,1);
+        for (var pos : List.of(new ChunkPos(0,0),new ChunkPos(128,128),new ChunkPos(-256,128),new ChunkPos(256,-128))) {
+            var expected = structure.findValidGenerationPoint(new Structure.GenerationContext(access,generator,generator.getBiomeSource(),random,
+                    level.getStructureManager(),8675309,pos,level,structure.biomes()::contains)).isPresent();
+            var actual = check.checkStart(pos,structure,placement,false);
+            helper.assertTrue((actual==net.minecraft.world.level.levelgen.structure.StructureCheckResult.CHUNK_LOAD_NEEDED)==expected,
+                    "Locate predictions must use the same terrain rules as generation at "+pos);
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = EMPTY_STRUCTURE, batch = "structure_feature_clearance", timeoutTicks = 2400)
     public void realDecorationCannotWriteAcrossAReservedStructureBoundary(GameTestHelper helper) throws Exception {
         var server = helper.getLevel().getServer();
         var access = server.registryAccess();
-        var feature = net.minecraft.world.level.levelgen.placement.PlacedFeature.DIRECT_CODEC.parse(access.createSerializationContext(JsonOps.INSTANCE),
-                JsonParser.parseString("""
+        var featureJson = """
                         {"feature":{"type":"minecraft:block_column","config":{
                           "direction":"east","prioritize_tip":false,"allowed_placement":{"type":"minecraft:all_of","predicates":[]},
                           "layers":[{"height":32,"provider":{"type":"minecraft:simple_state_provider","state":{"Name":"minecraft:obsidian"}}}]}},
                          "placement":[{"type":"minecraft:height_range","height":{"type":"minecraft:uniform",
                            "min_inclusive":{"absolute":70},"max_inclusive":{"absolute":70}}}]}
-                        """)).getOrThrow();
+                        """;
+        var feature = net.minecraft.world.level.levelgen.placement.PlacedFeature.DIRECT_CODEC.parse(access.createSerializationContext(JsonOps.INSTANCE),
+                JsonParser.parseString(featureJson)).getOrThrow();
+        var grass = net.minecraft.world.level.levelgen.placement.PlacedFeature.DIRECT_CODEC.parse(access.createSerializationContext(JsonOps.INSTANCE),
+                JsonParser.parseString(featureJson.replace("minecraft:obsidian","minecraft:short_grass").replace("\"absolute\":70","\"absolute\":72"))).getOrThrow();
         var biome = access.registryOrThrow(Registries.BIOME).getHolderOrThrow(net.minecraft.world.level.biome.Biomes.PLAINS);
-        var settings = new FlatLevelGeneratorSettings(Optional.of(net.minecraft.core.HolderSet.direct()),biome,List.of(Holder.direct(feature)));
+        var settings = new FlatLevelGeneratorSettings(Optional.of(net.minecraft.core.HolderSet.direct()),biome,List.of(Holder.direct(feature),Holder.direct(grass)));
         settings.getLayersInfo().add(new net.minecraft.world.level.levelgen.flat.FlatLayerInfo(1,Blocks.BEDROCK));
         settings.updateLayers();
         settings.setAddLakes(); // An isolated real decoration pass with just the crossing feature.
@@ -283,18 +317,29 @@ public class StructureTerrainGameTests implements FabricGameTest {
             var bounds = new BoundingBox(24,70,0,31,75,7);
             var piece = new PoolElementStructurePiece(level.getStructureManager(),EmptyPoolElement.INSTANCE,new BlockPos(24,70,0),0,
                     Rotation.NONE,bounds,LiquidSettings.APPLY_WATERLOGGING);
+            var annex = new PoolElementStructurePiece(level.getStructureManager(),EmptyPoolElement.INSTANCE,new BlockPos(12,70,0),0,
+                    Rotation.NONE,new BoundingBox(12,70,0,15,75,7),LiquidSettings.APPLY_WATERLOGGING);
             var start = new net.minecraft.world.level.levelgen.structure.StructureStart(structure,new ChunkPos(1,0),0,
-                    new net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer(List.of(piece)));
+                    new net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer(List.of(piece,annex)));
             target.setStartForStructure(structure,start);
             target.addReferenceForStructure(structure,new ChunkPos(1,0).toLong());
             source.addReferenceForStructure(structure,new ChunkPos(1,0).toLong());
             source.setBlockState(new BlockPos(8,70,0),Blocks.GOLD_BLOCK.defaultBlockState(),false);
             target.setBlockState(new BlockPos(24,70,0),Blocks.GOLD_BLOCK.defaultBlockState(),false);
+            target.setBlockState(new BlockPos(20,70,0),Blocks.GOLD_BLOCK.defaultBlockState(),false);
+            target.setBlockState(new BlockPos(24,71,0),Blocks.GRASS_BLOCK.defaultBlockState(),false);
             level.getChunk(0,0);
             helper.assertTrue(level.getBlockState(new BlockPos(8,70,0)).is(Blocks.OBSIDIAN),
                     "The feature originating outside the clearance must actually place blocks");
             helper.assertTrue(level.getChunk(1,0,net.minecraft.world.level.chunk.status.ChunkStatus.CARVERS).getBlockState(new BlockPos(24,70,0)).is(Blocks.GOLD_BLOCK),
                     "Feature writes crossing a chunk edge must leave the reserved structure untouched");
+            var decorated = level.getChunk(1,0,net.minecraft.world.level.chunk.status.ChunkStatus.CARVERS);
+            helper.assertTrue(decorated.getBlockState(new BlockPos(20,70,0)).is(Blocks.OBSIDIAN),
+                    "Open ground between pieces must not be reserved by the structure's overall blending box");
+            helper.assertTrue(decorated.getBlockState(new BlockPos(24,72,0)).is(Blocks.SHORT_GRASS),
+                    "Low foliage must be able to grow in empty outdoor space within a piece footprint");
+            helper.assertTrue(decorated.getBlockState(new BlockPos(24,71,0)).is(Blocks.GRASS_BLOCK),
+                    "Allowing ground cover must not let it replace existing structure blocks");
         }
         helper.succeed();
     }

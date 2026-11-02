@@ -1,0 +1,236 @@
+package com.haugen.redux.worldgen;
+
+import com.haugen.redux.MinecraftRedux;
+import com.haugen.redux.mixin.StructureLocateChunkAccess;
+import com.haugen.redux.mixin.StructureLocateRingAccess;
+import com.mojang.datafixers.util.Pair;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.arguments.ResourceOrTagKeyArgument;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.commands.LocateCommand;
+import net.minecraft.server.level.ChunkLevel;
+import net.minecraft.server.level.ChunkResult;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.TicketType;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.placement.ConcentricRingsStructurePlacement;
+import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
+import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
+
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.IdentityHashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeoutException;
+import java.util.stream.IntStream;
+
+/** Server-thread search bookkeeping; expensive structure starts use Minecraft's generation workers. */
+public final class StructureLocateSearch {
+    private static final TicketType<Long> TICKET = TicketType.create("redux_structure_locate", Long::compareTo);
+    private static final int TICKET_LEVEL = ChunkLevel.byStatus(ChunkStatus.STRUCTURE_STARTS);
+    private static final Map<MinecraftServer, List<Search>> SEARCHES = new IdentityHashMap<>();
+    private static long nextTicket;
+
+    public static void register() {
+        ServerTickEvents.END_SERVER_TICK.register(StructureLocateSearch::tick);
+        ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
+            var searches = SEARCHES.remove(server);
+            if (searches != null) searches.forEach(search -> search.result.cancel(false));
+        });
+    }
+
+    public static void locate(CommandSourceStack source, ResourceOrTagKeyArgument.Result<Structure> target, HolderSet<Structure> structures) {
+        // A new request from the same sender replaces the old one instead of accumulating searches.
+        var searches = SEARCHES.get(source.getServer());
+        if (searches != null) for (var search : List.copyOf(searches)) {
+            if (search.sender != null && search.sender.equals(sender(source))) search.result.cancel(false);
+        }
+        var origin = BlockPos.containing(source.getPosition());
+        var search = start(source.getLevel(), structures, origin, 100);
+        search.sender = sender(source);
+        source.sendSuccess(() -> Component.translatable("commands.minecraft-redux.locate.searching", target.asPrintable()), false);
+        search.result.whenComplete((found, failure) -> {
+            if (search.result.isCancelled() || disconnected(source)) return;
+            if (failure != null) {
+                source.sendFailure(Component.translatable("commands.minecraft-redux.locate.stopped", target.asPrintable()));
+                if (!(failure instanceof TimeoutException)) MinecraftRedux.LOGGER.error("Structure search failed", failure);
+            } else if (found == null) {
+                source.sendFailure(Component.translatable("commands.locate.structure.not_found", target.asPrintable()));
+            } else {
+                LocateCommand.showLocateResult(source, target, origin, found, "commands.locate.structure.success", false,
+                        Duration.ofNanos(System.nanoTime() - search.started));
+            }
+        });
+        search.disconnected = () -> disconnected(source);
+    }
+
+    private static Object sender(CommandSourceStack source) {
+        return source.getEntity() == null ? source.getTextName() : source.getEntity().getUUID();
+    }
+
+    private static boolean disconnected(CommandSourceStack source) {
+        return source.getEntity() instanceof ServerPlayer player && source.getServer().getPlayerList().getPlayer(player.getUUID()) != player;
+    }
+
+    public static Search start(ServerLevel level, HolderSet<Structure> structures, BlockPos origin, int radius) {
+        var search = new Search(level, structures, origin, radius);
+        SEARCHES.computeIfAbsent(level.getServer(), server -> new ArrayList<>()).add(search);
+        return search;
+    }
+
+    private static void tick(MinecraftServer server) {
+        var searches = SEARCHES.get(server);
+        if (searches == null) return;
+        // Never wait on a future, including for concentric-ring biome searches.
+        long deadline = System.nanoTime() + 2_000_000;
+        for (var search : List.copyOf(searches)) {
+            try {
+                if (search.disconnected.getAsBoolean()) search.result.cancel(false);
+                if (!search.result.isDone()) search.advance(deadline);
+            } catch (Exception failure) {
+                search.result.completeExceptionally(failure);
+            }
+            if (search.result.isDone()) searches.remove(search);
+        }
+        if (searches.isEmpty()) SEARCHES.remove(server);
+    }
+
+    private record Group(StructurePlacement placement, Set<Holder<Structure>> structures) {}
+
+    public static final class Search {
+        private final ServerLevel level;
+        private final BlockPos origin;
+        private final int radius;
+        private final long ticket = ++nextTicket;
+        private final long started = System.nanoTime();
+        private final List<Group> rings = new ArrayList<>();
+        private final List<Group> spread = new ArrayList<>();
+        private final CompletableFuture<Pair<BlockPos, Holder<Structure>>> result = new CompletableFuture<>();
+        private java.util.function.BooleanSupplier disconnected = () -> false;
+        private Object sender;
+        private int ringGroup, spreadGroup, distance;
+        private Iterator<ChunkPos> positions;
+        private boolean foundOnRing;
+        private Group pendingGroup;
+        private ChunkPos pendingPos;
+        private CompletableFuture<ChunkResult<ChunkAccess>> pending;
+        private Pair<BlockPos, Holder<Structure>> best;
+
+        private Search(ServerLevel level, HolderSet<Structure> structures, BlockPos origin, int radius) {
+            this.level = level;
+            this.origin = origin.immutable();
+            this.radius = radius;
+            var state = level.getChunkSource().getGeneratorState();
+            var grouped = new LinkedHashMap<StructurePlacement, Set<Holder<Structure>>>();
+            for (var structure : structures) for (var placement : state.getPlacementsForStructure(structure)) {
+                grouped.computeIfAbsent(placement, key -> new LinkedHashSet<>()).add(structure);
+            }
+            grouped.forEach((placement, holders) -> {
+                var group = new Group(placement, holders);
+                if (placement instanceof ConcentricRingsStructurePlacement) rings.add(group);
+                else if (placement instanceof RandomSpreadStructurePlacement) spread.add(group);
+            });
+            result.whenComplete((value, failure) -> release());
+        }
+
+        public CompletableFuture<Pair<BlockPos, Holder<Structure>>> result() { return result; }
+
+        private void advance(long deadline) {
+            if (System.nanoTime() - started > 120_000_000_000L) {
+                result.completeExceptionally(new TimeoutException("Structure search exceeded two minutes"));
+                return;
+            }
+            for (int steps = 0; steps < 16 && System.nanoTime() < deadline && !result.isDone(); steps++) {
+                if (pending != null) {
+                    if (!pending.isDone()) return;
+                    var chunk = pending.getNow(null).orElseThrow(() -> new IllegalStateException("Structure search chunk unloaded"));
+                    for (var holder : pendingGroup.structures) {
+                        var start = chunk.getStartForStructure(holder.value());
+                        if (start == null || !start.isValid()) continue;
+                        var found = Pair.of(pendingGroup.placement.getLocatePos(start.getChunkPos()), holder);
+                        if (best == null || origin.distSqr(found.getFirst()) < origin.distSqr(best.getFirst())) best = found;
+                        if (ringGroup < rings.size()) ringGroup++;
+                        else { spreadGroup++; foundOnRing = true; }
+                        positions = null;
+                        break;
+                    }
+                    release();
+                }
+                var group = nextGroup();
+                if (group == null) return;
+                pendingGroup = group;
+                pendingPos = positions.next();
+                var access = (StructureLocateChunkAccess) level.getChunkSource();
+                access.redux$distanceManager().addTicket(TICKET, pendingPos, TICKET_LEVEL, ticket);
+                pending = access.redux$requestChunk(pendingPos.x, pendingPos.z, ChunkStatus.STRUCTURE_STARTS, true);
+            }
+        }
+
+        private Group nextGroup() {
+            var state = level.getChunkSource().getGeneratorState();
+            while (ringGroup < rings.size()) {
+                var group = rings.get(ringGroup);
+                if (positions == null) {
+                    var future = ((StructureLocateRingAccess) state).redux$ringPositions().get((ConcentricRingsStructurePlacement) group.placement);
+                    if (future == null) throw new IllegalStateException("Missing structure ring positions");
+                    if (!future.isDone()) return null;
+                    positions = future.getNow(List.of()).stream().sorted(Comparator.comparingDouble(pos -> origin.distSqr(
+                            new BlockPos(pos.getMinBlockX() + 8, 32, pos.getMinBlockZ() + 8)))).iterator();
+                }
+                if (positions.hasNext()) return group;
+                ringGroup++;
+                positions = null;
+            }
+            while (!spread.isEmpty() && distance <= radius) {
+                if (spreadGroup == spread.size()) {
+                    if (foundOnRing) { result.complete(best); return null; }
+                    spreadGroup = 0;
+                    distance++;
+                    if (distance > radius) break;
+                }
+                var group = spread.get(spreadGroup);
+                if (positions == null) {
+                    var placement = (RandomSpreadStructurePlacement) group.placement;
+                    int r = distance;
+                    positions = IntStream.rangeClosed(-r, r).boxed().flatMap(x ->
+                            (x == -r || x == r ? IntStream.rangeClosed(-r, r) : IntStream.of(-r, r)).mapToObj(z ->
+                                    placement.getPotentialStructureChunk(state.getLevelSeed(), (origin.getX() >> 4) + placement.spacing() * x,
+                                            (origin.getZ() >> 4) + placement.spacing() * z))).iterator();
+                }
+                if (positions.hasNext()) return group;
+                spreadGroup++;
+                positions = null;
+            }
+            result.complete(best);
+            return null;
+        }
+
+        private void release() {
+            if (pendingPos != null) {
+                ((StructureLocateChunkAccess) level.getChunkSource()).redux$distanceManager().removeTicket(TICKET, pendingPos, TICKET_LEVEL, ticket);
+            }
+            pending = null;
+            pendingPos = null;
+            pendingGroup = null;
+        }
+    }
+
+    private StructureLocateSearch() {}
+}

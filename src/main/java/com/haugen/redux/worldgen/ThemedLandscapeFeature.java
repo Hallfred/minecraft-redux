@@ -58,7 +58,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
             BlockPos pos = context.config().terrain()
                     ? level.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR_WG, new BlockPos(x, 0, z))
                     : groundSurface(level, x, z);
-            if (StructureClearance.blocksOrigin(level, pos) || !biomes.apply(pos).is(ReduxBiomes.byName(theme))) continue;
+            if ((context.config().terrain() && StructureClearance.blocksOrigin(level, pos)) || !biomes.apply(pos).is(ReduxBiomes.byName(theme))) continue;
             if (context.config().terrain()) terrain(level, pos, theme, noise, biomes);
             else decorate(level, pos, theme, random, noise, context.chunkGenerator());
         }

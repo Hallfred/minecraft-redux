@@ -16,6 +16,6 @@ public abstract class StructureFeatureClearanceMixin {
     @Inject(method = "place", at = @At("HEAD"), cancellable = true)
     private void redux$keepFeatureOriginsClear(WorldGenLevel world, ChunkGenerator generator, RandomSource random, BlockPos pos,
                                               CallbackInfoReturnable<Boolean> cir) {
-        if (StructureClearance.blocksOrigin(world, pos)) cir.setReturnValue(false);
+        if (StructureClearance.blocksOrigin(world, pos, (ConfiguredFeature<?, ?>) (Object) this)) cir.setReturnValue(false);
     }
 }

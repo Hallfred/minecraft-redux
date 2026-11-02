@@ -15,6 +15,6 @@ public abstract class StructureFeatureWritesMixin {
             at = @At("HEAD"), cancellable = true)
     private void redux$protectBuildingClearance(BlockPos pos, BlockState state, int flags, int recursion,
                                                 CallbackInfoReturnable<Boolean> cir) {
-        if (StructureClearance.protects((WorldGenRegion) (Object) this, pos)) cir.setReturnValue(false);
+        if (StructureClearance.protects((WorldGenRegion) (Object) this, pos, state)) cir.setReturnValue(false);
     }
 }

@@ -17,6 +17,8 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
 
     @Override
     public void generateTranslations(HolderLookup.Provider registryLookup, TranslationBuilder translationBuilder) {
+        translationBuilder.add("commands.minecraft-redux.locate.searching", "Searching for %s...");
+        translationBuilder.add("commands.minecraft-redux.locate.stopped", "Search for %s stopped. Try searching from a different location.");
         translationBuilder.add("item.minecraft-redux.steel_ingot", "Steel Ingot");
         translationBuilder.add("item.minecraft-redux.steel_nugget", "Steel Nugget");
         translationBuilder.add("item.minecraft-redux.steel_mattock", "Steel Mattock");

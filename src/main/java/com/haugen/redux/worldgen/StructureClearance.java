@@ -6,6 +6,13 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
+import net.minecraft.world.level.levelgen.structure.pools.FeaturePoolElement;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 
@@ -39,6 +46,8 @@ public final class StructureClearance {
         if (!(world instanceof WorldGenRegion region) || !manager.shouldGenerateStructures()) return () -> {};
         var buildings = new ArrayList<BoundingBox>();
         var visited = new HashSet<StructureStart>();
+        var area = new BoundingBox(center.getMinBlockX() - 18, world.getMinBuildHeight(), center.getMinBlockZ() - 18,
+                center.getMaxBlockX() + 18, world.getMaxBuildHeight() - 1, center.getMaxBlockZ() + 18);
         // Only read dependency chunks already supplied to this generation region. No full-chunk loads.
         for (int x = center.x - 1; x <= center.x + 1; x++) for (int z = center.z - 1; z <= center.z + 1; z++) {
             if (!region.hasChunk(x, z)) continue;
@@ -47,7 +56,12 @@ public final class StructureClearance {
                 var startChunk = new ChunkPos(packed);
                 if (!region.hasChunk(startChunk.x, startChunk.z)) continue;
                 var start = region.getChunk(startChunk.x, startChunk.z, ChunkStatus.EMPTY).getStartForStructure(entry.getKey());
-                if (start != null && start.isValid() && visited.add(start)) buildings.add(start.getBoundingBox().inflatedBy(3));
+                if (start != null && start.isValid() && visited.add(start)) for (var piece : start.getPieces()) {
+                    if (piece instanceof PoolElementStructurePiece pool && pool.getElement() instanceof FeaturePoolElement) continue;
+                    // The start box includes terrain blending and empty space between buildings.
+                    var box = piece.getBoundingBox().inflatedBy(1);
+                    if (box.intersects(area)) buildings.add(box);
+                }
             }
         }
         return buildings.isEmpty() ? () -> {} : reserve(world, buildings);
@@ -71,11 +85,27 @@ public final class StructureClearance {
     public static boolean blocksOrigin(WorldGenLevel world, BlockPos pos) {
         var reservation = CURRENT.get();
         if (reservation == null || reservation.world != world || reservation.featureDepth == 0) return false;
-        // Skip whole trees/patches near the reservation as well as blocking encroaching writes.
-        for (var box : reservation.buildings) if (pos.getX() >= box.minX() - 8 && pos.getX() <= box.maxX() + 8
-                && pos.getZ() >= box.minZ() - 8 && pos.getZ() <= box.maxZ() + 8
-                && pos.getY() >= box.minY() - 8 && pos.getY() <= box.maxY() + 8) return true;
+        // A small buffer for large features; ground cover can grow right up to the walls.
+        for (var box : reservation.buildings) if (pos.getX() >= box.minX() - 2 && pos.getX() <= box.maxX() + 2
+                && pos.getZ() >= box.minZ() - 2 && pos.getZ() <= box.maxZ() + 2
+                && pos.getY() >= box.minY() - 2 && pos.getY() <= box.maxY() + 2) return true;
         return false;
+    }
+
+    public static boolean blocksOrigin(WorldGenLevel world, BlockPos pos, ConfiguredFeature<?, ?> feature) {
+        var type = feature.feature();
+        // Patch wrappers must reach their individual plant placements. Writes still protect buildings.
+        if (type == Feature.FLOWER || type == Feature.NO_BONEMEAL_FLOWER || type == Feature.RANDOM_PATCH || type == Feature.SIMPLE_BLOCK) return false;
+        return blocksOrigin(world, pos);
+    }
+
+    public static boolean protects(WorldGenLevel world, BlockPos pos, BlockState replacement) {
+        if (!protects(world, pos)) return false;
+        boolean groundCover = replacement.is(Blocks.SHORT_GRASS) || replacement.is(Blocks.TALL_GRASS)
+                || replacement.is(Blocks.FERN) || replacement.is(Blocks.LARGE_FERN) || replacement.is(Blocks.DEAD_BUSH)
+                || replacement.is(Blocks.BROWN_MUSHROOM) || replacement.is(Blocks.RED_MUSHROOM)
+                || replacement.is(BlockTags.SMALL_FLOWERS) || replacement.is(BlockTags.TALL_FLOWERS);
+        return !groundCover || !world.isEmptyBlock(pos);
     }
 
     private StructureClearance() {}
