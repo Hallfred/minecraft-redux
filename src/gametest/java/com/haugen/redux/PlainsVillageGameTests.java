@@ -48,6 +48,57 @@ import java.util.zip.ZipFile;
 
 public class PlainsVillageGameTests implements FabricGameTest {
     @GameTest(template = EMPTY_STRUCTURE)
+    public void villageContainersHaveWorkingLootTablesInBothVariants(GameTestHelper helper) throws Exception {
+        var tables = new HashSet<ResourceLocation>();
+        int containers = 0;
+        for (String source : uploadedTemplates()) {
+            var id = ResourceLocation.parse(source);
+            String name = id.getPath().substring(id.getPath().lastIndexOf('/') + 1);
+            String expected = switch (name) {
+                case "big_temple" -> "minecraft:chests/village/village_temple";
+                case "blacksmith" -> "minecraft:chests/village/village_weaponsmith";
+                case "cartographer_1" -> "minecraft:chests/village/village_cartographer";
+                case "fisher_cottage_1" -> "minecraft:chests/village/village_fisher";
+                default -> name.contains("_farm_") ? "minecraft-redux:chests/village/farm"
+                        : "minecraft:chests/village/village_plains_house";
+            };
+            for (boolean zombie : new boolean[]{false, true}) {
+                String path = zombie ? id.getPath().replace("village/plains/", "village/plains/zombie/") : id.getPath();
+                String resource = "/data/" + id.getNamespace() + "/structure/" + path + ".nbt";
+                try (var input = PlainsVillageGameTests.class.getResourceAsStream(resource)) {
+                    helper.assertTrue(input != null, "Village template must exist: " + resource);
+                    var template = NbtIo.readCompressed(input, NbtAccounter.unlimitedHeap());
+                    var palette = template.getList("palette", Tag.TAG_COMPOUND);
+                    for (var tag : template.getList("blocks", Tag.TAG_COMPOUND)) {
+                        var block = (net.minecraft.nbt.CompoundTag) tag;
+                        String type = palette.getCompound(block.getInt("state")).getString("Name");
+                        if (!Set.of("minecraft:chest", "minecraft:trapped_chest", "minecraft:barrel").contains(type)) continue;
+                        var nbt = block.getCompound("nbt");
+                        helper.assertTrue(nbt.getString("LootTable").equals(expected),
+                                "Container must have loot matching its building: " + resource + " at " + block.get("pos"));
+                        helper.assertTrue(nbt.getList("Items", Tag.TAG_COMPOUND).isEmpty(), "Template must not contain fixed loot: " + resource);
+                        helper.assertTrue(!nbt.contains("LootTableSeed") || nbt.getLong("LootTableSeed") == 0,
+                                "Village containers must roll independently, rather than repeat an exported seed");
+                        tables.add(ResourceLocation.parse(nbt.getString("LootTable")));
+                        containers++;
+                    }
+                }
+            }
+        }
+        helper.assertTrue(containers > 0, "The check must inspect actual village containers");
+        var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(helper.getLevel())
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, net.minecraft.world.phys.Vec3.ZERO)
+                .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
+        for (var id : tables) {
+            var key = net.minecraft.resources.ResourceKey.create(Registries.LOOT_TABLE, id);
+            var table = helper.getLevel().getServer().reloadableRegistries().getLootTable(key);
+            helper.assertTrue(table != net.minecraft.world.level.storage.loot.LootTable.EMPTY, "Missing village loot table: " + id);
+            for (int roll = 0; roll < 8; roll++) helper.assertTrue(!table.getRandomItems(params).isEmpty(), "Village table must produce loot: " + id);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
     public void fortifiedVillageResourcesAreRemoved(GameTestHelper helper) {
         var access = helper.getLevel().registryAccess();
         var structures = access.registryOrThrow(Registries.STRUCTURE);
