@@ -1,0 +1,762 @@
+{
+  "parent": "minecraft-redux:redux/delicious_fish",
+  "display": {
+    "icon": {
+      "id": "minecraft:fishing_rod"
+    },
+    "title": {
+      "text": "Master Angler"
+    },
+    "description": {
+      "text": "Catch every species of fish"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "minecraft-redux:blackfish": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:blackfish"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:anchovy": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:anchovy"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:paiche": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:paiche"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:armoured_catfish": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:armoured_catfish"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:bass": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:bass"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:black_seabass": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:black_seabass"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:bluegill": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:bluegill"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:bujurqui": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:bujurqui"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:carp": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:carp"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:catfish": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:catfish"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft:cod": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:cod"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:crappie": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:crappie"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:echo_fish": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:echo_fish"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:freshwater_eel": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:freshwater_eel"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:flounder": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:flounder"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:flying_fish": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:flying_fish"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:freshwater_pufferfish": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:freshwater_pufferfish"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:gar": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:gar"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:guppy": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:guppy"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:gurnard": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:gurnard"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:herring": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:herring"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:humpback_whitefish": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:humpback_whitefish"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:lamprey": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:lamprey"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:dolphinfish": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:dolphinfish"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:killifish": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:killifish"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:monkfish": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:monkfish"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:muskellunge": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:muskellunge"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:northern_pike": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:northern_pike"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:oarfish": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:oarfish"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:opah": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:opah"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:painted_moray": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:painted_moray"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:piranha": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:piranha"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft:pufferfish": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:pufferfish"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:rainbow_wrasse": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:rainbow_wrasse"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft:salmon": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:salmon"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:shad": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:shad"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:black_sturgeon": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:black_sturgeon"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:skate": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:skate"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:spoonhead_sculpin": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:spoonhead_sculpin"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:striped_perch": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:striped_perch"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:sturgeon": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:sturgeon"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:swordfish": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:swordfish"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft:tropical_fish": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:tropical_fish"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:barb": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:barb"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:walleye": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:walleye"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    },
+    "minecraft-redux:wolffish": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft-redux:wolffish"
+          ]
+        },
+        "entity": {
+          "type": "minecraft:fishing_bobber"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "minecraft-redux:blackfish"
+    ],
+    [
+      "minecraft-redux:anchovy"
+    ],
+    [
+      "minecraft-redux:paiche"
+    ],
+    [
+      "minecraft-redux:armoured_catfish"
+    ],
+    [
+      "minecraft-redux:bass"
+    ],
+    [
+      "minecraft-redux:black_seabass"
+    ],
+    [
+      "minecraft-redux:bluegill"
+    ],
+    [
+      "minecraft-redux:bujurqui"
+    ],
+    [
+      "minecraft-redux:carp"
+    ],
+    [
+      "minecraft-redux:catfish"
+    ],
+    [
+      "minecraft:cod"
+    ],
+    [
+      "minecraft-redux:crappie"
+    ],
+    [
+      "minecraft-redux:echo_fish"
+    ],
+    [
+      "minecraft-redux:freshwater_eel"
+    ],
+    [
+      "minecraft-redux:flounder"
+    ],
+    [
+      "minecraft-redux:flying_fish"
+    ],
+    [
+      "minecraft-redux:freshwater_pufferfish"
+    ],
+    [
+      "minecraft-redux:gar"
+    ],
+    [
+      "minecraft-redux:guppy"
+    ],
+    [
+      "minecraft-redux:gurnard"
+    ],
+    [
+      "minecraft-redux:herring"
+    ],
+    [
+      "minecraft-redux:humpback_whitefish"
+    ],
+    [
+      "minecraft-redux:lamprey"
+    ],
+    [
+      "minecraft-redux:dolphinfish"
+    ],
+    [
+      "minecraft-redux:killifish"
+    ],
+    [
+      "minecraft-redux:monkfish"
+    ],
+    [
+      "minecraft-redux:muskellunge"
+    ],
+    [
+      "minecraft-redux:northern_pike"
+    ],
+    [
+      "minecraft-redux:oarfish"
+    ],
+    [
+      "minecraft-redux:opah"
+    ],
+    [
+      "minecraft-redux:painted_moray"
+    ],
+    [
+      "minecraft-redux:piranha"
+    ],
+    [
+      "minecraft:pufferfish"
+    ],
+    [
+      "minecraft-redux:rainbow_wrasse"
+    ],
+    [
+      "minecraft:salmon"
+    ],
+    [
+      "minecraft-redux:shad"
+    ],
+    [
+      "minecraft-redux:black_sturgeon"
+    ],
+    [
+      "minecraft-redux:skate"
+    ],
+    [
+      "minecraft-redux:spoonhead_sculpin"
+    ],
+    [
+      "minecraft-redux:striped_perch"
+    ],
+    [
+      "minecraft-redux:sturgeon"
+    ],
+    [
+      "minecraft-redux:swordfish"
+    ],
+    [
+      "minecraft:tropical_fish"
+    ],
+    [
+      "minecraft-redux:barb"
+    ],
+    [
+      "minecraft-redux:walleye"
+    ],
+    [
+      "minecraft-redux:wolffish"
+    ]
+  ],
+  "redux_position": [
+    -6,
+    -6
+  ]
+}
