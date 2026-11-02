@@ -21,9 +21,7 @@ import java.util.List;
 
 public final class ReduxItems {
     public static final Item BASS = food("bass", 2, 0.1F);
-    public static final Item COOKED_BASS = food("cooked_bass", 6, 0.6F);
     public static final Item CATFISH = food("catfish", 2, 0.1F);
-    public static final Item COOKED_CATFISH = food("cooked_catfish", 6, 0.6F);
     public static final Item LIZARD_TAIL = food("lizard_tail", 2, 0.1F);
     public static final Item COOKED_LIZARD_TAIL = food("cooked_lizard_tail", 5, 0.6F);
     public static final Item COOKED_EGG = food("cooked_egg", 4, 0.4F);

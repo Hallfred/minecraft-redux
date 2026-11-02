@@ -3,31 +3,6 @@
   "revision": "8728d9acfc7b7e6357a367ac8fe244dccba858f0",
   "foods": [
     {
-      "id": "minecraft-redux:pale_fish",
-      "name": "Creaking Fish",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 24,
-              "show_particles": false,
-              "show_icon": false
-            }
-          ]
-        }
-      ],
-      "source_name": "pale_fish",
-      "texture": "minecraft-redux:item/pale_fish",
-      "fish": 3,
-      "large": false
-    },
-    {
       "id": "minecraft-redux:blackfish",
       "name": "Blackfish",
       "seconds": 1.6,
@@ -718,75 +693,6 @@
       "large": true
     },
     {
-      "id": "minecraft-redux:charred_fish",
-      "name": "Charred Fish",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 3,
-              "duration": 15,
-              "show_particles": false,
-              "show_icon": false
-            }
-          ]
-        }
-      ],
-      "source_name": "charred_fish",
-      "texture": "minecraft-redux:item/charred_fish"
-    },
-    {
-      "id": "minecraft-redux:charred_meat",
-      "name": "Charred Meat",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 3,
-              "duration": 15,
-              "show_particles": false,
-              "show_icon": false
-            }
-          ]
-        }
-      ],
-      "source_name": "charred_meat",
-      "texture": "minecraft-redux:item/charred_meat"
-    },
-    {
-      "id": "minecraft-redux:charred_potato",
-      "name": "Charred Potato",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 20,
-              "show_particles": false,
-              "show_icon": false
-            }
-          ]
-        }
-      ],
-      "source_name": "charred_potato",
-      "texture": "minecraft-redux:item/charred_potato"
-    },
-    {
       "id": "minecraft-redux:cheese",
       "name": "Cheese",
       "seconds": 0.8,
@@ -921,36 +827,6 @@
       ],
       "source_name": "fried_egg",
       "texture": "minecraft-redux:item/cooked_egg"
-    },
-    {
-      "id": "minecraft-redux:cooked_pufferfish",
-      "name": "Cooked Pufferfish",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 48,
-              "show_particles": false,
-              "show_icon": false
-            },
-            {
-              "id": "minecraft:conduit_power",
-              "amplifier": 0,
-              "duration": 600,
-              "show_particles": false,
-              "show_icon": true
-            }
-          ]
-        }
-      ],
-      "source_name": "cooked_pufferfish",
-      "texture": "minecraft-redux:item/cooked_pufferfish"
     },
     {
       "id": "minecraft-redux:crappie",
@@ -1722,29 +1598,6 @@
       "large": false
     },
     {
-      "id": "minecraft-redux:latke",
-      "name": "Latke",
-      "seconds": 2,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 144,
-              "show_particles": false,
-              "show_icon": false
-            }
-          ]
-        }
-      ],
-      "source_name": "latke",
-      "texture": "minecraft-redux:item/latke"
-    },
-    {
       "id": "minecraft-redux:lumpia",
       "name": "Lumpia",
       "seconds": 1.2,
@@ -1920,31 +1773,6 @@
       "remainder": "minecraft:glass_bottle",
       "source_name": "melon_sorbet",
       "texture": "minecraft-redux:item/melon_sorbet"
-    },
-    {
-      "id": "minecraft-redux:milk_bottle",
-      "name": "Milk Bottle",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": true,
-      "effects": [
-        {
-          "type": "minecraft:clear_all_effects"
-        }
-      ],
-      "remainder": "minecraft:glass_bottle",
-      "source_name": "milk_bottle",
-      "texture": "minecraft-redux:item/milk_bottle"
-    },
-    {
-      "id": "minecraft-redux:molasses",
-      "name": "Molasses",
-      "seconds": 1.6,
-      "edible": false,
-      "drink": false,
-      "effects": [],
-      "source_name": "molasses",
-      "texture": "minecraft-redux:item/molasses"
     },
     {
       "id": "minecraft-redux:monkfish",
@@ -3863,19 +3691,6 @@
         "count": 1
       }
     },
-    "data/minecraft-redux/recipe/food/campfire/cooked_pufferfish.json": {
-      "type": "minecraft:campfire_cooking",
-      "category": "food",
-      "cookingtime": 100,
-      "experience": 0.35,
-      "ingredient": {
-        "item": "minecraft:pufferfish"
-      },
-      "result": {
-        "id": "minecraft-redux:cooked_fish",
-        "count": 1
-      }
-    },
     "data/minecraft-redux/recipe/food/campfire/dried_kelp.json": {
       "type": "minecraft:campfire_cooking",
       "category": "food",
@@ -5600,19 +5415,6 @@
       },
       "result": {
         "id": "minecraft:cooked_porkchop",
-        "count": 1
-      }
-    },
-    "data/minecraft-redux/recipe/food/oven/cooked_pufferfish.json": {
-      "type": "minecraft:smelting",
-      "category": "food",
-      "cookingtime": 100,
-      "experience": 0.35,
-      "ingredient": {
-        "item": "minecraft:pufferfish"
-      },
-      "result": {
-        "id": "minecraft-redux:cooked_fish",
         "count": 1
       }
     },

@@ -16,9 +16,7 @@ final class WildlifeTranslations {
         builder.add("entity.minecraft-redux.vulture", "Vulture");
         builder.add("item.minecraft-redux.vulture_spawn_egg", "Vulture Spawn Egg");
         builder.add("item.minecraft-redux.bass", "Bass");
-        builder.add("item.minecraft-redux.cooked_bass", "Cooked Bass");
         builder.add("item.minecraft-redux.catfish", "Catfish");
-        builder.add("item.minecraft-redux.cooked_catfish", "Cooked Catfish");
         builder.add("item.minecraft-redux.lizard_tail", "Lizard Tail");
         builder.add("item.minecraft-redux.cooked_lizard_tail", "Cooked Lizard Tail");
         builder.add("item.minecraft-redux.cooked_egg", "Cooked Egg");

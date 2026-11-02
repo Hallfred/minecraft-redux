@@ -166,8 +166,7 @@ public class FoodAndFishingGameTests implements FabricGameTest {
             }
         }
         var policy = com.haugen.redux.content.removal.ReduxContentRemovalPolicy.INSTANCE;
-        for (var item : java.util.List.of(Items.COOKED_COD, Items.COOKED_SALMON,
-                com.haugen.redux.registry.ReduxItems.COOKED_BASS, com.haugen.redux.registry.ReduxItems.COOKED_CATFISH)) {
+        for (var item : java.util.List.of(Items.COOKED_COD, Items.COOKED_SALMON)) {
             helper.assertTrue(policy.removesItem(new ItemStack(item)), "Species-specific cooked fish must be removed");
         }
         helper.succeed();
@@ -222,9 +221,14 @@ public class FoodAndFishingGameTests implements FabricGameTest {
     @GameTest(template = EMPTY_STRUCTURE)
     public void removedMealsAreUnavailableAndDairyUsesMilkBuckets(GameTestHelper helper) {
         var policy = com.haugen.redux.content.removal.ReduxContentRemovalPolicy.INSTANCE;
-        for (var name : java.util.List.of("latke", "molasses", "milk_bottle", "pale_fish", "charred_fish", "charred_meat", "charred_potato")) {
-            var item = BuiltInRegistries.ITEM.get(MinecraftRedux.id(name));
-            helper.assertTrue(item != Items.AIR && policy.removesItem(new ItemStack(item)), "Removed item must be excluded: " + name);
+        for (var name : java.util.List.of("latke", "molasses", "milk_bottle", "pale_fish", "charred_fish", "charred_meat", "charred_potato",
+                "cooked_bass", "cooked_catfish", "cooked_pufferfish")) {
+            var id = MinecraftRedux.id(name);
+            helper.assertTrue(!BuiltInRegistries.ITEM.containsKey(id), "Removed item must not be registered: " + name);
+            helper.assertTrue(!policy.items().contains(id), "Deleted Redux items must not generate removal assets: " + name);
+            for (var food : FoodCatalog.DATA.getAsJsonArray("foods")) {
+                helper.assertTrue(!food.getAsJsonObject().get("id").getAsString().equals(id.toString()), "Removed item must not return through datagen: " + name);
+            }
         }
         for (var fish : FoodCatalog.DATA.getAsJsonArray("fishes")) {
             helper.assertTrue(!fish.getAsJsonObject().get("id").getAsString().equals("minecraft-redux:pale_fish"), "Creaking Fish must leave the fishing guide");

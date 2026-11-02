@@ -12,8 +12,7 @@
     "minecraft:entities/glow_squid",
     "minecraft:entities/guardian",
     "minecraft:entities/elder_guardian",
-    "minecraft:entities/phantom",
-    "minecraft-redux:fishing/fish/pale_fish"
+    "minecraft:entities/phantom"
   ],
   "disable_recipes_using_removed_items": true,
   "blocks": [
@@ -153,17 +152,7 @@
     "minecraft:dark_oak_chest_boat",
     "minecraft:phantom_membrane",
     "minecraft:cooked_cod",
-    "minecraft:cooked_salmon",
-    "minecraft-redux:cooked_bass",
-    "minecraft-redux:cooked_catfish",
-    "minecraft-redux:cooked_pufferfish",
-    "minecraft-redux:latke",
-    "minecraft-redux:molasses",
-    "minecraft-redux:milk_bottle",
-    "minecraft-redux:pale_fish",
-    "minecraft-redux:charred_fish",
-    "minecraft-redux:charred_meat",
-    "minecraft-redux:charred_potato"
+    "minecraft:cooked_salmon"
   ],
   "recipes": [
     "minecraft:glow_item_frame",
@@ -273,14 +262,6 @@
     "minecraft:brown_concrete_powder",
     "minecraft:green_concrete_powder",
     "minecraft:red_concrete_powder",
-    "minecraft:black_concrete_powder",
-    "minecraft-redux:food/kiln/charred_fish",
-    "minecraft-redux:food/campfire/molasses",
-    "minecraft-redux:food/crafting/latke",
-    "minecraft-redux:food/crafting/milk_bottle",
-    "minecraft-redux:food/crafting/sugar_from_molasses",
-    "minecraft-redux:food/kiln/charred_meat",
-    "minecraft-redux:food/kiln/charred_potato",
-    "minecraft-redux:food/oven/molasses"
+    "minecraft:black_concrete_powder"
   ]
 }
