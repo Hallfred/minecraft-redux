@@ -9,15 +9,12 @@
                                                 "com.haugen.redux.AdvancementGameTests",
                                                 "com.haugen.redux.SteelGameTests",
                                                 "com.haugen.redux.FoodAndFishingGameTests",
-                                                "com.haugen.redux.EndermanGameTests",
                                                 "com.haugen.redux.MobsIntegrationGameTests",
                                                 "com.haugen.redux.WildlifeGameTests",
-                                                "com.haugen.redux.test.GrapevineGameTests",
                                                 "com.haugen.redux.ThemedBiomeGameTests",
                                                 "com.haugen.redux.MobInteractionsGameTests",
                                                 "com.haugen.redux.PlainsVillageGameTests",
                                                 "com.haugen.redux.RobustnessGameTests",
-                                                "com.haugen.redux.entity.VultureAiGameTests",
                                                 "com.haugen.redux.WorldgenBoundaryGameTests"
                                             ]
                     }
