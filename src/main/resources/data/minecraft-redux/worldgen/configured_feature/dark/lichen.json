@@ -3,7 +3,7 @@
   "config": {
     "can_be_placed_on": [
       "minecraft:grass_block",
-      "minecraft:dark_oak_log"
+      "minecraft:spruce_log"
     ],
     "can_place_on_ceiling": true,
     "can_place_on_floor": true,

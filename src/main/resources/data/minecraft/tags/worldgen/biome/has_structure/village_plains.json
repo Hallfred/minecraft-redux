@@ -1,8 +1,6 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:blooming_plateau",
-    "minecraft-redux:steppe",
     "minecraft-redux:birch_taiga",
     "minecraft-redux:lavender_forest",
     "minecraft-redux:temperate_highlands"

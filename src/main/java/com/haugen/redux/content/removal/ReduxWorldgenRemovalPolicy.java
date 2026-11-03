@@ -27,6 +27,7 @@ public final class ReduxWorldgenRemovalPolicy {
     private final Map<ResourceLocation, ResourceLocation> biomes;
     private final Map<ResourceLocation, ResourceLocation> blocks;
     private final Map<ResourceLocation, ResourceLocation> structureTemplates;
+    private volatile Map<BlockState, BlockState> generatedBlockReplacements;
 
     public ReduxWorldgenRemovalPolicy(JsonObject json) {
         for (String key : json.keySet()) {
@@ -133,11 +134,27 @@ public final class ReduxWorldgenRemovalPolicy {
      * Replace removed blocks in generated structures and features, preserving compatible properties.
      */
     public BlockState replaceGeneratedBlock(BlockState state) {
-        ResourceLocation replacement = blocks.get(BuiltInRegistries.BLOCK.getKey(state.getBlock()));
-        if (replacement == null) return state;
-        var block = BuiltInRegistries.BLOCK.getOptional(replacement).orElseThrow(() ->
-                new IllegalStateException("Unknown worldgen replacement block: " + replacement));
-        return block.withPropertiesOf(state);
+        var replacements = generatedBlockReplacements;
+        if (replacements == null) {
+            synchronized (this) {
+                replacements = generatedBlockReplacements;
+                if (replacements == null) {
+                    // Block states are canonical. Resolve only removed states once,
+                    // after registration, before concurrent chunk generation uses them.
+                    Map<BlockState, BlockState> resolved = new IdentityHashMap<>();
+                    blocks.forEach((source, target) -> BuiltInRegistries.BLOCK.getOptional(source).ifPresent(block -> {
+                        var replacement = BuiltInRegistries.BLOCK.getOptional(target).orElseThrow(() ->
+                                new IllegalStateException("Unknown worldgen replacement block: " + target));
+                        for (BlockState original : block.getStateDefinition().getPossibleStates()) {
+                            resolved.put(original, replacement.withPropertiesOf(original));
+                        }
+                    }));
+                    replacements = Collections.unmodifiableMap(resolved);
+                    generatedBlockReplacements = replacements;
+                }
+            }
+        }
+        return replacements.getOrDefault(state, state);
     }
 
     /**

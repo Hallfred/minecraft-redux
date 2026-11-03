@@ -22,11 +22,23 @@
       "required": false
     },
     {
+      "id": "minecraft:acacia_leaves",
+      "required": false
+    },
+    {
+      "id": "minecraft:acacia_log",
+      "required": false
+    },
+    {
       "id": "minecraft:acacia_planks",
       "required": false
     },
     {
       "id": "minecraft:acacia_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "minecraft:acacia_sapling",
       "required": false
     },
     {
@@ -106,7 +118,23 @@
       "required": false
     },
     {
+      "id": "minecraft:chiseled_copper",
+      "required": false
+    },
+    {
+      "id": "minecraft:chiseled_red_sandstone",
+      "required": false
+    },
+    {
       "id": "minecraft:crimson_hyphae",
+      "required": false
+    },
+    {
+      "id": "minecraft:cut_red_sandstone",
+      "required": false
+    },
+    {
+      "id": "minecraft:cut_red_sandstone_slab",
       "required": false
     },
     {
@@ -115,62 +143,6 @@
     },
     {
       "id": "minecraft:cyan_concrete_powder",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:cypress_button",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:cypress_door",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:cypress_fence",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:cypress_fence_gate",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:cypress_hanging_sign",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:cypress_planks",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:cypress_pressure_plate",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:cypress_sign",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:cypress_slab",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:cypress_stairs",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:cypress_trapdoor",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:cypress_wall_hanging_sign",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:cypress_wall_sign",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:cypress_wood",
       "required": false
     },
     {
@@ -194,11 +166,23 @@
       "required": false
     },
     {
+      "id": "minecraft:dark_oak_leaves",
+      "required": false
+    },
+    {
+      "id": "minecraft:dark_oak_log",
+      "required": false
+    },
+    {
       "id": "minecraft:dark_oak_planks",
       "required": false
     },
     {
       "id": "minecraft:dark_oak_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "minecraft:dark_oak_sapling",
       "required": false
     },
     {
@@ -246,6 +230,10 @@
       "required": false
     },
     {
+      "id": "minecraft:exposed_chiseled_copper",
+      "required": false
+    },
+    {
       "id": "minecraft:granite",
       "required": false
     },
@@ -275,6 +263,70 @@
     },
     {
       "id": "minecraft:green_concrete_powder",
+      "required": false
+    },
+    {
+      "id": "minecraft:jungle_button",
+      "required": false
+    },
+    {
+      "id": "minecraft:jungle_door",
+      "required": false
+    },
+    {
+      "id": "minecraft:jungle_fence",
+      "required": false
+    },
+    {
+      "id": "minecraft:jungle_fence_gate",
+      "required": false
+    },
+    {
+      "id": "minecraft:jungle_hanging_sign",
+      "required": false
+    },
+    {
+      "id": "minecraft:jungle_leaves",
+      "required": false
+    },
+    {
+      "id": "minecraft:jungle_log",
+      "required": false
+    },
+    {
+      "id": "minecraft:jungle_planks",
+      "required": false
+    },
+    {
+      "id": "minecraft:jungle_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "minecraft:jungle_sapling",
+      "required": false
+    },
+    {
+      "id": "minecraft:jungle_sign",
+      "required": false
+    },
+    {
+      "id": "minecraft:jungle_slab",
+      "required": false
+    },
+    {
+      "id": "minecraft:jungle_stairs",
+      "required": false
+    },
+    {
+      "id": "minecraft:jungle_trapdoor",
+      "required": false
+    },
+    {
+      "id": "minecraft:jungle_wall_hanging_sign",
+      "required": false
+    },
+    {
+      "id": "minecraft:jungle_wall_sign",
       "required": false
     },
     {
@@ -330,6 +382,10 @@
       "required": false
     },
     {
+      "id": "minecraft:oxidized_chiseled_copper",
+      "required": false
+    },
+    {
       "id": "minecraft:pink_concrete",
       "required": false
     },
@@ -374,6 +430,18 @@
       "required": false
     },
     {
+      "id": "minecraft:potted_acacia_sapling",
+      "required": false
+    },
+    {
+      "id": "minecraft:potted_dark_oak_sapling",
+      "required": false
+    },
+    {
+      "id": "minecraft:potted_jungle_sapling",
+      "required": false
+    },
+    {
       "id": "minecraft:purple_concrete",
       "required": false
     },
@@ -387,6 +455,34 @@
     },
     {
       "id": "minecraft:red_concrete_powder",
+      "required": false
+    },
+    {
+      "id": "minecraft:red_sandstone",
+      "required": false
+    },
+    {
+      "id": "minecraft:red_sandstone_slab",
+      "required": false
+    },
+    {
+      "id": "minecraft:red_sandstone_stairs",
+      "required": false
+    },
+    {
+      "id": "minecraft:red_sandstone_wall",
+      "required": false
+    },
+    {
+      "id": "minecraft:smooth_red_sandstone",
+      "required": false
+    },
+    {
+      "id": "minecraft:smooth_red_sandstone_slab",
+      "required": false
+    },
+    {
+      "id": "minecraft:smooth_red_sandstone_stairs",
       "required": false
     },
     {
@@ -427,14 +523,6 @@
     },
     {
       "id": "minecraft:stripped_crimson_stem",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:stripped_cypress_log",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:stripped_cypress_wood",
       "required": false
     },
     {
@@ -487,6 +575,26 @@
     },
     {
       "id": "minecraft:warped_hyphae",
+      "required": false
+    },
+    {
+      "id": "minecraft:waxed_chiseled_copper",
+      "required": false
+    },
+    {
+      "id": "minecraft:waxed_exposed_chiseled_copper",
+      "required": false
+    },
+    {
+      "id": "minecraft:waxed_oxidized_chiseled_copper",
+      "required": false
+    },
+    {
+      "id": "minecraft:waxed_weathered_chiseled_copper",
+      "required": false
+    },
+    {
+      "id": "minecraft:weathered_chiseled_copper",
       "required": false
     },
     {

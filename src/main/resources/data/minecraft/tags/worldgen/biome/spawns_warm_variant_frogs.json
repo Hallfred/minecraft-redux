@@ -1,14 +1,11 @@
 {
   "values": [
     "minecraft-redux:brushland",
-    "minecraft-redux:savanna_badlands",
-    "minecraft-redux:savanna_slopes",
     "minecraft-redux:shrubland",
     "minecraft-redux:ancient_sands",
     "minecraft-redux:desert_oasis",
     "minecraft-redux:desert_spires",
     "minecraft-redux:sandstone_valley",
-    "minecraft-redux:hot_shrubland",
     "minecraft-redux:warm_river"
   ]
 }

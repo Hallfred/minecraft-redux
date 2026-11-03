@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:orchid_swamp",
     "minecraft:swamp",
     "minecraft-redux:bamboo_wetlands",
     "minecraft-redux:marsh"

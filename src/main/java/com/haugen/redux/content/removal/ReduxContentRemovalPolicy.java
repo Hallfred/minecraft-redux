@@ -4,6 +4,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
@@ -16,6 +17,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
@@ -32,6 +34,7 @@ public final class ReduxContentRemovalPolicy {
     private final Set<ResourceLocation> recipes;
     private final Set<ResourceLocation> lootTables;
     private final boolean disableRecipesUsingRemovedItems;
+    private volatile ResolvedContent resolvedContent;
 
     public ReduxContentRemovalPolicy(JsonObject json) {
         Set<String> allowed = Set.of("entities", "items", "blocks", "recipes", "loot_tables",
@@ -98,26 +101,15 @@ public final class ReduxContentRemovalPolicy {
     }
 
     public boolean removesEntity(EntityType<?> type) {
-        return entities.contains(BuiltInRegistries.ENTITY_TYPE.getKey(type));
+        return resolved().entities().contains(type);
     }
 
     public boolean removesBlock(Block block) {
-        return blocks.contains(BuiltInRegistries.BLOCK.getKey(block));
+        return resolved().blocks().contains(block);
     }
 
     public boolean removesItem(ItemStack stack) {
-        if (stack.isEmpty()) return false;
-        Item item = stack.getItem();
-        if (items.contains(BuiltInRegistries.ITEM.getKey(item))) return true;
-        if (item instanceof BlockItem blockItem && removesBlock(blockItem.getBlock())) return true;
-        // Spawn eggs are derived from the entity list, including modded spawn eggs.
-        if (item instanceof SpawnEggItem) {
-            for (ResourceLocation id : entities) {
-                EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getOptional(id).orElse(null);
-                if (type != null && SpawnEggItem.byId(type) == item) return true;
-            }
-        }
-        return false;
+        return !stack.isEmpty() && resolved().items().contains(stack.getItem());
     }
 
     public boolean retainsRecipe(ResourceLocation id, Recipe<?> recipe, HolderLookup.Provider registries) {
@@ -145,18 +137,51 @@ public final class ReduxContentRemovalPolicy {
      * Effective item IDs for generated tags, including block items and spawn eggs.
      */
     public Set<ResourceLocation> effectiveItems() {
-        Set<ResourceLocation> result = new LinkedHashSet<>(items);
-        for (ResourceLocation id : blocks) {
-            Block block = BuiltInRegistries.BLOCK.getOptional(id).orElse(null);
-            if (block != null && block.asItem() != Items.AIR) result.add(BuiltInRegistries.ITEM.getKey(block.asItem()));
-        }
-        for (ResourceLocation id : entities) {
-            EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getOptional(id).orElse(null);
-            SpawnEggItem egg = type == null ? null : SpawnEggItem.byId(type);
-            if (egg != null) result.add(BuiltInRegistries.ITEM.getKey(egg));
-        }
-        return Collections.unmodifiableSet(result);
+        return resolved().itemIds();
     }
+
+    /**
+     * First used by datagen, biome modification or creative-tab callbacks, after
+     * mod initializers have finished registering blocks, items and spawn eggs.
+     * The built-in registries do not change during datapack reloads.
+     */
+    private ResolvedContent resolved() {
+        var result = resolvedContent;
+        if (result == null) {
+            synchronized (this) {
+                result = resolvedContent;
+                if (result == null) {
+                    var entityTypes = resolve(entities, BuiltInRegistries.ENTITY_TYPE);
+                    var blockTypes = resolve(blocks, BuiltInRegistries.BLOCK);
+                    var itemTypes = resolve(items, BuiltInRegistries.ITEM);
+                    for (Item item : BuiltInRegistries.ITEM) {
+                        if (item instanceof BlockItem blockItem && blockTypes.contains(blockItem.getBlock())) {
+                            itemTypes.add(item);
+                        }
+                    }
+                    for (EntityType<?> type : entityTypes) {
+                        SpawnEggItem egg = SpawnEggItem.byId(type);
+                        if (egg != null) itemTypes.add(egg);
+                    }
+                    var itemIds = new LinkedHashSet<>(items);
+                    itemTypes.forEach(item -> itemIds.add(BuiltInRegistries.ITEM.getKey(item)));
+                    result = new ResolvedContent(Set.copyOf(entityTypes), Set.copyOf(blockTypes),
+                            Set.copyOf(itemTypes), Collections.unmodifiableSet(itemIds));
+                    resolvedContent = result;
+                }
+            }
+        }
+        return result;
+    }
+
+    private static <T> Set<T> resolve(Set<ResourceLocation> ids, Registry<T> registry) {
+        Set<T> result = new HashSet<>();
+        ids.forEach(id -> registry.getOptional(id).ifPresent(result::add));
+        return result;
+    }
+
+    private record ResolvedContent(Set<EntityType<?>> entities, Set<Block> blocks,
+                                   Set<Item> items, Set<ResourceLocation> itemIds) {}
 
     /**
      * Vanilla convention; explicit loot_tables also covers nonstandard/modded IDs.

@@ -1,8 +1,4 @@
 {
   "replace": false,
-  "values": [
-    "minecraft-redux:rocky_jungle",
-    "minecraft-redux:jungle_mountains",
-    "minecraft-redux:tropical_jungle"
-  ]
+  "values": []
 }

@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:marsh",
-    "minecraft-redux:orchid_swamp"
+    "minecraft-redux:marsh"
   ]
 }

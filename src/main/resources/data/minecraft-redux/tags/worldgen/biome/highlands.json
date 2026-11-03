@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:highlands",
     "minecraft-redux:forested_highlands",
     "minecraft-redux:temperate_highlands"
   ]

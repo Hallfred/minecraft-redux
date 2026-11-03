@@ -29,7 +29,7 @@
     "foliage_provider": {
       "type": "minecraft:simple_state_provider",
       "state": {
-        "Name": "minecraft:acacia_leaves",
+        "Name": "minecraft:oak_leaves",
         "Properties": {
           "distance": "7",
           "persistent": "false",
@@ -48,7 +48,7 @@
     "sapling_provider": {
       "type": "minecraft:simple_state_provider",
       "state": {
-        "Name": "minecraft:jungle_sapling",
+        "Name": "minecraft-redux:palm_sapling",
         "Properties": {
           "stage": "0"
         }
@@ -63,7 +63,7 @@
     "trunk_provider": {
       "type": "minecraft:simple_state_provider",
       "state": {
-        "Name": "minecraft:acacia_log",
+        "Name": "minecraft:oak_log",
         "Properties": {
           "axis": "y"
         }

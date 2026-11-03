@@ -72,7 +72,7 @@ public class ReduxRecipeProvider extends FabricRecipeProvider {
                 .requires(Items.FLINT).requires(steel)
                 .unlockedBy("has_steel_ingot", has(steel))
                 .save(output, ResourceLocation.withDefaultNamespace("flint_and_steel"));
-        for (var log : java.util.List.of(Items.DARK_OAK_LOG, Items.ACACIA_LOG, com.haugen.redux.content.wood.WoodContent.CYPRESS.log.asItem())) {
+        for (var log : java.util.List.of(com.haugen.redux.content.wood.WoodContent.CYPRESS.log.asItem())) {
             ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.OAK_PLANKS, 4)
                     .requires(log).group("planks")
                     .unlockedBy("has_log", has(log))
@@ -99,7 +99,6 @@ public class ReduxRecipeProvider extends FabricRecipeProvider {
         hangingSign(output, Items.OAK_HANGING_SIGN, Blocks.OAK_LOG);
         hangingSign(output, Items.SPRUCE_HANGING_SIGN, Blocks.SPRUCE_LOG);
         hangingSign(output, Items.BIRCH_HANGING_SIGN, Blocks.BIRCH_LOG);
-        hangingSign(output, Items.JUNGLE_HANGING_SIGN, Blocks.JUNGLE_LOG);
         hangingSign(output, Items.MANGROVE_HANGING_SIGN, Blocks.MANGROVE_LOG);
         hangingSign(output, Items.CHERRY_HANGING_SIGN, Blocks.CHERRY_LOG);
         hangingSign(output, Items.CRIMSON_HANGING_SIGN, Blocks.CRIMSON_STEM);

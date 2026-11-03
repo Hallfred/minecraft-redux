@@ -40,7 +40,7 @@
                 "type": "minecraft:matching_blocks",
                 "blocks": [
                   "minecraft:oak_leaves",
-                  "minecraft:acacia_leaves",
+                  "minecraft:oak_leaves",
                   "minecraft:grass_block",
                   "moss_block"
                 ],

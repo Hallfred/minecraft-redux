@@ -60,14 +60,6 @@
       "minecraft-redux:collections/taigas"
     ]
   },
-  "blooming_plateau": {
-    "vanilla_source": "minecraft:meadow",
-    "tags": []
-  },
-  "blooming_valley": {
-    "vanilla_source": "minecraft:forest",
-    "tags": []
-  },
   "brushland": {
     "vanilla_source": "minecraft:savanna",
     "tags": [
@@ -228,29 +220,6 @@
       "minecraft-redux:highlands"
     ]
   },
-  "highlands": {
-    "vanilla_source": "minecraft:windswept_hills",
-    "tags": [
-      "minecraft-redux:is_highlands",
-      "minecraft-redux:highlands"
-    ]
-  },
-  "hot_shrubland": {
-    "vanilla_source": "minecraft:savanna",
-    "tags": [
-      "minecraft-redux:shrublands",
-      "minecraft-redux:has_lizard",
-      "minecraft-redux:has_vulture"
-    ]
-  },
-  "jungle_mountains": {
-    "vanilla_source": "minecraft:jungle",
-    "tags": [
-      "minecraft-redux:is_tropical",
-      "minecraft-redux:has_lizard",
-      "minecraft-redux:spawns_warm_goats"
-    ]
-  },
   "lavender_forest": {
     "vanilla_source": "minecraft:forest",
     "tags": [
@@ -316,24 +285,6 @@
       "minecraft-redux:has_glare"
     ]
   },
-  "mountain_steppe": {
-    "vanilla_source": "minecraft:meadow",
-    "tags": [
-      "minecraft-redux:is_highlands",
-      "minecraft-redux:highlands",
-      "minecraft-redux:is_frontier"
-    ]
-  },
-  "orchid_swamp": {
-    "vanilla_source": "minecraft:swamp",
-    "tags": [
-      "minecraft-redux:is_wetland",
-      "minecraft-redux:has_bass",
-      "minecraft-redux:has_catfish",
-      "minecraft-redux:has_alligator",
-      "minecraft-redux:has_crab"
-    ]
-  },
   "painted_mountains": {
     "vanilla_source": "minecraft:badlands",
     "tags": [
@@ -350,13 +301,6 @@
       "minecraft-redux:is_hot",
       "minecraft-redux:has_lizard",
       "minecraft-redux:has_vulture"
-    ]
-  },
-  "rocky_jungle": {
-    "vanilla_source": "minecraft:jungle",
-    "tags": [
-      "minecraft-redux:is_tropical",
-      "minecraft-redux:has_lizard"
     ]
   },
   "rocky_mountains": {
@@ -384,24 +328,6 @@
       "minecraft-redux:has_desert_mauler"
     ]
   },
-  "savanna_badlands": {
-    "vanilla_source": "minecraft:badlands",
-    "tags": [
-      "minecraft-redux:is_hot",
-      "minecraft-redux:has_lizard",
-      "minecraft-redux:has_vulture"
-    ]
-  },
-  "savanna_slopes": {
-    "vanilla_source": "minecraft:savanna",
-    "tags": [
-      "minecraft-redux:is_hot",
-      "minecraft-redux:is_frontier",
-      "minecraft-redux:has_lizard",
-      "minecraft-redux:has_vulture",
-      "minecraft-redux:spawns_warm_goats"
-    ]
-  },
   "scorched_dunes": {
     "vanilla_source": "minecraft:desert",
     "tags": [
@@ -421,12 +347,6 @@
       "minecraft-redux:shrublands",
       "minecraft-redux:has_lizard",
       "minecraft-redux:has_vulture"
-    ]
-  },
-  "steppe": {
-    "vanilla_source": "minecraft:meadow",
-    "tags": [
-      "minecraft-redux:is_frontier"
     ]
   },
   "stony_spires": {
@@ -450,13 +370,6 @@
       "minecraft-redux:has_alligator",
       "minecraft-redux:has_lizard",
       "minecraft-redux:has_crab"
-    ]
-  },
-  "tropical_jungle": {
-    "vanilla_source": "minecraft:jungle",
-    "tags": [
-      "minecraft-redux:is_tropical",
-      "minecraft-redux:has_lizard"
     ]
   },
   "valley_clearing": {

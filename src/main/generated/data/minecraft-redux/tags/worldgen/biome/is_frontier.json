@@ -3,9 +3,6 @@
   "values": [
     "minecraft-redux:golden_wilds",
     "minecraft-redux:brushland",
-    "minecraft-redux:grapevine_fields",
-    "minecraft-redux:mountain_steppe",
-    "minecraft-redux:savanna_slopes",
-    "minecraft-redux:steppe"
+    "minecraft-redux:grapevine_fields"
   ]
 }

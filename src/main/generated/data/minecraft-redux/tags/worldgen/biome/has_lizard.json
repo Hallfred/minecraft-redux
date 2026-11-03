@@ -13,16 +13,10 @@
     "minecraft-redux:brushland",
     "minecraft-redux:desert_oasis",
     "minecraft-redux:desert_spires",
-    "minecraft-redux:hot_shrubland",
-    "minecraft-redux:jungle_mountains",
     "minecraft-redux:painted_mountains",
-    "minecraft-redux:rocky_jungle",
     "minecraft-redux:sandstone_valley",
-    "minecraft-redux:savanna_badlands",
-    "minecraft-redux:savanna_slopes",
     "minecraft-redux:shrubland",
     "minecraft-redux:tropical_basin",
-    "minecraft-redux:tropical_jungle",
     "minecraft-redux:warped_mesa"
   ]
 }

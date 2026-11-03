@@ -30,23 +30,6 @@ public final class ReduxContentPurgeProvider implements DataProvider {
         this.output = output;
     }
 
-    private static JsonObject originalRecipeOrPlaceholder(ResourceLocation id) {
-        String path = "/data/" + id.getNamespace() + "/recipe/" + id.getPath() + ".json";
-        try (InputStream stream = ReduxContentPurgeProvider.class.getResourceAsStream(path)) {
-            if (stream != null) {
-                return JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
-            }
-        } catch (Exception exception) {
-            throw new IllegalStateException("Cannot read recipe " + id, exception);
-        }
-        // A valid inert carrier for a datapack-only recipe not on the classpath.
-        // The false Fabric condition prevents this serializer from ever loading.
-        JsonObject placeholder = new JsonObject();
-        placeholder.addProperty("type", "minecraft:crafting_special_repairitem");
-        placeholder.addProperty("category", "misc");
-        return placeholder;
-    }
-
     private static JsonObject noOpFeature() {
         JsonObject result = new JsonObject();
         result.addProperty("type", "minecraft:no_op");
@@ -68,24 +51,7 @@ public final class ReduxContentPurgeProvider implements DataProvider {
     public CompletableFuture<?> run(CachedOutput cache) {
         ReduxContentRemovalPolicy policy = ReduxContentRemovalPolicy.INSTANCE;
         var writes = new ArrayList<CompletableFuture<?>>();
-        for (ResourceLocation id : policy.recipes()) {
-            JsonObject recipe = originalRecipeOrPlaceholder(id);
-            JsonObject alwaysTrue = new JsonObject();
-            alwaysTrue.addProperty("condition", "fabric:true");
-            JsonObject alwaysFalse = new JsonObject();
-            alwaysFalse.addProperty("condition", "fabric:not");
-            alwaysFalse.add("value", alwaysTrue);
-            JsonArray conditions = new JsonArray();
-            conditions.add(alwaysFalse);
-            recipe.add("fabric:load_conditions", conditions);
-            writes.add(DataProvider.saveStable(cache, recipe, dataPath(id, "recipe")));
-        }
-        for (ResourceLocation id : policy.effectiveLootTables()) {
-            JsonObject table = new JsonObject();
-            table.addProperty("type", "minecraft:empty");
-            table.add("pools", new JsonArray());
-            writes.add(DataProvider.saveStable(cache, table, dataPath(id, "loot_table")));
-        }
+        // Recipes and loot are enforced at runtime, including after datapack reloads.
         writes.add(writeTag(cache, "entity_type", policy.entities()));
         writes.add(writeTag(cache, "item", policy.effectiveItems()));
         writes.add(writeTag(cache, "block", policy.blocks()));

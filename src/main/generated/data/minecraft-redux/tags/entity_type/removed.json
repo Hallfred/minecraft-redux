@@ -22,6 +22,10 @@
       "required": false
     },
     {
+      "id": "minecraft:panda",
+      "required": false
+    },
+    {
       "id": "minecraft:phantom",
       "required": false
     },

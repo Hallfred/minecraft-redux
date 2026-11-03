@@ -1,10 +1,8 @@
 {
   "values": [
-    "minecraft-redux:savanna_slopes",
     "minecraft-redux:brushland",
     "minecraft-redux:golden_wilds",
     "minecraft-redux:grapevine_fields",
-    "minecraft-redux:hot_shrubland",
     "minecraft-redux:shrubland"
   ]
 }

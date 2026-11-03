@@ -1,9 +1,7 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:jungle_mountains",
     "minecraft-redux:haze_mountain",
-    "minecraft-redux:highlands",
     "minecraft-redux:windswept_spires"
   ]
 }

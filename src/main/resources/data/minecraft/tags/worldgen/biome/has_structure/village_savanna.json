@@ -1,8 +1,4 @@
 {
   "replace": false,
-  "values": [
-    "minecraft-redux:hot_shrubland",
-    "minecraft-redux:savanna_slopes",
-    "minecraft-redux:savanna_badlands"
-  ]
+  "values": []
 }

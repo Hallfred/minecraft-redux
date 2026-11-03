@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:painted_mountains",
-    "minecraft-redux:savanna_badlands"
+    "minecraft-redux:painted_mountains"
   ]
 }

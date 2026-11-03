@@ -2,8 +2,6 @@
   "replace": false,
   "values": [
     "minecraft:flower_forest",
-    "minecraft-redux:blooming_plateau",
-    "minecraft-redux:blooming_valley",
     "minecraft-redux:moonlight_grove",
     "minecraft-redux:moonlight_valley"
   ]

@@ -35,7 +35,7 @@ public final class ReduxContentPurge implements ModInitializer {
             entries.getSearchTabStacks().removeIf(policy::removesItem);
         });
 
-        // Also enforce explicit/derived empty loot tables after datapack changes.
+        // Enforce explicit/derived empty loot tables on every datapack load.
         var removedLoot = policy.effectiveLootTables();
         LootTableEvents.REPLACE.register((key, table, source, registries) ->
                 removedLoot.contains(key.location()) ? LootTable.EMPTY : null);

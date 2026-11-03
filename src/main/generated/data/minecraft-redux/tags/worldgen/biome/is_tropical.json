@@ -2,9 +2,6 @@
   "replace": false,
   "values": [
     "minecraft-redux:tropical_basin",
-    "minecraft-redux:tropical_jungle",
-    "minecraft-redux:bamboo_wetlands",
-    "minecraft-redux:jungle_mountains",
-    "minecraft-redux:rocky_jungle"
+    "minecraft-redux:bamboo_wetlands"
   ]
 }

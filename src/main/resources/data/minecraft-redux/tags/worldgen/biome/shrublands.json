@@ -2,7 +2,6 @@
   "reset": false,
   "values": [
     "minecraft-redux:shrubland",
-    "minecraft-redux:hot_shrubland",
     "minecraft-redux:rocky_shrubland"
   ]
 }

@@ -5,11 +5,7 @@
     "minecraft-redux:bamboo_wetlands",
     "minecraft-redux:emerald_peaks",
     "minecraft-redux:glacial_chasm",
-    "minecraft-redux:jungle_mountains",
     "minecraft-redux:marsh",
-    "minecraft-redux:orchid_swamp",
-    "minecraft-redux:rocky_jungle",
-    "minecraft-redux:tropical_basin",
-    "minecraft-redux:tropical_jungle"
+    "minecraft-redux:tropical_basin"
   ]
 }
