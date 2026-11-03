@@ -243,7 +243,7 @@ final class ReduxVillageProvider {
         var bytes = new ByteArrayOutputStream();
         NbtIo.writeCompressed(root, bytes);
         var data = bytes.toByteArray();
-        cache.writeIfNeeded(output.getOutputFolder().resolve("data/minecraft-redux/structure/" + path + ".nbt"), data, Hashing.sha1().hashBytes(data));
+        cache.writeIfNeeded(output.getOutputFolder().resolve("data/minecraft-redux/structure/" + path + ".nbt"), data, Hashing.sha256().hashBytes(data));
     }
 
     private static ListTag ints(int... values) {

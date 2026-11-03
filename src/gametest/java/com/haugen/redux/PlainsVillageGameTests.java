@@ -164,9 +164,11 @@ public class PlainsVillageGameTests implements FabricGameTest {
     public void villageTerrainAllowsGentleHillsAndRejectsCliffsAndWater(GameTestHelper helper) {
         helper.assertTrue(VillagePlacement.hasFlatTerrain((x, z) -> 70, 63), "Level dry terrain must be allowed");
         helper.assertTrue(VillagePlacement.hasFlatTerrain((x, z) -> 75 + x / 16, 63), "Gentle hills must be allowed");
-        helper.assertTrue(!VillagePlacement.hasFlatTerrain((x, z) -> 75 + x / 4, 63), "Steep slopes must be rejected");
-        helper.assertTrue(!VillagePlacement.hasFlatTerrain((x, z) -> x == 64 ? 100 : 70, 63), "Cliffs around the village center must be rejected");
-        helper.assertTrue(!VillagePlacement.hasFlatTerrain((x, z) -> z == -64 ? 58 : 70, 63), "Submerged terrain must be rejected");
+        helper.assertTrue(!VillagePlacement.hasFlatTerrain((x, z) -> 80 + x / 2, 63), "Steep slopes must be rejected");
+        helper.assertTrue(!VillagePlacement.hasFlatTerrain((x, z) -> x == 32 ? 100 : 70, 63), "Cliffs around the village center must be rejected");
+        helper.assertTrue(!VillagePlacement.hasFlatTerrain((x, z) -> z == -32 ? 58 : 70, 63), "Submerged terrain must be rejected");
+        helper.assertTrue(VillagePlacement.hasFlatTerrain((x, z) -> Math.abs(x)>32 || Math.abs(z)>32 ? 58 : 70,63),
+                "Water outside the preliminary town-center area must be left to the actual footprint check");
         helper.succeed();
     }
 
@@ -217,11 +219,11 @@ public class PlainsVillageGameTests implements FabricGameTest {
         // Added uploads increase the pool's choices. Match the exhaustive upload check's
         // seed budget and stop as soon as this particular large house attaches.
         for (int seed = 0; seed < 512 && houses == 0; seed++) {
-            var start = village.generate(level.registryAccess(), generator, generator.getBiomeSource(),
-                    level.getChunkSource().randomState(), level.getStructureManager(), seed,
-                    new ChunkPos(0, 0), 0, level, biome -> true);
-            helper.assertTrue(start.isValid(), "Plains village layout must generate for seed " + seed);
-            int count = (int) start.getPieces().stream()
+            var context = new Structure.GenerationContext(level.registryAccess(), generator, generator.getBiomeSource(),
+                    level.getChunkSource().randomState(), level.getStructureManager(), seed, new ChunkPos(0,0), level, biome -> true);
+            // Test pool connectivity independently of the test world's near-bedrock surface.
+            var layout = ((JigsawStructure)village).findGenerationPoint(context).orElseThrow();
+            int count = (int) layout.getPiecesBuilder().build().pieces().stream()
                     .filter(piece -> piece instanceof PoolElementStructurePiece poolPiece
                             && poolPiece.getElement().toString().contains("minecraft-redux:village/plains/houses/large_house_1"))
                     .count();
@@ -274,6 +276,8 @@ public class PlainsVillageGameTests implements FabricGameTest {
             helper.assertTrue(floor.getY() < restored.getBoundingBox(templates, origin, rotation).minY(),
                     "Basement must sit below the reserved village building bounds");
             helper.assertTrue(level.getBlockState(floor).is(Blocks.STONE), "Original basement floor must be placed");
+            for (int support=1;support<=4;support++) helper.assertTrue(level.getBlockState(floor.below(support)).is(Blocks.STONE),
+                    "Foundations must extend below the basement floor without filling its interior");
             helper.assertTrue(level.getBlockState(cellar).isAir(), "Basement air must clear the existing terrain");
             helper.assertTrue(level.getBlockState(upstairs).is(Blocks.OAK_PLANKS), "Original upper floor must be placed");
             helper.assertTrue(level.getBlockState(entrance.pos()).isAir(), "Entrance socket must be replaced with its authored final state");

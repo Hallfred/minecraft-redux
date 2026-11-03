@@ -19,6 +19,7 @@
     "StructureFeatureClearanceMixin",
     "StructureFeatureWritesMixin",
     "VillageTerrainMixin",
+    "VillageFoundationMixin",
     "VillageTempleLimitMixin",
     "SurfaceSpawnPlacementMixin",
     "SurfacePatrolMixin",

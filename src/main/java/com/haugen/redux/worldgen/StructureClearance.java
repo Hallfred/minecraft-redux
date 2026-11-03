@@ -28,23 +28,34 @@ public final class StructureClearance {
     private static final class Reservation {
         final WorldGenLevel world;
         final List<BoundingBox> buildings;
+        final List<BoundingBox> villagePlots;
+        final List<BoundingBox> villageRoads;
         int featureDepth;
-        Reservation(WorldGenLevel world, List<BoundingBox> buildings) {
+        int treeDepth;
+        Reservation(WorldGenLevel world, List<BoundingBox> buildings, List<BoundingBox> villagePlots, List<BoundingBox> villageRoads) {
             this.world = world; this.buildings = List.copyOf(buildings);
+            this.villagePlots = List.copyOf(villagePlots); this.villageRoads = List.copyOf(villageRoads);
         }
     }
 
     public interface Scope extends AutoCloseable { @Override void close(); }
 
     public static Scope reserve(WorldGenLevel world, List<BoundingBox> buildings) {
+        return reserve(world,buildings,List.of(),List.of());
+    }
+
+    public static Scope reserve(WorldGenLevel world, List<BoundingBox> buildings, List<BoundingBox> villagePlots, List<BoundingBox> villageRoads) {
         var previous = CURRENT.get();
-        CURRENT.set(new Reservation(world, buildings));
+        CURRENT.set(new Reservation(world, buildings, villagePlots, villageRoads));
         return () -> { if (previous == null) CURRENT.remove(); else CURRENT.set(previous); };
     }
 
     public static Scope begin(WorldGenLevel world, ChunkPos center, StructureManager manager) {
         if (!(world instanceof WorldGenRegion region) || !manager.shouldGenerateStructures()) return () -> {};
         var buildings = new ArrayList<BoundingBox>();
+        var villagePlots = new ArrayList<BoundingBox>();
+        var villageRoads = new ArrayList<BoundingBox>();
+        var registry = world.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
         var visited = new HashSet<StructureStart>();
         var area = new BoundingBox(center.getMinBlockX() - 18, world.getMinBuildHeight(), center.getMinBlockZ() - 18,
                 center.getMaxBlockX() + 18, world.getMaxBuildHeight() - 1, center.getMaxBlockZ() + 18);
@@ -56,15 +67,23 @@ public final class StructureClearance {
                 var startChunk = new ChunkPos(packed);
                 if (!region.hasChunk(startChunk.x, startChunk.z)) continue;
                 var start = region.getChunk(startChunk.x, startChunk.z, ChunkStatus.EMPTY).getStartForStructure(entry.getKey());
-                if (start != null && start.isValid() && visited.add(start)) for (var piece : start.getPieces()) {
+                if (start == null || !start.isValid() || !visited.add(start)) continue;
+                boolean village = StructureTerrain.site(registry.getKey(entry.getKey()),entry.getKey()) == StructureTerrain.Site.VILLAGE;
+                for (var piece : start.getPieces()) {
                     if (piece instanceof PoolElementStructurePiece pool && pool.getElement() instanceof FeaturePoolElement) continue;
                     // The start box includes terrain blending and empty space between buildings.
                     var box = piece.getBoundingBox().inflatedBy(1);
                     if (box.intersects(area)) buildings.add(box);
+                    if (village && piece instanceof PoolElementStructurePiece pool && piece.getBoundingBox().inflatedBy(4).intersects(area)) {
+                        boolean road = pool.getElement().getProjection() == net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.Projection.TERRAIN_MATCHING;
+                        if (pool.getElement() instanceof com.haugen.redux.mixin.SinglePoolElementAccessor accessor
+                                && accessor.redux$template().left().filter(com.haugen.redux.worldgen.processor.VillageRoadProcessor::appliesTo).isPresent()) road = true;
+                        (road ? villageRoads : villagePlots).add(piece.getBoundingBox());
+                    }
                 }
             }
         }
-        return buildings.isEmpty() ? () -> {} : reserve(world, buildings);
+        return buildings.isEmpty() && villagePlots.isEmpty() && villageRoads.isEmpty() ? () -> {} : reserve(world, buildings,villagePlots,villageRoads);
     }
 
     public static <T> T biomeFeature(Supplier<T> action) {
@@ -94,18 +113,64 @@ public final class StructureClearance {
 
     public static boolean blocksOrigin(WorldGenLevel world, BlockPos pos, ConfiguredFeature<?, ?> feature) {
         var type = feature.feature();
+        if (treeFeature(feature) && blocksTreeOrigin(world,pos)) return true;
         // Patch wrappers must reach their individual plant placements. Writes still protect buildings.
         if (type == Feature.FLOWER || type == Feature.NO_BONEMEAL_FLOWER || type == Feature.RANDOM_PATCH || type == Feature.SIMPLE_BLOCK) return false;
         return blocksOrigin(world, pos);
     }
 
     public static boolean protects(WorldGenLevel world, BlockPos pos, BlockState replacement) {
+        var reservation = CURRENT.get();
+        if (reservation != null && reservation.world == world
+                && (reservation.treeDepth > 0 || reservation.featureDepth > 0 && treeBlock(replacement))
+                && villageColumn(reservation,pos,1,1)) return true;
         if (!protects(world, pos)) return false;
         boolean groundCover = replacement.is(Blocks.SHORT_GRASS) || replacement.is(Blocks.TALL_GRASS)
                 || replacement.is(Blocks.FERN) || replacement.is(Blocks.LARGE_FERN) || replacement.is(Blocks.DEAD_BUSH)
                 || replacement.is(Blocks.BROWN_MUSHROOM) || replacement.is(Blocks.RED_MUSHROOM)
                 || replacement.is(BlockTags.SMALL_FLOWERS) || replacement.is(BlockTags.TALL_FLOWERS);
         return !groundCover || !world.isEmptyBlock(pos);
+    }
+
+    /** Tree roots need horizontal clearance even when terrain-matching roads move vertically. */
+    public static boolean blocksTreeOrigin(WorldGenLevel world, BlockPos pos) {
+        var reservation = CURRENT.get();
+        return reservation != null && reservation.world == world && villageColumn(reservation,pos,4,2);
+    }
+
+    public static boolean blocksVillageRoad(WorldGenLevel world, BlockPos pos) {
+        var reservation = CURRENT.get();
+        if (reservation == null || reservation.world != world) return false;
+        for (var plot : reservation.villagePlots) if (column(plot,pos,0)) return true;
+        return false;
+    }
+
+    public static <T> T treeFeature(WorldGenLevel world, ConfiguredFeature<?,?> feature, Supplier<T> action) {
+        var reservation = CURRENT.get();
+        if (reservation == null || reservation.world != world || !treeFeature(feature)) return action.get();
+        reservation.treeDepth++;
+        try { return action.get(); }
+        finally { reservation.treeDepth--; }
+    }
+
+    private static boolean treeFeature(ConfiguredFeature<?,?> feature) {
+        return feature.feature() == Feature.TREE || feature.feature() == Feature.HUGE_BROWN_MUSHROOM || feature.feature() == Feature.HUGE_RED_MUSHROOM;
+    }
+
+    private static boolean treeBlock(BlockState state) {
+        return state.is(BlockTags.LOGS) || state.is(BlockTags.LEAVES) || state.is(Blocks.MUSHROOM_STEM)
+                || state.is(Blocks.RED_MUSHROOM_BLOCK) || state.is(Blocks.BROWN_MUSHROOM_BLOCK);
+    }
+
+    private static boolean villageColumn(Reservation reservation,BlockPos pos,int plotMargin,int roadMargin) {
+        for (var box : reservation.villagePlots) if (column(box,pos,plotMargin)) return true;
+        for (var box : reservation.villageRoads) if (column(box,pos,roadMargin)) return true;
+        return false;
+    }
+
+    private static boolean column(BoundingBox box,BlockPos pos,int margin) {
+        return pos.getX() >= box.minX()-margin && pos.getX() <= box.maxX()+margin
+                && pos.getZ() >= box.minZ()-margin && pos.getZ() <= box.maxZ()+margin;
     }
 
     private StructureClearance() {}

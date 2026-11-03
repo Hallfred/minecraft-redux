@@ -30,17 +30,17 @@ public final class VillagePlacement {
                 Heightmap.Types.OCEAN_FLOOR_WG, context.heightAccessor(), context.randomState()), generator.getSeaLevel());
     }
 
-    /** Sample the village core without loading chunks. Allow gentle hills, but reject cliffs and water basins. */
+    /** Screen the town-center area; the assembled-footprint check handles distant buildings and roads. */
     public static boolean hasFlatTerrain(IntBinaryOperator height, int seaLevel) {
         int min = Integer.MAX_VALUE;
         int max = Integer.MIN_VALUE;
-        for (int x = -64; x <= 64; x += 32) {
-            for (int z = -64; z <= 64; z += 32) {
+        for (int x = -32; x <= 32; x += 16) {
+            for (int z = -32; z <= 32; z += 16) {
                 int y = height.applyAsInt(x, z);
                 if (y < seaLevel) return false;
                 min = Math.min(min, y);
                 max = Math.max(max, y);
-                if (max - min > 24) return false;
+                if (max - min > 16) return false;
             }
         }
         return true;

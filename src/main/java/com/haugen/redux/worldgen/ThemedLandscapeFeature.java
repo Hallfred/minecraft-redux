@@ -66,7 +66,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
             BlockPos center = groundSurface(level, x0 + 4 + random.nextInt(8), z0 + 4 + random.nextInt(8));
             // Earlier tree features can raise the heightmap into their crowns. Landmarks belong on soil.
             if (!StructureClearance.blocksOrigin(level, center) && biomes.apply(center).is(ReduxBiomes.byName(theme))) {
-                if (theme.equals("ancient_forest")) ancientTree(level, center, random);
+                if (theme.equals("ancient_forest") && !StructureClearance.blocksTreeOrigin(level,center)) ancientTree(level, center, random);
                 if (theme.equals("petrified_badlands") && random.nextInt(42) == 0) fossil(level, center);
             }
         }
@@ -355,7 +355,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
             }
             case "scorched_dunes" -> { if (random.nextInt(180) == 0) plant(level, pos, Blocks.DEAD_BUSH); }
             case "charred_forest" -> {
-                if (random.nextInt(75) == 0) {
+                if (random.nextInt(75) == 0 && !StructureClearance.blocksTreeOrigin(level,pos)) {
                     for (int y = 0, height = 6 + random.nextInt(9); y < height; y++) {
                         if (!level.isEmptyBlock(pos.above(y))) break;
                         set(level, pos.above(y), ThemedBlocks.CHARRED_WOOD);
@@ -369,7 +369,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
             case "petrified_badlands" -> {
                 if (ground.is(Blocks.GRASS_BLOCK)) {
                     if (random.nextInt(4) == 0) plant(level, pos, Blocks.SHORT_GRASS);
-                } else if (random.nextInt(180) == 0) for (int y = 0, height = 3 + random.nextInt(4); y < height; y++) set(level, pos.above(y), ThemedBlocks.CHARRED_WOOD);
+                } else if (random.nextInt(180) == 0 && !StructureClearance.blocksTreeOrigin(level,pos)) for (int y = 0, height = 3 + random.nextInt(4); y < height; y++) set(level, pos.above(y), ThemedBlocks.CHARRED_WOOD);
                 else if (random.nextInt(7) == 0) set(level, pos, ThemedBlocks.ASH);
             }
             default -> { }

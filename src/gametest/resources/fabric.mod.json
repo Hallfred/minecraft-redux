@@ -19,7 +19,9 @@
                                                 "com.haugen.redux.WorldPresetGameTests",
                                                 "com.haugen.redux.StructureIntegrationGameTests",
                                                 "com.haugen.redux.StructureTerrainGameTests",
-                                                "com.haugen.redux.StructureLocateGameTests"
+                                                "com.haugen.redux.StructureLocateGameTests",
+                                                "com.haugen.redux.VillageFoundationGameTests",
+                                                "com.haugen.redux.VillageInteractionGameTests"
                                             ]
                     }
 }

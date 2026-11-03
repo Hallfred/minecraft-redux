@@ -75,8 +75,10 @@ public class StructureTerrainGameTests implements FabricGameTest {
     private static Structure.GenerationStub layout(GameTestHelper helper, int entrance, AtomicInteger builds, BoundingBox... boxes) {
         return new Structure.GenerationStub(new BlockPos(8, entrance, 8), builder -> {
             builds.incrementAndGet();
+            var element = net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement
+                    .single("minecraft-redux:village/plains/town_centers/well").apply(StructureTemplatePool.Projection.RIGID);
             for (var box : boxes) builder.addPiece(new PoolElementStructurePiece(helper.getLevel().getStructureManager(),
-                    EmptyPoolElement.INSTANCE, new BlockPos(box.minX(), box.minY(), box.minZ()), 0, Rotation.NONE, box, LiquidSettings.APPLY_WATERLOGGING));
+                    element, new BlockPos(box.minX(), box.minY(), box.minZ()), 0, Rotation.NONE, box, LiquidSettings.APPLY_WATERLOGGING));
         });
     }
 
@@ -109,6 +111,51 @@ public class StructureTerrainGameTests implements FabricGameTest {
                     "Clear flat terrain must permit " + name);
             helper.assertTrue(structure.findValidGenerationPoint(context(helper, new TerrainGenerator(helper, land((x,z)->70 + x / 2)))).isEmpty(),
                     "The production generation entry point must reject steep terrain for " + name);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void villagesAllowGentleSettlementSlopesButRejectCliffsAndFlooding(GameTestHelper helper) {
+        var center = new BoundingBox(0,69,0,16,84,16);
+        var upperHouse = new BoundingBox(48,75,0,64,91,16);
+        Ground gentle = land((x,z)->70+Math.floorDiv(x,10));
+        for (String variant : List.of("plains","desert","savanna","snowy","taiga")) {
+            var id = "minecraft:village_"+variant;
+            helper.assertTrue(check(helper,id,gentle,70,center,upperHouse).isPresent(),
+                    "Village pieces on a gentle slope must remain eligible: "+id);
+            helper.assertTrue(check(helper,id,land((x,z)->x>=40?100:70),70,center,upperHouse).isEmpty(),
+                    "The eased village allowance must still reject cliffs beneath distant houses");
+            helper.assertTrue(check(helper,id,(x,y,z)->x>=40 && y>=70 && y<80 ? Blocks.WATER.defaultBlockState()
+                    : land((dx,dz)->70).at(x,y,z),70,center,upperHouse).isEmpty(),
+                    "The eased village allowance must still reject flooded building sites");
+        }
+        helper.assertTrue(check(helper,"minecraft-redux:illager_camp",gentle,70,center,upperHouse).isEmpty(),
+                "The additional slope allowance must apply only to villages");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void villageRoadProjectionDoesNotOverrideBuildingClearance(GameTestHelper helper) {
+        var templates = helper.getLevel().getStructureManager();
+        var roadElement = net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement
+                .single("minecraft:village/plains/streets/straight_01").apply(StructureTemplatePool.Projection.TERRAIN_MATCHING);
+        var road = new PoolElementStructurePiece(templates,roadElement,new BlockPos(32,62,0),0,Rotation.NONE,
+                new BoundingBox(32,62,0,48,85,16),LiquidSettings.APPLY_WATERLOGGING);
+        var village = structure(helper,"minecraft:village_plains");
+        var gentle = context(helper,new TerrainGenerator(helper,land((x,z)->70+Math.floorDiv(x,10))));
+        helper.assertTrue(StructureTerrain.validate(village,gentle,Optional.of(new Structure.GenerationStub(new BlockPos(8,70,8),
+                builder->builder.addPiece(road)))).isPresent(),"Projected streets must follow gentle terrain rather than reserve a rigid interior");
+        Ground ledge = (x,y,z)->x>=32 && y>=73 && y<=74 ? Blocks.STONE.defaultBlockState() : land((dx,dz)->70).at(x,y,z);
+        for (boolean roadFirst : new boolean[]{true,false}) {
+            var house = layout(helper,70,new AtomicInteger(),new BoundingBox(32,69,0,48,84,16)).getPiecesBuilder().build().pieces().getFirst();
+            var stub = new Structure.GenerationStub(new BlockPos(8,70,8),builder->{
+                if (roadFirst) builder.addPiece(road);
+                builder.addPiece(house);
+                if (!roadFirst) builder.addPiece(road);
+            });
+            helper.assertTrue(StructureTerrain.validate(village,context(helper,new TerrainGenerator(helper,ledge)),Optional.of(stub)).isEmpty(),
+                    "A terrain-matching street must not hide a rigid house obstruction, regardless of piece order");
         }
         helper.succeed();
     }
@@ -217,6 +264,60 @@ public class StructureTerrainGameTests implements FabricGameTest {
     }
 
     @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 2400)
+    public void villagesRemainAvailableAtDefaultWorldCandidates(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var access = level.registryAccess();
+        var generator = (net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator)access.registryOrThrow(Registries.WORLD_PRESET)
+                .getHolderOrThrow(net.minecraft.world.level.levelgen.presets.WorldPresets.NORMAL).value().createWorldDimensions().overworld();
+        var settings = generator.generatorSettings().value();
+        var placement = (net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement)access.registryOrThrow(Registries.STRUCTURE_SET)
+                .getHolderOrThrow(net.minecraft.world.level.levelgen.structure.BuiltinStructureSets.VILLAGES).value().placement();
+        int totalAccepted = 0;
+        for (long seed : new long[]{1,8675309}) {
+            var random = RandomState.create(settings,access.lookupOrThrow(Registries.NOISE),seed);
+            int eligible = 0, coreSites = 0, validRoots = 0, accepted = 0;
+            for (int x = -10; x <= 10; x++) for (int z = -10; z <= 10; z++) {
+                var pos = placement.getPotentialStructureChunk(seed,x*placement.spacing(),z*placement.spacing());
+                int px = pos.getMinBlockX()+8, pz = pos.getMinBlockZ()+8;
+                int y = generator.getBaseHeight(px,pz,Heightmap.Types.WORLD_SURFACE_WG,level,random);
+                var biome = generator.getBiomeSource().getNoiseBiome(px>>2,y>>2,pz>>2,random.sampler());
+                for (String variant : List.of("plains","desert","savanna","snowy","taiga")) {
+                    var village = structure(helper,"minecraft:village_"+variant);
+                    if (!village.biomes().contains(biome)) continue;
+                    eligible++;
+                    var context = new Structure.GenerationContext(access,generator,generator.getBiomeSource(),random,level.getStructureManager(),
+                            seed,pos,level,village.biomes()::contains);
+                    if (com.haugen.redux.worldgen.VillagePlacement.hasFlatTerrain(context)) coreSites++;
+                    var previewContext = new Structure.GenerationContext(access,generator,generator.getBiomeSource(),random,level.getStructureManager(),
+                            seed,pos,level,village.biomes()::contains);
+                    var preview = ((net.minecraft.world.level.levelgen.structure.structures.JigsawStructure)village).findGenerationPoint(previewContext);
+                    if (preview.isPresent()) {
+                        var root = preview.get().position();
+                        if (village.biomes().contains(generator.getBiomeSource().getNoiseBiome(root.getX()>>2,root.getY()>>2,root.getZ()>>2,random.sampler()))) validRoots++;
+                    }
+                    var start = village.findValidGenerationPoint(context);
+                    if (start.isPresent()) {
+                        accepted++;
+                        var repeatContext = new Structure.GenerationContext(access,generator,generator.getBiomeSource(),random,level.getStructureManager(),
+                                seed,pos,level,village.biomes()::contains);
+                        var repeat = village.findValidGenerationPoint(repeatContext).orElseThrow();
+                        var bounds = start.get().getPiecesBuilder().build().pieces().stream().map(piece->piece.getBoundingBox().toString()).toList();
+                        var repeatedBounds = repeat.getPiecesBuilder().build().pieces().stream().map(piece->piece.getBoundingBox().toString()).toList();
+                        helper.assertTrue(start.get().position().equals(repeat.position()) && bounds.equals(repeatedBounds),
+                                "Village retries must produce deterministic layouts for generation and locate");
+                    }
+                }
+            }
+            MinecraftRedux.LOGGER.info("Default-world village candidates seed={}: {} biome-eligible, {} coarse sites, {} valid roots, {} accepted",seed,eligible,coreSites,validRoots,accepted);
+            helper.assertTrue(eligible>0 && coreSites>0,"The sample must exercise eligible inland village candidates");
+            helper.assertTrue(accepted>0,"Default worlds must retain actual village starts for seed "+seed);
+            totalAccepted += accepted;
+        }
+        helper.assertTrue(totalAccepted>0,"Default worlds must retain actual village starts across the sampled seeds");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 2400)
     public void realLandscapeSamplingRetainsSuitableSites(GameTestHelper helper) {
         var access = helper.getLevel().registryAccess();
         var settings = access.registryOrThrow(Registries.NOISE_SETTINGS).getHolderOrThrow(net.minecraft.world.level.levelgen.NoiseGeneratorSettings.OVERWORLD);
@@ -287,8 +388,13 @@ public class StructureTerrainGameTests implements FabricGameTest {
                 JsonParser.parseString(featureJson)).getOrThrow();
         var grass = net.minecraft.world.level.levelgen.placement.PlacedFeature.DIRECT_CODEC.parse(access.createSerializationContext(JsonOps.INSTANCE),
                 JsonParser.parseString(featureJson.replace("minecraft:obsidian","minecraft:short_grass").replace("\"absolute\":70","\"absolute\":72"))).getOrThrow();
+        var oak = access.registryOrThrow(Registries.CONFIGURED_FEATURE).getHolderOrThrow(net.minecraft.resources.ResourceKey.create(
+                Registries.CONFIGURED_FEATURE,ResourceLocation.withDefaultNamespace("oak")));
+        var roadTree = new net.minecraft.world.level.levelgen.placement.PlacedFeature(oak,List.of(
+                net.minecraft.world.level.levelgen.placement.HeightRangePlacement.uniform(
+                        net.minecraft.world.level.levelgen.VerticalAnchor.absolute(74),net.minecraft.world.level.levelgen.VerticalAnchor.absolute(74))));
         var biome = access.registryOrThrow(Registries.BIOME).getHolderOrThrow(net.minecraft.world.level.biome.Biomes.PLAINS);
-        var settings = new FlatLevelGeneratorSettings(Optional.of(net.minecraft.core.HolderSet.direct()),biome,List.of(Holder.direct(feature),Holder.direct(grass)));
+        var settings = new FlatLevelGeneratorSettings(Optional.of(net.minecraft.core.HolderSet.direct()),biome,List.of(Holder.direct(feature),Holder.direct(grass),Holder.direct(roadTree)));
         settings.getLayersInfo().add(new net.minecraft.world.level.levelgen.flat.FlatLayerInfo(1,Blocks.BEDROCK));
         settings.updateLayers();
         settings.setAddLakes(); // An isolated real decoration pass with just the crossing feature.
@@ -313,14 +419,21 @@ public class StructureTerrainGameTests implements FabricGameTest {
             optionsField.set(level.structureManager(),new net.minecraft.world.level.levelgen.WorldOptions(1234L,true,false));
             var target = level.getChunk(1,0,net.minecraft.world.level.chunk.status.ChunkStatus.CARVERS);
             var source = level.getChunk(0,0,net.minecraft.world.level.chunk.status.ChunkStatus.CARVERS);
-            var structure = structure(helper,"minecraft-redux:illager_camp");
+            var structure = structure(helper,"minecraft:village_plains");
+            // Empty in-memory templates give metadata footprints without altering the sentinels.
+            var plotElement = net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement.single(
+                    "minecraft-redux:village/plains/houses/clearance_fixture").apply(StructureTemplatePool.Projection.RIGID);
+            var roadElement = net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement.single(
+                    "minecraft-redux:village/plains/streets/clearance_fixture").apply(StructureTemplatePool.Projection.TERRAIN_MATCHING);
             var bounds = new BoundingBox(24,70,0,31,75,7);
-            var piece = new PoolElementStructurePiece(level.getStructureManager(),EmptyPoolElement.INSTANCE,new BlockPos(24,70,0),0,
+            var piece = new PoolElementStructurePiece(level.getStructureManager(),plotElement,new BlockPos(24,70,0),0,
                     Rotation.NONE,bounds,LiquidSettings.APPLY_WATERLOGGING);
-            var annex = new PoolElementStructurePiece(level.getStructureManager(),EmptyPoolElement.INSTANCE,new BlockPos(12,70,0),0,
+            var annex = new PoolElementStructurePiece(level.getStructureManager(),plotElement,new BlockPos(12,70,0),0,
                     Rotation.NONE,new BoundingBox(12,70,0,15,75,7),LiquidSettings.APPLY_WATERLOGGING);
+            var roadPiece = new PoolElementStructurePiece(level.getStructureManager(),roadElement,new BlockPos(0,60,0),0,
+                    Rotation.NONE,new BoundingBox(0,60,0,7,61,7),LiquidSettings.APPLY_WATERLOGGING);
             var start = new net.minecraft.world.level.levelgen.structure.StructureStart(structure,new ChunkPos(1,0),0,
-                    new net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer(List.of(piece,annex)));
+                    new net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer(List.of(piece,annex,roadPiece)));
             target.setStartForStructure(structure,start);
             target.addReferenceForStructure(structure,new ChunkPos(1,0).toLong());
             source.addReferenceForStructure(structure,new ChunkPos(1,0).toLong());
@@ -328,6 +441,7 @@ public class StructureTerrainGameTests implements FabricGameTest {
             target.setBlockState(new BlockPos(24,70,0),Blocks.GOLD_BLOCK.defaultBlockState(),false);
             target.setBlockState(new BlockPos(20,70,0),Blocks.GOLD_BLOCK.defaultBlockState(),false);
             target.setBlockState(new BlockPos(24,71,0),Blocks.GRASS_BLOCK.defaultBlockState(),false);
+            source.setBlockState(new BlockPos(0,73,0),Blocks.GRASS_BLOCK.defaultBlockState(),false);
             level.getChunk(0,0);
             helper.assertTrue(level.getBlockState(new BlockPos(8,70,0)).is(Blocks.OBSIDIAN),
                     "The feature originating outside the clearance must actually place blocks");
@@ -340,6 +454,8 @@ public class StructureTerrainGameTests implements FabricGameTest {
                     "Low foliage must be able to grow in empty outdoor space within a piece footprint");
             helper.assertTrue(decorated.getBlockState(new BlockPos(24,71,0)).is(Blocks.GRASS_BLOCK),
                     "Allowing ground cover must not let it replace existing structure blocks");
+            helper.assertTrue(level.getBlockState(new BlockPos(0,74,0)).isAir(),
+                    "Real decoration must discover village road metadata and reject trees above its unprojected bounding box");
         }
         helper.succeed();
     }

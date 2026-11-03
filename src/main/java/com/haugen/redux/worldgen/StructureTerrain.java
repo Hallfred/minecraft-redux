@@ -22,7 +22,7 @@ import java.util.Optional;
 
 /** Reject unsuitable starts before they are saved, referenced by locate, or placed in any chunk. */
 public final class StructureTerrain {
-    public enum Site { LAND, WETLAND, ISLAND, SEABED, NETHER_GROUND, CAVE, SPAN, FLOATING, BURIED }
+    public enum Site { LAND, VILLAGE, WETLAND, ISLAND, SEABED, NETHER_GROUND, CAVE, SPAN, FLOATING, BURIED }
 
     /** First-free floor heights; a small foundation allowance is deliberate, cliffs are not. */
     public static boolean flatEnough(int minimum, int maximum, int entrance, int tolerance) {
@@ -31,6 +31,8 @@ public final class StructureTerrain {
 
     public static Site site(ResourceLocation id, Structure structure) {
         String name = id == null ? "" : id.getPath();
+        if (id != null && (id.getNamespace().equals("minecraft") || id.getNamespace().equals("minecraft-redux"))
+                && name.startsWith("village_")) return Site.VILLAGE;
         if (name.equals("end_castle") || name.equals("end_ship")) return Site.FLOATING;
         if (name.equals("end_lighthouse") || structure.type() == StructureType.END_CITY) return Site.ISLAND;
         if (name.equals("hamlet") || name.equals("piglin_camp")) return Site.NETHER_GROUND;
@@ -57,7 +59,7 @@ public final class StructureTerrain {
         if (structure.type() == StructureType.RUINED_PORTAL && site == Site.LAND
                 && terrain.column(stub.position().getX(), stub.position().getZ()).floor - stub.position().getY() > 12) site = Site.BURIED;
         int entrance = stub.position().getY();
-        if ((site == Site.LAND || site == Site.WETLAND || site == Site.ISLAND || site == Site.SEABED)
+        if ((site == Site.LAND || site == Site.VILLAGE || site == Site.WETLAND || site == Site.ISLAND || site == Site.SEABED)
                 && !coreFits(terrain, stub.position(), site)) return Optional.empty();
 
         // Generation stubs can be lazy and consume the layout RNG. Materialize exactly once.
@@ -124,13 +126,13 @@ public final class StructureTerrain {
             int height = site == Site.WETLAND ? column.surface : column.floor;
             min = Math.min(min, height); max = Math.max(max, height);
         }
-        return flatEnough(min, max, floor, 4);
+        return flatEnough(min, max, floor, site == Site.VILLAGE ? 8 : 4);
     }
 
     private static boolean waterFits(Column column, Site site) {
         int depth = column.surface - column.floor;
         return switch (site) {
-            case LAND, ISLAND -> depth == 0;
+            case LAND, VILLAGE, ISLAND -> depth == 0;
             case WETLAND -> depth <= 4;
             case SEABED -> depth >= 3 && column.state(column.floor).getFluidState().is(net.minecraft.tags.FluidTags.WATER);
             default -> true;
@@ -141,17 +143,22 @@ public final class StructureTerrain {
         int min = Integer.MAX_VALUE, max = Integer.MIN_VALUE;
         for (var sample : samples) {
             var column = terrain.column(sample.x, sample.z);
-            if (sample.supported && (site == Site.LAND || site == Site.WETLAND || site == Site.ISLAND || site == Site.SEABED)) {
+            if (sample.supported && (site == Site.LAND || site == Site.VILLAGE || site == Site.WETLAND || site == Site.ISLAND || site == Site.SEABED)) {
                 if (!waterFits(column, site)) return false;
                 int floor = site == Site.WETLAND ? column.surface : column.floor;
                 min = Math.min(min, floor); max = Math.max(max, floor);
-                if (!flatEnough(min, max, entrance, site == Site.SEABED ? 5 : 4)) return false;
+                int tolerance = site == Site.VILLAGE ? 12 : site == Site.SEABED ? 5 : 4;
+                if (!flatEnough(min, max, entrance, tolerance)) return false;
             } else if (site == Site.NETHER_GROUND || site == Site.CAVE) {
                 int floor = column.nearbyFloor(entrance, 4);
                 if (floor == Integer.MIN_VALUE) return false;
                 min = Math.min(min, floor); max = Math.max(max, floor);
                 if (!flatEnough(min, max, entrance, 4)) return false;
             }
+
+            // Village streets use gravity processors to follow each surface column. Their assembly
+            // boxes reserve connecting space, rather than a fixed-height building interior.
+            if (sample.terrainMatching) continue;
 
             if (site == Site.BURIED) {
                 // Rock-carving is intentional; flooding the occupied depth is not.
@@ -175,7 +182,7 @@ public final class StructureTerrain {
         return true;
     }
 
-    private record Sample(int x, int z, int minY, int maxY, boolean supported) {}
+    private record Sample(int x, int z, int minY, int maxY, boolean supported, boolean terrainMatching) {}
 
     private static List<Sample> footprint(List<StructurePiece> pieces, BoundingBox bounds, int entrance, Site site) {
         // At most a 14x14 grid of columns, independent of the number of jigsaw decorations/supports.
@@ -190,18 +197,26 @@ public final class StructureTerrain {
                     && pool.getElement() instanceof net.minecraft.world.level.levelgen.structure.pools.FeaturePoolElement) continue;
             // Upper End City branches/ships need clearance, but may hang over the void.
             boolean supported = site != Site.ISLAND || box.minY() <= entrance + 6;
+            boolean terrainMatching = site == Site.VILLAGE
+                    && piece instanceof net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece pool
+                    && pool.getElement().getProjection() == net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.Projection.TERRAIN_MATCHING;
             for (int cx = Math.floorDiv(box.minX(), cell); cx <= Math.floorDiv(box.maxX(), cell); cx++) {
                 for (int cz = Math.floorDiv(box.minZ(), cell); cz <= Math.floorDiv(box.maxZ(), cell); cz++) {
                     int x = Math.max(box.minX(), Math.min(box.maxX(), cx * cell + cell / 2));
                     int z = Math.max(box.minZ(), Math.min(box.maxZ(), cz * cell + cell / 2));
                     long key = BlockPos.asLong(cx, 0, cz);
                     var old = samples.get(key);
-                    samples.put(key, old == null ? new Sample(x, z, box.minY(), box.maxY(), supported)
-                            : new Sample(old.x, old.z, Math.min(old.minY, box.minY()), Math.max(old.maxY, box.maxY()), old.supported || supported));
+                    // A road must never dilute the clearance checks for a building in the same cell.
+                    if (old == null || old.terrainMatching && !terrainMatching) {
+                        samples.put(key, new Sample(x, z, box.minY(), box.maxY(), supported, terrainMatching));
+                    } else if (old.terrainMatching == terrainMatching) {
+                        samples.put(key, new Sample(old.x, old.z, Math.min(old.minY, box.minY()), Math.max(old.maxY, box.maxY()),
+                                old.supported || supported, terrainMatching));
+                    }
                 }
             }
         }
-        if (samples.isEmpty()) samples.put(0L, new Sample(bounds.getCenter().getX(), bounds.getCenter().getZ(), bounds.minY(), bounds.maxY(), true));
+        if (samples.isEmpty()) samples.put(0L, new Sample(bounds.getCenter().getX(), bounds.getCenter().getZ(), bounds.minY(), bounds.maxY(), true, false));
         return List.copyOf(samples.values());
     }
 
