@@ -6,6 +6,7 @@ import com.haugen.redux.mixin.StructureLocateRingAccess;
 import com.mojang.datafixers.util.Pair;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.ResourceOrTagKeyArgument;
 import net.minecraft.core.BlockPos;
@@ -23,6 +24,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.placement.ConcentricRingsStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
@@ -50,6 +52,7 @@ public final class StructureLocateSearch {
 
     public static void register() {
         ServerTickEvents.END_SERVER_TICK.register(StructureLocateSearch::tick);
+        ServerWorldEvents.UNLOAD.register((server, level) -> cancel(level));
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
             var searches = SEARCHES.remove(server);
             if (searches != null) searches.forEach(search -> search.result.cancel(false));
@@ -90,9 +93,20 @@ public final class StructureLocateSearch {
     }
 
     public static Search start(ServerLevel level, HolderSet<Structure> structures, BlockPos origin, int radius) {
-        var search = new Search(level, structures, origin, radius);
+        return start(level, structures, origin, radius, false);
+    }
+
+    public static Search start(ServerLevel level, HolderSet<Structure> structures, BlockPos origin, int radius, boolean skipKnown) {
+        var search = new Search(level, structures, origin, radius, skipKnown);
         SEARCHES.computeIfAbsent(level.getServer(), server -> new ArrayList<>()).add(search);
         return search;
+    }
+
+    public static void cancel(ServerLevel level) {
+        var searches = SEARCHES.get(level.getServer());
+        if (searches != null) for (var search : List.copyOf(searches)) {
+            if (search.level == level) search.result.cancel(false);
+        }
     }
 
     private static void tick(MinecraftServer server) {
@@ -118,6 +132,7 @@ public final class StructureLocateSearch {
         private final ServerLevel level;
         private final BlockPos origin;
         private final int radius;
+        private final boolean skipKnown;
         private final long ticket = ++nextTicket;
         private final long started = System.nanoTime();
         private final List<Group> rings = new ArrayList<>();
@@ -132,11 +147,13 @@ public final class StructureLocateSearch {
         private ChunkPos pendingPos;
         private CompletableFuture<ChunkResult<ChunkAccess>> pending;
         private Pair<BlockPos, Holder<Structure>> best;
+        private StructureStart bestStart;
 
-        private Search(ServerLevel level, HolderSet<Structure> structures, BlockPos origin, int radius) {
+        private Search(ServerLevel level, HolderSet<Structure> structures, BlockPos origin, int radius, boolean skipKnown) {
             this.level = level;
             this.origin = origin.immutable();
             this.radius = radius;
+            this.skipKnown = skipKnown;
             var state = level.getChunkSource().getGeneratorState();
             var grouped = new LinkedHashMap<StructurePlacement, Set<Holder<Structure>>>();
             for (var structure : structures) for (var placement : state.getPlacementsForStructure(structure)) {
@@ -163,9 +180,12 @@ public final class StructureLocateSearch {
                     var chunk = pending.getNow(null).orElseThrow(() -> new IllegalStateException("Structure search chunk unloaded"));
                     for (var holder : pendingGroup.structures) {
                         var start = chunk.getStartForStructure(holder.value());
-                        if (start == null || !start.isValid()) continue;
+                        if (start == null || !start.isValid() || skipKnown && !start.canBeReferenced()) continue;
                         var found = Pair.of(pendingGroup.placement.getLocatePos(start.getChunkPos()), holder);
-                        if (best == null || origin.distSqr(found.getFirst()) < origin.distSqr(best.getFirst())) best = found;
+                        if (best == null || origin.distSqr(found.getFirst()) < origin.distSqr(best.getFirst())) {
+                            best = found;
+                            bestStart = start;
+                        }
                         if (ringGroup < rings.size()) ringGroup++;
                         else { spreadGroup++; foundOnRing = true; }
                         positions = null;
@@ -200,7 +220,7 @@ public final class StructureLocateSearch {
             }
             while (!spread.isEmpty() && distance <= radius) {
                 if (spreadGroup == spread.size()) {
-                    if (foundOnRing) { result.complete(best); return null; }
+                    if (foundOnRing) { complete(); return null; }
                     spreadGroup = 0;
                     distance++;
                     if (distance > radius) break;
@@ -218,8 +238,13 @@ public final class StructureLocateSearch {
                 spreadGroup++;
                 positions = null;
             }
-            result.complete(best);
+            complete();
             return null;
+        }
+
+        private void complete() {
+            if (skipKnown && bestStart != null) level.structureManager().addReference(bestStart);
+            result.complete(best);
         }
 
         private void release() {

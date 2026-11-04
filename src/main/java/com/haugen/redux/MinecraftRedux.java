@@ -64,6 +64,7 @@ public class MinecraftRedux implements ModInitializer {
         com.haugen.redux.content.plant.BiomePlants.register();
         ReduxWorldGeneration.register();
         com.haugen.redux.worldgen.StructureLocateSearch.register();
+        com.haugen.redux.worldgen.ExplorationMaps.register();
     }
 
     private static void registerGameplay() {
