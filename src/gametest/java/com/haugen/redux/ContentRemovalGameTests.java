@@ -3,6 +3,7 @@ package com.haugen.redux;
 import com.haugen.redux.content.removal.ReduxWorldgenRemovalPolicy;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -22,6 +23,21 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 
 public class ContentRemovalGameTests implements FabricGameTest {
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void removedReduxBlocksFoodsAndFeaturesDoNotReturn(GameTestHelper helper) {
+        for (String name : List.of("carved_marble", "hot_ash", "ancient_log", "ancient_leaves",
+                "prickly_pear", "prickly_pear_fruit", "coconut")) {
+            var id = MinecraftRedux.id(name);
+            helper.assertTrue(!BuiltInRegistries.BLOCK.containsKey(id) && !BuiltInRegistries.ITEM.containsKey(id),
+                    "Deleted content must not be restored by another initializer or the food catalog: " + name);
+        }
+        var registries = helper.getLevel().registryAccess();
+        helper.assertTrue(!registries.registryOrThrow(Registries.CONFIGURED_FEATURE).containsKey(MinecraftRedux.id("prickly_pear_patch"))
+                        && !registries.registryOrThrow(Registries.PLACED_FEATURE).containsKey(MinecraftRedux.id("prickly_pear_patch")),
+                "Prickly pear generation must be removed from both feature registries");
+        helper.succeed();
+    }
+
     @GameTest(template = EMPTY_STRUCTURE)
     public void recipesAreFilteredAfterIngredientTagsLoad(GameTestHelper helper) {
         verifyRecipes(helper);

@@ -11,8 +11,9 @@ import java.util.List;
 public final class WoodContent {
     private static final List<WoodSet> SETS = new ArrayList<>();
 
-    public static final WoodSet PALM = add(WoodSet.registerBasic("palm", "Palm"));
+    public static final WoodSet PALM = add(WoodSet.register("palm", "Palm"));
     public static final CypressTree CYPRESS = new CypressTree();
+    public static final WoodSet CYPRESS_SET = add(WoodSet.register("cypress", "Cypress", CYPRESS.log));
 
     private WoodContent() {
     }
@@ -30,8 +31,6 @@ public final class WoodContent {
         CYPRESS.register();
         var fire = FlammableBlockRegistry.getDefaultInstance();
         for (WoodSet set : SETS) {
-            // Existing Palm behavior is preserved; new full families use normal wood fire rules.
-            if (set.shapes().isEmpty()) continue;
             fire.add(set.log(), 5, 5);
             fire.add(set.planks(), 5, 20);
             for (var entry : set.shapes().entrySet()) {

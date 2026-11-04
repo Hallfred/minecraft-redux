@@ -189,8 +189,8 @@ public class FoodAndFishingGameTests implements FabricGameTest {
 
     @GameTest(template = EMPTY_STRUCTURE)
     public void nativeReduxFoodsHealAndRespectHunger(GameTestHelper helper) {
-        var foods = java.util.Map.of("grapes", 2, "cooked_egg", 3, "prickly_pear_fruit", 2,
-                "coconut", 3, "lizard_tail", 1, "cooked_lizard_tail", 4);
+        var foods = java.util.Map.of("grapes", 2, "cooked_egg", 3,
+                "lizard_tail", 1, "cooked_lizard_tail", 4);
         for (var entry : foods.entrySet()) {
             var item = BuiltInRegistries.ITEM.get(MinecraftRedux.id(entry.getKey()));
             var player = helper.makeMockPlayer(GameType.SURVIVAL);

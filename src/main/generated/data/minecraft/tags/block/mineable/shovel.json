@@ -4,7 +4,6 @@
     "minecraft-redux:scree",
     "minecraft-redux:peat_mud",
     "minecraft-redux:peat_farmland",
-    "minecraft-redux:ash",
-    "minecraft-redux:hot_ash"
+    "minecraft-redux:ash"
   ]
 }

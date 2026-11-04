@@ -72,18 +72,25 @@ public class ReduxRecipeProvider extends FabricRecipeProvider {
                 .requires(Items.FLINT).requires(steel)
                 .unlockedBy("has_steel_ingot", has(steel))
                 .save(output, ResourceLocation.withDefaultNamespace("flint_and_steel"));
-        for (var log : java.util.List.of(com.haugen.redux.content.wood.WoodContent.CYPRESS.log.asItem())) {
-            ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.OAK_PLANKS, 4)
-                    .requires(log).group("planks")
-                    .unlockedBy("has_log", has(log))
-                    .save(output, MinecraftRedux.id("oak_planks_from_" + BuiltInRegistries.ITEM.getKey(log).getPath()));
-        }
         for (var set : WoodContent.sets()) {
             ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, set.planks(), 4)
                     .requires(set.log()).group("planks")
                     .unlockedBy("has_" + set.name() + "_log", has(set.log()))
                     .save(output, MinecraftRedux.id(set.name() + "_planks"));
             generateRecipes(output, MaterialFamilies.wood(set), net.minecraft.world.flag.FeatureFlags.VANILLA_SET);
+            // These items have no uploaded material textures, so use vanilla oak outputs.
+            ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, Items.OAK_BOAT)
+                    .pattern("# #").pattern("###").define('#', set.planks())
+                    .unlockedBy("has_planks", has(set.planks())).group("oak_boat")
+                    .save(output, MinecraftRedux.id("oak_boat_from_" + set.name()));
+            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Items.OAK_SIGN, 3)
+                    .pattern("###").pattern("###").pattern(" S ").define('#', set.planks()).define('S', Items.STICK)
+                    .unlockedBy("has_planks", has(set.planks())).group("oak_sign")
+                    .save(output, MinecraftRedux.id("oak_sign_from_" + set.name()));
+            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Items.OAK_HANGING_SIGN, 6)
+                    .pattern("C C").pattern("###").pattern("###").define('C', Items.CHAIN).define('#', set.log())
+                    .unlockedBy("has_log", has(set.log())).group("oak_hanging_sign")
+                    .save(output, MinecraftRedux.id("oak_hanging_sign_from_" + set.name()));
         }
         for (var set : StoneContent.sets()) {
             generateRecipes(output, MaterialFamilies.stone(set), net.minecraft.world.flag.FeatureFlags.VANILLA_SET);
@@ -91,6 +98,7 @@ public class ReduxRecipeProvider extends FabricRecipeProvider {
             stonecutting(output, RecipeCategory.BUILDING_BLOCKS, set.slab(), set.base(), 2);
             stonecutting(output, RecipeCategory.DECORATIONS, set.wall(), set.base(), 1);
         }
+        masonryRecipes(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, com.haugen.redux.content.plant.ReduxPlants.GRAPE_SEEDS)
                 .requires(com.haugen.redux.content.plant.ReduxPlants.GRAPES)
                 .unlockedBy("has_grapes", has(com.haugen.redux.content.plant.ReduxPlants.GRAPES))
@@ -104,6 +112,35 @@ public class ReduxRecipeProvider extends FabricRecipeProvider {
         hangingSign(output, Items.CRIMSON_HANGING_SIGN, Blocks.CRIMSON_STEM);
         hangingSign(output, Items.WARPED_HANGING_SIGN, Blocks.WARPED_STEM);
         hangingSign(output, Items.BAMBOO_HANGING_SIGN, Blocks.BAMBOO_BLOCK);
+    }
+
+    private static void masonryRecipes(RecipeOutput output) {
+        for (var pair : java.util.List.of(new com.haugen.redux.content.stone.StoneSet[]{StoneContent.MARBLE, StoneContent.MARBLE_BRICKS},
+                new com.haugen.redux.content.stone.StoneSet[]{StoneContent.LIMESTONE, StoneContent.LIMESTONE_BRICKS})) {
+            ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, pair[1].base(), 4)
+                    .pattern("##").pattern("##").define('#', pair[0].base())
+                    .unlockedBy("has_stone", has(pair[0].base())).save(output, BuiltInRegistries.BLOCK.getKey(pair[1].base()));
+            stonecutting(output, RecipeCategory.BUILDING_BLOCKS, pair[1].base(), pair[0].base(), 1);
+            stonecutting(output, RecipeCategory.BUILDING_BLOCKS, pair[1].stairs(), pair[0].base(), 1);
+            stonecutting(output, RecipeCategory.BUILDING_BLOCKS, pair[1].slab(), pair[0].base(), 2);
+            stonecutting(output, RecipeCategory.DECORATIONS, pair[1].wall(), pair[0].base(), 1);
+        }
+        // Spring limestone already occurs naturally; cutting it exposes the ordinary building stone.
+        stonecutting(output, RecipeCategory.BUILDING_BLOCKS, StoneContent.LIMESTONE.base(),
+                com.haugen.redux.content.biome.ThemedBlocks.SPRING_LIMESTONE, 1);
+        stonecutting(output, RecipeCategory.BUILDING_BLOCKS, StoneContent.COBBLED_LIMESTONE.base(), StoneContent.LIMESTONE.base(), 1);
+        for (var decoration : java.util.List.of(StoneContent.MARBLE_PILLAR, StoneContent.MARBLE_CAPSTONE))
+            stonecutting(output, RecipeCategory.BUILDING_BLOCKS, decoration, StoneContent.MARBLE.base(), 1);
+        stonecutting(output, RecipeCategory.BUILDING_BLOCKS, StoneContent.CARVED_LIMESTONE, StoneContent.LIMESTONE.base(), 1);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, StoneContent.MARBLE_PILLAR, 2)
+                .pattern("#").pattern("#").define('#', StoneContent.MARBLE.base())
+                .unlockedBy("has_marble", has(StoneContent.MARBLE.base())).save(output, MinecraftRedux.id("marble_pillar"));
+        for (var pair : java.util.List.of(new Block[]{StoneContent.MARBLE.slab(), StoneContent.MARBLE_CAPSTONE},
+                new Block[]{StoneContent.LIMESTONE_BRICKS.slab(), StoneContent.CARVED_LIMESTONE})) {
+            ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, pair[1])
+                    .pattern("#").pattern("#").define('#', pair[0]).unlockedBy("has_slab", has(pair[0]))
+                    .save(output, BuiltInRegistries.BLOCK.getKey(pair[1]));
+        }
     }
 
     @Override

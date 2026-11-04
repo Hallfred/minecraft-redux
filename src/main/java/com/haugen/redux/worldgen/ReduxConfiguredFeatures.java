@@ -27,8 +27,7 @@ public final class ReduxConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> PALM_MESSY = key("palm_messy");
     public static final List<ResourceKey<ConfiguredFeature<?, ?>>> ALL = List.of(
             PALM_ORIGINAL, PALM_STRAIGHT, PALM_WROUGHT, PALM_MESSY, PALM,
-            com.haugen.redux.worldgen.plant.ReduxPlantFeatures.GOLDEN,
-            com.haugen.redux.worldgen.plant.ReduxPlantFeatures.PEAR);
+            com.haugen.redux.worldgen.plant.ReduxPlantFeatures.GOLDEN);
 
     private ReduxConfiguredFeatures() {
     }

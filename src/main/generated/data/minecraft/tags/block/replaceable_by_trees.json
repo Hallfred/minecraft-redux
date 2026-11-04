@@ -4,7 +4,6 @@
     "minecraft-redux:golden_grass",
     "minecraft-redux:lavender",
     "minecraft-redux:cattail",
-    "minecraft-redux:ash",
-    "minecraft-redux:hot_ash"
+    "minecraft-redux:ash"
   ]
 }

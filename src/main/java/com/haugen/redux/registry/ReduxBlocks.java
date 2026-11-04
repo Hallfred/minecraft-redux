@@ -1,6 +1,5 @@
 package com.haugen.redux.registry;
 
-import com.haugen.redux.block.CoconutBlock;
 import com.haugen.redux.block.CopperButtonBlock;
 import com.haugen.redux.block.CrabEggBlock;
 import com.haugen.redux.block.DriedGhastBlock;
@@ -18,8 +17,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.core.Registry;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.grower.TreeGrower;
@@ -34,7 +31,6 @@ import java.util.Optional;
 public final class ReduxBlocks {
     public static final Block ALLIGATOR_EGG = BlockRegistration.withItem("alligator_egg",
             new com.haugen.redux.block.AlligatorEggBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TURTLE_EGG)));
-    public static final TagKey<Block> COCOA_LOGS = TagKey.create(Registries.BLOCK, MinecraftRedux.id("cocoa_logs"));
     // Stable handles retained for existing worldgen, behaviors, and feature code.
     public static final Block PALM_PLANKS = WoodContent.PALM.planks();
     public static final Block PALM_LOG = WoodContent.PALM.log();
@@ -44,9 +40,6 @@ public final class ReduxBlocks {
             new PalmSaplingBlock(new TreeGrower("minecraft-redux:palm", Optional.empty(),
                     Optional.of(ReduxConfiguredFeatures.PALM), Optional.empty()),
                     BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING)));
-    public static final Block COCONUT_CROP = BlockRegistration.withItem("coconut",
-            new CoconutBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COCOA)),
-            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).build()));
     private static final SoundType DRIED_GHAST_SOUNDS = new SoundType(1, 1,
             sound("break"), sound("step"), sound("place"), SoundEvents.EMPTY, sound("fall"));
     public static final DriedGhastBlock DRIED_GHAST = BlockRegistration.withItem("dried_ghast",

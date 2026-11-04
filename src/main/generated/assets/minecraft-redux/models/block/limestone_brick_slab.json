@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "minecraft-redux:block/limestone/brick_limestone",
+    "side": "minecraft-redux:block/limestone/brick_limestone",
+    "top": "minecraft-redux:block/limestone/brick_limestone"
+  }
+}

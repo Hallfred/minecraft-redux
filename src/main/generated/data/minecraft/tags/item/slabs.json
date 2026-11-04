@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft-redux:marble_slab",
+    "minecraft-redux:marble_brick_slab",
+    "minecraft-redux:limestone_slab",
+    "minecraft-redux:cobbled_limestone_slab",
+    "minecraft-redux:limestone_brick_slab"
+  ]
+}

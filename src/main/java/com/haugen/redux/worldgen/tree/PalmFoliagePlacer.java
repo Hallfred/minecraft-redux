@@ -39,19 +39,6 @@ public final class PalmFoliagePlacer extends FoliagePlacer {
             tryPlaceLeaf(level, setter, random, config,
                     PalmShape.transform(attachment.pos(), leaf, attachment.radiusOffset()));
         }
-        // Small clusters of mature coconuts below the crown. The facing points
-        // toward the supporting palm log, matching player-placed fruit.
-        for (net.minecraft.core.Direction direction : net.minecraft.core.Direction.Plane.HORIZONTAL) {
-            if (random.nextFloat() > 0.45F) continue;
-            BlockPos log = attachment.pos().below(1 + random.nextInt(2));
-            BlockPos fruit = log.relative(direction);
-            if (level.isStateAtPosition(log, state -> state.is(com.haugen.redux.registry.ReduxBlocks.PALM_LOG))
-                    && level.isStateAtPosition(fruit, net.minecraft.world.level.block.state.BlockState::isAir)) {
-                setter.set(fruit, com.haugen.redux.registry.ReduxBlocks.COCONUT_CROP.defaultBlockState()
-                        .setValue(net.minecraft.world.level.block.CocoaBlock.FACING, direction.getOpposite())
-                        .setValue(net.minecraft.world.level.block.CocoaBlock.AGE, 2));
-            }
-        }
     }
 
     @Override

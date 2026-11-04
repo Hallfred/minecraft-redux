@@ -26,8 +26,8 @@ public final class ReduxItemGroups {
             }
             entries.accept(ReduxBlocks.PALM_LEAVES);
             entries.accept(ReduxBlocks.PALM_SAPLING);
-            entries.accept(ReduxBlocks.COCONUT_CROP);
             for (var set : StoneContent.sets()) set.blocks().forEach(entries::accept);
+            StoneContent.decorations().forEach(entries::accept);
         });
     }
 

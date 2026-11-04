@@ -6968,7 +6968,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -8918,7 +8918,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -10448,7 +10448,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -13658,7 +13658,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -15668,7 +15668,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -16928,7 +16928,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -17828,7 +17828,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -20288,7 +20288,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -21248,7 +21248,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -22358,7 +22358,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -23438,7 +23438,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -24188,7 +24188,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -25508,7 +25508,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -26258,7 +26258,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -26858,7 +26858,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -28628,7 +28628,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -30038,7 +30038,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -30758,7 +30758,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -31808,7 +31808,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -33758,7 +33758,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -34598,7 +34598,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -35798,7 +35798,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -36758,7 +36758,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -37538,7 +37538,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -39158,7 +39158,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -44468,7 +44468,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -45458,7 +45458,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -46628,7 +46628,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -49148,7 +49148,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -49808,7 +49808,7 @@
               }
             },
             {
-              "biome": "minecraft:sparse_jungle",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.3,

@@ -19,7 +19,7 @@ import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.registry.CompostingChanceRegistry;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 
-/** Cypress tree blocks, including legacy building blocks retained for saved worlds. */
+/** Stable Cypress tree handles; its building family shares the registered log. */
 public final class CypressTree {
     public final String name;
     private final Map<String, Block> entries = new LinkedHashMap<>();
@@ -52,9 +52,7 @@ public final class CypressTree {
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(output -> {
             output.accept(log); output.accept(leaves); output.accept(sapling);
         });
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(output ->
-                blocks.values().stream().filter(block -> block.asItem() != Items.AIR && block != sapling && block != leaves)
-                        .forEach(output::accept));
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(output -> output.accept(wood));
         var fire = FlammableBlockRegistry.getDefaultInstance();
         blocks.values().stream().filter(block -> block != sapling && block != pottedSapling)
                 .forEach(block -> fire.add(block, block == leaves ? 30 : 5, block == leaves ? 60 : 20));

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "minecraft-redux:block/marble/marble_bricks",
+    "side": "minecraft-redux:block/marble/marble_bricks",
+    "top": "minecraft-redux:block/marble/marble_bricks"
+  }
+}

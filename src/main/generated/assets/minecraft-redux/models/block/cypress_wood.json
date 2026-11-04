@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_column",
   "textures": {
-    "end": "minecraft-redux:block/cypress_log",
-    "side": "minecraft-redux:block/cypress_log"
+    "end": "minecraft-redux:block/cypress/cypress_log",
+    "side": "minecraft-redux:block/cypress/cypress_log"
   }
 }

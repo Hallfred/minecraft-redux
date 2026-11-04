@@ -8,6 +8,26 @@
     "minecraft-redux:charred_wood",
     "minecraft-redux:fulgurite",
     "minecraft-redux:marble_bricks",
-    "minecraft-redux:marble_pillar"
+    "minecraft-redux:marble_pillar",
+    "minecraft-redux:marble_stairs",
+    "minecraft-redux:marble_slab",
+    "minecraft-redux:marble_wall",
+    "minecraft-redux:marble_brick_stairs",
+    "minecraft-redux:marble_brick_slab",
+    "minecraft-redux:marble_brick_wall",
+    "minecraft-redux:limestone",
+    "minecraft-redux:limestone_stairs",
+    "minecraft-redux:limestone_slab",
+    "minecraft-redux:limestone_wall",
+    "minecraft-redux:cobbled_limestone",
+    "minecraft-redux:cobbled_limestone_stairs",
+    "minecraft-redux:cobbled_limestone_slab",
+    "minecraft-redux:cobbled_limestone_wall",
+    "minecraft-redux:limestone_bricks",
+    "minecraft-redux:limestone_brick_stairs",
+    "minecraft-redux:limestone_brick_slab",
+    "minecraft-redux:limestone_brick_wall",
+    "minecraft-redux:marble_capstone",
+    "minecraft-redux:carved_limestone"
   ]
 }

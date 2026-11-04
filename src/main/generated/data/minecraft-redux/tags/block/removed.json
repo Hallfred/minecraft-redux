@@ -146,6 +146,10 @@
       "required": false
     },
     {
+      "id": "minecraft-redux:cypress_wood",
+      "required": false
+    },
+    {
       "id": "minecraft:dark_oak_button",
       "required": false
     },

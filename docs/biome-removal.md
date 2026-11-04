@@ -23,8 +23,8 @@ are deleted. Shared trees, terrain and vegetation remain available to surviving
 biomes, including features whose paths still contain `highlands` or `jungle`.
 
 The vanilla removal policy covers Savanna, Savanna Plateau, Windswept Savanna,
-Jungle, Bamboo Jungle, Dark Forest and the previously removed Snowy Beach. Sparse
-Jungle remains available. Vanilla registry entries stay present for saved worlds;
+Jungle, Sparse Jungle, Bamboo Jungle, Dark Forest and the previously removed
+Snowy Beach. Vanilla registry entries stay present for saved worlds;
 new climate sampling uses the replacements in `redux/worldgen-removal.json`.
 The authored world presets also redirect those cells explicitly.
 
@@ -37,8 +37,8 @@ vanilla features and newly generated structure templates:
 | --- | --- |
 | Acacia | Oak |
 | Dark oak | Spruce |
-| Jungle logs, planks, leaves and saplings | Palm |
-| Jungle building shapes, signs and potted saplings without palm equivalents | Oak |
+| Jungle logs, planks, leaves, saplings and building shapes | Palm |
+| Jungle signs and potted saplings without palm equivalents | Oak |
 
 Axis, facing, stair shape, waterlogging and other compatible block properties
 survive replacement. Existing chunks are not rewritten. The dead acacia/dark oak

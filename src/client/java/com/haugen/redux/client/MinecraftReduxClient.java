@@ -84,9 +84,8 @@ public class MinecraftReduxClient implements ClientModInitializer {
             });
         }
         ReduxSquidRenderer.register();
-        for (var block : java.util.List.of(ReduxBlocks.COCONUT_CROP,
+        for (var block : java.util.List.of(
                 ReduxPlants.GOLDEN_GRASS,
-                ReduxPlants.PRICKLY_PEAR,
                 ReduxPlants.GRAPEVINE
         )) {
             BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout());

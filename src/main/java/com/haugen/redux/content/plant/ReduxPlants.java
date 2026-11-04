@@ -1,7 +1,6 @@
 package com.haugen.redux.content.plant;
 
 import com.haugen.redux.block.GrapevineBlock;
-import com.haugen.redux.block.PricklyPearBlock;
 import com.haugen.redux.registry.BlockRegistration;
 import com.haugen.redux.registry.ReduxItems;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
@@ -15,10 +14,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 public final class ReduxPlants {
     public static final Block GOLDEN_GRASS = block("golden_grass", new com.haugen.redux.block.DryGrassBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS)), true);
-    public static final Block PRICKLY_PEAR = block("prickly_pear", new PricklyPearBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH).randomTicks()), true);
     public static final Block GRAPEVINE = block("grapevine", new GrapevineBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)), false);
     public static final Item GRAPES = item("grapes", new Item(new Item.Properties().food(food(3, 0.3F))));
-    public static final Item PRICKLY_PEAR_FRUIT = item("prickly_pear_fruit", new Item(new Item.Properties().food(food(3, 0.4F))));
     public static final Item GRAPE_SEEDS = item("grape_seeds", new ItemNameBlockItem(GRAPEVINE, new Item.Properties()));
 
     private ReduxPlants() {
@@ -39,12 +36,10 @@ public final class ReduxPlants {
     public static void register() {
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(entries -> {
             entries.accept(GOLDEN_GRASS);
-            entries.accept(PRICKLY_PEAR);
             entries.accept(GRAPE_SEEDS);
         });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(entries -> {
             entries.accept(GRAPES);
-            entries.accept(PRICKLY_PEAR_FRUIT);
         });
     }
 }

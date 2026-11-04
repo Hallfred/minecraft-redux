@@ -13,7 +13,18 @@ final class MaterialFamilies {
 
     static BlockFamily wood(WoodSet set) {
         var builder = new BlockFamily.Builder(set.planks()).recipeGroupPrefix("wooden");
-        set.shapes().forEach((shape, block) -> {});
+        set.shapes().forEach((shape, block) -> {
+            switch (shape) {
+                case STAIRS -> builder.stairs(block);
+                case SLAB -> builder.slab(block);
+                case FENCE -> builder.fence(block);
+                case FENCE_GATE -> builder.fenceGate(block);
+                case DOOR -> builder.door(block);
+                case TRAPDOOR -> builder.trapdoor(block);
+                case PRESSURE_PLATE -> builder.pressurePlate(block);
+                case BUTTON -> builder.button(block);
+            }
+        });
         return builder.getFamily();
     }
 

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cross",
   "textures": {
-    "cross": "minecraft-redux:block/palm_sapling"
+    "cross": "minecraft-redux:block/palm/palm_sapling"
   }
 }

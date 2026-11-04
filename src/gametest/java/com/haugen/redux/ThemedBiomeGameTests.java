@@ -177,13 +177,15 @@ public class ThemedBiomeGameTests implements FabricGameTest {
     }
 
     @GameTest(template = EMPTY_STRUCTURE)
-    public void cypressDoesNotRegisterBuildingBlocks(GameTestHelper helper) {
+    public void cypressBuildingBlocksUseOakForUntexturedSigns(GameTestHelper helper) {
         var tree = com.haugen.redux.content.wood.WoodContent.CYPRESS;
         for (String suffix : java.util.List.of("planks", "stairs", "slab", "fence", "fence_gate", "door",
-                "trapdoor", "button", "pressure_plate", "sign", "wall_sign", "hanging_sign", "wall_hanging_sign")) {
-            helper.assertTrue(!net.minecraft.core.registries.BuiltInRegistries.BLOCK.containsKey(MinecraftRedux.id(tree.name + "_" + suffix)),
-                    "Cypress must not register building blocks: " + suffix);
+                "trapdoor", "button", "pressure_plate")) {
+            helper.assertTrue(net.minecraft.core.registries.BuiltInRegistries.BLOCK.containsKey(MinecraftRedux.id(tree.name + "_" + suffix)),
+                    "Cypress must register its textured building blocks: " + suffix);
         }
+        helper.assertTrue(!net.minecraft.core.registries.BuiltInRegistries.BLOCK.containsKey(MinecraftRedux.id("cypress_sign")),
+                "Untextured cypress signs must use the oak recipe output");
         helper.succeed();
     }
 
@@ -429,7 +431,7 @@ public class ThemedBiomeGameTests implements FabricGameTest {
         long ancient = 0, fossils = 0, springs = 0, vents = 0, petrifiedWood = 0, ash = 0;
         for (int seed = 0; seed < 96; seed++) {
             Terrain forest = new Terrain(helper.getLevel(), "ancient_forest", 85, Blocks.PODZOL);
-            forest.place(false, seed); ancient += forest.count(ThemedBlocks.ANCIENT_LOG);
+            forest.place(false, seed); ancient += forest.count(Blocks.OAK_LOG);
             Terrain badlands = new Terrain(helper.getLevel(), "petrified_badlands", 85, Blocks.WHITE_TERRACOTTA);
             badlands.place(false, seed); fossils += badlands.count(Blocks.BONE_BLOCK);
             badlands.blocks.forEach((pos, state) -> {
@@ -508,33 +510,31 @@ public class ThemedBiomeGameTests implements FabricGameTest {
     }
 
     @GameTest(template = EMPTY_STRUCTURE)
-    public void charredWoodDropsShardsAndAncientTrunksCannotBeChopped(GameTestHelper helper) {
+    public void charredWoodDropsShards(GameTestHelper helper) {
         var drops = Block.getDrops(ThemedBlocks.CHARRED_WOOD.defaultBlockState(), helper.getLevel(),
                 helper.absolutePos(new BlockPos(2, 2, 2)), null, null, new ItemStack(Items.DIAMOND_PICKAXE));
         helper.assertTrue(drops.size() == 1 && drops.getFirst().is(ThemedBlocks.PETRIFIED_SHARD) && drops.getFirst().getCount() == 3,
                 "Petrified wood must yield shards instead of timber");
-        helper.assertTrue(ThemedBlocks.ANCIENT_LOG.defaultBlockState().getDestroySpeed(helper.getLevel(), BlockPos.ZERO) < 0,
-                "Ancient trunks must resist survival chopping");
         helper.succeed();
     }
 
     @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 60)
-    public void hotAshHurtsButColdAshIsSafe(GameTestHelper helper) {
-        var hot = helper.spawn(EntityType.PIG, new BlockPos(2, 3, 2));
-        var cold = helper.spawn(EntityType.PIG, new BlockPos(4, 3, 2));
-        hot.setNoAi(true); cold.setNoAi(true);
+    public void allAshLayersAreSafeOnContact(GameTestHelper helper) {
+        var thin = helper.spawn(EntityType.PIG, new BlockPos(2, 3, 2));
+        var thick = helper.spawn(EntityType.PIG, new BlockPos(4, 3, 2));
+        thin.setNoAi(true); thick.setNoAi(true);
         helper.setBlock(new BlockPos(2, 1, 2), Blocks.STONE);
         helper.setBlock(new BlockPos(4, 1, 2), Blocks.STONE);
-        helper.setBlock(new BlockPos(2, 2, 2), ThemedBlocks.HOT_ASH.defaultBlockState());
-        helper.setBlock(new BlockPos(4, 2, 2), ThemedBlocks.ASH.defaultBlockState());
+        helper.setBlock(new BlockPos(2, 2, 2), ThemedBlocks.ASH.defaultBlockState());
+        helper.setBlock(new BlockPos(4, 2, 2), ThemedBlocks.ASH.defaultBlockState().setValue(net.minecraft.world.level.block.SnowLayerBlock.LAYERS, 8));
         helper.runAtTickTime(5, () -> {
             // NoAI mobs are stationary. Move them through real block collision before checking damage.
-            hot.move(net.minecraft.world.entity.MoverType.SELF, new Vec3(0, -2, 0));
-            cold.move(net.minecraft.world.entity.MoverType.SELF, new Vec3(0, -2, 0));
+            thin.move(net.minecraft.world.entity.MoverType.SELF, new Vec3(0, -2, 0));
+            thick.move(net.minecraft.world.entity.MoverType.SELF, new Vec3(0, -2, 0));
         });
         helper.runAtTickTime(35, () -> {
-            helper.assertTrue(hot.getHealth() < hot.getMaxHealth(), "Walking on hot ash must hurt");
-            helper.assertTrue(cold.getHealth() == cold.getMaxHealth(), "Cold ash must remain safe");
+            helper.assertTrue(thin.getHealth() == thin.getMaxHealth(), "Thin ash layers must be safe on contact");
+            helper.assertTrue(thick.getHealth() == thick.getMaxHealth(), "Full ash layers must also be safe on contact");
             helper.succeed();
         });
     }
@@ -600,12 +600,32 @@ public class ThemedBiomeGameTests implements FabricGameTest {
         for (int slope : new int[]{0, 3, -3}) {
             Terrain terrain = new Terrain(helper.getLevel(), "ancient_forest", 90, Blocks.PODZOL, 1234, slope);
             ThemedLandscapeFeature.ancientTree(terrain.level, new BlockPos(0, 90, 0), RandomSource.create(3));
-            helper.assertTrue(terrain.count(ThemedBlocks.ANCIENT_LOG) > 200, "Ancient tree must grow on gentle slopes");
+            helper.assertTrue(terrain.count(Blocks.OAK_LOG) > 200, "Ancient tree must grow on gentle slopes");
+            helper.assertTrue(terrain.count(Blocks.OAK_LEAVES) > 500, "The large canopy must use regular oak leaves");
+            helper.assertTrue(terrain.blocks.values().stream().allMatch(state -> state.is(Blocks.OAK_LOG) || state.is(Blocks.OAK_LEAVES)),
+                    "The retained giant-tree shape must be built entirely from ordinary oak");
             for (var entry : terrain.blocks.entrySet()) {
                 BlockPos p = entry.getKey();
-                if (!entry.getValue().is(ThemedBlocks.ANCIENT_LOG) || p.getY() > 94) continue;
+                if (!entry.getValue().is(Blocks.OAK_LOG) || p.getY() > 94) continue;
                 helper.assertTrue(!terrain.get(p.below()).isAir(), "Trunk bases and buttress roots must reach ground: " + p);
             }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void palmVariantsGrowWithoutCoconutCrops(GameTestHelper helper) {
+        var features = helper.getLevel().registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE);
+        for (String variant : java.util.List.of("original", "straight", "wrought", "messy")) {
+            Terrain terrain = new Terrain(helper.getLevel(), "tropical_basin", 90, Blocks.GRASS_BLOCK);
+            boolean placed = features.get(MinecraftRedux.id("palm_" + variant)).place(terrain.level,
+                    helper.getLevel().getChunkSource().getGenerator(), RandomSource.create(3), new BlockPos(0, 90, 0));
+            helper.assertTrue(placed && terrain.count(com.haugen.redux.registry.ReduxBlocks.PALM_LOG) > 0
+                            && terrain.count(com.haugen.redux.registry.ReduxBlocks.PALM_LEAVES) > 0,
+                    "Palm variant must still grow after removing the fruit decorator: " + variant);
+            helper.assertTrue(terrain.blocks.values().stream().noneMatch(state ->
+                            net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).equals(MinecraftRedux.id("coconut"))),
+                    "Palm generation must not place coconut crops");
         }
         helper.succeed();
     }

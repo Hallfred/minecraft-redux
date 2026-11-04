@@ -52,13 +52,7 @@ public final class ThemedBiomeEffects {
     public static void register() {
         EntityRendererRegistry.register(BiomeEnvironment.TUMBLEWEED, ItemEntityRenderer::new);
         BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), ThemedBlocks.BLUE_GROTTO_FLOWER);
-        BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutoutMipped(), ThemedBlocks.ANCIENT_LEAVES);
         BlockRenderLayerMap.INSTANCE.putBlock(ThemedBlocks.FULGURITE, RenderType.translucent());
-        net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry.BLOCK.register((state, level, pos, tint) ->
-                level != null && pos != null ? net.minecraft.client.renderer.BiomeColors.getAverageFoliageColor(level, pos)
-                        : net.minecraft.world.level.FoliageColor.getDefaultColor(), ThemedBlocks.ANCIENT_LEAVES);
-        net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry.ITEM.register((stack, tint) ->
-                net.minecraft.world.level.FoliageColor.getDefaultColor(), ThemedBlocks.ANCIENT_LEAVES.asItem());
         ClientTickEvents.END_CLIENT_TICK.register(ThemedBiomeEffects::tick);
     }
     private static void tick(Minecraft client) {

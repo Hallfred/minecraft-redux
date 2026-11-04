@@ -46,6 +46,7 @@ public class ReduxBlockTagProvider extends FabricTagProvider.BlockTagProvider {
             getOrCreateTagBuilder(BlockTags.SLABS).add(set.slab());
             getOrCreateTagBuilder(BlockTags.WALLS).add(set.wall());
         }
+        StoneContent.decorations().forEach(block -> getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_PICKAXE).add(block));
 
         // Assign blocks that are mineable with a hoe (standard for leaves)
         getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_HOE)
@@ -58,8 +59,7 @@ public class ReduxBlockTagProvider extends FabricTagProvider.BlockTagProvider {
         getOrCreateTagBuilder(BlockTags.SAPLINGS)
                 .add(ReduxBlocks.PALM_SAPLING);
 
-        getOrCreateTagBuilder(ReduxBlocks.COCOA_LOGS)
-                .add(ReduxBlocks.PALM_LOG);
+
 
     }
 }

@@ -52,8 +52,8 @@ final class ReduxFoodProvider implements DataProvider {
             if (!id.startsWith("minecraft-redux:")) continue;
             String name = id.substring(id.indexOf(':') + 1);
             // Wildlife's existing models and translations keep their established identities.
-            if (java.util.Set.of("bass", "catfish", "cooked_egg", "grapes", "prickly_pear_fruit",
-                    "coconut", "lizard_tail", "cooked_lizard_tail").contains(name)) continue;
+            if (java.util.Set.of("bass", "catfish", "cooked_egg", "grapes",
+                    "lizard_tail", "cooked_lizard_tail").contains(name)) continue;
             language.addProperty("item.minecraft-redux." + name, food.get("name").getAsString());
             JsonObject model = new JsonObject();
             model.addProperty("parent", "minecraft:item/generated");

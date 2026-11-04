@@ -285,7 +285,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
             BlockState below = level.getBlockState(pos.below());
             if (below.isAir() || below.is(BlockTags.LEAVES) || below.is(BlockTags.LOGS)
                     || below.is(BlockTags.REPLACEABLE_BY_TREES) || below.getBlock() instanceof BushBlock
-                    || below.getBlock() instanceof BaseCoralPlantTypeBlock || below.is(ThemedBlocks.ANCIENT_LOG)
+                    || below.getBlock() instanceof BaseCoralPlantTypeBlock
                     || below.canBeReplaced()) pos = pos.below();
             else break;
         }
@@ -361,7 +361,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
                         set(level, pos.above(y), ThemedBlocks.CHARRED_WOOD);
                     }
                 } else if (noise.field(pos.getX(), pos.getZ(), 19, 22) > -0.25) {
-                    Block ash = random.nextInt(24) == 0 ? ThemedBlocks.HOT_ASH : ThemedBlocks.ASH;
+                    Block ash = ThemedBlocks.ASH;
                     int layers = 1 + (int)Math.floor(noise.unit(pos.getX(), pos.getZ(), 11, 23) * 6);
                     level.setBlock(pos, ash.defaultBlockState().setValue(BlockStateProperties.LAYERS, layers), 2);
                 }
@@ -426,12 +426,12 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
                 if (x * x + z * z > radius * radius) continue;
                 BlockPos at = pos.offset(x, y, z);
                 if (level.getBlockState(at).canBeReplaced()) level.setBlock(at,
-                        ThemedBlocks.ANCIENT_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true), 2);
+                        Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true), 2);
             }
         }
         for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) {
             int bottom = Math.min(pos.getY(), groundSurface(level, pos.getX() + x, pos.getZ() + z).getY());
-            for (int y = bottom; y < pos.getY() + height; y++) set(level, new BlockPos(pos.getX() + x, y, pos.getZ() + z), ThemedBlocks.ANCIENT_LOG);
+            for (int y = bottom; y < pos.getY() + height; y++) set(level, new BlockPos(pos.getX() + x, y, pos.getZ() + z), Blocks.OAK_LOG);
         }
         for (Direction direction : Direction.Plane.HORIZONTAL) {
             int previousTop = pos.getY() + 3;
@@ -444,7 +444,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
                 // Solid buttresses reach the local ground rather than leaving elevated log strips.
                 for (int y = ground.getY(); y <= top; y++) {
                     BlockPos at = new BlockPos(root.getX(), y, root.getZ());
-                    if (level.getBlockState(at).canBeReplaced()) set(level, at, ThemedBlocks.ANCIENT_LOG);
+                    if (level.getBlockState(at).canBeReplaced()) set(level, at, Blocks.OAK_LOG);
                 }
                 previousTop = top;
             }

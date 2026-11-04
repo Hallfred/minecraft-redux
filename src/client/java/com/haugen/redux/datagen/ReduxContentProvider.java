@@ -103,7 +103,7 @@ final class ReduxContentProvider {
         var removal = com.haugen.redux.content.removal.ReduxContentRemovalPolicy.INSTANCE;
         for (var set : List.of(com.haugen.redux.content.wood.WoodContent.CYPRESS)) {
             language.addProperty("tag.item.minecraft-redux." + set.name + "_logs", title(set.name) + " Logs");
-            var treeBlocks = Set.of(set.log, set.wood, set.leaves, set.sapling, set.pottedSapling);
+            var treeBlocks = Set.of(set.wood, set.leaves, set.sapling, set.pottedSapling);
             for (var entry : set.blocks.entrySet()) {
                 if (!treeBlocks.contains(entry.getValue())) continue;
                 String name = entry.getKey(), sourceName = name.replace(set.name, "oak");
@@ -172,7 +172,7 @@ final class ReduxContentProvider {
             if (value.equals("minecraft-redux:block/stripped_" + wood + "_log")) entry.setValue(new JsonPrimitive("minecraft-redux:block/" + wood + "_planks"));
             if (value.equals("minecraft-redux:block/stripped_" + wood + "_log_top")) entry.setValue(new JsonPrimitive("minecraft-redux:block/" + wood + "_log_top"));
         }
-        return result;
+        return MaterialTextures.relocate(result);
     }
     private void copyModels(JsonElement element, String wood) throws IOException {
         if (element.isJsonArray()) { for (var child : element.getAsJsonArray()) copyModels(child, wood); }

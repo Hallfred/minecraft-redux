@@ -70,6 +70,7 @@
     ],
     [
       "minecraft:glow_lichen",
+      "minecraft-redux:dense_cypress_placed",
       "minecraft-redux:brushland/bushes",
       "minecraft-redux:golden_oaks",
       "minecraft-redux:subtle_birches",

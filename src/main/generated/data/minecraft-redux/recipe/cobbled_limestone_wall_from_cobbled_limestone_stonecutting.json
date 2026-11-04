@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft-redux:cobbled_limestone"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft-redux:cobbled_limestone_wall"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_bottom_left",
+  "textures": {
+    "bottom": "minecraft-redux:block/cypress/cypress_door_bottom",
+    "top": "minecraft-redux:block/cypress/cypress_door_top"
+  }
+}

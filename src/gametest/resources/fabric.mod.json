@@ -6,6 +6,7 @@
     "environment":  "*",
     "entrypoints":  {
                         "fabric-gametest":  [
+                                                "com.haugen.redux.BlocksetGameTests",
                                                 "com.haugen.redux.BiomeRemovalGameTests",
                                                 "com.haugen.redux.ContentRemovalGameTests",
                                                 "com.haugen.redux.AdvancementGameTests",

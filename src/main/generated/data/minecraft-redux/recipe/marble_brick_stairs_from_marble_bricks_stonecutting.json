@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft-redux:marble_bricks"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft-redux:marble_brick_stairs"
+  }
+}

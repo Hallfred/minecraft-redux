@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/snow_height2",
-  "textures": {
-    "texture": "minecraft-redux:block/hot_ash",
-    "particle": "minecraft-redux:block/hot_ash"
-  }
-}

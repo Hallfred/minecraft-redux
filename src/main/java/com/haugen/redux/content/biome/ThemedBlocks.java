@@ -10,7 +10,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
@@ -18,7 +17,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -27,19 +25,16 @@ import java.util.Map;
 public final class ThemedBlocks {
     public static final Map<String, Block> ALL = new LinkedHashMap<>();
     public static final Block SCREE = add("scree", new Block(copy(Blocks.PACKED_MUD)));
-    public static final Block ANCIENT_LOG = add("ancient_log", new RotatedPillarBlock(copy(Blocks.DARK_OAK_LOG).strength(-1.0F, 3600000.0F)));
     public static final Block LUMINOUS_MOSS = add("luminous_moss", new NocturnalPlants.Moss(copy(Blocks.MOSS_BLOCK).randomTicks()
             .lightLevel(state -> state.getValue(NocturnalPlants.LIT) ? 4 : 0)));
-    public static final Block ASH = add("ash", new Ash(false));
-    public static final Block HOT_ASH = add("hot_ash", new Ash(true));
+    public static final Block ASH = add("ash", new Ash());
     public static final Block CHARRED_WOOD = add("charred_wood", new RotatedPillarBlock(copy(Blocks.SPRUCE_LOG).strength(50.0F, 1200.0F).requiresCorrectToolForDrops()) {});
-    public static final Block MARBLE = add("marble", new Block(copy(Blocks.CALCITE).strength(2.0F, 6.0F)));
+    public static final Block MARBLE = material("marble", com.haugen.redux.content.stone.StoneContent.MARBLE.base());
     public static final Block SPRING_LIMESTONE = add("spring_limestone", new Block(copy(Blocks.CALCITE)));
     public static final Block BLUE_GROTTO_FLOWER = add("blue_grotto_flower", new GrottoFlower(copy(Blocks.BLUE_ORCHID).lightLevel(state -> 4)));
     public static final Block PEAT_MUD = add("peat_mud", new Block(copy(Blocks.MUD).speedFactor(0.45F)));
-    public static final Block ANCIENT_LEAVES = add("ancient_leaves", new LeavesBlock(copy(Blocks.DARK_OAK_LEAVES)));
-    public static final Block MARBLE_BRICKS = add("marble_bricks", new Block(copy(Blocks.STONE_BRICKS)));
-    public static final Block MARBLE_PILLAR = add("marble_pillar", new RotatedPillarBlock(copy(Blocks.QUARTZ_PILLAR)));
+    public static final Block MARBLE_BRICKS = material("marble_bricks", com.haugen.redux.content.stone.StoneContent.MARBLE_BRICKS.base());
+    public static final Block MARBLE_PILLAR = material("marble_pillar", com.haugen.redux.content.stone.StoneContent.MARBLE_PILLAR);
     public static final Block PEAT_FARMLAND = add("peat_farmland", new FarmBlock(copy(Blocks.FARMLAND).randomTicks()) {
         @Override protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
             super.randomTick(state, level, pos, random);
@@ -66,6 +61,7 @@ public final class ThemedBlocks {
     public static final Item PETRIFIED_SHARD = Registry.register(BuiltInRegistries.ITEM, MinecraftRedux.id("petrified_shard"), new Item(new Item.Properties()));
 
     private static BlockBehaviour.Properties copy(Block block) { return BlockBehaviour.Properties.ofFullCopy(block); }
+    private static Block material(String name, Block block) { ALL.put(name, block); return block; }
     private static Block add(String name, Block block) {
         ALL.put(name, block);
         return BlockRegistration.withItem(name, block);
@@ -83,24 +79,9 @@ public final class ThemedBlocks {
     }
 
     private static class Ash extends SnowLayerBlock {
-        private final boolean hot;
-        Ash(boolean hot) { super(copy(Blocks.SNOW).randomTicks()); this.hot = hot; }
+        Ash() { super(copy(Blocks.SNOW)); }
         @Override protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-            // Ash does not melt in sunlight. Hot pockets gradually cool into ordinary ash.
-            if (hot && random.nextInt(8) == 0) level.setBlock(pos, ASH.defaultBlockState()
-                    .setValue(BlockStateProperties.LAYERS, state.getValue(BlockStateProperties.LAYERS)), Block.UPDATE_ALL);
-        }
-        @Override public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
-            if (hot && !level.isClientSide && entity instanceof LivingEntity && !entity.fireImmune())
-                entity.hurt(level.damageSources().hotFloor(), 0.5F);
-        }
-        @Override protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-            // A one-layer drift has no collision height, so footstep callbacks alone miss it.
-            stepOn(level, pos, state, entity);
-        }
-        @Override public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-            if (hot && random.nextInt(12) == 0) level.addParticle(ParticleTypes.SMOKE, pos.getX() + 0.5,
-                    pos.getY() + 0.2, pos.getZ() + 0.5, 0, 0.02, 0);
+            // Ash persists in sunlight instead of inheriting snow's melting behavior.
         }
     }
     private static class GrottoFlower extends BushBlock {

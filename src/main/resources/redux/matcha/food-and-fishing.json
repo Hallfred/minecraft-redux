@@ -3377,52 +3377,6 @@
       "texture": "minecraft-redux:item/grapes"
     },
     {
-      "id": "minecraft-redux:prickly_pear_fruit",
-      "name": "Prickly Pear",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 24,
-              "show_particles": false,
-              "show_icon": false
-            }
-          ]
-        }
-      ],
-      "source_name": "prickly_pear_fruit",
-      "texture": "minecraft-redux:item/prickly_pear_fruit"
-    },
-    {
-      "id": "minecraft-redux:coconut",
-      "name": "Coconut",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 36,
-              "show_particles": false,
-              "show_icon": false
-            }
-          ]
-        }
-      ],
-      "source_name": "coconut",
-      "texture": "minecraft-redux:item/coconut"
-    },
-    {
       "id": "minecraft-redux:lizard_tail",
       "name": "Lizard Tail",
       "seconds": 1.6,

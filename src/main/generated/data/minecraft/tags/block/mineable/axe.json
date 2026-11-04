@@ -6,6 +6,23 @@
     "minecraft:honeycomb_block",
     "minecraft-redux:palm_log",
     "minecraft-redux:palm_planks",
-    "minecraft-redux:cypress_log"
+    "minecraft-redux:palm_stairs",
+    "minecraft-redux:palm_slab",
+    "minecraft-redux:palm_fence",
+    "minecraft-redux:palm_fence_gate",
+    "minecraft-redux:palm_door",
+    "minecraft-redux:palm_trapdoor",
+    "minecraft-redux:palm_pressure_plate",
+    "minecraft-redux:palm_button",
+    "minecraft-redux:cypress_log",
+    "minecraft-redux:cypress_planks",
+    "minecraft-redux:cypress_stairs",
+    "minecraft-redux:cypress_slab",
+    "minecraft-redux:cypress_fence",
+    "minecraft-redux:cypress_fence_gate",
+    "minecraft-redux:cypress_door",
+    "minecraft-redux:cypress_trapdoor",
+    "minecraft-redux:cypress_pressure_plate",
+    "minecraft-redux:cypress_button"
   ]
 }
