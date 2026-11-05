@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "ReduxAdvancementTabMixin",
+    "RemovedClientRegistrySuggestionsMixin",
     "CompoundBowHandMixin",
     "WorldCreationWarningMixin",
     "WorldLoadingWarningMixin",

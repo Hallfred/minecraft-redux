@@ -27,6 +27,9 @@ Jungle, Sparse Jungle, Bamboo Jungle, Dark Forest and the previously removed
 Snowy Beach. Vanilla registry entries stay present for saved worlds;
 new climate sampling uses the replacements in `redux/worldgen-removal.json`.
 The authored world presets also redirect those cells explicitly.
+Removed vanilla biomes and inert structures are hidden from `/locate` completions
+and rejected as command targets. Mixed biome/structure tags retain surviving
+members, while tags containing no usable targets are hidden and rejected by locate.
 
 Acacia, jungle and dark oak blocks and items are unavailable, including logs,
 leaves, saplings, building blocks, signs, potted saplings and boats. Retained

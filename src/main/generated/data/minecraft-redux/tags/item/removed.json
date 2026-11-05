@@ -114,6 +114,22 @@
       "required": false
     },
     {
+      "id": "minecraft:buried_ancient_city_map",
+      "required": false
+    },
+    {
+      "id": "minecraft:buried_mineshaft_map",
+      "required": false
+    },
+    {
+      "id": "minecraft:buried_treasure_map",
+      "required": false
+    },
+    {
+      "id": "minecraft:buried_trial_chambers_map",
+      "required": false
+    },
+    {
       "id": "minecraft:cherry_wood",
       "required": false
     },
@@ -223,6 +239,14 @@
     },
     {
       "id": "minecraft:dark_oak_wood",
+      "required": false
+    },
+    {
+      "id": "minecraft:desert_pyramid_map",
+      "required": false
+    },
+    {
+      "id": "minecraft:desert_village_map",
       "required": false
     },
     {
@@ -346,6 +370,10 @@
       "required": false
     },
     {
+      "id": "minecraft:jungle_pyramid_map",
+      "required": false
+    },
+    {
       "id": "minecraft:jungle_sapling",
       "required": false
     },
@@ -410,6 +438,10 @@
       "required": false
     },
     {
+      "id": "minecraft:ocean_monument_map",
+      "required": false
+    },
+    {
       "id": "minecraft:orange_concrete",
       "required": false
     },
@@ -439,6 +471,10 @@
     },
     {
       "id": "minecraft:pink_concrete_powder",
+      "required": false
+    },
+    {
+      "id": "minecraft:plains_village_map",
       "required": false
     },
     {
@@ -510,6 +546,10 @@
       "required": false
     },
     {
+      "id": "minecraft:savanna_village_map",
+      "required": false
+    },
+    {
       "id": "minecraft:smooth_red_sandstone",
       "required": false
     },
@@ -519,6 +559,10 @@
     },
     {
       "id": "minecraft:smooth_red_sandstone_stairs",
+      "required": false
+    },
+    {
+      "id": "minecraft:snowy_village_map",
       "required": false
     },
     {
@@ -610,7 +654,19 @@
       "required": false
     },
     {
+      "id": "minecraft:swamp_hut_map",
+      "required": false
+    },
+    {
+      "id": "minecraft:taiga_village_map",
+      "required": false
+    },
+    {
       "id": "minecraft:wandering_trader_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minecraft:warm_ocean_ruins_map",
       "required": false
     },
     {
@@ -643,6 +699,10 @@
     },
     {
       "id": "minecraft:white_concrete_powder",
+      "required": false
+    },
+    {
+      "id": "minecraft:woodland_mansion_map",
       "required": false
     },
     {

@@ -7,11 +7,16 @@
   },
   "mixins": [
     "RemovedBiomesMixin",
+    "RemovedCommandBuildContextMixin",
     "RemovedConcreteHardeningMixin",
     "RemovedEntityMixin",
     "RemovedLogStrippingMixin",
     "RemovedLootItemsMixin",
     "RemovedRecipesMixin",
+    "RemovedRegistrySuggestionsMixin",
+    "RemovedResourceKeyArgumentMixin",
+    "RemovedResourceOrTagKeyArgumentMixin",
+    "RemovedSummonSuggestionsMixin",
     "RemovedTradesMixin",
     "RemovedWorldgenBlocksMixin"
   ]

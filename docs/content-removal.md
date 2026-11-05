@@ -26,9 +26,24 @@ and regenerating data for changes that affect generated tags or worldgen.
 
 Biome spawn removal, the guard against adding new removed entities, creative-tab
 hiding, trade/use restrictions, and targeted block-transformation hooks remain in
-place. Existing saved entities are preserved. This system does not universally
-prevent commands from creating unavailable content.
+place. Existing saved entities are preserved.
+
+Command-facing lookups hide unavailable items (including derived block items and
+spawn eggs), blocks, entities, biomes, structures and disabled feature IDs.
+Completions for `/locate`, `/give`, `/setblock`, `/summon` and registry-backed
+placement arguments use these filtered lookups on both logical sides; manually
+typing a removed ID is rejected. Structure suggestions also exclude definitions
+with no eligible biomes. Mixed tags expose only surviving members, and tags with
+no usable members disappear from completions. `/locate` rejects those tags before
+starting a search. Tag views remain live while datapack reloads bind their members,
+so function commands can still be parsed before tag binding finishes.
+
+These are command views, not registry deletions. Data loading and world registries
+retain compatibility entries and original tag membership for existing saves;
+existing chunks and saved entities are not rewritten by command filtering.
 
 Run `gradlew.bat runDatagen`, then `gradlew.bat runGameTest build` after changes.
 `ContentRemovalGameTests` covers recipe outputs and ingredient tags, mixed loot,
 worldgen replacement properties, and datapack reloads.
+`CommandVisibilityGameTests` covers real command completions, manually typed IDs,
+mixed and removed-only tags, tag binding during reload and registry preservation.
