@@ -25,10 +25,7 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("item.minecraft-redux.compound_bow", "Compound Bow");
         translationBuilder.add("item.minecraft.shears", "Steel Shears");
         translationBuilder.add("entity.minecraft-redux.end_enderman", "End Enderman");
-        translationBuilder.add("entity.minecraft-redux.end_islands_enderman", "End Islands Enderman");
-        translationBuilder.add("entity.minecraft-redux.ender_bullet", "Ender Bullet");
         translationBuilder.add("item.minecraft-redux.end_enderman_spawn_egg", "End Enderman Spawn Egg");
-        translationBuilder.add("item.minecraft-redux.end_islands_enderman_spawn_egg", "End Islands Enderman Spawn Egg");
         ReduxMobTranslations.addTranslations(translationBuilder);
         WildlifeTranslations.addTranslations(translationBuilder);
         translationBuilder.add("message.minecraft-redux.surface_safe", "Evil has been banished from the surface.");
@@ -93,13 +90,6 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("subtitles.minecraft-redux.item.spear_wood.hit", "Spear hits");
         translationBuilder.add("subtitles.minecraft-redux.item.spear_wood.use", "Charges with Spear");
         translationBuilder.add("tag.item.minecraft-redux.spears", "Spears");
-        translationBuilder.add("entity.minecraft-redux.ocean_creeper", "Ocean Creeper");
-        translationBuilder.add("item.minecraft-redux.ocean_creeper_spawn_egg", "Ocean Creeper Spawn Egg");
-        translationBuilder.add("subtitles.minecraft-redux.entity.ocean_creeper.death", "Ocean Creeper dies");
-        translationBuilder.add("subtitles.minecraft-redux.entity.ocean_creeper.hurt", "Ocean Creeper hurts");
-        translationBuilder.add("subtitles.minecraft-redux.entity.ocean_creeper.hurt_inflated", "Ocean Creeper hurts");
-        translationBuilder.add("subtitles.minecraft-redux.entity.ocean_creeper.inflate", "Ocean Creeper inflates");
-        translationBuilder.add("subtitles.minecraft-redux.entity.ocean_creeper.deflate", "Ocean Creeper deflates");
         translationBuilder.add(com.haugen.redux.content.plant.ReduxPlants.GOLDEN_GRASS, "Golden Grass");
         translationBuilder.add(com.haugen.redux.content.plant.ReduxPlants.GRAPEVINE, "Grapevine");
         translationBuilder.add(com.haugen.redux.content.plant.ReduxPlants.GRAPES, "Grapes");

@@ -1,7 +1,6 @@
 {
   "values": [
     "minecraft:pufferfish",
-    "minecraft-redux:barnacle",
-    "minecraft-redux:ocean_creeper"
+    "minecraft-redux:barnacle"
   ]
 }

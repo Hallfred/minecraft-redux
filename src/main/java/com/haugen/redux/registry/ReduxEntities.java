@@ -4,13 +4,6 @@ import com.haugen.redux.compat.platform.CustomSpawnGroup;
 import com.haugen.redux.compat.version.VersionedEntityTypeResourceId;
 import com.haugen.redux.content.ocean.AlligatorSpawning;
 import com.haugen.redux.entity.*;
-import com.haugen.redux.entity.projectile.EnderBullet;
-import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
-import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
-import net.minecraft.world.level.biome.Biomes;
-import com.haugen.redux.entity.base.BaseCreeper;
-import com.haugen.redux.entity.base.WaterCreeper;
-import com.haugen.redux.entity.custom.PufferfishCreeper;
 import com.haugen.redux.entity.nautilus.AbstractNautilus;
 import com.haugen.redux.entity.nautilus.Nautilus;
 import com.haugen.redux.entity.nautilus.ZombieNautilus;
@@ -55,21 +48,6 @@ public final class ReduxEntities {
                             builder -> builder.spawnRestriction(SpawnPlacementTypes.ON_GROUND,
                                     Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, EndEnderman::checkMonsterSpawnRules))
                     .sized(0.6F, 2.5F).fireImmune().eyeHeight(2.35F));
-    public static final EntityType<EndIslandsEnderman> END_ISLANDS_ENDERMAN = register("end_islands_enderman",
-            FabricEntityType.Builder.createMob(EndIslandsEnderman::new, MobCategory.MONSTER,
-                            builder -> builder.spawnRestriction(SpawnPlacementTypes.ON_GROUND,
-                                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, EndIslandsEnderman::checkMonsterSpawnRules))
-                    .sized(0.9F, 4.5F).fireImmune().eyeHeight(4.1F));
-    public static final EntityType<EnderBullet> ENDER_BULLET = register("ender_bullet",
-            EntityType.Builder.<EnderBullet>of(
-                    EnderBullet::new, MobCategory.MISC)
-                    .sized(0.3125F, 0.3125F).clientTrackingRange(8).updateInterval(1));
-    public static final EntityType<PufferfishCreeper> OCEAN_CREEPER = register("ocean_creeper",
-            FabricEntityType.Builder.createMob(PufferfishCreeper.ofPufferfish(OceanCreeper.OCEAN),
-                            MobCategory.MONSTER,
-                            builder -> builder.spawnRestriction(SpawnPlacementTypes.IN_WATER,
-                                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WaterCreeper::checkWaterSpawnRules))
-                    .sized(0.7F, 1.7F));
     public static final EntityType<Bass> BASS = register("bass", EntityType.Builder.of(Bass::new, MobCategory.WATER_AMBIENT).sized(0.7F, 0.4F).clientTrackingRange(4));
     public static final EntityType<Catfish> CATFISH = register("catfish", EntityType.Builder.of(Catfish::new, MobCategory.WATER_AMBIENT).sized(0.7F, 0.4F).clientTrackingRange(4));
     public static final EntityType<Lizard> LIZARD = register("lizard", EntityType.Builder.of(Lizard::new, MobCategory.CREATURE).sized(0.8F, 0.5F).clientTrackingRange(10));
@@ -174,15 +152,6 @@ public final class ReduxEntities {
         FabricDefaultAttributeRegistry.register(NAUTILUS, AbstractNautilus.createAttributes());
         FabricDefaultAttributeRegistry.register(ALLIGATOR, AlligatorEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(END_ENDERMAN, EndEnderman.createAttributes());
-        FabricDefaultAttributeRegistry.register(END_ISLANDS_ENDERMAN, EndIslandsEnderman.createAttributes());
-        BiomeModifications.addSpawn(
-                BiomeSelectors.includeByKey(
-                        Biomes.END_HIGHLANDS,
-                        Biomes.END_MIDLANDS,
-                        Biomes.SMALL_END_ISLANDS,
-                        Biomes.END_BARRENS),
-                MobCategory.MONSTER, END_ISLANDS_ENDERMAN, 5, 1, 1);
-        FabricDefaultAttributeRegistry.register(OCEAN_CREEPER, BaseCreeper.createAttributes(OceanCreeper.OCEAN));
         FabricDefaultAttributeRegistry.register(BASS, Bass.createAttributes());
         FabricDefaultAttributeRegistry.register(CATFISH, Catfish.createAttributes());
         FabricDefaultAttributeRegistry.register(LIZARD, Lizard.createAttributes());

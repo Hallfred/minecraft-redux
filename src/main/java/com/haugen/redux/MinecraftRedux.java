@@ -3,7 +3,6 @@ package com.haugen.redux;
 import com.haugen.redux.content.mobs.MobsContent;
 import com.haugen.redux.content.ocean.AlligatorSpawning;
 import com.haugen.redux.content.ocean.NautilusContent;
-import com.haugen.redux.content.ocean.OceanCreeperContent;
 import com.haugen.redux.content.plant.ReduxPlants;
 import com.haugen.redux.content.sightings.HerobrineSightings;
 import com.haugen.redux.content.spear.SpearContent;
@@ -48,7 +47,6 @@ public class MinecraftRedux implements ModInitializer {
         com.haugen.redux.content.mobs.WildlifeContent.register();
         HerobrineSightings.register();
         NautilusContent.register();
-        OceanCreeperContent.register();
         AlligatorSpawning.registerBiomeSpawns();
         AlligatorItems.register();
     }

@@ -33,8 +33,7 @@ public class PenguinSpecificSensor extends Sensor<PenguinEntity> {
         Brain<?> brain = penguin.getBrain();
         NearestVisibleLivingEntities livingTargetCache = Objects.requireNonNull(brain.getMemoryInternal(MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES)).orElse(NearestVisibleLivingEntities.empty());
         LivingEntity firstHostileEntity = livingTargetCache.findClosest(livingEntity -> livingEntity instanceof Pufferfish
-                || livingEntity instanceof Drowned || livingEntity instanceof com.haugen.redux.entity.BarnacleEntity
-                || livingEntity.getType() == com.haugen.redux.registry.ReduxEntities.OCEAN_CREEPER).orElse(null);
+                || livingEntity instanceof Drowned || livingEntity instanceof com.haugen.redux.entity.BarnacleEntity).orElse(null);
 
         if (firstHostileEntity == null) {
             return;

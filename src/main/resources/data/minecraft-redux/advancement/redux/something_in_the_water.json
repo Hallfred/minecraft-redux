@@ -8,7 +8,7 @@
       "text": "Something in the Water"
     },
     "description": {
-      "text": "Defeat a Barnacle or Ocean Creeper"
+      "text": "Defeat a Barnacle"
     },
     "frame": "task",
     "show_toast": true,
@@ -23,20 +23,11 @@
           "type": "minecraft-redux:barnacle"
         }
       }
-    },
-    "creeper": {
-      "trigger": "minecraft:player_killed_entity",
-      "conditions": {
-        "entity": {
-          "type": "minecraft-redux:ocean_creeper"
-        }
-      }
     }
   },
   "requirements": [
     [
-      "barnacle",
-      "creeper"
+      "barnacle"
     ]
   ],
   "redux_position": [

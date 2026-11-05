@@ -30,12 +30,6 @@ public class BaseEndermanEntityRenderer<T extends BaseEnderman> extends GeoEntit
                 animation,
                 getGlowTexture(enderman),
                 turnsHead);
-        if (enderman == com.haugen.redux.registry.ReduxEntities.END_ISLANDS_ENDERMAN) {
-            addRenderLayer(new EndermanGlowLayer<>(this, MinecraftRedux.id(
-                    "textures/entity/end_islands_enderman/end_islands_enderman_glow_2.png")));
-            addRenderLayer(new EndermanGlowLayer<>(this, MinecraftRedux.id(
-                    "textures/entity/end_islands_enderman/end_islands_enderman_glow_3.png")));
-        }
     }
 
     public BaseEndermanEntityRenderer(EntityRendererProvider.Context renderManager, ResourceLocation assetPath, ResourceLocation texture, ResourceLocation animation, ResourceLocation glow, boolean turnsHead) {

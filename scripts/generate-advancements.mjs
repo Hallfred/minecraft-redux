@@ -70,7 +70,7 @@ add('civilization','Civilization!','a_wider_world','Trade with a Villager','emer
 add('forgotten_knowledge','Forgotten Knowledge','a_wider_world','Discover a rare equipment schematic in a structure','paper',6,2,impossible(),'task',false,true);
 add('cold_reception','Cold Reception','a_wider_world','Defeat an Iceologer',ns+'totem_of_freezing',4,4,kill(ns+'iceologer'),'goal');
 add('smoke_and_mirrors','Smoke and Mirrors','a_wider_world','Defeat an Illusioner',ns+'totem_of_illusion',6,4,kill(ns+'illusioner'),'goal');
-add('something_in_the_water','Something in the Water','a_wider_world','Defeat a Barnacle or Ocean Creeper',ns+'barnacle_tooth',8,4,{barnacle:kill(ns+'barnacle'),creeper:kill(ns+'ocean_creeper')});
+add('something_in_the_water','Something in the Water','a_wider_world','Defeat a Barnacle',ns+'barnacle_tooth',8,4,{barnacle:kill(ns+'barnacle')});
 add('into_the_deep_dark','Into the Deep Dark','digging_deeper','Discover the Deep Dark','sculk',-4,8,location({biomes:'minecraft:deep_dark'}));
 add('ancient_history','Ancient History','into_the_deep_dark','Enter an Ancient City','sculk_catalyst',-2,8,location({structures:'minecraft:ancient_city'}));
 add('the_warden','The Warden','ancient_history','Defeat a Warden','sculk_shrieker',0,8,kill('warden'),'challenge');
@@ -109,5 +109,5 @@ for (const r of rows) {
 }
 const tag = (kind,name,values) => {const p=`src/main/resources/data/minecraft-redux/tags/${kind}`;mkdirSync(p,{recursive:true});writeFileSync(`${p}/${name}.json`,JSON.stringify({replace:false,values},null,2)+'\n');};
 tag('worldgen/biome','advancement_biomes',[...biomes,'wooded_marble_cliffs'].map(b=>ns+b));
-tag('entity_type','advancement_hostiles',['blaze','bogged','breeze','cave_spider','creeper','drowned','elder_guardian','ender_dragon','endermite','evoker','ghast','guardian','hoglin','husk','magma_cube','phantom','piglin_brute','pillager','ravager','shulker','silverfish','skeleton','slime','spider','stray','vex','vindicator','warden','witch','wither','wither_skeleton','zoglin','zombie','zombie_villager'].map(id).concat(['barnacle','ocean_creeper','iceologer','illusioner','wildfire'].map(s=>ns+s)));
+tag('entity_type','advancement_hostiles',['blaze','bogged','breeze','cave_spider','creeper','drowned','elder_guardian','ender_dragon','endermite','evoker','ghast','guardian','hoglin','husk','magma_cube','phantom','piglin_brute','pillager','ravager','shulker','silverfish','skeleton','slime','spider','stray','vex','vindicator','warden','witch','wither','wither_skeleton','zoglin','zombie','zombie_villager'].map(id).concat(['barnacle','iceologer','illusioner','wildfire'].map(s=>ns+s)));
 console.log(`Wrote ${rows.length} advancements, including the root.`);

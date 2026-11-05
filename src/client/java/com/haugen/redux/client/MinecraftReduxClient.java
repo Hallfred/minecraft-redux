@@ -3,7 +3,6 @@ package com.haugen.redux.client;
 import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.client.content.mobs.MobsRendering;
 import com.haugen.redux.client.content.spear.SpearRendering;
-import com.haugen.redux.client.entity.base.BaseCreeperRenderer;
 import com.haugen.redux.client.entity.base.BaseEndermanEntityRenderer;
 import com.haugen.redux.client.entity.renderer.ReduxEndermanRenderer;
 import net.minecraft.world.entity.EntityType;
@@ -103,14 +102,7 @@ public class MinecraftReduxClient implements ClientModInitializer {
         EntityRendererRegistry.register(ReduxEntities.END_ENDERMAN,
                 context -> new BaseEndermanEntityRenderer<>(
                         context, ReduxEntities.END_ENDERMAN, MinecraftRedux.id("end_enderman"), false));
-        EntityRendererRegistry.register(ReduxEntities.END_ISLANDS_ENDERMAN,
-                context -> new BaseEndermanEntityRenderer<>(
-                        context, ReduxEntities.END_ISLANDS_ENDERMAN, MinecraftRedux.id("end_islands_enderman")));
-        EntityRendererRegistry.register(ReduxEntities.ENDER_BULLET,
-                context -> new GeoEntityRenderer<>(context, new DefaultedEntityGeoModel<>(MinecraftRedux.id("ender_bullet"))));
         EntityRendererRegistry.register(EntityType.ENDERMAN,
                 ReduxEndermanRenderer::new);
-        EntityRendererRegistry.register(ReduxEntities.OCEAN_CREEPER,
-                BaseCreeperRenderer::new);
     }
 }

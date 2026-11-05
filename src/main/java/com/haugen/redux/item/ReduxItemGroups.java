@@ -34,7 +34,6 @@ public final class ReduxItemGroups {
     public static void addItemGroupEntries(AddItemGroupEntriesEvent event) {
         if (event.type() == AddItemGroupEntriesEvent.Type.SPAWN_EGGS) {
             event.add(ReduxItems.END_ENDERMAN_SPAWN_EGG.get().getDefaultInstance());
-            event.add(ReduxItems.END_ISLANDS_ENDERMAN_SPAWN_EGG.get().getDefaultInstance());
             Stream.of(
 
                     ReduxItems.COPPER_GOLEM_SPAWN_EGG,

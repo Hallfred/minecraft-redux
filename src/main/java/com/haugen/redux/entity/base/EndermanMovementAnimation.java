@@ -1,7 +1,6 @@
 package com.haugen.redux.entity.base;
 
 import com.haugen.redux.entity.EndEnderman;
-import com.haugen.redux.entity.EndIslandsEnderman;
 import net.minecraft.world.entity.Entity;
 import software.bernie.geckolib.animation.AnimationState;
 
@@ -20,8 +19,6 @@ public final class EndermanMovementAnimation {
         if (entity instanceof EndEnderman) {
             cycleTicks = 16;
             stride = 2.4;
-        } else if (entity instanceof EndIslandsEnderman) {
-            stride = 2.1;
         }
 
         double distance = Math.hypot(entity.getX() - entity.xo, entity.getZ() - entity.zo);
