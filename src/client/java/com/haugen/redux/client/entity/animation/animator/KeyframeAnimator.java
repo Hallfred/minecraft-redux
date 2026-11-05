@@ -8,16 +8,39 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 import org.joml.Vector3f;
 
-import java.util.List;
+import java.util.ArrayList;
+import java.util.IdentityHashMap;
 import java.util.Map;
-import java.util.Optional;
 import java.util.HashMap;
 import java.util.WeakHashMap;
 
 public final class KeyframeAnimator {
     // ModelPart does not retain its model, so weak keys release old baked models.
-    private static final Map<HierarchicalModel<?>, Map<String, Optional<ModelPart>>> BONES = new WeakHashMap<>();
+    private static final Map<HierarchicalModel<?>, Bindings> BONES = new WeakHashMap<>();
     private static Object boundSnapshot;
+
+    private record BoundChannel(ModelPart part, AnimationChannel channel) {}
+
+    private static final class Bindings {
+        final Map<String, ModelPart> bones = new HashMap<>();
+        final Map<AnimationDefinition, BoundChannel[]> animations = new IdentityHashMap<>();
+
+        BoundChannel[] bind(HierarchicalModel<?> model, AnimationDefinition animation) {
+            BoundChannel[] bound = animations.get(animation);
+            if (bound != null) return bound;
+            var channels = new ArrayList<BoundChannel>();
+            for (var entry : animation.boneAnimations().entrySet()) {
+                String name = entry.getKey();
+                if (!bones.containsKey(name)) bones.put(name, model.getAnyDescendantWithName(name).orElse(null));
+                ModelPart part = bones.get(name);
+                if (part == null) continue;
+                for (var channel : entry.getValue()) channels.add(new BoundChannel(part, channel));
+            }
+            bound = channels.toArray(BoundChannel[]::new);
+            animations.put(animation, bound);
+            return bound;
+        }
+    }
 
     public static void clearBindings() {
         BONES.clear();
@@ -40,46 +63,42 @@ public final class KeyframeAnimator {
             boundSnapshot = snapshot;
         }
         float g = getElapsedSeconds(animationDefinition, runningTime, speedModifier);
-        var bones = BONES.computeIfAbsent(model, ignored -> new HashMap<>());
+        var bindings = BONES.get(model);
+        if (bindings == null) {
+            bindings = new Bindings();
+            BONES.put(model, bindings);
+        }
+        for (var bound : bindings.bind(model, animationDefinition)) {
+            ModelPart modelPart = bound.part();
+            AnimationChannel animationChannel = bound.channel();
+            Keyframe[] keyframes = animationChannel.keyframes();
+            if (keyframes.length == 0) continue;
+            int i = Keyframe.previousIndex(keyframes, g, speedModifier);
+            int j = Math.min(keyframes.length - 1, i + 1);
 
-        for (Map.Entry<String, List<AnimationChannel>> entry : animationDefinition.boneAnimations().entrySet()) {
+            Keyframe keyframe = keyframes[i];
+            Keyframe keyframe2 = keyframes[j];
+            float h = g - keyframe.timestamp() * speedModifier;
+            float k;
 
-            Optional<ModelPart> optional = bones.computeIfAbsent(entry.getKey(), model::getAnyDescendantWithName);
+            if (j != i) {
+                k = Mth.clamp(h / ((keyframe2.timestamp() - keyframe.timestamp()) * speedModifier), 0.0F, 1.0F);
+            } else {
+                k = 0.0F;
+            }
 
-            List<AnimationChannel> channels = entry.getValue();
+            keyframe2.interpolation().apply(vector3f, k, keyframes, i, j, scale);
+            var target = animationChannel.target();
 
-            optional.ifPresent(modelPart -> channels.forEach(animationChannel -> {
-                Keyframe[] keyframes = animationChannel.keyframes();
-                if (keyframes.length == 0) return;
-                int i = Math.max(0, Mth.binarySearch(0, keyframes.length, ix -> g <= keyframes[ix].timestamp() * speedModifier) - 1);
-                int j = Math.min(keyframes.length - 1, i + 1);
-
-                Keyframe keyframe = keyframes[i];
-                Keyframe keyframe2 = keyframes[j];
-                float h = g - keyframe.timestamp() * speedModifier;
-                float k;
-
-                if (j != i) {
-                    k = Mth.clamp(h / ((keyframe2.timestamp() - keyframe.timestamp()) * speedModifier), 0.0F, 1.0F);
-                } else {
-                    k = 0.0F;
-                }
-
-                keyframe2.interpolation().apply(vector3f, k, keyframes, i, j, scale);
-                var target = animationChannel.target();
-
-                if (target == AnimationChannel.Target.POSITION) {
-                    modelPart.offsetPos(vector3f);
-                } else if (target == AnimationChannel.Target.ROTATION) {
-                    modelPart.offsetRotation(vector3f);
-                } else if (target == AnimationChannel.Target.SCALE) {
-                    modelPart.offsetScale(vector3f);
-                }
-            }));
+            if (target == AnimationChannel.Target.POSITION) {
+                modelPart.offsetPos(vector3f);
+            } else if (target == AnimationChannel.Target.ROTATION) {
+                modelPart.offsetRotation(vector3f);
+            } else if (target == AnimationChannel.Target.SCALE) {
+                modelPart.offsetScale(vector3f);
+            }
         }
     }
-
-    // TODO rework this whole thing later for baking
 
     private static float getElapsedSeconds(AnimationDefinition animationDefinition, long l, float speedModifier) {
         float f = (float) l / 1000.0F;

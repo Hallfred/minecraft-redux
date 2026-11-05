@@ -43,7 +43,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
         RandomSource random = context.random();
         int x0 = context.origin().getX() & ~15, z0 = context.origin().getZ() & ~15;
         LandscapeNoise noise = new LandscapeNoise(level.getSeed());
-        var biomes = biomeQuery(level, context.chunkGenerator());
+        var biomes = LandscapeBiomes.query(level, context.chunkGenerator());
         if (context.config().pools()) {
             // Lake-stage excavation precedes ores and vegetation, after neighboring terrain passes finish.
             BlockPos center = groundSurface(level, x0 + 4 + random.nextInt(8), z0 + 4 + random.nextInt(8));
@@ -86,18 +86,6 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
                 || state.is(ThemedBlocks.MARBLE) || state.is(Blocks.SMOOTH_QUARTZ);
     }
     private static void set(WorldGenLevel level, BlockPos pos, Block block) { level.setBlock(pos, block.defaultBlockState(), 2); }
-
-    private static java.util.function.Function<BlockPos, net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> biomeQuery(
-            WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator) {
-        var manager = level.getBiomeManager();
-        var sampler = level.getLevel().getChunkSource().randomState().sampler();
-        var source = generator.getBiomeSource();
-        java.util.Map<BlockPos, net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> cache = new java.util.HashMap<>();
-        // Keep vanilla biome zooming, but sample climate directly: distant chunks may not have BIOMES status yet.
-        var safe = manager.withDifferentSource((x, y, z) -> cache.computeIfAbsent(new BlockPos(x, y, z),
-                pos -> source.getNoiseBiome(pos.getX(), pos.getY(), pos.getZ(), sampler)));
-        return safe::getBiome;
-    }
 
     private static void terrain(WorldGenLevel level, BlockPos pos, String theme, LandscapeNoise noise,
                                 java.util.function.Function<BlockPos, net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> biomes) {

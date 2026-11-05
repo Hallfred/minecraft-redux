@@ -2,6 +2,8 @@ package com.haugen.redux.worldgen.processor;
 
 import com.haugen.redux.registry.ReduxStructureProcessorTypes;
 import com.mojang.serialization.MapCodec;
+import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
@@ -16,8 +18,6 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProc
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 
 /** Short supports beneath existing building bases, outside the authored template blocks. */
@@ -37,8 +37,8 @@ public final class VillageFoundationProcessor extends StructureProcessor {
     @Override
     public List<StructureTemplate.StructureBlockInfo> finalizeProcessing(ServerLevelAccessor level, BlockPos origin, BlockPos reference,
             List<StructureTemplate.StructureBlockInfo> originals, List<StructureTemplate.StructureBlockInfo> processed, StructurePlaceSettings settings) {
-        var authored = new HashSet<Long>();
-        var bases = new HashMap<Long, StructureTemplate.StructureBlockInfo>();
+        var authored = new LongOpenHashSet();
+        var bases = new Long2ObjectOpenHashMap<StructureTemplate.StructureBlockInfo>();
         for (var info : processed) {
             // Exported entrances use different heights. Anchor to the actual template base,
             // never to a doorway or a floor over an authored basement/stairwell void.

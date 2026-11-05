@@ -50,6 +50,7 @@ final class ReduxDataProvider implements DataProvider {
                 }
             } catch (IOException exception) { throw new UncheckedIOException(exception); }
             ReduxWorldgenValidation.verify(output.getOutputFolder());
+            ReduxAnimationValidation.verify();
         });
     }
 

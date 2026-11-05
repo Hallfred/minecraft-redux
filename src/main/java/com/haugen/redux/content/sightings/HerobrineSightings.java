@@ -2,6 +2,8 @@ package com.haugen.redux.content.sightings;
 
 import com.haugen.redux.entity.Herobrine;
 import com.haugen.redux.registry.ReduxEntities;
+import com.haugen.redux.util.EntityQueries;
+import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -14,8 +16,6 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.phys.Vec3;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.UUID;
 
 /**
@@ -26,18 +26,18 @@ public final class HerobrineSightings extends SavedData {
     private static final int EXTRA_SECONDS = 4 * 60 * 60;
     private static final Factory<HerobrineSightings> FACTORY = new Factory<>(HerobrineSightings::new,
             HerobrineSightings::load, null);
-    private final Map<UUID, Integer> cooldowns = new HashMap<>();
+    private final Object2IntOpenHashMap<UUID> cooldowns = new Object2IntOpenHashMap<>();
 
     public static void register() {
         ServerTickEvents.END_SERVER_TICK.register(server -> {
-            if (server.getTickCount() % 20 != 0) return;
+            if (server.getTickCount() % 20 != 0 || server.getPlayerList().getPlayers().isEmpty()) return;
             HerobrineSightings data = server.overworld().getDataStorage()
                     .computeIfAbsent(FACTORY, "minecraft-redux-herobrine");
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
                 if (!player.isAlive() || player.isSpectator() || player.isCreative()
                         || player.isSleeping() || player.serverLevel().dimension() != Level.OVERWORLD) continue;
-                int remaining = data.cooldowns.computeIfAbsent(player.getUUID(),
-                        id -> MIN_SECONDS + player.getRandom().nextInt(EXTRA_SECONDS + 1));
+                int remaining = data.cooldowns.getOrDefault(player.getUUID(), -1);
+                if (remaining < 0) remaining = MIN_SECONDS + player.getRandom().nextInt(EXTRA_SECONDS + 1);
                 if (remaining > 0) {
                     data.cooldowns.put(player.getUUID(), remaining - 1);
                 } else {
@@ -53,7 +53,7 @@ public final class HerobrineSightings extends SavedData {
     private static boolean trySighting(ServerPlayer player) {
         ServerLevel level = player.serverLevel();
         if (!player.onGround() || !level.canSeeSky(player.blockPosition())) return false;
-        if (!level.getEntitiesOfClass(Herobrine.class, player.getBoundingBox().inflate(192)).isEmpty()) return false;
+        if (EntityQueries.hasAtLeast(level, Herobrine.class, player.getBoundingBox().inflate(192), 1)) return false;
         for (int attempt = 0; attempt < 12; attempt++) {
             double angle = player.getRandom().nextDouble() * Math.PI * 2;
             double distance = 48 + player.getRandom().nextDouble() * 24;
@@ -100,7 +100,10 @@ public final class HerobrineSightings extends SavedData {
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         CompoundTag players = new CompoundTag();
-        cooldowns.forEach((id, seconds) -> players.putInt(id.toString(), seconds));
+        for (var iterator = cooldowns.object2IntEntrySet().fastIterator(); iterator.hasNext();) {
+            var entry = iterator.next();
+            players.putInt(entry.getKey().toString(), entry.getIntValue());
+        }
         tag.put("Players", players);
         return tag;
     }

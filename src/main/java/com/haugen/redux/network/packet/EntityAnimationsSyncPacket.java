@@ -15,8 +15,11 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
+import io.netty.buffer.Unpooled;
 
+import java.lang.ref.WeakReference;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -24,6 +27,34 @@ public record EntityAnimationsSyncPacket(
         Map<ResourceLocation, AnimationDefinition> entityAnimations) implements Packet<EntityAnimationsSyncPacket> {
     public static final ResourceLocation ID = MinecraftRedux.id("entity_animations_sync_packet");
     public static final ClientboundPacketType<EntityAnimationsSyncPacket> TYPE = new EntityAnimationsSyncPacket.Handler();
+    private static WeakReference<Map<ResourceLocation, AnimationDefinition>> encodedSnapshot = new WeakReference<>(null);
+    private static byte[] encodedBytes;
+
+    public EntityAnimationsSyncPacket {
+        // Loader snapshots are already immutable; other callers get the same guarantee.
+        entityAnimations = Map.copyOf(entityAnimations);
+    }
+
+    public static synchronized void clearEncodedCache() {
+        encodedSnapshot.clear();
+        encodedBytes = null;
+    }
+
+    static synchronized byte[] encodedPayload(EntityAnimationsSyncPacket packet) {
+        if (encodedBytes != null && encodedSnapshot.get() == packet.entityAnimations()) return encodedBytes;
+        var buffer = new FriendlyByteBuf(Unpooled.buffer());
+        try {
+            buffer.writeNbt(Handler.encodeNbt(packet));
+            byte[] bytes = new byte[buffer.readableBytes()];
+            buffer.readBytes(bytes);
+            encodedBytes = bytes;
+            // Keep at most one payload, without retaining obsolete animation definitions after reload.
+            encodedSnapshot = new WeakReference<>(packet.entityAnimations());
+            return bytes;
+        } finally {
+            buffer.release();
+        }
+    }
 
     public static void sendToClient(DatapackSyncEvent event) {
         MessageHandler.DEFAULT_CHANNEL.sendToPlayer(new EntityAnimationsSyncPacket(AnimationLoader.INSTANCE.getAnimations()), event.player());
@@ -93,6 +124,10 @@ public record EntityAnimationsSyncPacket(
         }
 
         public void encode(final EntityAnimationsSyncPacket packet, final RegistryFriendlyByteBuf buf) {
+            buf.writeBytes(encodedPayload(packet));
+        }
+
+        private static CompoundTag encodeNbt(EntityAnimationsSyncPacket packet) {
             CompoundTag data = new CompoundTag();
             ListTag entityAnimationsList = new ListTag();
 
@@ -114,7 +149,7 @@ public record EntityAnimationsSyncPacket(
             }
 
             data.put("entity_animations", entityAnimationsList);
-            buf.writeNbt(data);
+            return data;
         }
     }
 }

@@ -4,11 +4,11 @@ import com.haugen.redux.util.animation.AnimationMath;
 import org.joml.Vector3f;
 
 public final class ModelPartAnimationContext {
-    private final int initialTick;
-    private final int totalTicks;
+    private int initialTick;
+    private int totalTicks;
     private final Vector3f targetVector;
     private int currentTick;
-    private Vector3f currentVector;
+    private final Vector3f currentVector;
 
     private float progress;
 
@@ -19,12 +19,48 @@ public final class ModelPartAnimationContext {
             Vector3f targetVector,
             Vector3f currentVector
     ) {
+        this(initialTick, totalTicks, progress, targetVector.x, targetVector.y, targetVector.z,
+                currentVector.x, currentVector.y, currentVector.z);
+    }
+
+    private ModelPartAnimationContext(int initialTick, int totalTicks, float progress,
+                                      float targetX, float targetY, float targetZ,
+                                      float currentX, float currentY, float currentZ) {
         this.initialTick = initialTick;
         this.totalTicks = totalTicks;
         this.currentTick = initialTick;
         this.progress = progress;
-        this.targetVector = targetVector;
-        this.currentVector = currentVector;
+        // Own both vectors so retargeting and interpolation never mutate caller state.
+        this.targetVector = new Vector3f(targetX, targetY, targetZ);
+        this.currentVector = new Vector3f(currentX, currentY, currentZ);
+    }
+
+    public static ModelPartAnimationContext createWithTicks(int initialTick, int totalTicks,
+            float targetX, float targetY, float targetZ, float currentX, float currentY, float currentZ) {
+        return new ModelPartAnimationContext(initialTick, totalTicks, 0,
+                targetX, targetY, targetZ, currentX, currentY, currentZ);
+    }
+
+    public static ModelPartAnimationContext createWithProgress(float progress,
+            float targetX, float targetY, float targetZ, float currentX, float currentY, float currentZ) {
+        return new ModelPartAnimationContext(0, 0, progress,
+                targetX, targetY, targetZ, currentX, currentY, currentZ);
+    }
+
+    public void retargetWithTicks(int initialTick, int totalTicks, float x, float y, float z) {
+        this.initialTick = initialTick;
+        this.totalTicks = totalTicks;
+        this.currentTick = initialTick;
+        this.progress = 0;
+        this.targetVector.set(x, y, z);
+    }
+
+    public void retargetWithProgress(float progress, float x, float y, float z) {
+        this.initialTick = 0;
+        this.totalTicks = 0;
+        this.currentTick = 0;
+        this.progress = progress;
+        this.targetVector.set(x, y, z);
     }
 
     public static ModelPartAnimationContext createWithTicks(
@@ -78,7 +114,7 @@ public final class ModelPartAnimationContext {
     }
 
     public void recalculateCurrentVector() {
-        this.currentVector = new Vector3f(
+        this.currentVector.set(
                 recalculateCurrentX(),
                 recalculateCurrentY(),
                 recalculateCurrentZ()

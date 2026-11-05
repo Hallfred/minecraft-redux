@@ -64,12 +64,11 @@ public final class ModelPartModelAnimator {
             float targetZ,
             float progress
     ) {
-        Vector3f targetVector = new Vector3f(targetX, targetY, targetZ);
         animateWithProgress(
                 animationContextTracker,
                 modelPart,
                 ModelPartAnimationType.POSITION,
-                targetVector,
+                targetX, targetY, targetZ,
                 progress
         );
     }
@@ -130,63 +129,40 @@ public final class ModelPartModelAnimator {
             float targetZ,
             float progress
     ) {
-        Vector3f targetVector = new Vector3f(targetX, targetY, targetZ);
         animateWithProgress(
                 animationContextTracker,
                 modelPart,
                 ModelPartAnimationType.ROTATION,
-                targetVector,
+                targetX, targetY, targetZ,
                 progress
         );
     }
 
     private static void animateWithProgress(
-            AnimationContextTracker animationContextTracker,
-            ModelPart modelPart,
-            ModelPartAnimationType animationType,
-            Vector3f targetVector,
-            float progress
+            AnimationContextTracker tracker, ModelPart part, ModelPartAnimationType type,
+            float targetX, float targetY, float targetZ, float progress
     ) {
-        String modelPartName = modelPart.toString();
-        ModelPartAnimationContext animationContext;
-        Vector3f animationCurrentVector;
-        Vector3f animationTargetVector;
-
-        if (animationContextTracker.contains(modelPartName, animationType)) {
-            animationContext = animationContextTracker.get(modelPartName, animationType);
-            animationCurrentVector = animationContext.getCurrentVector();
-            animationTargetVector = animationContext.getTargetVector();
-
-            if (!animationTargetVector.equals(targetVector)) {
-                animationContextTracker.remove(modelPartName, animationType);
-                animationContext = ModelPartAnimationContext.createWithProgress(
-                        progress,
-                        targetVector,
-                        animationCurrentVector
-                );
-                animationContextTracker.add(modelPartName, animationType, animationContext);
-            }
-        } else {
-            animationCurrentVector = switch (animationType) {
-                case POSITION -> new Vector3f(modelPart.x, modelPart.y, modelPart.z);
-                case ROTATION -> new Vector3f(modelPart.xRot, modelPart.yRot, modelPart.zRot);
+        var context = tracker.get(part, type);
+        if (context == null) {
+            context = switch (type) {
+                case POSITION -> ModelPartAnimationContext.createWithProgress(progress,
+                        targetX, targetY, targetZ, part.x, part.y, part.z);
+                case ROTATION -> ModelPartAnimationContext.createWithProgress(progress,
+                        targetX, targetY, targetZ, part.xRot, part.yRot, part.zRot);
             };
-
-            animationContext = ModelPartAnimationContext.createWithProgress(
-                    progress,
-                    targetVector,
-                    animationCurrentVector
-            );
-            animationContextTracker.add(modelPartName, animationType, animationContext);
+            tracker.add(part, type, context);
+        } else if (!context.getTargetVector().equals(targetX, targetY, targetZ)) {
+            context.retargetWithProgress(progress, targetX, targetY, targetZ);
         }
+        context.setProgress(progress);
+        context.recalculateCurrentVector();
+        apply(part, type, context.getCurrentVector());
+    }
 
-        animationContext.setProgress(progress);
-        animationContext.recalculateCurrentVector();
-        animationCurrentVector = animationContext.getCurrentVector();
-
-        switch (animationType) {
-            case POSITION -> ModelPartAnimator.setPosition(modelPart, animationCurrentVector);
-            case ROTATION -> ModelPartAnimator.setRotation(modelPart, animationCurrentVector);
+    private static void apply(ModelPart part, ModelPartAnimationType type, Vector3f vector) {
+        switch (type) {
+            case POSITION -> ModelPartAnimator.setPosition(part, vector);
+            case ROTATION -> ModelPartAnimator.setRotation(part, vector);
         }
     }
 
@@ -253,13 +229,12 @@ public final class ModelPartModelAnimator {
             float targetZ,
             int ticks
     ) {
-        Vector3f targetVector = new Vector3f(targetX, targetY, targetZ);
         animateModelPartBasedOnTicks(
                 animationContextTracker,
                 modelPart,
                 currentEntityTick,
                 ModelPartAnimationType.POSITION,
-                targetVector,
+                targetX, targetY, targetZ,
                 ticks
         );
     }
@@ -327,79 +302,41 @@ public final class ModelPartModelAnimator {
             float targetZ,
             int ticks
     ) {
-        Vector3f targetVector = new Vector3f(targetX, targetY, targetZ);
         animateModelPartBasedOnTicks(
                 animationContextTracker,
                 modelPart,
                 currentEntityTick,
                 ModelPartAnimationType.ROTATION,
-                targetVector,
+                targetX, targetY, targetZ,
                 ticks
         );
     }
 
     private static void animateModelPartBasedOnTicks(
-            AnimationContextTracker animationContextTracker,
-            ModelPart modelPart,
-            int currentEntityTick,
-            ModelPartAnimationType animationType,
-            Vector3f targetVector,
-            int ticks
+            AnimationContextTracker tracker, ModelPart part, int currentEntityTick,
+            ModelPartAnimationType type, float targetX, float targetY, float targetZ, int ticks
     ) {
-
-        String modelPartName = modelPart.toString();
-        ModelPartAnimationContext animationContext;
-        Vector3f currentVector;
-        Vector3f animationTargetVector;
-
-        if (animationContextTracker.contains(modelPartName, animationType)) {
-            animationContext = animationContextTracker.get(modelPartName, animationType);
-            currentVector = animationContext.getCurrentVector();
-
-            if (currentVector.equals(targetVector)) {
-                switch (animationType) {
-                    case POSITION -> ModelPartAnimator.setPosition(modelPart, targetVector);
-                    case ROTATION -> ModelPartAnimator.setRotation(modelPart, targetVector);
-                }
-
+        var context = tracker.get(part, type);
+        if (context == null) {
+            context = switch (type) {
+                case POSITION -> ModelPartAnimationContext.createWithTicks(currentEntityTick, ticks,
+                        targetX, targetY, targetZ, part.x, part.y, part.z);
+                case ROTATION -> ModelPartAnimationContext.createWithTicks(currentEntityTick, ticks,
+                        targetX, targetY, targetZ, part.xRot, part.yRot, part.zRot);
+            };
+            tracker.add(part, type, context);
+        } else {
+            if (context.getCurrentVector().equals(targetX, targetY, targetZ)) {
+                apply(part, type, context.getCurrentVector());
                 return;
             }
-
-            animationTargetVector = animationContext.getTargetVector();
-
-            if (!animationTargetVector.equals(targetVector)) {
-                animationContextTracker.remove(modelPartName, animationType);
-                animationContext = ModelPartAnimationContext.createWithTicks(
-                        currentEntityTick,
-                        ticks,
-                        targetVector,
-                        currentVector
-                );
-                animationContextTracker.add(modelPartName, animationType, animationContext);
+            if (!context.getTargetVector().equals(targetX, targetY, targetZ)) {
+                context.retargetWithTicks(currentEntityTick, ticks, targetX, targetY, targetZ);
             }
-        } else {
-            currentVector = switch (animationType) {
-                case POSITION -> new Vector3f(modelPart.x, modelPart.y, modelPart.z);
-                case ROTATION -> new Vector3f(modelPart.xRot, modelPart.yRot, modelPart.zRot);
-            };
-
-            animationContext = ModelPartAnimationContext.createWithTicks(
-                    currentEntityTick,
-                    ticks,
-                    targetVector,
-                    currentVector
-            );
-            animationContextTracker.add(modelPartName, animationType, animationContext);
         }
-
-        animationContext.setCurrentTick(currentEntityTick);
-        animationContext.recalculateProgress();
-        animationContext.recalculateCurrentVector();
-        currentVector = animationContext.getCurrentVector();
-
-        switch (animationType) {
-            case POSITION -> ModelPartAnimator.setPosition(modelPart, currentVector);
-            case ROTATION -> ModelPartAnimator.setRotation(modelPart, currentVector);
-        }
+        context.setCurrentTick(currentEntityTick);
+        context.recalculateProgress();
+        context.recalculateCurrentVector();
+        apply(part, type, context.getCurrentVector());
     }
 }

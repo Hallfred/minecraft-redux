@@ -1,6 +1,7 @@
 package com.haugen.redux.worldgen;
 
 import com.mojang.datafixers.util.Either;
+import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -14,7 +15,6 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
 
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -222,15 +222,21 @@ public final class StructureTerrain {
 
     private static final class Terrain {
         private final Structure.GenerationContext context;
-        private final Map<Long, Column> columns = new HashMap<>();
+        private final Long2ObjectOpenHashMap<Column> columns = new Long2ObjectOpenHashMap<>();
         private final int top;
         Terrain(Structure.GenerationContext context) {
             this.context = context;
             top = Math.min(context.heightAccessor().getMaxBuildHeight(), context.chunkGenerator().getMinY() + context.chunkGenerator().getGenDepth());
         }
         Column column(int x, int z) {
-            return columns.computeIfAbsent(BlockPos.asLong(x, 0, z), key -> new Column(context.chunkGenerator().getBaseColumn(x, z,
-                    context.heightAccessor(), context.randomState()), context.heightAccessor().getMinBuildHeight(), top));
+            long key = BlockPos.asLong(x, 0, z);
+            Column column = columns.get(key);
+            if (column == null) {
+                column = new Column(context.chunkGenerator().getBaseColumn(x, z,
+                        context.heightAccessor(), context.randomState()), context.heightAccessor().getMinBuildHeight(), top);
+                columns.put(key, column);
+            }
+            return column;
         }
     }
 

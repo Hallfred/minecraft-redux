@@ -2,6 +2,8 @@ package com.haugen.redux.content.biome;
 
 import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.registry.ReduxBiomes;
+import com.haugen.redux.util.EntityQueries;
+import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.core.BlockPos;
@@ -31,7 +33,6 @@ import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 
-import java.util.HashSet;
 
 /** Local climate effects never change the world's shared rain or thunder state. */
 public final class BiomeEnvironment {
@@ -69,8 +70,8 @@ public final class BiomeEnvironment {
     private static void tick(ServerLevel level) {
         if (level.dimension() != Level.OVERWORLD) return;
         long tick = level.getGameTime();
-        if (tick % 10 != 0) return;
-        var visited = new HashSet<Integer>();
+        if (tick % 10 != 0 || level.players().isEmpty()) return;
+        var visited = new IntOpenHashSet();
         for (var player : level.players()) {
             if (player.isSpectator()) continue;
             for (var entity : level.getEntitiesOfClass(Entity.class, player.getBoundingBox().inflate(12, 4, 12),
@@ -90,20 +91,22 @@ public final class BiomeEnvironment {
                 LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(level);
                 if (lightning != null) { lightning.moveTo(Vec3.atBottomCenterOf(surface)); level.addFreshEntity(lightning); }
             }
-            if (goldenHaze(level, biome) && level.getEntitiesOfClass(Tumbleweed.class, player.getBoundingBox().inflate(48)).size() < 4) {
+            if (goldenHaze(level, biome) && !EntityQueries.hasAtLeast(level, Tumbleweed.class, player.getBoundingBox().inflate(48), 4)) {
                 Tumbleweed tumbleweed = TUMBLEWEED.create(level);
                 if (tumbleweed != null) { tumbleweed.moveTo(Vec3.atBottomCenterOf(surface)); level.addFreshEntity(tumbleweed); }
             }
         }
     }
     public static void applyWaterEffects(ServerLevel level, Entity entity, long tick) {
+        var below = entity.blockPosition().mutable();
         for (int depth = 0; depth <= 3; depth++) {
-            BlockPos below = entity.blockPosition().below(depth);
-            if (level.getBlockState(below).is(ThemedBlocks.SPRING_LIMESTONE)) {
+            below.setY(entity.blockPosition().getY() - depth);
+            var state = level.getBlockState(below);
+            if (state.is(ThemedBlocks.SPRING_LIMESTONE)) {
                 if (tick % 20 == 0 && entity instanceof LivingEntity living) living.addEffect(new MobEffectInstance(RESTORATION, 100, 0, true, true));
                 break;
             }
-            if (level.getBlockState(below).is(ThemedBlocks.STEAM_VENT)) {
+            if (state.is(ThemedBlocks.STEAM_VENT)) {
                 ThemedBlocks.launch(entity);
                 level.sendParticles(ParticleTypes.CLOUD, below.getX() + 0.5, below.getY() + 1.5, below.getZ() + 0.5, 5, 0.3, 0.3, 0.3, 0.03);
                 break;

@@ -18,6 +18,8 @@
                                                 "com.haugen.redux.MobInteractionsGameTests",
                                                 "com.haugen.redux.PlainsVillageGameTests",
                                                 "com.haugen.redux.RobustnessGameTests",
+                                                "com.haugen.redux.PerformanceGameTests",
+                                                "com.haugen.redux.network.packet.AnimationSyncGameTests",
                                                 "com.haugen.redux.WorldgenBoundaryGameTests",
                                                 "com.haugen.redux.WorldPresetGameTests",
                                                 "com.haugen.redux.StructureIntegrationGameTests",

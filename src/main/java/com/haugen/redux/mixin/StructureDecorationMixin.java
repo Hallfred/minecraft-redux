@@ -1,6 +1,7 @@
 package com.haugen.redux.mixin;
 
 import com.haugen.redux.worldgen.StructureClearance;
+import com.haugen.redux.worldgen.LandscapeBiomes;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.world.level.StructureManager;
@@ -13,7 +14,8 @@ import org.spongepowered.asm.mixin.Mixin;
 public abstract class StructureDecorationMixin {
     @WrapMethod(method = "applyBiomeDecoration")
     private void redux$reserveStructures(WorldGenLevel world, ChunkAccess chunk, StructureManager manager, Operation<Void> original) {
-        try (var ignored = StructureClearance.begin(world, chunk.getPos(), manager)) {
+        try (var biomes = LandscapeBiomes.begin(world, (ChunkGenerator) (Object) this);
+             var ignored = StructureClearance.begin(world, chunk.getPos(), manager)) {
             original.call(world, chunk, manager);
         }
     }
