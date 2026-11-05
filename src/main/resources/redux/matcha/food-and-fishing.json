@@ -51,36 +51,6 @@
       "large": false
     },
     {
-      "id": "minecraft-redux:apple_empanada",
-      "name": "Apple Empanada",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 96,
-              "show_particles": false,
-              "show_icon": false
-            },
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 0,
-              "duration": 3600,
-              "show_particles": false,
-              "show_icon": true
-            }
-          ]
-        }
-      ],
-      "source_name": "apple_empanada",
-      "texture": "minecraft-redux:item/apple_empanada"
-    },
-    {
       "id": "minecraft-redux:paiche",
       "name": "Paiche",
       "seconds": 1.6,
@@ -127,103 +97,6 @@
       "texture": "minecraft-redux:item/armoured_catfish",
       "fish": 3,
       "large": true
-    },
-    {
-      "id": "minecraft-redux:baked_apple",
-      "name": "Baked Apple",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 48,
-              "show_particles": false,
-              "show_icon": false
-            },
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 0,
-              "duration": 200,
-              "show_particles": false,
-              "show_icon": true
-            }
-          ]
-        }
-      ],
-      "source_name": "baked_apple",
-      "texture": "minecraft-redux:item/baked_apple"
-    },
-    {
-      "id": "minecraft-redux:baked_golden_apple",
-      "name": "Baked Golden Apple",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 96,
-              "show_particles": false,
-              "show_icon": false
-            },
-            {
-              "id": "minecraft:absorption",
-              "amplifier": 0,
-              "duration": 2400,
-              "show_particles": false,
-              "show_icon": true
-            },
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 0,
-              "duration": 1200,
-              "show_particles": false,
-              "show_icon": true
-            }
-          ]
-        }
-      ],
-      "source_name": "baked_golden_apple",
-      "texture": "minecraft-redux:item/baked_golden_apple"
-    },
-    {
-      "id": "minecraft-redux:baked_pumpkin",
-      "name": "Baked Pumpkin",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 24,
-              "show_particles": false,
-              "show_icon": false
-            },
-            {
-              "id": "minecraft:resistance",
-              "amplifier": 0,
-              "duration": 600,
-              "show_particles": false,
-              "show_icon": true
-            }
-          ]
-        }
-      ],
-      "source_name": "baked_pumpkin",
-      "texture": "minecraft-redux:item/baked_pumpkin"
     },
     {
       "id": "minecraft-redux:bass",
@@ -329,29 +202,6 @@
       "texture": "minecraft-redux:item/bokguk"
     },
     {
-      "id": "minecraft-redux:braised_brown_mushroom",
-      "name": "Braised Mushroom",
-      "seconds": 0.8,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 24,
-              "show_particles": false,
-              "show_icon": false
-            }
-          ]
-        }
-      ],
-      "source_name": "braised_brown_mushroom",
-      "texture": "minecraft-redux:item/braised_brown_mushroom"
-    },
-    {
       "id": "minecraft-redux:braised_crimson_fungus",
       "name": "Braised Crimson Fungus",
       "seconds": 0.8,
@@ -380,35 +230,6 @@
       ],
       "source_name": "braised_crimson_fungus",
       "texture": "minecraft-redux:item/braised_crimson_fungus"
-    },
-    {
-      "id": "minecraft-redux:braised_red_mushroom",
-      "name": "Braised Toadstool",
-      "seconds": 0.8,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 24,
-              "show_particles": false,
-              "show_icon": false
-            },
-            {
-              "id": "minecraft:poison",
-              "amplifier": 0,
-              "duration": 600,
-              "show_icon": true
-            }
-          ]
-        }
-      ],
-      "source_name": "braised_red_mushroom",
-      "texture": "minecraft-redux:item/braised_red_mushroom"
     },
     {
       "id": "minecraft-redux:braised_warped_fungus",
@@ -501,27 +322,6 @@
       "texture": "minecraft-redux:item/bruschetta"
     },
     {
-      "id": "minecraft-redux:bubbling_mead",
-      "name": "Bubbling Mead",
-      "seconds": 1.6,
-      "edible": false,
-      "drink": false,
-      "effects": [],
-      "splash": {
-        "custom_color": 15978319,
-        "custom_effects": [
-          {
-            "id": "minecraft:speed",
-            "amplifier": 1,
-            "duration": 6000,
-            "show_icon": true
-          }
-        ]
-      },
-      "source_name": "bubbling_mead",
-      "texture": "minecraft-redux:item/bubbling_mead"
-    },
-    {
       "id": "minecraft-redux:bujurqui",
       "name": "Bujurqui",
       "seconds": 1.6,
@@ -544,75 +344,6 @@
       "texture": "minecraft-redux:item/bujurqui",
       "fish": 1,
       "large": false
-    },
-    {
-      "id": "minecraft-redux:canned_apples",
-      "name": "Canned Apples",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 72,
-              "show_particles": false,
-              "show_icon": false
-            },
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 0,
-              "duration": 1200,
-              "show_particles": false,
-              "show_icon": true
-            }
-          ]
-        }
-      ],
-      "remainder": "minecraft:glass_bottle",
-      "source_name": "canned_apples",
-      "texture": "minecraft-redux:item/canned_apples"
-    },
-    {
-      "id": "minecraft-redux:canned_golden_apples",
-      "name": "Canned Golden Apples",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 96,
-              "show_particles": false,
-              "show_icon": false
-            },
-            {
-              "id": "minecraft:absorption",
-              "amplifier": 1,
-              "duration": 2400,
-              "show_particles": false,
-              "show_icon": true
-            },
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 1,
-              "duration": 400,
-              "show_particles": false,
-              "show_icon": true
-            }
-          ]
-        }
-      ],
-      "remainder": "minecraft:glass_bottle",
-      "source_name": "canned_golden_apples",
-      "texture": "minecraft-redux:item/canned_golden_apples"
     },
     {
       "id": "minecraft-redux:carp",
@@ -1033,29 +764,6 @@
       "large": false
     },
     {
-      "id": "minecraft-redux:french_toast",
-      "name": "French Toast",
-      "seconds": 1.8,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 120,
-              "show_particles": false,
-              "show_icon": false
-            }
-          ]
-        }
-      ],
-      "source_name": "french_toast",
-      "texture": "minecraft-redux:item/french_toast"
-    },
-    {
       "id": "minecraft-redux:freshwater_pufferfish",
       "name": "Freshwater Puffer",
       "seconds": 1.6,
@@ -1256,37 +964,6 @@
       "texture": "minecraft-redux:item/golden_carrot_cupcake"
     },
     {
-      "id": "minecraft-redux:golden_pickled_carrots",
-      "name": "Golden Pickled Carrots",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 48,
-              "show_particles": false,
-              "show_icon": false
-            },
-            {
-              "id": "minecraft:night_vision",
-              "amplifier": 0,
-              "duration": 12000,
-              "show_particles": false,
-              "show_icon": true
-            }
-          ]
-        }
-      ],
-      "remainder": "minecraft:glass_bottle",
-      "source_name": "golden_pickled_carrots",
-      "texture": "minecraft-redux:item/golden_pickled_carrots"
-    },
-    {
       "id": "minecraft-redux:grilled_melon",
       "name": "Grilled Melon",
       "seconds": 0.8,
@@ -1452,36 +1129,6 @@
       "remainder": "minecraft:glass_bottle",
       "source_name": "honey_ginger_tea",
       "texture": "minecraft-redux:item/honey_ginger_tea"
-    },
-    {
-      "id": "minecraft-redux:honied_french_toast",
-      "name": "Honied French Toast",
-      "seconds": 1.8,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 120,
-              "show_particles": false,
-              "show_icon": false
-            },
-            {
-              "id": "minecraft:speed",
-              "amplifier": 1,
-              "duration": 3600,
-              "show_particles": false,
-              "show_icon": true
-            }
-          ]
-        }
-      ],
-      "source_name": "honied_french_toast",
-      "texture": "minecraft-redux:item/honied_french_toast"
     },
     {
       "id": "minecraft-redux:humpback_whitefish",
@@ -1799,36 +1446,6 @@
       "large": true
     },
     {
-      "id": "minecraft-redux:mushroom_pizza",
-      "name": "Mushroom Pizza",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 96,
-              "show_particles": false,
-              "show_icon": false
-            },
-            {
-              "id": "minecraft:strength",
-              "amplifier": 0,
-              "duration": 3600,
-              "show_particles": false,
-              "show_icon": true
-            }
-          ]
-        }
-      ],
-      "source_name": "mushroom_pizza",
-      "texture": "minecraft-redux:item/mushroom_pizza"
-    },
-    {
       "id": "minecraft-redux:muskellunge",
       "name": "Muskellunge",
       "seconds": 1.6,
@@ -1899,44 +1516,6 @@
       "texture": "minecraft-redux:item/oarfish",
       "fish": 4,
       "large": true
-    },
-    {
-      "id": "minecraft-redux:oatmeal",
-      "name": "Apple Cinnamon Oatmeal",
-      "seconds": 1.8,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 120,
-              "show_particles": false,
-              "show_icon": false
-            },
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 0,
-              "duration": 2400,
-              "show_particles": false,
-              "show_icon": true
-            },
-            {
-              "id": "minecraft:speed",
-              "amplifier": 0,
-              "duration": 12000,
-              "show_particles": false,
-              "show_icon": true
-            }
-          ]
-        }
-      ],
-      "remainder": "minecraft:bowl",
-      "source_name": "oatmeal",
-      "texture": "minecraft-redux:item/oatmeal"
     },
     {
       "id": "minecraft-redux:oil",
@@ -2028,58 +1607,6 @@
       "large": true
     },
     {
-      "id": "minecraft-redux:pickled_carrots",
-      "name": "Pickled Carrots",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 48,
-              "show_particles": false,
-              "show_icon": false
-            },
-            {
-              "id": "minecraft:night_vision",
-              "amplifier": 0,
-              "duration": 6000,
-              "show_particles": false,
-              "show_icon": true
-            }
-          ]
-        }
-      ],
-      "remainder": "minecraft:glass_bottle",
-      "source_name": "pickled_carrots",
-      "texture": "minecraft-redux:item/pickled_carrots"
-    },
-    {
-      "id": "minecraft-redux:pickled_crimson_fungus",
-      "name": "Pickled Crimson Fungus",
-      "seconds": 1.6,
-      "edible": false,
-      "drink": false,
-      "effects": [],
-      "splash": {
-        "custom_color": 12928087,
-        "custom_effects": [
-          {
-            "id": "minecraft:weakness",
-            "amplifier": 1,
-            "duration": 1200,
-            "show_icon": true
-          }
-        ]
-      },
-      "source_name": "pickled_crimson_fungus",
-      "texture": "minecraft-redux:item/pickled_crimson_fungus"
-    },
-    {
       "id": "minecraft-redux:pickled_mushrooms",
       "name": "Pickled Mushrooms",
       "seconds": 1.6,
@@ -2102,51 +1629,6 @@
       "remainder": "minecraft:glass_bottle",
       "source_name": "pickled_mushrooms",
       "texture": "minecraft-redux:item/pickled_mushrooms"
-    },
-    {
-      "id": "minecraft-redux:pickled_potatoes",
-      "name": "Pickled Potatoes",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 120,
-              "show_particles": false,
-              "show_icon": false
-            }
-          ]
-        }
-      ],
-      "remainder": "minecraft:glass_bottle",
-      "source_name": "pickled_potatoes",
-      "texture": "minecraft-redux:item/pickled_potatoes"
-    },
-    {
-      "id": "minecraft-redux:pickled_red_mushrooms",
-      "name": "Pickled Toadstools",
-      "seconds": 1.6,
-      "edible": false,
-      "drink": false,
-      "effects": [],
-      "splash": {
-        "custom_color": 4760891,
-        "custom_effects": [
-          {
-            "id": "minecraft:poison",
-            "amplifier": 1,
-            "duration": 1200,
-            "show_icon": true
-          }
-        ]
-      },
-      "source_name": "pickled_red_mushrooms",
-      "texture": "minecraft-redux:item/pickled_red_mushrooms"
     },
     {
       "id": "minecraft-redux:pickled_tomatoes",
@@ -2180,28 +1662,6 @@
       "texture": "minecraft-redux:item/pickled_tomatoes"
     },
     {
-      "id": "minecraft-redux:pickled_warped_fungus",
-      "name": "Pickled Warped Fungus",
-      "seconds": 1.6,
-      "edible": false,
-      "drink": false,
-      "effects": [],
-      "splash": {
-        "custom_color": 9615310,
-        "custom_effects": [
-          {
-            "id": "minecraft:invisibility",
-            "amplifier": 0,
-            "duration": 6000,
-            "show_particles": false,
-            "show_icon": true
-          }
-        ]
-      },
-      "source_name": "pickled_warped_fungus",
-      "texture": "minecraft-redux:item/pickled_warped_fungus"
-    },
-    {
       "id": "minecraft-redux:piranha",
       "name": "Piranha",
       "seconds": 1.6,
@@ -2224,67 +1684,6 @@
       "texture": "minecraft-redux:item/piranha",
       "fish": 2,
       "large": false
-    },
-    {
-      "id": "minecraft-redux:pumpkin_empanada",
-      "name": "Pumpkin Empanada",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 96,
-              "show_particles": false,
-              "show_icon": false
-            },
-            {
-              "id": "minecraft:resistance",
-              "amplifier": 0,
-              "duration": 9600,
-              "show_particles": false,
-              "show_icon": true
-            }
-          ]
-        }
-      ],
-      "source_name": "pumpkin_empanada",
-      "texture": "minecraft-redux:item/pumpkin_empanada"
-    },
-    {
-      "id": "minecraft-redux:pumpkin_jam",
-      "name": "Pumpkin Jam",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": true,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 48,
-              "show_particles": false,
-              "show_icon": false
-            },
-            {
-              "id": "minecraft:resistance",
-              "amplifier": 0,
-              "duration": 3600,
-              "show_particles": false,
-              "show_icon": true
-            }
-          ]
-        }
-      ],
-      "remainder": "minecraft:glass_bottle",
-      "source_name": "pumpkin_jam",
-      "texture": "minecraft-redux:item/pumpkin_jam"
     },
     {
       "id": "minecraft-redux:pupusa",
@@ -2363,37 +1762,6 @@
       "remainder": "minecraft:bowl",
       "source_name": "ramen",
       "texture": "minecraft-redux:item/ramen"
-    },
-    {
-      "id": "minecraft-redux:red_mushroom_stroganoff",
-      "name": "Toadstool Stroganoff",
-      "seconds": 1.8,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 144,
-              "show_particles": false,
-              "show_icon": false
-            },
-            {
-              "id": "minecraft:poison",
-              "amplifier": 0,
-              "duration": 6000,
-              "show_particles": false,
-              "show_icon": true
-            }
-          ]
-        }
-      ],
-      "remainder": "minecraft:bowl",
-      "source_name": "red_mushroom_stroganoff",
-      "texture": "minecraft-redux:item/red_mushroom_stroganoff"
     },
     {
       "id": "minecraft-redux:rind_jam",
@@ -2545,30 +1913,6 @@
       "texture": "minecraft-redux:item/striped_perch",
       "fish": 1,
       "large": false
-    },
-    {
-      "id": "minecraft-redux:stroganoff",
-      "name": "Stroganoff",
-      "seconds": 1.8,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 192,
-              "show_particles": false,
-              "show_icon": false
-            }
-          ]
-        }
-      ],
-      "remainder": "minecraft:bowl",
-      "source_name": "stroganoff",
-      "texture": "minecraft-redux:item/stroganoff"
     },
     {
       "id": "minecraft-redux:sturgeon",
@@ -2826,37 +2170,6 @@
       ],
       "source_name": "warped_pizza",
       "texture": "minecraft-redux:item/warped_pizza"
-    },
-    {
-      "id": "minecraft-redux:warped_stroganoff",
-      "name": "Warped Stroganoff",
-      "seconds": 1.8,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 144,
-              "show_particles": false,
-              "show_icon": false
-            },
-            {
-              "id": "minecraft:invisibility",
-              "amplifier": 0,
-              "duration": 12000,
-              "show_particles": false,
-              "show_icon": true
-            }
-          ]
-        }
-      ],
-      "remainder": "minecraft:bowl",
-      "source_name": "warped_stroganoff",
-      "texture": "minecraft-redux:item/warped_stroganoff"
     },
     {
       "id": "minecraft-redux:wolffish",
@@ -3424,32 +2737,6 @@
     }
   ],
   "resources": {
-    "data/minecraft-redux/recipe/food/campfire/baked_apple.json": {
-      "type": "minecraft:campfire_cooking",
-      "category": "food",
-      "cookingtime": 100,
-      "experience": 0.35,
-      "ingredient": {
-        "item": "minecraft:apple"
-      },
-      "result": {
-        "id": "minecraft-redux:baked_apple",
-        "count": 1
-      }
-    },
-    "data/minecraft-redux/recipe/food/campfire/baked_golden_apple.json": {
-      "type": "minecraft:campfire_cooking",
-      "category": "food",
-      "cookingtime": 100,
-      "experience": 0.35,
-      "ingredient": {
-        "item": "minecraft:golden_apple"
-      },
-      "result": {
-        "id": "minecraft-redux:baked_golden_apple",
-        "count": 1
-      }
-    },
     "data/minecraft-redux/recipe/food/campfire/baked_potato.json": {
       "type": "minecraft:campfire_cooking",
       "category": "food",
@@ -3463,32 +2750,6 @@
         "count": 1
       }
     },
-    "data/minecraft-redux/recipe/food/campfire/baked_pumpkin.json": {
-      "type": "minecraft:campfire_cooking",
-      "category": "food",
-      "cookingtime": 100,
-      "experience": 0.35,
-      "ingredient": {
-        "item": "minecraft:pumpkin"
-      },
-      "result": {
-        "id": "minecraft-redux:baked_pumpkin",
-        "count": 1
-      }
-    },
-    "data/minecraft-redux/recipe/food/campfire/braised_brown_mushroom.json": {
-      "type": "minecraft:campfire_cooking",
-      "category": "food",
-      "cookingtime": 100,
-      "experience": 0.35,
-      "ingredient": {
-        "item": "minecraft:brown_mushroom"
-      },
-      "result": {
-        "id": "minecraft-redux:braised_brown_mushroom",
-        "count": 1
-      }
-    },
     "data/minecraft-redux/recipe/food/campfire/braised_crimson_fungus.json": {
       "type": "minecraft:campfire_cooking",
       "category": "food",
@@ -3499,19 +2760,6 @@
       },
       "result": {
         "id": "minecraft-redux:braised_crimson_fungus",
-        "count": 1
-      }
-    },
-    "data/minecraft-redux/recipe/food/campfire/braised_red_mushroom.json": {
-      "type": "minecraft:campfire_cooking",
-      "category": "food",
-      "cookingtime": 100,
-      "experience": 0.35,
-      "ingredient": {
-        "item": "minecraft:red_mushroom"
-      },
-      "result": {
-        "id": "minecraft-redux:braised_red_mushroom",
         "count": 1
       }
     },
@@ -3723,28 +2971,6 @@
         "count": 1
       }
     },
-    "data/minecraft-redux/recipe/food/crafting/apple_empanada.json": {
-      "type": "minecraft:crafting_shapeless",
-      "category": "misc",
-      "ingredients": [
-        {
-          "item": "minecraft-redux:baked_apple"
-        },
-        {
-          "item": "minecraft:sugar"
-        },
-        {
-          "item": "minecraft:glowstone_dust"
-        },
-        {
-          "item": "minecraft-redux:dough"
-        }
-      ],
-      "result": {
-        "id": "minecraft-redux:apple_empanada",
-        "count": 1
-      }
-    },
     "data/minecraft-redux/recipe/food/crafting/bokguk.json": {
       "type": "minecraft:crafting_shapeless",
       "category": "misc",
@@ -3767,7 +2993,7 @@
           }
         ],
         {
-          "item": "minecraft-redux:braised_brown_mushroom"
+          "item": "minecraft:brown_mushroom"
         },
         {
           "item": "minecraft:bowl"
@@ -3818,39 +3044,6 @@
         "count": 1
       }
     },
-    "data/minecraft-redux/recipe/food/crafting/bubbling_mead.json": {
-      "type": "minecraft:crafting_shapeless",
-      "category": "misc",
-      "ingredients": [
-        {
-          "item": "minecraft:honey_bottle"
-        },
-        {
-          "item": "minecraft:brown_mushroom"
-        },
-        {
-          "item": "minecraft:sugar"
-        },
-        {
-          "item": "minecraft:sugar"
-        },
-        [
-          {
-            "item": "minecraft:sweet_berries"
-          },
-          {
-            "item": "minecraft:apple"
-          },
-          {
-            "item": "minecraft:glow_berries"
-          }
-        ]
-      ],
-      "result": {
-        "id": "minecraft-redux:bubbling_mead",
-        "count": 1
-      }
-    },
     "data/minecraft-redux/recipe/food/crafting/cake.json": {
       "type": "minecraft:crafting_shaped",
       "key": {
@@ -3877,44 +3070,6 @@
       ],
       "result": {
         "id": "minecraft:cake",
-        "count": 1
-      }
-    },
-    "data/minecraft-redux/recipe/food/crafting/canned_apples.json": {
-      "type": "minecraft:crafting_shapeless",
-      "category": "misc",
-      "ingredients": [
-        {
-          "item": "minecraft-redux:baked_apple"
-        },
-        {
-          "item": "minecraft:sugar"
-        },
-        {
-          "item": "minecraft:glass_bottle"
-        }
-      ],
-      "result": {
-        "id": "minecraft-redux:canned_apples",
-        "count": 1
-      }
-    },
-    "data/minecraft-redux/recipe/food/crafting/canned_golden_apples.json": {
-      "type": "minecraft:crafting_shapeless",
-      "category": "misc",
-      "ingredients": [
-        {
-          "item": "minecraft-redux:baked_golden_apple"
-        },
-        {
-          "item": "minecraft:sugar"
-        },
-        {
-          "item": "minecraft:glass_bottle"
-        }
-      ],
-      "result": {
-        "id": "minecraft-redux:canned_golden_apples",
         "count": 1
       }
     },
@@ -4170,28 +3325,6 @@
         "count": 9
       }
     },
-    "data/minecraft-redux/recipe/food/crafting/french_toast.json": {
-      "type": "minecraft:crafting_shapeless",
-      "category": "misc",
-      "ingredients": [
-        {
-          "tag": "minecraft-redux:eggs"
-        },
-        {
-          "item": "minecraft:sugar"
-        },
-        {
-          "item": "minecraft:glowstone_dust"
-        },
-        {
-          "item": "minecraft:bread"
-        }
-      ],
-      "result": {
-        "id": "minecraft-redux:french_toast",
-        "count": 1
-      }
-    },
     "data/minecraft-redux/recipe/food/crafting/glow_berry_crumble.json": {
       "type": "minecraft:crafting_shapeless",
       "category": "misc",
@@ -4283,7 +3416,7 @@
       "category": "misc",
       "ingredients": [
         {
-          "item": "minecraft-redux:baked_golden_apple"
+          "item": "minecraft:golden_apple"
         },
         {
           "item": "minecraft:sugar"
@@ -4342,50 +3475,6 @@
       ],
       "result": {
         "id": "minecraft-redux:golden_carrot_cupcake",
-        "count": 1
-      }
-    },
-    "data/minecraft-redux/recipe/food/crafting/golden_pickled_carrots.json": {
-      "type": "minecraft:crafting_shapeless",
-      "category": "misc",
-      "ingredients": [
-        {
-          "item": "minecraft:golden_carrot"
-        },
-        {
-          "item": "minecraft:brown_mushroom"
-        },
-        {
-          "item": "minecraft:glass_bottle"
-        }
-      ],
-      "result": {
-        "id": "minecraft-redux:golden_pickled_carrots",
-        "count": 1
-      }
-    },
-    "data/minecraft-redux/recipe/food/crafting/honied_french_toast.json": {
-      "type": "minecraft:crafting_shapeless",
-      "category": "misc",
-      "ingredients": [
-        {
-          "item": "minecraft:honey_bottle"
-        },
-        {
-          "tag": "minecraft-redux:eggs"
-        },
-        {
-          "item": "minecraft:sugar"
-        },
-        {
-          "item": "minecraft:glowstone_dust"
-        },
-        {
-          "item": "minecraft:bread"
-        }
-      ],
-      "result": {
-        "id": "minecraft-redux:honied_french_toast",
         "count": 1
       }
     },
@@ -4582,65 +3671,6 @@
         "count": 1
       }
     },
-    "data/minecraft-redux/recipe/food/crafting/mushroom_pizza.json": {
-      "type": "minecraft:crafting_shaped",
-      "group": "pizza",
-      "category": "misc",
-      "pattern": [
-        "MCM",
-        "TTT",
-        "DDD"
-      ],
-      "key": {
-        "D": {
-          "item": "minecraft-redux:dough"
-        },
-        "T": {
-          "item": "minecraft-redux:tomato"
-        },
-        "M": {
-          "item": "minecraft-redux:braised_brown_mushroom"
-        },
-        "C": {
-          "item": "minecraft-redux:cheese"
-        }
-      },
-      "result": {
-        "id": "minecraft-redux:mushroom_pizza",
-        "count": 4
-      }
-    },
-    "data/minecraft-redux/recipe/food/crafting/oatmeal.json": {
-      "type": "minecraft:crafting_shapeless",
-      "category": "misc",
-      "ingredients": [
-        {
-          "item": "minecraft:honey_bottle"
-        },
-        {
-          "item": "minecraft:milk_bucket"
-        },
-        {
-          "item": "minecraft:glowstone_dust"
-        },
-        {
-          "item": "minecraft:apple"
-        },
-        {
-          "item": "minecraft:wheat_seeds"
-        },
-        {
-          "item": "minecraft:wheat_seeds"
-        },
-        {
-          "item": "minecraft:bowl"
-        }
-      ],
-      "result": {
-        "id": "minecraft-redux:oatmeal",
-        "count": 1
-      }
-    },
     "data/minecraft-redux/recipe/food/crafting/oil.json": {
       "type": "minecraft:crafting_shapeless",
       "group": "oil",
@@ -4712,50 +3742,12 @@
         "count": 1
       }
     },
-    "data/minecraft-redux/recipe/food/crafting/pickled_carrots.json": {
-      "type": "minecraft:crafting_shapeless",
-      "category": "misc",
-      "ingredients": [
-        {
-          "item": "minecraft:carrot"
-        },
-        {
-          "item": "minecraft:brown_mushroom"
-        },
-        {
-          "item": "minecraft:glass_bottle"
-        }
-      ],
-      "result": {
-        "id": "minecraft-redux:pickled_carrots",
-        "count": 1
-      }
-    },
-    "data/minecraft-redux/recipe/food/crafting/pickled_crimson_fungus.json": {
-      "type": "minecraft:crafting_shapeless",
-      "category": "misc",
-      "ingredients": [
-        {
-          "item": "minecraft:crimson_fungus"
-        },
-        {
-          "item": "minecraft:brown_mushroom"
-        },
-        {
-          "item": "minecraft:glass_bottle"
-        }
-      ],
-      "result": {
-        "id": "minecraft-redux:pickled_crimson_fungus",
-        "count": 1
-      }
-    },
     "data/minecraft-redux/recipe/food/crafting/pickled_mushrooms.json": {
       "type": "minecraft:crafting_shapeless",
       "category": "misc",
       "ingredients": [
         {
-          "item": "minecraft-redux:braised_brown_mushroom"
+          "item": "minecraft:brown_mushroom"
         },
         {
           "item": "minecraft:brown_mushroom"
@@ -4766,44 +3758,6 @@
       ],
       "result": {
         "id": "minecraft-redux:pickled_mushrooms",
-        "count": 1
-      }
-    },
-    "data/minecraft-redux/recipe/food/crafting/pickled_potatoes.json": {
-      "type": "minecraft:crafting_shapeless",
-      "category": "misc",
-      "ingredients": [
-        {
-          "item": "minecraft:baked_potato"
-        },
-        {
-          "item": "minecraft:brown_mushroom"
-        },
-        {
-          "item": "minecraft:glass_bottle"
-        }
-      ],
-      "result": {
-        "id": "minecraft-redux:pickled_potatoes",
-        "count": 1
-      }
-    },
-    "data/minecraft-redux/recipe/food/crafting/pickled_red_mushrooms.json": {
-      "type": "minecraft:crafting_shapeless",
-      "category": "misc",
-      "ingredients": [
-        {
-          "item": "minecraft:red_mushroom"
-        },
-        {
-          "item": "minecraft:brown_mushroom"
-        },
-        {
-          "item": "minecraft:glass_bottle"
-        }
-      ],
-      "result": {
-        "id": "minecraft-redux:pickled_red_mushrooms",
         "count": 1
       }
     },
@@ -4823,66 +3777,6 @@
       ],
       "result": {
         "id": "minecraft-redux:pickled_tomatoes",
-        "count": 1
-      }
-    },
-    "data/minecraft-redux/recipe/food/crafting/pickled_warped_fungus.json": {
-      "type": "minecraft:crafting_shapeless",
-      "category": "misc",
-      "ingredients": [
-        {
-          "item": "minecraft:warped_fungus"
-        },
-        {
-          "item": "minecraft:brown_mushroom"
-        },
-        {
-          "item": "minecraft:glass_bottle"
-        }
-      ],
-      "result": {
-        "id": "minecraft-redux:pickled_warped_fungus",
-        "count": 1
-      }
-    },
-    "data/minecraft-redux/recipe/food/crafting/pumpkin_empanada.json": {
-      "type": "minecraft:crafting_shapeless",
-      "category": "misc",
-      "ingredients": [
-        {
-          "item": "minecraft-redux:baked_pumpkin"
-        },
-        {
-          "item": "minecraft:sugar"
-        },
-        {
-          "item": "minecraft:glowstone_dust"
-        },
-        {
-          "item": "minecraft-redux:dough"
-        }
-      ],
-      "result": {
-        "id": "minecraft-redux:pumpkin_empanada",
-        "count": 1
-      }
-    },
-    "data/minecraft-redux/recipe/food/crafting/pumpkin_jam.json": {
-      "type": "minecraft:crafting_shapeless",
-      "category": "misc",
-      "ingredients": [
-        {
-          "item": "minecraft-redux:baked_pumpkin"
-        },
-        {
-          "item": "minecraft:sugar"
-        },
-        {
-          "item": "minecraft:glass_bottle"
-        }
-      ],
-      "result": {
-        "id": "minecraft-redux:pumpkin_jam",
         "count": 1
       }
     },
@@ -4913,31 +3807,6 @@
         "count": 4
       }
     },
-    "data/minecraft-redux/recipe/food/crafting/red_mushroom_stroganoff.json": {
-      "type": "minecraft:crafting_shapeless",
-      "category": "misc",
-      "ingredients": [
-        {
-          "item": "minecraft:red_mushroom"
-        },
-        {
-          "item": "minecraft:cooked_beef"
-        },
-        {
-          "item": "minecraft-redux:dough"
-        },
-        {
-          "item": "minecraft:milk_bucket"
-        },
-        {
-          "item": "minecraft:bowl"
-        }
-      ],
-      "result": {
-        "id": "minecraft-redux:red_mushroom_stroganoff",
-        "count": 1
-      }
-    },
     "data/minecraft-redux/recipe/food/crafting/rind_jam.json": {
       "type": "minecraft:crafting_shapeless",
       "category": "misc",
@@ -4954,31 +3823,6 @@
       ],
       "result": {
         "id": "minecraft-redux:rind_jam",
-        "count": 1
-      }
-    },
-    "data/minecraft-redux/recipe/food/crafting/stroganoff.json": {
-      "type": "minecraft:crafting_shapeless",
-      "category": "misc",
-      "ingredients": [
-        {
-          "item": "minecraft-redux:braised_brown_mushroom"
-        },
-        {
-          "item": "minecraft:cooked_beef"
-        },
-        {
-          "item": "minecraft-redux:dough"
-        },
-        {
-          "item": "minecraft:milk_bucket"
-        },
-        {
-          "item": "minecraft:bowl"
-        }
-      ],
-      "result": {
-        "id": "minecraft-redux:stroganoff",
         "count": 1
       }
     },
@@ -5126,57 +3970,6 @@
         "count": 4
       }
     },
-    "data/minecraft-redux/recipe/food/crafting/warped_stroganoff.json": {
-      "type": "minecraft:crafting_shapeless",
-      "category": "misc",
-      "ingredients": [
-        {
-          "item": "minecraft:warped_fungus"
-        },
-        {
-          "item": "minecraft:cooked_beef"
-        },
-        {
-          "item": "minecraft-redux:dough"
-        },
-        {
-          "item": "minecraft:milk_bucket"
-        },
-        {
-          "item": "minecraft:bowl"
-        }
-      ],
-      "result": {
-        "id": "minecraft-redux:warped_stroganoff",
-        "count": 1
-      }
-    },
-    "data/minecraft-redux/recipe/food/oven/baked_apple.json": {
-      "type": "minecraft:smelting",
-      "category": "food",
-      "cookingtime": 100,
-      "experience": 0.35,
-      "ingredient": {
-        "item": "minecraft:apple"
-      },
-      "result": {
-        "id": "minecraft-redux:baked_apple",
-        "count": 1
-      }
-    },
-    "data/minecraft-redux/recipe/food/oven/baked_golden_apple.json": {
-      "type": "minecraft:smelting",
-      "category": "food",
-      "cookingtime": 100,
-      "experience": 0.35,
-      "ingredient": {
-        "item": "minecraft:golden_apple"
-      },
-      "result": {
-        "id": "minecraft-redux:baked_golden_apple",
-        "count": 1
-      }
-    },
     "data/minecraft-redux/recipe/food/oven/baked_potato.json": {
       "type": "minecraft:smelting",
       "category": "food",
@@ -5190,32 +3983,6 @@
         "count": 1
       }
     },
-    "data/minecraft-redux/recipe/food/oven/baked_pumpkin.json": {
-      "type": "minecraft:smelting",
-      "category": "food",
-      "cookingtime": 100,
-      "experience": 0.35,
-      "ingredient": {
-        "item": "minecraft:pumpkin"
-      },
-      "result": {
-        "id": "minecraft-redux:baked_pumpkin",
-        "count": 1
-      }
-    },
-    "data/minecraft-redux/recipe/food/oven/braised_brown_mushroom.json": {
-      "type": "minecraft:smelting",
-      "category": "food",
-      "cookingtime": 100,
-      "experience": 0.35,
-      "ingredient": {
-        "item": "minecraft:brown_mushroom"
-      },
-      "result": {
-        "id": "minecraft-redux:braised_brown_mushroom",
-        "count": 1
-      }
-    },
     "data/minecraft-redux/recipe/food/oven/braised_crimson_fungus.json": {
       "type": "minecraft:smelting",
       "category": "food",
@@ -5226,19 +3993,6 @@
       },
       "result": {
         "id": "minecraft-redux:braised_crimson_fungus",
-        "count": 1
-      }
-    },
-    "data/minecraft-redux/recipe/food/oven/braised_red_mushroom.json": {
-      "type": "minecraft:smelting",
-      "category": "food",
-      "cookingtime": 100,
-      "experience": 0.35,
-      "ingredient": {
-        "item": "minecraft:red_mushroom"
-      },
-      "result": {
-        "id": "minecraft-redux:braised_red_mushroom",
         "count": 1
       }
     },

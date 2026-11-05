@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "minecraft-redux:braised_brown_mushroom"
+            "items": "minecraft:brown_mushroom"
           }
         ]
       },

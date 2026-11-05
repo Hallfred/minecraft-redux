@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "minecraft-redux:baked_golden_apple"
+            "items": "minecraft:golden_apple"
           }
         ]
       },
