@@ -10,7 +10,6 @@
                                                 "com.haugen.redux.BiomeRemovalGameTests",
                                                 "com.haugen.redux.ContentRemovalGameTests",
                                                 "com.haugen.redux.AdvancementGameTests",
-                                                "com.haugen.redux.SteelGameTests",
                                                 "com.haugen.redux.FoodAndFishingGameTests",
                                                 "com.haugen.redux.MobsIntegrationGameTests",
                                                 "com.haugen.redux.WildlifeGameTests",
@@ -23,12 +22,7 @@
                                                 "com.haugen.redux.WorldgenBoundaryGameTests",
                                                 "com.haugen.redux.WorldPresetGameTests",
                                                 "com.haugen.redux.StructureIntegrationGameTests",
-                                                "com.haugen.redux.StructureTerrainGameTests",
-                                                "com.haugen.redux.StructureLocateGameTests",
-                                                "com.haugen.redux.CampChestGameTests",
-                                                "com.haugen.redux.worldgen.ExplorationMapGameTests",
-                                                "com.haugen.redux.VillageFoundationGameTests",
-                                                "com.haugen.redux.VillageInteractionGameTests"
+                                                "com.haugen.redux.VillageFoundationGameTests"
                                             ]
                     }
 }

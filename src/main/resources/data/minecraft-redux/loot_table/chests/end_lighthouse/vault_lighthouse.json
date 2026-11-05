@@ -44,23 +44,7 @@
       "bonus_rolls": 0,
       "entries": [
         {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:exploration_map",
-              "decoration": "target_x",
-              "destination": "minecraft-redux:end_castle",
-              "zoom": 2,
-              "skip_existing_chunks": false
-            },
-            {
-              "function": "minecraft:set_components",
-              "components": {
-                "minecraft:item_name": "{'translate': 'item.dnt.filled_map.end_castle', 'fallback': 'End Castle Map', 'italic': false}"
-              }
-            }
-          ],
-          "name": "minecraft:map"
+          "type": "minecraft:empty"
         }
       ]
     },

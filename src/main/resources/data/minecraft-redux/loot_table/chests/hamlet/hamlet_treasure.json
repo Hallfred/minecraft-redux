@@ -273,24 +273,7 @@
       "bonus_rolls": 0,
       "entries": [
         {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:exploration_map",
-              "decoration": "red_x",
-              "destination": "minecraft-redux:piglin_donjon",
-              "zoom": 4,
-              "skip_existing_chunks": false
-            },
-            {
-              "function": "minecraft:set_components",
-              "components": {
-                "minecraft:map_color": 5973037,
-                "minecraft:item_name": "{'translate': 'item.dnt.filled_map.piglin_outstation', 'fallback': 'Piglin Donjon Map', 'italic': false}"
-              }
-            }
-          ],
-          "name": "minecraft:map"
+          "type": "minecraft:empty"
         }
       ],
       "rolls": 1

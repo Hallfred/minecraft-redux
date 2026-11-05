@@ -95,24 +95,7 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:exploration_map",
-              "decoration": "mansion",
-              "destination": "minecraft-redux:illager_manor",
-              "zoom": 4,
-              "skip_existing_chunks": false
-            },
-            {
-              "function": "minecraft:set_components",
-              "components": {
-                "minecraft:map_color": 5973037,
-                "minecraft:item_name": "{'translate': 'item.dnt.filled_map.pillager_outpost', 'fallback': 'Woodland Mansion Map', 'italic': false}"
-              }
-            }
-          ],
-          "name": "minecraft:map"
+          "type": "minecraft:empty"
         }
       ]
     }

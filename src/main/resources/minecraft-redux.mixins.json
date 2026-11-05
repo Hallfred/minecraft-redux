@@ -16,6 +16,7 @@
     "StructureLocateRingAccess",
     "ExplorationMapFunctionMixin",
     "ExplorationMapItemMixin",
+    "StructureMapLootMixin",
     "StructureDecorationMixin",
     "StructureFeatureScopeMixin",
     "StructureFeatureClearanceMixin",

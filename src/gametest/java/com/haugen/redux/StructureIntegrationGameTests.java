@@ -29,6 +29,86 @@ import java.util.Set;
 
 public class StructureIntegrationGameTests implements FabricGameTest {
     @GameTest(template = EMPTY_STRUCTURE)
+    public void structureLootExcludesMapsBeforeSearchingAndPreservesOtherItems(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var table = LootTable.DIRECT_CODEC.parse(level.registryAccess().createSerializationContext(JsonOps.INSTANCE), JsonParser.parseString("""
+                {"type":"minecraft:chest","pools":[
+                  {"rolls":1,"entries":[{"type":"minecraft:item","name":"minecraft:map",
+                    "functions":[{"function":"minecraft:exploration_map","destination":"minecraft-redux:illager_manor"},
+                      {"function":"minecraft:set_name","name":{"text":"Blocked explorer map"},"target":"item_name"}]}]},
+                  {"rolls":1,"entries":[{"type":"minecraft:item","name":"minecraft:filled_map"}]},
+                  {"rolls":1,"entries":[{"type":"minecraft:item","name":"minecraft:map"}]},
+                  {"rolls":1,"entries":[{"type":"minecraft:item","name":"minecraft:diamond"}]}]}
+                """)).getOrThrow();
+        var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN,
+                        net.minecraft.world.phys.Vec3.atCenterOf(helper.absolutePos(BlockPos.ZERO)))
+                .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
+        var emptyComponents = ItemStack.EMPTY.getComponentsPatch();
+        var before = level.getFreeMapId();
+        var loot = table.getRandomItems(params);
+        var after = level.getFreeMapId();
+        helper.assertTrue(after.id() == before.id() + 1, "Structure loot must not allocate map IDs or queue explorer-map searches");
+        helper.assertTrue(loot.size() == 2 && loot.stream().anyMatch(stack -> stack.is(net.minecraft.world.item.Items.DIAMOND))
+                        && loot.stream().anyMatch(stack -> stack.is(net.minecraft.world.item.Items.MAP)),
+                "Ordinary loot and blank maps must survive while exploration and prefilled maps are excluded");
+        try {
+            table.getRandomItemsRaw(params, stack -> {
+                if (stack.is(net.minecraft.world.item.Items.DIAMOND)) throw new IllegalStateException("test map scope cleanup");
+            });
+            helper.fail("The test consumer must throw");
+        } catch (IllegalStateException expected) {
+            helper.assertTrue("test map scope cleanup".equals(expected.getMessage()), "Unexpected loot failure");
+        }
+        helper.assertTrue(!com.haugen.redux.worldgen.StructureMapLoot.active(), "Loot failures must release structure-map policy");
+        for (String name : List.of("shipwreck_map", "underwater_ruin_big", "underwater_ruin_small")) {
+            var vanilla = level.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE,
+                    ResourceLocation.withDefaultNamespace("chests/" + name)));
+            helper.assertTrue(vanilla != LootTable.EMPTY, "Vanilla structure loot must be loaded: " + name);
+            for (int seed = 0; seed < 8; seed++) {
+                var previous = level.getFreeMapId();
+                var drops = vanilla.getRandomItems(params, seed);
+                var next = level.getFreeMapId();
+                helper.assertTrue(next.id() == previous.id() + 1
+                                && drops.stream().noneMatch(stack -> stack.is(net.minecraft.world.item.Items.FILLED_MAP)),
+                        "Vanilla structure loot must not allocate map IDs or supply exploration maps: " + name);
+            }
+        }
+        helper.assertTrue(ItemStack.EMPTY.getComponentsPatch().equals(emptyComponents),
+                "Naming functions after a removed map must not mutate the global empty stack");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void nestedStructureLootCannotBypassMapPolicy(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var table = LootTable.DIRECT_CODEC.parse(level.registryAccess().createSerializationContext(JsonOps.INSTANCE), JsonParser.parseString("""
+                {"type":"minecraft:chest","pools":[{"rolls":1,"entries":[
+                  {"type":"minecraft:loot_table","value":"minecraft-redux-gametest:nested_structure_map"}]}]}
+                """)).getOrThrow();
+        var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN,
+                        net.minecraft.world.phys.Vec3.atCenterOf(helper.absolutePos(BlockPos.ZERO)))
+                .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
+        var before = level.getFreeMapId();
+        var loot = table.getRandomItems(params);
+        var after = level.getFreeMapId();
+        helper.assertTrue(after.id() == before.id() + 1 && loot.size() == 1 && loot.getFirst().is(net.minecraft.world.item.Items.DIAMOND),
+                "Generic nested tables must inherit structure policy without losing unrelated loot");
+        var generic = LootTable.DIRECT_CODEC.parse(level.registryAccess().createSerializationContext(JsonOps.INSTANCE), JsonParser.parseString("""
+                {"type":"minecraft:generic","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"minecraft:filled_map"}]}]}
+                """)).getOrThrow();
+        var outside = generic.getRandomItems(params);
+        helper.assertTrue(outside.size() == 1 && outside.getFirst().is(net.minecraft.world.item.Items.FILLED_MAP),
+                "Structure loot policy must not leak into non-structure rewards");
+        var container = new net.minecraft.world.SimpleContainer(9);
+        generic.fill(container, params, 1);
+        helper.assertTrue(container.isEmpty() && !com.haugen.redux.worldgen.StructureMapLoot.active(),
+                "Container filling must enforce map policy even for generic data-pack tables, then release its scope");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
     public void bastionsAreRemovedWithoutDisablingOtherNetherStructures(GameTestHelper helper) {
         var level = helper.getLevel();
         var access = level.registryAccess();
@@ -318,11 +398,7 @@ public class StructureIntegrationGameTests implements FabricGameTest {
         if (!json.isJsonObject()) return;
         var object = json.getAsJsonObject();
         if (object.has("function") && object.get("function").getAsString().equals("minecraft:exploration_map")) {
-            var id = ResourceLocation.parse(object.get("destination").getAsString());
-            var tag = helper.getLevel().registryAccess().registryOrThrow(Registries.STRUCTURE)
-                    .getTag(net.minecraft.tags.TagKey.create(Registries.STRUCTURE, id));
-            helper.assertTrue(tag.isPresent() && tag.get().stream().anyMatch(structure -> structure.value().biomes().size() > 0),
-                    "Exploration map must locate an enabled structure: " + id);
+            helper.fail("Exploration maps must not be authored into structure loot: " + source);
         }
         if (object.has("type") && object.get("type").getAsString().equals("minecraft:loot_table")
                 && object.has("value") && object.get("value").isJsonPrimitive()) {

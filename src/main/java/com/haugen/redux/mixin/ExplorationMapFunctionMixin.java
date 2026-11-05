@@ -1,6 +1,7 @@
 package com.haugen.redux.mixin;
 
 import com.haugen.redux.worldgen.ExplorationMaps;
+import com.haugen.redux.worldgen.StructureMapLoot;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.tags.TagKey;
@@ -29,6 +30,12 @@ public abstract class ExplorationMapFunctionMixin {
     @Inject(method = "run", at = @At("HEAD"), cancellable = true)
     private void redux$queueMapSearch(ItemStack stack, LootContext context, CallbackInfoReturnable<ItemStack> cir) {
         if (!stack.is(Items.MAP)) return;
+        if (StructureMapLoot.active()) {
+            // Reject before allocating a map ID or queuing any structure generation/search.
+            // Later loot functions can still set names/components; never give them the shared EMPTY singleton.
+            cir.setReturnValue(new ItemStack(Items.AIR, 0));
+            return;
+        }
         var origin = context.getParamOrNull(LootContextParams.ORIGIN);
         if (origin != null) cir.setReturnValue(ExplorationMaps.create(context.getLevel(), BlockPos.containing(origin),
                 destination, mapDecoration, zoom, searchRadius, skipKnownStructures));
