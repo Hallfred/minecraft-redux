@@ -41,9 +41,8 @@ public abstract class ReduxLightTextureMixin {
         float gamma = minecraft.options.gamma().get().floatValue() * config.gammaInfluence;
         for (int sky = 0; sky < 16; sky++) {
             for (int block = 0; block < 16; block++) {
-                int gray = Math.round(255.0F * BetaLightCurve.brightness(block, sky, skyDarken,
-                    config.minimumBrightness, gamma));
-                lightPixels.setPixelRGBA(block, sky, 0xFF000000 | gray << 16 | gray << 8 | gray);
+                lightPixels.setPixelRGBA(block, sky, BetaLightCurve.lightmapColor(block, sky, skyDarken,
+                    config.minimumBrightness, gamma, config.coloredLighting ? config.coloredLightStrength : 0));
             }
         }
     }

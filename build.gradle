@@ -1,6 +1,7 @@
 plugins {
     id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
     id 'maven-publish'
+    id 'com.github.node-gradle.node' version '7.1.0'
 }
 
 repositories {
@@ -94,13 +95,20 @@ tasks.named('sourcesJar') {
 
 // Datagen itself needs processed resources, so use two Gradle invocations for a
 // release (scripts/release.*). Ordinary builds reject stale merged tag inputs.
-def generateAdvancements = tasks.register('generateAdvancements', Exec) {
-    group = 'fabric'
-    commandLine 'node', 'scripts/generate-advancements.mjs'
+// Keep the generator runtime independent of the terminal/IDE PATH and outside build/ for clean builds.
+node {
+    download = true
+    version = '24.22.1'
 }
-def verifyAdvancements = tasks.register('verifyAdvancements', Exec) {
+
+def generateAdvancements = tasks.register('generateAdvancements', com.github.gradle.node.task.NodeTask) {
+    group = 'fabric'
+    script = file('scripts/generate-advancements.mjs')
+}
+def verifyAdvancements = tasks.register('verifyAdvancements', com.github.gradle.node.task.NodeTask) {
     group = 'verification'
-    commandLine 'node', 'scripts/generate-advancements.mjs', '--check'
+    script = file('scripts/generate-advancements.mjs')
+    args = ['--check']
 }
 tasks.named('runDatagen') { dependsOn generateAdvancements }
 tasks.named('processResources') { mustRunAfter generateAdvancements }
@@ -151,6 +159,11 @@ tasks.named('check') { dependsOn verifyGeneratedTags, verifyAdvancements }
 tasks.named('runGameTest', JavaExec) {
     def runtimeVersion = providers.gradleProperty('gameTestJavaVersion').getOrElse('25').toInteger()
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(runtimeVersion) }
+}
+
+// IDE runs use Java atmosphere defaults; opt into saved settings for player-configuration testing.
+tasks.named('runClient', JavaExec) {
+    systemProperty 'redux.atmosphere.useConfig', providers.gradleProperty('atmosphereUseConfig').getOrElse('false')
 }
 
 jar {

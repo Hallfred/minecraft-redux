@@ -49,8 +49,7 @@ public class MinecraftReduxClient implements ClientModInitializer {
             com.haugen.redux.client.entity.animation.animator.KeyframeAnimator.clearBindings();
         });
         FoodHud.register();
-        var atmosphere = com.haugen.redux.client.atmosphere.AtmosphereConfig.INSTANCE;
-        MinecraftRedux.LOGGER.info("Redux atmosphere loaded (enabled={})", atmosphere.enabled);
+        com.haugen.redux.client.atmosphere.AtmosphereRendering.register();
         ThemedBiomeEffects.register();
         for (var set : WoodContent.sets()) {
             BlockRenderLayerMap.INSTANCE.putBlock(set.tree().leaves, RenderType.cutoutMipped());

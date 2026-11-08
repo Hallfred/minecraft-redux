@@ -1,4 +1,4 @@
-// Authored advancement catalog. Run with node scripts/generate-advancements.mjs.
+// Authored advancement catalog. Run the Gradle generateAdvancements task.
 import { mkdirSync, readFileSync, writeFileSync, readdirSync, unlinkSync } from 'node:fs';
 const check = process.argv.includes('--check');
 const emitted = new Set();
@@ -6,7 +6,7 @@ const emit = (path, text) => {
   emitted.add(path);
   if (check) {
     let actual; try { actual = readFileSync(path, 'utf8').replaceAll('\r\n', '\n'); } catch {}
-    if (actual !== text) throw new Error('Stale advancement output: ' + path + '. Run node scripts/generate-advancements.mjs');
+    if (actual !== text) throw new Error('Stale advancement output: ' + path + '. Run the Gradle generateAdvancements task.');
   } else writeFileSync(path, text);
 };
 const ns = 'minecraft-redux:';
@@ -122,7 +122,7 @@ tag('entity_type','advancement_hostiles',['blaze','bogged','breeze','cave_spider
 for (const file of readdirSync(dir).filter(file => file.endsWith('.json'))) {
   const path = dir + '/' + file;
   if (emitted.has(path)) continue;
-  if (check) throw new Error('Stale advancement output: ' + path + '. Regenerate the advancement catalog.');
+  if (check) throw new Error('Stale advancement output: ' + path + '. Run the Gradle generateAdvancements task.');
   unlinkSync(path);
 }
 console.log((check ? "Verified " : "Wrote ") + rows.length + " advancements, including the root.");

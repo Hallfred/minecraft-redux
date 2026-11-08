@@ -42,4 +42,4 @@ Run these as separate invocations because datagen itself needs processed resourc
 .\gradlew.bat runGameTest build
 ```
 
-Node.js must be available for advancement generation and verification. CI additionally exercises the advertised Java 21 game runtime; the build toolchain uses Java 25.
+Gradle downloads and caches the pinned Node.js 24.22.1 runtime in `.gradle/nodejs` for advancement generation and verification. No global Node.js installation or PATH changes are required; the first run needs network access, and `clean` keeps the runtime cache. Dependency verification pins the downloaded archives. CI additionally exercises the advertised Java 21 game runtime; the build toolchain uses Java 25.
