@@ -1,6 +1,5 @@
 package com.haugen.redux.entity.animation;
 
-import com.haugen.redux.entity.animation.animator.context.KeyframeAnimationContext;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationHolder;
 import java.util.Collection;
 import java.util.HashMap;
@@ -9,13 +8,13 @@ import net.minecraft.resources.ResourceLocation;
 
 /** Owns playback transitions. Auxiliary channels can run independently of an exclusive pose channel. */
 public final class AnimationController {
-    private final Map<ResourceLocation, KeyframeAnimationContext> contexts = new HashMap<>();
+    private final Map<ResourceLocation, AnimationState> contexts = new HashMap<>();
 
     public void register(AnimationHolder animation) {
-        contexts.computeIfAbsent(animation.key(), ignored -> new KeyframeAnimationContext());
+        contexts.computeIfAbsent(animation.key(), ignored -> new AnimationState());
     }
 
-    public KeyframeAnimationContext context(AnimationHolder animation) {
+    public AnimationState context(AnimationHolder animation) {
         var context = contexts.get(animation.key());
         if (context == null) throw new IllegalArgumentException("Untracked animation: " + animation.key());
         return context;
@@ -26,7 +25,7 @@ public final class AnimationController {
     }
 
     public boolean select(Collection<AnimationHolder> channel, AnimationHolder selected, int tick) {
-        if (context(selected).isRunning()) return false;
+        if (context(selected).isStarted()) return false;
         for (var animation : channel) {
             if (!animation.key().equals(selected.key())) context(animation).stop();
         }
@@ -36,9 +35,5 @@ public final class AnimationController {
 
     public void stop(AnimationHolder animation) {
         context(animation).stop();
-    }
-
-    public void stopAll() {
-        contexts.values().forEach(KeyframeAnimationContext::stop);
     }
 }

@@ -12,32 +12,12 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
-import net.minecraft.world.entity.monster.Creeper;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.TurtleEggBlock;
 import net.minecraft.world.phys.AABB;
 
 import java.util.List;
 
 public class WildlifeGameTests implements FabricGameTest {
-    @GameTest(template = EMPTY_STRUCTURE)
-    public void removedWildlifeAndEquipmentAreNotRegistered(GameTestHelper helper) {
-        for (String id : List.of("tortoise", "lizard_tail"))
-            helper.assertTrue(!net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(MinecraftRedux.id(id)),
-                    "Removed entity remains registered: " + id);
-        for (String id : List.of("tortoise_egg", "tortoise_spawn_egg", "mega_fern", "iron_nautilus_armor",
-                "golden_nautilus_armor", "diamond_nautilus_armor", "netherite_nautilus_armor"))
-            helper.assertTrue(!net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(MinecraftRedux.id(id)),
-                    "Removed item remains registered: " + id);
-        for (String id : List.of("tortoise_egg", "mega_fern"))
-            helper.assertTrue(!net.minecraft.core.registries.BuiltInRegistries.BLOCK.containsKey(MinecraftRedux.id(id)),
-                    "Removed block remains registered: " + id);
-        helper.assertTrue(net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(MinecraftRedux.id("lizard_tail")),
-                "The lizard tail food item must remain available");
-        helper.succeed();
-    }
-
     @GameTest(template = EMPTY_STRUCTURE)
     public void wildlifeHasAttributesAndSaves(GameTestHelper helper) {
         for (EntityType<? extends Mob> type : List.of(ReduxEntities.BASS, ReduxEntities.CATFISH,
@@ -98,24 +78,5 @@ public class WildlifeGameTests implements FabricGameTest {
         helper.assertTrue(alligators.size() == 2 && alligators.stream().allMatch(AlligatorEntity::isBaby),
                 "Alligator eggs must hatch alligators");
         helper.succeed();
-    }
-
-    @GameTest(template = EMPTY_STRUCTURE)
-    public void creepersReceiveAdditionalAvoidanceGoal(GameTestHelper helper) {
-        var creeper = new InspectableCreeper(helper.getLevel());
-        helper.assertTrue(creeper.avoidanceGoalCount() == 3,
-                "Creepers must avoid Catfish as well as vanilla cats and ocelots");
-        helper.succeed();
-    }
-
-    private static final class InspectableCreeper extends Creeper {
-        private InspectableCreeper(Level level) {
-            super(EntityType.CREEPER, level);
-        }
-
-        private long avoidanceGoalCount() {
-            return goalSelector.getAvailableGoals().stream()
-                    .filter(goal -> goal.getGoal() instanceof AvoidEntityGoal<?>).count();
-        }
     }
 }

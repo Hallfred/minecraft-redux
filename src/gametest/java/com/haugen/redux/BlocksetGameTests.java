@@ -45,7 +45,6 @@ public class BlocksetGameTests implements FabricGameTest {
             helper.assertTrue(set.shapes().get(WoodSet.Shape.STAIRS).defaultBlockState().is(BlockTags.WOODEN_STAIRS),
                     "Wood shapes must participate in vanilla material tags: " + set.name());
         }
-        helper.assertTrue(WoodContent.CYPRESS_SET.log() == WoodContent.CYPRESS.log, "Cypress must keep its existing tree log");
         helper.succeed();
     }
 

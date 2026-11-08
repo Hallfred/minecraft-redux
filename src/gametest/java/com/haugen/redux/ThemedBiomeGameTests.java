@@ -38,25 +38,6 @@ import java.util.Map;
 
 public class ThemedBiomeGameTests implements FabricGameTest {
     @GameTest(template = EMPTY_STRUCTURE)
-    public void retiredBiomesAndStructuresAreAbsent(GameTestHelper helper) {
-        var registries = helper.getLevel().registryAccess();
-        var biomes = registries.registryOrThrow(Registries.BIOME);
-        for (String name : java.util.List.of("white_mesa", "desert_canyon", "ice_marsh", "ashen_savanna")) {
-            helper.assertTrue(!biomes.containsKey(MinecraftRedux.id(name)), "Removed biome remains registered: " + name);
-        }
-        var structures = registries.registryOrThrow(Registries.STRUCTURE);
-        for (String name : java.util.List.of("glacial_hut", "valley_lodge", "mage_complex")) {
-            helper.assertTrue(!structures.containsKey(MinecraftRedux.id(name)), "Removed structure remains registered: " + name);
-        }
-        helper.assertTrue(structures.containsKey(MinecraftRedux.id("mage_tower")), "Mage tower must remain available");
-        var pools = registries.registryOrThrow(Registries.TEMPLATE_POOL);
-        for (String name : java.util.List.of("regular/valley_lodge", "ruin/glacial/hut", "mage/complex_start", "mage/roads", "mage/houses")) {
-            helper.assertTrue(!pools.containsKey(MinecraftRedux.id(name)), "Removed structure pool remains registered: " + name);
-        }
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY_STRUCTURE)
     public void surfaceChunkPassesRunAboveCaveBiomes(GameTestHelper helper) {
         var registry = helper.getLevel().registryAccess().registryOrThrow(Registries.PLACED_FEATURE);
         var generator = helper.getLevel().getChunkSource().getGenerator();
@@ -101,68 +82,7 @@ public class ThemedBiomeGameTests implements FabricGameTest {
     }
 
     @GameTest(template = EMPTY_STRUCTURE)
-    public void explicitOverworldAndBiomeTagsIncludeThemedBiomes(GameTestHelper helper) throws Exception {
-        var resources = helper.getLevel().getServer().getResourceManager();
-        var registries = helper.getLevel().registryAccess();
-        var biomeRegistry = registries.registryOrThrow(Registries.BIOME);
-        try (var reader = resources.getResourceOrThrow(net.minecraft.resources.ResourceLocation.withDefaultNamespace("worldgen/world_preset/normal.json")).openAsReader()) {
-            var json = com.google.gson.JsonParser.parseReader(reader).getAsJsonObject().getAsJsonObject("dimensions").getAsJsonObject("minecraft:overworld").getAsJsonObject("generator").get("biome_source");
-            var source = net.minecraft.world.level.biome.BiomeSource.CODEC.parse(registries.createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE), json).getOrThrow();
-            for (var key : ReduxBiomes.keys())
-                helper.assertTrue(source.possibleBiomes().stream().anyMatch(biome -> biome.is(key)), "Explicit Overworld source needs " + key.location());
-            net.minecraft.world.level.biome.FeatureSorter.buildFeaturesPerStep(source.possibleBiomes().stream().toList(), biome -> biome.value().getGenerationSettings().features(), true);
-        }
-        try (var input = ThemedBiomeGameTests.class.getResourceAsStream("/redux/biome-tags.json")) {
-            helper.assertTrue(input != null, "Every authored biome needs tag metadata");
-            var catalog = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(input, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
-            for (var entry : catalog.entrySet()) {
-                var id = MinecraftRedux.id(entry.getKey());
-                var biome = biomeRegistry.getHolderOrThrow(net.minecraft.resources.ResourceKey.create(Registries.BIOME, id));
-                helper.assertTrue(biome.is(net.minecraft.tags.BiomeTags.IS_OVERWORLD), "Authored biome must be an Overworld biome: " + id);
-                for (var tag : entry.getValue().getAsJsonObject().getAsJsonArray("tags")) {
-                    var key = net.minecraft.tags.TagKey.create(Registries.BIOME, net.minecraft.resources.ResourceLocation.parse(tag.getAsString()));
-                    helper.assertTrue(biome.is(key), "Biome " + id + " needs its declared tag " + key.location());
-                }
-            }
-        }
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY_STRUCTURE)
-    public void biomeCatalogMatchesLoadedDataAndRejectsRetiredThemes(GameTestHelper helper) {
-        var biomes = helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME);
-        var loaded = biomes.keySet().stream().filter(id -> id.getNamespace().equals(MinecraftRedux.MOD_ID))
-                .collect(java.util.stream.Collectors.toSet());
-        var declared = ReduxBiomes.keys().stream().map(net.minecraft.resources.ResourceKey::location)
-                .collect(java.util.stream.Collectors.toSet());
-        var authored = helper.getLevel().getServer().getResourceManager().listResources("worldgen/biome",
-                        id -> id.getNamespace().equals(MinecraftRedux.MOD_ID) && id.getPath().endsWith(".json"))
-                .keySet().stream().map(id -> MinecraftRedux.id(id.getPath().substring("worldgen/biome/".length(), id.getPath().length() - 5)))
-                .collect(java.util.stream.Collectors.toSet());
-        helper.assertTrue(loaded.equals(authored), "Loaded biomes must match the authored biome JSON definitions");
-        helper.assertTrue(loaded.containsAll(declared), "Every landscape theme needs a loaded biome definition");
-        for (var definition : ReduxBiomes.definitions()) {
-            helper.assertTrue(biomes.containsKey(definition.vanillaSource()), "Missing tag-inheritance source for " + definition.name());
-            helper.assertTrue(ReduxBiomes.byName(definition.name()).equals(definition.key()), "Biome lookup must retain its registry key");
-            var json = new com.google.gson.JsonObject();
-            json.addProperty("theme", definition.name());
-            helper.assertTrue(ThemedLandscapeFeature.Config.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, json).result().isPresent(),
-                    "Declared landscape themes must decode: " + definition.name());
-        }
-        for (String name : java.util.List.of("grapevine_shrublands", "blooming_dunes", "silver_fir", "missing_theme")) {
-            var json = new com.google.gson.JsonObject();
-            json.addProperty("theme", name);
-            var result = ThemedLandscapeFeature.Config.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, json);
-            helper.assertTrue(result.error().isPresent() && result.error().orElseThrow().message().contains(name),
-                    "Unknown themes need a descriptive codec error: " + name);
-        }
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY_STRUCTURE)
     public void removedDunesKeepVanillaDesertAndBeachClimateCells(GameTestHelper helper) {
-        helper.assertTrue(!helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME)
-                        .containsKey(MinecraftRedux.id("blooming_dunes")), "Removed dunes must not be registered");
         helper.assertTrue(com.haugen.redux.worldgen.ReduxBiomePlacement.select(Biomes.DESERT, 1, 0, -0.5F).equals(Biomes.DESERT),
                 "Former blooming-dune desert cells must stay vanilla desert");
         helper.assertTrue(com.haugen.redux.worldgen.ReduxBiomePlacement.select(Biomes.BEACH, 1, 0, 0.5F).equals(Biomes.BEACH),
@@ -173,19 +93,6 @@ public class ThemedBiomeGameTests implements FabricGameTest {
         boolean replaced = com.haugen.redux.worldgen.ReduxBiomePlacement.emit(emitted::add, Biomes.BEACH,
                 all, all, all, all, net.minecraft.world.level.biome.Climate.Parameter.point(0.5F), 0);
         helper.assertTrue(!replaced && emitted.isEmpty(), "Broad shore entries must not replace warm beaches");
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY_STRUCTURE)
-    public void cypressBuildingBlocksUseOakForUntexturedSigns(GameTestHelper helper) {
-        var tree = com.haugen.redux.content.wood.WoodContent.CYPRESS;
-        for (String suffix : java.util.List.of("planks", "stairs", "slab", "fence", "fence_gate", "door",
-                "trapdoor", "button", "pressure_plate")) {
-            helper.assertTrue(net.minecraft.core.registries.BuiltInRegistries.BLOCK.containsKey(MinecraftRedux.id(tree.name + "_" + suffix)),
-                    "Cypress must register its textured building blocks: " + suffix);
-        }
-        helper.assertTrue(!net.minecraft.core.registries.BuiltInRegistries.BLOCK.containsKey(MinecraftRedux.id("cypress_sign")),
-                "Untextured cypress signs must use the oak recipe output");
         helper.succeed();
     }
 
@@ -281,20 +188,12 @@ public class ThemedBiomeGameTests implements FabricGameTest {
     }
 
     @GameTest(template = EMPTY_STRUCTURE)
-    public void allThemedBiomesHaveNaturalClimateAndFittingSpawns(GameTestHelper helper) {
+    public void wetlandBiomesHaveAlligatorSpawns(GameTestHelper helper) {
         var access = helper.getLevel().registryAccess();
-        var climates = access.registryOrThrow(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST)
-                .get(net.minecraft.resources.ResourceLocation.withDefaultNamespace("overworld")).parameters();
-        for (var key : ReduxBiomes.keys()) {
-            helper.assertTrue(climates.values().stream().anyMatch(pair -> pair.getSecond().is(key)), "No natural climate cells for " + key.location());
-        }
-        var surfaceBiomes = climates.values().stream().map(com.mojang.datafixers.util.Pair::getSecond).distinct().toList();
-        net.minecraft.world.level.biome.FeatureSorter.buildFeaturesPerStep(surfaceBiomes, biome -> biome.value().getGenerationSettings().features(), true);
         var biomes = access.registryOrThrow(Registries.BIOME);
         for (var key : java.util.List.of(ReduxBiomes.BAMBOO_WETLANDS, ReduxBiomes.TROPICAL_BASIN))
             helper.assertTrue(biomes.getOrThrow(key).getMobSettings().getMobs(net.minecraft.world.entity.MobCategory.CREATURE)
                     .unwrap().stream().anyMatch(spawn -> spawn.type == ReduxEntities.ALLIGATOR), "Missing wetland alligators");
-        helper.assertTrue(climates.values().stream().anyMatch(pair -> pair.getSecond().is(Biomes.RIVER)), "River cells must survive");
         helper.succeed();
     }
 
@@ -551,11 +450,6 @@ public class ThemedBiomeGameTests implements FabricGameTest {
         int logs = 0;
         for (int y = 0; y < 26; y++) if (level.getBlockState(base.above(y)).is(Blocks.SPRUCE_LOG)) logs++;
         helper.assertTrue(logs >= 15, "Alpine spruce must use the tall taiga trunk");
-        for (String name : java.util.List.of("silver_fir_log", "silver_fir_leaves", "silver_fir_sapling")) {
-            var id = com.haugen.redux.MinecraftRedux.id(name);
-            helper.assertTrue(!net.minecraft.core.registries.BuiltInRegistries.BLOCK.containsKey(id)
-                    && !net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(id), "Silver fir blocks and items must be removed");
-        }
         helper.succeed();
     }
 

@@ -129,8 +129,6 @@ public final class StructureLocateSearch {
 
     private record Group(StructurePlacement placement, Set<Holder<Structure>> structures) {}
 
-    public enum Outcome { RUNNING, FOUND, EXHAUSTED, TIMED_OUT, CANCELLED, FAILED }
-
     public static final class Search {
         private final ServerLevel level;
         private final BlockPos origin;
@@ -148,7 +146,6 @@ public final class StructureLocateSearch {
         private boolean foundOnRing;
         private record Pending(Group group, ChunkPos pos, CompletableFuture<ChunkResult<ChunkAccess>> future, ChunkTicket lease) {}
         private Pending pending;
-        private volatile Outcome outcome = Outcome.RUNNING;
         private Pair<BlockPos, Holder<Structure>> best;
         private StructureStart bestStart;
 
@@ -170,20 +167,17 @@ public final class StructureLocateSearch {
         }
 
         public CompletionStage<Pair<BlockPos, Holder<Structure>>> result() { return result.minimalCompletionStage(); }
-        public Outcome outcome() { return outcome; }
-        public boolean isCancelled() { return outcome == Outcome.CANCELLED; }
+        public boolean isCancelled() { return result.isCancelled(); }
 
         public void cancel() {
             if (!level.getServer().isSameThread()) { level.getServer().execute(this::cancel); return; }
             if (result.isDone()) return;
             release();
-            outcome = Outcome.CANCELLED;
             result.cancel(false);
         }
 
         private void fail(Throwable failure) {
             release();
-            outcome = failure instanceof TimeoutException ? Outcome.TIMED_OUT : Outcome.FAILED;
             result.completeExceptionally(failure);
         }
 
@@ -264,7 +258,6 @@ public final class StructureLocateSearch {
         private void complete() {
             if (skipKnown && bestStart != null) level.structureManager().addReference(bestStart);
             release();
-            outcome = best == null ? Outcome.EXHAUSTED : Outcome.FOUND;
             result.complete(best);
         }
 

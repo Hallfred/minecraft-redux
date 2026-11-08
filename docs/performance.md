@@ -35,8 +35,8 @@ Run data generation first, then build, as for normal releases:
 ```
 
 `PerformanceGameTests` checks hash collisions, eviction, extreme coordinates, cache
-scope cleanup and dimension isolation, seeded biome zoom, keyframe boundary equivalence,
-and exact interpolation results with reused storage. Existing game tests also exercise
+scope cleanup and dimension isolation, seeded biome zoom and keyframe boundary equivalence.
+Existing game tests also exercise
 real chunk decoration, structures, foundations, and water effects.
 
 The sampling comparison reproduces the old per-feature map and the shared cache over
@@ -50,9 +50,10 @@ Data generation also runs `ReduxAnimationValidation`, exercising actual client m
 binding, missing bones, repeated frames, replacement definitions, reload invalidation,
 explicit cleanup and speed scaling without opening a game window. It does not change
 generated assets.
-It also compares 2,000 position/rotation interpolation frames, including retargets,
-against the previous replacement-context behaviour and checks that context/vector
-storage is reused. The threshold-query game test verifies early termination and filter
+It also checks rendered position and rotation at fixed progress points, retargets,
+completion and independence between parts and animation types. Expected poses are fixed
+values rather than calculations through a second copy of the interpolation code.
+The threshold-query game test verifies early termination and filter
 and count boundaries. `AnimationSyncGameTests` checks payload reuse across 32 simulated
 recipients, wire-format round trips, reload invalidation, map isolation and cleanup.
 The authored 32-animation snapshot encoded to 301,618 bytes in validation (about

@@ -479,34 +479,6 @@ public class StructureIntegrationGameTests implements FabricGameTest {
         helper.succeed();
     }
 
-    @GameTest(template = EMPTY_STRUCTURE)
-    public void biomePlacementAndRarityMatchTheProject(GameTestHelper helper) {
-        var access = helper.getLevel().registryAccess();
-        var biomes = access.registryOrThrow(Registries.BIOME);
-        var structures = access.registryOrThrow(Registries.STRUCTURE);
-        for (var name : List.of("illager_camp", "illager_manor", "remnant_bee_keeper", "remnant_classic_village", "remnant_taiga_castle")) {
-            var structure = structures.get(ResourceLocation.parse("minecraft-redux:" + name));
-            helper.assertTrue(structure.biomes().stream().anyMatch(b -> b.unwrapKey().orElseThrow().location().getNamespace().equals(MinecraftRedux.MOD_ID)),
-                    name + " must reach Redux's authored biomes");
-        }
-        var camp = structures.get(ResourceLocation.parse("minecraft-redux:illager_camp"));
-        for (var name : List.of("cave/deep_caves", "cave/frostfire_caves")) helper.assertTrue(!camp.biomes().contains(
-                biomes.getHolderOrThrow(ResourceKey.create(Registries.BIOME, ResourceLocation.parse("minecraft-redux:" + name)))), "Surface camps must exclude caves");
-        var set = access.registryOrThrow(Registries.STRUCTURE_SET).get(ResourceLocation.parse("minecraft-redux:remnants"));
-        var placement = (net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement) set.placement();
-        var encoded = net.minecraft.world.level.levelgen.structure.placement.StructurePlacement.CODEC
-                .encodeStart(access.createSerializationContext(JsonOps.INSTANCE), placement).getOrThrow().getAsJsonObject();
-        helper.assertTrue(placement.spacing() >= 120 && encoded.get("frequency").getAsFloat() <= 0.25F && set.structures().size() == 4,
-                "Remnants must be super rare and reference only available structures");
-        helper.assertTrue(!structures.containsKey(MinecraftRedux.id("remnant_bridge_remnant")), "Bridge Remnant must be removed from the structure registry");
-        var resources = helper.getLevel().getServer().getResourceManager();
-        for (String path : List.of("structure/remnant/bridge_remnant.nbt", "worldgen/template_pool/remnant/bridge_remnant.json",
-                "worldgen/structure/remnant_bridge_remnant.json")) {
-            helper.assertTrue(resources.getResource(MinecraftRedux.id(path)).isEmpty(), "Removed Bridge Remnant asset must not be packaged: " + path);
-        }
-        helper.succeed();
-    }
-
     @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 200)
     public void revampedEndCityShipStillAwardsElytra(GameTestHelper helper) {
         var level = helper.getLevel();

@@ -2,7 +2,6 @@ package com.haugen.redux;
 
 import com.haugen.redux.entity.animation.AnimationChannel;
 import com.haugen.redux.entity.animation.animator.Keyframe;
-import com.haugen.redux.entity.animation.animator.context.ModelPartAnimationContext;
 import com.haugen.redux.worldgen.CachedNoiseBiomeSource;
 import com.haugen.redux.worldgen.LandscapeBiomes;
 import com.haugen.redux.util.EntityQueries;
@@ -148,24 +147,6 @@ public class PerformanceGameTests implements FabricGameTest {
                 }
             }
         }
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY_STRUCTURE)
-    public void animationInterpolationReusesStorageWithoutChangingMotion(GameTestHelper helper) {
-        var initial = new Vector3f(1, 2, 3);
-        var target = new Vector3f(9, -7, 15);
-        var context = ModelPartAnimationContext.createWithProgress(0.125F, target, initial);
-        var working = context.getCurrentVector();
-        var expected = new Vector3f(initial);
-        for (int i = 0; i < 1000; i++) {
-            expected.set(Mth.lerp(0.125F, expected.x, target.x), Mth.lerp(0.125F, expected.y, target.y),
-                    Mth.lerp(0.125F, expected.z, target.z));
-            context.recalculateCurrentVector();
-            helper.assertTrue(context.getCurrentVector() == working && working.equals(expected),
-                    "Interpolation must preserve results while reusing its working vector");
-        }
-        helper.assertTrue(initial.equals(new Vector3f(1, 2, 3)), "Interpolation must not mutate the caller's starting vector");
         helper.succeed();
     }
 }

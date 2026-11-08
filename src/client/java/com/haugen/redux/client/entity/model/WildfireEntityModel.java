@@ -97,6 +97,6 @@ public final class WildfireEntityModel<T extends WildfireEntity> extends Hierarc
 
         KeyframeModelAnimator.updateMovementKeyframeAnimations(this, movementAnimation, limbAngle, limbDistance, 1.0F, 1.0F, animationSpeedModifier);
         KeyframeModelAnimator.updateStaticKeyframeAnimation(this, animationContextTracker, WildfireAnimations.SHIELD_ROTATION, currentTick, animationProgress, animationSpeedModifier);
-        KeyframeModelAnimator.updateKeyframeAnimations(this, animationContextTracker, animations, currentTick, animationProgress, animationSpeedModifier);
+        KeyframeModelAnimator.updateKeyframeAnimations(this, animationContextTracker, animations, animationProgress, animationSpeedModifier);
     }
 }

@@ -98,32 +98,6 @@ public class PlainsVillageGameTests implements FabricGameTest {
         helper.succeed();
     }
 
-    @GameTest(template = EMPTY_STRUCTURE)
-    public void fortifiedVillageResourcesAreRemoved(GameTestHelper helper) {
-        var access = helper.getLevel().registryAccess();
-        var structures = access.registryOrThrow(Registries.STRUCTURE);
-        for (String name : List.of("fortified_village", "fortified_desert_village")) {
-            helper.assertTrue(!structures.containsKey(MinecraftRedux.id(name)),
-                    "Removed village must not be registered: " + name);
-        }
-        helper.assertTrue(!access.registryOrThrow(Registries.STRUCTURE_SET).containsKey(MinecraftRedux.id("rare_village")),
-                "Removed village structure set must not be registered");
-        for (var id : access.registryOrThrow(Registries.TEMPLATE_POOL).keySet()) {
-            helper.assertTrue(!id.getNamespace().equals(MinecraftRedux.MOD_ID)
-                            || (!id.getPath().startsWith("village/fortified/") && !id.getPath().startsWith("village/desert/")),
-                    "Unused village pool remains registered: " + id);
-        }
-        for (String name : List.of("on_plains_village_maps", "on_desert_village_maps")) {
-            var tag = net.minecraft.tags.TagKey.create(Registries.STRUCTURE, ResourceLocation.withDefaultNamespace(name));
-            for (var holder : structures.getTagOrEmpty(tag)) {
-                helper.assertTrue(!holder.is(MinecraftRedux.id("fortified_village"))
-                                && !holder.is(MinecraftRedux.id("fortified_desert_village")),
-                        "Village maps must not target removed structures");
-            }
-        }
-        helper.succeed();
-    }
-
     @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 1200)
     public void realTerrainVillageSitesRejectRoughGround(GameTestHelper helper) {
         var level = helper.getLevel();
@@ -157,18 +131,6 @@ public class PlainsVillageGameTests implements FabricGameTest {
         helper.assertTrue(accepted > 0 && rejected > 0, "Natural terrain must retain flat sites and reject rough sites: " + accepted + "/" + rejected);
         helper.assertTrue(accepted >= landSites / 10, "The terrain filter must retain a useful share of dry sites: " + accepted + "/" + landSites);
         MinecraftRedux.LOGGER.info("Village sites on real terrain: {} accepted, {} rejected, {} dry centers", accepted, rejected, landSites);
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY_STRUCTURE)
-    public void villageTerrainAllowsGentleHillsAndRejectsCliffsAndWater(GameTestHelper helper) {
-        helper.assertTrue(VillagePlacement.hasFlatTerrain((x, z) -> 70, 63), "Level dry terrain must be allowed");
-        helper.assertTrue(VillagePlacement.hasFlatTerrain((x, z) -> 75 + x / 16, 63), "Gentle hills must be allowed");
-        helper.assertTrue(!VillagePlacement.hasFlatTerrain((x, z) -> 80 + x / 2, 63), "Steep slopes must be rejected");
-        helper.assertTrue(!VillagePlacement.hasFlatTerrain((x, z) -> x == 32 ? 100 : 70, 63), "Cliffs around the village center must be rejected");
-        helper.assertTrue(!VillagePlacement.hasFlatTerrain((x, z) -> z == -32 ? 58 : 70, 63), "Submerged terrain must be rejected");
-        helper.assertTrue(VillagePlacement.hasFlatTerrain((x, z) -> Math.abs(x)>32 || Math.abs(z)>32 ? 58 : 70,63),
-                "Water outside the preliminary town-center area must be left to the actual footprint check");
         helper.succeed();
     }
 

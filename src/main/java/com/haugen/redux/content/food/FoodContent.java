@@ -26,11 +26,6 @@ public final class FoodContent {
     private static final List<Item> ADDED = new ArrayList<>();
 
     /** Includes native foods with preserved effects and nutrition-derived fallback healing. */
-    public static boolean hasFoodFunction(Item item) {
-        JsonObject definition = DEFINITIONS.get(item);
-        return definition != null && definition.get("edible").getAsBoolean() || FALLBACK_HEALING.containsKey(item);
-    }
-
     public static void register() {
         for (JsonElement element : FoodCatalog.DATA.getAsJsonArray("foods")) {
             JsonObject definition = element.getAsJsonObject();

@@ -12,17 +12,6 @@ public final class ModelPartAnimationContext {
 
     private float progress;
 
-    private ModelPartAnimationContext(
-            int initialTick,
-            int totalTicks,
-            float progress,
-            Vector3f targetVector,
-            Vector3f currentVector
-    ) {
-        this(initialTick, totalTicks, progress, targetVector.x, targetVector.y, targetVector.z,
-                currentVector.x, currentVector.y, currentVector.z);
-    }
-
     private ModelPartAnimationContext(int initialTick, int totalTicks, float progress,
                                       float targetX, float targetY, float targetZ,
                                       float currentX, float currentY, float currentZ) {
@@ -61,35 +50,6 @@ public final class ModelPartAnimationContext {
         this.currentTick = 0;
         this.progress = progress;
         this.targetVector.set(x, y, z);
-    }
-
-    public static ModelPartAnimationContext createWithTicks(
-            int initialTick,
-            int totalTicks,
-            Vector3f targetVector,
-            Vector3f currentVector
-    ) {
-        return new ModelPartAnimationContext(
-                initialTick,
-                totalTicks,
-                0.0F,
-                targetVector,
-                currentVector
-        );
-    }
-
-    public static ModelPartAnimationContext createWithProgress(
-            float progress,
-            Vector3f targetVector,
-            Vector3f currentVector
-    ) {
-        return new ModelPartAnimationContext(
-                0,
-                0,
-                progress,
-                targetVector,
-                currentVector
-        );
     }
 
     public void setCurrentTick(int currentTick) {

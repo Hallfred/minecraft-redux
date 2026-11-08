@@ -70,10 +70,9 @@ public final class RascalEntityModel<T extends RascalEntity> extends Hierarchica
         var movementAnimation = rascal.getMovementAnimation();
         var animations = rascal.getTrackedAnimations();
         var animationContextTracker = rascal.getAnimationContextTracker();
-        var currentTick = rascal.tickCount;
         var animationSpeedModifier = 1.0F;
 
         KeyframeModelAnimator.updateMovementKeyframeAnimations(this, movementAnimation, limbAngle, limbDistance, 1.5F, 2.5F, animationSpeedModifier);
-        KeyframeModelAnimator.updateKeyframeAnimations(this, animationContextTracker, animations, currentTick, animationProgress, animationSpeedModifier);
+        KeyframeModelAnimator.updateKeyframeAnimations(this, animationContextTracker, animations, animationProgress, animationSpeedModifier);
     }
 }

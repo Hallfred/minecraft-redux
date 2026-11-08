@@ -110,11 +110,10 @@ public final class CrabEntityModel<T extends CrabEntity> extends HierarchicalMod
         var movementAnimation = crab.getMovementAnimation();
         var animations = crab.getTrackedAnimations();
         var animationContextTracker = crab.getAnimationContextTracker();
-        var currentTick = crab.tickCount;
         var animationSpeedModifier = 1.0F;
 
         KeyframeModelAnimator.updateMovementKeyframeAnimations(this, movementAnimation, limbAngle, limbDistance, 2.5F, 4.5F, animationSpeedModifier);
-        KeyframeModelAnimator.updateKeyframeAnimations(this, animationContextTracker, animations, currentTick, animationProgress, animationSpeedModifier);
+        KeyframeModelAnimator.updateKeyframeAnimations(this, animationContextTracker, animations, animationProgress, animationSpeedModifier);
     }
 
     public void updateModelPartAnimations(

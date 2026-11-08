@@ -3,7 +3,6 @@ package com.haugen.redux.client.entity.model;
 import com.haugen.redux.client.entity.model.animation.KeyframeModelAnimator;
 import com.haugen.redux.entity.CopperGolemEntity;
 import com.haugen.redux.entity.animation.animator.context.AnimationContextTracker;
-import com.haugen.redux.entity.animation.animator.context.KeyframeAnimationContext;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationHolder;
 import com.haugen.redux.entity.pose.ReduxEntityPose;
 import net.minecraft.client.model.HierarchicalModel;
@@ -99,12 +98,9 @@ public final class CopperGolemEntityModel<T extends CopperGolemEntity> extends H
         }
 
         int initialTick = copperGolem.tickCount - copperGolem.getCurrentKeyframeAnimationTick();
-        int currentTick = copperGolem.tickCount;
 
         AnimationContextTracker animationContextTracker = copperGolem.getAnimationContextTracker();
-        KeyframeAnimationContext keyframeAnimationContext = animationContextTracker.get(animation);
-        keyframeAnimationContext.start(initialTick);
-        keyframeAnimationContext.setCurrentTick(currentTick);
+        animationContextTracker.get(animation).start(initialTick);
     }
 
     public void updateAnimations(
@@ -116,10 +112,9 @@ public final class CopperGolemEntityModel<T extends CopperGolemEntity> extends H
         var movementAnimation = copperGolem.getMovementAnimation();
         var animations = copperGolem.getTrackedAnimations();
         var animationContextTracker = copperGolem.getAnimationContextTracker();
-        var currentTick = copperGolem.tickCount;
         var animationSpeedModifier = copperGolem.getAnimationSpeedModifier();
 
         KeyframeModelAnimator.updateMovementKeyframeAnimations(this, movementAnimation, limbAngle, limbDistance, 2.5F * copperGolem.getMovementSpeedModifier(), 3.5F * copperGolem.getMovementSpeedModifier(), animationSpeedModifier);
-        KeyframeModelAnimator.updateKeyframeAnimations(this, animationContextTracker, animations, currentTick, animationProgress, animationSpeedModifier);
+        KeyframeModelAnimator.updateKeyframeAnimations(this, animationContextTracker, animations, animationProgress, animationSpeedModifier);
     }
 }

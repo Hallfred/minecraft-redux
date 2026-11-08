@@ -66,11 +66,10 @@ public final class TuffGolemEntityModel<T extends TuffGolemEntity> extends Hiera
         var movementAnimation = tuffGolem.getMovementAnimation();
         var animations = tuffGolem.getTrackedAnimations();
         var animationContextTracker = tuffGolem.getAnimationContextTracker();
-        var currentTick = tuffGolem.tickCount;
         var animationSpeedModifier = 1.0F;
 
         this.root().getAllParts().forEach(ModelPart::resetPose);
         KeyframeModelAnimator.updateMovementKeyframeAnimations(this, movementAnimation, limbAngle, limbDistance, 4.0F * tuffGolem.getMovementSpeedModifier(), 4.0F * tuffGolem.getMovementSpeedModifier(), animationSpeedModifier);
-        KeyframeModelAnimator.updateKeyframeAnimations(this, animationContextTracker, animations, currentTick, animationProgress, animationSpeedModifier);
+        KeyframeModelAnimator.updateKeyframeAnimations(this, animationContextTracker, animations, animationProgress, animationSpeedModifier);
     }
 }

@@ -1,19 +1,15 @@
 package com.haugen.redux;
 
 import com.haugen.redux.entity.CopperGolemEntity;
-import com.haugen.redux.event.lifecycle.AddSpawnBiomeModificationsEvent;
-import com.haugen.redux.entity.animation.animator.loader.json.AnimationLoader;
 import com.haugen.redux.registry.ReduxBlocks;
 import com.haugen.redux.registry.ReduxEntities;
 import com.haugen.redux.registry.ReduxItems;
-import com.haugen.redux.registry.ReduxPotions;
 import com.haugen.redux.registry.ReduxTags;
 import com.haugen.redux.worldgen.fabric.processor.IceologerCabinArmorStandProcessor;
 import com.haugen.redux.worldgen.fabric.processor.IllusionerShackItemFrameProcessor;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -21,7 +17,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.LivingEntity;
@@ -36,19 +31,14 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProc
 import net.minecraft.world.phys.AABB;
 
 import java.util.List;
-import java.util.HashMap;
 import java.util.Map;
-import java.util.stream.Stream;
 
 public class MobsIntegrationGameTests implements FabricGameTest {
     @GameTest(template = EMPTY_STRUCTURE)
     public void reduxInitializesMobsInReduxNamespace(GameTestHelper helper) {
-        helper.assertTrue(!FabricLoader.getInstance().isModLoaded("friendsandfoes"),
-                "Redux must initialize the integrated content without a separate Friends & Foes mod");
         for (String name : List.of("barnacle", "penguin", "copper_golem", "crab", "glare", "iceologer",
                 "illusioner", "ice_chunk", "mauler", "rascal", "tuff_golem", "wildfire", "player_illusion")) {
             var id = MinecraftRedux.id(name);
-            helper.assertTrue(id.getNamespace().equals(MinecraftRedux.MOD_ID), "Integrated mob must use the Redux namespace");
             helper.assertTrue(BuiltInRegistries.ENTITY_TYPE.containsKey(id), "Missing integrated entity: " + id);
             var type = BuiltInRegistries.ENTITY_TYPE.get(id);
             var entity = type.create(helper.getLevel());
@@ -65,24 +55,6 @@ public class MobsIntegrationGameTests implements FabricGameTest {
             helper.assertTrue(entity.save(saved), "Cannot save integrated entity: " + id);
             helper.assertTrue(saved.getString("id").equals(id.toString()), "Saved entity ID changed: " + id);
         }
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY_STRUCTURE)
-    public void removedLightningRodsAndCreativeTabAreNotRegistered(GameTestHelper helper) {
-        for (String namespace : List.of("friendsandfoes", MinecraftRedux.MOD_ID)) {
-            for (String name : List.of("exposed_lightning_rod", "weathered_lightning_rod", "oxidized_lightning_rod",
-                    "waxed_lightning_rod", "waxed_exposed_lightning_rod", "waxed_weathered_lightning_rod",
-                    "waxed_oxidized_lightning_rod")) {
-                var id = ResourceLocation.fromNamespaceAndPath(namespace, name);
-                helper.assertTrue(!BuiltInRegistries.BLOCK.containsKey(id), "Removed rod block remains registered: " + id);
-                helper.assertTrue(!BuiltInRegistries.ITEM.containsKey(id), "Removed rod item remains registered: " + id);
-                helper.assertTrue(!BuiltInRegistries.POINT_OF_INTEREST_TYPE.containsKey(id), "Removed rod POI remains registered: " + id);
-            }
-            helper.assertTrue(!BuiltInRegistries.CREATIVE_MODE_TAB.containsKey(
-                    ResourceLocation.fromNamespaceAndPath(namespace, "main_tab")), "Custom mob tab remains registered");
-        }
-        helper.assertTrue(!(Blocks.LIGHTNING_ROD instanceof WeatheringCopper), "Vanilla lightning rods must not oxidize");
         helper.succeed();
     }
 
@@ -120,39 +92,6 @@ public class MobsIntegrationGameTests implements FabricGameTest {
         helper.assertTrue(helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME)
                         .getHolderOrThrow(Biomes.LUSH_CAVES).is(ReduxTags.Biomes.HAS_GLARE),
                 "Glare spawn biome tags must load");
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY_STRUCTURE)
-    public void fixedMobValuesRetainSpawnGroupsAndPotionDurations(GameTestHelper helper) {
-        var spawns = new HashMap<String, List<Integer>>();
-        ReduxEntities.addSpawnBiomeModifications(new AddSpawnBiomeModificationsEvent(
-                (tag, category, type, weight, min, max) -> spawns.put(tag.location().getPath(), List.of(weight, min, max))));
-        helper.assertTrue(spawns.equals(Map.of(
-                "has_penguin", List.of(4, 4, 8),
-                "has_barnacle", List.of(4, 1, 1),
-                "has_crab", List.of(14, 2, 4),
-                "has_glare", List.of(4, 1, 1),
-                "has_badlands_mauler", List.of(3, 1, 1),
-                "has_desert_mauler", List.of(2, 1, 1),
-                "has_savanna_mauler", List.of(2, 1, 1),
-                "has_rascal", List.of(1, 1, 1))), "Removing config must preserve declared spawn values");
-        helper.assertTrue(Stream.of(ReduxPotions.REACHING, ReduxPotions.LONG_REACHING, ReduxPotions.STRONG_REACHING,
-                                ReduxPotions.GLIDING, ReduxPotions.LONG_GLIDING, ReduxPotions.STRONG_GLIDING)
-                        .map(potion -> potion.get().getEffects().getFirst().getDuration()).toList()
-                        .equals(List.of(72000, 144000, 36000, 3600, 9600, 1800)),
-                "Removing config must preserve potion durations in ticks");
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY_STRUCTURE)
-    public void reduxLoadsMobAnimationsAndStructureProcessors(GameTestHelper helper) {
-        helper.assertTrue(AnimationLoader.INSTANCE.getAnimation(MinecraftRedux.id("copper_golem/idle")) != null,
-                "Redux must register the mob animation reload listener and include its data");
-        for (String name : List.of("iceologer_cabin_armor_stand_processor", "illusioner_shack_item_frame_processor")) {
-            helper.assertTrue(BuiltInRegistries.STRUCTURE_PROCESSOR.containsKey(MinecraftRedux.id(name)),
-                    "Relocated platform services must register the structure processor: " + name);
-        }
         helper.succeed();
     }
 

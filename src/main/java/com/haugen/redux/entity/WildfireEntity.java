@@ -316,7 +316,7 @@ public final class WildfireEntity extends Monster implements AnimatedEntity {
     protected void updateWalkAnimation(float partialTick) {
         float f;
 
-        if (this.getAnimationContextTracker().get(WildfireAnimations.SHOCKWAVE).isRunning()) {
+        if (this.getAnimationContextTracker().get(WildfireAnimations.SHOCKWAVE).isStarted()) {
             f = 0.0F;
         } else {
             f = Math.min(partialTick * 4.0F, 1.0F);

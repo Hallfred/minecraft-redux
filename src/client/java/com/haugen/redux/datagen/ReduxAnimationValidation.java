@@ -6,9 +6,7 @@ import com.haugen.redux.client.entity.model.animation.ModelPartModelAnimator;
 import com.haugen.redux.entity.animation.AnimationChannel;
 import com.haugen.redux.entity.animation.AnimationDefinition;
 import com.haugen.redux.entity.animation.animator.Keyframe;
-import com.haugen.redux.entity.animation.animator.ModelPartAnimationType;
 import com.haugen.redux.entity.animation.animator.context.AnimationContextTracker;
-import com.haugen.redux.entity.animation.animator.context.ModelPartAnimationContext;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationLoader;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -68,52 +66,25 @@ final class ReduxAnimationValidation {
     private static void verifyModelInterpolation() {
         var part = new ModelPart(List.of(), Map.of());
         var tracker = new AnimationContextTracker();
-        ModelPartAnimationContext expected = null;
-        ModelPartAnimationContext retained = null;
-        Vector3f retainedTarget = null, retainedCurrent = null;
-        for (int frame = 0; frame < 1000; frame++) {
-            float target = (frame / 7) % 9 - 4;
-            float progress = (frame % 5) * 0.1F;
-            var targetVector = new Vector3f(target, 2, -target);
-            if (expected == null || !expected.getTargetVector().equals(targetVector)) {
-                expected = ModelPartAnimationContext.createWithProgress(progress, targetVector,
-                        expected == null ? new Vector3f() : expected.getCurrentVector());
-            }
-            expected.setProgress(progress);
-            expected.recalculateCurrentVector();
-            ModelPartModelAnimator.animateModelPartPositionWithProgress(tracker, part, target, 2, -target, progress);
-            var context = tracker.get(part, ModelPartAnimationType.POSITION);
-            if (retained == null) {
-                retained = context;
-                retainedTarget = context.getTargetVector();
-                retainedCurrent = context.getCurrentVector();
-            }
-            require(context == retained && context.getTargetVector() == retainedTarget
-                    && context.getCurrentVector() == retainedCurrent, "Retargeting must reuse context and both vectors");
-            require(expected.getCurrentVector().equals(part.x, part.y, part.z), "Retargeting must preserve progress interpolation");
-        }
+        ModelPartModelAnimator.animateModelPartPositionWithProgress(tracker, part, 8, 4, -4, 0.25F);
+        require(part.x == 2 && part.y == 1 && part.z == -1, "Progress must reach the requested fraction");
+        ModelPartModelAnimator.animateModelPartPositionWithProgress(tracker, part, 8, 4, -4, 0.5F);
+        require(part.x == 5 && part.y == 2.5F && part.z == -2.5F, "Repeated updates must interpolate from the current pose");
+        ModelPartModelAnimator.animateModelPartPositionWithProgress(tracker, part, -3, 0, 2, 0.5F);
+        require(part.x == 1 && part.y == 1.25F && part.z == -0.25F, "Retargeting must preserve the current pose");
 
-        expected = null;
-        for (int frame = 0; frame < 1000; frame++) {
-            float target = (frame / 13) % 11 - 5;
-            var targetVector = new Vector3f(1, target, -target);
-            if (expected == null || !expected.getCurrentVector().equals(targetVector)) {
-                if (expected == null || !expected.getTargetVector().equals(targetVector)) {
-                    expected = ModelPartAnimationContext.createWithTicks(frame, 5, targetVector,
-                            expected == null ? new Vector3f() : expected.getCurrentVector());
-                }
-                expected.setCurrentTick(frame);
-                expected.recalculateProgress();
-                expected.recalculateCurrentVector();
-            }
-            ModelPartModelAnimator.animateModelPartRotationBasedOnTicks(tracker, part, frame, 1, target, -target, 5);
-            require(expected.getCurrentVector().equals(part.xRot, part.yRot, part.zRot), "Retargeting must preserve tick interpolation");
-        }
+        ModelPartModelAnimator.animateModelPartRotationBasedOnTicks(tracker, part, 0, 0, 10, 0, 4);
+        ModelPartModelAnimator.animateModelPartRotationBasedOnTicks(tracker, part, 2, 0, 10, 0, 4);
+        require(part.yRot == 5, "Rotation must reach the midpoint at half duration");
+        ModelPartModelAnimator.animateModelPartRotationBasedOnTicks(tracker, part, 3, 0, -5, 0, 2);
+        require(part.yRot == 5, "Changing a target must restart timing without snapping");
+        ModelPartModelAnimator.animateModelPartRotationBasedOnTicks(tracker, part, 4, 0, -5, 0, 2);
+        require(part.yRot == 0, "Retargeted rotation must use its new duration");
+        ModelPartModelAnimator.animateModelPartRotationBasedOnTicks(tracker, part, 5, 0, -5, 0, 2);
+        require(part.yRot == -5 && part.x == 1, "Rotation must finish without changing position");
         var otherPart = new ModelPart(List.of(), Map.of());
         ModelPartModelAnimator.animateModelPartPositionWithProgress(tracker, otherPart, 100, 0, 0, 1);
-        require(tracker.get(part, ModelPartAnimationType.POSITION) == retained && otherPart.x == 100,
-                "Model parts and animation types must retain independent contexts");
-        MinecraftRedux.LOGGER.info("Validated 2,000 model interpolation frames against replacement-context behaviour");
+        require(otherPart.x == 100 && part.x == 1, "Model parts must animate independently");
     }
 
     private static AnimationDefinition animation(float target) {

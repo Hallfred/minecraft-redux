@@ -1,7 +1,6 @@
 package com.haugen.redux.worldgen;
 
 import com.haugen.redux.mixin.SinglePoolElementAccessor;
-import java.util.function.IntBinaryOperator;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -24,17 +23,13 @@ public final class VillagePlacement {
         int x = context.chunkPos().getMinBlockX() + 8;
         int z = context.chunkPos().getMinBlockZ() + 8;
         var generator = context.chunkGenerator();
-        return hasFlatTerrain((dx, dz) -> generator.getBaseHeight(x + dx, z + dz,
-                Heightmap.Types.OCEAN_FLOOR_WG, context.heightAccessor(), context.randomState()), generator.getSeaLevel());
-    }
-
-    /** Screen the town-center area; the assembled-footprint check handles distant buildings and roads. */
-    public static boolean hasFlatTerrain(IntBinaryOperator height, int seaLevel) {
+        int seaLevel = generator.getSeaLevel();
         int min = Integer.MAX_VALUE;
         int max = Integer.MIN_VALUE;
-        for (int x = -32; x <= 32; x += 16) {
-            for (int z = -32; z <= 32; z += 16) {
-                int y = height.applyAsInt(x, z);
+        for (int dx = -32; dx <= 32; dx += 16) {
+            for (int dz = -32; dz <= 32; dz += 16) {
+                int y = generator.getBaseHeight(x + dx, z + dz,
+                        Heightmap.Types.OCEAN_FLOOR_WG, context.heightAccessor(), context.randomState());
                 if (y < seaLevel) return false;
                 min = Math.min(min, y);
                 max = Math.max(max, y);

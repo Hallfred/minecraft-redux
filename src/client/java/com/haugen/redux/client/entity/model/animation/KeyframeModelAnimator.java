@@ -4,7 +4,6 @@ import com.haugen.redux.client.entity.animation.animator.KeyframeAnimator;
 import com.haugen.redux.entity.animation.AnimationDefinition;
 import com.haugen.redux.entity.animation.AnimationState;
 import com.haugen.redux.entity.animation.animator.context.AnimationContextTracker;
-import com.haugen.redux.entity.animation.animator.context.KeyframeAnimationContext;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationHolder;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationLoader;
 import java.util.List;
@@ -20,11 +19,10 @@ public final class KeyframeModelAnimator {
 
             AnimationContextTracker animationContextTracker,
             List<AnimationHolder> animations,
-            int currentTick,
             float animationProgress,
             float speedModifier
     ) {
-        animations.forEach((keyframeAnimation -> updateKeyframeAnimation(model, animationContextTracker, keyframeAnimation, currentTick, animationProgress, speedModifier)));
+        animations.forEach((keyframeAnimation -> updateKeyframeAnimation(model, animationContextTracker, keyframeAnimation, animationProgress, speedModifier)));
     }
 
     public static void updateMovementKeyframeAnimations(
@@ -55,9 +53,7 @@ public final class KeyframeModelAnimator {
     ) {
         var animation = animationHolder.get(AnimationLoader.CLIENT);
 
-        KeyframeAnimationContext keyframeAnimationContext = animationContextTracker.get(animationHolder);
-        keyframeAnimationContext.setCurrentTick(currentTick);
-        AnimationState animationState = keyframeAnimationContext.getAnimationState();
+        AnimationState animationState = animationContextTracker.get(animationHolder);
 
         if (!animationState.isStarted()) {
             animationState.start(currentTick);
@@ -73,15 +69,12 @@ public final class KeyframeModelAnimator {
 
             AnimationContextTracker animationContextTracker,
             AnimationHolder animationHolder,
-            int currentTick,
             float animationProgress,
             float speedModifier
     ) {
         var animation = animationHolder.get(AnimationLoader.CLIENT);
 
-        KeyframeAnimationContext keyframeAnimationContext = animationContextTracker.get(animationHolder);
-        keyframeAnimationContext.setCurrentTick(currentTick);
-        AnimationState animationState = keyframeAnimationContext.getAnimationState();
+        AnimationState animationState = animationContextTracker.get(animationHolder);
 
         animationState.ifStarted((state) -> {
             state.updateTime(animationProgress, 1.0F);

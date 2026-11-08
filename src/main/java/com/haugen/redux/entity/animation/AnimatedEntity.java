@@ -76,9 +76,9 @@ public interface AnimatedEntity {
                 continue;
             }
 
-            var keyframeAnimationContext = this.getAnimationContextTracker().get(animationHolder);
+            var animationState = this.getAnimationContextTracker().get(animationHolder);
 
-            if (!keyframeAnimationContext.isRunning()) {
+            if (!animationState.isStarted()) {
                 continue;
             }
 
@@ -90,21 +90,12 @@ public interface AnimatedEntity {
         return this.getCurrentAnimationTick() > 0;
     }
 
-    default boolean isKeyframeAnimationAtLastKeyframe(AnimationHolder animationHolder) {
-        return this.getAnimationContextTracker().get(animationHolder).isAtLastKeyframe(animationHolder.get(animationCatalog()).lengthInTicks(this.getAnimationSpeedModifier()));
-    }
-
     default boolean isKeyframeAnimationRunning(AnimationHolder animationHolder) {
-        return this.getAnimationContextTracker().get(animationHolder).isRunning();
+        return this.getAnimationContextTracker().get(animationHolder).isStarted();
     }
 
     default void startKeyframeAnimation(AnimationHolder animationHolder, int initialTick) {
         getAnimationContextTracker().playback().start(animationHolder, initialTick);
-    }
-
-    default void stopRunningAnimations() {
-        getAnimationContextTracker().playback().stopAll();
-        setCurrentAnimationTick(0);
     }
 
     default void stopKeyframeAnimation(AnimationHolder animationHolder) {

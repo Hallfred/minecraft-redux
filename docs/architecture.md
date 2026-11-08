@@ -19,13 +19,13 @@ Structure profiles use complete namespaced IDs. Uploaded Redux village templates
 
 Landscape configurations use one `stage`: `terrain`, `pools` or `vegetation`. Old boolean configurations still decode, but conflicting flags are rejected. New codec output writes only the stage.
 
-`AnimationController` owns playback contexts and exclusive-channel interruption. Auxiliary channels can remain independent. `AnimatedEntity` supplies shared server timing and pose selection, with hooks for Copper Golem freezing and statue recovery. Tuff Golem retains its transition-dependent selection. Playback uses an explicit started state, so tick zero is valid. Common entity code selects a catalog from its logical side; render code explicitly uses the client catalog.
+`AnimationController` owns playback states and exclusive-channel interruption. Auxiliary channels can remain independent. `AnimatedEntity` supplies shared server timing and pose selection, with hooks for Copper Golem freezing and statue recovery. Tuff Golem retains its transition-dependent selection. Playback uses an explicit started state, so tick zero is valid. Common entity code selects a catalog from its logical side; render code explicitly uses the client catalog.
 
 Published animation channels copy their arrays; keyframe vectors are stored as immutable scalar components. Model bindings take one private array copy when binding, preserving allocation-free interpolation. Resource reloads continue publishing complete snapshots and invalidating bindings and encoded payloads.
 
 Bootstrap invokes registration adapters directly. Actual runtime events, including entity spawning, particles and creative entries, retain their event behavior. Deferred and immediate entity builders both use `EntityTypeRegistration` to scope the data-fixer flag to the actual build operation.
 
-Structure searches return a read-only completion stage. Call `Search.cancel()` to cancel; cancellation is marshalled to the server thread. Outcomes distinguish running, found, exhausted, timed out, cancelled and failed operations. Each pending chunk owns an idempotent ticket lease, closed before terminal results are published. Persistent map requests retain their existing saved format and resume-on-restart behavior.
+Structure searches return a read-only completion stage: a match completes with its location, exhaustion with null, and timeout or failure with an exception. Call `Search.cancel()` to cancel; cancellation is marshalled to the server thread and recorded by the underlying future. Each pending chunk owns an idempotent ticket lease, closed before terminal results are published. Persistent map requests retain their existing saved format and resume-on-restart behavior.
 
 # Generated resources
 
