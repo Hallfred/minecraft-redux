@@ -3,8 +3,10 @@ package com.haugen.redux.entity.ai.brain.task.coppergolem;
 import com.haugen.redux.entity.CopperGolemEntity;
 import com.haugen.redux.entity.ai.brain.CopperGolemBrain;
 import com.haugen.redux.entity.animation.CopperGolemAnimations;
+import com.haugen.redux.entity.animation.animator.loader.json.AnimationLoader;
 import com.haugen.redux.entity.pose.ReduxEntityPose;
 import com.haugen.redux.registry.ReduxMemoryModuleTypes;
+import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
@@ -16,8 +18,6 @@ import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.Map;
 
 public final class CopperGolemPressButtonTask extends Behavior<CopperGolemEntity> {
     private final static float WITHING_DISTANCE = 2.0F;
@@ -58,9 +58,9 @@ public final class CopperGolemPressButtonTask extends Behavior<CopperGolemEntity
         this.heightDifference = buttonPos.pos().getY() - copperGolem.blockPosition().getY();
 
         if (this.heightDifference >= 1) {
-            this.maxPressButtonTicks = CopperGolemAnimations.PRESS_BUTTON_UP.get().lengthInTicks(copperGolem.getAnimationSpeedModifier());
+            this.maxPressButtonTicks = CopperGolemAnimations.PRESS_BUTTON_UP.get(AnimationLoader.INSTANCE).lengthInTicks(copperGolem.getAnimationSpeedModifier());
         } else {
-            this.maxPressButtonTicks = CopperGolemAnimations.PRESS_BUTTON_DOWN.get().lengthInTicks(copperGolem.getAnimationSpeedModifier());
+            this.maxPressButtonTicks = CopperGolemAnimations.PRESS_BUTTON_DOWN.get(AnimationLoader.INSTANCE).lengthInTicks(copperGolem.getAnimationSpeedModifier());
         }
 
         this.minPressButtonTick = copperGolem.getRandom().nextIntBetweenInclusive((int) (this.maxPressButtonTicks * 0.4), (int) (this.maxPressButtonTicks * 0.6));

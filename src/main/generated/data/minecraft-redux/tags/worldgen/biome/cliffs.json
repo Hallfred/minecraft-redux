@@ -1,5 +1,5 @@
 {
-  "reset": false,
+  "replace": false,
   "values": [
     "minecraft-redux:basalt_cliffs",
     "minecraft-redux:frozen_cliffs",

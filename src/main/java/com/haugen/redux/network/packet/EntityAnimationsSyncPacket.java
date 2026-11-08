@@ -4,24 +4,22 @@ import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.entity.animation.AnimationDefinition;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationLoader;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationParser;
-import com.haugen.redux.event.lifecycle.DatapackSyncEvent;
 import com.haugen.redux.network.MessageHandler;
 import com.mojang.serialization.DataResult;
 import com.teamresourceful.resourcefullib.common.network.Packet;
 import com.teamresourceful.resourcefullib.common.network.base.ClientboundPacketType;
 import com.teamresourceful.resourcefullib.common.network.base.PacketType;
+import io.netty.buffer.Unpooled;
+import java.lang.ref.WeakReference;
+import java.util.HashMap;
+import java.util.Map;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
-import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
-import io.netty.buffer.Unpooled;
-
-import java.lang.ref.WeakReference;
-import java.util.HashMap;
-import java.util.Map;
 
 public record EntityAnimationsSyncPacket(
         Map<ResourceLocation, AnimationDefinition> entityAnimations) implements Packet<EntityAnimationsSyncPacket> {
@@ -56,8 +54,8 @@ public record EntityAnimationsSyncPacket(
         }
     }
 
-    public static void sendToClient(DatapackSyncEvent event) {
-        MessageHandler.DEFAULT_CHANNEL.sendToPlayer(new EntityAnimationsSyncPacket(AnimationLoader.INSTANCE.getAnimations()), event.player());
+    public static void sendToClient(net.minecraft.server.level.ServerPlayer player) {
+        MessageHandler.DEFAULT_CHANNEL.sendToPlayer(new EntityAnimationsSyncPacket(AnimationLoader.INSTANCE.getAnimations()), player);
     }
 
     @Override

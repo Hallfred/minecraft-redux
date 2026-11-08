@@ -3,10 +3,12 @@ package com.haugen.redux.mixin.mobs;
 import com.haugen.redux.entity.CopperGolemEntity;
 import com.haugen.redux.entity.ai.brain.CopperGolemBrain;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationHolder;
+import com.haugen.redux.entity.animation.animator.loader.json.AnimationLoader;
 import com.haugen.redux.entity.pose.ReduxEntityPose;
 import com.haugen.redux.registry.ReduxEntities;
 import com.haugen.redux.registry.ReduxSoundEvents;
 import com.haugen.redux.util.CopperGolemBuildPatternPredicates;
+import java.util.ArrayList;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -22,8 +24,6 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-import java.util.ArrayList;
 
 @Mixin(value = LightningRodBlock.class, priority = 1001)
 public abstract class LightningRodBlockMixin {
@@ -77,7 +77,6 @@ public abstract class LightningRodBlockMixin {
             bodyOxidationLevel = ((WeatheringCopperFullBlock) bodyBlockState.getBlock()).getAge();
         }
 
-
         CarvedPumpkinBlock.clearPatternBlocks(world, patternSearchResult);
 
         BlockPos cachedBlockPosition = patternSearchResult.getBlock(0, 2, 0).getPos();
@@ -106,7 +105,7 @@ public abstract class LightningRodBlockMixin {
             AnimationHolder animation = copperGolem.getAnimationByPose();
 
             if (animation != null) {
-                int keyFrameAnimationLengthInTicks = animation.get().lengthInTicks();
+                int keyFrameAnimationLengthInTicks = animation.get(AnimationLoader.INSTANCE).lengthInTicks();
                 int randomKeyframeAnimationTick = copperGolem.getRandom().nextIntBetweenInclusive(keyFrameAnimationLengthInTicks / 6, keyFrameAnimationLengthInTicks - (keyFrameAnimationLengthInTicks / 6));
                 copperGolem.setCurrentAnimationTick(randomKeyframeAnimationTick);
             }

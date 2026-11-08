@@ -1,13 +1,14 @@
 {
+  "replace": false,
   "values": [
-    "minecraft-redux:brushland",
-    "minecraft-redux:shrubland",
     "minecraft-redux:ancient_sands",
+    "minecraft-redux:bamboo_wetlands",
     "minecraft-redux:desert_oasis",
     "minecraft-redux:desert_spires",
     "minecraft-redux:sandstone_valley",
-    "minecraft-redux:warm_river",
-    "minecraft-redux:bamboo_wetlands",
-    "minecraft-redux:scorched_dunes"
+    "minecraft-redux:scorched_dunes",
+    "minecraft-redux:brushland",
+    "minecraft-redux:shrubland",
+    "minecraft-redux:warm_river"
   ]
 }

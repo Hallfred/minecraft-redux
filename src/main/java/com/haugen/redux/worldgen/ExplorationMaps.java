@@ -1,6 +1,10 @@
 package com.haugen.redux.worldgen;
 
 import com.haugen.redux.MinecraftRedux;
+import java.util.HashMap;
+import java.util.IdentityHashMap;
+import java.util.List;
+import java.util.Map;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -24,11 +28,6 @@ import net.minecraft.world.level.saveddata.maps.MapDecorationType;
 import net.minecraft.world.level.saveddata.maps.MapId;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 
-import java.util.HashMap;
-import java.util.IdentityHashMap;
-import java.util.List;
-import java.util.Map;
-
 /** Explorer-map loot must never run a synchronous structure search while a container is opening. */
 public final class ExplorationMaps {
     private static final Map<MinecraftServer, Store> STORES = new IdentityHashMap<>();
@@ -44,7 +43,7 @@ public final class ExplorationMaps {
         });
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
             var store = STORES.remove(server);
-            if (store != null) List.copyOf(store.active.values()).forEach(search -> search.result().cancel(false));
+            if (store != null) List.copyOf(store.active.values()).forEach(StructureLocateSearch.Search::cancel);
         });
     }
 
@@ -154,7 +153,7 @@ public final class ExplorationMaps {
             search.result().whenComplete((found, failure) -> {
                 active.remove(id);
                 // Preserve pending requests on shutdown so the next session can resume them.
-                if (search.result().isCancelled()) return;
+                if (search.isCancelled()) return;
                 if (failure != null) MinecraftRedux.LOGGER.warn("Explorer map {} could not find {}", id, request.destination, failure);
                 finish(level, id, request, found == null ? null : found.getFirst());
             });

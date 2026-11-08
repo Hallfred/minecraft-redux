@@ -1,16 +1,19 @@
 package com.haugen.redux.datagen;
 
+import com.haugen.redux.content.biome.BiomeCatalog;
+
 import com.google.gson.*;
 import com.haugen.redux.MinecraftRedux;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.data.CachedOutput;
-import net.minecraft.data.DataProvider;
+import com.haugen.redux.content.wood.TreeContent;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.zip.ZipFile;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.data.CachedOutput;
+import net.minecraft.data.DataProvider;
 
 /** Builds models, drops, recipes, and tags around the supplied textures. */
 final class ReduxContentProvider {
@@ -31,7 +34,6 @@ final class ReduxContentProvider {
         provider.biomeTags(vanilla);
         ReduxVillageProvider.generate(output, cache, saves, vanilla);
         provider.tags.forEach(provider::save);
-        provider.language.addProperty("block.minecraft-redux.golden_grass", "Golden Grass");
         provider.save("assets/minecraft-redux/lang/en_us.json", provider.language);
     }
     private void save(String path, JsonObject value) {
@@ -59,15 +61,17 @@ final class ReduxContentProvider {
             String blockTexture = "minecraft-redux:block/" + name;
             String plantTexture = name.equals("lavender") ? "minecraft-redux:block/potted_lavender" : blockTexture;
             String itemTexture = name.equals("lavender") ? "minecraft-redux:item/" + name : blockTexture;
+            if (!name.equals("golden_grass")) {
             asset("blockstates/" + name, "{\"variants\":{\"\":{\"model\":\"minecraft-redux:block/" + name + "\"}}}");
             asset("models/block/" + name, "{\"parent\":\"minecraft:block/cross\",\"textures\":{\"cross\":\"" + blockTexture + "\"}}");
             asset("models/item/" + name, "{\"parent\":\"minecraft:item/generated\",\"textures\":{\"layer0\":\"" + itemTexture + "\"}}");
+            }
             asset("blockstates/potted_" + name, "{\"variants\":{\"\":{\"model\":\"minecraft-redux:block/potted_" + name + "\"}}}");
             asset("models/block/potted_" + name, "{\"parent\":\"minecraft:block/flower_pot_cross\",\"textures\":{\"plant\":\"" + plantTexture + "\"}}");
             if (!name.equals("golden_grass")) selfDrop(name);
             var pot = resource("/data/minecraft/loot_table/blocks/potted_allium.json");
             save("data/minecraft-redux/loot_table/blocks/potted_" + name + ".json", json(pot.toString().replace("minecraft:allium", "minecraft-redux:" + name)));
-            language.addProperty("block.minecraft-redux." + name, title(name));
+            if (!name.equals("golden_grass")) language.addProperty("block.minecraft-redux." + name, title(name));
         }
         asset("blockstates/cattail", "{\"variants\":{\"half=lower\":{\"model\":\"minecraft-redux:block/cattail_bottom\"},\"half=upper\":{\"model\":\"minecraft-redux:block/cattail_top\"}}}");
         asset("models/block/cattail_bottom", "{\"parent\":\"minecraft:block/tinted_cross\",\"textures\":{\"cross\":\"minecraft-redux:block/cattail_bottom\"}}");
@@ -101,12 +105,13 @@ final class ReduxContentProvider {
 
     private void wood() throws IOException {
         var removal = com.haugen.redux.content.removal.ReduxContentRemovalPolicy.INSTANCE;
-        for (var set : List.of(com.haugen.redux.content.wood.WoodContent.CYPRESS)) {
+        for (var family : com.haugen.redux.content.wood.WoodContent.sets()) {
+            var set = family.tree();
+            if (set.assets != TreeContent.Assets.OAK_TEMPLATE) continue;
             language.addProperty("tag.item.minecraft-redux." + set.name + "_logs", title(set.name) + " Logs");
-            var treeBlocks = Set.of(set.wood, set.leaves, set.sapling, set.pottedSapling);
-            for (var entry : set.blocks.entrySet()) {
-                if (!treeBlocks.contains(entry.getValue())) continue;
-                String name = entry.getKey(), sourceName = name.replace(set.name, "oak");
+            for (var entry : set.parts.entrySet()) {
+                if (entry.getKey() == TreeContent.Part.LOG) continue;
+                String name = BuiltInRegistries.BLOCK.getKey(entry.getValue()).getPath(), sourceName = entry.getKey().template;
                 JsonObject state = resource("/assets/minecraft/blockstates/" + sourceName + ".json");
                 copyModels(state, set.name);
                 save("assets/minecraft-redux/blockstates/" + name + ".json", remap(state, set.name));
@@ -137,7 +142,7 @@ final class ReduxContentProvider {
         }
     }
     private void biomeTags(ZipFile vanilla) throws IOException {
-        var definitions = ReduxBiomeTagCatalog.load();
+        var definitions = BiomeCatalog.entries();
         var ids = definitions.keySet().stream().map(Object::toString).sorted().toList();
         tag("worldgen/biome", "is_overworld", ids);
         tag("worldgen/biome", "minecraft-redux:all_biomes", ids);

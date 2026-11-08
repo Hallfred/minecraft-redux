@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "#minecraft-redux:all_biomes",
     "minecraft-redux:alpine_massif",
     "minecraft-redux:alpine_meadows",
     "minecraft-redux:ancient_forest",
@@ -54,6 +53,7 @@
     "minecraft-redux:wintry_forest",
     "minecraft-redux:wintry_lowlands",
     "minecraft-redux:wooded_marble_cliffs",
-    "minecraft-redux:yellowstone"
+    "minecraft-redux:yellowstone",
+    "#minecraft-redux:all_biomes"
   ]
 }

@@ -1,32 +1,26 @@
 package com.haugen.redux.registry;
 
+import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.block.CopperButtonBlock;
 import com.haugen.redux.block.CrabEggBlock;
 import com.haugen.redux.block.DriedGhastBlock;
 import com.haugen.redux.block.OxidizableButtonBlock;
-import com.haugen.redux.block.PalmSaplingBlock;
 import com.haugen.redux.block.PenguinEggBlock;
 import com.haugen.redux.content.wood.WoodContent;
-import com.haugen.redux.MinecraftRedux;
-import com.haugen.redux.worldgen.ReduxConfiguredFeatures;
 import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
 import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistries;
 import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistry;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
+import java.util.function.Function;
+import java.util.function.Supplier;
 import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-
-import java.util.function.Function;
-import java.util.function.Supplier;
-import java.util.Optional;
 
 public final class ReduxBlocks {
     public static final Block ALLIGATOR_EGG = BlockRegistration.withItem("alligator_egg",
@@ -34,12 +28,8 @@ public final class ReduxBlocks {
     // Stable handles retained for existing worldgen, behaviors, and feature code.
     public static final Block PALM_PLANKS = WoodContent.PALM.planks();
     public static final Block PALM_LOG = WoodContent.PALM.log();
-    public static final Block PALM_LEAVES = BlockRegistration.withItem("palm_leaves",
-            new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).noOcclusion()));
-    public static final Block PALM_SAPLING = BlockRegistration.withItem("palm_sapling",
-            new PalmSaplingBlock(new TreeGrower("minecraft-redux:palm", Optional.empty(),
-                    Optional.of(ReduxConfiguredFeatures.PALM), Optional.empty()),
-                    BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING)));
+    public static final Block PALM_LEAVES = WoodContent.PALM.tree().leaves;
+    public static final Block PALM_SAPLING = WoodContent.PALM.tree().sapling;
     private static final SoundType DRIED_GHAST_SOUNDS = new SoundType(1, 1,
             sound("break"), sound("step"), sound("place"), SoundEvents.EMPTY, sound("fall"));
     public static final DriedGhastBlock DRIED_GHAST = BlockRegistration.withItem("dried_ghast",

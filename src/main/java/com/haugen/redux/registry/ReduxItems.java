@@ -1,23 +1,21 @@
 package com.haugen.redux.registry;
 
-import com.haugen.redux.event.lifecycle.SetupEvent;
-import com.haugen.redux.item.TotemItem;
-import com.haugen.redux.item.SwordItem;
 import com.haugen.redux.MinecraftRedux;
+import com.haugen.redux.item.SwordItem;
+import com.haugen.redux.item.TotemItem;
 import com.haugen.redux.mixin.mobs.SpawnEggItemAccessor;
 import com.mojang.datafixers.util.Pair;
 import com.teamresourceful.resourcefullib.common.registry.ItemLikeResourcefulRegistry;
 import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
-import net.minecraft.core.registries.BuiltInRegistries;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Function;
+import java.util.function.Supplier;
 import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.*;
-
-import java.util.ArrayList;
-import java.util.function.Function;
-import java.util.function.Supplier;
-import java.util.List;
 
 public final class ReduxItems {
     public static final Item BASS = food("bass", 2, 0.1F);
@@ -99,7 +97,7 @@ public final class ReduxItems {
         });
     }
 
-    public static void registerSpawnEggs(SetupEvent event) {
+    public static void registerSpawnEggs() {
         var spawnEggMap = SpawnEggItemAccessor.friendsandfoes$getSpawnEggs();
 
         for (var entry : ReduxItems.SPAWN_EGGS) {

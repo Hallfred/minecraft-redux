@@ -1,9 +1,12 @@
 package com.haugen.redux.worldgen.processor;
 
 import com.haugen.redux.registry.ReduxStructureProcessorTypes;
+import com.haugen.redux.worldgen.StructurePieceRoles;
 import com.mojang.serialization.MapCodec;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
@@ -17,9 +20,6 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProc
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
-import java.util.ArrayList;
-import java.util.List;
-
 /** Short supports beneath existing building bases, outside the authored template blocks. */
 public final class VillageFoundationProcessor extends StructureProcessor {
     public static final VillageFoundationProcessor INSTANCE = new VillageFoundationProcessor();
@@ -29,9 +29,7 @@ public final class VillageFoundationProcessor extends StructureProcessor {
     private VillageFoundationProcessor() {}
 
     public static boolean appliesTo(ResourceLocation id) {
-        return (id.getNamespace().equals("minecraft") || id.getNamespace().equals("minecraft-redux"))
-                && id.getPath().startsWith("village/")
-                && (id.getPath().contains("/houses/") || id.getPath().contains("/farms/"));
+        return StructurePieceRoles.template(id) == StructurePieceRoles.Role.BUILDING;
     }
 
     @Override

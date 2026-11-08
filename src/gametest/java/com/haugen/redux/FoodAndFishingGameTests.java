@@ -2,6 +2,8 @@ package com.haugen.redux;
 
 import com.haugen.redux.content.food.FoodCatalog;
 import com.haugen.redux.content.food.MealHealing;
+import java.util.List;
+import java.util.Map;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -16,8 +18,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.storage.loot.LootParams;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 
 public class FoodAndFishingGameTests implements FabricGameTest {
@@ -74,13 +76,11 @@ public class FoodAndFishingGameTests implements FabricGameTest {
 
     @GameTest(template = EMPTY_STRUCTURE)
     public void everyImportedRecipeAndFoodLoads(GameTestHelper helper) {
-        for (var entry : FoodCatalog.DATA.getAsJsonObject("resources").entrySet()) {
-            String prefix = "data/minecraft-redux/recipe/";
-            if (entry.getKey().startsWith(prefix)) {
-                String name = entry.getKey().substring(prefix.length()).replaceFirst("\\.json$", "");
-                helper.assertTrue(helper.getLevel().getRecipeManager().byKey(MinecraftRedux.id(name)).isPresent(), "Recipe did not load: " + name);
-                helper.assertTrue(helper.getLevel().getServer().getAdvancements().get(MinecraftRedux.id("recipes/" + name)) != null, "Recipe must unlock in the recipe book: " + name);
-            }
+        helper.assertTrue(!FoodCatalog.recipes().isEmpty(), "The typed recipe catalog must be populated");
+        for (var recipe : FoodCatalog.recipes()) {
+            helper.assertTrue(helper.getLevel().getRecipeManager().byKey(recipe.id()).isPresent(), "Recipe did not load: " + recipe.id());
+            helper.assertTrue(helper.getLevel().getServer().getAdvancements().get(MinecraftRedux.id("recipes/" + recipe.id().getPath())) != null,
+                    "Recipe must unlock in the recipe book: " + recipe.id());
         }
         for (var element : FoodCatalog.DATA.getAsJsonArray("foods")) {
             var definition = element.getAsJsonObject();
@@ -103,17 +103,23 @@ public class FoodAndFishingGameTests implements FabricGameTest {
                 .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(helper.absolutePos(new net.minecraft.core.BlockPos(1, 1, 1))))
                 .withParameter(LootContextParams.TOOL, new ItemStack(Items.FISHING_ROD))
                 .create(LootContextParamSets.FISHING);
-        String prefix = "data/minecraft-redux/loot_table/fishing/";
-        for (var entry : FoodCatalog.DATA.getAsJsonObject("resources").entrySet()) {
-            if (!entry.getKey().startsWith(prefix)) continue;
-            String name = entry.getKey().substring("data/minecraft-redux/loot_table/".length()).replaceFirst("\\.json$", "");
-            var key = ResourceKey.create(Registries.LOOT_TABLE, MinecraftRedux.id(name));
+        helper.assertTrue(FoodCatalog.regions().size() == 12, "Every region must be explicitly declared");
+        for (var region : FoodCatalog.regions()) {
+            String name = region.id().toString();
+            var key = ResourceKey.create(Registries.LOOT_TABLE, region.id());
             var table = helper.getLevel().getServer().reloadableRegistries().getLootTable(key);
             for (int i = 0; i < 8; i++) {
                 var catches = table.getRandomItems(params);
                 helper.assertTrue(catches.size() == 1 && !catches.getFirst().isEmpty(), "Missing fish or regional table: " + name);
             }
         }
+        for (var fish : FoodCatalog.fishes()) {
+            helper.assertTrue(BuiltInRegistries.ITEM.containsKey(fish.item()), "Fish IDs must resolve without name guessing");
+        }
+        var axolotl = FoodCatalog.regions().stream().flatMap(region -> region.catches().stream())
+                .filter(catchDefinition -> catchDefinition.item().equals(ResourceLocation.withDefaultNamespace("axolotl_bucket"))).findFirst().orElseThrow();
+        helper.assertTrue(axolotl.biome().orElseThrow().equals(ResourceLocation.withDefaultNamespace("lush_caves")),
+                "Axolotl catches must preserve their lush-cave restriction");
         helper.succeed();
     }
 
@@ -135,9 +141,9 @@ public class FoodAndFishingGameTests implements FabricGameTest {
     public void genericCookedFishWorkInPreparedDishes(GameTestHelper helper) {
         var recipe = (net.minecraft.world.item.crafting.CraftingRecipe) helper.getLevel().getRecipeManager()
                 .byKey(MinecraftRedux.id("food/crafting/fish_and_chips")).orElseThrow().value();
-        for (var name : java.util.List.of("cooked_fish", "cooked_large_fish")) {
+        for (var name : List.of("cooked_fish", "cooked_large_fish")) {
             var fish = BuiltInRegistries.ITEM.get(MinecraftRedux.id(name));
-            var input = net.minecraft.world.item.crafting.CraftingInput.of(2, 2, java.util.List.of(
+            var input = net.minecraft.world.item.crafting.CraftingInput.of(2, 2, List.of(
                     new ItemStack(Items.BAKED_POTATO), new ItemStack(fish),
                     new ItemStack(BuiltInRegistries.ITEM.get(MinecraftRedux.id("flour"))),
                     new ItemStack(BuiltInRegistries.ITEM.get(MinecraftRedux.id("oil")))));
@@ -157,7 +163,7 @@ public class FoodAndFishingGameTests implements FabricGameTest {
             boolean large = fish.get("large").getAsBoolean();
             var result = BuiltInRegistries.ITEM.get(MinecraftRedux.id(large ? "cooked_large_fish" : "cooked_fish"));
             var input = new net.minecraft.world.item.crafting.SingleRecipeInput(raw);
-            for (var type : java.util.List.of(net.minecraft.world.item.crafting.RecipeType.SMELTING,
+            for (var type : List.of(net.minecraft.world.item.crafting.RecipeType.SMELTING,
                     net.minecraft.world.item.crafting.RecipeType.SMOKING, net.minecraft.world.item.crafting.RecipeType.CAMPFIRE_COOKING)) {
                 var matches = manager.getAllRecipesFor(type).stream().filter(recipe -> recipe.value().matches(input, helper.getLevel())).toList();
                 helper.assertTrue(!matches.isEmpty(), "Missing " + type + " recipe for " + id);
@@ -166,7 +172,7 @@ public class FoodAndFishingGameTests implements FabricGameTest {
             }
         }
         var policy = com.haugen.redux.content.removal.ReduxContentRemovalPolicy.INSTANCE;
-        for (var item : java.util.List.of(Items.COOKED_COD, Items.COOKED_SALMON)) {
+        for (var item : List.of(Items.COOKED_COD, Items.COOKED_SALMON)) {
             helper.assertTrue(policy.removesItem(new ItemStack(item)), "Species-specific cooked fish must be removed");
         }
         helper.succeed();
@@ -176,7 +182,7 @@ public class FoodAndFishingGameTests implements FabricGameTest {
     public void largeCookedFishHasGreaterFoodBenefit(GameTestHelper helper) {
         int[] restored = new int[2];
         int i = 0;
-        for (String name : java.util.List.of("cooked_fish", "cooked_large_fish")) {
+        for (String name : List.of("cooked_fish", "cooked_large_fish")) {
             var player = helper.makeMockPlayer(GameType.SURVIVAL);
             player.setHealth(2);
             new ItemStack(BuiltInRegistries.ITEM.get(MinecraftRedux.id(name))).finishUsingItem(helper.getLevel(), player);
@@ -189,7 +195,7 @@ public class FoodAndFishingGameTests implements FabricGameTest {
 
     @GameTest(template = EMPTY_STRUCTURE)
     public void nativeReduxFoodsHealAndRespectHunger(GameTestHelper helper) {
-        var foods = java.util.Map.of("grapes", 2, "cooked_egg", 3,
+        var foods = Map.of("grapes", 2, "cooked_egg", 3,
                 "lizard_tail", 1, "cooked_lizard_tail", 4);
         for (var entry : foods.entrySet()) {
             var item = BuiltInRegistries.ITEM.get(MinecraftRedux.id(entry.getKey()));
@@ -221,7 +227,7 @@ public class FoodAndFishingGameTests implements FabricGameTest {
     @GameTest(template = EMPTY_STRUCTURE)
     public void removedMealsAreUnavailableAndDairyUsesMilkBuckets(GameTestHelper helper) {
         var policy = com.haugen.redux.content.removal.ReduxContentRemovalPolicy.INSTANCE;
-        for (var name : java.util.List.of("latke", "molasses", "milk_bottle", "pale_fish", "charred_fish", "charred_meat", "charred_potato",
+        for (var name : List.of("latke", "molasses", "milk_bottle", "pale_fish", "charred_fish", "charred_meat", "charred_potato",
                 "cooked_bass", "cooked_catfish", "cooked_pufferfish")) {
             var id = MinecraftRedux.id(name);
             helper.assertTrue(!BuiltInRegistries.ITEM.containsKey(id), "Removed item must not be registered: " + name);
@@ -236,7 +242,7 @@ public class FoodAndFishingGameTests implements FabricGameTest {
         for (var id : policy.recipes()) {
             helper.assertTrue(helper.getLevel().getRecipeManager().byKey(id).isEmpty(), "Removed recipe must not load: " + id);
         }
-        var input = net.minecraft.world.item.crafting.CraftingInput.of(3, 1, java.util.List.of(
+        var input = net.minecraft.world.item.crafting.CraftingInput.of(3, 1, List.of(
                 new ItemStack(Items.MILK_BUCKET), new ItemStack(Items.SUGAR), new ItemStack(Items.BROWN_MUSHROOM)));
         var recipe = (net.minecraft.world.item.crafting.CraftingRecipe) helper.getLevel().getRecipeManager()
                 .byKey(MinecraftRedux.id("food/crafting/cheese")).orElseThrow().value();

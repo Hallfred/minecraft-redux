@@ -2,6 +2,11 @@ package com.haugen.redux.worldgen;
 
 import com.mojang.datafixers.util.Either;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -13,13 +18,6 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-
 /** Reject unsuitable starts before they are saved, referenced by locate, or placed in any chunk. */
 public final class StructureTerrain {
     public enum Site { LAND, VILLAGE, WETLAND, ISLAND, SEABED, NETHER_GROUND, CAVE, SPAN, FLOATING, BURIED }
@@ -30,22 +28,7 @@ public final class StructureTerrain {
     }
 
     public static Site site(ResourceLocation id, Structure structure) {
-        String name = id == null ? "" : id.getPath();
-        if (id != null && (id.getNamespace().equals("minecraft") || id.getNamespace().equals("minecraft-redux"))
-                && name.startsWith("village_")) return Site.VILLAGE;
-        if (name.equals("end_castle") || name.equals("end_ship")) return Site.FLOATING;
-        if (name.equals("end_lighthouse") || structure.type() == StructureType.END_CITY) return Site.ISLAND;
-        if (name.equals("hamlet") || name.equals("piglin_camp")) return Site.NETHER_GROUND;
-        if (name.equals("piglin_donjon") || name.equals("citadel") || name.equals("fortress") || name.equals("ruined_portal_nether")) return Site.SPAN;
-        if (name.startsWith("underground/")) return Site.CAVE;
-        if (name.equals("witch_hut") || structure.type() == StructureType.SWAMP_HUT) return Site.WETLAND;
-        if (structure instanceof net.minecraft.world.level.levelgen.structure.structures.ShipwreckStructure wreck && wreck.isBeached) return Site.LAND;
-        if (structure.type() == StructureType.OCEAN_RUIN || structure.type() == StructureType.OCEAN_MONUMENT
-                || structure.type() == StructureType.SHIPWRECK || name.equals("ruined_portal_ocean")) return Site.SEABED;
-        if (structure.type() == StructureType.STRONGHOLD || structure.type() == StructureType.MINESHAFT
-                || structure.type() == StructureType.BURIED_TREASURE || structure.type() == StructureType.NETHER_FOSSIL
-                || name.equals("ancient_city") || name.equals("fossil") || name.equals("trail_ruins") || name.equals("trial_chambers")) return Site.BURIED;
-        return Site.LAND;
+        return StructureProfiles.site(id, structure);
     }
 
     public static Optional<Structure.GenerationStub> validate(Structure structure, Structure.GenerationContext context,
@@ -197,9 +180,7 @@ public final class StructureTerrain {
                     && pool.getElement() instanceof net.minecraft.world.level.levelgen.structure.pools.FeaturePoolElement) continue;
             // Upper End City branches/ships need clearance, but may hang over the void.
             boolean supported = site != Site.ISLAND || box.minY() <= entrance + 6;
-            boolean terrainMatching = site == Site.VILLAGE
-                    && piece instanceof net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece pool
-                    && pool.getElement().getProjection() == net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.Projection.TERRAIN_MATCHING;
+            boolean terrainMatching = StructurePieceRoles.piece(piece, site == Site.VILLAGE) == StructurePieceRoles.Role.ROAD;
             for (int cx = Math.floorDiv(box.minX(), cell); cx <= Math.floorDiv(box.maxX(), cell); cx++) {
                 for (int cz = Math.floorDiv(box.minZ(), cell); cz <= Math.floorDiv(box.maxZ(), cell); cz++) {
                     int x = Math.max(box.minX(), Math.min(box.maxX(), cx * cell + cell / 2));

@@ -5,14 +5,13 @@ import com.google.gson.JsonElement;
 import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.entity.animation.AnimationDefinition;
 import com.mojang.serialization.JsonOps;
+import java.util.HashMap;
+import java.util.Map;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.HashMap;
-import java.util.Map;
 
 /**
  * Atomically published animation snapshots, separate for each logical side.
@@ -23,20 +22,10 @@ public final class AnimationLoader extends SimpleJsonResourceReloadListener {
     public static final int MAX_ANIMATIONS = 512;
     public static final AnimationLoader INSTANCE = new AnimationLoader();
     public static final AnimationLoader CLIENT = new AnimationLoader();
-    private static volatile Thread clientThread;
     private volatile Map<ResourceLocation, AnimationDefinition> animations = Map.of();
 
     private AnimationLoader() {
         super(new Gson(), "animations/entity");
-    }
-
-    /** Common entity animation holders also serve models in an integrated server. */
-    public static void registerClientThread() {
-        clientThread = Thread.currentThread();
-    }
-
-    static AnimationLoader current() {
-        return Thread.currentThread() == clientThread ? CLIENT : INSTANCE;
     }
 
     public Map<ResourceLocation, AnimationDefinition> getAnimations() {

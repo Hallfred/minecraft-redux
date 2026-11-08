@@ -35,10 +35,10 @@ jobs:
         run: xvfb-run -a ./gradlew runDatagen
       - name: verify generated data is committed
         run: |
-          changes=$(git status --porcelain --untracked-files=all -- src/main/generated)
+          changes=$(git status --porcelain --untracked-files=all -- src/main/generated src/main/resources/data/minecraft-redux/advancement/redux src/main/resources/data/minecraft-redux/tags/worldgen/biome/advancement_biomes.json src/main/resources/data/minecraft-redux/tags/entity_type/advancement_hostiles.json)
           if [ -n "$changes" ]; then
             printf '%s\n' "$changes"
-            git diff -- src/main/generated
+            git diff -- src/main/generated src/main/resources/data/minecraft-redux/advancement/redux src/main/resources/data/minecraft-redux/tags
             exit 1
           fi
       - name: build

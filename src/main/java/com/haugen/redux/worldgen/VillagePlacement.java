@@ -1,19 +1,17 @@
 package com.haugen.redux.worldgen;
 
 import com.haugen.redux.mixin.SinglePoolElementAccessor;
+import java.util.function.IntBinaryOperator;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 
-import java.util.function.IntBinaryOperator;
-
 public final class VillagePlacement {
     private VillagePlacement() {}
 
     public static boolean isVillagePool(ResourceLocation id) {
-        return (id.getNamespace().equals("minecraft") || id.getNamespace().equals("minecraft-redux"))
-                && id.getPath().startsWith("village/");
+        return StructurePieceRoles.village(id);
     }
 
     public static boolean isBigTemple(StructurePoolElement element) {

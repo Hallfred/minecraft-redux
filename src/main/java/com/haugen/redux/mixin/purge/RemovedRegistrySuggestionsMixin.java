@@ -21,7 +21,7 @@ public abstract class RemovedRegistrySuggestionsMixin {
     private void redux$visibleRegistrySuggestions(ResourceKey<? extends Registry<?>> key,
             SharedSuggestionProvider.ElementSuggestionType type, SuggestionsBuilder builder, CommandContext<?> context,
             CallbackInfoReturnable<CompletableFuture<Suggestions>> cir) {
-        if (!CommandContentVisibility.filters(key)) return;
+        if (CommandContentVisibility.filters(key)) return;
         var source = (CommandSourceStack) (Object) this;
         source.registryAccess().registry(key).ifPresent(registry -> CommandContentVisibility.suggest(registry, type, builder));
         cir.setReturnValue(builder.buildFuture());

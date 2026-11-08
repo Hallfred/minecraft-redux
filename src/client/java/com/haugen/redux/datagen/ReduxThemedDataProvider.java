@@ -3,13 +3,11 @@ package com.haugen.redux.datagen;
 import com.google.gson.*;
 import com.haugen.redux.content.biome.ThemedBlocks;
 import com.haugen.redux.registry.ReduxBiomes;
+import java.util.*;
+import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
-
-import java.nio.file.Files;
-import java.util.*;
-import java.util.concurrent.CompletableFuture;
 
 /** Themed data must be a tracked datagen output so cache cleanup cannot delete it. */
 final class ReduxThemedDataProvider implements DataProvider {
@@ -18,8 +16,6 @@ final class ReduxThemedDataProvider implements DataProvider {
     private CachedOutput cache;
     ReduxThemedDataProvider(FabricDataOutput output) { this.output = output; }
     private void save(String path, JsonObject json) {
-        // Authored resource files already supply these additions and must not be packaged twice.
-        if (!path.contains("/tags/") && Files.exists(output.getOutputFolder().resolveSibling("resources").resolve(path))) return;
         writes.add(DataProvider.saveStable(cache, json, output.getOutputFolder().resolve(path)));
     }
     private void tag(String registry, String namespace, String name, String... names) {
@@ -38,12 +34,6 @@ final class ReduxThemedDataProvider implements DataProvider {
         tag("block", "minecraft", "bamboo_plantable_on", "peat_mud");
         tag("block", "minecraft", "replaceable_by_trees", "ash");
         tag("block", "minecraft", "flower_pots", "potted_golden_grass");
-        tag("worldgen/biome", "minecraft-redux", "has_alligator", "marsh", "bamboo_wetlands", "tropical_basin");
-        tag("worldgen/biome", "minecraft-redux", "has_bass", "marsh", "bamboo_wetlands", "tropical_basin", "cypress_fields");
-        tag("worldgen/biome", "minecraft-redux", "has_catfish", "marsh", "bamboo_wetlands", "tropical_basin");
-        tag("worldgen/biome", "minecraft-redux", "has_lizard", "golden_wilds", "scorched_dunes", "cypress_fields", "grapevine_fields", "petrified_badlands");
-        tag("worldgen/biome", "minecraft-redux", "has_vulture", "scorched_dunes", "petrified_badlands", "golden_wilds", "marble_cliffs", "wooded_marble_cliffs", "charred_forest");
-        tag("worldgen/biome", "minecraft-redux", "spawns_warm_goats", "grapevine_fields", "marble_cliffs", "wooded_marble_cliffs");
         JsonObject lang = new JsonObject();
         ThemedBlocks.ALL.keySet().forEach(name -> lang.addProperty("block.minecraft-redux." + name, title(name)));
         ReduxBiomes.definitions().forEach(definition -> lang.addProperty("biome.minecraft-redux." + definition.name(), title(definition.name())));

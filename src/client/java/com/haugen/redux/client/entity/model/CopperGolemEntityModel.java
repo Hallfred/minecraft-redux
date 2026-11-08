@@ -2,7 +2,6 @@ package com.haugen.redux.client.entity.model;
 
 import com.haugen.redux.client.entity.model.animation.KeyframeModelAnimator;
 import com.haugen.redux.entity.CopperGolemEntity;
-import com.haugen.redux.entity.animation.AnimationState;
 import com.haugen.redux.entity.animation.animator.context.AnimationContextTracker;
 import com.haugen.redux.entity.animation.animator.context.KeyframeAnimationContext;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationHolder;
@@ -104,11 +103,8 @@ public final class CopperGolemEntityModel<T extends CopperGolemEntity> extends H
 
         AnimationContextTracker animationContextTracker = copperGolem.getAnimationContextTracker();
         KeyframeAnimationContext keyframeAnimationContext = animationContextTracker.get(animation);
-        keyframeAnimationContext.setInitialTick(initialTick);
+        keyframeAnimationContext.start(initialTick);
         keyframeAnimationContext.setCurrentTick(currentTick);
-        AnimationState animationState = new AnimationState();
-        keyframeAnimationContext.setAnimationState(animationState);
-        animationState.start(initialTick);
     }
 
     public void updateAnimations(

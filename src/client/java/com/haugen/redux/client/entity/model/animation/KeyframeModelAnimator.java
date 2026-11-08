@@ -6,10 +6,10 @@ import com.haugen.redux.entity.animation.AnimationState;
 import com.haugen.redux.entity.animation.animator.context.AnimationContextTracker;
 import com.haugen.redux.entity.animation.animator.context.KeyframeAnimationContext;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationHolder;
+import com.haugen.redux.entity.animation.animator.loader.json.AnimationLoader;
+import java.util.List;
 import net.minecraft.client.model.HierarchicalModel;
 import org.joml.Vector3f;
-
-import java.util.ArrayList;
 
 public final class KeyframeModelAnimator {
     private static final Vector3f TEMP = new Vector3f();
@@ -19,7 +19,7 @@ public final class KeyframeModelAnimator {
             HierarchicalModel<?> model,
 
             AnimationContextTracker animationContextTracker,
-            ArrayList<AnimationHolder> animations,
+            List<AnimationHolder> animations,
             int currentTick,
             float animationProgress,
             float speedModifier
@@ -53,7 +53,7 @@ public final class KeyframeModelAnimator {
             float animationProgress,
             float speedModifier
     ) {
-        var animation = animationHolder.get();
+        var animation = animationHolder.get(AnimationLoader.CLIENT);
 
         KeyframeAnimationContext keyframeAnimationContext = animationContextTracker.get(animationHolder);
         keyframeAnimationContext.setCurrentTick(currentTick);
@@ -77,7 +77,7 @@ public final class KeyframeModelAnimator {
             float animationProgress,
             float speedModifier
     ) {
-        var animation = animationHolder.get();
+        var animation = animationHolder.get(AnimationLoader.CLIENT);
 
         KeyframeAnimationContext keyframeAnimationContext = animationContextTracker.get(animationHolder);
         keyframeAnimationContext.setCurrentTick(currentTick);
@@ -98,7 +98,7 @@ public final class KeyframeModelAnimator {
             float scale,
             float speedModifier
     ) {
-        AnimationDefinition animation = movementAnimation.get();
+        AnimationDefinition animation = movementAnimation.get(AnimationLoader.CLIENT);
         KeyframeAnimator.animateKeyframe(model, animation, runningTime, scale, TEMP, speedModifier);
     }
 }

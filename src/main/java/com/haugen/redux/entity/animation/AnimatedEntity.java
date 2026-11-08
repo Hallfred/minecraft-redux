@@ -1,16 +1,16 @@
 package com.haugen.redux.entity.animation;
 
 import com.haugen.redux.entity.animation.animator.context.AnimationContextTracker;
-import com.haugen.redux.entity.animation.animator.context.KeyframeAnimationContext;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationHolder;
+import com.haugen.redux.entity.animation.animator.loader.json.AnimationLoader;
+import java.util.List;
+import net.minecraft.world.entity.Entity;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.ArrayList;
 
 public interface AnimatedEntity {
     AnimationContextTracker getAnimationContextTracker();
 
-    ArrayList<AnimationHolder> getTrackedAnimations();
+    List<AnimationHolder> getTrackedAnimations();
 
     AnimationHolder getMovementAnimation();
 
@@ -21,6 +21,27 @@ public interface AnimatedEntity {
     @Nullable
     AnimationHolder getAnimationByPose();
 
+    default AnimationLoader animationCatalog() {
+        return ((Entity) this).level().isClientSide
+                ? AnimationLoader.CLIENT
+                : AnimationLoader.INSTANCE;
+    }
+
+    default boolean advancesPoseAnimation() { return true; }
+    default int poseAnimationStartTick(int tick) { return tick; }
+    default void onPoseAnimationTick() {}
+
+    default void updateKeyframeAnimations() {
+        var entity = (Entity) this;
+        boolean advance = !entity.level().isClientSide && advancesPoseAnimation();
+        if (advance) updateCurrentAnimationTick();
+        var selected = getAnimationByPose();
+        if (selected != null && getAnimationContextTracker().playback()
+                .select(getTrackedAnimations(), selected, poseAnimationStartTick(entity.tickCount)) && advance) {
+            setCurrentAnimationTick(selected.get(animationCatalog()).lengthInTicks(getAnimationSpeedModifier()));
+        }
+    }
+
     default int getCurrentKeyframeAnimationTick() {
         AnimationHolder animationHolder = this.getAnimationByPose();
 
@@ -28,7 +49,7 @@ public interface AnimatedEntity {
             return 0;
         }
 
-        int totalAnimationTicks = animationHolder.get().lengthInTicks(this.getAnimationSpeedModifier());
+        int totalAnimationTicks = animationHolder.get(animationCatalog()).lengthInTicks(this.getAnimationSpeedModifier());
         int remainingAnimationTicks = this.getCurrentAnimationTick();
 
         return totalAnimationTicks - remainingAnimationTicks;
@@ -44,13 +65,14 @@ public interface AnimatedEntity {
         }
 
         this.setCurrentAnimationTick(this.getCurrentAnimationTick() - 1);
+        onPoseAnimationTick();
 
         if (this.getCurrentAnimationTick() > 1) {
             return;
         }
 
         for (AnimationHolder animationHolder : this.getTrackedAnimations()) {
-            if (!animationHolder.get().looping()) {
+            if (!animationHolder.get(animationCatalog()).looping()) {
                 continue;
             }
 
@@ -60,7 +82,7 @@ public interface AnimatedEntity {
                 continue;
             }
 
-            this.setCurrentAnimationTick(animationHolder.get().lengthInTicks(this.getAnimationSpeedModifier()));
+            this.setCurrentAnimationTick(animationHolder.get(animationCatalog()).lengthInTicks(this.getAnimationSpeedModifier()));
         }
     }
 
@@ -69,7 +91,7 @@ public interface AnimatedEntity {
     }
 
     default boolean isKeyframeAnimationAtLastKeyframe(AnimationHolder animationHolder) {
-        return this.getAnimationContextTracker().get(animationHolder).isAtLastKeyframe(animationHolder.get().lengthInTicks(this.getAnimationSpeedModifier()));
+        return this.getAnimationContextTracker().get(animationHolder).isAtLastKeyframe(animationHolder.get(animationCatalog()).lengthInTicks(this.getAnimationSpeedModifier()));
     }
 
     default boolean isKeyframeAnimationRunning(AnimationHolder animationHolder) {
@@ -77,29 +99,15 @@ public interface AnimatedEntity {
     }
 
     default void startKeyframeAnimation(AnimationHolder animationHolder, int initialTick) {
-        KeyframeAnimationContext keyframeAnimationContext = this.getAnimationContextTracker().get(animationHolder);
-        keyframeAnimationContext.setInitialTick(initialTick);
-        keyframeAnimationContext.getAnimationState().start(initialTick);
-    }
-
-    default void forceStartKeyframeAnimation(AnimationHolder animationHolder, int initialTick) {
-        KeyframeAnimationContext keyframeAnimationContext = this.getAnimationContextTracker().get(animationHolder);
-        keyframeAnimationContext.setInitialTick(initialTick);
-        keyframeAnimationContext.getAnimationState().start(initialTick);
+        getAnimationContextTracker().playback().start(animationHolder, initialTick);
     }
 
     default void stopRunningAnimations() {
-        for (AnimationHolder animationHolder : this.getTrackedAnimations()) {
-            if (!this.getAnimationContextTracker().get(animationHolder).isRunning()) {
-                this.stopKeyframeAnimation(animationHolder);
-            }
-        }
+        getAnimationContextTracker().playback().stopAll();
+        setCurrentAnimationTick(0);
     }
 
     default void stopKeyframeAnimation(AnimationHolder animationHolder) {
-        KeyframeAnimationContext keyframeAnimationContext = this.getAnimationContextTracker().get(animationHolder);
-        keyframeAnimationContext.setInitialTick(0);
-        keyframeAnimationContext.setCurrentTick(0);
-        keyframeAnimationContext.getAnimationState().stop();
+        getAnimationContextTracker().playback().stop(animationHolder);
     }
 }

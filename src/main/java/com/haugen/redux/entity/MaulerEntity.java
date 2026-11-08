@@ -14,6 +14,9 @@ import com.haugen.redux.registry.ReduxSoundEvents;
 import com.haugen.redux.registry.ReduxTags;
 import com.haugen.redux.util.RandomGenerator;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleOptions;
@@ -55,10 +58,6 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.ArrayList;
-import java.util.Objects;
-import java.util.UUID;
 
 public final class MaulerEntity extends Animal implements NeutralMob, AnimatedEntity {
     public static final int MIN_TICKS_UNTIL_NEXT_BURROWING = 3000;
@@ -133,7 +132,7 @@ public final class MaulerEntity extends Animal implements NeutralMob, AnimatedEn
     }
 
     @Override
-    public ArrayList<AnimationHolder> getTrackedAnimations() {
+    public List<AnimationHolder> getTrackedAnimations() {
         return MaulerAnimations.TRACKED_ANIMATIONS;
     }
 

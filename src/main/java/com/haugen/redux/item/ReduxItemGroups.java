@@ -3,11 +3,9 @@ package com.haugen.redux.item;
 import com.haugen.redux.content.stone.StoneContent;
 import com.haugen.redux.content.wood.WoodContent;
 import com.haugen.redux.event.AddItemGroupEntriesEvent;
-import com.haugen.redux.registry.ReduxItems;
 import com.haugen.redux.registry.ReduxBlocks;
-
+import com.haugen.redux.registry.ReduxItems;
 import java.util.stream.Stream;
-
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.world.item.CreativeModeTabs;
 
@@ -24,8 +22,6 @@ public final class ReduxItemGroups {
                 entries.accept(set.log());
                 set.shapes().values().forEach(entries::accept);
             }
-            entries.accept(ReduxBlocks.PALM_LEAVES);
-            entries.accept(ReduxBlocks.PALM_SAPLING);
             for (var set : StoneContent.sets()) set.blocks().forEach(entries::accept);
             StoneContent.decorations().forEach(entries::accept);
         });

@@ -1,13 +1,12 @@
 package com.haugen.redux.datagen;
 
 import com.haugen.redux.content.stone.StoneContent;
+import com.haugen.redux.content.wood.TreeContent;
 import com.haugen.redux.content.wood.WoodContent;
-import com.haugen.redux.registry.ReduxBlocks;
+import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;
-
-import java.util.concurrent.CompletableFuture;
 
 public class ReduxLanguageProvider extends FabricLanguageProvider {
     // For newer Fabric versions, add HolderLookup.Provider to the constructor
@@ -108,7 +107,10 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(StoneContent.MARBLE_PILLAR, "Marble Pillar");
         translationBuilder.add(StoneContent.MARBLE_CAPSTONE, "Marble Capstone");
         translationBuilder.add(StoneContent.CARVED_LIMESTONE, "Carved Limestone");
-        translationBuilder.add(ReduxBlocks.PALM_LEAVES, "Palm Leaves");
-        translationBuilder.add(ReduxBlocks.PALM_SAPLING, "Palm Sapling");
+        for (var set : WoodContent.sets()) {
+            if (set.tree().assets != TreeContent.Assets.SIMPLE) continue;
+            translationBuilder.add(set.tree().leaves, set.displayName() + " Leaves");
+            translationBuilder.add(set.tree().sapling, set.displayName() + " Sapling");
+        }
     }
 }

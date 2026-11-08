@@ -2,11 +2,11 @@ package com.haugen.redux.datagen;
 
 import com.google.gson.JsonObject;
 import com.haugen.redux.content.food.FoodCatalog;
+import java.util.ArrayList;
+import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
-import java.util.ArrayList;
-import java.util.concurrent.CompletableFuture;
 
 /** Emits 1.21.1 recipes, models, tags, and complete regional fishing tables. */
 final class ReduxFoodProvider implements DataProvider {
@@ -18,17 +18,12 @@ final class ReduxFoodProvider implements DataProvider {
         var catalog = FoodCatalog.DATA;
         for (var entry : catalog.getAsJsonObject("resources").entrySet()) {
             writes.add(DataProvider.saveStable(cache, entry.getValue(), output.getOutputFolder().resolve(entry.getKey())));
-            String prefix = "data/minecraft-redux/recipe/";
-            if (entry.getKey().startsWith(prefix)) {
-                String name = entry.getKey().substring(prefix.length()).replaceFirst("\\.json$", "");
-                var recipe = entry.getValue().getAsJsonObject();
-                com.google.gson.JsonElement ingredient;
-                if (recipe.has("ingredient")) ingredient = recipe.get("ingredient");
-                else if (recipe.has("ingredients")) ingredient = recipe.getAsJsonArray("ingredients").get(0);
-                else ingredient = recipe.getAsJsonObject("key").entrySet().iterator().next().getValue();
-                while (ingredient.isJsonArray()) ingredient = ingredient.getAsJsonArray().get(0);
-                var value = ingredient.getAsJsonObject();
-                String item = value.has("item") ? value.get("item").getAsString() : "#" + value.get("tag").getAsString();
+        }
+        for (var definition : FoodCatalog.recipes()) {
+                String name = definition.id().getPath();
+                String item = definition.unlock();
+                writes.add(DataProvider.saveStable(cache, definition.data(), output.getOutputFolder()
+                        .resolve("data/" + definition.id().getNamespace() + "/recipe/" + name + ".json")));
                 JsonObject advancement = new JsonObject();
                 advancement.addProperty("parent", "minecraft:recipes/root");
                 JsonObject criteria = new JsonObject();
@@ -40,10 +35,13 @@ final class ReduxFoodProvider implements DataProvider {
                 conditions.add("items", items); criterion.add("conditions", conditions); criteria.add("has_ingredient", criterion);
                 advancement.add("criteria", criteria);
                 JsonObject rewards = new JsonObject();
-                var recipes = new com.google.gson.JsonArray(); recipes.add("minecraft-redux:" + name);
+                var recipes = new com.google.gson.JsonArray(); recipes.add(definition.id().toString());
                 rewards.add("recipes", recipes); advancement.add("rewards", rewards);
                 writes.add(DataProvider.saveStable(cache, advancement, output.getOutputFolder().resolve("data/minecraft-redux/advancement/recipes/" + name + ".json")));
-            }
+        }
+        for (var region : FoodCatalog.regions()) {
+            writes.add(DataProvider.saveStable(cache, fishingTable(region), output.getOutputFolder().resolve(
+                    "data/" + region.id().getNamespace() + "/loot_table/" + region.id().getPath() + ".json")));
         }
         JsonObject language = new JsonObject();
         for (var element : catalog.getAsJsonArray("foods")) {
@@ -51,9 +49,7 @@ final class ReduxFoodProvider implements DataProvider {
             String id = food.get("id").getAsString();
             if (!id.startsWith("minecraft-redux:")) continue;
             String name = id.substring(id.indexOf(':') + 1);
-            // Wildlife's existing models and translations keep their established identities.
-            if (java.util.Set.of("bass", "catfish", "cooked_egg", "grapes",
-                    "lizard_tail", "cooked_lizard_tail").contains(name)) continue;
+            if (FoodCatalog.assets(food) == FoodCatalog.AssetOwnership.AUTHORED) continue;
             language.addProperty("item.minecraft-redux." + name, food.get("name").getAsString());
             JsonObject model = new JsonObject();
             model.addProperty("parent", "minecraft:item/generated");
@@ -75,5 +71,33 @@ final class ReduxFoodProvider implements DataProvider {
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
     }
 
+    static JsonObject fishingTable(FoodCatalog.Region region) {
+        var entries = new com.google.gson.JsonArray();
+        for (var catchDefinition : region.catches()) {
+            var entry = new JsonObject();
+            entry.addProperty("type", catchDefinition.table().isPresent() ? "minecraft:loot_table" : "minecraft:item");
+            entry.addProperty(catchDefinition.table().isPresent() ? "value" : "name",
+                    catchDefinition.table().orElse(catchDefinition.item()).toString());
+            entry.addProperty("weight", catchDefinition.weight());
+            catchDefinition.biome().ifPresent(biome -> {
+                var predicate = new JsonObject(); predicate.addProperty("biomes", biome.toString());
+                var condition = new JsonObject(); condition.addProperty("condition", "minecraft:location_check");
+                condition.add("predicate", predicate);
+                var conditions = new com.google.gson.JsonArray(); conditions.add(condition);
+                entry.add("conditions", conditions);
+            });
+            entries.add(entry);
+        }
+        var pool = new JsonObject();
+        pool.addProperty("rolls", 1);
+        pool.addProperty("bonus_rolls", 0);
+        pool.add("entries", entries);
+        var pools = new com.google.gson.JsonArray(); pools.add(pool);
+        var table = new JsonObject();
+        table.addProperty("type", "minecraft:fishing");
+        table.add("pools", pools);
+        table.addProperty("random_sequence", region.randomSequence().toString());
+        return table;
+    }
     @Override public String getName() { return "Minecraft Redux food and fishing"; }
 }

@@ -1,5 +1,7 @@
 package com.haugen.redux.datagen;
 
+import com.haugen.redux.content.biome.BiomeCatalog;
+
 import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.registry.ReduxBiomes;
 import net.minecraft.core.RegistryAccess;
@@ -71,7 +73,7 @@ final class ReduxContentValidation {
     }
 
     private static void verifyAuthoredOverworld(ResourceManager resources, RegistryAccess registries) {
-        var catalog = ReduxBiomeTagCatalog.load();
+        var catalog = BiomeCatalog.entries();
         var registry = registries.registryOrThrow(Registries.BIOME);
         var loaded = registry.keySet().stream().filter(id -> id.getNamespace().equals(MinecraftRedux.MOD_ID))
                 .collect(java.util.stream.Collectors.toSet());

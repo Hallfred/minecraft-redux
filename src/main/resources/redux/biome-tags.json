@@ -132,12 +132,16 @@
     "vanilla_source": "minecraft:taiga",
     "tags": [
       "minecraft-redux:is_scorched",
-      "minecraft-redux:collections/taigas"
+      "minecraft-redux:collections/taigas",
+      "minecraft-redux:has_vulture"
     ]
   },
   "cypress_fields": {
     "vanilla_source": "minecraft:forest",
-    "tags": []
+    "tags": [
+      "minecraft-redux:has_bass",
+      "minecraft-redux:has_lizard"
+    ]
   },
   "desert_oasis": {
     "vanilla_source": "minecraft:desert",
@@ -240,7 +244,8 @@
       "minecraft-redux:is_coast",
       "minecraft-redux:cliffs",
       "minecraft-redux:has_crab",
-      "minecraft-redux:spawns_warm_goats"
+      "minecraft-redux:spawns_warm_goats",
+      "minecraft-redux:has_vulture"
     ]
   },
   "wooded_marble_cliffs": {
@@ -250,7 +255,8 @@
       "minecraft-redux:cliffs",
       "minecraft:is_forest",
       "minecraft-redux:has_crab",
-      "minecraft-redux:spawns_warm_goats"
+      "minecraft-redux:spawns_warm_goats",
+      "minecraft-redux:has_vulture"
     ]
   },
   "marsh": {

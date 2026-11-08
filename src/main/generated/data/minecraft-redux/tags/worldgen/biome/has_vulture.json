@@ -1,22 +1,22 @@
 {
   "replace": false,
   "values": [
-    "#minecraft:is_badlands",
-    "minecraft:desert",
-    "minecraft-redux:scorched_dunes",
-    "minecraft-redux:petrified_badlands",
-    "minecraft-redux:golden_wilds",
-    "minecraft-redux:marble_cliffs",
-    "minecraft-redux:charred_forest",
     "minecraft-redux:ancient_sands",
     "minecraft-redux:brushland",
+    "minecraft-redux:charred_forest",
     "minecraft-redux:desert_oasis",
     "minecraft-redux:desert_spires",
+    "minecraft-redux:golden_wilds",
     "minecraft-redux:grapevine_fields",
+    "minecraft-redux:marble_cliffs",
+    "minecraft-redux:wooded_marble_cliffs",
     "minecraft-redux:painted_mountains",
+    "minecraft-redux:petrified_badlands",
     "minecraft-redux:sandstone_valley",
+    "minecraft-redux:scorched_dunes",
     "minecraft-redux:shrubland",
     "minecraft-redux:warped_mesa",
-    "minecraft-redux:wooded_marble_cliffs"
+    "#minecraft:is_badlands",
+    "minecraft:desert"
   ]
 }

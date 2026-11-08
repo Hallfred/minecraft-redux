@@ -21,7 +21,6 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.fabricmc.fabric.api.registry.FabricBrewingRecipeRegistryBuilder;
-import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.packs.PackType;
@@ -40,16 +39,6 @@ public final class MobsContent {
     }
 
     private static void initRegistries() {
-        RegisterReloadListenerEvent.EVENT.addListener(MobsContent::registerServerDataListeners);
-        SetupEvent.EVENT.addListener(MobsContent::setup);
-
-        SetupEvent.EVENT.addListener(ReduxItems::registerSpawnEggs);
-
-        DatapackSyncEvent.EVENT.addListener(EntityAnimationsSyncPacket::sendToClient);
-        RegisterEntityAttributesEvent.EVENT.addListener(ReduxEntities::registerEntityAttributes);
-        RegisterEntitySpawnRestrictionsEvent.EVENT.addListener(ReduxEntities::registerEntitySpawnRestrictions);
-        AddSpawnBiomeModificationsEvent.EVENT.addListener(ReduxEntities::addSpawnBiomeModifications);
-        RegisterBrewingRecipesEvent.EVENT.addListener(ReduxRecipes::registerBrewingRecipes);
 
         AddItemGroupEntriesEvent.EVENT.addListener(ReduxItemGroups::addItemGroupEntries);
         EntitySpawnEvent.EVENT.addListener(IllusionerOnEntitySpawn::handleEntitySpawn);
@@ -74,23 +63,16 @@ public final class MobsContent {
 
     }
 
-    private static void registerServerDataListeners(final RegisterReloadListenerEvent event) {
-        event.register(MinecraftRedux.id("entity_animations"), AnimationLoader.INSTANCE);
-    }
-
-    private static void setup(final SetupEvent event) {
-        MessageHandler.init();
-    }
-
     private static void initEvents() {
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             AnimationLoader.INSTANCE.clear();
             EntityAnimationsSyncPacket.clearEncodedCache();
         });
-        RegisterReloadListenerEvent.EVENT.invoke(new RegisterReloadListenerEvent((id, listener) -> ResourceManagerHelper.get(PackType.SERVER_DATA).registerReloadListener(new FabricReloadListener(id, listener))));
+        ResourceManagerHelper.get(PackType.SERVER_DATA).registerReloadListener(
+                new FabricReloadListener(MinecraftRedux.id("entity_animations"), AnimationLoader.INSTANCE));
 
         ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((player, joined) ->
-                DatapackSyncEvent.EVENT.invoke(new DatapackSyncEvent(player)));
+                EntityAnimationsSyncPacket.sendToClient(player));
 
         ServerWorldEvents.LOAD.register(((server, world) -> {
 
@@ -107,15 +89,15 @@ public final class MobsContent {
             ServerWorldSpawnersUtil.register(world, new IllusionerSpawner());
         }));
 
-        RegisterBrewingRecipesEvent.EVENT.invoke(new RegisterBrewingRecipesEvent((input, item, output) ->
+        ReduxRecipes.registerBrewingRecipes(new RegisterBrewingRecipesEvent((input, item, output) ->
                 FabricBrewingRecipeRegistryBuilder.BUILD.register(builder -> builder.addMix(input, item, output))));
 
-        RegisterFlammabilityEvent.EVENT.invoke(new RegisterFlammabilityEvent(FlammableBlockRegistry.getDefaultInstance()::add));
-        RegisterEntityAttributesEvent.EVENT.invoke(new RegisterEntityAttributesEvent(FabricDefaultAttributeRegistry::register));
-        RegisterEntitySpawnRestrictionsEvent.EVENT.invoke(new RegisterEntitySpawnRestrictionsEvent(MobsContent::registerPlacement));
-        AddSpawnBiomeModificationsEvent.EVENT.invoke(new AddSpawnBiomeModificationsEvent((tag, spawnGroup, entityType, weight, minGroupSize, maxGroupSize) -> BiomeModifications.addSpawn(biomeSelector -> biomeSelector.hasTag(tag) && biomeSelector.hasTag(BiomeTags.IS_OVERWORLD), spawnGroup, entityType, weight, minGroupSize, maxGroupSize)));
+        ReduxEntities.registerEntityAttributes(new RegisterEntityAttributesEvent(FabricDefaultAttributeRegistry::register));
+        ReduxEntities.registerEntitySpawnRestrictions(new RegisterEntitySpawnRestrictionsEvent(MobsContent::registerPlacement));
+        ReduxEntities.addSpawnBiomeModifications(new AddSpawnBiomeModificationsEvent((tag, spawnGroup, entityType, weight, minGroupSize, maxGroupSize) -> BiomeModifications.addSpawn(biomeSelector -> biomeSelector.hasTag(tag) && biomeSelector.hasTag(BiomeTags.IS_OVERWORLD), spawnGroup, entityType, weight, minGroupSize, maxGroupSize)));
 
-        SetupEvent.EVENT.invoke(new SetupEvent(Runnable::run));
+        MessageHandler.init();
+        ReduxItems.registerSpawnEggs();
 
         ItemGroupEvents.MODIFY_ENTRIES_ALL.register((itemGroup, entries) ->
                 AddItemGroupEntriesEvent.EVENT.invoke(

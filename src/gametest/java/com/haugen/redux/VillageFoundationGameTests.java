@@ -20,7 +20,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSetting
 
 public class VillageFoundationGameTests implements FabricGameTest {
     private static StructurePoolElement fixture(GameTestHelper helper,String path) {
-        var id = MinecraftRedux.id(path+"/foundation_test");
+        var id = ResourceLocation.withDefaultNamespace(path+"/foundation_test");
         var nbt = new CompoundTag();
         nbt.putInt("DataVersion",SharedConstants.getCurrentVersion().getDataVersion().getVersion());
         nbt.put("size",ints(6,3,3));

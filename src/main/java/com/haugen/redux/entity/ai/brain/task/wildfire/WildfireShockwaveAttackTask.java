@@ -23,7 +23,7 @@ import net.minecraft.world.phys.Vec3;
 
 public final class WildfireShockwaveAttackTask extends Behavior<WildfireEntity> {
     public final static float SHOCKWAVE_ATTACK_RANGE = 6.0F;
-    private final static int SHOCKWAVE_DURATION = WildfireAnimations.SHOCKWAVE.get().lengthInTicks();
+    private int duration;
     private int shockwaveTicks;
     private LivingEntity attackTarget;
 
@@ -32,7 +32,7 @@ public final class WildfireShockwaveAttackTask extends Behavior<WildfireEntity> 
                 MemoryModuleType.NEAREST_VISIBLE_ATTACKABLE_PLAYER, MemoryStatus.VALUE_PRESENT,
                 MemoryModuleType.ATTACK_TARGET, MemoryStatus.REGISTERED,
                 ReduxMemoryModuleTypes.WILDFIRE_SHOCKWAVE_ATTACK_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT
-        ), SHOCKWAVE_DURATION);
+        ), Integer.MAX_VALUE);
     }
 
     @Override
@@ -72,12 +72,13 @@ public final class WildfireShockwaveAttackTask extends Behavior<WildfireEntity> 
         WildfireBrain.setAttackTarget(wildfire, this.attackTarget);
         wildfire.startShockwaveAnimation();
 
+        this.duration = WildfireAnimations.SHOCKWAVE.get(wildfire.animationCatalog()).lengthInTicks();
         this.shockwaveTicks = 0;
     }
 
     @Override
     protected boolean canStillUse(ServerLevel world, WildfireEntity wildfire, long time) {
-        return this.shockwaveTicks <= SHOCKWAVE_DURATION;
+        return this.shockwaveTicks <= duration;
     }
 
     @Override

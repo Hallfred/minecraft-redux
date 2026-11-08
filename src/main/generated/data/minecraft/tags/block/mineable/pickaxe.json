@@ -1,17 +1,10 @@
 {
-  "replace": false,
   "values": [
-    "#minecraft-redux:copper_buttons",
     "minecraft-redux:marble",
-    "minecraft-redux:spring_limestone",
-    "minecraft-redux:steam_vent",
-    "minecraft-redux:charred_wood",
-    "minecraft-redux:fulgurite",
-    "minecraft-redux:marble_bricks",
-    "minecraft-redux:marble_pillar",
     "minecraft-redux:marble_stairs",
     "minecraft-redux:marble_slab",
     "minecraft-redux:marble_wall",
+    "minecraft-redux:marble_bricks",
     "minecraft-redux:marble_brick_stairs",
     "minecraft-redux:marble_brick_slab",
     "minecraft-redux:marble_brick_wall",
@@ -27,7 +20,13 @@
     "minecraft-redux:limestone_brick_stairs",
     "minecraft-redux:limestone_brick_slab",
     "minecraft-redux:limestone_brick_wall",
+    "minecraft-redux:marble_pillar",
     "minecraft-redux:marble_capstone",
-    "minecraft-redux:carved_limestone"
+    "minecraft-redux:carved_limestone",
+    "minecraft-redux:spring_limestone",
+    "minecraft-redux:steam_vent",
+    "minecraft-redux:charred_wood",
+    "minecraft-redux:fulgurite",
+    "#minecraft-redux:copper_buttons"
   ]
 }

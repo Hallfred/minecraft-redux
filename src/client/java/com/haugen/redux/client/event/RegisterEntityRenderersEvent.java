@@ -1,6 +1,5 @@
 package com.haugen.redux.client.event;
 
-import com.haugen.redux.event.base.EventHandler;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -14,7 +13,6 @@ import net.minecraft.world.entity.EntityType;
  * <a href="https://github.com/Team-Resourceful/ResourcefulLib">https://github.com/Team-Resourceful/ResourcefulLib</a>
  */
 public record RegisterEntityRenderersEvent(Registrar registrar) {
-    public static final EventHandler<RegisterEntityRenderersEvent> EVENT = new EventHandler<>();
 
     public <T extends Entity> void register(EntityType<T> type, EntityRendererProvider<T> factory) {
         registrar.register(type, factory);

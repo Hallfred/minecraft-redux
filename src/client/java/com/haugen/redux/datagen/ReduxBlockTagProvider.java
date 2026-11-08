@@ -2,13 +2,11 @@ package com.haugen.redux.datagen;
 
 import com.haugen.redux.content.stone.StoneContent;
 import com.haugen.redux.content.wood.WoodContent;
-import com.haugen.redux.registry.ReduxBlocks;
+import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.BlockTags;
-
-import java.util.concurrent.CompletableFuture;
 
 public class ReduxBlockTagProvider extends FabricTagProvider.BlockTagProvider {
     public ReduxBlockTagProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registriesLookUp) {
@@ -27,17 +25,7 @@ public class ReduxBlockTagProvider extends FabricTagProvider.BlockTagProvider {
             getOrCreateTagBuilder(BlockTags.PLANKS).add(set.planks());
             set.shapes().forEach((shape, block) -> {
                 getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_AXE).add(block);
-                var tag = switch (shape) {
-                    case STAIRS -> BlockTags.WOODEN_STAIRS;
-                    case SLAB -> BlockTags.WOODEN_SLABS;
-                    case FENCE -> BlockTags.WOODEN_FENCES;
-                    case FENCE_GATE -> BlockTags.FENCE_GATES;
-                    case DOOR -> BlockTags.WOODEN_DOORS;
-                    case TRAPDOOR -> BlockTags.WOODEN_TRAPDOORS;
-                    case PRESSURE_PLATE -> BlockTags.WOODEN_PRESSURE_PLATES;
-                    case BUTTON -> BlockTags.WOODEN_BUTTONS;
-                };
-                getOrCreateTagBuilder(tag).add(block);
+                getOrCreateTagBuilder(shape.blockTag).add(block);
             });
         }
         for (var set : StoneContent.sets()) {
@@ -48,18 +36,10 @@ public class ReduxBlockTagProvider extends FabricTagProvider.BlockTagProvider {
         }
         StoneContent.decorations().forEach(block -> getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_PICKAXE).add(block));
 
-        // Assign blocks that are mineable with a hoe (standard for leaves)
-        getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_HOE)
-                .add(ReduxBlocks.PALM_LEAVES);
-
-        // Add blocks to vanilla material categorizations
-        getOrCreateTagBuilder(BlockTags.LEAVES)
-                .add(ReduxBlocks.PALM_LEAVES);
-
-        getOrCreateTagBuilder(BlockTags.SAPLINGS)
-                .add(ReduxBlocks.PALM_SAPLING);
-
-
-
+        for (var set : WoodContent.sets()) {
+            getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_HOE).add(set.tree().leaves);
+            getOrCreateTagBuilder(BlockTags.LEAVES).add(set.tree().leaves);
+            getOrCreateTagBuilder(BlockTags.SAPLINGS).add(set.tree().sapling);
+        }
     }
 }

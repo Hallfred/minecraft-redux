@@ -1,8 +1,6 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:yellowstone",
-    "minecraft-redux:lavender_forest",
     "minecraft-redux:ancient_sands",
     "minecraft-redux:birch_taiga",
     "minecraft-redux:brushland",
@@ -16,6 +14,8 @@
     "minecraft-redux:sandstone_valley",
     "minecraft-redux:scorched_dunes",
     "minecraft-redux:shrubland",
-    "minecraft-redux:wintry_lowlands"
+    "minecraft-redux:wintry_lowlands",
+    "minecraft-redux:yellowstone",
+    "minecraft-redux:lavender_forest"
   ]
 }

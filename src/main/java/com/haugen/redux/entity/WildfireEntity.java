@@ -13,6 +13,7 @@ import com.haugen.redux.registry.ReduxEntityDataSerializers;
 import com.haugen.redux.registry.ReduxSoundEvents;
 import com.haugen.redux.registry.ReduxTags;
 import com.mojang.serialization.Dynamic;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -40,8 +41,6 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.ArrayList;
 
 public final class WildfireEntity extends Monster implements AnimatedEntity {
     public static final float SCALE = 1.5F;
@@ -114,7 +113,7 @@ public final class WildfireEntity extends Monster implements AnimatedEntity {
     }
 
     @Override
-    public ArrayList<AnimationHolder> getTrackedAnimations() {
+    public List<AnimationHolder> getTrackedAnimations() {
         return WildfireAnimations.TRACKED_ANIMATIONS;
     }
 
@@ -326,18 +325,6 @@ public final class WildfireEntity extends Monster implements AnimatedEntity {
         this.walkAnimation.update(f, 0.4F);
     }
 
-    private void updateKeyframeAnimations() {
-        if (!this.level().isClientSide()) {
-            this.updateCurrentAnimationTick();
-        }
-
-        AnimationHolder animationToStart = this.getAnimationByPose();
-
-        if (animationToStart != null) {
-            this.tryToStartAnimation(animationToStart);
-        }
-    }
-
     @Nullable
     public AnimationHolder getAnimationByPose() {
         AnimationHolder animation = null;
@@ -349,30 +336,6 @@ public final class WildfireEntity extends Monster implements AnimatedEntity {
         }
 
         return animation;
-    }
-
-    private void tryToStartAnimation(AnimationHolder animationToStart) {
-        if (this.isKeyframeAnimationRunning(animationToStart)) {
-            return;
-        }
-
-        if (!this.level().isClientSide()) {
-            this.setCurrentAnimationTick(animationToStart.get().lengthInTicks());
-        }
-
-        this.startKeyframeAnimation(animationToStart);
-    }
-
-    private void startKeyframeAnimation(AnimationHolder animationToStart) {
-        for (var animation : this.getTrackedAnimations()) {
-            if (animation == animationToStart) {
-                continue;
-            }
-
-            this.stopKeyframeAnimation(animation);
-        }
-
-        this.startKeyframeAnimation(animationToStart, this.tickCount);
     }
 
     public void startShockwaveAnimation() {

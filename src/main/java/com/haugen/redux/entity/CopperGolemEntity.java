@@ -17,6 +17,9 @@ import com.haugen.redux.util.particle.ParticleSpawner;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.Dynamic;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -56,9 +59,6 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.ArrayList;
-import java.util.Objects;
 
 public final class CopperGolemEntity extends AbstractGolem implements AnimatedEntity {
     public static final int MIN_STRUCT_BY_LIGHTNING_TICKS = 1200;
@@ -113,7 +113,7 @@ public final class CopperGolemEntity extends AbstractGolem implements AnimatedEn
     }
 
     @Override
-    public ArrayList<AnimationHolder> getTrackedAnimations() {
+    public List<AnimationHolder> getTrackedAnimations() {
         return CopperGolemAnimations.TRACKED_ANIMATIONS;
     }
 
@@ -501,7 +501,7 @@ public final class CopperGolemEntity extends AbstractGolem implements AnimatedEn
             }
 
             this.setEntityPose(copperGolemEntityPose);
-            int keyFrameAnimationLengthInTicks = randomAnimation.get().lengthInTicks();
+            int keyFrameAnimationLengthInTicks = randomAnimation.get(animationCatalog()).lengthInTicks();
             int randomKeyframeAnimationTick = this.getRandom().nextIntBetweenInclusive(0, keyFrameAnimationLengthInTicks);
             this.setCurrentAnimationTick(randomKeyframeAnimationTick);
             this.playSound(ReduxSoundEvents.ENTITY_COPPER_GOLEM_OXIDATION.get(), this.getSoundVolume(), this.getVoicePitch());
@@ -606,51 +606,18 @@ public final class CopperGolemEntity extends AbstractGolem implements AnimatedEn
         }
     }
 
-    private void updateKeyframeAnimations() {
-        if (!this.level().isClientSide() && !this.isOxidized()) {
-            this.updateCurrentAnimationTick();
-        }
-
-        AnimationHolder keyframeAnimationToStart = this.getAnimationByPose();
-
-        if (keyframeAnimationToStart != null) {
-            this.tryToStartAnimation(keyframeAnimationToStart);
+    @Override
+    public void onPoseAnimationTick() {
+        if (wasStatue() && getCurrentAnimationTick() == 1) {
+            setEntityPose(ReduxEntityPose.IDLE);
+            setWasStatue(false);
         }
     }
 
-    @Override
-    public void updateCurrentAnimationTick() {
-        if (!this.isAnyKeyframeAnimationRunning()) {
-            return;
-        }
+    @Override public boolean advancesPoseAnimation() { return !isOxidized(); }
 
-        this.setCurrentAnimationTick(this.getCurrentAnimationTick() - 1);
-
-        if (
-                !this.level().isClientSide()
-                        && this.wasStatue()
-                        && this.getCurrentAnimationTick() == 1
-        ) {
-            this.setEntityPose(ReduxEntityPose.IDLE);
-            this.setWasStatue(false);
-        }
-
-        if (this.getCurrentAnimationTick() > 1) {
-            return;
-        }
-
-        for (AnimationHolder animation : this.getTrackedAnimations()) {
-            if (!animation.get().looping()) {
-                continue;
-            }
-
-            var keyframeAnimationContext = this.getAnimationContextTracker().get(animation);
-            if (!keyframeAnimationContext.isRunning()) {
-                continue;
-            }
-
-            this.setCurrentAnimationTick(animation.get().lengthInTicks(this.getAnimationSpeedModifier()));
-        }
+    @Override public int poseAnimationStartTick(int tick) {
+        return isOxidized() ? tick - getCurrentKeyframeAnimationTick() : tick;
     }
 
     @Nullable
@@ -668,31 +635,6 @@ public final class CopperGolemEntity extends AbstractGolem implements AnimatedEn
         }
 
         return animationHolder;
-    }
-
-    private void tryToStartAnimation(AnimationHolder animationHolder) {
-        if (this.isKeyframeAnimationRunning(animationHolder)) {
-            return;
-        }
-
-        if (!this.level().isClientSide() && !this.isOxidized()) {
-            this.setCurrentAnimationTick(animationHolder.get().lengthInTicks(this.getAnimationSpeedModifier()));
-        }
-
-        this.startKeyframeAnimation(animationHolder);
-    }
-
-    private void startKeyframeAnimation(AnimationHolder animationToStart) {
-        for (AnimationHolder animation : this.getTrackedAnimations()) {
-            if (animation == animationToStart) {
-                continue;
-            }
-
-            this.stopKeyframeAnimation(animation);
-        }
-
-        int initialTick = this.isOxidized() ? this.tickCount - this.getCurrentKeyframeAnimationTick() : this.tickCount;
-        this.startKeyframeAnimation(animationToStart, initialTick);
     }
 
     public ReduxEntityPose getEntityPose() {

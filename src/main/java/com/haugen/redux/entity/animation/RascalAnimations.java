@@ -3,19 +3,14 @@ package com.haugen.redux.entity.animation;
 import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationHolder;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationLoader;
-
-import java.util.ArrayList;
+import java.util.List;
 
 public final class RascalAnimations {
     public static final AnimationHolder IDLE = AnimationLoader.INSTANCE.getAnimationHolder(MinecraftRedux.id("rascal/idle"));
     public static final AnimationHolder NOD = AnimationLoader.INSTANCE.getAnimationHolder(MinecraftRedux.id("rascal/nod"));
     public static final AnimationHolder GIVE_REWARD = AnimationLoader.INSTANCE.getAnimationHolder(MinecraftRedux.id("rascal/give_reward"));
     public static final AnimationHolder WALK = AnimationLoader.INSTANCE.getAnimationHolder(MinecraftRedux.id("rascal/walk"));
-    public static final ArrayList<AnimationHolder> ANIMATIONS = new ArrayList<>() {{
-        add(IDLE);
-        add(NOD);
-        add(GIVE_REWARD);
-    }};
+    public static final List<AnimationHolder> ANIMATIONS = List.of(IDLE, NOD, GIVE_REWARD);
 
     private RascalAnimations() {
     }

@@ -1,10 +1,9 @@
 package com.haugen.redux.entity.animation.animator.loader.json;
 
 import com.haugen.redux.entity.animation.AnimationDefinition;
+import java.util.Map;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.Map;
 
 /**
  * Holds a single {@link AnimationDefinition} loaded from resource packs. Objects of this class will be automatically updated with new
@@ -33,8 +32,8 @@ public final class AnimationHolder {
     /**
      * Gets the currently loaded animation. If the animation has not been loaded, returns {@link #EMPTY_ANIMATION}.
      */
-    public AnimationDefinition get() {
-        final var result = getOrNull();
+    public AnimationDefinition get(AnimationLoader catalog) {
+        final var result = getOrNull(catalog);
         return result == null ? EMPTY_ANIMATION : result;
     }
 
@@ -42,14 +41,14 @@ public final class AnimationHolder {
      * Gets the currently loaded animation or null if it has not been loaded.
      */
     @Nullable
-    public AnimationDefinition getOrNull() {
-        return AnimationLoader.current().getAnimation(key);
+    public AnimationDefinition getOrNull(AnimationLoader catalog) {
+        return catalog.getAnimation(key);
     }
 
     /**
      * Returns whether the animation has been loaded.
      */
-    public boolean isBound() {
-        return getOrNull() != null;
+    public boolean isBound(AnimationLoader catalog) {
+        return getOrNull(catalog) != null;
     }
 }

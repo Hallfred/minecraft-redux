@@ -1,8 +1,8 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:wintry_forest",
     "minecraft-redux:glacial_chasm",
+    "minecraft-redux:wintry_forest",
     "minecraft-redux:wintry_lowlands"
   ]
 }

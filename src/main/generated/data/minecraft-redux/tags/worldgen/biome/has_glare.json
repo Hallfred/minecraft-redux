@@ -1,11 +1,12 @@
 {
+  "replace": false,
   "values": [
-    "minecraft:lush_caves",
     "minecraft-redux:ancient_forest",
     "minecraft-redux:lavender_forest",
     "minecraft-redux:lavender_valley",
     "minecraft-redux:mirage_isles",
     "minecraft-redux:moonlight_grove",
-    "minecraft-redux:moonlight_valley"
+    "minecraft-redux:moonlight_valley",
+    "minecraft:lush_caves"
   ]
 }

@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "#minecraft-redux:all_biomes",
     "minecraft-redux:ancient_sands",
     "minecraft-redux:bamboo_wetlands",
     "minecraft-redux:basalt_cliffs",
@@ -26,6 +25,7 @@
     "minecraft-redux:scorched_dunes",
     "minecraft-redux:shrubland",
     "minecraft-redux:wintry_lowlands",
-    "minecraft-redux:wooded_marble_cliffs"
+    "minecraft-redux:wooded_marble_cliffs",
+    "#minecraft-redux:all_biomes"
   ]
 }

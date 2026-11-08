@@ -16,6 +16,10 @@ import com.haugen.redux.util.MovementUtil;
 import com.haugen.redux.util.RandomGenerator;
 import com.haugen.redux.util.particle.ParticleSpawner;
 import com.mojang.serialization.Dynamic;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.Vec3i;
@@ -64,10 +68,6 @@ import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.ArrayList;
-import java.util.Objects;
-import java.util.function.Predicate;
 
 @SuppressWarnings({"unchecked"})
 
@@ -148,7 +148,7 @@ public final class GlareEntity extends TamableAnimal implements FlyingAnimal, An
     }
 
     @Override
-    public ArrayList<AnimationHolder> getTrackedAnimations() {
+    public List<AnimationHolder> getTrackedAnimations() {
         return new ArrayList<>();
     }
 

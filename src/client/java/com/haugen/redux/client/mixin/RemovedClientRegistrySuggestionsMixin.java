@@ -21,7 +21,7 @@ public abstract class RemovedClientRegistrySuggestionsMixin {
     private void redux$visibleRegistrySuggestions(ResourceKey<? extends Registry<?>> key,
             SharedSuggestionProvider.ElementSuggestionType type, SuggestionsBuilder builder, CommandContext<?> context,
             CallbackInfoReturnable<CompletableFuture<Suggestions>> cir) {
-        if (!CommandContentVisibility.filters(key)) return;
+        if (CommandContentVisibility.filters(key)) return;
         var client = (ClientSuggestionProvider) (Object) this;
         // Registries not sent to the client retain vanilla's request to the server.
         var registry = client.registryAccess().registry(key);

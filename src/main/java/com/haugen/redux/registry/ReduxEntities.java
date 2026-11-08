@@ -1,7 +1,7 @@
 package com.haugen.redux.registry;
 
+import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.compat.platform.CustomSpawnGroup;
-import com.haugen.redux.compat.version.VersionedEntityTypeResourceId;
 import com.haugen.redux.content.ocean.AlligatorSpawning;
 import com.haugen.redux.entity.*;
 import com.haugen.redux.entity.nautilus.AbstractNautilus;
@@ -10,15 +10,13 @@ import com.haugen.redux.entity.nautilus.ZombieNautilus;
 import com.haugen.redux.event.lifecycle.AddSpawnBiomeModificationsEvent;
 import com.haugen.redux.event.lifecycle.RegisterEntityAttributesEvent;
 import com.haugen.redux.event.lifecycle.RegisterEntitySpawnRestrictionsEvent;
-import com.haugen.redux.MinecraftRedux;
 import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
 import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistries;
 import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistry;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Registry;
-import net.minecraft.SharedConstants;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -67,28 +65,25 @@ public final class ReduxEntities {
     public static final RegistryEntry<EntityType<TuffGolemEntity>> TUFF_GOLEM;
     public static final RegistryEntry<EntityType<WildfireEntity>> WILDFIRE;
     public static final RegistryEntry<EntityType<PlayerIllusionEntity>> PLAYER_ILLUSION;
-    public static boolean previousUseChoiceTypeRegistrations = SharedConstants.CHECK_DATA_FIXER_SCHEMA;
 
     static {
-        SharedConstants.CHECK_DATA_FIXER_SCHEMA = false;
-        BARNACLE = ENTITY_TYPES.register("barnacle", () -> EntityType.Builder.of(BarnacleEntity::new, MobCategory.MONSTER).sized(1.353F * BarnacleEntity.SCALE, 0.6F * BarnacleEntity.SCALE).eyeHeight(0.75F).clientTrackingRange(10).build(VersionedEntityTypeResourceId.create("barnacle")));
-        PENGUIN = ENTITY_TYPES.register("penguin", () -> EntityType.Builder.of(PenguinEntity::new, MobCategory.CREATURE).sized(0.875F, 1.1875F).clientTrackingRange(10).build(VersionedEntityTypeResourceId.create("penguin")));
+        BARNACLE = ENTITY_TYPES.register("barnacle", () -> EntityTypeRegistration.build(EntityType.Builder.of(BarnacleEntity::new, MobCategory.MONSTER).sized(1.353F * BarnacleEntity.SCALE, 0.6F * BarnacleEntity.SCALE).eyeHeight(0.75F).clientTrackingRange(10), "barnacle"));
+        PENGUIN = ENTITY_TYPES.register("penguin", () -> EntityTypeRegistration.build(EntityType.Builder.of(PenguinEntity::new, MobCategory.CREATURE).sized(0.875F, 1.1875F).clientTrackingRange(10), "penguin"));
 
-        COPPER_GOLEM = ENTITY_TYPES.register("copper_golem", () -> EntityType.Builder.of(CopperGolemEntity::new, MobCategory.MISC).sized(0.75F, 1.375F).eyeHeight(0.75F).clientTrackingRange(10).build(VersionedEntityTypeResourceId.create("copper_golem")));
+        COPPER_GOLEM = ENTITY_TYPES.register("copper_golem", () -> EntityTypeRegistration.build(EntityType.Builder.of(CopperGolemEntity::new, MobCategory.MISC).sized(0.75F, 1.375F).eyeHeight(0.75F).clientTrackingRange(10), "copper_golem"));
 
-        CRAB = ENTITY_TYPES.register("crab", () -> EntityType.Builder.of(CrabEntity::new, MobCategory.CREATURE).sized(0.875F, 0.5625F).clientTrackingRange(10).build(VersionedEntityTypeResourceId.create("crab")));
-        GLARE = ENTITY_TYPES.register("glare", () -> EntityType.Builder.of(GlareEntity::new, CustomSpawnGroup.getGlaresCategory()).sized(0.875F, 1.1875F).clientTrackingRange(8).updateInterval(2).build(VersionedEntityTypeResourceId.create("glare")));
-        ICEOLOGER = ENTITY_TYPES.register("iceologer", () -> EntityType.Builder.of(IceologerEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F).passengerAttachments(2.0F).ridingOffset(-0.6F).clientTrackingRange(10).build(VersionedEntityTypeResourceId.create("iceologer")));
-        ILLUSIONER = ENTITY_TYPES.register("illusioner", () -> EntityType.Builder.of(IllusionerEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F).passengerAttachments(2.0F).ridingOffset(-0.6F).clientTrackingRange(8).build(VersionedEntityTypeResourceId.create("illusioner")));
-        ICE_CHUNK = ENTITY_TYPES.register("ice_chunk", () -> EntityType.Builder.of(IceologerIceChunkEntity::new, MobCategory.MISC).fireImmune().sized(2.5F, 1.0F).clientTrackingRange(6).build(VersionedEntityTypeResourceId.create("ice_chunk")));
-        MAULER = ENTITY_TYPES.register("mauler", () -> EntityType.Builder.of(MaulerEntity::new, MobCategory.CREATURE).sized(0.5625F, 0.5625F).clientTrackingRange(10).build(VersionedEntityTypeResourceId.create("mauler")));
-        RASCAL = ENTITY_TYPES.register("rascal", () -> EntityType.Builder.of(RascalEntity::new, CustomSpawnGroup.getRascalsCategory()).sized(0.9F, 1.25F).clientTrackingRange(10).canSpawnFarFromPlayer().build(VersionedEntityTypeResourceId.create("rascal")));
-        TUFF_GOLEM = ENTITY_TYPES.register("tuff_golem", () -> EntityType.Builder.of(TuffGolemEntity::new, MobCategory.MISC).sized(0.75F, 1.0625F).eyeHeight(0.8F).clientTrackingRange(10).build(VersionedEntityTypeResourceId.create("tuff_golem")));
-        WILDFIRE = ENTITY_TYPES.register("wildfire", () -> EntityType.Builder.of(WildfireEntity::new, MobCategory.MONSTER).sized(0.7F * WildfireEntity.SCALE, 1.875F * WildfireEntity.SCALE).clientTrackingRange(10).fireImmune().build(VersionedEntityTypeResourceId.create("wildfire")));
+        CRAB = ENTITY_TYPES.register("crab", () -> EntityTypeRegistration.build(EntityType.Builder.of(CrabEntity::new, MobCategory.CREATURE).sized(0.875F, 0.5625F).clientTrackingRange(10), "crab"));
+        GLARE = ENTITY_TYPES.register("glare", () -> EntityTypeRegistration.build(EntityType.Builder.of(GlareEntity::new, CustomSpawnGroup.getGlaresCategory()).sized(0.875F, 1.1875F).clientTrackingRange(8).updateInterval(2), "glare"));
+        ICEOLOGER = ENTITY_TYPES.register("iceologer", () -> EntityTypeRegistration.build(EntityType.Builder.of(IceologerEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F).passengerAttachments(2.0F).ridingOffset(-0.6F).clientTrackingRange(10), "iceologer"));
+        ILLUSIONER = ENTITY_TYPES.register("illusioner", () -> EntityTypeRegistration.build(EntityType.Builder.of(IllusionerEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F).passengerAttachments(2.0F).ridingOffset(-0.6F).clientTrackingRange(8), "illusioner"));
+        ICE_CHUNK = ENTITY_TYPES.register("ice_chunk", () -> EntityTypeRegistration.build(EntityType.Builder.of(IceologerIceChunkEntity::new, MobCategory.MISC).fireImmune().sized(2.5F, 1.0F).clientTrackingRange(6), "ice_chunk"));
+        MAULER = ENTITY_TYPES.register("mauler", () -> EntityTypeRegistration.build(EntityType.Builder.of(MaulerEntity::new, MobCategory.CREATURE).sized(0.5625F, 0.5625F).clientTrackingRange(10), "mauler"));
+        RASCAL = ENTITY_TYPES.register("rascal", () -> EntityTypeRegistration.build(EntityType.Builder.of(RascalEntity::new, CustomSpawnGroup.getRascalsCategory()).sized(0.9F, 1.25F).clientTrackingRange(10).canSpawnFarFromPlayer(), "rascal"));
+        TUFF_GOLEM = ENTITY_TYPES.register("tuff_golem", () -> EntityTypeRegistration.build(EntityType.Builder.of(TuffGolemEntity::new, MobCategory.MISC).sized(0.75F, 1.0625F).eyeHeight(0.8F).clientTrackingRange(10), "tuff_golem"));
+        WILDFIRE = ENTITY_TYPES.register("wildfire", () -> EntityTypeRegistration.build(EntityType.Builder.of(WildfireEntity::new, MobCategory.MONSTER).sized(0.7F * WildfireEntity.SCALE, 1.875F * WildfireEntity.SCALE).clientTrackingRange(10).fireImmune(), "wildfire"));
 
-        PLAYER_ILLUSION = ENTITY_TYPES.register("player_illusion", () -> EntityType.Builder.of(PlayerIllusionEntity::new, MobCategory.MISC).sized(0.7F, 1.875F).clientTrackingRange(10).fireImmune().build(VersionedEntityTypeResourceId.create("player_illusion")));
+        PLAYER_ILLUSION = ENTITY_TYPES.register("player_illusion", () -> EntityTypeRegistration.build(EntityType.Builder.of(PlayerIllusionEntity::new, MobCategory.MISC).sized(0.7F, 1.875F).clientTrackingRange(10).fireImmune(), "player_illusion"));
 
-        SharedConstants.CHECK_DATA_FIXER_SCHEMA = previousUseChoiceTypeRegistrations;
     }
 
     public static void registerEntityAttributes(RegisterEntityAttributesEvent event) {

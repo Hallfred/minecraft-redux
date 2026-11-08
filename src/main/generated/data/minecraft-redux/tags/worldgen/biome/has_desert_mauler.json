@@ -1,5 +1,11 @@
 {
+  "replace": false,
   "values": [
+    "minecraft-redux:ancient_sands",
+    "minecraft-redux:desert_oasis",
+    "minecraft-redux:desert_spires",
+    "minecraft-redux:sandstone_valley",
+    "minecraft-redux:scorched_dunes",
     "minecraft:desert",
     {
       "id": "#c:desert",
@@ -8,11 +14,6 @@
     {
       "id": "#forge:is_desert",
       "required": false
-    },
-    "minecraft-redux:scorched_dunes",
-    "minecraft-redux:ancient_sands",
-    "minecraft-redux:desert_oasis",
-    "minecraft-redux:desert_spires",
-    "minecraft-redux:sandstone_valley"
+    }
   ]
 }

@@ -3,13 +3,13 @@ package com.haugen.redux.entity.ai.brain.task.coppergolem;
 import com.haugen.redux.entity.CopperGolemEntity;
 import com.haugen.redux.entity.ai.brain.CopperGolemBrain;
 import com.haugen.redux.entity.animation.CopperGolemAnimations;
+import com.haugen.redux.entity.animation.animator.loader.json.AnimationLoader;
 import com.haugen.redux.entity.pose.ReduxEntityPose;
 import com.haugen.redux.registry.ReduxMemoryModuleTypes;
+import java.util.Map;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.behavior.Behavior;
 import net.minecraft.world.entity.ai.memory.MemoryStatus;
-
-import java.util.Map;
 
 public final class CopperGolemSpinHeadTask extends Behavior<CopperGolemEntity> {
     private int spinHeadTicks = 0;
@@ -30,7 +30,7 @@ public final class CopperGolemSpinHeadTask extends Behavior<CopperGolemEntity> {
     @Override
     protected void start(ServerLevel world, CopperGolemEntity copperGolem, long time) {
         this.spinHeadTicks = 0;
-        this.maxSpinHeadTicks = CopperGolemAnimations.SPIN_HEAD.get().lengthInTicks(copperGolem.getAnimationSpeedModifier());
+        this.maxSpinHeadTicks = CopperGolemAnimations.SPIN_HEAD.get(AnimationLoader.INSTANCE).lengthInTicks(copperGolem.getAnimationSpeedModifier());
         copperGolem.startSpinHeadAnimation();
     }
 

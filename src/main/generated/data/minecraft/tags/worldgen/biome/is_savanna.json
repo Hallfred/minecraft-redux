@@ -1,4 +1,5 @@
 {
+  "replace": false,
   "values": [
     "minecraft-redux:brushland",
     "minecraft-redux:golden_wilds",

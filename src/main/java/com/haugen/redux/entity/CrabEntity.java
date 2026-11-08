@@ -17,6 +17,8 @@ import com.haugen.redux.registry.ReduxTags;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.Dynamic;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.List;
+import java.util.Objects;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
@@ -42,16 +44,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.ArrayList;
-import java.util.Objects;
 
 public class CrabEntity extends Animal implements FlyingAnimal, AnimatedEntity {
     public static final float BABY_SCALE = 0.3F;
@@ -144,7 +141,7 @@ public class CrabEntity extends Animal implements FlyingAnimal, AnimatedEntity {
     }
 
     @Override
-    public ArrayList<AnimationHolder> getTrackedAnimations() {
+    public List<AnimationHolder> getTrackedAnimations() {
         return CrabAnimations.ANIMATIONS;
     }
 
@@ -340,18 +337,6 @@ public class CrabEntity extends Animal implements FlyingAnimal, AnimatedEntity {
                 && jukebox.getSongPlayer().isPlaying();
     }
 
-    private void updateKeyframeAnimations() {
-        if (!this.level().isClientSide()) {
-            this.updateCurrentAnimationTick();
-        }
-
-        AnimationHolder animationToStart = this.getAnimationByPose();
-
-        if (animationToStart != null) {
-            this.tryToStartAnimation(animationToStart);
-        }
-    }
-
     @Nullable
     public AnimationHolder getAnimationByPose() {
         AnimationHolder animation = null;
@@ -365,30 +350,6 @@ public class CrabEntity extends Animal implements FlyingAnimal, AnimatedEntity {
         }
 
         return animation;
-    }
-
-    private void tryToStartAnimation(AnimationHolder animationToStart) {
-        if (this.isKeyframeAnimationRunning(animationToStart)) {
-            return;
-        }
-
-        if (!this.level().isClientSide()) {
-            this.setCurrentAnimationTick(animationToStart.get().lengthInTicks());
-        }
-
-        this.startKeyframeAnimation(animationToStart);
-    }
-
-    private void startKeyframeAnimation(AnimationHolder animationToStart) {
-        for (var animation : this.getTrackedAnimations()) {
-            if (animation == animationToStart) {
-                continue;
-            }
-
-            this.stopKeyframeAnimation(animation);
-        }
-
-        this.startKeyframeAnimation(animationToStart, this.tickCount);
     }
 
     public void startWaveAnimation() {

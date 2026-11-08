@@ -1,5 +1,14 @@
 // Authored advancement catalog. Run with node scripts/generate-advancements.mjs.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, readdirSync, unlinkSync } from 'node:fs';
+const check = process.argv.includes('--check');
+const emitted = new Set();
+const emit = (path, text) => {
+  emitted.add(path);
+  if (check) {
+    let actual; try { actual = readFileSync(path, 'utf8').replaceAll('\r\n', '\n'); } catch {}
+    if (actual !== text) throw new Error('Stale advancement output: ' + path + '. Run node scripts/generate-advancements.mjs');
+  } else writeFileSync(path, text);
+};
 const ns = 'minecraft-redux:';
 const id = s => s.includes(':') ? s : 'minecraft:' + s;
 const trigger = (name, conditions = {}) => ({ trigger: id(name), conditions });
@@ -27,7 +36,7 @@ add('getting_an_upgrade','Getting an Upgrade','time_to_mine','Craft a Stone Pick
 add('hot_topic','Hot Topic','getting_an_upgrade','Craft a Furnace','furnace',-8,2,craft('furnace'));
 const litCampfire = block => trigger('item_used_on_block', {location:[{condition:'minecraft:block_state_property',block:'minecraft:'+block,properties:{lit:'true'}},{condition:'minecraft:match_tool',predicate:{items:['minecraft:flint_and_steel','minecraft:fire_charge']}}]});
 const placeCampfire = block => trigger('placed_block', {location:[{condition:'minecraft:block_state_property',block:'minecraft:'+block,properties:{lit:'true'}}]});
-add('light_in_the_darkness','Light in the Darkness','benchmarking','Light or place a lit campfire','campfire',-6,-2,{campfire:litCampfire('campfire'),soul_campfire:litCampfire('soul_campfire'),place_campfire:placeCampfire('campfire'),place_soul_campfire:placeCampfire('soul_campfire')});
+add('light_in_the_darkness','Light in the Darkness','benchmarking','Light or place a lit Campfire','campfire',-6,-2,{campfire:litCampfire('campfire'),soul_campfire:litCampfire('soul_campfire'),place_campfire:placeCampfire('campfire'),place_soul_campfire:placeCampfire('soul_campfire')});
 add('sweet_dreams','Sweet Dreams','benchmarking','Sleep in a Bed','red_bed',-4,-2,trigger('slept_in_bed'));
 const hoes = ['wooden','stone','iron','golden','diamond','netherite'];
 add('time_to_farm','Time to Farm!','benchmarking','Craft a Hoe','wooden_hoe',-4,-4,Object.fromEntries(hoes.map(m=>[m,craft(m+'_hoe')])));
@@ -36,7 +45,7 @@ add('repopulation','Repopulation','time_to_farm','Breed two animals','wheat',-2,
 add('delicious_fish','Delicious Fish','time_to_farm','Cook a Fish',ns+'cooked_fish',-4,-6,impossible());
 // Use the fishing catalog rather than a second species list. Axolotls are amphibians.
 const fishes = JSON.parse(readFileSync('src/main/resources/redux/matcha/food-and-fishing.json','utf8')).fishes.filter(f => f.id !== 'minecraft:axolotl_bucket');
-add('master_angler','Master Angler','delicious_fish','Catch every fish species with a fishing rod','fishing_rod',-6,-6,Object.fromEntries(fishes.map(f=>[f.id,trigger('fishing_rod_hooked',{item:{items:[f.id]},entity:{type:'minecraft:fishing_bobber'}})])),'challenge',true);
+add('master_angler','Master Angler','delicious_fish','Catch every species of fish','fishing_rod',-6,-6,Object.fromEntries(fishes.map(f=>[f.id,trigger('fishing_rod_hooked',{item:{items:[f.id]},entity:{type:'minecraft:fishing_bobber'}})])),'challenge',true);
 add('the_lie','The Lie','bake_bread','Craft a Cake','cake',-8,-4,craft('cake'));
 add('when_pigs_fly','When Pigs Fly','repopulation','Ride a Pig off a cliff at least five blocks high','saddle',-2,-6,impossible(),'challenge');
 // B: mining and equipment.
@@ -65,7 +74,7 @@ add('overkill','Overkill','monster_hunter','Deal at least nine hearts of damage 
 add('a_wider_world','A Wider World','benchmarking','Discover a new biome','map',2,0,location({biomes:'#minecraft-redux:advancement_biomes'}));
 const biomes = ['marsh','bamboo_wetlands','golden_wilds','cypress_fields','marble_cliffs','alpine_massif','alpine_meadows','tropical_basin','scorched_dunes','grapevine_fields','ancient_forest','charred_forest','petrified_badlands'];
 // The server expands this from the loaded biome registry, including other mods and datapacks.
-add('adventuring_time','Adventuring Time','a_wider_world','Visit every biome in the game, vanilla and modded','diamond_boots',4,0,impossible(),'challenge',true);
+add('adventuring_time','Adventuring Time','a_wider_world','Visit every biome in the World','diamond_boots',4,0,impossible(),'challenge',true);
 add('civilization','Civilization!','a_wider_world','Trade with a Villager','emerald',4,2,trigger('villager_trade'));
 add('forgotten_knowledge','Forgotten Knowledge','a_wider_world','Discover a rare equipment schematic in a structure','paper',6,2,impossible(),'task',false,true);
 add('cold_reception','Cold Reception','a_wider_world','Defeat an Iceologer',ns+'totem_of_freezing',4,4,kill(ns+'iceologer'),'goal');
@@ -96,7 +105,7 @@ add('city_at_the_end_of_the_world','City at the End of the World','the_end','Dis
 add('skys_the_limit',"Sky's the Limit",'city_at_the_end_of_the_world','Obtain an Elytra','elytra',0,30,inventory('elytra'),'goal');
 add('the_end_again','The End... Again...','the_end','Respawn the Ender Dragon','end_crystal',2,28,trigger('summoned_entity',{entity:{type:'minecraft:ender_dragon'}}),'challenge');
 const dir = 'src/main/resources/data/minecraft-redux/advancement/redux';
-mkdirSync(dir,{recursive:true});
+if (!check) mkdirSync(dir,{recursive:true});
 for (const r of rows) {
   const keys = Object.keys(r.criteria);
   const data = {
@@ -105,9 +114,15 @@ for (const r of rows) {
     criteria:r.criteria, requirements:r.all?keys.map(k=>[k]):[keys], redux_position:[r.x,r.y],
     ...(r.key==='adventuring_time'?{redux_all_biomes:true}:{})
   };
-  writeFileSync(dir+'/'+r.key+'.json',JSON.stringify(data,null,2)+'\n');
+  emit(dir+'/'+r.key+'.json',JSON.stringify(data,null,2)+'\n');
 }
-const tag = (kind,name,values) => {const p=`src/main/resources/data/minecraft-redux/tags/${kind}`;mkdirSync(p,{recursive:true});writeFileSync(`${p}/${name}.json`,JSON.stringify({replace:false,values},null,2)+'\n');};
+const tag = (kind,name,values) => {const p=`src/main/resources/data/minecraft-redux/tags/${kind}`;if (!check) mkdirSync(p,{recursive:true});emit(`${p}/${name}.json`,JSON.stringify({replace:false,values},null,2)+'\n');};
 tag('worldgen/biome','advancement_biomes',[...biomes,'wooded_marble_cliffs'].map(b=>ns+b));
 tag('entity_type','advancement_hostiles',['blaze','bogged','breeze','cave_spider','creeper','drowned','elder_guardian','ender_dragon','endermite','evoker','ghast','guardian','hoglin','husk','magma_cube','phantom','piglin_brute','pillager','ravager','shulker','silverfish','skeleton','slime','spider','stray','vex','vindicator','warden','witch','wither','wither_skeleton','zoglin','zombie','zombie_villager'].map(id).concat(['barnacle','iceologer','illusioner','wildfire'].map(s=>ns+s)));
-console.log(`Wrote ${rows.length} advancements, including the root.`);
+for (const file of readdirSync(dir).filter(file => file.endsWith('.json'))) {
+  const path = dir + '/' + file;
+  if (emitted.has(path)) continue;
+  if (check) throw new Error('Stale advancement output: ' + path + '. Regenerate the advancement catalog.');
+  unlinkSync(path);
+}
+console.log((check ? "Verified " : "Wrote ") + rows.length + " advancements, including the root.");

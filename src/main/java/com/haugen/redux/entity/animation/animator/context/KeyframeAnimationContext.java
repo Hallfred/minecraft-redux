@@ -3,7 +3,7 @@ package com.haugen.redux.entity.animation.animator.context;
 import com.haugen.redux.entity.animation.AnimationState;
 
 public final class KeyframeAnimationContext {
-    private AnimationState animationState;
+    private final AnimationState animationState;
     private int initialTick;
     private int currentTick;
 
@@ -13,8 +13,16 @@ public final class KeyframeAnimationContext {
         this.animationState = new AnimationState();
     }
 
-    public void setInitialTick(int initialTick) {
+    public void start(int initialTick) {
         this.initialTick = initialTick;
+        this.currentTick = initialTick;
+        animationState.start(initialTick);
+    }
+
+    public void stop() {
+        animationState.stop();
+        initialTick = 0;
+        currentTick = 0;
     }
 
     public void setCurrentTick(int currentTick) {
@@ -22,18 +30,15 @@ public final class KeyframeAnimationContext {
     }
 
     public boolean isRunning() {
-        return this.initialTick != 0;
+        return animationState.isStarted();
     }
 
     public boolean isAtLastKeyframe(int totalTicks) {
-        return initialTick + totalTicks > currentTick;
+        return isRunning() && (long) currentTick - initialTick >= totalTicks - 1L;
     }
 
     public AnimationState getAnimationState() {
         return this.animationState;
     }
 
-    public void setAnimationState(AnimationState animationState) {
-        this.animationState = animationState;
-    }
 }

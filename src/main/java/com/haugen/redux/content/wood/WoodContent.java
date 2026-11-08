@@ -1,9 +1,9 @@
 package com.haugen.redux.content.wood;
 
-import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
-
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 
 /**
  * Add a family here once; providers and creative tabs consume the same ordered catalog.
@@ -11,9 +11,13 @@ import java.util.List;
 public final class WoodContent {
     private static final List<WoodSet> SETS = new ArrayList<>();
 
-    public static final WoodSet PALM = add(WoodSet.register("palm", "Palm"));
-    public static final CypressTree CYPRESS = new CypressTree();
-    public static final WoodSet CYPRESS_SET = add(WoodSet.register("cypress", "Cypress", CYPRESS.log));
+    public static final WoodSet PALM = add(WoodSet.register("Palm",
+            TreeContent.register("palm", TreeContent.Profile.PALM, TreeContent.Assets.SIMPLE, "palm", net.minecraft.world.item.CreativeModeTabs.BUILDING_BLOCKS),
+            WoodSet.Assets.uploaded("palm", Map.of()), WoodSet.Fallbacks.OAK));
+    public static final WoodSet CYPRESS_SET = add(WoodSet.register("Cypress",
+            TreeContent.register("cypress", TreeContent.Profile.DECIDUOUS, TreeContent.Assets.OAK_TEMPLATE, "cypress_tree", net.minecraft.world.item.CreativeModeTabs.NATURAL_BLOCKS),
+            WoodSet.Assets.uploaded("cypress", Map.of("trapdoor", "trapdoor")), WoodSet.Fallbacks.OAK));
+    public static final TreeContent CYPRESS = CYPRESS_SET.tree();
 
     private WoodContent() {
     }
@@ -28,17 +32,28 @@ public final class WoodContent {
     }
 
     public static void register() {
-        CYPRESS.register();
         var fire = FlammableBlockRegistry.getDefaultInstance();
         for (WoodSet set : SETS) {
             fire.add(set.log(), 5, 5);
             fire.add(set.planks(), 5, 20);
+            var tree = set.tree();
+            fire.add(tree.leaves, 30, 60);
+            tree.parts.forEach((part, block) -> {
+                if (part == TreeContent.Part.WOOD) fire.add(block, 5, 20);
+            });
+            var compost = net.fabricmc.fabric.api.registry.CompostingChanceRegistry.INSTANCE;
+            compost.add(tree.leaves, 0.3F);
+            compost.add(tree.sapling, 0.3F);
+            net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents.modifyEntriesEvent(tree.creativeTab).register(entries -> {
+                if (tree.creativeTab.equals(net.minecraft.world.item.CreativeModeTabs.NATURAL_BLOCKS)) entries.accept(tree.log);
+                entries.accept(tree.leaves);
+                entries.accept(tree.sapling);
+            });
+            tree.parts.entrySet().stream().filter(entry -> entry.getKey() == TreeContent.Part.WOOD).forEach(entry ->
+                    net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents.modifyEntriesEvent(net.minecraft.world.item.CreativeModeTabs.BUILDING_BLOCKS)
+                            .register(entries -> entries.accept(entry.getValue())));
             for (var entry : set.shapes().entrySet()) {
-                switch (entry.getKey()) {
-                    case STAIRS, SLAB, FENCE, FENCE_GATE -> fire.add(entry.getValue(), 5, 20);
-                    default -> {
-                    }
-                }
+                if (entry.getKey().flammable) fire.add(entry.getValue(), 5, 20);
             }
         }
     }

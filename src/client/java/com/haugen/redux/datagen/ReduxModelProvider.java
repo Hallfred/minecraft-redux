@@ -3,8 +3,9 @@ package com.haugen.redux.datagen;
 import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.content.plant.ReduxPlants;
 import com.haugen.redux.content.stone.StoneContent;
+import com.haugen.redux.content.wood.TreeContent;
 import com.haugen.redux.content.wood.WoodContent;
-import com.haugen.redux.registry.ReduxBlocks;
+import java.util.List;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.data.models.BlockModelGenerators;
@@ -17,6 +18,7 @@ import net.minecraft.data.models.model.ModelLocationUtils;
 import net.minecraft.data.models.model.ModelTemplates;
 import net.minecraft.data.models.model.TextureMapping;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.CropBlock;
 
 public class ReduxModelProvider extends FabricModelProvider {
@@ -47,8 +49,11 @@ public class ReduxModelProvider extends FabricModelProvider {
         materials.createAxisAlignedPillarBlock(StoneContent.MARBLE_PILLAR, column);
         materials.createAxisAlignedPillarBlock(StoneContent.MARBLE_CAPSTONE, column);
         materials.createTrivialCube(StoneContent.CARVED_LIMESTONE);
-        materials.createTrivialCube(ReduxBlocks.PALM_LEAVES);
-        materials.createCrossBlock(ReduxBlocks.PALM_SAPLING, BlockModelGenerators.TintState.NOT_TINTED);
+        for (var set : WoodContent.sets()) {
+            if (set.tree().assets != TreeContent.Assets.SIMPLE) continue;
+            materials.createTrivialCube(set.tree().leaves);
+            materials.createCrossBlock(set.tree().sapling, BlockModelGenerators.TintState.NOT_TINTED);
+        }
         gen.createCrossBlock(ReduxPlants.GOLDEN_GRASS, BlockModelGenerators.TintState.NOT_TINTED);
         gen.skipAutoItemBlock(ReduxPlants.GOLDEN_GRASS);
         var grapes = PropertyDispatch.property(CropBlock.AGE);
@@ -62,10 +67,10 @@ public class ReduxModelProvider extends FabricModelProvider {
         ModelTemplates.FLAT_HANDHELD_ITEM.create(ModelLocationUtils.getModelLocation(com.haugen.redux.content.steel.SteelContent.MATTOCK),
                 TextureMapping.layer0(MinecraftRedux.id("item/steel/steel_mattock")), gen.output);
         compoundBowModels(gen);
-        for (var item : java.util.List.of(com.haugen.redux.content.steel.SteelContent.INGOT,
+        for (var item : List.of(com.haugen.redux.content.steel.SteelContent.INGOT,
                 com.haugen.redux.content.steel.SteelContent.NUGGET,
                 com.haugen.redux.content.steel.SteelContent.SHEARS)) {
-            String name = item == net.minecraft.world.item.Items.SHEARS ? "steel_shears"
+            String name = item == Items.SHEARS ? "steel_shears"
                     : net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).getPath();
             ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(item),
                     TextureMapping.layer0(MinecraftRedux.id("item/steel/" + name)), gen.output);

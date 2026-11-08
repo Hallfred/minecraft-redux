@@ -1,25 +1,25 @@
 package com.haugen.redux.worldgen;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.WorldGenRegion;
-import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.StructureManager;
-import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.chunk.status.ChunkStatus;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
-import net.minecraft.world.level.levelgen.structure.pools.FeaturePoolElement;
-import net.minecraft.world.level.levelgen.structure.BoundingBox;
-import net.minecraft.world.level.levelgen.structure.StructureStart;
-
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.function.Supplier;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.WorldGenRegion;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
+import net.minecraft.world.level.levelgen.structure.pools.FeaturePoolElement;
 
 /** A decoration-pass reservation, never a global cache of worlds/chunks or a change to player building. */
 public final class StructureClearance {
@@ -55,7 +55,7 @@ public final class StructureClearance {
         var buildings = new ArrayList<BoundingBox>();
         var villagePlots = new ArrayList<BoundingBox>();
         var villageRoads = new ArrayList<BoundingBox>();
-        var registry = world.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
+        var registry = world.registryAccess().registryOrThrow(Registries.STRUCTURE);
         var visited = new HashSet<StructureStart>();
         var area = new BoundingBox(center.getMinBlockX() - 18, world.getMinBuildHeight(), center.getMinBlockZ() - 18,
                 center.getMaxBlockX() + 18, world.getMaxBuildHeight() - 1, center.getMaxBlockZ() + 18);
@@ -75,9 +75,7 @@ public final class StructureClearance {
                     var box = piece.getBoundingBox().inflatedBy(1);
                     if (box.intersects(area)) buildings.add(box);
                     if (village && piece instanceof PoolElementStructurePiece pool && piece.getBoundingBox().inflatedBy(4).intersects(area)) {
-                        boolean road = pool.getElement().getProjection() == net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.Projection.TERRAIN_MATCHING;
-                        if (pool.getElement() instanceof com.haugen.redux.mixin.SinglePoolElementAccessor accessor
-                                && accessor.redux$template().left().filter(com.haugen.redux.worldgen.processor.VillageRoadProcessor::appliesTo).isPresent()) road = true;
+                        boolean road = StructurePieceRoles.piece(piece, true) == StructurePieceRoles.Role.ROAD;
                         (road ? villageRoads : villagePlots).add(piece.getBoundingBox());
                     }
                 }

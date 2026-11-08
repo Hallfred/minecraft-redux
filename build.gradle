@@ -84,31 +84,58 @@ tasks.named('sourcesJar') {
 
 // Datagen itself needs processed resources, so use two Gradle invocations for a
 // release (scripts/release.*). Ordinary builds reject stale merged tag inputs.
-def authoredTagRoot = file('src/main/resources')
-def generatedTagRoot = file('src/main/generated')
-def authoredTagFiles = fileTree(authoredTagRoot).matching { include '**/tags/**/*.json' }
+def generateAdvancements = tasks.register('generateAdvancements', Exec) {
+    group = 'fabric'
+    commandLine 'node', 'scripts/generate-advancements.mjs'
+}
+def verifyAdvancements = tasks.register('verifyAdvancements', Exec) {
+    group = 'verification'
+    commandLine 'node', 'scripts/generate-advancements.mjs', '--check'
+}
+tasks.named('runDatagen') { dependsOn generateAdvancements }
+tasks.named('processResources') { mustRunAfter generateAdvancements }
+
+def generationRoots = ['src/main/resources', 'src/main/java', 'src/client/java/com/haugen/redux/datagen']
+def generationFiles = ['build.gradle', 'scripts/generate-advancements.mjs']
+def generationManifest = file('src/main/generated/redux/datagen-inputs.json')
+def generationProject = projectDir.toPath()
+def generationTrees = generationRoots.collect { fileTree(it) }
+def generationSingles = generationFiles.collect { file(it) }
 def verifyGeneratedTags = tasks.register('verifyGeneratedTags') {
     group = 'verification'
-    description = 'Rejects generated tags that omit authored contributions.'
-    inputs.dir('src/main/resources')
-    inputs.dir('src/main/generated')
+    description = 'Rejects generated data with edited, added or deleted inputs.'
+    inputs.files(generationTrees)
+    inputs.files(generationSingles)
+    inputs.file(generationManifest).optional()
     doLast {
-        def parser = new groovy.json.JsonSlurper()
-        authoredTagFiles.each { authored ->
-            def relative = authoredTagRoot.toPath().relativize(authored.toPath()).toString()
-            def generated = new File(generatedTagRoot, relative)
-            if (generated.isFile()) {
-                def source = parser.parse(authored)
-                def merged = parser.parse(generated)
-                if (!merged.values.containsAll(source.values) || (source.replace == true && merged.replace != true)) {
-                    throw new GradleException("Stale generated tag: ${relative}. Run ./gradlew runDatagen before building.")
-                }
+        if (!generationManifest.isFile()) throw new GradleException('Missing generated input manifest. Run ./gradlew runDatagen.')
+        def hashes = new TreeMap<String, String>()
+        def digest = { File source ->
+            def bytes = source.bytes
+            if (source.name ==~ /.*\.(java|json|mcmeta|properties|txt|gradle|mjs|accesswidener)$/)
+                bytes = new String(bytes, 'UTF-8').replace('\r\n', '\n').getBytes('UTF-8')
+            java.security.MessageDigest.getInstance('SHA-256').digest(bytes).encodeHex().toString()
+        }
+        generationTrees.eachWithIndex { tree, index ->
+            def filesByPath = new TreeMap<String, String>()
+            tree.files.each { source ->
+                def relative = generationProject.relativize(source.toPath()).toString().replace('\\', '/')
+                filesByPath[relative] = digest(source)
             }
+            def summary = filesByPath.collect { path, hash -> path + '\u0000' + hash + '\n' }.join('')
+            hashes[generationRoots[index]] = java.security.MessageDigest.getInstance('SHA-256')
+                    .digest(summary.getBytes('UTF-8')).encodeHex().toString()
+        }
+        generationSingles.eachWithIndex { source, index -> hashes[generationFiles[index]] = digest(source) }
+        def recorded = new groovy.json.JsonSlurper().parse(generationManifest)
+        if (recorded != hashes) {
+            def changed = (recorded.keySet() + hashes.keySet()).findAll { recorded[it] != hashes[it] }.sort()
+            throw new GradleException("Stale generated inputs: " + changed.take(8) + ". Run ./gradlew runDatagen before building.")
         }
     }
 }
-tasks.named('jar') { dependsOn verifyGeneratedTags }
-tasks.named('check') { dependsOn verifyGeneratedTags }
+tasks.named('jar') { dependsOn verifyGeneratedTags, verifyAdvancements }
+tasks.named('check') { dependsOn verifyGeneratedTags, verifyAdvancements }
 
 // Gradle/Loom run on 25; CI also exercises the mod's advertised Java 21 runtime.
 tasks.named('runGameTest', JavaExec) {

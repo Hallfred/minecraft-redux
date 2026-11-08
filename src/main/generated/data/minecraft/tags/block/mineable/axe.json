@@ -1,9 +1,5 @@
 {
   "values": [
-    "#minecraft:beds",
-    "#minecraft:candles",
-    "minecraft:cactus",
-    "minecraft:honeycomb_block",
     "minecraft-redux:palm_log",
     "minecraft-redux:palm_planks",
     "minecraft-redux:palm_stairs",
@@ -23,6 +19,10 @@
     "minecraft-redux:cypress_door",
     "minecraft-redux:cypress_trapdoor",
     "minecraft-redux:cypress_pressure_plate",
-    "minecraft-redux:cypress_button"
+    "minecraft-redux:cypress_button",
+    "#minecraft:beds",
+    "#minecraft:candles",
+    "minecraft:cactus",
+    "minecraft:honeycomb_block"
   ]
 }

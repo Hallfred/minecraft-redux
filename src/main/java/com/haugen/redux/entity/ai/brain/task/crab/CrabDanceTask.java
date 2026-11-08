@@ -5,15 +5,15 @@ import com.haugen.redux.entity.animation.CrabAnimations;
 import com.haugen.redux.entity.pose.ReduxEntityPose;
 import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import com.haugen.redux.util.MovementUtil;
+import java.util.Map;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.behavior.Behavior;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.memory.MemoryStatus;
 
-import java.util.Map;
-
 public final class CrabDanceTask extends Behavior<CrabEntity> {
-    private final static int DANCE_DURATION = CrabAnimations.DANCE.get().lengthInTicks() * 60;
+
+    private long ends;
 
     public CrabDanceTask() {
         super(
@@ -23,7 +23,7 @@ public final class CrabDanceTask extends Behavior<CrabEntity> {
                         MemoryModuleType.TEMPTING_PLAYER, MemoryStatus.VALUE_ABSENT,
                         ReduxMemoryModuleTypes.CRAB_HAS_EGG.get(), MemoryStatus.VALUE_ABSENT,
                         ReduxMemoryModuleTypes.CRAB_BURROW_POS.get(), MemoryStatus.VALUE_ABSENT
-                ), DANCE_DURATION
+                ), Integer.MAX_VALUE
         );
     }
 
@@ -35,13 +35,14 @@ public final class CrabDanceTask extends Behavior<CrabEntity> {
 
     @Override
     protected void start(ServerLevel world, CrabEntity crab, long time) {
+        ends = time + CrabAnimations.DANCE.get(crab.animationCatalog()).lengthInTicks() * 60;
         MovementUtil.stopMovement(crab);
         crab.startDanceAnimation();
     }
 
     @Override
     protected boolean canStillUse(ServerLevel world, CrabEntity crab, long time) {
-        return !crab.onClimbable()
+        return time < ends && !crab.onClimbable()
                 && crab.isDancing();
     }
 

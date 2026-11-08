@@ -4,6 +4,20 @@ import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.mixin.StructureLocateChunkAccess;
 import com.haugen.redux.mixin.StructureLocateRingAccess;
 import com.mojang.datafixers.util.Pair;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.IdentityHashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionStage;
+import java.util.concurrent.TimeoutException;
+import java.util.stream.IntStream;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
@@ -29,20 +43,6 @@ import net.minecraft.world.level.levelgen.structure.placement.ConcentricRingsStr
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
 
-import java.time.Duration;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.IdentityHashMap;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.TimeoutException;
-import java.util.stream.IntStream;
-
 /** Server-thread search bookkeeping; expensive structure starts use Minecraft's generation workers. */
 public final class StructureLocateSearch {
     private static final TicketType<Long> TICKET = TicketType.create("redux_structure_locate", Long::compareTo);
@@ -55,7 +55,7 @@ public final class StructureLocateSearch {
         ServerWorldEvents.UNLOAD.register((server, level) -> cancel(level));
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
             var searches = SEARCHES.remove(server);
-            if (searches != null) searches.forEach(search -> search.result.cancel(false));
+            if (searches != null) searches.forEach(search -> search.cancel());
         });
     }
 
@@ -63,7 +63,7 @@ public final class StructureLocateSearch {
         // A new request from the same sender replaces the old one instead of accumulating searches.
         var searches = SEARCHES.get(source.getServer());
         if (searches != null) for (var search : List.copyOf(searches)) {
-            if (search.sender != null && search.sender.equals(sender(source))) search.result.cancel(false);
+            if (search.sender != null && search.sender.equals(sender(source))) search.cancel();
         }
         var origin = BlockPos.containing(source.getPosition());
         var search = start(source.getLevel(), structures, origin, 100);
@@ -97,6 +97,7 @@ public final class StructureLocateSearch {
     }
 
     public static Search start(ServerLevel level, HolderSet<Structure> structures, BlockPos origin, int radius, boolean skipKnown) {
+        if (!level.getServer().isSameThread()) throw new IllegalStateException("Structure searches must start on the server thread");
         var search = new Search(level, structures, origin, radius, skipKnown);
         SEARCHES.computeIfAbsent(level.getServer(), server -> new ArrayList<>()).add(search);
         return search;
@@ -105,7 +106,7 @@ public final class StructureLocateSearch {
     public static void cancel(ServerLevel level) {
         var searches = SEARCHES.get(level.getServer());
         if (searches != null) for (var search : List.copyOf(searches)) {
-            if (search.level == level) search.result.cancel(false);
+            if (search.level == level) search.cancel();
         }
     }
 
@@ -116,10 +117,10 @@ public final class StructureLocateSearch {
         long deadline = System.nanoTime() + 2_000_000;
         for (var search : List.copyOf(searches)) {
             try {
-                if (search.disconnected.getAsBoolean()) search.result.cancel(false);
+                if (search.disconnected.getAsBoolean()) search.cancel();
                 if (!search.result.isDone()) search.advance(deadline);
             } catch (Exception failure) {
-                search.result.completeExceptionally(failure);
+                search.fail(failure);
             }
             if (search.result.isDone()) searches.remove(search);
         }
@@ -127,6 +128,8 @@ public final class StructureLocateSearch {
     }
 
     private record Group(StructurePlacement placement, Set<Holder<Structure>> structures) {}
+
+    public enum Outcome { RUNNING, FOUND, EXHAUSTED, TIMED_OUT, CANCELLED, FAILED }
 
     public static final class Search {
         private final ServerLevel level;
@@ -143,9 +146,9 @@ public final class StructureLocateSearch {
         private int ringGroup, spreadGroup, distance;
         private Iterator<ChunkPos> positions;
         private boolean foundOnRing;
-        private Group pendingGroup;
-        private ChunkPos pendingPos;
-        private CompletableFuture<ChunkResult<ChunkAccess>> pending;
+        private record Pending(Group group, ChunkPos pos, CompletableFuture<ChunkResult<ChunkAccess>> future, ChunkTicket lease) {}
+        private Pending pending;
+        private volatile Outcome outcome = Outcome.RUNNING;
         private Pair<BlockPos, Holder<Structure>> best;
         private StructureStart bestStart;
 
@@ -164,24 +167,39 @@ public final class StructureLocateSearch {
                 if (placement instanceof ConcentricRingsStructurePlacement) rings.add(group);
                 else if (placement instanceof RandomSpreadStructurePlacement) spread.add(group);
             });
-            result.whenComplete((value, failure) -> release());
         }
 
-        public CompletableFuture<Pair<BlockPos, Holder<Structure>>> result() { return result; }
+        public CompletionStage<Pair<BlockPos, Holder<Structure>>> result() { return result.minimalCompletionStage(); }
+        public Outcome outcome() { return outcome; }
+        public boolean isCancelled() { return outcome == Outcome.CANCELLED; }
+
+        public void cancel() {
+            if (!level.getServer().isSameThread()) { level.getServer().execute(this::cancel); return; }
+            if (result.isDone()) return;
+            release();
+            outcome = Outcome.CANCELLED;
+            result.cancel(false);
+        }
+
+        private void fail(Throwable failure) {
+            release();
+            outcome = failure instanceof TimeoutException ? Outcome.TIMED_OUT : Outcome.FAILED;
+            result.completeExceptionally(failure);
+        }
 
         private void advance(long deadline) {
             if (System.nanoTime() - started > 120_000_000_000L) {
-                result.completeExceptionally(new TimeoutException("Structure search exceeded two minutes"));
+                fail(new TimeoutException("Structure search exceeded two minutes"));
                 return;
             }
             for (int steps = 0; steps < 16 && System.nanoTime() < deadline && !result.isDone(); steps++) {
                 if (pending != null) {
-                    if (!pending.isDone()) return;
-                    var chunk = pending.getNow(null).orElseThrow(() -> new IllegalStateException("Structure search chunk unloaded"));
-                    for (var holder : pendingGroup.structures) {
+                    if (!pending.future().isDone()) return;
+                    var chunk = pending.future().getNow(null).orElseThrow(() -> new IllegalStateException("Structure search chunk unloaded"));
+                    for (var holder : pending.group().structures) {
                         var start = chunk.getStartForStructure(holder.value());
                         if (start == null || !start.isValid() || skipKnown && !start.canBeReferenced()) continue;
-                        var found = Pair.of(pendingGroup.placement.getLocatePos(start.getChunkPos()), holder);
+                        var found = Pair.of(pending.group().placement.getLocatePos(start.getChunkPos()), holder);
                         if (best == null || origin.distSqr(found.getFirst()) < origin.distSqr(best.getFirst())) {
                             best = found;
                             bestStart = start;
@@ -195,11 +213,12 @@ public final class StructureLocateSearch {
                 }
                 var group = nextGroup();
                 if (group == null) return;
-                pendingGroup = group;
-                pendingPos = positions.next();
-                var access = (StructureLocateChunkAccess) level.getChunkSource();
-                access.redux$distanceManager().addTicket(TICKET, pendingPos, TICKET_LEVEL, ticket);
-                pending = access.redux$requestChunk(pendingPos.x, pendingPos.z, ChunkStatus.STRUCTURE_STARTS, true);
+                var position = positions.next();
+                var lease = new ChunkTicket(level, position, ticket);
+                try {
+                    var access = (StructureLocateChunkAccess) level.getChunkSource();
+                    pending = new Pending(group, position, access.redux$requestChunk(position.x, position.z, ChunkStatus.STRUCTURE_STARTS, true), lease);
+                } catch (RuntimeException failure) { lease.close(); throw failure; }
             }
         }
 
@@ -244,16 +263,30 @@ public final class StructureLocateSearch {
 
         private void complete() {
             if (skipKnown && bestStart != null) level.structureManager().addReference(bestStart);
+            release();
+            outcome = best == null ? Outcome.EXHAUSTED : Outcome.FOUND;
             result.complete(best);
         }
 
         private void release() {
-            if (pendingPos != null) {
-                ((StructureLocateChunkAccess) level.getChunkSource()).redux$distanceManager().removeTicket(TICKET, pendingPos, TICKET_LEVEL, ticket);
-            }
+            if (pending != null) pending.lease().close();
             pending = null;
-            pendingPos = null;
-            pendingGroup = null;
+        }
+
+        private static final class ChunkTicket implements AutoCloseable {
+            private final ServerLevel level;
+            private final ChunkPos position;
+            private final long ticket;
+            private boolean open = true;
+            ChunkTicket(ServerLevel level, ChunkPos position, long ticket) {
+                this.level = level; this.position = position; this.ticket = ticket;
+                ((StructureLocateChunkAccess) level.getChunkSource()).redux$distanceManager().addTicket(TICKET, position, TICKET_LEVEL, ticket);
+            }
+            @Override public void close() {
+                if (!open) return;
+                open = false;
+                ((StructureLocateChunkAccess) level.getChunkSource()).redux$distanceManager().removeTicket(TICKET, position, TICKET_LEVEL, ticket);
+            }
         }
     }
 

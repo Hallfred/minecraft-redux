@@ -6,6 +6,8 @@ import com.haugen.redux.entity.animation.CrabAnimations;
 import com.haugen.redux.entity.pose.ReduxEntityPose;
 import com.haugen.redux.registry.ReduxMemoryModuleTypes;
 import com.haugen.redux.util.MovementUtil;
+import java.util.Map;
+import java.util.Objects;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.behavior.Behavior;
@@ -13,11 +15,7 @@ import net.minecraft.world.entity.ai.behavior.BehaviorUtils;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.memory.MemoryStatus;
 
-import java.util.Map;
-import java.util.Objects;
-
 public final class CrabWaveTask extends Behavior<CrabEntity> {
-    private final static int WAVE_DURATION = CrabAnimations.WAVE.get().lengthInTicks();
 
     private LivingEntity nearestTarget;
     private int waveTicks = 0;
@@ -32,7 +30,7 @@ public final class CrabWaveTask extends Behavior<CrabEntity> {
                         ReduxMemoryModuleTypes.CRAB_WAVE_COOLDOWN.get(), MemoryStatus.VALUE_ABSENT,
                         ReduxMemoryModuleTypes.CRAB_HAS_EGG.get(), MemoryStatus.VALUE_ABSENT,
                         ReduxMemoryModuleTypes.CRAB_BURROW_POS.get(), MemoryStatus.VALUE_ABSENT
-                ), WAVE_DURATION
+                ), Integer.MAX_VALUE
         );
     }
 
@@ -61,7 +59,7 @@ public final class CrabWaveTask extends Behavior<CrabEntity> {
         crab.getLookControl().tick();
 
         this.waveTicks = 0;
-        this.maxWaveTicks = WAVE_DURATION;
+        this.maxWaveTicks = CrabAnimations.WAVE.get(crab.animationCatalog()).lengthInTicks();
         crab.startWaveAnimation();
     }
 

@@ -1,8 +1,6 @@
 {
   "replace": false,
   "values": [
-    "#minecraft-redux:is_desert",
-    "#minecraft-redux:is_tropical",
     "minecraft-redux:ancient_sands",
     "minecraft-redux:brushland",
     "minecraft-redux:cave/crystal_caves",
@@ -18,6 +16,8 @@
     "minecraft-redux:sandstone_valley",
     "minecraft-redux:scorched_dunes",
     "minecraft-redux:shrubland",
-    "minecraft-redux:warped_mesa"
+    "minecraft-redux:warped_mesa",
+    "#minecraft-redux:is_desert",
+    "#minecraft-redux:is_tropical"
   ]
 }

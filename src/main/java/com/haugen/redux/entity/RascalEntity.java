@@ -13,6 +13,8 @@ import com.haugen.redux.registry.ReduxSoundEvents;
 import com.haugen.redux.util.RandomGenerator;
 import com.haugen.redux.util.particle.ParticleSpawner;
 import com.mojang.serialization.Dynamic;
+import java.util.List;
+import java.util.Objects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
@@ -43,9 +45,6 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.pathfinder.PathType;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.ArrayList;
-import java.util.Objects;
 
 public final class RascalEntity extends AgeableMob implements AnimatedEntity {
     private static final EntityDataAccessor<Integer> POSE_TICKS = SynchedEntityData.defineId(RascalEntity.class, EntityDataSerializers.INT);
@@ -145,7 +144,7 @@ public final class RascalEntity extends AgeableMob implements AnimatedEntity {
     }
 
     @Override
-    public ArrayList<AnimationHolder> getTrackedAnimations() {
+    public List<AnimationHolder> getTrackedAnimations() {
         return RascalAnimations.ANIMATIONS;
     }
 
@@ -222,18 +221,6 @@ public final class RascalEntity extends AgeableMob implements AnimatedEntity {
         super.tick();
     }
 
-    private void updateKeyframeAnimations() {
-        if (!this.level().isClientSide()) {
-            this.updateCurrentAnimationTick();
-        }
-
-        AnimationHolder animationToStart = this.getAnimationByPose();
-
-        if (animationToStart != null) {
-            this.tryToStartAnimation(animationToStart);
-        }
-    }
-
     @Nullable
     public AnimationHolder getAnimationByPose() {
         AnimationHolder animation = null;
@@ -247,30 +234,6 @@ public final class RascalEntity extends AgeableMob implements AnimatedEntity {
         }
 
         return animation;
-    }
-
-    private void tryToStartAnimation(AnimationHolder animationToStart) {
-        if (this.isKeyframeAnimationRunning(animationToStart)) {
-            return;
-        }
-
-        if (!this.level().isClientSide()) {
-            this.setCurrentAnimationTick(animationToStart.get().lengthInTicks());
-        }
-
-        this.startKeyframeAnimation(animationToStart);
-    }
-
-    private void startKeyframeAnimation(AnimationHolder animationToStart) {
-        for (var animation : this.getTrackedAnimations()) {
-            if (animation == animationToStart) {
-                continue;
-            }
-
-            this.stopKeyframeAnimation(animation);
-        }
-
-        this.startKeyframeAnimation(animationToStart, this.tickCount);
     }
 
     public ReduxEntityPose getEntityPose() {

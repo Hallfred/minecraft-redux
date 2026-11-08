@@ -2,7 +2,10 @@ package com.haugen.redux.worldgen.processor;
 
 import com.haugen.redux.registry.ReduxStructureProcessorTypes;
 import com.haugen.redux.worldgen.StructureClearance;
+import com.haugen.redux.worldgen.StructurePieceRoles;
 import com.mojang.serialization.MapCodec;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -12,9 +15,6 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProc
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
-import java.util.List;
-import java.util.ArrayList;
-
 /** Runs after gravity projection, protecting complete building plots including their air. */
 public final class VillageRoadProcessor extends StructureProcessor {
     public static final VillageRoadProcessor INSTANCE = new VillageRoadProcessor();
@@ -23,8 +23,7 @@ public final class VillageRoadProcessor extends StructureProcessor {
     private VillageRoadProcessor() {}
 
     public static boolean appliesTo(ResourceLocation id) {
-        return (id.getNamespace().equals("minecraft") || id.getNamespace().equals("minecraft-redux"))
-                && id.getPath().startsWith("village/") && id.getPath().contains("/streets/");
+        return StructurePieceRoles.template(id) == StructurePieceRoles.Role.ROAD;
     }
 
     @Override

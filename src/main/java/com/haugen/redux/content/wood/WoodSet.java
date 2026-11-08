@@ -1,36 +1,42 @@
 package com.haugen.redux.content.wood;
 
 import com.haugen.redux.registry.BlockRegistration;
+import java.util.Collections;
+import java.util.EnumMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 
-import java.util.Collections;
-import java.util.EnumMap;
-import java.util.Map;
-
 /**
  * A material family shared by registration, creative entries, and every datagen provider.
  */
-public record WoodSet(String name, String displayName, Block log, Block planks, Map<Shape, Block> shapes) {
+public record WoodSet(String name, String displayName, TreeContent tree, Block planks, Map<Shape, Block> shapes,
+                      Assets assets, Fallbacks fallbacks) {
     public WoodSet {
         var copy = new EnumMap<Shape, Block>(Shape.class);
         copy.putAll(shapes);
         shapes = Collections.unmodifiableMap(copy);
+        if (shapes.size() != Shape.values().length) throw new IllegalArgumentException("Incomplete wood family: " + name);
     }
 
-    /**
-     * A full family, deliberately excluding the stripped/all-bark blocks Redux removes.
-     */
-    public static WoodSet register(String name, String displayName) {
-        return register(name, displayName, BlockRegistration.withItem(name + "_log", new RotatedPillarBlock(copy(Blocks.OAK_LOG))));
-    }
+    public Block log() { return tree.log; }
 
     /**
      * Extend an existing tree without registering its log a second time.
      */
-    public static WoodSet register(String name, String displayName, Block log) {
+    public static WoodSet register(String displayName, TreeContent tree, Assets assets, Fallbacks fallbacks) {
+        String name = tree.name;
         Block planks = BlockRegistration.withItem(name + "_planks", new Block(copy(Blocks.OAK_PLANKS)));
         var shapes = new EnumMap<Shape, Block>(Shape.class);
         for (Shape shape : Shape.values()) {
@@ -46,7 +52,26 @@ public record WoodSet(String name, String displayName, Block log, Block planks, 
             };
             shapes.put(shape, BlockRegistration.withItem(name + "_" + shape.suffix, block));
         }
-        return new WoodSet(name, displayName, log, planks, shapes);
+        return new WoodSet(name, displayName, tree, planks, shapes, assets, fallbacks);
+    }
+
+    public record Fallbacks(Item boat, Item sign,
+                            Item hangingSign) {
+        public static final Fallbacks OAK = new Fallbacks(Items.OAK_BOAT,
+                Items.OAK_SIGN, Items.OAK_HANGING_SIGN);
+    }
+
+    public record Assets(Map<String, String> textures) {
+        public Assets { textures = Map.copyOf(textures); }
+        public static Assets uploaded(String name, Map<String, String> overrides) {
+            var paths = new LinkedHashMap<String, String>();
+            for (String part : List.of("log", "log_top", "planks", "leaves", "sapling",
+                    "door_bottom", "door_top", "trapdoor")) {
+                paths.put("minecraft-redux:block/" + name + "_" + part,
+                        "minecraft-redux:block/" + name + "/" + overrides.getOrDefault(part, name + "_" + part));
+            }
+            return new Assets(paths);
+        }
     }
 
     private static BlockBehaviour.Properties copy(Block block) {
@@ -62,9 +87,26 @@ public record WoodSet(String name, String displayName, Block log, Block planks, 
         public final String suffix;
         public final String displayName;
 
+        public final TagKey<Block> blockTag;
+        public final Optional<TagKey<Item>> itemTag;
+        public final boolean flammable;
+        public final boolean cutout;
+
         Shape(String suffix, String displayName) {
             this.suffix = suffix;
             this.displayName = displayName;
+            String category = switch (suffix) {
+                case "fence_gate" -> "fence_gates";
+                case "pressure_plate" -> "wooden_pressure_plates";
+                case "button" -> "wooden_buttons";
+                default -> "wooden_" + suffix + (suffix.equals("stairs") ? "" : "s");
+            };
+            var id = ResourceLocation.withDefaultNamespace(category);
+            blockTag = TagKey.create(Registries.BLOCK, id);
+            itemTag = suffix.equals("fence_gate") ? Optional.empty()
+                    : Optional.of(TagKey.create(Registries.ITEM, id));
+            flammable = Set.of("stairs", "slab", "fence", "fence_gate").contains(suffix);
+            cutout = suffix.equals("door") || suffix.equals("trapdoor");
         }
     }
 }

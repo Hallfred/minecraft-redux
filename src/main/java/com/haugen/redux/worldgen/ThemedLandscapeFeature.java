@@ -5,8 +5,11 @@ import com.haugen.redux.registry.ReduxBiomes;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.Locale;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
@@ -25,15 +28,34 @@ import static com.haugen.redux.worldgen.LandscapeNoise.*;
  * and each surface column can belong to a different biome.
  */
 public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature.Config> {
-    public record Config(String theme, boolean terrain, boolean pools) implements FeatureConfiguration {
-        public Config(String theme, boolean terrain) { this(theme, terrain, false); }
-        public static final Codec<Config> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                Codec.STRING.validate(theme -> ReduxBiomes.contains(theme)
-                        ? DataResult.success(theme) : DataResult.error(() -> "Unknown Redux landscape theme: " + theme))
-                        .fieldOf("theme").forGetter(Config::theme),
-                Codec.BOOL.optionalFieldOf("terrain", false).forGetter(Config::terrain),
-                Codec.BOOL.optionalFieldOf("pools", false).forGetter(Config::pools)
-        ).apply(instance, Config::new));
+    public enum Stage { TERRAIN, POOLS, VEGETATION }
+
+    public record Config(String theme, Stage stage) implements FeatureConfiguration {
+        public Config(String theme, boolean terrain) { this(theme, terrain ? Stage.TERRAIN : Stage.VEGETATION); }
+        public Config(String theme, boolean terrain, boolean pools) { this(theme, legacyStage(terrain, pools)); }
+        public Config {
+            if (!ReduxBiomes.contains(theme)) throw new IllegalArgumentException("Unknown Redux landscape theme: " + theme);
+            java.util.Objects.requireNonNull(stage);
+        }
+        private static Stage legacyStage(boolean terrain, boolean pools) {
+            if (terrain && pools) throw new IllegalArgumentException("A landscape feature has exactly one stage");
+            return pools ? Stage.POOLS : terrain ? Stage.TERRAIN : Stage.VEGETATION;
+        }
+        private record Fields(String theme, Optional<String> stage, boolean terrain, boolean pools) {}
+        public static final Codec<Config> CODEC = RecordCodecBuilder.<Fields>create(instance -> instance.group(
+                Codec.STRING.fieldOf("theme").forGetter(Fields::theme),
+                Codec.STRING.optionalFieldOf("stage").forGetter(Fields::stage),
+                Codec.BOOL.optionalFieldOf("terrain", false).forGetter(Fields::terrain),
+                Codec.BOOL.optionalFieldOf("pools", false).forGetter(Fields::pools)
+        ).apply(instance, Fields::new)).comapFlatMap(fields -> {
+            try {
+                if (fields.stage().isPresent() && (fields.terrain() || fields.pools()))
+                    return DataResult.error(() -> "Do not combine stage with legacy terrain/pools flags");
+                return DataResult.success(new Config(fields.theme(), fields.stage().isPresent()
+                        ? Stage.valueOf(fields.stage().get().toUpperCase(Locale.ROOT))
+                        : legacyStage(fields.terrain(), fields.pools())));
+            } catch (IllegalArgumentException exception) { return DataResult.error(exception::getMessage); }
+        }, config -> new Fields(config.theme(), Optional.of(config.stage().name().toLowerCase(Locale.ROOT)), false, false));
     }
     public ThemedLandscapeFeature() { super(Config.CODEC); }
 
@@ -44,7 +66,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
         int x0 = context.origin().getX() & ~15, z0 = context.origin().getZ() & ~15;
         LandscapeNoise noise = new LandscapeNoise(level.getSeed());
         var biomes = LandscapeBiomes.query(level, context.chunkGenerator());
-        if (context.config().pools()) {
+        if ((context.config().stage() == Stage.POOLS)) {
             // Lake-stage excavation precedes ores and vegetation, after neighboring terrain passes finish.
             BlockPos center = groundSurface(level, x0 + 4 + random.nextInt(8), z0 + 4 + random.nextInt(8));
             int rarity = theme.equals("cypress_fields") ? 14 : 9;
@@ -55,14 +77,14 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
             return true;
         }
         for (int x = x0; x < x0 + 16; x++) for (int z = z0; z < z0 + 16; z++) {
-            BlockPos pos = context.config().terrain()
+            BlockPos pos = (context.config().stage() == Stage.TERRAIN)
                     ? level.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR_WG, new BlockPos(x, 0, z))
                     : groundSurface(level, x, z);
-            if ((context.config().terrain() && StructureClearance.blocksOrigin(level, pos)) || !biomes.apply(pos).is(ReduxBiomes.byName(theme))) continue;
-            if (context.config().terrain()) terrain(level, pos, theme, noise, biomes);
+            if (((context.config().stage() == Stage.TERRAIN) && StructureClearance.blocksOrigin(level, pos)) || !biomes.apply(pos).is(ReduxBiomes.byName(theme))) continue;
+            if ((context.config().stage() == Stage.TERRAIN)) terrain(level, pos, theme, noise, biomes);
             else decorate(level, pos, theme, random, noise, context.chunkGenerator());
         }
-        if (!context.config().terrain()) {
+        if (!(context.config().stage() == Stage.TERRAIN)) {
             BlockPos center = groundSurface(level, x0 + 4 + random.nextInt(8), z0 + 4 + random.nextInt(8));
             // Earlier tree features can raise the heightmap into their crowns. Landmarks belong on soil.
             if (!StructureClearance.blocksOrigin(level, center) && biomes.apply(center).is(ReduxBiomes.byName(theme))) {
@@ -390,7 +412,7 @@ public final class ThemedLandscapeFeature extends Feature<ThemedLandscapeFeature
     /** Reuse the taiga's tall spruce, keeping alpine density and elevation limits. */
     public static boolean tallSpruce(WorldGenLevel level, BlockPos pos, RandomSource random,
                                      net.minecraft.world.level.chunk.ChunkGenerator generator) {
-        return level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.CONFIGURED_FEATURE)
+        return level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE)
                 .getHolderOrThrow(ReduxConfiguredFeatures.key("taiga/tall/spruce_tall"))
                 .value().place(level, generator, random, pos);
     }

@@ -14,6 +14,8 @@ import com.haugen.redux.util.particle.ParticleSpawner;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.Dynamic;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.List;
+import java.util.Objects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -45,9 +47,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.ArrayList;
-import java.util.Objects;
 
 public final class TuffGolemEntity extends AbstractGolem implements AnimatedEntity {
     private static final float MOVEMENT_SPEED = 0.225F;
@@ -103,7 +102,7 @@ public final class TuffGolemEntity extends AbstractGolem implements AnimatedEnti
     }
 
     @Override
-    public ArrayList<AnimationHolder> getTrackedAnimations() {
+    public List<AnimationHolder> getTrackedAnimations() {
         return TuffGolemAnimations.ANIMATIONS;
     }
 
@@ -713,37 +712,6 @@ public final class TuffGolemEntity extends AbstractGolem implements AnimatedEnti
     @Override
     public boolean isPushable() {
         return !this.isSleeping();
-    }
-
-    private void updateKeyframeAnimations() {
-        if (!this.level().isClientSide()) {
-            this.updateCurrentAnimationTick();
-        }
-
-        AnimationHolder animationToStart = this.getAnimationByPose();
-
-        if (
-                animationToStart != null
-                        && !this.isKeyframeAnimationRunning(animationToStart)
-        ) {
-            if (!this.level().isClientSide()) {
-                this.setCurrentAnimationTick(animationToStart.get().lengthInTicks());
-            }
-
-            this.startKeyframeAnimation(animationToStart);
-        }
-    }
-
-    private void startKeyframeAnimation(AnimationHolder animationToStart) {
-        for (AnimationHolder animation : this.getTrackedAnimations()) {
-            if (animation == animationToStart) {
-                continue;
-            }
-
-            this.stopKeyframeAnimation(animation);
-        }
-
-        this.startKeyframeAnimation(animationToStart, this.tickCount);
     }
 
     @Nullable

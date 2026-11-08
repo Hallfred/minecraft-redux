@@ -1,6 +1,5 @@
 package com.haugen.redux.event.lifecycle;
 
-import com.haugen.redux.event.base.EventHandler;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.SpawnPlacementType;
@@ -16,7 +15,6 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * <a href="https://github.com/Team-Resourceful/ResourcefulLib">https://github.com/Team-Resourceful/ResourcefulLib</a>
  */
 public record RegisterEntitySpawnRestrictionsEvent(Registrar registrar) {
-    public static final EventHandler<RegisterEntitySpawnRestrictionsEvent> EVENT = new EventHandler<>();
 
     public <T extends Mob> void register(
             EntityType<T> entityType,

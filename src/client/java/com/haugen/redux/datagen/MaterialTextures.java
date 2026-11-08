@@ -2,7 +2,6 @@ package com.haugen.redux.datagen;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -10,12 +9,7 @@ import java.util.Map;
 final class MaterialTextures {
     private static final Map<String, String> PATHS = new HashMap<>();
     static {
-        for (String wood : new String[]{"palm", "cypress"}) {
-            for (String part : new String[]{"log", "log_top", "planks", "leaves", "sapling", "door_bottom", "door_top", "trapdoor"}) {
-                String file = wood.equals("cypress") && part.equals("trapdoor") ? "trapdoor" : wood + "_" + part;
-                path(wood + "_" + part, wood + "/" + file);
-            }
-        }
+        com.haugen.redux.content.wood.WoodContent.sets().forEach(set -> PATHS.putAll(set.assets().textures()));
         for (String part : new String[]{"marble", "marble_bricks", "marble_pillar", "marble_pillar_top"})
             path(part, "marble/" + part);
         path("marble_capstone", "marble/capstone_marble");

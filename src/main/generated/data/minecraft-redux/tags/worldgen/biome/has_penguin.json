@@ -1,7 +1,8 @@
 {
+  "replace": false,
   "values": [
+    "minecraft-redux:frozen_cliffs",
     "minecraft:stony_shore",
-    "minecraft:snowy_beach",
-    "minecraft-redux:frozen_cliffs"
+    "minecraft:snowy_beach"
   ]
 }
