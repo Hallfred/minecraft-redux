@@ -4,8 +4,9 @@ Redux applies data sharing, lazy allocation and reduced work in frequently calle
 inspired by [Sodium](https://github.com/CaffeineMC/sodium/tree/1.21.1/stable),
 [ModernFix](https://github.com/embeddedt/ModernFix/tree/1.21.1), and
 [FerriteCore's memory optimisation summary](https://github.com/malte0811/FerriteCore/blob/1.21.1/summary.md).
-These are original, Redux-specific implementations. They add no dependencies and do not
-replace Minecraft's renderer, blockstate storage or model baking.
+The Redux-specific changes below are original implementations. The client also bundles
+upstream Sodium as its rendering engine, including in IDE development runs. See the
+[development setup](../README.md) for the pinned version and launch instructions.
 
 ## Changes
 

@@ -13,6 +13,11 @@ repositories {
         url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
         content { includeGroup 'software.bernie.geckolib' }
     }
+    maven {
+        name = 'CaffeineMC'
+        url = 'https://maven.caffeinemc.net/releases'
+        content { includeGroup 'net.caffeinemc' }
+    }
 }
 
 loom {
@@ -48,6 +53,11 @@ dependencies {
 
     modImplementation "com.teamresourceful.resourcefullib:resourcefullib-fabric-1.21:${project.resourcefullib_version}"
     include "com.teamresourceful.resourcefullib:resourcefullib-fabric-1.21:${project.resourcefullib_version}"
+
+    // Load the same client-only renderer in development and in the distributed JAR.
+    def sodium = "net.caffeinemc:sodium-fabric:${project.sodium_version}"
+    modClientRuntimeOnly(sodium) { transitive = false }
+    include sodium
 }
 
 processResources {
