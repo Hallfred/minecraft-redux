@@ -3,5 +3,5 @@
   "scripts/generate-advancements.mjs": "230a2f65dfc14bb4050ed566016f0af15bf99b06651055dba40292ad4a460548",
   "src/client/java/com/haugen/redux/datagen": "498ea1c44a96ae08635315314ec1e8a6564daa1c4f27a0b8014a35f996709338",
   "src/main/java": "35914667e2646ed11b3278610b9f8c8773df091e8a21001f86051d2651f74a7d",
-  "src/main/resources": "ea86ea9d7d99667df1a862dcb7973d2f79dbbaa619fa6509cdc162cddffacd55"
+  "src/main/resources": "e85a0f33d3467351e04a4bce61eef2997d806cee7eb54e5e70c07e3c294423dd"
 }
