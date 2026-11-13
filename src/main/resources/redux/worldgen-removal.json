@@ -170,9 +170,6 @@
     "minecraft:acacia_leaves": "minecraft:oak_leaves",
     "minecraft:acacia_sapling": "minecraft:oak_sapling",
     "minecraft:potted_acacia_sapling": "minecraft:potted_oak_sapling",
-    "minecraft:dark_oak_leaves": "minecraft:spruce_leaves",
-    "minecraft:dark_oak_sapling": "minecraft:spruce_sapling",
-    "minecraft:potted_dark_oak_sapling": "minecraft:potted_spruce_sapling",
     "minecraft:deepslate_copper_ore": "minecraft:deepslate"
   }
 }

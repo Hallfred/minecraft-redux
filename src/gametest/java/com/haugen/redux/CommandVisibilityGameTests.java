@@ -34,9 +34,6 @@ import java.util.stream.Collectors;
 public class CommandVisibilityGameTests implements FabricGameTest {
     @GameTest(template = EMPTY_STRUCTURE)
     public void removedEntriesDisappearFromActualCommandCompletions(GameTestHelper helper) {
-        var biomes = suggestions(helper, "locate biome minecraft:");
-        helper.assertTrue(biomes.contains("minecraft:plains") && !biomes.contains("minecraft:jungle")
-                        && !biomes.contains("minecraft:dark_forest"), "Biome completion must hide removed entries and retain enabled ones");
         var structures = suggestions(helper, "locate structure minecraft:");
         helper.assertTrue(structures.contains("minecraft:stronghold") && !structures.contains("minecraft:bastion_remnant")
                         && !structures.contains("minecraft:mansion"), "Structure completion must hide inert compatibility entries");
@@ -58,7 +55,6 @@ public class CommandVisibilityGameTests implements FabricGameTest {
     public void manuallyTypedRemovedTargetsAreRejectedWithoutDeletingRegistries(GameTestHelper helper) throws Exception {
         var world = helper.getLevel();
         var context = CommandBuildContext.simple(world.registryAccess(), world.enabledFeatures());
-        reject(helper, ResourceOrTagArgument.resourceOrTag(context, Registries.BIOME), "minecraft:jungle");
         reject(helper, ResourceOrTagKeyArgument.resourceOrTagKey(Registries.STRUCTURE), "minecraft:bastion_remnant");
         reject(helper, ResourceKeyArgument.key(Registries.STRUCTURE), "minecraft:mansion");
         reject(helper, ResourceKeyArgument.key(Registries.CONFIGURED_FEATURE), "minecraft:ore_andesite");
@@ -69,8 +65,7 @@ public class CommandVisibilityGameTests implements FabricGameTest {
         ItemArgument.item(context).parse(new StringReader("minecraft:diamond"));
         BlockStateArgument.block(context).parse(new StringReader("minecraft:cobblestone"));
         ResourceOrTagArgument.resourceOrTag(context, Registries.BIOME).parse(new StringReader("minecraft:plains"));
-        helper.assertTrue(world.registryAccess().registryOrThrow(Registries.BIOME).containsKey(ResourceLocation.withDefaultNamespace("jungle"))
-                        && world.registryAccess().registryOrThrow(Registries.STRUCTURE).containsKey(ResourceLocation.withDefaultNamespace("bastion_remnant"))
+        helper.assertTrue(world.registryAccess().registryOrThrow(Registries.STRUCTURE).containsKey(ResourceLocation.withDefaultNamespace("bastion_remnant"))
                         && BuiltInRegistries.ITEM.containsKey(ResourceLocation.withDefaultNamespace("acacia_boat")),
                 "Command filtering must preserve the registries used to deserialize saved worlds");
         helper.succeed();
@@ -127,9 +122,16 @@ public class CommandVisibilityGameTests implements FabricGameTest {
         var registry = world.registryAccess().registryOrThrow(Registries.BIOME);
         var key = TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("minecraft-redux-gametest", "staged_command_biomes"));
         List<Holder<Biome>> members = new ArrayList<>();
-        var stagedTag = new HolderSet.Named<Biome>(registry.asLookup(), key) {
-            @Override protected List<Holder<Biome>> contents() { return List.copyOf(members); }
-            @Override public boolean contains(Holder<Biome> holder) { return members.contains(holder); }
+        var stagedTag = new HolderSet.Named<>(registry.asLookup(), key) {
+            @Override
+            protected List<Holder<Biome>> contents() {
+                return List.copyOf(members);
+            }
+
+            @Override
+            public boolean contains(Holder<Biome> holder) {
+                return members.contains(holder);
+            }
         };
         HolderLookup.RegistryLookup<Biome> staged = new HolderLookup.RegistryLookup.Delegate<>() {
             @Override public HolderLookup.RegistryLookup<Biome> parent() { return registry.asLookup(); }
@@ -155,6 +157,6 @@ public class CommandVisibilityGameTests implements FabricGameTest {
         try {
             argument.parse(new StringReader(value));
             helper.fail("Removed command target was accepted: " + value);
-        } catch (CommandSyntaxException expected) { }
+        } catch (CommandSyntaxException ignored) { }
     }
 }

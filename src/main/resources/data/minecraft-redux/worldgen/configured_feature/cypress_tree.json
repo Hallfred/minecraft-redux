@@ -16,8 +16,8 @@
       },
       "trunk_height": {
         "type": "minecraft:uniform",
-        "min_inclusive": 18,
-        "max_inclusive": 22
+        "min_inclusive": 10,
+        "max_inclusive": 14
       }
     },
     "foliage_provider": {
@@ -40,7 +40,7 @@
     },
     "trunk_placer": {
       "type": "minecraft:straight_trunk_placer",
-      "base_height": 22,
+      "base_height": 14,
       "height_rand_a": 2,
       "height_rand_b": 5
     },
