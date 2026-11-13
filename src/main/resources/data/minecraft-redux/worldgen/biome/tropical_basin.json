@@ -23,11 +23,11 @@
   },
   "features": [
     [
-      "minecraft-redux:theme_tropical_basin_terrain"
+      "minecraft-redux:terrain/basin"
     ],
     [
       "minecraft:lake_lava_underground",
-      "minecraft-redux:theme_tropical_basin_pools"
+      "minecraft-redux:pools/geothermal_spring"
     ],
     [
       "minecraft:amethyst_geode"
@@ -72,8 +72,11 @@
       "minecraft-redux:swamp/orchid/dripleaf",
       "minecraft-redux:coastal/trees_hawaii",
       "minecraft:patch_large_fern",
-      "minecraft-redux:jungle/patch_melon",
-      "minecraft-redux:theme_tropical_basin_vegetation"
+      "minecraft:patch_grass_taiga_2",
+      "minecraft:patch_tall_grass",
+      "minecraft:patch_grass_normal",
+      "minecraft:patch_melon",
+      "minecraft-redux:vegetation/canopy_vines"
     ],
     []
   ],

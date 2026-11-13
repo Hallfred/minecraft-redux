@@ -1,7 +1,0 @@
-{
-  "type": "minecraft-redux:themed_landscape",
-  "config": {
-    "theme": "golden_wilds",
-    "terrain": false
-  }
-}

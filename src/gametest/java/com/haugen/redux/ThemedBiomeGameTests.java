@@ -5,7 +5,7 @@ import com.haugen.redux.content.biome.NocturnalPlants;
 import com.haugen.redux.content.biome.ThemedBlocks;
 import com.haugen.redux.registry.ReduxBiomes;
 import com.haugen.redux.registry.ReduxEntities;
-import com.haugen.redux.worldgen.ThemedLandscapeFeature;
+import com.haugen.redux.worldgen.LandscapeFeature;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.BlockPos;
@@ -45,14 +45,13 @@ public class ThemedBiomeGameTests implements FabricGameTest {
             Terrain terrain = new Terrain(helper.getLevel(), theme, 75, Blocks.COARSE_DIRT);
             terrain.caveBelow = true;
             helper.assertTrue(terrain.level.getBiome(BlockPos.ZERO).is(Biomes.DRIPSTONE_CAVES), "Origin must be underground");
-            var feature = registry.get(MinecraftRedux.id("theme_" + theme + "_terrain"));
+            var feature = registry.get(MinecraftRedux.id(theme.equals("marble_cliffs") ? "terrain/marble_cliffs" : "terrain/terraces"));
             helper.assertTrue(feature.placeWithBiomeCheck(terrain.level, generator, RandomSource.create(9), BlockPos.ZERO),
                     "Surface terrain must run over a cave biome: " + theme);
             helper.assertTrue(terrain.count(theme.equals("marble_cliffs") ? ThemedBlocks.MARBLE : Blocks.TERRACOTTA) > 256,
                     "Loaded placement must build substantial biome terrain: " + theme);
             if (theme.equals("grapevine_fields")) {
-                registry.get(MinecraftRedux.id("grapevine_fields_vegetation"))
-                        .placeWithBiomeCheck(terrain.level, generator, RandomSource.create(9), BlockPos.ZERO);
+                terrain.place(false, 9);
                 helper.assertTrue(terrain.count(Blocks.OAK_LEAVES) + terrain.count(com.haugen.redux.content.plant.BiomePlants.GOLDEN_GRASS) > 10,
                         "Grapevine fields above caves must retain shrubs and grass");
             }
@@ -210,7 +209,8 @@ public class ThemedBiomeGameTests implements FabricGameTest {
             flooded += wetland.blocks.values().stream().filter(state -> state.is(Blocks.BAMBOO) && state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED)).count();
             bamboo += wetland.count(Blocks.BAMBOO); water += wetland.count(Blocks.WATER);
             Terrain cliff = new Terrain(helper.getLevel(), "marble_cliffs", 65, Blocks.CALCITE, seed, 0);
-            cliff.place(true, 9); marble += cliff.count(ThemedBlocks.MARBLE); flowers += cliff.count(ThemedBlocks.BLUE_GROTTO_FLOWER);
+            cliff.place(true, 9); cliff.place(false, 9);
+            marble += cliff.count(ThemedBlocks.MARBLE); flowers += cliff.count(ThemedBlocks.BLUE_GROTTO_FLOWER);
             helper.assertTrue(cliff.surface(8, 8) >= 72, "Marble cliffs must rise above the sea");
             cliff.blocks.forEach((pos, state) -> {
                 if (state.is(ThemedBlocks.BLUE_GROTTO_FLOWER)) helper.assertTrue(state.canSurvive(cliff.level, pos), "Grotto flora must stand on a solid ledge");
@@ -257,12 +257,16 @@ public class ThemedBiomeGameTests implements FabricGameTest {
         for (String theme : java.util.List.of("cypress_fields", "grapevine_fields", "alpine_meadows", "tropical_basin", "golden_wilds")) {
             Terrain terrain = new Terrain(helper.getLevel(), theme, 75, Blocks.GRASS_BLOCK);
             terrain.place(false, 7);
-            helper.assertTrue(terrain.count(Blocks.SHORT_GRASS) + terrain.count(Blocks.TALL_GRASS) > 10, "Missing ordinary grass in " + theme);
+            long cover = theme.equals("grapevine_fields")
+                    ? terrain.count(com.haugen.redux.content.plant.BiomePlants.GOLDEN_GRASS) + terrain.count(Blocks.OAK_LEAVES)
+                    : terrain.count(Blocks.SHORT_GRASS) + terrain.count(Blocks.TALL_GRASS);
+            helper.assertTrue(cover > 10, "Missing biome ground cover in " + theme);
         }
         long flowers = 0;
         for (int seed = 0; seed < 16; seed++) {
             Terrain terrain = new Terrain(helper.getLevel(), "marble_cliffs", 65, Blocks.CALCITE, seed, 0);
             terrain.place(true, 7);
+            terrain.place(false, 7);
             for (var entry : terrain.blocks.entrySet()) if (entry.getValue().is(ThemedBlocks.BLUE_GROTTO_FLOWER)) {
                 helper.assertTrue(entry.getKey().getY() == 63 && entry.getValue().canSurvive(terrain.level, entry.getKey()), "Blue flowers need solid grotto ledges");
                 flowers++;
@@ -445,7 +449,7 @@ public class ThemedBiomeGameTests implements FabricGameTest {
         for (BlockPos pos : BlockPos.betweenClosed(base.offset(-4, -1, -4), base.offset(4, 26, 4))) {
             level.setBlock(pos, pos.getY() < base.getY() ? Blocks.GRASS_BLOCK.defaultBlockState() : Blocks.AIR.defaultBlockState(), 2);
         }
-        helper.assertTrue(ThemedLandscapeFeature.tallSpruce(level, base, RandomSource.create(3), level.getChunkSource().getGenerator()),
+        helper.assertTrue(LandscapeFeature.tallSpruce(level, base, RandomSource.create(3), level.getChunkSource().getGenerator()),
                 "The reused taiga feature must grow on alpine soil");
         int logs = 0;
         for (int y = 0; y < 26; y++) if (level.getBlockState(base.above(y)).is(Blocks.SPRUCE_LOG)) logs++;
@@ -493,7 +497,7 @@ public class ThemedBiomeGameTests implements FabricGameTest {
     public void ancientRootsReachUnevenGround(GameTestHelper helper) {
         for (int slope : new int[]{0, 3, -3}) {
             Terrain terrain = new Terrain(helper.getLevel(), "ancient_forest", 90, Blocks.PODZOL, 1234, slope);
-            ThemedLandscapeFeature.ancientTree(terrain.level, new BlockPos(0, 90, 0), RandomSource.create(3));
+            LandscapeFeature.ancientTree(terrain.level, new BlockPos(0, 90, 0), RandomSource.create(3));
             helper.assertTrue(terrain.count(Blocks.OAK_LOG) > 200, "Ancient tree must grow on gentle slopes");
             helper.assertTrue(terrain.count(Blocks.OAK_LEAVES) > 500, "The large canopy must use regular oak leaves");
             helper.assertTrue(terrain.blocks.values().stream().allMatch(state -> state.is(Blocks.OAK_LOG) || state.is(Blocks.OAK_LEAVES)),
@@ -912,7 +916,19 @@ public class ThemedBiomeGameTests implements FabricGameTest {
         int surface(int x, int z) { for (int y = 250; y >= -64; y--) { BlockState s = get(new BlockPos(x, y, z)); if (!s.isAir() && s.getFluidState().isEmpty()) return y + 1; } return -64; }
         long count(Block block) { return blocks.values().stream().filter(s -> s.is(block)).count(); }
         void place(boolean terrain, long seed) { placeAt(terrain, seed, 0, 0); }
-        void placePools(long seed) { new ThemedLandscapeFeature().place(new ThemedLandscapeFeature.Config(theme, false, true), level, server.getChunkSource().getGenerator(), RandomSource.create(seed), new BlockPos(0, height, 0)); }
-        void placeAt(boolean terrain, long seed, int x, int z) { new ThemedLandscapeFeature().place(new ThemedLandscapeFeature.Config(theme, terrain), level, server.getChunkSource().getGenerator(), RandomSource.create(seed), new BlockPos(x, height, z)); }
+        void placePools(long seed) { placeComponents(LandscapeFeature.Stage.POOLS, seed, 0, 0); }
+        void placeAt(boolean terrain, long seed, int x, int z) { placeComponents(terrain ? LandscapeFeature.Stage.TERRAIN : LandscapeFeature.Stage.VEGETATION, seed, x, z); }
+        void placeComponents(LandscapeFeature.Stage stage, long seed, int x, int z) {
+            var biome = server.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(ReduxBiomes.byName(theme)).value();
+            for (var step : biome.getGenerationSettings().features()) for (var placed : step) {
+                var feature = placed.value().feature().value();
+                if (feature.config() instanceof LandscapeFeature.Config config && config.component().stage == stage)
+                    placed.value().placeWithBiomeCheck(level, server.getChunkSource().getGenerator(), RandomSource.create(seed++), new BlockPos(x, height, z));
+                else if (stage == LandscapeFeature.Stage.VEGETATION
+                        && (feature.feature() == net.minecraft.world.level.levelgen.feature.Feature.RANDOM_PATCH
+                        || feature.feature() == net.minecraft.world.level.levelgen.feature.Feature.FLOWER))
+                    placed.value().placeWithBiomeCheck(level, server.getChunkSource().getGenerator(), RandomSource.create(seed++), new BlockPos(x, height, z));
+            }
+        }
     }
 }

@@ -1,5 +1,5 @@
 {
-  "feature": "minecraft-redux:taiga/tiny/trees_tiny",
+  "feature": "minecraft-redux:grove/tiny/trees_tiny",
   "placement": [
     {
       "type": "minecraft:count",

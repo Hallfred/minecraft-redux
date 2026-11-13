@@ -1,0 +1,7 @@
+{
+  "type": "minecraft-redux:landscape_component",
+  "config": {
+    "component": "wetland_channels",
+    "depth": 4.8
+  }
+}

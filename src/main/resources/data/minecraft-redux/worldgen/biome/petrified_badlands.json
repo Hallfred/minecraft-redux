@@ -23,7 +23,7 @@
   },
   "features": [
     [
-      "minecraft-redux:theme_petrified_badlands_terrain",
+      "minecraft-redux:terrain/badlands_soil",
       "minecraft-redux:desert/sandstone"
     ],
     [
@@ -69,10 +69,13 @@
       "minecraft:spring_lava"
     ],
     [
-      "minecraft-redux:desert/lush/cacti",
       "minecraft:glow_lichen",
+      "minecraft:patch_grass_badlands",
       "minecraft:patch_dead_bush_badlands",
-      "minecraft-redux:theme_petrified_badlands_vegetation"
+      "minecraft-redux:vegetation/exposed_fossil",
+      "minecraft-redux:vegetation/petrified_trunks",
+      "minecraft-redux:vegetation/ash_patches",
+      "minecraft-redux:desert/lush/cacti"
     ],
     []
   ],

@@ -2,7 +2,8 @@ package com.haugen.redux.datagen;
 
 import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.content.plant.BiomePlants;
-import com.haugen.redux.worldgen.GrapevineVegetationFeature;
+import com.haugen.redux.worldgen.LandscapeFeature;
+import com.haugen.redux.worldgen.ShrublandFeatures;
 import com.haugen.redux.registry.ReduxBiomes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -22,7 +23,6 @@ import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.material.FluidState;
 
 import java.lang.reflect.Proxy;
@@ -40,16 +40,20 @@ final class ReduxGrapevineValidation {
 				.loadAndBuild(resources);
 		BuiltInRegistries.BLOCK.bindTags(tags.entrySet().stream().collect(Collectors.toMap(
 				entry -> TagKey.create(Registries.BLOCK, entry.getKey()), entry -> List.copyOf(entry.getValue()))));
-
+        verifyReusableFlowers(registries);
 
 		long grass = 0, bushes = 0, lavender = 0, cacti = 0, rocks = 0, terracotta = 0, sandstone = 0, dryTrees = 0, wetTrees = 0;
 		long cypresses = 0;
+        var generator = new net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator(
+                new net.minecraft.world.level.biome.FixedBiomeSource(registries.registryOrThrow(Registries.BIOME)
+                        .getHolderOrThrow(ReduxBiomes.GRAPEVINE_FIELDS)),
+                registries.registryOrThrow(Registries.NOISE_SETTINGS)
+                        .getHolderOrThrow(net.minecraft.world.level.levelgen.NoiseGeneratorSettings.OVERWORLD));
 		for (int index = 0; index < 96; index++) {
 			var dry = new Terrain(registries, false, index);
 			var wet = new Terrain(registries, true, index);
-			var feature = new GrapevineVegetationFeature();
-			feature.place(NoneFeatureConfiguration.INSTANCE, dry.level, null, RandomSource.create(index), dry.origin);
-			feature.place(NoneFeatureConfiguration.INSTANCE, wet.level, null, RandomSource.create(index), wet.origin);
+            placeComponents(registries, dry, index, generator);
+            placeComponents(registries, wet, index, generator);
 			grass += dry.count(BiomePlants.GOLDEN_GRASS);
 			bushes += dry.count(Blocks.OAK_LEAVES);
 			lavender += dry.count(BiomePlants.LAVENDER);
@@ -77,10 +81,51 @@ final class ReduxGrapevineValidation {
 		MinecraftRedux.LOGGER.info("Validated warm terrain accents: {} terracotta and {} sandstone blocks", terracotta, sandstone);
 		var dry = new Terrain(registries, false, 0);
 		dry.blocks.put(new BlockPos(8, 50, 8), Blocks.WATER.defaultBlockState());
-		if (GrapevineVegetationFeature.hasSurfaceWater(dry.level, new BlockPos(8, 64, 8))) {
+		if (ShrublandFeatures.hasSurfaceWater(dry.level, new BlockPos(8, 64, 8))) {
 			throw new IllegalStateException("Underground water incorrectly attracts surface woodland");
 		}
 	}
+
+    private static void verifyReusableFlowers(RegistryAccess registries) {
+        var lavender = registries.registryOrThrow(Registries.CONFIGURED_FEATURE)
+                .get(MinecraftRedux.id("vegetation/lavender"));
+        for (String biome : List.of("lavender_forest", "lavender_valley")) {
+            var terrain = new Terrain(registries, false, 0);
+            terrain.biomeKey = net.minecraft.resources.ResourceKey.create(Registries.BIOME, MinecraftRedux.id(biome));
+            lavender.place(terrain.level, null, RandomSource.create(8675309), terrain.origin);
+            if (terrain.count(BiomePlants.LAVENDER) < 5 || terrain.blocks.values().stream().anyMatch(state -> !state.is(BiomePlants.LAVENDER)))
+                throw new IllegalStateException("Standalone lavender failed or placed unrelated decorations in " + biome);
+            terrain.verifyPlants();
+        }
+        var edge = new Terrain(registries, false, 0);
+        edge.biomeKey = net.minecraft.resources.ResourceKey.create(Registries.BIOME, MinecraftRedux.id("lavender_valley"));
+        edge.biomeBoundaryX = 8;
+        lavender.place(edge.level, null, RandomSource.create(8675309), edge.origin);
+        if (edge.count(BiomePlants.LAVENDER) == 0 || edge.blocks.keySet().stream().anyMatch(pos -> pos.getX() >= 8))
+            throw new IllegalStateException("Reusable flowers must respect each surface column's biome feature list");
+        var excluded = new Terrain(registries, false, 0);
+        lavender.place(excluded.level, null, RandomSource.create(8675309), excluded.origin);
+        if (!excluded.blocks.isEmpty()) throw new IllegalStateException("Unlisted lavender must not leak into Grapevine Fields");
+        var shrubs = new Terrain(registries, false, 0);
+        registries.registryOrThrow(Registries.CONFIGURED_FEATURE).get(MinecraftRedux.id("vegetation/shrub_swaths"))
+                .place(shrubs.level, null, RandomSource.create(8675309), shrubs.origin);
+        if (shrubs.count(Blocks.OAK_LEAVES) == 0 || shrubs.count(BiomePlants.LAVENDER) != 0
+                || shrubs.count(BiomePlants.GOLDEN_GRASS) != 0 || shrubs.count(Blocks.SAND) != 0)
+            throw new IllegalStateException("Standalone shrubs must not place flowers, grass, or clearings");
+        MinecraftRedux.LOGGER.info("Validated independent shrubs and shared lavender in two biomes, including biome boundaries and excluded biomes");
+    }
+
+    private static void placeComponents(RegistryAccess registries, Terrain terrain, long seed,
+                                        net.minecraft.world.level.chunk.ChunkGenerator generator) {
+        var biome = registries.registryOrThrow(Registries.BIOME).getHolderOrThrow(ReduxBiomes.GRAPEVINE_FIELDS).value();
+        for (var step : biome.getGenerationSettings().features()) for (var placed : step) {
+            var feature = placed.value().feature().value();
+            if (feature.config() instanceof LandscapeFeature.Config config && config.component().stage == LandscapeFeature.Stage.VEGETATION)
+                feature.place(terrain.level, null, RandomSource.create(seed++ * 341873128712L), terrain.origin);
+            else if (placed.is(MinecraftRedux.id("desert/lush/cacti")))
+                placed.value().placeWithBiomeCheck(terrain.level, generator, RandomSource.create(seed++ * 341873128712L), terrain.origin);
+        }
+    }
 
 	private static void verifyClimate(RegistryAccess registries) {
 		var parameters = registries.registryOrThrow(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST)
@@ -113,27 +158,32 @@ final class ReduxGrapevineValidation {
 		final BlockPos origin;
 		final WorldGenLevel level;
 		final boolean creek;
-		boolean grapevineBiome = true;
+        net.minecraft.resources.ResourceKey<Biome> biomeKey = ReduxBiomes.GRAPEVINE_FIELDS;
+        int biomeBoundaryX = Integer.MAX_VALUE;
 
 		@SuppressWarnings("unchecked")
 		Terrain(RegistryAccess registries, boolean creek, int index) {
 			this.creek = creek;
 			origin = new BlockPos((index % 12) * 16, 64, (index / 12) * 16);
-			Holder<Biome> biome = registries.registryOrThrow(Registries.BIOME)
-					.getHolderOrThrow(ReduxBiomes.GRAPEVINE_FIELDS);
 			level = (WorldGenLevel) Proxy.newProxyInstance(WorldGenLevel.class.getClassLoader(), new Class<?>[]{WorldGenLevel.class}, (proxy, method, args) -> switch (method.getName()) {
                 case "getSeed" -> 8675309L;
                 case "ensureCanWrite" -> true;
                 case "getMinBuildHeight" -> -64;
                 case "getMaxBuildHeight" -> 320;
-                case "getHeight" -> heights.getOrDefault(BlockPos.asLong((int)args[1], 0, (int)args[2]), 64);
+                case "getHeight" -> args == null || args.length == 0 ? 384
+                        : heights.getOrDefault(BlockPos.asLong((int)args[1], 0, (int)args[2]), 64);
+                case "getHeightmapPos" -> {
+                    BlockPos pos = (BlockPos)args[1];
+                    yield pos.atY(heights.getOrDefault(BlockPos.asLong(pos.getX(), 0, pos.getZ()), 64));
+                }
                 case "getBlockState" -> state((BlockPos)args[0]);
                 case "getFluidState" -> state((BlockPos)args[0]).getFluidState();
                 case "isEmptyBlock" -> state((BlockPos)args[0]).isAir();
                 case "isWaterAt" -> state((BlockPos)args[0]).is(Blocks.WATER);
                 case "isStateAtPosition" -> ((Predicate<BlockState>)args[1]).test(state((BlockPos)args[0]));
                 case "isFluidAtPosition" -> ((Predicate<FluidState>)args[1]).test(state((BlockPos)args[0]).getFluidState());
-                case "getBiome" -> grapevineBiome ? biome : registries.registryOrThrow(Registries.BIOME).getHolderOrThrow(Biomes.PLAINS);
+                case "getBiome" -> registries.registryOrThrow(Registries.BIOME).getHolderOrThrow(
+                        ((BlockPos)args[0]).getX() >= biomeBoundaryX ? Biomes.PLAINS : biomeKey);
                 case "registryAccess" -> registries;
                 case "setBlock" -> {
                     BlockPos pos = ((BlockPos)args[0]).immutable();
@@ -170,8 +220,8 @@ final class ReduxGrapevineValidation {
 		void verifyDryPatch() {
 			long sand = count(Blocks.SAND);
 			if (sand == 0) return;
-			if (sand < 20 || count(Blocks.CACTUS) == 0 || count(Blocks.STONE) == 0) {
-				throw new IllegalStateException("Dry patch lacks combined sand, rocks, or cacti at " + origin
+			if (sand < 20 || count(Blocks.STONE) == 0) {
+				throw new IllegalStateException("Dry patch lacks coherent sand and rocks at " + origin
 						+ " creek=" + creek + " sand=" + sand + " cacti=" + count(Blocks.CACTUS)
 						+ " rocks=" + count(Blocks.STONE));
 			}

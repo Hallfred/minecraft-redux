@@ -1,5 +1,5 @@
 {
-  "feature": "minecraft-redux:highlands/vines_seed",
+  "feature": "minecraft:vines",
   "placement": [
     {
       "type": "minecraft:count",

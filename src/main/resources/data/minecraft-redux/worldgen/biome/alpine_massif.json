@@ -23,7 +23,8 @@
   },
   "features": [
     [
-      "minecraft-redux:theme_alpine_massif_terrain",
+      "minecraft-redux:terrain/ice_scree",
+      "minecraft-redux:terrain/snow_drifts",
       "minecraft-redux:cliffs/frozen/blue_ice",
       "minecraft-redux:cliffs/frozen/icicle"
     ],
@@ -72,7 +73,7 @@
       "minecraft:glow_lichen",
       "minecraft:patch_grass_taiga_2",
       "minecraft:patch_berry_rare",
-      "minecraft-redux:theme_alpine_massif_vegetation"
+      "minecraft-redux:vegetation/alpine_spruce"
     ],
     [
       "minecraft:freeze_top_layer"

@@ -23,7 +23,7 @@
   },
   "features": [
     [
-      "minecraft-redux:theme_alpine_meadows_terrain"
+      "minecraft-redux:terrain/patchy_grass_soil"
     ],
     [
       "minecraft:lake_lava_underground"
@@ -76,9 +76,11 @@
       "minecraft:patch_large_fern",
       "minecraft:flower_default",
       "minecraft:patch_grass_taiga_2",
+      "minecraft:flower_meadow",
+      "minecraft:patch_grass_normal",
       "minecraft:patch_pumpkin",
       "minecraft:patch_berry_rare",
-      "minecraft-redux:theme_alpine_meadows_vegetation"
+      "minecraft-redux:vegetation/meadow_spruce"
     ],
     [
       "minecraft:freeze_top_layer"

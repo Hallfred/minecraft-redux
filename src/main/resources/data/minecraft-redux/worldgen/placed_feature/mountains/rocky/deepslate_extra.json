@@ -1,5 +1,5 @@
 {
-  "feature": "minecraft-redux:mountains/rocky/deepslate_extra",
+  "feature": "minecraft-redux:mountains/rocky/deepslate",
   "placement": [
     {
       "type": "minecraft:biome"

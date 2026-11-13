@@ -23,7 +23,8 @@
   },
   "features": [
     [
-      "minecraft-redux:theme_grapevine_fields_terrain",
+      "minecraft-redux:terrain/terraces",
+      "minecraft-redux:terrain/terrace_grass",
       "minecraft-redux:brushland/boulders"
     ],
     [
@@ -71,7 +72,13 @@
       "minecraft:glow_lichen",
       "minecraft-redux:dense_cypress_placed",
       "minecraft-redux:highlands/lichen",
-      "minecraft-redux:grapevine_fields_vegetation"
+      "minecraft-redux:vegetation/waterside_trees",
+      "minecraft-redux:vegetation/dry_clearings",
+      "minecraft-redux:vegetation/clearing_boulders",
+      "minecraft-redux:desert/lush/cacti",
+      "minecraft-redux:vegetation/shrub_lavender",
+      "minecraft-redux:vegetation/shrub_swaths",
+      "minecraft-redux:vegetation/clearing_golden_grass"
     ],
     []
   ],

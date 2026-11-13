@@ -23,7 +23,7 @@
   },
   "features": [
     [
-      "minecraft-redux:theme_charred_forest_terrain"
+      "minecraft-redux:terrain/coarse_dirt_soil"
     ],
     [
       "minecraft:lake_lava_underground"
@@ -71,7 +71,8 @@
     ],
     [
       "minecraft:glow_lichen",
-      "minecraft-redux:theme_charred_forest_vegetation"
+      "minecraft-redux:vegetation/charred_trunks",
+      "minecraft-redux:vegetation/ash_layers"
     ],
     []
   ],

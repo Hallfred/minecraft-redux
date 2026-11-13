@@ -23,7 +23,9 @@
   },
   "features": [
     [
-      "minecraft-redux:theme_wooded_marble_cliffs_terrain"
+      "minecraft-redux:terrain/marble_cliffs",
+      "minecraft-redux:terrain/marble_grottos",
+      "minecraft-redux:terrain/cliff_soil"
     ],
     [
       "minecraft:lake_lava_underground"
@@ -72,7 +74,9 @@
       "minecraft:glow_lichen",
       "minecraft-redux:highlands/lichen",
       "minecraft-redux:wooded_marble_cliff_trees",
-      "minecraft-redux:theme_wooded_marble_cliffs_vegetation"
+      "minecraft-redux:vegetation/sparse_lavender",
+      "minecraft:patch_grass_forest",
+      "minecraft-redux:vegetation/grotto_flowers"
     ],
     []
   ],

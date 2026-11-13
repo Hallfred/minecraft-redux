@@ -1,5 +1,5 @@
 {
-  "feature": "minecraft-redux:highlands/vines_spread",
+  "feature": "minecraft:vines",
   "placement": [
     {
       "type": "minecraft:count",

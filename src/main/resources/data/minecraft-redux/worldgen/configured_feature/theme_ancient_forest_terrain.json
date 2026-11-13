@@ -1,7 +1,0 @@
-{
-  "type": "minecraft-redux:themed_landscape",
-  "config": {
-    "theme": "ancient_forest",
-    "terrain": true
-  }
-}

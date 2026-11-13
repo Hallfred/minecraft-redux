@@ -1,5 +1,5 @@
 {
-  "feature": "minecraft-redux:highlands/forest/small/trees_small",
+  "feature": "minecraft-redux:grove/small/trees_small",
   "placement": [
     {
       "type": "minecraft:count",

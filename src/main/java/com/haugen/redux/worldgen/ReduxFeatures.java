@@ -15,8 +15,7 @@ public final class ReduxFeatures {
 	public static void register() {
 		Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("water_delta_feature"), new ReduxDeltaFeature(DeltaFeatureConfiguration.CODEC));
 		Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("leveled_random_patch_feature"), new LeveledRandomPatch(LeveledRandomPatchConfig.CODEC));
-		Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("themed_landscape"), new ThemedLandscapeFeature());
+		Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("landscape_component"), new LandscapeFeature());
         Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("stone_pillars"), new StonePillarFeature());
-		Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("grapevine_fields_vegetation"), new GrapevineVegetationFeature());
 	}
 }

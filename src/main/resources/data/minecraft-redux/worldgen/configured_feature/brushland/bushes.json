@@ -1,7 +1,7 @@
 {
   "type": "minecraft:random_selector",
   "config": {
-    "default": "minecraft-redux:highlands/steppe/bush_small",
+    "default": "minecraft-redux:highlands/arid/bush_small",
     "features": [
       {
         "chance": 0.01,
@@ -17,7 +17,7 @@
       },
       {
         "chance": 0.55,
-        "feature": "minecraft-redux:highlands/steppe/bush_medium"
+        "feature": "minecraft-redux:highlands/arid/bush_medium"
       }
     ]
   }

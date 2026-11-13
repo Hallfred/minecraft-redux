@@ -1,5 +1,5 @@
 {
-  "feature": "minecraft-redux:taiga/tall/trees_tall",
+  "feature": "minecraft-redux:grove/tall/trees_tall",
   "placement": [
     {
       "type": "minecraft:count",

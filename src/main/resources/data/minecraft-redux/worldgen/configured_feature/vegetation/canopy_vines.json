@@ -1,0 +1,7 @@
+{
+  "type": "minecraft-redux:landscape_component",
+  "config": {
+    "component": "canopy_vines",
+    "chance": 0.05
+  }
+}

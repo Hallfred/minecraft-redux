@@ -1,7 +1,0 @@
-{
-  "type": "minecraft-redux:themed_landscape",
-  "config": {
-    "theme": "scorched_dunes",
-    "terrain": false
-  }
-}

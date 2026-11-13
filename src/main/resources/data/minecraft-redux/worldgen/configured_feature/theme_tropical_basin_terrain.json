@@ -1,7 +1,0 @@
-{
-  "type": "minecraft-redux:themed_landscape",
-  "config": {
-    "theme": "tropical_basin",
-    "terrain": true
-  }
-}

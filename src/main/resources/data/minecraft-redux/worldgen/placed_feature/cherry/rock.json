@@ -1,5 +1,5 @@
 {
-  "feature": "minecraft-redux:cherry/rock",
+  "feature": "minecraft:forest_rock",
   "placement": [
     {
       "type": "minecraft:rarity_filter",

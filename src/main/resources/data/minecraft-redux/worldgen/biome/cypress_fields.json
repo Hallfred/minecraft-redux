@@ -23,12 +23,13 @@
   },
   "features": [
     [
-      "minecraft-redux:theme_cypress_fields_terrain",
+      "minecraft-redux:terrain/rolling_lowlands",
+      "minecraft-redux:terrain/lowland_soil",
       "minecraft-redux:brushland/boulders"
     ],
     [
       "minecraft:lake_lava_underground",
-      "minecraft-redux:theme_cypress_fields_pools"
+      "minecraft-redux:pools/limestone_spring"
     ],
     [
       "minecraft:amethyst_geode",
@@ -77,8 +78,10 @@
       "minecraft-redux:highlands/flowers",
       "minecraft-redux:highlands/forest/tall_flowers",
       "minecraft-redux:highlands/lichen",
+      "minecraft:flower_default",
+      "minecraft:patch_tall_grass",
       "minecraft-redux:brushland/grass",
-      "minecraft-redux:theme_cypress_fields_vegetation"
+      "minecraft:patch_grass_normal"
     ],
     []
   ],

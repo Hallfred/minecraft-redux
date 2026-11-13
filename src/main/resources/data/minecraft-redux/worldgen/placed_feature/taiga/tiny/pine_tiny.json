@@ -1,5 +1,5 @@
 {
-  "feature": "minecraft-redux:taiga/tiny/pine_tiny",
+  "feature": "minecraft-redux:mountains/emerald/trees/tiny/pine_tiny",
   "placement": [
     {
       "type": "minecraft:heightmap",

@@ -23,7 +23,7 @@
   },
   "features": [
     [
-      "minecraft-redux:theme_scorched_dunes_terrain",
+      "minecraft-redux:terrain/red_sand_soil",
       "minecraft-redux:desert/sandstone"
     ],
     [
@@ -68,9 +68,9 @@
       "minecraft:spring_lava"
     ],
     [
-      "minecraft-redux:desert/lush/cacti",
       "minecraft:glow_lichen",
-      "minecraft-redux:theme_scorched_dunes_vegetation"
+      "minecraft-redux:desert/lush/cacti",
+      "minecraft:patch_dead_bush"
     ],
     []
   ],

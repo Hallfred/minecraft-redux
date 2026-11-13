@@ -1,0 +1,8 @@
+{
+  "type": "minecraft-redux:landscape_component",
+  "config": {
+    "component": "tall_spruce",
+    "chance": 0.008695652173913044,
+    "max_height": 205
+  }
+}

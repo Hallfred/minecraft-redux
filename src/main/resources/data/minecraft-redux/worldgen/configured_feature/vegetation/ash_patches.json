@@ -1,0 +1,7 @@
+{
+  "type": "minecraft-redux:landscape_component",
+  "config": {
+    "component": "ash_patches",
+    "chance": 0.14285714285714285
+  }
+}

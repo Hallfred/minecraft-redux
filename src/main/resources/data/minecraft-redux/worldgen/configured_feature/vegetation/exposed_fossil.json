@@ -1,0 +1,7 @@
+{
+  "type": "minecraft-redux:landscape_component",
+  "config": {
+    "component": "exposed_fossil",
+    "chance": 0.023809523809523808
+  }
+}

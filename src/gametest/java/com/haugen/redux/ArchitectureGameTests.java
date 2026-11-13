@@ -65,19 +65,21 @@ public class ArchitectureGameTests implements FabricGameTest {
     }
 
     @GameTest(template = EMPTY_STRUCTURE)
-    public void landscapeStagesRejectConflictingFlagsAndKeepLegacyData(GameTestHelper helper) {
-        var codec = ThemedLandscapeFeature.Config.CODEC;
-        helper.assertTrue(codec.parse(com.mojang.serialization.JsonOps.INSTANCE, JsonParser.parseString(
-                "{\"theme\":\"marsh\",\"terrain\":true,\"pools\":true}")).error().isPresent(),
-                "Conflicting legacy stages must be rejected");
-        helper.assertTrue(codec.parse(com.mojang.serialization.JsonOps.INSTANCE, JsonParser.parseString(
-                "{\"theme\":\"unknown_theme\"}")).error().isPresent(), "Unknown themes must be rejected");
-        var old = codec.parse(com.mojang.serialization.JsonOps.INSTANCE, JsonParser.parseString(
-                "{\"theme\":\"marsh\",\"pools\":true}")).getOrThrow();
-        helper.assertTrue(old.stage() == ThemedLandscapeFeature.Stage.POOLS, "Saved legacy feature configs must still decode");
-        var encoded = codec.encodeStart(com.mojang.serialization.JsonOps.INSTANCE, old).getOrThrow().getAsJsonObject();
-        helper.assertTrue(encoded.get("stage").getAsString().equals("pools") && !encoded.has("terrain") && !encoded.has("pools"),
-                "New configs must serialize a single stage");
+    public void landscapeComponentsValidateNamesAndDensity(GameTestHelper helper) {
+        var codec = LandscapeFeature.Config.CODEC;
+        for (String json : java.util.List.of(
+                "{\"component\":\"unknown\"}",
+                "{\"component\":\"lavender\",\"chance\":1.1}",
+                "{\"component\":\"wetland_channels\",\"depth\":-1}"))
+            helper.assertTrue(codec.parse(com.mojang.serialization.JsonOps.INSTANCE, JsonParser.parseString(json)).error().isPresent(),
+                    "Invalid component settings must be rejected: " + json);
+        var config = codec.parse(com.mojang.serialization.JsonOps.INSTANCE, JsonParser.parseString(
+                "{\"component\":\"lavender\",\"chance\":0.125}")).getOrThrow();
+        helper.assertTrue(config.component() == LandscapeFeature.Component.LAVENDER && config.chance() == 0.125F,
+                "Flower identity and density must decode independently of biome names");
+        helper.assertTrue(codec.parse(com.mojang.serialization.JsonOps.INSTANCE,
+                codec.encodeStart(com.mojang.serialization.JsonOps.INSTANCE, config).getOrThrow()).getOrThrow().equals(config),
+                "Component configs must round-trip");
         helper.succeed();
     }
 

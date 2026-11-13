@@ -1,5 +1,5 @@
 {
-  "feature": "minecraft-redux:yellowstone/lakes",
+  "feature": "minecraft-redux:cave/thermal/lakes",
   "placement": [
     {
       "type": "minecraft:count",

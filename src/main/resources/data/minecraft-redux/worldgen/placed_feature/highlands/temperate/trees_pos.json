@@ -1,5 +1,5 @@
 {
-  "feature": "minecraft-redux:highlands/temperate/trees_pos",
+  "feature": "minecraft-redux:highlands/temperate/trees_neg",
   "placement": [
     {
       "type": "minecraft:count",

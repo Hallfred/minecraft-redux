@@ -1,0 +1,7 @@
+{
+  "type": "minecraft-redux:landscape_component",
+  "config": {
+    "component": "flooded_bamboo",
+    "chance": 0.041666666666666664
+  }
+}

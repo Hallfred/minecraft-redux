@@ -23,7 +23,7 @@
   },
   "features": [
     [
-      "minecraft-redux:theme_golden_wilds_terrain",
+      "minecraft-redux:terrain/patchy_grass_soil",
       "minecraft-redux:brushland/boulders"
     ],
     [
@@ -75,7 +75,9 @@
       "minecraft-redux:golden_oaks",
       "minecraft-redux:subtle_birches",
       "minecraft-redux:highlands/lichen",
-      "minecraft-redux:theme_golden_wilds_vegetation"
+      "minecraft:flower_plains",
+      "minecraft-redux:golden_grass_patch",
+      "minecraft:patch_grass_normal"
     ],
     []
   ],

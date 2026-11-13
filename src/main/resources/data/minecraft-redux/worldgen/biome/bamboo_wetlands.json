@@ -23,7 +23,9 @@
   },
   "features": [
     [
-      "minecraft-redux:theme_bamboo_wetlands_terrain",
+      "minecraft-redux:terrain/deep_wetland_channels",
+      "minecraft-redux:terrain/peat_soil",
+      "minecraft-redux:terrain/floodwater",
       "minecraft-redux:terracotta_cliff"
     ],
     [
@@ -72,11 +74,11 @@
       "minecraft:patch_grass_normal",
       "minecraft:patch_sugar_cane_swamp",
       "minecraft-redux:pumpkin_patch_feature_placed",
-      "minecraft-redux:jungle/patch_melon",
+      "minecraft:patch_melon",
       "minecraft:seagrass_swamp",
       "minecraft-redux:cattails_placed",
       "minecraft-redux:patch_tall_grass_2",
-      "minecraft-redux:theme_bamboo_wetlands_vegetation"
+      "minecraft-redux:vegetation/flooded_bamboo"
     ],
     []
   ],

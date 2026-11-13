@@ -12,12 +12,6 @@ import net.minecraft.data.DataProvider;
 /** Biomes, features, and the single-block Golden Grass assets. */
 final class ReduxGrapevineProvider {
 	static void generate(FabricDataOutput output, CachedOutput cache, ArrayList<CompletableFuture<?>> saves) throws IOException {
-		// Chunk passes check surface columns; an origin biome filter samples underground.
-		// The biome itself is authored in main/resources; this feature owns its complete chunk pass.
-		save(output, cache, saves, "data/minecraft-redux/worldgen/configured_feature/grapevine_fields_vegetation.json",
-				json("{ 'type': 'minecraft-redux:grapevine_fields_vegetation', 'config': {} }"));
-		save(output, cache, saves, "data/minecraft-redux/worldgen/placed_feature/grapevine_fields_vegetation.json",
-				json("{ 'feature': 'minecraft-redux:grapevine_fields_vegetation', 'placement': [] }"));
 		save(output, cache, saves, "data/minecraft/tags/block/sword_efficient.json", blockTag());
 		save(output, cache, saves, "data/minecraft/tags/block/maintains_farmland.json", blockTag());
 		ReduxGrapevineAssets.generate(output, cache);

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft-redux:landscape_component",
+  "config": {
+    "component": "geothermal_spring",
+    "chance": 0.1111111111111111
+  }
+}
