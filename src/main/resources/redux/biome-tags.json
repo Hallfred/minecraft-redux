@@ -440,5 +440,15 @@
       "minecraft-redux:is_tundra",
       "minecraft-redux:collections/taigas"
     ]
+  },
+  "calanchi": {
+    "vanilla_source": "minecraft:badlands",
+    "tags": [
+      "minecraft-redux:is_hot",
+      "minecraft-redux:shrublands",
+      "minecraft-redux:has_lizard",
+      "minecraft-redux:has_vulture",
+      "minecraft-redux:spawns_warm_goats"
+    ]
   }
 }

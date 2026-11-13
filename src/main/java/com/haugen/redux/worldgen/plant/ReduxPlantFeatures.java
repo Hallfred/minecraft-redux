@@ -52,7 +52,7 @@ public final class ReduxPlantFeatures {
         var lookup = context.lookup(Registries.CONFIGURED_FEATURE);
         context.register(GOLDEN_PLACED, new PlacedFeature(lookup.getOrThrow(GOLDEN),
                 List.of(RarityFilter.onAverageOnceEvery(2), InSquarePlacement.spread(),
-                        HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG), BiomeFilter.biome())));
+                        HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES), BiomeFilter.biome())));
     }
 
     public static void registerBiomes() {

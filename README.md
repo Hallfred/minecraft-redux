@@ -11,6 +11,8 @@ Biome decoration is composed from [reusable terrain and vegetation features](doc
 
 [Tundra and Lichen Woodlands](docs/tundra.md) add exposed deepslate, iron-bearing basalt, autumn-colored moss and shrubs, and a sparse lichen-covered taiga transition.
 
+[Calanchi](docs/calanchi.md) brings pale, rolling badlands with golden grass, scattered oaks and cypresses, small woodland stands, and broad freshwater springs.
+
 For development, reload the Gradle project and launch the IDE's **Minecraft Client** configuration, or run `./gradlew runClient`. The pinned Sodium dependency is loaded automatically; no manual installation in `run/mods` is needed. Update `sodium_version` in `gradle.properties` to change both the development and bundled versions.
 
 Atmosphere tuning in the IDE uses the defaults in `AtmosphereConfig.java`; edit them and relaunch the client. Use `./gradlew runClient -PatmosphereUseConfig=true` to test saved properties instead. Installed clients use their saved atmosphere configuration normally.

@@ -2973,6 +2973,66 @@
                 ],
                 "weirdness": [
                   0,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.375
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:wooded_badlands",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.375
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.55,
                   1
                 ]
               }
@@ -3003,6 +3063,66 @@
                 ],
                 "weirdness": [
                   -1,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.375
+                ],
+                "humidity": [
+                  0.3,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:badlands",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.375
+                ],
+                "humidity": [
+                  0.3,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.55,
                   1
                 ]
               }
@@ -3393,6 +3513,66 @@
                 ],
                 "weirdness": [
                   0,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.375
+                ],
+                "humidity": [
+                  -0.1,
+                  0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:badlands",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.375
+                ],
+                "humidity": [
+                  -0.1,
+                  0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.55,
                   1
                 ]
               }
@@ -7083,6 +7263,66 @@
                 ],
                 "weirdness": [
                   0,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.2225,
+                  0.05
+                ],
+                "humidity": [
+                  -0.1,
+                  0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:badlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.2225,
+                  0.05
+                ],
+                "humidity": [
+                  -0.1,
+                  0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.55,
                   1
                 ]
               }
@@ -12843,6 +13083,66 @@
                 ],
                 "weirdness": [
                   0,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  0.05
+                ],
+                "humidity": [
+                  -0.1,
+                  0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:badlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  0.05
+                ],
+                "humidity": [
+                  -0.1,
+                  0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.55,
                   1
                 ]
               }
@@ -13863,6 +14163,66 @@
                 ],
                 "weirdness": [
                   0,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.2225
+                ],
+                "humidity": [
+                  -0.1,
+                  0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:badlands",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.2225
+                ],
+                "humidity": [
+                  -0.1,
+                  0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.55,
                   1
                 ]
               }
@@ -14763,6 +15123,66 @@
                 ],
                 "weirdness": [
                   0,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.375
+                ],
+                "humidity": [
+                  -0.1,
+                  0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:badlands",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.375
+                ],
+                "humidity": [
+                  -0.1,
+                  0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.55,
                   1
                 ]
               }
@@ -14973,6 +15393,66 @@
                 ],
                 "weirdness": [
                   0,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:wooded_badlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.55,
                   1
                 ]
               }
@@ -15003,6 +15483,66 @@
                 ],
                 "weirdness": [
                   -0.7666667,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  0.05
+                ],
+                "humidity": [
+                  0.3,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:badlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  0.05
+                ],
+                "humidity": [
+                  0.3,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.55,
                   1
                 ]
               }
@@ -15243,6 +15783,66 @@
                 ],
                 "weirdness": [
                   0,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  -0.2225
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:wooded_badlands",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  -0.2225
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.55,
                   1
                 ]
               }
@@ -15273,6 +15873,66 @@
                 ],
                 "weirdness": [
                   -0.7666667,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  -0.2225
+                ],
+                "humidity": [
+                  0.3,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:badlands",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  -0.2225
+                ],
+                "humidity": [
+                  0.3,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.55,
                   1
                 ]
               }
@@ -17223,6 +17883,66 @@
                 ],
                 "weirdness": [
                   0,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:wooded_badlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.55,
                   1
                 ]
               }
@@ -17253,6 +17973,66 @@
                 ],
                 "weirdness": [
                   -0.56666666,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  0.05
+                ],
+                "humidity": [
+                  0.3,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:badlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  0.05
+                ],
+                "humidity": [
+                  0.3,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.55,
                   1
                 ]
               }
@@ -18603,6 +19383,66 @@
                 ],
                 "weirdness": [
                   0,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:wooded_badlands",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.55,
                   1
                 ]
               }
@@ -18633,6 +19473,66 @@
                 ],
                 "weirdness": [
                   -0.56666666,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.05
+                ],
+                "humidity": [
+                  0.3,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:badlands",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.05
+                ],
+                "humidity": [
+                  0.3,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.55,
                   1
                 ]
               }
@@ -20583,6 +21483,36 @@
                 ],
                 "weirdness": [
                   0,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
                   0.4
                 ]
               }
@@ -20613,6 +21543,36 @@
                 ],
                 "weirdness": [
                   -0.4,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  0.05
+                ],
+                "humidity": [
+                  0.3,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
                   0.4
                 ]
               }
@@ -21573,6 +22533,36 @@
                 ],
                 "weirdness": [
                   0,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.2225
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
                   0.4
                 ]
               }
@@ -21603,6 +22593,36 @@
                 ],
                 "weirdness": [
                   -0.4,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.2225
+                ],
+                "humidity": [
+                  0.3,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
                   0.4
                 ]
               }
@@ -24993,6 +26013,36 @@
                 ],
                 "weirdness": [
                   0,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.375
+                ],
+                "humidity": [
+                  -1,
+                  0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
                   0.26666668
                 ]
               }
@@ -26133,6 +27183,66 @@
                 ],
                 "weirdness": [
                   0,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.05
+                ],
+                "humidity": [
+                  -1,
+                  0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:badlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.05
+                ],
+                "humidity": [
+                  -1,
+                  0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.55,
                   0.56666666
                 ]
               }
@@ -29703,6 +30813,66 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.375
+                ],
+                "humidity": [
+                  -1,
+                  0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:badlands",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.375
+                ],
+                "humidity": [
+                  -1,
+                  0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.55,
                   0.56666666
                 ]
               }
@@ -29733,6 +30903,66 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.375
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:wooded_badlands",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.375
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.55,
                   0.56666666
                 ]
               }
@@ -29763,6 +30993,66 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.375
+                ],
+                "humidity": [
+                  0.3,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:badlands",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.375
+                ],
+                "humidity": [
+                  0.3,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.55,
                   0.56666666
                 ]
               }
@@ -36003,6 +37293,36 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.375
+                ],
+                "humidity": [
+                  -1,
+                  0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
                   0.19
                 ]
               }
@@ -36513,6 +37833,66 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  -0.2225
+                ],
+                "humidity": [
+                  -1,
+                  -0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:eroded_badlands",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  -0.2225
+                ],
+                "humidity": [
+                  -1,
+                  -0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.55,
                   1
                 ]
               }
@@ -37023,6 +38403,36 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.2225,
+                  0.05
+                ],
+                "humidity": [
+                  -1,
+                  0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
                   0.4
                 ]
               }
@@ -37563,6 +38973,36 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.78
+                ],
+                "humidity": [
+                  -1,
+                  -0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
                   0.4
                 ]
               }
@@ -38223,6 +39663,36 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.375
+                ],
+                "humidity": [
+                  -1,
+                  0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.15,
                   0.26666668
                 ]
               }
@@ -39128,7 +40598,7 @@
               }
             },
             {
-              "biome": "minecraft:eroded_badlands",
+              "biome": "minecraft-redux:calanchi",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -39638,7 +41108,7 @@
               }
             },
             {
-              "biome": "minecraft:badlands",
+              "biome": "minecraft-redux:calanchi",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -42188,7 +43658,7 @@
               }
             },
             {
-              "biome": "minecraft:eroded_badlands",
+              "biome": "minecraft-redux:calanchi",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -42213,6 +43683,36 @@
                 ],
                 "weirdness": [
                   0.26666668,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:eroded_badlands",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.78
+                ],
+                "humidity": [
+                  -1,
+                  -0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.55,
                   0.56666666
                 ]
               }
@@ -42788,7 +44288,7 @@
               }
             },
             {
-              "biome": "minecraft:eroded_badlands",
+              "biome": "minecraft-redux:calanchi",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -43298,7 +44798,7 @@
               }
             },
             {
-              "biome": "minecraft:badlands",
+              "biome": "minecraft-redux:calanchi",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -43388,7 +44888,7 @@
               }
             },
             {
-              "biome": "minecraft:badlands",
+              "biome": "minecraft-redux:calanchi",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -43413,6 +44913,36 @@
                 ],
                 "weirdness": [
                   0.26666668,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:badlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.4,
+                  0.5650000000000001
+                ],
+                "humidity": [
+                  -1,
+                  -0.35
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.2,
+                  0.55
+                ],
+                "weirdness": [
+                  0.55,
                   1
                 ]
               }
@@ -43718,7 +45248,7 @@
               }
             },
             {
-              "biome": "minecraft:eroded_badlands",
+              "biome": "minecraft-redux:calanchi",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -45728,7 +47258,7 @@
               }
             },
             {
-              "biome": "minecraft:badlands",
+              "biome": "minecraft-redux:calanchi",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -45753,6 +47283,36 @@
                 ],
                 "weirdness": [
                   0.4,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:badlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.78
+                ],
+                "humidity": [
+                  -1,
+                  -0.585
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.2,
+                  0.55
+                ],
+                "weirdness": [
+                  0.55,
                   0.93333334
                 ]
               }
@@ -46418,7 +47978,7 @@
               }
             },
             {
-              "biome": "minecraft:eroded_badlands",
+              "biome": "minecraft-redux:calanchi",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -46443,6 +48003,36 @@
                 ],
                 "weirdness": [
                   0.4,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:eroded_badlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.375
+                ],
+                "humidity": [
+                  -1,
+                  -0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.55,
                   0.56666666
                 ]
               }
@@ -46898,7 +48488,7 @@
               }
             },
             {
-              "biome": "minecraft:badlands",
+              "biome": "minecraft-redux:calanchi",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -46923,7 +48513,67 @@
                 ],
                 "weirdness": [
                   0.4,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:badlands",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.375
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.55,
                   0.56666666
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:calanchi",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.78
+                ],
+                "humidity": [
+                  0.3,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.4,
+                  0.55
                 ]
               }
             },
@@ -46952,7 +48602,7 @@
                   1
                 ],
                 "weirdness": [
-                  0.4,
+                  0.55,
                   0.7666667
                 ]
               }
@@ -47018,7 +48668,7 @@
               }
             },
             {
-              "biome": "minecraft:badlands",
+              "biome": "minecraft-redux:calanchi",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -47043,6 +48693,36 @@
                 ],
                 "weirdness": [
                   0.4,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:badlands",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.375
+                ],
+                "humidity": [
+                  -1,
+                  -0.585
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.2,
+                  0.55
+                ],
+                "weirdness": [
+                  0.55,
                   0.7666667
                 ]
               }
@@ -47198,7 +48878,7 @@
               }
             },
             {
-              "biome": "minecraft:badlands",
+              "biome": "minecraft-redux:calanchi",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -47223,6 +48903,36 @@
                 ],
                 "weirdness": [
                   0.4,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:badlands",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.375
+                ],
+                "humidity": [
+                  -0.35,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.55,
                   0.56666666
                 ]
               }
@@ -47498,7 +49208,7 @@
               }
             },
             {
-              "biome": "minecraft:eroded_badlands",
+              "biome": "minecraft-redux:calanchi",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -47523,6 +49233,36 @@
                 ],
                 "weirdness": [
                   0.4,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:eroded_badlands",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.2225,
+                  0.05
+                ],
+                "humidity": [
+                  -1,
+                  -0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  0.55,
+                  1
+                ],
+                "weirdness": [
+                  0.55,
                   0.93333334
                 ]
               }

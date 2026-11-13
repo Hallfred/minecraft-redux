@@ -3,6 +3,7 @@ package com.haugen.redux;
 import com.haugen.redux.content.biome.BiomeEnvironment;
 import com.haugen.redux.content.biome.NocturnalPlants;
 import com.haugen.redux.content.biome.ThemedBlocks;
+import com.haugen.redux.content.stone.StoneContent;
 import com.haugen.redux.registry.ReduxBiomes;
 import com.haugen.redux.registry.ReduxEntities;
 import com.haugen.redux.worldgen.LandscapeFeature;
@@ -96,8 +97,8 @@ public class ThemedBiomeGameTests implements FabricGameTest {
     }
 
     @GameTest(template = EMPTY_STRUCTURE, batch = "wetland_chunk_generation", timeoutTicks = 1200)
-    public void wetlandChunksHaveSupportedGrass(GameTestHelper helper) throws Exception {
-        for (var wetland : java.util.List.of(ReduxBiomes.BAMBOO_WETLANDS, ReduxBiomes.MARSH)) {
+    public void themedChunksHaveSupportedSurfaces(GameTestHelper helper) throws Exception {
+        for (var wetland : java.util.List.of(ReduxBiomes.BAMBOO_WETLANDS, ReduxBiomes.MARSH, ReduxBiomes.CALANCHI)) {
             var key = net.minecraft.resources.ResourceKey.create(Registries.DIMENSION,
                     net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("minecraft-redux-gametest", wetland.location().getPath() + "_" + java.util.UUID.randomUUID()));
             var server = helper.getLevel().getServer();
@@ -120,24 +121,90 @@ public class ThemedBiomeGameTests implements FabricGameTest {
             try (var level = new ServerLevel(server, net.minecraft.Util.backgroundExecutor(), storage,
                     new net.minecraft.world.level.storage.DerivedLevelData(server.getWorldData(), (net.minecraft.world.level.storage.ServerLevelData)helper.getLevel().getLevelData()),
                     key, stem, progress, false, 1234L, java.util.List.of(), false, null)) {
+                int centerX = 0, centerZ = 0;
+                if (wetland.equals(ReduxBiomes.CALANCHI) || wetland.equals(ReduxBiomes.BAMBOO_WETLANDS)) {
+                    // FixedBiomeSource changes biome identity, not the noise router's
+                    // continents. Find dry inland terrain instead of sampling an ocean.
+                    boolean inland = false;
+                    search: for (int x = -8192; x <= 8192; x += 256) for (int z = -8192; z <= 8192; z += 256) {
+                        boolean suitable = true;
+                        for (int dx = -64; dx <= 64 && suitable; dx += 64) for (int dz = -64; dz <= 64; dz += 64) {
+                            int height = generator.getBaseHeight(x + dx, z + dz, Heightmap.Types.OCEAN_FLOOR_WG, level, level.getChunkSource().randomState());
+                            int minimum = wetland.equals(ReduxBiomes.BAMBOO_WETLANDS) ? 68 : 78;
+                            int maximum = wetland.equals(ReduxBiomes.BAMBOO_WETLANDS) ? 104 : 130;
+                            if (height < minimum || height > maximum) { suitable = false; break; }
+                        }
+                        if (suitable) {
+                            centerX = x >> 4;
+                            centerZ = z >> 4;
+                            inland = true;
+                            break search;
+                        }
+                    }
+                    helper.assertTrue(inland, "Surface generation regression needs a dry inland fixture: " + wetland.location());
+                }
                 MinecraftRedux.LOGGER.info("Generating a real {} chunk through the full noise, terrain, and decoration pipeline", wetland.location());
-                var chunk = level.getChunk(0, 0);
-                helper.assertTrue(chunk.getNoiseBiome(0, 16, 0).is(wetland), "Chunk must use the requested wetland biome: " + wetland.location());
+                var chunk = level.getChunk(centerX, centerZ);
+                helper.assertTrue(chunk.getNoiseBiome(0, 16, 0).is(wetland), "Chunk must use the requested biome: " + wetland.location());
                 var sampledChunks = new java.util.ArrayList<net.minecraft.world.level.chunk.LevelChunk>();
                 sampledChunks.add(chunk);
-                // Bamboo grows in noise patches. Feature additions change its placement seed,
-                // so sample a neighborhood instead of requiring a stalk in one particular chunk.
-                if (wetland.equals(ReduxBiomes.BAMBOO_WETLANDS)) {
-                    for (int cx = -1; cx <= 1; cx++) for (int cz = -1; cz <= 1; cz++)
-                        if (cx != 0 || cz != 0) sampledChunks.add(level.getChunk(cx, cz));
+                // Sample coherent vegetation/soil patches and occasional springs over a
+                // neighborhood, rather than requiring each feature in one particular chunk.
+                int radius = wetland.equals(ReduxBiomes.CALANCHI) ? 3 : wetland.equals(ReduxBiomes.BAMBOO_WETLANDS) ? 1 : 0;
+                for (int cx = -radius; cx <= radius; cx++) for (int cz = -radius; cz <= radius; cz++)
+                    if (cx != 0 || cz != 0) sampledChunks.add(level.getChunk(centerX + cx, centerZ + cz));
+                if (wetland.equals(ReduxBiomes.CALANCHI)) {
+                    int pale = 0, springWater = 0;
+                    var palette = new java.util.HashMap<Block, Integer>();
+                    for (var sampled : sampledChunks) for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) {
+                        boolean water = false;
+                        for (int y = 180; y >= 50; y--) {
+                            var ground = sampled.getBlockState(new BlockPos(x, y, z));
+                            if (ground.is(Blocks.WATER) && y > 64) water = true;
+                            if (ground.isAir() || ground.is(Blocks.LILY_PAD) || ground.is(net.minecraft.tags.BlockTags.LOGS) || ground.is(net.minecraft.tags.BlockTags.LEAVES)
+                                    || !ground.getFluidState().isEmpty() || ground.canBeReplaced()) continue;
+                            palette.merge(ground.getBlock(), 1, Integer::sum);
+                            if (ground.is(StoneContent.LIMESTONE.base()) || ground.is(Blocks.SAND) || ground.is(Blocks.CLAY) || ground.is(Blocks.LIGHT_GRAY_TERRACOTTA)) pale++;
+                            if (water && ground.is(Blocks.CLAY)) springWater++;
+                            break;
+                        }
+                    }
+                    MinecraftRedux.LOGGER.info("Real Calanchi surface: {} pale columns, {} clay-lined water columns, palette {}", pale, springWater, palette);
+                    helper.assertTrue(pale > sampledChunks.size() * 128, "Full Calanchi generation needs mostly exposed pale terrain: " + palette);
+                    for (var material : java.util.List.of(StoneContent.LIMESTONE.base(), Blocks.SAND, Blocks.LIGHT_GRAY_TERRACOTTA))
+                        helper.assertTrue(palette.getOrDefault(material, 0) > 32, "Reshaped hills must retain substantial " + material + ": " + palette);
+                    helper.assertTrue(palette.getOrDefault(Blocks.WHITE_TERRACOTTA, 0) == 0, "Calanchi must use light gray terracotta instead of white");
+                    helper.assertTrue(palette.getOrDefault(Blocks.COARSE_DIRT, 0) > sampledChunks.size() * 48
+                                    && palette.getOrDefault(Blocks.GRASS_BLOCK, 0) > sampledChunks.size() * 16,
+                            "Calanchi needs broader coarse-dirt and grass soil patches: " + palette);
+                    helper.assertTrue(palette.getOrDefault(Blocks.STONE, 0) > 0, "Reused boulders must appear above the limestone hills");
+                    helper.assertTrue(palette.getOrDefault(StoneContent.LIMESTONE.base(), 0) > pale * 2 / 3,
+                            "Limestone must unify most of the exposed Calanchi ground: " + palette);
+                    helper.assertTrue(palette.getOrDefault(Blocks.CLAY, 0) < sampledChunks.size() * 256 / 20,
+                            "Clay must be a rare surface accent, including the spring beds: " + palette);
+                    helper.assertTrue(springWater >= 80, "Broad springs must survive neighboring chunk generation: water area=" + springWater);
                 }
-                long peat = 0, bamboo = 0;
+                long peat = 0, bamboo = 0, goldenGrass = 0, treeLogs = 0, shortGrassCount = 0, submergedBamboo = 0, surfaceWater = 0;
                 for (var sampled : sampledChunks) for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) for (int y = level.getMinBuildHeight(); y < level.getMaxBuildHeight(); y++) {
                     var state = sampled.getBlockState(new BlockPos(x, y, z));
                     if (state.is(ThemedBlocks.PEAT_MUD)) peat++;
                     if (state.is(Blocks.BAMBOO)) bamboo++;
+                    if (state.is(Blocks.BAMBOO) && state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED)) submergedBamboo++;
+                    if (state.is(Blocks.WATER) && y >= 50 && y < level.getSeaLevel()) surfaceWater++;
+                    if (state.is(com.haugen.redux.content.plant.BiomePlants.GOLDEN_GRASS)) goldenGrass++;
+                    if (state.is(Blocks.SHORT_GRASS)) shortGrassCount++;
+                    if (state.is(Blocks.OAK_LOG) || state.is(com.haugen.redux.content.wood.WoodContent.CYPRESS.log)) treeLogs++;
                 }
-                if (wetland.equals(ReduxBiomes.BAMBOO_WETLANDS)) helper.assertTrue(peat > 20 && bamboo > 10, "Full wetland generation needs peat and bamboo: peat=" + peat + " bamboo=" + bamboo);
+                if (wetland.equals(ReduxBiomes.BAMBOO_WETLANDS)) {
+                    helper.assertTrue(peat > 20 && bamboo > 10, "Full inland wetland generation needs peat and bamboo: peat=" + peat + " bamboo=" + bamboo);
+                    helper.assertTrue(surfaceWater > 100 && submergedBamboo > 0,
+                            "Carved inland channels need floodwater and waterlogged bamboo: water=" + surfaceWater + " bamboo=" + submergedBamboo);
+                    MinecraftRedux.LOGGER.info("Inland Bamboo Wetlands: {} surface-water blocks, {} waterlogged bamboo blocks", surfaceWater, submergedBamboo);
+                }
+                if (wetland.equals(ReduxBiomes.CALANCHI)) helper.assertTrue(goldenGrass > 20 && treeLogs > 0,
+                        "Calanchi vegetation must reach the reshaped ground: grass=" + goldenGrass + " logs=" + treeLogs);
+                if (wetland.equals(ReduxBiomes.CALANCHI)) helper.assertTrue(shortGrassCount > sampledChunks.size() && shortGrassCount < sampledChunks.size() * 32,
+                        "Calanchi needs more grass on its expanded soil patches: " + shortGrassCount);
                 // Neighbors may place foliage before this chunk receives its raw terrain pass.
                 var pending = level.getChunkSource().getChunk(32, 32, net.minecraft.world.level.chunk.status.ChunkStatus.CARVERS, true);
                 BlockPos shortGrass = new BlockPos(518, 105, 520), tallGrass = new BlockPos(520, 105, 520);
@@ -611,7 +678,8 @@ public class ThemedBiomeGameTests implements FabricGameTest {
         var grass = com.haugen.redux.content.plant.BiomePlants.GOLDEN_GRASS;
         var level = helper.getLevel();
         BlockPos p = helper.absolutePos(new BlockPos(2, 2, 2));
-        for (Block soil : java.util.List.of(Blocks.SAND, Blocks.GRASS_BLOCK, Blocks.TERRACOTTA)) {
+        for (Block soil : java.util.List.of(Blocks.SAND, Blocks.GRASS_BLOCK, Blocks.TERRACOTTA,
+                Blocks.WHITE_TERRACOTTA, Blocks.LIGHT_GRAY_TERRACOTTA, Blocks.CLAY, StoneContent.LIMESTONE.base())) {
             level.setBlock(p.below(), soil.defaultBlockState(), 3);
             helper.assertTrue(grass.defaultBlockState().canSurvive(level, p), "Golden Grass must survive on " + soil);
             level.setBlock(p, grass.defaultBlockState(), 3);
@@ -835,9 +903,13 @@ public class ThemedBiomeGameTests implements FabricGameTest {
 
     @GameTest(template = EMPTY_STRUCTURE)
     public void bambooFloorsMixPeatMudAndGrass(GameTestHelper helper) {
-        long submerged = 0, peat = 0, mud = 0, grass = 0;
+        long submerged = 0, peat = 0, mud = 0, grass = 0, bamboo = 0, waterloggedBamboo = 0;
+        var bambooFeature = helper.getLevel().registryAccess().registryOrThrow(Registries.PLACED_FEATURE)
+                .get(MinecraftRedux.id("vegetation/flooded_bamboo"));
         for (long seed : new long[]{1, 1234, -2026}) for (int x0 : new int[]{-16, 0, 16}) for (int z0 : new int[]{-16, 0, 16}) {
             Terrain terrain = new Terrain(helper.getLevel(), "bamboo_wetlands", 85, Blocks.GRASS_BLOCK, seed, 0);
+            terrain.staleWorldgenHeightmaps = true;
+            terrain.caveBelow = true;
             terrain.placeAt(true, 7, x0, z0);
             for (int x = x0; x < x0 + 16; x++) for (int z = z0; z < z0 + 16; z++) {
                 BlockPos top = new BlockPos(x, terrain.surface(x, z) - 1, z);
@@ -850,10 +922,45 @@ public class ThemedBiomeGameTests implements FabricGameTest {
                     helper.assertTrue(!terrain.get(top.above()).is(Blocks.WATER), "Grass belongs on dry hummocks");
                 }
                 if (terrain.get(top.above()).is(Blocks.WATER)) submerged++;
+                if (top.getY() < 62) for (int y = top.getY() + 1; y < 63; y++)
+                    helper.assertTrue(terrain.get(top.atY(y)).is(Blocks.WATER), "Every carved channel must fill up to the waterline");
+            }
+            bambooFeature.placeWithBiomeCheck(terrain.level, helper.getLevel().getChunkSource().getGenerator(),
+                    RandomSource.create(seed), new BlockPos(x0, 85, z0));
+            for (var entry : terrain.blocks.entrySet()) if (entry.getValue().is(Blocks.BAMBOO)) {
+                bamboo++;
+                var pos = entry.getKey();
+                var state = entry.getValue();
+                helper.assertTrue(state.canSurvive(terrain.level, pos), "Generated bamboo must survive on its restored wetland floor");
+                boolean waterlogged = state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED);
+                helper.assertTrue(waterlogged == (pos.getY() < 63), "Bamboo must retain water below the waterline");
+                if (waterlogged) waterloggedBamboo++;
             }
         }
         helper.assertTrue(submerged > 100, "Wetlands need flooded bamboo floors");
         helper.assertTrue(peat > 0 && mud > 0 && grass > 0, "Wetlands need all three surface materials: peat=" + peat + " mud=" + mud + " grass=" + grass);
+        helper.assertTrue(bamboo > 100 && waterloggedBamboo > 0, "Restored inland floors must support dry and submerged bamboo");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void marshSoilAndWaterFollowCarvedFloors(GameTestHelper helper) {
+        long flooded = 0;
+        for (long seed : new long[]{1, 1234, -2026}) {
+            Terrain marsh = new Terrain(helper.getLevel(), "marsh", 85, Blocks.GRASS_BLOCK, seed, 0);
+            marsh.staleWorldgenHeightmaps = true;
+            marsh.place(true, 7);
+            for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) {
+                BlockPos floor = new BlockPos(x, marsh.surface(x, z) - 1, z);
+                helper.assertTrue(marsh.get(floor).is(Blocks.MUD) || marsh.get(floor).is(Blocks.GRASS_BLOCK),
+                        "Marsh soil must follow the carved floor instead of leaving exposed dirt");
+                for (int y = floor.getY() + 1; y < 63; y++) {
+                    helper.assertTrue(marsh.get(floor.atY(y)).is(Blocks.WATER), "Marsh channels must fill up to the waterline");
+                    flooded++;
+                }
+            }
+        }
+        helper.assertTrue(flooded > 0, "Regression must include submerged marsh columns");
         helper.succeed();
     }
 
@@ -1049,6 +1156,175 @@ public class ThemedBiomeGameTests implements FabricGameTest {
         helper.succeed();
     }
 
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void calanchiHasGentleMostlyBarePaleHills(GameTestHelper helper) {
+        var palette = new java.util.HashSet<Block>();
+        long bare = 0, soil = 0, limestone = 0, clay = 0, coarseDirt = 0, grassSoil = 0;
+        for (int seed = 0; seed < 32; seed++) {
+            Terrain terrain = new Terrain(helper.getLevel(), "calanchi", 110, Blocks.RED_SAND, seed * 8675309L, 3);
+            terrain.staleWorldgenHeightmaps = true;
+            terrain.place(true, seed);
+            int clayInChunk = 0;
+            for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) {
+                int top = terrain.surface(x, z);
+                helper.assertTrue(top >= 75 && top < 103, "High badlands should become lower rolling hills: " + top);
+                if (x > 0) helper.assertTrue(Math.abs(top - terrain.surface(x - 1, z)) <= 1, "Hills should have gentle east-west slopes");
+                if (z > 0) helper.assertTrue(Math.abs(top - terrain.surface(x, z - 1)) <= 1, "Hills should have gentle north-south slopes");
+                var cover = terrain.get(new BlockPos(x, top - 1, z));
+                palette.add(cover.getBlock());
+                if (cover.is(Blocks.GRASS_BLOCK) || cover.is(Blocks.COARSE_DIRT)) soil++;
+                else {
+                    helper.assertTrue(cover.is(StoneContent.LIMESTONE.base()) || cover.is(Blocks.SAND) || cover.is(Blocks.CLAY)
+                            || cover.is(Blocks.LIGHT_GRAY_TERRACOTTA), "Bare hills must use limestone with restrained pale sediments: " + cover);
+                    bare++;
+                    if (cover.is(StoneContent.LIMESTONE.base())) limestone++;
+                    if (cover.is(Blocks.CLAY)) { clay++; clayInChunk++; }
+                }
+                if (cover.is(Blocks.COARSE_DIRT)) coarseDirt++;
+                if (cover.is(Blocks.GRASS_BLOCK)) grassSoil++;
+            }
+            helper.assertTrue(clayInChunk < 64, "Clay must stay in small pockets instead of broad clay fields: " + clayInChunk);
+        }
+        helper.assertTrue(soil > (bare + soil) / 3 && bare > (bare + soil) / 3,
+                "Calanchi needs broader woodland soil patches alongside open limestone hills: bare=" + bare + " soil=" + soil);
+        helper.assertTrue(coarseDirt > (bare + soil) / 6 && grassSoil > (bare + soil) / 10,
+                "Both coarse dirt and grass soil must have substantial coverage: coarse=" + coarseDirt + " grass=" + grassSoil);
+        helper.assertTrue(limestone > bare * 2 / 3, "Limestone must dominate the bare hills: limestone=" + limestone + " bare=" + bare);
+        helper.assertTrue(clay > 0 && clay < (bare + soil) / 20, "Clay must remain present but cover less than five percent: " + clay);
+        for (var block : java.util.List.of(StoneContent.LIMESTONE.base(), Blocks.SAND, Blocks.CLAY, Blocks.LIGHT_GRAY_TERRACOTTA))
+            helper.assertTrue(palette.contains(block), "Calanchi must include " + block);
+        Terrain edge = new Terrain(helper.getLevel(), "calanchi", 110, Blocks.RED_SAND);
+        edge.biomeBoundaryX = 8;
+        edge.place(true, 7);
+        helper.assertTrue(edge.blocks.keySet().stream().allMatch(pos -> pos.getX() < 8), "Calanchi terrain must stop at the neighboring biome");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void calanchiHasBothTreesShrubsAndGoldenGrass(GameTestHelper helper) {
+        var registry = helper.getLevel().registryAccess().registryOrThrow(Registries.PLACED_FEATURE);
+        var generator = helper.getLevel().getChunkSource().getGenerator();
+        long oaks = 0, cypresses = 0, shrubs = 0, grass = 0, shortGrass = 0, rocks = 0;
+        int woodedChunks = 0;
+        for (int seed = 0; seed < 96; seed++) {
+            Terrain terrain = new Terrain(helper.getLevel(), "calanchi", 110, Blocks.CLAY, seed * 8675309L, 0);
+            terrain.staleWorldgenHeightmaps = true;
+            terrain.place(true, seed);
+            registry.get(MinecraftRedux.id("vegetation/clearing_boulders")).placeWithBiomeCheck(terrain.level, generator,
+                    RandomSource.create(seed * 341873128712L), BlockPos.ZERO);
+            rocks += terrain.count(Blocks.STONE);
+            for (String placement : java.util.List.of("vegetation/oak_cypress_scattered", "vegetation/oak_cypress_groves"))
+                registry.get(MinecraftRedux.id(placement)).placeWithBiomeCheck(terrain.level, generator,
+                        RandomSource.create(seed * 341873128712L + placement.hashCode()), BlockPos.ZERO);
+            long oak = terrain.count(Blocks.OAK_LOG), cypress = terrain.count(com.haugen.redux.content.wood.WoodContent.CYPRESS.log);
+            oaks += oak;
+            cypresses += cypress;
+            if (oak + cypress > 0) woodedChunks++;
+            registry.get(MinecraftRedux.id("vegetation/sparse_dry_shrubs")).placeWithBiomeCheck(terrain.level, generator,
+                    RandomSource.create(seed * 341873128712L), BlockPos.ZERO);
+            shrubs += terrain.count(Blocks.OAK_LOG) - oak;
+            registry.get(MinecraftRedux.id("golden_grass_patch")).placeWithBiomeCheck(terrain.level, generator,
+                    RandomSource.create(seed * 341873128712L), BlockPos.ZERO);
+            grass += terrain.count(com.haugen.redux.content.plant.BiomePlants.GOLDEN_GRASS);
+            registry.get(MinecraftRedux.id("vegetation/sparse_short_grass")).placeWithBiomeCheck(terrain.level, generator,
+                    RandomSource.create(seed * 341873128712L), BlockPos.ZERO);
+            shortGrass += terrain.count(Blocks.SHORT_GRASS);
+            terrain.blocks.forEach((pos, state) -> {
+                if (state.is(Blocks.SHORT_GRASS)) helper.assertTrue(state.canSurvive(terrain.level, pos), "Short grass must remain supported on soil");
+            });
+        }
+        helper.assertTrue(oaks > 0 && cypresses > 0, "Both solitary oak and cypress placements must work: oak=" + oaks + " cypress=" + cypresses);
+        helper.assertTrue(woodedChunks > 20 && woodedChunks < 72, "Calanchi needs more trees while retaining open ground: wooded=" + woodedChunks);
+        helper.assertTrue(shrubs > 0 && grass > 0, "Calanchi needs occasional shrubs and golden grass: shrubs=" + shrubs + " grass=" + grass);
+        helper.assertTrue(shortGrass > 96 && shortGrass < 96 * 32, "Expanded soil patches need more short grass: " + shortGrass);
+        helper.assertTrue(rocks > 0, "Existing clearing boulders must generate on Calanchi sand pockets");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void calanchiSpringsAreBroadEnclosedAndRejectUnsafeSites(GameTestHelper helper) {
+        long widest = 0;
+        for (int seed = 0; seed < 96; seed++) {
+            Terrain flat = new Terrain(helper.getLevel(), "calanchi", 85, Blocks.CLAY);
+            flat.placePools(seed);
+            var waterColumns = new java.util.HashSet<Long>();
+            flat.blocks.forEach((pos, state) -> {
+                if (!state.is(Blocks.WATER)) return;
+                waterColumns.add(BlockPos.asLong(pos.getX(), 0, pos.getZ()));
+                helper.assertTrue(!flat.get(pos.below()).isAir(), "Broad springs must have continuous floors");
+                for (var side : Direction.Plane.HORIZONTAL)
+                    helper.assertTrue(!flat.get(pos.relative(side)).isAir(), "Broad spring water must be enclosed");
+            });
+            widest = Math.max(widest, waterColumns.size());
+            if (!waterColumns.isEmpty()) {
+                helper.assertTrue(flat.count(Blocks.CLAY) > 100, "Freshwater spring beds must retain their clay lining");
+                helper.assertTrue(flat.count(StoneContent.LIMESTONE.base()) > 0, "Spring banks must blend with the limestone hills");
+                helper.assertTrue(flat.blocks.keySet().stream().allMatch(pos -> pos.getX() >= 0 && pos.getX() < 16
+                        && pos.getZ() >= 0 && pos.getZ() < 16), "Broad springs must fit inside their completed terrain chunk");
+                var water = flat.blocks.entrySet().stream().filter(entry -> entry.getValue().is(Blocks.WATER)).map(Map.Entry::getKey).toList();
+                for (var neighbor : java.util.List.of(new BlockPos(-16, 0, 0), new BlockPos(16, 0, 0), new BlockPos(0, 0, -16), new BlockPos(0, 0, 16)))
+                    flat.placeAt(true, seed, neighbor.getX(), neighbor.getZ());
+                helper.assertTrue(water.stream().allMatch(pos -> flat.get(pos).is(Blocks.WATER)), "A neighbor's terrain pass must preserve the entire spring");
+            }
+            Terrain cave = new Terrain(helper.getLevel(), "calanchi", 85, Blocks.CLAY);
+            for (int x = -12; x <= 27; x++) for (int z = -12; z <= 27; z++)
+                cave.blocks.put(new BlockPos(x, 81, z), Blocks.AIR.defaultBlockState());
+            var original = new HashMap<>(cave.blocks);
+            cave.placePools(seed);
+            helper.assertTrue(cave.blocks.equals(original), "Broad springs must reject caves without partial excavation");
+            Terrain slope = new Terrain(helper.getLevel(), "calanchi", 85, Blocks.CLAY, 1234, 1);
+            slope.placePools(seed);
+            helper.assertTrue(slope.blocks.isEmpty(), "Broad springs must reject steep hillsides");
+            Terrain edge = new Terrain(helper.getLevel(), "calanchi", 85, Blocks.CLAY);
+            edge.biomeBoundaryX = 8;
+            edge.placePools(seed);
+            helper.assertTrue(edge.blocks.isEmpty(), "A spring must fit wholly inside its biome");
+        }
+        helper.assertTrue(widest >= 80, "Calanchi springs must form broad open water: largest area=" + widest);
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void calanchiClimatePreservesOtherBadlandsAndWinsInEveryPreset(GameTestHelper helper) throws Exception {
+        var all = net.minecraft.world.level.biome.Climate.Parameter.span(-1, 1);
+        for (var parent : java.util.List.of(Biomes.BADLANDS, Biomes.ERODED_BADLANDS, Biomes.WOODED_BADLANDS)) {
+            var cells = new java.util.ArrayList<com.mojang.datafixers.util.Pair<net.minecraft.world.level.biome.Climate.ParameterPoint,
+                    net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome>>>();
+            com.haugen.redux.worldgen.ReduxBiomePlacement.emit(cells::add, parent, all, all, all, all, all, 0);
+            var surface = cells.stream().filter(cell -> cell.getFirst().depth().min() == 0).toList();
+            helper.assertTrue(surface.stream().map(cell -> cell.getSecond()).collect(java.util.stream.Collectors.toSet())
+                    .equals(java.util.Set.of(parent, ReduxBiomes.CALANCHI, ReduxBiomes.PETRIFIED_BADLANDS)), "Calanchi must coexist with original and petrified badlands");
+            long next = all.min();
+            for (var cell : surface) {
+                helper.assertTrue(cell.getFirst().weirdness().min() == next, "Badlands climate intervals must not have gaps");
+                next = cell.getFirst().weirdness().max();
+            }
+            helper.assertTrue(next == all.max(), "Badlands climate splitting must preserve the entire original interval");
+        }
+        for (String preset : java.util.List.of("normal", "large_biomes", "amplified")) {
+            try (var reader = helper.getLevel().getServer().getResourceManager().getResourceOrThrow(
+                    net.minecraft.resources.ResourceLocation.withDefaultNamespace("worldgen/world_preset/" + preset + ".json")).openAsReader()) {
+                var json = com.google.gson.JsonParser.parseReader(reader).getAsJsonObject().getAsJsonObject("dimensions")
+                        .getAsJsonObject("minecraft:overworld").getAsJsonObject("generator").getAsJsonObject("biome_source");
+                var source = (net.minecraft.world.level.biome.MultiNoiseBiomeSource) net.minecraft.world.level.biome.BiomeSource.CODEC
+                        .parse(helper.getLevel().registryAccess().createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE), json).getOrThrow();
+                boolean found = false;
+                for (var entry : json.getAsJsonArray("biomes")) {
+                    var cell = entry.getAsJsonObject();
+                    if (!cell.get("biome").getAsString().equals("minecraft-redux:calanchi")) continue;
+                    var p = cell.getAsJsonObject("parameters");
+                    if (source.getNoiseBiome(net.minecraft.world.level.biome.Climate.target(climateMidpoint(p, "temperature"), climateMidpoint(p, "humidity"),
+                            climateMidpoint(p, "continentalness"), climateMidpoint(p, "erosion"), climateMidpoint(p, "depth"), climateMidpoint(p, "weirdness"))).is(ReduxBiomes.CALANCHI)) {
+                        found = true;
+                        break;
+                    }
+                }
+                helper.assertTrue(found, "Calanchi must win climate selection in " + preset);
+            }
+        }
+        helper.succeed();
+    }
+
     private static float climateMidpoint(com.google.gson.JsonObject parameters, String name) {
         var value = parameters.get(name);
         return value.isJsonArray() ? (value.getAsJsonArray().get(0).getAsFloat() + value.getAsJsonArray().get(1).getAsFloat()) / 2 : value.getAsFloat();
@@ -1064,6 +1340,7 @@ public class ThemedBiomeGameTests implements FabricGameTest {
         final int slope;
         int biomeBoundaryX = Integer.MAX_VALUE;
         boolean caveBelow;
+        boolean staleWorldgenHeightmaps;
         final Map<BlockPos, BlockState> blocks = new HashMap<>();
         final java.util.Set<BlockPos> scheduled = new java.util.HashSet<>();
         final WorldGenLevel level;
@@ -1095,8 +1372,8 @@ public class ThemedBiomeGameTests implements FabricGameTest {
                     if (Math.abs(p.getX()) > 32 || Math.abs(p.getZ()) > 32 || p.getY() < -64 || p.getY() >= 320) throw new AssertionError("Unbounded feature write: " + p);
                     blocks.put(p, args[1] instanceof BlockState s ? s : Blocks.AIR.defaultBlockState()); yield true;
                 }
-                case "getHeightmapPos" -> { BlockPos p = (BlockPos)args[1]; yield new BlockPos(p.getX(), surface(p.getX(), p.getZ()), p.getZ()); }
-                case "getHeight" -> args == null || args.length == 0 ? 384 : surface((int)args[1], (int)args[2]);
+                case "getHeightmapPos" -> { BlockPos p = (BlockPos)args[1]; yield new BlockPos(p.getX(), heightmap((Heightmap.Types)args[0], p.getX(), p.getZ()), p.getZ()); }
+                case "getHeight" -> args == null || args.length == 0 ? 384 : heightmap((Heightmap.Types)args[0], (int)args[1], (int)args[2]);
                 case "getBiome" -> server.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(
                         caveBelow && ((BlockPos)args[0]).getY() < 40 ? Biomes.DRIPSTONE_CAVES
                                 : ((BlockPos)args[0]).getX() >= biomeBoundaryX ? Biomes.PLAINS : ReduxBiomes.byName(theme));
@@ -1123,6 +1400,11 @@ public class ThemedBiomeGameTests implements FabricGameTest {
         BlockState get(BlockPos p) {
             int original = height + (slope == 0 ? 0 : Math.floorDiv(p.getX(), slope));
             return blocks.getOrDefault(p, p.getY() == original - 1 ? ground.defaultBlockState() : p.getY() < original - 1 ? Blocks.STONE.defaultBlockState() : Blocks.AIR.defaultBlockState());
+        }
+        int heightmap(Heightmap.Types type, int x, int z) {
+            if (staleWorldgenHeightmaps && (type == Heightmap.Types.OCEAN_FLOOR_WG || type == Heightmap.Types.WORLD_SURFACE_WG))
+                return height + (slope == 0 ? 0 : Math.floorDiv(x, slope));
+            return surface(x, z);
         }
         int surface(int x, int z) { for (int y = 250; y >= -64; y--) { BlockState s = get(new BlockPos(x, y, z)); if (!s.isAir() && s.getFluidState().isEmpty()) return y + 1; } return -64; }
         long count(Block block) { return blocks.values().stream().filter(s -> s.is(block)).count(); }

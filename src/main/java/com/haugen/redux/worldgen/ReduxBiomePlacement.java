@@ -14,6 +14,18 @@ public final class ReduxBiomePlacement {
         float t = Climate.unquantizeCoord((temperature.min() + temperature.max()) / 2);
         float h = Climate.unquantizeCoord((humidity.min() + humidity.max()) / 2);
         float w = Climate.unquantizeCoord((weirdness.min() + weirdness.max()) / 2);
+        if (badlands(original) && weirdness.min() < weirdness.max()) {
+            long start = weirdness.min();
+            for (long end : new long[]{Climate.quantizeCoord(0), Climate.quantizeCoord(0.15F),
+                    Climate.quantizeCoord(0.55F), weirdness.max()}) {
+                if (end <= start || end > weirdness.max()) continue;
+                var selected = select(original, t, h, Climate.unquantizeCoord((start + end) / 2));
+                for (float depth : new float[]{0, 1}) output.accept(Pair.of(Climate.parameters(temperature,
+                        humidity, continents, erosion, Climate.Parameter.point(depth), new Climate.Parameter(start, end), offset), selected));
+                start = end;
+            }
+            return true;
+        }
         if (taiga(original) && weirdness.max() > Climate.quantizeCoord(0.15F)
                 && weirdness.min() < Climate.quantizeCoord(0.65F)) {
             long start = weirdness.min();
@@ -97,8 +109,10 @@ public final class ReduxBiomePlacement {
         if ((original.equals(Biomes.OLD_GROWTH_SPRUCE_TAIGA) || original.equals(Biomes.OLD_GROWTH_PINE_TAIGA)
                 || original.equals(Biomes.DARK_FOREST)) && w < -0.75 && h > 0.1) return ReduxBiomes.ANCIENT_FOREST;
         if ((original.equals(Biomes.TAIGA) || original.equals(Biomes.FOREST)) && h < 0.1 && w >= -0.72 && w <= -0.64) return ReduxBiomes.CHARRED_FOREST;
-        if ((original.equals(Biomes.BADLANDS) || original.equals(Biomes.ERODED_BADLANDS) || original.equals(Biomes.WOODED_BADLANDS)) && w < 0)
-            return ReduxBiomes.PETRIFIED_BADLANDS;
+        if (badlands(original)) {
+            if (w < 0) return ReduxBiomes.PETRIFIED_BADLANDS;
+            if (w >= 0.15F && w <= 0.55F) return ReduxBiomes.CALANCHI;
+        }
         if (original.equals(Biomes.DESERT) && h < -0.1 && w > 0) return ReduxBiomes.SCORCHED_DUNES;
         if (original.equals(Biomes.STONY_SHORE) && t > -0.15 && w > 0) return h > 0.1F ? ReduxBiomes.WOODED_MARBLE_CLIFFS : ReduxBiomes.MARBLE_CLIFFS;
         if (original.equals(Biomes.MEADOW) && w < 0) return ReduxBiomes.ALPINE_MEADOWS;
@@ -111,5 +125,8 @@ public final class ReduxBiomePlacement {
     private static boolean taiga(ResourceKey<Biome> biome) {
         return biome.equals(Biomes.TAIGA) || biome.equals(Biomes.SNOWY_TAIGA)
                 || biome.equals(Biomes.OLD_GROWTH_SPRUCE_TAIGA) || biome.equals(Biomes.OLD_GROWTH_PINE_TAIGA);
+    }
+    private static boolean badlands(ResourceKey<Biome> biome) {
+        return biome.equals(Biomes.BADLANDS) || biome.equals(Biomes.ERODED_BADLANDS) || biome.equals(Biomes.WOODED_BADLANDS);
     }
 }

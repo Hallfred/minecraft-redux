@@ -17,6 +17,7 @@
     "minecraft-redux:scorched_dunes",
     "minecraft-redux:shrubland",
     "minecraft-redux:warped_mesa",
+    "minecraft-redux:calanchi",
     "#minecraft-redux:is_desert",
     "#minecraft-redux:is_tropical"
   ]

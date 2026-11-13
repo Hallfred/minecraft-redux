@@ -15,6 +15,7 @@
     "minecraft-redux:shrubland",
     "minecraft-redux:tropical_basin",
     "minecraft-redux:warped_mesa",
+    "minecraft-redux:calanchi",
     "minecraft:desert",
     "#minecraft:is_jungle",
     "#minecraft:is_savanna"

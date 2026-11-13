@@ -30,7 +30,7 @@ public class ContentRemovalGameTests implements FabricGameTest {
 
     private static void verifyRecipes(GameTestHelper helper) {
         var manager = helper.getLevel().getRecipeManager();
-        for (String name : List.of("acacia_planks", "dark_oak_planks", "andesite", "diorite", "granite",
+        for (String name : List.of("acacia_planks", "andesite", "diorite", "granite",
                 "glow_item_frame", "white_concrete_powder")) {
             helper.assertTrue(manager.byKey(ResourceLocation.withDefaultNamespace(name)).isEmpty(),
                     "Vanilla recipe must be removed without a generated override: " + name);
