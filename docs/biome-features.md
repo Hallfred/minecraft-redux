@@ -68,6 +68,10 @@ Old `theme_*` and `grapevine_fields_vegetation` configured/placed IDs and their 
 
 ## Validation
 
+Ancient Forest mixes regular vanilla moss patches with its luminous moss. `vegetation/regular_moss` replaces exposed soil, including luminous moss, after the luminous-ground pass. `vegetation/rare_torchflowers` and `vegetation/rare_pitcher_plants` place mature vanilla plants in occasional small patches (one patch attempt per 12 and 16 chunks, respectively). These features use a leaf-ignoring heightmap to reach the forest floor; pitcher plants require space for both halves. Their configured patches use `no_bonemeal_flower` to preserve their rarity.
+
+`vegetation/ancient_oak` now grows a tapered, leaning trunk with curved, forked limbs, overlapping irregular crown clusters at different heights, and uneven grounded buttress roots. Its ordinary oak leaves carry calculated branch distances and can decay naturally after chopping. The complete woody skeleton is checked before placement, and the crown stays within adjacent generation chunks. Canopy vines run after giant trees so their new branches can support hanging strands.
+
 Datagen loads the actual worldgen registries, checks feature ordering, runs composed shrubland placement against dry/waterside terrain, and checks standalone lavender in both lavender biomes, biome-boundary exclusion, and standalone shrub isolation. The themed biome GameTests run the new components through each biome's real placed-feature lists, including terrain, wetland floors, springs, trees, and cave/surface boundaries.
 
 World-preset GameTests validate the complete runtime feature graph for normal, large-biome, and amplified presets, and the vanilla parameter-list source retained by older saves. A real noise-world test generates chunks, saves and reopens the world, then generates neighboring chunks. CI runs GameTests alongside the build on both supported Java runtimes. A successful datagen run alone does not validate Fabric's runtime additions.

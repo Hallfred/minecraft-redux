@@ -512,6 +512,84 @@ public class ThemedBiomeGameTests implements FabricGameTest {
     }
 
     @GameTest(template = EMPTY_STRUCTURE)
+    public void ancientOaksHaveConnectedBranchesNaturalLeavesAndVariedCrowns(GameTestHelper helper) {
+        var variants = new java.util.HashSet<Integer>();
+        for (int seed = 0; seed < 8; seed++) {
+            Terrain forest = new Terrain(helper.getLevel(), "ancient_forest", 90, Blocks.PODZOL);
+            LandscapeFeature.ancientTree(forest.level, new BlockPos(0, 90, 0), RandomSource.create(seed));
+            helper.assertTrue(forest.count(Blocks.OAK_LOG) > 200 && forest.count(Blocks.OAK_LEAVES) > 500,
+                    "Organic trees must retain their giant scale: logs=" + forest.count(Blocks.OAK_LOG) + " leaves=" + forest.count(Blocks.OAK_LEAVES));
+            var wood = forest.blocks.entrySet().stream().filter(entry -> entry.getValue().is(Blocks.OAK_LOG))
+                    .map(Map.Entry::getKey).collect(java.util.stream.Collectors.toSet());
+            var visited = new java.util.HashSet<BlockPos>();
+            var queue = new java.util.ArrayDeque<BlockPos>();
+            queue.add(new BlockPos(0, 90, 0)); visited.add(queue.getFirst());
+            while (!queue.isEmpty()) {
+                var current = queue.removeFirst();
+                for (var side : Direction.values()) {
+                    var neighbor = current.relative(side);
+                    if (wood.contains(neighbor) && visited.add(neighbor)) queue.addLast(neighbor);
+                }
+            }
+            helper.assertTrue(visited.containsAll(wood), "Branches and roots need a connected woody skeleton");
+            long limbs = wood.stream().filter(pos -> pos.getY() > 100 && Math.abs(pos.getX()) + Math.abs(pos.getZ()) > 4).count();
+            helper.assertTrue(limbs > 20, "Ancient oaks need real lateral branches, not only a thick straight column");
+            var foliage = forest.blocks.entrySet().stream().filter(entry -> entry.getValue().is(Blocks.OAK_LEAVES)).toList();
+            int bottom = foliage.stream().mapToInt(entry -> entry.getKey().getY()).min().orElseThrow();
+            int top = foliage.stream().mapToInt(entry -> entry.getKey().getY()).max().orElseThrow();
+            helper.assertTrue(top - bottom >= 12, "Overlapping crown clusters need varied vertical attachments: seed=" + seed + " span=" + (top - bottom));
+            helper.assertTrue(foliage.stream().anyMatch(entry -> !forest.get(new BlockPos(-entry.getKey().getX(), entry.getKey().getY(), entry.getKey().getZ())).is(Blocks.OAK_LEAVES)),
+                    "Crowns should have irregular outlines instead of mirrored circular layers");
+            for (var entry : foliage) helper.assertTrue(!entry.getValue().getValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT)
+                            && entry.getValue().getValue(net.minecraft.world.level.block.LeavesBlock.DISTANCE) <= 6,
+                    "Natural leaves must have a valid distance to a supporting branch");
+            helper.assertTrue(forest.blocks.keySet().stream().allMatch(pos -> Math.abs(pos.getX()) <= 15 && Math.abs(pos.getZ()) <= 15),
+                    "Giant crowns must stay within neighboring generation chunks");
+            variants.add(forest.blocks.hashCode());
+            Terrain repeat = new Terrain(helper.getLevel(), "ancient_forest", 90, Blocks.PODZOL);
+            LandscapeFeature.ancientTree(repeat.level, new BlockPos(0, 90, 0), RandomSource.create(seed));
+            helper.assertTrue(repeat.blocks.equals(forest.blocks), "A tree's shape must be reproducible from its placement seed");
+        }
+        helper.assertTrue(variants.size() == 8, "Different placement seeds must produce distinct silhouettes");
+        Terrain blocked = new Terrain(helper.getLevel(), "ancient_forest", 90, Blocks.PODZOL);
+        blocked.blocks.put(new BlockPos(0, 102, 0), Blocks.BRICKS.defaultBlockState());
+        LandscapeFeature.ancientTree(blocked.level, new BlockPos(0, 90, 0), RandomSource.create(3));
+        helper.assertTrue(blocked.blocks.size() == 1, "Rejected trees must not leave partial trunks or overwrite obstructions");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void ancientForestHasRegularMossAndRareMatureSnifferPlants(GameTestHelper helper) {
+        long moss = 0, torchflowers = 0, pitcherLower = 0, pitcherUpper = 0;
+        int torchflowerChunks = 0, pitcherChunks = 0;
+        var features = helper.getLevel().registryAccess().registryOrThrow(Registries.PLACED_FEATURE);
+        for (int seed = 0; seed < 128; seed++) {
+            Terrain forest = new Terrain(helper.getLevel(), "ancient_forest", 85, ThemedBlocks.LUMINOUS_MOSS);
+            for (String name : java.util.List.of("regular_moss", "rare_torchflowers", "rare_pitcher_plants"))
+                features.get(MinecraftRedux.id("vegetation/" + name)).placeWithBiomeCheck(forest.level,
+                        helper.getLevel().getChunkSource().getGenerator(), RandomSource.create(seed * 341873128712L + name.hashCode()), BlockPos.ZERO);
+            moss += forest.count(Blocks.MOSS_BLOCK); torchflowers += forest.count(Blocks.TORCHFLOWER);
+            if (forest.count(Blocks.TORCHFLOWER) > 0) torchflowerChunks++;
+            if (forest.count(Blocks.PITCHER_PLANT) > 0) pitcherChunks++;
+            for (var entry : forest.blocks.entrySet()) {
+                var state = entry.getValue(); var pos = entry.getKey();
+                if (state.is(Blocks.TORCHFLOWER) || state.is(Blocks.PITCHER_PLANT))
+                    helper.assertTrue(state.canSurvive(forest.level, pos), "Ancient flowers need valid forest-floor support");
+                if (state.is(Blocks.PITCHER_PLANT)) {
+                    boolean lower = state.getValue(net.minecraft.world.level.block.DoublePlantBlock.HALF)
+                            == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER;
+                    if (lower) pitcherLower++; else pitcherUpper++;
+                    helper.assertTrue(forest.get(lower ? pos.above() : pos.below()).is(Blocks.PITCHER_PLANT), "Mature pitcher plants must have both halves");
+                }
+            }
+        }
+        helper.assertTrue(moss > 100 && torchflowers > 0 && pitcherLower > 0 && pitcherLower == pitcherUpper,
+                "Regular moss and both mature rare plants must generate: moss=" + moss + " torchflower=" + torchflowers + " pitcher=" + pitcherLower);
+        helper.assertTrue(torchflowerChunks < 32 && pitcherChunks < 32, "Sniffer plants should remain occasional finds rather than common ground cover");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
     public void palmVariantsGrowWithoutCoconutCrops(GameTestHelper helper) {
         var features = helper.getLevel().registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE);
         for (String variant : java.util.List.of("original", "straight", "wrought", "messy")) {

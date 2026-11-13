@@ -397,48 +397,7 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
                 .value().place(level, generator, random, pos);
     }
     public static void ancientTree(WorldGenLevel level, BlockPos pos, RandomSource random) {
-        int height = 27 + random.nextInt(12);
-        if (pos.getY() + height + 5 >= level.getMaxBuildHeight() || !level.getFluidState(pos).isEmpty()) return;
-        // Check the whole trunk footprint before writing; short foundations follow uneven soil.
-        for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) {
-            BlockPos ground = groundSurface(level, pos.getX() + x, pos.getZ() + z);
-            if (Math.abs(ground.getY() - pos.getY()) > 3 || !natural(level.getBlockState(ground.below()))
-                    || !level.getFluidState(ground).isEmpty()) return;
-        }
-        for (int y = 0; y < height + 5; y++) for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) {
-            BlockState state = level.getBlockState(pos.offset(x, y, z));
-            if (!state.isAir() && !state.canBeReplaced() && !state.is(BlockTags.LEAVES)
-                    && !(y < 3 && natural(state))) return;
-        }
-        for (int y = height - 6; y <= height + 3; y++) {
-            int radius = y > height ? 4 : 8;
-            for (int x = -radius; x <= radius; x++) for (int z = -radius; z <= radius; z++) {
-                if (x * x + z * z > radius * radius) continue;
-                BlockPos at = pos.offset(x, y, z);
-                if (level.getBlockState(at).canBeReplaced()) level.setBlock(at,
-                        Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true), 2);
-            }
-        }
-        for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) {
-            int bottom = Math.min(pos.getY(), groundSurface(level, pos.getX() + x, pos.getZ() + z).getY());
-            for (int y = bottom; y < pos.getY() + height; y++) set(level, new BlockPos(pos.getX() + x, y, pos.getZ() + z), Blocks.OAK_LOG);
-        }
-        for (Direction direction : Direction.Plane.HORIZONTAL) {
-            int previousTop = pos.getY() + 3;
-            for (int length = 2; length < 6; length++) {
-                BlockPos root = pos.relative(direction, length);
-                BlockPos ground = groundSurface(level, root.getX(), root.getZ());
-                if (Math.abs(ground.getY() - pos.getY()) > 4 || ground.getY() > previousTop + 1
-                        || !natural(level.getBlockState(ground.below())) || !level.getFluidState(ground).isEmpty()) break;
-                int top = Math.max(ground.getY(), pos.getY() + Math.max(0, 3 - length / 2));
-                // Solid buttresses reach the local ground rather than leaving elevated log strips.
-                for (int y = ground.getY(); y <= top; y++) {
-                    BlockPos at = new BlockPos(root.getX(), y, root.getZ());
-                    if (level.getBlockState(at).canBeReplaced()) set(level, at, Blocks.OAK_LOG);
-                }
-                previousTop = top;
-            }
-        }
+        AncientOakTree.place(level, pos, random);
     }
     private static void spring(WorldGenLevel level, BlockPos pos, boolean geothermal, LandscapeNoise noise, Predicate<BlockPos> allowed) {
         if (pos.getY() < 64 || pos.getY() > 110 || !natural(level.getBlockState(pos.below()))) return;

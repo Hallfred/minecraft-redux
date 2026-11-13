@@ -242,10 +242,6 @@
       "required": false
     },
     {
-      "id": "minecraft:deepslate_copper_ore",
-      "required": false
-    },
-    {
       "id": "minecraft:desert_pyramid_map",
       "required": false
     },

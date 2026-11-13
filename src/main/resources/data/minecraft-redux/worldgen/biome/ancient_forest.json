@@ -79,9 +79,12 @@
       "minecraft:brown_mushroom_old_growth",
       "minecraft:patch_pumpkin",
       "minecraft:patch_berry_rare",
-      "minecraft-redux:vegetation/canopy_vines",
       "minecraft-redux:vegetation/ancient_oak",
-      "minecraft-redux:vegetation/luminous_moss"
+      "minecraft-redux:vegetation/canopy_vines",
+      "minecraft-redux:vegetation/luminous_moss",
+      "minecraft-redux:vegetation/regular_moss",
+      "minecraft-redux:vegetation/rare_torchflowers",
+      "minecraft-redux:vegetation/rare_pitcher_plants"
     ],
     []
   ],
