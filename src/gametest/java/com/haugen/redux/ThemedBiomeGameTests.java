@@ -843,6 +843,139 @@ public class ThemedBiomeGameTests implements FabricGameTest {
         helper.succeed();
     }
 
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void tundraHasExposedDeepslateBasaltAndSupportedColorPatches(GameTestHelper helper) {
+        long deepslate = 0, basalt = 0, bare = 0, yellow = 0, orange = 0, red = 0;
+        long yellowShrubs = 0, orangeShrubs = 0, redShrubs = 0;
+        for (int seed = 0; seed < 32; seed++) {
+            Terrain terrain = new Terrain(helper.getLevel(), "tundra", 85, Blocks.GRASS_BLOCK, seed * 8675309L, 0);
+            BlockPos cave = new BlockPos(8, 77, 8);
+            terrain.blocks.put(cave, Blocks.AIR.defaultBlockState());
+            terrain.place(true, seed);
+            helper.assertTrue(terrain.get(cave).isAir(), "Uplifted rock must not seal cave air");
+            for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) {
+                var top = terrain.get(new BlockPos(x, 84, z));
+                if (top.is(Blocks.DEEPSLATE)) deepslate++;
+                else if (top.is(Blocks.SMOOTH_BASALT)) basalt++;
+                else helper.assertTrue(false, "Tundra must expose rock rather than soil: " + top);
+            }
+            terrain.placeTundraVegetation(seed * 341873128712L);
+            yellow += terrain.count(ThemedBlocks.YELLOW_MOSS); orange += terrain.count(ThemedBlocks.ORANGE_MOSS); red += terrain.count(ThemedBlocks.RED_MOSS);
+            yellowShrubs += terrain.count(ThemedBlocks.YELLOW_SHRUB); orangeShrubs += terrain.count(ThemedBlocks.ORANGE_SHRUB); redShrubs += terrain.count(ThemedBlocks.STUNTED_RED_SHRUB);
+            terrain.blocks.forEach((pos, state) -> {
+                if (state.is(ThemedBlocks.YELLOW_SHRUB) || state.is(ThemedBlocks.ORANGE_SHRUB) || state.is(ThemedBlocks.STUNTED_RED_SHRUB))
+                    helper.assertTrue(state.canSurvive(terrain.level, pos), "Tundra shrubs need a supported moss patch");
+            });
+            for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) {
+                var top = terrain.get(new BlockPos(x, 84, z));
+                if (top.is(Blocks.DEEPSLATE) || top.is(Blocks.SMOOTH_BASALT)) bare++;
+            }
+        }
+        helper.assertTrue(deepslate > basalt && basalt > 256, "Deepslate should dominate coherent basalt outcrops");
+        helper.assertTrue(bare > 32 * 128, "Moss patches must leave most of the rock exposed: bare=" + bare);
+        helper.assertTrue(yellow > 0 && orange > 0 && red > 0 && yellowShrubs > 0 && orangeShrubs > 0 && redShrubs > 0,
+                "All three moss and shrub colors must appear: moss=" + yellow + "/" + orange + "/" + red
+                        + " shrubs=" + yellowShrubs + "/" + orangeShrubs + "/" + redShrubs);
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void basaltIronVeinsReplaceOnlyBasaltAndHaveNormalIronDrops(GameTestHelper helper) {
+        var level = helper.getLevel();
+        for (int x = 2; x <= 14; x++) for (int y = 2; y <= 14; y++) for (int z = 2; z <= 14; z++)
+            helper.setBlock(new BlockPos(x, y, z), x <= 5 ? Blocks.DEEPSLATE : Blocks.SMOOTH_BASALT);
+        var feature = level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE).get(MinecraftRedux.id("ores/basalt_iron_veins"));
+        for (int seed = 0; seed < 8; seed++) feature.place(level, level.getChunkSource().getGenerator(),
+                RandomSource.create(seed * 341873128712L), helper.absolutePos(new BlockPos(8, 8, 8)));
+        int ore = 0;
+        for (int x = 2; x <= 14; x++) for (int y = 2; y <= 14; y++) for (int z = 2; z <= 14; z++) {
+            var state = level.getBlockState(helper.absolutePos(new BlockPos(x, y, z)));
+            if (x <= 5) helper.assertTrue(state.is(Blocks.DEEPSLATE), "Basalt veins must leave deepslate intact");
+            if (state.is(ThemedBlocks.SMOOTH_BASALT_IRON_ORE)) ore++;
+        }
+        helper.assertTrue(ore > 5, "Basalt must contain connected iron veins");
+        var state = ThemedBlocks.SMOOTH_BASALT_IRON_ORE.defaultBlockState();
+        var drops = Block.getDrops(state, level, helper.absolutePos(new BlockPos(8, 8, 8)), null, null, new ItemStack(Items.IRON_PICKAXE));
+        helper.assertTrue(drops.size() == 1 && drops.getFirst().is(Items.RAW_IRON), "Basalt iron should drop raw iron");
+        var silk = new ItemStack(Items.IRON_PICKAXE);
+        silk.enchant(level.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
+                .getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.SILK_TOUCH), 1);
+        var silkDrops = Block.getDrops(state, level, helper.absolutePos(new BlockPos(8, 8, 8)), null, null, silk);
+        helper.assertTrue(silkDrops.size() == 1 && silkDrops.getFirst().is(ThemedBlocks.SMOOTH_BASALT_IRON_ORE.asItem()), "Silk Touch should collect basalt iron ore");
+        helper.assertTrue(new ItemStack(Items.STONE_PICKAXE).isCorrectToolForDrops(state)
+                        && !new ItemStack(Items.WOODEN_PICKAXE).isCorrectToolForDrops(state), "Basalt iron requires at least a stone pickaxe");
+        for (var type : java.util.List.of(net.minecraft.world.item.crafting.RecipeType.SMELTING, net.minecraft.world.item.crafting.RecipeType.BLASTING)) {
+            var input = new net.minecraft.world.item.crafting.SingleRecipeInput(new ItemStack(ThemedBlocks.SMOOTH_BASALT_IRON_ORE));
+            helper.assertTrue(level.getRecipeManager().getAllRecipesFor(type).stream().anyMatch(recipe ->
+                    recipe.value().matches(input, level) && recipe.value().getResultItem(level.registryAccess()).is(Items.IRON_INGOT)), "Collected basalt iron must smelt and blast into iron");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void lichenWoodlandsHaveBroadLichenAndSparseSpruceAboveCaves(GameTestHelper helper) {
+        long lichen = 0, logs = 0;
+        for (int seed = 0; seed < 16; seed++) {
+            Terrain woodland = new Terrain(helper.getLevel(), "lichen_woodlands", 85, Blocks.GRASS_BLOCK, seed * 8675309L, 0);
+            woodland.caveBelow = true;
+            woodland.place(true, seed);
+            woodland.placeTundraVegetation(seed * 341873128712L);
+            lichen += woodland.count(Blocks.GLOW_LICHEN); logs += woodland.count(Blocks.SPRUCE_LOG);
+            int trunks = 0;
+            for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) if (woodland.get(new BlockPos(x, 85, z)).is(Blocks.SPRUCE_LOG)) trunks++;
+            helper.assertTrue(trunks <= 1, "Woodlands should have at most one spruce attempt per chunk");
+            woodland.blocks.forEach((pos, state) -> {
+                if (state.is(Blocks.GLOW_LICHEN)) helper.assertTrue(state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.DOWN)
+                        && state.canSurvive(woodland.level, pos), "Surface lichen needs a supported floor face");
+            });
+        }
+        helper.assertTrue(lichen > 16 * 40 && logs > 0, "Woodlands need broad lichen patches and occasional trees: lichen=" + lichen + " logs=" + logs);
+        Terrain edge = new Terrain(helper.getLevel(), "lichen_woodlands", 85, Blocks.GRASS_BLOCK);
+        edge.biomeBoundaryX = 8;
+        var feature = helper.getLevel().registryAccess().registryOrThrow(Registries.PLACED_FEATURE).get(MinecraftRedux.id("vegetation/lichen_carpet"));
+        feature.placeWithBiomeCheck(edge.level, helper.getLevel().getChunkSource().getGenerator(), RandomSource.create(7), BlockPos.ZERO);
+        helper.assertTrue(edge.blocks.keySet().stream().allMatch(pos -> pos.getX() < 8), "Lichen must respect the surface biome boundary");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void tundraClimateHasWoodlandSkirtsAndWinsInEveryPreset(GameTestHelper helper) throws Exception {
+        var all = net.minecraft.world.level.biome.Climate.Parameter.span(-1, 1);
+        var cells = new java.util.ArrayList<com.mojang.datafixers.util.Pair<net.minecraft.world.level.biome.Climate.ParameterPoint,
+                net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome>>>();
+        com.haugen.redux.worldgen.ReduxBiomePlacement.emit(cells::add, Biomes.TAIGA, all, all, all, all, all, 0);
+        var surface = cells.stream().filter(cell -> cell.getFirst().depth().min() == 0).toList();
+        int core = java.util.stream.IntStream.range(0, surface.size()).filter(i -> surface.get(i).getSecond().equals(ReduxBiomes.TUNDRA)).findFirst().orElseThrow();
+        helper.assertTrue(core > 0 && core < surface.size() - 1 && surface.get(core - 1).getSecond().equals(ReduxBiomes.LICHEN_WOODLANDS)
+                && surface.get(core + 1).getSecond().equals(ReduxBiomes.LICHEN_WOODLANDS), "Woodland climate belts must flank the tundra core");
+        for (String preset : java.util.List.of("normal", "large_biomes", "amplified")) {
+            try (var reader = helper.getLevel().getServer().getResourceManager().getResourceOrThrow(
+                    net.minecraft.resources.ResourceLocation.withDefaultNamespace("worldgen/world_preset/" + preset + ".json")).openAsReader()) {
+                var json = com.google.gson.JsonParser.parseReader(reader).getAsJsonObject().getAsJsonObject("dimensions")
+                        .getAsJsonObject("minecraft:overworld").getAsJsonObject("generator").getAsJsonObject("biome_source");
+                var source = (net.minecraft.world.level.biome.MultiNoiseBiomeSource) net.minecraft.world.level.biome.BiomeSource.CODEC
+                        .parse(helper.getLevel().registryAccess().createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE), json).getOrThrow();
+                var found = new java.util.HashSet<net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome>>();
+                for (var entry : json.getAsJsonArray("biomes")) {
+                    var cell = entry.getAsJsonObject();
+                    if (!cell.get("biome").getAsString().equals("minecraft-redux:tundra") && !cell.get("biome").getAsString().equals("minecraft-redux:lichen_woodlands")) continue;
+                    var p = cell.getAsJsonObject("parameters");
+                    var biome = source.getNoiseBiome(net.minecraft.world.level.biome.Climate.target(climateMidpoint(p, "temperature"), climateMidpoint(p, "humidity"),
+                            climateMidpoint(p, "continentalness"), climateMidpoint(p, "erosion"), climateMidpoint(p, "depth"), climateMidpoint(p, "weirdness")));
+                    found.add(biome.unwrapKey().orElseThrow());
+                    if (found.contains(ReduxBiomes.TUNDRA) && found.contains(ReduxBiomes.LICHEN_WOODLANDS)) break;
+                }
+                helper.assertTrue(found.contains(ReduxBiomes.TUNDRA) && found.contains(ReduxBiomes.LICHEN_WOODLANDS), "Both cold biomes must win climate selection in " + preset);
+            }
+        }
+        helper.succeed();
+    }
+
+    private static float climateMidpoint(com.google.gson.JsonObject parameters, String name) {
+        var value = parameters.get(name);
+        return value.isJsonArray() ? (value.getAsJsonArray().get(0).getAsFloat() + value.getAsJsonArray().get(1).getAsFloat()) / 2 : value.getAsFloat();
+    }
+
     /** Bounded terrain executes the real feature code against actual block tags and worldgen registries. */
     private static final class Terrain {
         final ServerLevel server;
@@ -915,6 +1048,13 @@ public class ThemedBiomeGameTests implements FabricGameTest {
         }
         int surface(int x, int z) { for (int y = 250; y >= -64; y--) { BlockState s = get(new BlockPos(x, y, z)); if (!s.isAir() && s.getFluidState().isEmpty()) return y + 1; } return -64; }
         long count(Block block) { return blocks.values().stream().filter(s -> s.is(block)).count(); }
+        void placeTundraVegetation(long seed) {
+            var biome = server.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(ReduxBiomes.byName(theme)).value();
+            for (var placed : biome.getGenerationSettings().features().get(9)) {
+                if (placed.unwrapKey().orElseThrow().location().toString().startsWith("minecraft-redux:vegetation/"))
+                    placed.value().placeWithBiomeCheck(level, server.getChunkSource().getGenerator(), RandomSource.create(seed++), BlockPos.ZERO);
+            }
+        }
         void place(boolean terrain, long seed) { placeAt(terrain, seed, 0, 0); }
         void placePools(long seed) { placeComponents(LandscapeFeature.Stage.POOLS, seed, 0, 0); }
         void placeAt(boolean terrain, long seed, int x, int z) { placeComponents(terrain ? LandscapeFeature.Stage.TERRAIN : LandscapeFeature.Stage.VEGETATION, seed, x, z); }

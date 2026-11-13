@@ -1,6 +1,9 @@
 {
   "values": [
     "minecraft-redux:palm_leaves",
-    "minecraft-redux:cypress_leaves"
+    "minecraft-redux:cypress_leaves",
+    "minecraft-redux:yellow_moss",
+    "minecraft-redux:orange_moss",
+    "minecraft-redux:red_moss"
   ]
 }

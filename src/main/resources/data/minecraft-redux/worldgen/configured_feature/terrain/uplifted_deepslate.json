@@ -1,0 +1,7 @@
+{
+  "type": "minecraft-redux:landscape_component",
+  "config": {
+    "component": "uplifted_deepslate",
+    "depth": 10
+  }
+}

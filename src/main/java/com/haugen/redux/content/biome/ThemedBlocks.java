@@ -25,6 +25,13 @@ import java.util.Map;
 public final class ThemedBlocks {
     public static final Map<String, Block> ALL = new LinkedHashMap<>();
     public static final Block SCREE = add("scree", new Block(copy(Blocks.PACKED_MUD)));
+    public static final Block YELLOW_MOSS = add("yellow_moss", new Block(copy(Blocks.MOSS_BLOCK)));
+    public static final Block ORANGE_MOSS = add("orange_moss", new Block(copy(Blocks.MOSS_BLOCK)));
+    public static final Block RED_MOSS = add("red_moss", new Block(copy(Blocks.MOSS_BLOCK)));
+    public static final Block YELLOW_SHRUB = add("yellow_shrub", new TundraShrub(copy(Blocks.DEAD_BUSH), 6));
+    public static final Block ORANGE_SHRUB = add("orange_shrub", new TundraShrub(copy(Blocks.DEAD_BUSH), 9));
+    public static final Block STUNTED_RED_SHRUB = add("stunted_red_shrub", new TundraShrub(copy(Blocks.DEAD_BUSH), 4));
+    public static final Block SMOOTH_BASALT_IRON_ORE = add("smooth_basalt_iron_ore", new Block(copy(Blocks.DEEPSLATE_IRON_ORE)));
     public static final Block LUMINOUS_MOSS = add("luminous_moss", new NocturnalPlants.Moss(copy(Blocks.MOSS_BLOCK).randomTicks()
             .lightLevel(state -> state.getValue(NocturnalPlants.LIT) ? 4 : 0)));
     public static final Block ASH = add("ash", new Ash());
@@ -89,6 +96,23 @@ public final class ThemedBlocks {
         @Override protected com.mojang.serialization.MapCodec<? extends BushBlock> codec() { return simpleCodec(GrottoFlower::new); }
         @Override protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
             return state.is(MARBLE) || state.is(Blocks.CALCITE) || super.mayPlaceOn(state, level, pos);
+        }
+    }
+    private static class TundraShrub extends BushBlock {
+        private final net.minecraft.world.phys.shapes.VoxelShape shape;
+        TundraShrub(Properties properties, int height) {
+            super(properties);
+            shape = Block.box(2, 0, 2, 14, height, 14);
+        }
+        @Override protected com.mojang.serialization.MapCodec<? extends BushBlock> codec() {
+            return simpleCodec(properties -> new TundraShrub(properties, 6));
+        }
+        @Override protected net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state, BlockGetter level,
+                BlockPos pos, net.minecraft.world.phys.shapes.CollisionContext context) { return shape; }
+        @Override protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
+            return state.is(YELLOW_MOSS) || state.is(ORANGE_MOSS) || state.is(RED_MOSS)
+                    || state.is(Blocks.DEEPSLATE) || state.is(Blocks.SMOOTH_BASALT)
+                    || state.is(SMOOTH_BASALT_IRON_ORE) || super.mayPlaceOn(state, level, pos);
         }
     }
     private ThemedBlocks() {}

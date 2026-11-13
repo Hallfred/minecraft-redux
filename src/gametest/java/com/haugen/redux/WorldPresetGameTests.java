@@ -27,6 +27,34 @@ import com.haugen.redux.registry.ReduxBiomes;
 
 public class WorldPresetGameTests implements FabricGameTest {
     @GameTest(template = EMPTY_STRUCTURE)
+    public void noiseWorldsOrderFeaturesAfterFabricBiomeModifications(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        var biomes = registries.registryOrThrow(Registries.BIOME);
+        // Datagen sees authored data, before Fabric appends features to these vanilla biomes.
+        // Require the runtime modification so this regression cannot pass on unmodified lists.
+        var goldenGrass = com.haugen.redux.worldgen.plant.ReduxPlantFeatures.GOLDEN_PLACED;
+        helper.assertTrue(biomes.getHolderOrThrow(Biomes.SUNFLOWER_PLAINS).value().getGenerationSettings()
+                        .features().stream().flatMap(net.minecraft.core.HolderSet::stream).anyMatch(feature -> feature.is(goldenGrass)),
+                "Regression must include Fabric's injected golden grass");
+        var presets = registries.registryOrThrow(Registries.WORLD_PRESET);
+        for (var key : java.util.List.of(WorldPresets.NORMAL, WorldPresets.LARGE_BIOMES, WorldPresets.AMPLIFIED)) {
+            var generator = presets.getHolderOrThrow(key).value().createWorldDimensions().overworld();
+            net.minecraft.world.level.biome.FeatureSorter.buildFeaturesPerStep(
+                    generator.getBiomeSource().possibleBiomes().stream().toList(),
+                    biome -> generator.getBiomeGenerationSettings(biome).features(), true);
+        }
+        // Older saves can retain the vanilla parameter-list source rather than authored preset cells.
+        var savedSource = net.minecraft.world.level.biome.BiomeSource.CODEC.parse(
+                registries.createSerializationContext(JsonOps.INSTANCE), JsonParser.parseString(
+                        "{\"type\":\"minecraft:multi_noise\",\"preset\":\"minecraft:overworld\"}")).getOrThrow();
+        var savedGenerator = new NoiseBasedChunkGenerator(savedSource, registries.registryOrThrow(Registries.NOISE_SETTINGS)
+                .getHolderOrThrow(NoiseGeneratorSettings.OVERWORLD));
+        net.minecraft.world.level.biome.FeatureSorter.buildFeaturesPerStep(savedSource.possibleBiomes().stream().toList(),
+                biome -> savedGenerator.getBiomeGenerationSettings(biome).features(), true);
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
     public void selectedWorldTypesSurviveDatapackDimensionLoading(GameTestHelper helper) throws Exception {
         var registries = helper.getLevel().registryAccess();
         var resources = helper.getLevel().getServer().getResourceManager();

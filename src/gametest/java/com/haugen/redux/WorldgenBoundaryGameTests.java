@@ -34,6 +34,43 @@ import java.util.stream.Stream;
 
 /** Exercises feature placement against real chunk-status dependency boundaries. */
 public class WorldgenBoundaryGameTests implements FabricGameTest {
+    @GameTest(template = EMPTY_STRUCTURE, batch = "noise_world_loading", timeoutTicks = 1200)
+    public void noiseWorldCreatesReopensAndGeneratesNewChunks(GameTestHelper helper) throws Exception {
+        var server = helper.getLevel().getServer();
+        var storageField = Arrays.stream(MinecraftServer.class.getDeclaredFields())
+                .filter(field -> field.getType() == LevelStorageSource.LevelStorageAccess.class).findFirst().orElseThrow();
+        storageField.setAccessible(true);
+        var storage = (LevelStorageSource.LevelStorageAccess) storageField.get(server);
+        var key = ResourceKey.create(Registries.DIMENSION, MinecraftRedux.id("world_loading_regression_" + UUID.randomUUID()));
+        var preset = server.registryAccess().registryOrThrow(Registries.WORLD_PRESET)
+                .getHolderOrThrow(net.minecraft.world.level.levelgen.presets.WorldPresets.NORMAL).value();
+        var progress = new ChunkProgressListener() {
+            public void updateSpawnPos(ChunkPos pos) {}
+            public void onStatusChange(ChunkPos pos, ChunkStatus status) {}
+            public void start() {}
+            public void stop() {}
+        };
+        BlockPos marker = new BlockPos(1, 300, 1);
+        for (int load = 0; load < 2; load++) {
+            var generator = preset.createWorldDimensions().overworld();
+            var stem = new LevelStem(helper.getLevel().dimensionTypeRegistration(), generator);
+            try (var level = new ServerLevel(server, Util.backgroundExecutor(), storage,
+                    new DerivedLevelData(server.getWorldData(), (ServerLevelData) helper.getLevel().getLevelData()),
+                    key, stem, progress, false, 1234L, List.of(), false, null)) {
+                level.getChunk(0, 0);
+                if (load == 0) level.setBlock(marker, Blocks.DIAMOND_BLOCK.defaultBlockState(), 2);
+                else {
+                    helper.assertTrue(level.getBlockState(marker).is(Blocks.DIAMOND_BLOCK), "Existing noise chunks must load from disk");
+                    var chunk = level.getChunk(1, 0);
+                    helper.assertTrue(chunk.getBlockState(new BlockPos(16, -64, 0)).is(Blocks.BEDROCK),
+                            "A reopened world must finish generating neighboring noise chunks");
+                }
+                level.save(null, true, false);
+            }
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = EMPTY_STRUCTURE)
     public void thermalPlacementOriginsStayInsideTheirChunk(GameTestHelper helper) {
         var level = helper.getLevel();

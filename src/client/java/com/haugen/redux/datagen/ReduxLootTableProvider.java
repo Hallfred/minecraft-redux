@@ -17,6 +17,14 @@ public class ReduxLootTableProvider extends FabricBlockLootTableProvider {
 
     @Override
     public void generate() {
+        for (var block : java.util.List.of(com.haugen.redux.content.biome.ThemedBlocks.YELLOW_MOSS,
+                com.haugen.redux.content.biome.ThemedBlocks.ORANGE_MOSS,
+                com.haugen.redux.content.biome.ThemedBlocks.RED_MOSS,
+                com.haugen.redux.content.biome.ThemedBlocks.YELLOW_SHRUB,
+                com.haugen.redux.content.biome.ThemedBlocks.ORANGE_SHRUB,
+                com.haugen.redux.content.biome.ThemedBlocks.STUNTED_RED_SHRUB)) dropSelf(block);
+        add(com.haugen.redux.content.biome.ThemedBlocks.SMOOTH_BASALT_IRON_ORE,
+                block -> createOreDrop(block, net.minecraft.world.item.Items.RAW_IRON));
         for (var set : WoodContent.sets()) {
             dropSelf(set.planks());
             dropSelf(set.log());

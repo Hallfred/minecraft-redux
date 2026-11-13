@@ -17,6 +17,7 @@ public final class ReduxSurfaceRules {
         var cliffs = isBiome(ReduxBiomes.MARBLE_CLIFFS, ReduxBiomes.WOODED_MARBLE_CLIFFS);
         var alpine = isBiome(ReduxBiomes.ALPINE_MASSIF);
         return ifTrue(abovePreliminarySurface(), sequence(
+            soil(isBiome(ReduxBiomes.TUNDRA), Blocks.DEEPSLATE, Blocks.DEEPSLATE),
             ifTrue(wet, sequence(
                 ifTrue(ON_FLOOR, sequence(ifTrue(noiseCondition(Noises.SURFACE, -0.4, 0.4), state(Blocks.MUD)),
                         ifTrue(isBiome(ReduxBiomes.BAMBOO_WETLANDS), sequence(

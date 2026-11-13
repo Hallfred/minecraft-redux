@@ -1,0 +1,43 @@
+{
+  "type": "minecraft:disk",
+  "config": {
+    "half_height": 1,
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 3,
+      "max_inclusive": 7
+    },
+    "state_provider": {
+      "fallback": {
+        "type": "minecraft:simple_state_provider",
+        "state": {
+          "Name": "minecraft-redux:yellow_moss"
+        }
+      },
+      "rules": []
+    },
+    "target": {
+      "type": "minecraft:all_of",
+      "predicates": [
+        {
+          "type": "minecraft:matching_blocks",
+          "blocks": [
+            "minecraft:deepslate",
+            "minecraft:smooth_basalt"
+          ]
+        },
+        {
+          "type": "minecraft:matching_blocks",
+          "blocks": [
+            "minecraft:air"
+          ],
+          "offset": [
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    }
+  }
+}

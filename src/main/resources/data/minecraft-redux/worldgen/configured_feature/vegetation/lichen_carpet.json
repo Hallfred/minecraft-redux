@@ -1,0 +1,7 @@
+{
+  "type": "minecraft-redux:landscape_component",
+  "config": {
+    "component": "lichen_carpet",
+    "chance": 0.85
+  }
+}

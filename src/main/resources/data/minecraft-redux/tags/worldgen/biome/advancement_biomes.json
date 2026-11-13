@@ -14,6 +14,8 @@
     "minecraft-redux:ancient_forest",
     "minecraft-redux:charred_forest",
     "minecraft-redux:petrified_badlands",
+    "minecraft-redux:tundra",
+    "minecraft-redux:lichen_woodlands",
     "minecraft-redux:wooded_marble_cliffs"
   ]
 }

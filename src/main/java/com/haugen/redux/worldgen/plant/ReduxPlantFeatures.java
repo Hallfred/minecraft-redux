@@ -56,6 +56,8 @@ public final class ReduxPlantFeatures {
     }
 
     public static void registerBiomes() {
+        // Fabric appends this after vanilla vegetation. Authored biomes sharing this placed
+        // feature must also put it last, or mixed biome sources can acquire an ordering cycle.
         BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.WINDSWEPT_HILLS),
                 GenerationStep.Decoration.VEGETAL_DECORATION, GOLDEN_PLACED);
     }

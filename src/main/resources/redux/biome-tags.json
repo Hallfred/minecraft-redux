@@ -426,5 +426,19 @@
       "minecraft-redux:volcanic",
       "minecraft-redux:collections/taigas"
     ]
+  },
+  "tundra": {
+    "vanilla_source": "minecraft:snowy_plains",
+    "tags": [
+      "minecraft-redux:is_tundra",
+      "minecraft-redux:collections/snowy"
+    ]
+  },
+  "lichen_woodlands": {
+    "vanilla_source": "minecraft:taiga",
+    "tags": [
+      "minecraft-redux:is_tundra",
+      "minecraft-redux:collections/taigas"
+    ]
   }
 }

@@ -14,6 +14,22 @@ public final class ReduxBiomePlacement {
         float t = Climate.unquantizeCoord((temperature.min() + temperature.max()) / 2);
         float h = Climate.unquantizeCoord((humidity.min() + humidity.max()) / 2);
         float w = Climate.unquantizeCoord((weirdness.min() + weirdness.max()) / 2);
+        if (taiga(original) && weirdness.max() > Climate.quantizeCoord(0.15F)
+                && weirdness.min() < Climate.quantizeCoord(0.65F)) {
+            long start = weirdness.min();
+            // Two woodland skirts separate a treeless core from its parent taiga.
+            // Include the existing charred-forest cuts when a coarse cell spans both ranges.
+            for (long end : new long[]{Climate.quantizeCoord(-0.72F), Climate.quantizeCoord(-0.64F),
+                    Climate.quantizeCoord(0.15F), Climate.quantizeCoord(0.25F),
+                    Climate.quantizeCoord(0.55F), Climate.quantizeCoord(0.65F), weirdness.max()}) {
+                if (end <= start || end > weirdness.max()) continue;
+                var selected = select(original, t, h, Climate.unquantizeCoord((start + end) / 2));
+                for (float depth : new float[]{0, 1}) output.accept(Pair.of(Climate.parameters(temperature,
+                        humidity, continents, erosion, Climate.Parameter.point(depth), new Climate.Parameter(start, end), offset), selected));
+                start = end;
+            }
+            return true;
+        }
         // Lowland cells are narrow: split their intervals so both vanilla wetlands and
         // their variants survive, rather than testing only the original midpoint.
         if (original.equals(Biomes.SWAMP) || original.equals(Biomes.MANGROVE_SWAMP)
@@ -67,6 +83,8 @@ public final class ReduxBiomePlacement {
     }
 
     public static ResourceKey<Biome> select(ResourceKey<Biome> original, float t, float h, float w) {
+        if (taiga(original) && w > 0.15F && w < 0.65F)
+            return w >= 0.25F && w <= 0.55F ? ReduxBiomes.TUNDRA : ReduxBiomes.LICHEN_WOODLANDS;
         if (original.equals(Biomes.SWAMP)) {
             if (w < -0.15F) return ReduxBiomes.MARSH;
             if (t >= 0.2F && w > 0.15F) return ReduxBiomes.BAMBOO_WETLANDS;
@@ -89,5 +107,9 @@ public final class ReduxBiomePlacement {
         if ((original.equals(Biomes.SPARSE_JUNGLE) || original.equals(Biomes.JUNGLE)) && w > 0) return ReduxBiomes.TROPICAL_BASIN;
         if (original.equals(Biomes.BAMBOO_JUNGLE) && w > 0.4F) return ReduxBiomes.BAMBOO_WETLANDS;
         return original;
+    }
+    private static boolean taiga(ResourceKey<Biome> biome) {
+        return biome.equals(Biomes.TAIGA) || biome.equals(Biomes.SNOWY_TAIGA)
+                || biome.equals(Biomes.OLD_GROWTH_SPRUCE_TAIGA) || biome.equals(Biomes.OLD_GROWTH_PINE_TAIGA);
     }
 }

@@ -4,6 +4,9 @@
     "minecraft-redux:golden_grass",
     "minecraft-redux:lavender",
     "minecraft-redux:cattail",
-    "minecraft-redux:ash"
+    "minecraft-redux:ash",
+    "minecraft-redux:yellow_shrub",
+    "minecraft-redux:orange_shrub",
+    "minecraft-redux:stunted_red_shrub"
   ]
 }

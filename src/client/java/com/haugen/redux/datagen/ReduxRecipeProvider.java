@@ -46,6 +46,13 @@ public class ReduxRecipeProvider extends FabricRecipeProvider {
 
     @Override
     public void buildRecipes(RecipeOutput output) {
+        var basaltIron = com.haugen.redux.content.biome.ThemedBlocks.SMOOTH_BASALT_IRON_ORE;
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(basaltIron), RecipeCategory.MISC, Items.IRON_INGOT, 0.7F, 200)
+                .unlockedBy("has_basalt_iron_ore", has(basaltIron))
+                .save(output, MinecraftRedux.id("iron_ingot_from_smelting_basalt_iron_ore"));
+        SimpleCookingRecipeBuilder.blasting(Ingredient.of(basaltIron), RecipeCategory.MISC, Items.IRON_INGOT, 0.7F, 100)
+                .unlockedBy("has_basalt_iron_ore", has(basaltIron))
+                .save(output, MinecraftRedux.id("iron_ingot_from_blasting_basalt_iron_ore"));
         var steel = com.haugen.redux.content.steel.SteelContent.INGOT;
         var nugget = com.haugen.redux.content.steel.SteelContent.NUGGET;
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, com.haugen.redux.content.steel.SteelContent.MATTOCK)

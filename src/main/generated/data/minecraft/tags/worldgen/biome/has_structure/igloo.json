@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "minecraft-redux:glacial_chasm",
+    "minecraft-redux:tundra",
     "minecraft-redux:wintry_forest",
     "minecraft-redux:wintry_lowlands"
   ]

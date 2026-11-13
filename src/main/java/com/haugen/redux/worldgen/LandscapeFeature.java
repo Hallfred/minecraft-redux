@@ -44,12 +44,15 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         PODZOL_SOIL(Stage.TERRAIN),
         COARSE_DIRT_SOIL(Stage.TERRAIN),
         PATCHY_GRASS_SOIL(Stage.TERRAIN),
+        UPLIFTED_DEEPSLATE(Stage.TERRAIN),
+        BASALT_OUTCROPS(Stage.TERRAIN),
         LIMESTONE_SPRING(Stage.POOLS),
         GEOTHERMAL_SPRING(Stage.POOLS),
         CANOPY_VINES(Stage.VEGETATION),
         FLOODED_BAMBOO(Stage.VEGETATION),
         TALL_SPRUCE(Stage.VEGETATION),
         LUMINOUS_MOSS(Stage.VEGETATION),
+        LICHEN_CARPET(Stage.VEGETATION),
         LAVENDER(Stage.VEGETATION),
         GROTTO_FLOWERS(Stage.VEGETATION),
         CHARRED_TRUNKS(Stage.VEGETATION),
@@ -143,6 +146,16 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
             default -> 1;
         };
         switch (component) {
+            case UPLIFTED_DEEPSLATE -> {
+                // A coherent exposed horizon, preserving the terrain silhouette and cave ceilings.
+                if (config.chance() >= 1 || noise.unit(x, z, 48, 60) < config.chance())
+                    column(level, pos, height, Blocks.DEEPSLATE, Blocks.DEEPSLATE, 1, (int)config.depth() + depth);
+            }
+            case BASALT_OUTCROPS -> {
+                if (level.getBlockState(pos.below()).is(Blocks.DEEPSLATE)
+                        && noise.field(x, z, 34, 61) + noise.field(x, z, 11, 62) * 0.25 > 0.18)
+                    column(level, pos, height, Blocks.SMOOTH_BASALT, Blocks.SMOOTH_BASALT, 1, 5 + depth);
+            }
             case TERRACES -> {
                 double spacing = 4 + noise.field(x, z, 140, 3) * 1.4;
                 double phase = noise.field(x, z, 85, 4) * 3;
@@ -306,6 +319,13 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
             return;
         }
         if (component == Component.CANOPY_VINES) { canopyVines(level, pos, random); return; }
+        if (component == Component.LICHEN_CARPET) {
+            if (noise.field(pos.getX(), pos.getZ(), 42, 63) + noise.field(pos.getX(), pos.getZ(), 12, 64) * 0.2 > -0.12) {
+                BlockState lichen = Blocks.GLOW_LICHEN.defaultBlockState().setValue(BlockStateProperties.DOWN, true);
+                if (level.isEmptyBlock(pos) && lichen.canSurvive(level, pos)) level.setBlock(pos, lichen, 2);
+            }
+            return;
+        }
         if (component == Component.FLOODED_BAMBOO) {
             if (!(ground.is(ThemedBlocks.PEAT_MUD) || ground.is(Blocks.MUD) || ground.is(Blocks.GRASS_BLOCK)) || noise.field(pos.getX(), pos.getZ(), 24, 34) <= 0.05) return;
             int waterTop = pos.getY();

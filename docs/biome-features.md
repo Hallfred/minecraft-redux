@@ -62,13 +62,15 @@ Each retained custom configured feature selects exactly one `component` on the `
 
 Retained chunk-wide custom passes use an empty placement list; reused vanilla/Redux patches and the meadow spruce placement keep their own placement modifiers. They check the configured feature's presence in each surface column's biome, so underground cave biomes do not suppress surface generation. Shared channel implementations blend across marsh/peat variants. Soil, water, and plant suitability checks still apply.
 
-Preserve component dependencies: channels before soil before floodwater; marble cliffs before grottos before cliff soil; trees before shrubland ground cover; sandy clearings before boulders and cacti. Shared placed features must keep a consistent relative order across biomes. Datagen validates the complete Overworld feature graph.
+Preserve component dependencies: channels before soil before floodwater; marble cliffs before grottos before cliff soil; trees before shrubland ground cover; sandy clearings before boulders and cacti. Shared placed features must keep a consistent relative order across biomes. Keep `golden_grass_patch` last in vegetation: Fabric appends it to vanilla Plains, Sunflower Plains, and Windswept Hills at runtime. Datagen validates the authored graph; runtime GameTests additionally validate the graph after Fabric biome modifications.
 
 Old `theme_*` and `grapevine_fields_vegetation` configured/placed IDs and their old feature types have been removed. Update external datapacks using the table above. Existing chunks keep their blocks; newly generated chunks use independent placement random streams, so exact plant locations and densities can differ from the former combined pass.
 
 ## Validation
 
 Datagen loads the actual worldgen registries, checks feature ordering, runs composed shrubland placement against dry/waterside terrain, and checks standalone lavender in both lavender biomes, biome-boundary exclusion, and standalone shrub isolation. The themed biome GameTests run the new components through each biome's real placed-feature lists, including terrain, wetland floors, springs, trees, and cave/surface boundaries.
+
+World-preset GameTests validate the complete runtime feature graph for normal, large-biome, and amplified presets, and the vanilla parameter-list source retained by older saves. A real noise-world test generates chunks, saves and reopens the world, then generates neighboring chunks. CI runs GameTests alongside the build on both supported Java runtimes. A successful datagen run alone does not validate Fabric's runtime additions.
 
 ## Redundancy audit and removals
 

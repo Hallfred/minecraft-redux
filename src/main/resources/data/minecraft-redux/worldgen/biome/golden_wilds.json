@@ -76,8 +76,8 @@
       "minecraft-redux:subtle_birches",
       "minecraft-redux:highlands/lichen",
       "minecraft:flower_plains",
-      "minecraft-redux:golden_grass_patch",
-      "minecraft:patch_grass_normal"
+      "minecraft:patch_grass_normal",
+      "minecraft-redux:golden_grass_patch"
     ],
     []
   ],

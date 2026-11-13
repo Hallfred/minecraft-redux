@@ -10443,6 +10443,126 @@
                 ],
                 "weirdness": [
                   -1,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.05,
+                  0.4
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.05,
+                  0.4
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.25,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.05,
+                  0.4
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:snowy_taiga",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.05,
+                  0.4
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.65,
                   1
                 ]
               }
@@ -22893,6 +23013,66 @@
                 ],
                 "weirdness": [
                   -0.26666668,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.375
+                ],
+                "humidity": [
+                  0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.375
+                ],
+                "humidity": [
+                  0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.25,
                   0.26666668
                 ]
               }
@@ -25173,6 +25353,66 @@
                 ],
                 "weirdness": [
                   -0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.375
+                ],
+                "humidity": [
+                  0.3,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.375
+                ],
+                "humidity": [
+                  0.3,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.25,
                   0.26666668
                 ]
               }
@@ -26073,6 +26313,36 @@
                 ],
                 "weirdness": [
                   -0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.375
+                ],
+                "humidity": [
+                  0.3,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.15,
                   0.19
                 ]
               }
@@ -27213,6 +27483,126 @@
                 ],
                 "weirdness": [
                   -0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.05,
+                  0.4
+                ],
+                "humidity": [
+                  -0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.05,
+                  0.4
+                ],
+                "humidity": [
+                  -0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.25,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.05,
+                  0.4
+                ],
+                "humidity": [
+                  -0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:snowy_taiga",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.05,
+                  0.4
+                ],
+                "humidity": [
+                  -0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.65,
                   1
                 ]
               }
@@ -27723,6 +28113,126 @@
                 ],
                 "weirdness": [
                   -0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.33,
+                  0.4
+                ],
+                "humidity": [
+                  -0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.33,
+                  0.4
+                ],
+                "humidity": [
+                  -0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.25,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.33,
+                  0.4
+                ],
+                "humidity": [
+                  -0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:wintry_forest",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.33,
+                  0.4
+                ],
+                "humidity": [
+                  -0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.65,
                   1
                 ]
               }
@@ -27843,6 +28353,126 @@
                 ],
                 "weirdness": [
                   -0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.4,
+                  0.5650000000000001
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.4,
+                  0.5650000000000001
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.25,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.4,
+                  0.5650000000000001
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:taiga",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.4,
+                  0.5650000000000001
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.65,
                   1
                 ]
               }
@@ -28113,6 +28743,96 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  -0.11
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.375
+                ],
+                "humidity": [
+                  -0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.155,
+                  0.2
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  -0.11
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.375
+                ],
+                "humidity": [
+                  -0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.155,
+                  0.2
+                ],
+                "weirdness": [
+                  0.25,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  -0.11
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.375
+                ],
+                "humidity": [
+                  -0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.155,
+                  0.2
+                ],
+                "weirdness": [
+                  0.55,
                   0.56666666
                 ]
               }
@@ -28443,6 +29163,96 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.375
+                ],
+                "humidity": [
+                  0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.375
+                ],
+                "humidity": [
+                  0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.25,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.375
+                ],
+                "humidity": [
+                  0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.55,
                   0.56666666
                 ]
               }
@@ -28623,6 +29433,96 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.375
+                ],
+                "humidity": [
+                  0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.375
+                ],
+                "humidity": [
+                  0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.25,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.375
+                ],
+                "humidity": [
+                  0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.55,
                   0.56666666
                 ]
               }
@@ -29493,6 +30393,66 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.375
+                ],
+                "humidity": [
+                  -0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.375
+                ],
+                "humidity": [
+                  -0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.25,
                   0.26666668
                 ]
               }
@@ -29523,6 +30483,66 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.375
+                ],
+                "humidity": [
+                  -0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.375
+                ],
+                "humidity": [
+                  -0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.25,
                   0.26666668
                 ]
               }
@@ -29613,6 +30633,66 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.375
+                ],
+                "humidity": [
+                  0.3,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.375
+                ],
+                "humidity": [
+                  0.3,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.25,
                   0.26666668
                 ]
               }
@@ -29733,6 +30813,66 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.375
+                ],
+                "humidity": [
+                  -0.1,
+                  0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.155,
+                  0.2
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.375
+                ],
+                "humidity": [
+                  -0.1,
+                  0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.155,
+                  0.2
+                ],
+                "weirdness": [
+                  0.25,
                   0.4
                 ]
               }
@@ -29763,6 +30903,66 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.78
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.155,
+                  -0.15
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.78
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.155,
+                  -0.15
+                ],
+                "weirdness": [
+                  0.25,
                   0.26666668
                 ]
               }
@@ -29793,6 +30993,66 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.78
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.15,
+                  0.2
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.78
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.15,
+                  0.2
+                ],
+                "weirdness": [
+                  0.25,
                   0.26666668
                 ]
               }
@@ -30153,6 +31413,96 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.375
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.155,
+                  0.2
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.375
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.155,
+                  0.2
+                ],
+                "weirdness": [
+                  0.25,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.375
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.155,
+                  0.2
+                ],
+                "weirdness": [
+                  0.55,
                   0.56666666
                 ]
               }
@@ -30243,6 +31593,126 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.25,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:snowy_taiga",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.65,
                   1
                 ]
               }
@@ -30393,6 +31863,126 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.4
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.4
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.25,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.4
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:taiga",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.4
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.65,
                   1
                 ]
               }
@@ -30423,6 +32013,126 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.4
+                ],
+                "humidity": [
+                  0.3,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.4
+                ],
+                "humidity": [
+                  0.3,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.25,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.4
+                ],
+                "humidity": [
+                  0.3,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:old_growth_pine_taiga",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.4
+                ],
+                "humidity": [
+                  0.3,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.65,
                   1
                 ]
               }
@@ -30693,6 +32403,126 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.05,
+                  0.5650000000000001
+                ],
+                "humidity": [
+                  -0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.05,
+                  0.5650000000000001
+                ],
+                "humidity": [
+                  -0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.25,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.05,
+                  0.5650000000000001
+                ],
+                "humidity": [
+                  -0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:wintry_forest",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.05,
+                  0.5650000000000001
+                ],
+                "humidity": [
+                  -0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.65,
                   1
                 ]
               }
@@ -30723,6 +32553,126 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.05,
+                  0.5650000000000001
+                ],
+                "humidity": [
+                  -0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.05,
+                  0.5650000000000001
+                ],
+                "humidity": [
+                  -0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.25,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.05,
+                  0.5650000000000001
+                ],
+                "humidity": [
+                  -0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:snowy_taiga",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.05,
+                  0.5650000000000001
+                ],
+                "humidity": [
+                  -0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.65,
                   1
                 ]
               }
@@ -31143,6 +33093,66 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.25,
                   0.4
                 ]
               }
@@ -31263,6 +33273,66 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.155,
+                  -0.15
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.155,
+                  -0.15
+                ],
+                "weirdness": [
+                  0.25,
                   0.4
                 ]
               }
@@ -31293,6 +33363,66 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.15,
+                  0.2
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.15,
+                  0.2
+                ],
+                "weirdness": [
+                  0.25,
                   0.4
                 ]
               }
@@ -31413,6 +33543,96 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.05
+                ],
+                "humidity": [
+                  -0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.05
+                ],
+                "humidity": [
+                  -0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.25,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.05
+                ],
+                "humidity": [
+                  -0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.55,
                   0.56666666
                 ]
               }
@@ -31443,6 +33663,96 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.4
+                ],
+                "humidity": [
+                  -0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.4
+                ],
+                "humidity": [
+                  -0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.25,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.4
+                ],
+                "humidity": [
+                  -0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.55,
                   0.56666666
                 ]
               }
@@ -31533,6 +33843,126 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.05
+                ],
+                "humidity": [
+                  0.3,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.05
+                ],
+                "humidity": [
+                  0.3,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.25,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.05
+                ],
+                "humidity": [
+                  0.3,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:taiga",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.05
+                ],
+                "humidity": [
+                  0.3,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.65,
                   1
                 ]
               }
@@ -32493,6 +34923,126 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.33,
+                  0.4
+                ],
+                "humidity": [
+                  -0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.33,
+                  0.4
+                ],
+                "humidity": [
+                  -0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.25,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.33,
+                  0.4
+                ],
+                "humidity": [
+                  -0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:wintry_forest",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.33,
+                  0.4
+                ],
+                "humidity": [
+                  -0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.65,
                   1
                 ]
               }
@@ -32613,6 +35163,126 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.4,
+                  0.5650000000000001
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.4,
+                  0.5650000000000001
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.25,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.4,
+                  0.5650000000000001
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:taiga",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.4,
+                  0.5650000000000001
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.65,
                   1
                 ]
               }
@@ -33123,6 +35793,66 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.375
+                ],
+                "humidity": [
+                  -0.1,
+                  0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.155,
+                  0.2
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.375
+                ],
+                "humidity": [
+                  -0.1,
+                  0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.155,
+                  0.2
+                ],
+                "weirdness": [
+                  0.25,
                   0.26666668
                 ]
               }
@@ -33153,6 +35883,36 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.155,
+                  -0.15
+                ],
+                "weirdness": [
+                  0.15,
                   0.19
                 ]
               }
@@ -33183,6 +35943,36 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.15,
+                  0.2
+                ],
+                "weirdness": [
+                  0.15,
                   0.19
                 ]
               }
@@ -33303,6 +36093,126 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  -0.2225
+                ],
+                "humidity": [
+                  0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  -0.2225
+                ],
+                "humidity": [
+                  0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.25,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  -0.2225
+                ],
+                "humidity": [
+                  0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:snowy_taiga",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  -0.2225
+                ],
+                "humidity": [
+                  0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.65,
                   1
                 ]
               }
@@ -33333,6 +36243,126 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.4
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.4
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.25,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.4
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:snowy_taiga",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.4
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.65,
                   1
                 ]
               }
@@ -33513,6 +36543,66 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.2225,
+                  0.05
+                ],
+                "humidity": [
+                  -0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.2225,
+                  0.05
+                ],
+                "humidity": [
+                  -0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.25,
                   0.4
                 ]
               }
@@ -33543,6 +36633,66 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.2225,
+                  0.4
+                ],
+                "humidity": [
+                  -0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.2225,
+                  0.4
+                ],
+                "humidity": [
+                  -0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.25,
                   0.4
                 ]
               }
@@ -33933,6 +37083,66 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.78
+                ],
+                "humidity": [
+                  0.5650000000000001,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.78
+                ],
+                "humidity": [
+                  0.5650000000000001,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.25,
                   0.26666668
                 ]
               }
@@ -34053,6 +37263,66 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.78
+                ],
+                "humidity": [
+                  0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.155,
+                  -0.15
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.78
+                ],
+                "humidity": [
+                  0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.155,
+                  -0.15
+                ],
+                "weirdness": [
+                  0.25,
                   0.26666668
                 ]
               }
@@ -34083,6 +37353,66 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.78
+                ],
+                "humidity": [
+                  0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.15,
+                  0.2
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.78
+                ],
+                "humidity": [
+                  0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.15,
+                  0.2
+                ],
+                "weirdness": [
+                  0.25,
                   0.26666668
                 ]
               }
@@ -34323,6 +37653,66 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.2225
+                ],
+                "humidity": [
+                  0.3,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.2225
+                ],
+                "humidity": [
+                  0.3,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.25,
                   0.4
                 ]
               }
@@ -34413,6 +37803,66 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.2225
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.155,
+                  -0.15
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.2225
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.155,
+                  -0.15
+                ],
+                "weirdness": [
+                  0.25,
                   0.4
                 ]
               }
@@ -34443,6 +37893,66 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.2225
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.15,
+                  0.2
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.2225
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.15,
+                  0.2
+                ],
+                "weirdness": [
+                  0.25,
                   0.4
                 ]
               }
@@ -34743,6 +38253,126 @@
                 ],
                 "weirdness": [
                   0.05,
+                  0.15
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  -0.2225
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.15,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  -0.2225
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.25,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  -0.2225
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:snowy_taiga",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  -0.2225
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.65,
                   1
                 ]
               }
@@ -35108,7 +38738,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:wintry_forest",
+              "biome": "minecraft-redux:lichen_woodlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -35133,6 +38763,36 @@
                 ],
                 "weirdness": [
                   0.19,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.78
+                ],
+                "humidity": [
+                  0.5650000000000001,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.25,
                   0.26666668
                 ]
               }
@@ -35228,7 +38888,7 @@
               }
             },
             {
-              "biome": "minecraft:taiga",
+              "biome": "minecraft-redux:lichen_woodlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -35253,12 +38913,42 @@
                 ],
                 "weirdness": [
                   0.19,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.78
+                ],
+                "humidity": [
+                  0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.155,
+                  -0.15
+                ],
+                "weirdness": [
+                  0.25,
                   0.26666668
                 ]
               }
             },
             {
-              "biome": "minecraft:taiga",
+              "biome": "minecraft-redux:lichen_woodlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -35283,6 +38973,36 @@
                 ],
                 "weirdness": [
                   0.19,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -1,
+                  -0.78
+                ],
+                "humidity": [
+                  0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.15,
+                  0.2
+                ],
+                "weirdness": [
+                  0.25,
                   0.26666668
                 ]
               }
@@ -35498,7 +39218,7 @@
               }
             },
             {
-              "biome": "minecraft:taiga",
+              "biome": "minecraft-redux:lichen_woodlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -35523,6 +39243,36 @@
                 ],
                 "weirdness": [
                   0.19,
+                  0.25
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  0.05
+                ],
+                "humidity": [
+                  0.3,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.25,
                   0.4
                 ]
               }
@@ -36098,7 +39848,7 @@
               }
             },
             {
-              "biome": "minecraft:snowy_taiga",
+              "biome": "minecraft-redux:tundra",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -36123,6 +39873,66 @@
                 ],
                 "weirdness": [
                   0.26666668,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.2225,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:snowy_taiga",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.2225,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.65,
                   1
                 ]
               }
@@ -36248,7 +40058,7 @@
               }
             },
             {
-              "biome": "minecraft:taiga",
+              "biome": "minecraft-redux:tundra",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -36273,7 +40083,127 @@
                 ],
                 "weirdness": [
                   0.26666668,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.2225,
+                  0.4
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:taiga",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.2225,
+                  0.4
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.65,
                   1
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.2225,
+                  0.4
+                ],
+                "humidity": [
+                  0.3,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.26666668,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.2225,
+                  0.4
+                ],
+                "humidity": [
+                  0.3,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
                 ]
               }
             },
@@ -36302,7 +40232,7 @@
                   -0.155
                 ],
                 "weirdness": [
-                  0.26666668,
+                  0.65,
                   1
                 ]
               }
@@ -36668,7 +40598,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:wintry_forest",
+              "biome": "minecraft-redux:tundra",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -36693,7 +40623,127 @@
                 ],
                 "weirdness": [
                   0.26666668,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.05,
+                  0.4
+                ],
+                "humidity": [
+                  -0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:wintry_forest",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.05,
+                  0.4
+                ],
+                "humidity": [
+                  -0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.65,
                   1
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.05,
+                  0.4
+                ],
+                "humidity": [
+                  -0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.26666668,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.05,
+                  0.4
+                ],
+                "humidity": [
+                  -0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
                 ]
               }
             },
@@ -36722,7 +40772,7 @@
                   -0.45
                 ],
                 "weirdness": [
-                  0.26666668,
+                  0.65,
                   1
                 ]
               }
@@ -36998,7 +41048,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:wintry_forest",
+              "biome": "minecraft-redux:tundra",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -37028,7 +41078,7 @@
               }
             },
             {
-              "biome": "minecraft:snowy_taiga",
+              "biome": "minecraft-redux:tundra",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -37178,7 +41228,7 @@
               }
             },
             {
-              "biome": "minecraft:taiga",
+              "biome": "minecraft-redux:tundra",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -37208,7 +41258,7 @@
               }
             },
             {
-              "biome": "minecraft:old_growth_pine_taiga",
+              "biome": "minecraft-redux:tundra",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -37748,7 +41798,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:wintry_forest",
+              "biome": "minecraft-redux:tundra",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -37778,7 +41828,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:wintry_forest",
+              "biome": "minecraft-redux:tundra",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -37928,7 +41978,7 @@
               }
             },
             {
-              "biome": "minecraft:taiga",
+              "biome": "minecraft-redux:tundra",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -37958,7 +42008,7 @@
               }
             },
             {
-              "biome": "minecraft:taiga",
+              "biome": "minecraft-redux:tundra",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -38888,7 +42938,7 @@
               }
             },
             {
-              "biome": "minecraft:taiga",
+              "biome": "minecraft-redux:tundra",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -39488,7 +43538,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:wintry_forest",
+              "biome": "minecraft-redux:tundra",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -39513,6 +43563,36 @@
                 ],
                 "weirdness": [
                   0.26666668,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.375
+                ],
+                "humidity": [
+                  0.5650000000000001,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.55,
                   0.56666666
                 ]
               }
@@ -39548,7 +43628,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:birch_taiga",
+              "biome": "minecraft-redux:tundra",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -39788,7 +43868,7 @@
               }
             },
             {
-              "biome": "minecraft:snowy_taiga",
+              "biome": "minecraft-redux:tundra",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -39813,6 +43893,66 @@
                 ],
                 "weirdness": [
                   0.4,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:snowy_taiga",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.65,
                   0.93333334
                 ]
               }
@@ -39938,7 +44078,7 @@
               }
             },
             {
-              "biome": "minecraft:taiga",
+              "biome": "minecraft-redux:tundra",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -39963,7 +44103,127 @@
                 ],
                 "weirdness": [
                   0.4,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.4
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:taiga",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.4
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.65,
                   0.93333334
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.4
+                ],
+                "humidity": [
+                  0.3,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.4,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.4
+                ],
+                "humidity": [
+                  0.3,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
                 ]
               }
             },
@@ -39992,7 +44252,7 @@
                   -0.155
                 ],
                 "weirdness": [
-                  0.4,
+                  0.65,
                   0.93333334
                 ]
               }
@@ -40358,7 +44618,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:wintry_forest",
+              "biome": "minecraft-redux:tundra",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -40383,7 +44643,127 @@
                 ],
                 "weirdness": [
                   0.4,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.4,
+                  0.5650000000000001
+                ],
+                "humidity": [
+                  -0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:wintry_forest",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.4,
+                  0.5650000000000001
+                ],
+                "humidity": [
+                  -0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.65,
                   0.93333334
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.4,
+                  0.5650000000000001
+                ],
+                "humidity": [
+                  -0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.4,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.2,
+                  0.03
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  0.4,
+                  0.5650000000000001
+                ],
+                "humidity": [
+                  -0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
                 ]
               }
             },
@@ -40412,7 +44792,7 @@
                   -0.45
                 ],
                 "weirdness": [
-                  0.4,
+                  0.65,
                   0.93333334
                 ]
               }
@@ -40898,7 +45278,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:birch_taiga",
+              "biome": "minecraft-redux:tundra",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -40923,6 +45303,36 @@
                 ],
                 "weirdness": [
                   0.4,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  -0.11,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.375
+                ],
+                "humidity": [
+                  -0.1,
+                  0.1
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.155,
+                  0.2
+                ],
+                "weirdness": [
+                  0.55,
                   0.56666666
                 ]
               }
@@ -41558,7 +45968,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:wintry_forest",
+              "biome": "minecraft-redux:tundra",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -41583,6 +45993,36 @@
                 ],
                 "weirdness": [
                   0.4,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.375
+                ],
+                "humidity": [
+                  0.5650000000000001,
+                  1
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.55,
                   0.56666666
                 ]
               }
@@ -41708,7 +46148,7 @@
               }
             },
             {
-              "biome": "minecraft:taiga",
+              "biome": "minecraft-redux:tundra",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -41733,12 +46173,42 @@
                 ],
                 "weirdness": [
                   0.4,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.375
+                ],
+                "humidity": [
+                  0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.155,
+                  -0.15
+                ],
+                "weirdness": [
+                  0.55,
                   0.56666666
                 ]
               }
             },
             {
-              "biome": "minecraft:taiga",
+              "biome": "minecraft-redux:tundra",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -41763,6 +46233,36 @@
                 ],
                 "weirdness": [
                   0.4,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.78,
+                  -0.375
+                ],
+                "humidity": [
+                  0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.15,
+                  0.2
+                ],
+                "weirdness": [
+                  0.55,
                   0.56666666
                 ]
               }
@@ -41978,7 +46478,7 @@
               }
             },
             {
-              "biome": "minecraft:old_growth_pine_taiga",
+              "biome": "minecraft-redux:tundra",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -42003,7 +46503,127 @@
                 ],
                 "weirdness": [
                   0.4,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.155,
+                  -0.15
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:old_growth_pine_taiga",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.155,
+                  -0.15
+                ],
+                "weirdness": [
+                  0.65,
                   1
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.15,
+                  0.2
+                ],
+                "weirdness": [
+                  0.4,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.15,
+                  0.2
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
                 ]
               }
             },
@@ -42032,7 +46652,7 @@
                   0.2
                 ],
                 "weirdness": [
-                  0.4,
+                  0.65,
                   1
                 ]
               }
@@ -42668,7 +47288,7 @@
               }
             },
             {
-              "biome": "minecraft:snowy_taiga",
+              "biome": "minecraft-redux:tundra",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -42693,6 +47313,66 @@
                 ],
                 "weirdness": [
                   0.4,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.2225,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:snowy_taiga",
+              "parameters": {
+                "continentalness": [
+                  0.3,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.2225,
+                  0.05
+                ],
+                "humidity": [
+                  0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.65,
                   0.93333334
                 ]
               }
@@ -42908,7 +47588,7 @@
               }
             },
             {
-              "biome": "minecraft:taiga",
+              "biome": "minecraft-redux:tundra",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -42933,6 +47613,66 @@
                 ],
                 "weirdness": [
                   0.4,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  -0.2225
+                ],
+                "humidity": [
+                  0.3,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:taiga",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  -0.2225
+                ],
+                "humidity": [
+                  0.3,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.45,
+                  -0.155
+                ],
+                "weirdness": [
+                  0.65,
                   1
                 ]
               }
@@ -42968,7 +47708,7 @@
               }
             },
             {
-              "biome": "minecraft:old_growth_pine_taiga",
+              "biome": "minecraft-redux:tundra",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -42993,7 +47733,127 @@
                 ],
                 "weirdness": [
                   0.4,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.62,
                   1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  -0.2225
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.155,
+                  -0.15
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:old_growth_pine_taiga",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  -0.2225
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.155,
+                  -0.15
+                ],
+                "weirdness": [
+                  0.65,
+                  1
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:tundra",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  -0.2225
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.15,
+                  0.2
+                ],
+                "weirdness": [
+                  0.4,
+                  0.55
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.62,
+                  1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  -0.2225
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.15,
+                  0.2
+                ],
+                "weirdness": [
+                  0.55,
+                  0.65
                 ]
               }
             },
@@ -43022,7 +47882,7 @@
                   0.2
                 ],
                 "weirdness": [
-                  0.4,
+                  0.65,
                   1
                 ]
               }
@@ -43958,7 +48818,7 @@
               }
             },
             {
-              "biome": "minecraft:snowy_taiga",
+              "biome": "minecraft-redux:lichen_woodlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -43983,7 +48843,67 @@
                 ],
                 "weirdness": [
                   0.56666666,
+                  0.65
+                ]
+              }
+            },
+            {
+              "biome": "minecraft:snowy_taiga",
+              "parameters": {
+                "continentalness": [
+                  0.03,
                   1
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  -0.2225
+                ],
+                "humidity": [
+                  0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.65,
+                  1
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.62
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.375,
+                  0.4
+                ],
+                "humidity": [
+                  0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.56666666,
+                  0.65
                 ]
               }
             },
@@ -44012,7 +48932,7 @@
                   -0.45
                 ],
                 "weirdness": [
-                  0.56666666,
+                  0.65,
                   1
                 ]
               }
@@ -44198,7 +49118,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:wintry_forest",
+              "biome": "minecraft-redux:lichen_woodlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -44223,7 +49143,67 @@
                 ],
                 "weirdness": [
                   0.56666666,
+                  0.65
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:wintry_forest",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.2225,
+                  0.05
+                ],
+                "humidity": [
+                  -0.1,
+                  0.5650000000000001
+                ],
+                "offset": 0,
+                "temperature": [
+                  -1.0047858741932016,
+                  -0.7273929370966008
+                ],
+                "weirdness": [
+                  0.65,
                   1
+                ]
+              }
+            },
+            {
+              "biome": "minecraft-redux:lichen_woodlands",
+              "parameters": {
+                "continentalness": [
+                  0.03,
+                  0.3
+                ],
+                "depth": [
+                  -0.005,
+                  0
+                ],
+                "erosion": [
+                  -0.2225,
+                  0.4
+                ],
+                "humidity": [
+                  -0.1,
+                  0.3
+                ],
+                "offset": 0,
+                "temperature": [
+                  -0.7273929370966008,
+                  -0.45
+                ],
+                "weirdness": [
+                  0.56666666,
+                  0.65
                 ]
               }
             },
@@ -44252,7 +49232,7 @@
                   -0.45
                 ],
                 "weirdness": [
-                  0.56666666,
+                  0.65,
                   1
                 ]
               }

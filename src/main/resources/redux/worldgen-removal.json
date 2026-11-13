@@ -10,8 +10,6 @@
     "minecraft:shipwreck",
     "minecraft:shipwreck_beached",
     "minecraft:village_savanna",
-    "minecraft:village_taiga",
-    "minecraft:village_snowy",
     "minecraft:village_desert"
   ],
   "structure_template_replacements": {
@@ -210,7 +208,6 @@
     "minecraft:jungle_wall_hanging_sign": "minecraft:oak_wall_hanging_sign",
     "minecraft:jungle_leaves": "minecraft-redux:palm_leaves",
     "minecraft:jungle_sapling": "minecraft-redux:palm_sapling",
-    "minecraft:potted_jungle_sapling": "minecraft:potted_oak_sapling",
-    "minecraft:deepslate_copper_ore": "minecraft:deepslate"
+    "minecraft:potted_jungle_sapling": "minecraft:potted_oak_sapling"
   }
 }

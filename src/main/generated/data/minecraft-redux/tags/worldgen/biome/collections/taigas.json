@@ -8,6 +8,7 @@
     "minecraft-redux:rocky_shrubland",
     "minecraft-redux:wintry_forest",
     "minecraft-redux:yellowstone",
+    "minecraft-redux:lichen_woodlands",
     "#minecraft:is_taiga",
     {
       "id": "#c:taiga",

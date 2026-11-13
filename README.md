@@ -9,6 +9,8 @@ Redux's [graphical presentation](docs/graphics.md) combines warm and cool vertex
 
 Biome decoration is composed from [reusable terrain and vegetation features](docs/biome-features.md), with an inventory, categories, and migration table for the former combined biome features.
 
+[Tundra and Lichen Woodlands](docs/tundra.md) add exposed deepslate, iron-bearing basalt, autumn-colored moss and shrubs, and a sparse lichen-covered taiga transition.
+
 For development, reload the Gradle project and launch the IDE's **Minecraft Client** configuration, or run `./gradlew runClient`. The pinned Sodium dependency is loaded automatically; no manual installation in `run/mods` is needed. Update `sodium_version` in `gradle.properties` to change both the development and bundled versions.
 
 Atmosphere tuning in the IDE uses the defaults in `AtmosphereConfig.java`; edit them and relaunch the client. Use `./gradlew runClient -PatmosphereUseConfig=true` to test saved properties instead. Installed clients use their saved atmosphere configuration normally.

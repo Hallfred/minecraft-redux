@@ -1,7 +1,7 @@
 {
   "build.gradle": "688569037faf391323625788576a4f240db993706f2fe7b344188088a5bbe8e5",
-  "scripts/generate-advancements.mjs": "230a2f65dfc14bb4050ed566016f0af15bf99b06651055dba40292ad4a460548",
-  "src/client/java/com/haugen/redux/datagen": "1705bbb10232e0d26e462c7dd110fbe83f569f8bff246d83acfd382b2ab36047",
-  "src/main/java": "cabd2288ec6215840047f128a2b20e5106e857469759c38d4452fee4a087e115",
-  "src/main/resources": "ab720fc9f413501dbfc9a200b33633def7aea92095c7c04b379e01fe2efd85cd"
+  "scripts/generate-advancements.mjs": "3408042e04dad49121c8184b6c261764a89b09cb3db92a12ebc65cae8f69d1cd",
+  "src/client/java/com/haugen/redux/datagen": "4e090264462fb153b4fd3158fe6202de2177721497a56b73dcd573b55078bb5f",
+  "src/main/java": "cc58e238e1e154e5d33bdda52a0c37ba54fccaabfb2645a98aa1f3b862aaa589",
+  "src/main/resources": "06ec1ee16e50e6bd49da65e01c14c7b57b5529cacd05304951317b4a627363c6"
 }

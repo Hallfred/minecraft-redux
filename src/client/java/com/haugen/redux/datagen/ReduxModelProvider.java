@@ -36,6 +36,14 @@ public class ReduxModelProvider extends FabricModelProvider {
 
     @Override
     public void generateBlockStateModels(BlockModelGenerators gen) {
+        for (var block : List.of(com.haugen.redux.content.biome.ThemedBlocks.YELLOW_MOSS,
+                com.haugen.redux.content.biome.ThemedBlocks.ORANGE_MOSS,
+                com.haugen.redux.content.biome.ThemedBlocks.RED_MOSS,
+                com.haugen.redux.content.biome.ThemedBlocks.SMOOTH_BASALT_IRON_ORE)) gen.createTrivialCube(block);
+        for (var block : List.of(com.haugen.redux.content.biome.ThemedBlocks.YELLOW_SHRUB,
+                com.haugen.redux.content.biome.ThemedBlocks.ORANGE_SHRUB,
+                com.haugen.redux.content.biome.ThemedBlocks.STUNTED_RED_SHRUB))
+            gen.createCrossBlock(block, BlockModelGenerators.TintState.NOT_TINTED);
         var materials = new BlockModelGenerators(gen.blockStateOutput,
                 (id, model) -> gen.modelOutput.accept(id, () -> MaterialTextures.model(model.get())),
                 item -> gen.skipAutoItemBlock(net.minecraft.world.level.block.Block.byItem(item)));

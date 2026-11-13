@@ -42,7 +42,7 @@ jobs:
             exit 1
           fi
       - name: build
-        run: ./gradlew build -PgameTestJavaVersion=${{ matrix.runtime }} "-Dorg.gradle.java.installations.paths=${{ steps.runtime.outputs.path }}"
+        run: ./gradlew build runGameTest -PgameTestJavaVersion=${{ matrix.runtime }} "-Dorg.gradle.java.installations.paths=${{ steps.runtime.outputs.path }}"
       - name: capture build artifacts
         uses: actions/upload-artifact@v7
         with:

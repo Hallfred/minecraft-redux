@@ -34,6 +34,8 @@ final class ReduxContentValidation {
                         if (!relative.startsWith("models/")) continue;
                         JsonObject model;
                         try (var reader = Files.newBufferedReader(file)) { model = JsonParser.parseReader(reader).getAsJsonObject(); }
+                        if (relative.startsWith("models/block/glow_lichen"))
+                            net.minecraft.client.renderer.block.model.BlockModel.fromString(model.toString());
                         if (model.has("parent")) requireAsset(roots, "models/", model.get("parent").getAsString(), ".json", file);
                         if (model.has("textures")) for (var entry : model.getAsJsonObject("textures").entrySet()) {
                             requireAsset(roots, "textures/", entry.getValue().getAsString(), ".png", file);
