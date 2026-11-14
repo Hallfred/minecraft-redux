@@ -16,6 +16,7 @@ public final class LandscapeBiomes {
         final WorldGenLevel world;
         final ChunkGenerator generator;
         Function<BlockPos, Holder<Biome>> query;
+        Function<BlockPos, Holder<Biome>> surfaceQuery;
 
         Pass(WorldGenLevel world, ChunkGenerator generator) {
             this.world = world;
@@ -40,6 +41,22 @@ public final class LandscapeBiomes {
         // Most chunks do not invoke a Redux landscape feature; allocate sample arrays lazily.
         if (pass.query == null) pass.query = create(world, generator);
         return pass.query;
+    }
+
+    /** Surface ecology must not turn into a cave biome as a terrain pass lowers the ground. */
+    public static Function<BlockPos, Holder<Biome>> surfaceQuery(WorldGenLevel world, ChunkGenerator generator) {
+        if (!(generator.getBiomeSource() instanceof net.minecraft.world.level.biome.MultiNoiseBiomeSource source)) return query(world, generator);
+        Pass pass = CURRENT.get();
+        if (pass != null && pass.world == world && pass.generator == generator && pass.surfaceQuery != null) return pass.surfaceQuery;
+        var sampler = world.getLevel().getChunkSource().randomState().sampler();
+        var manager = world.getBiomeManager().withDifferentSource(new CachedNoiseBiomeSource((x, y, z) -> {
+            var climate = sampler.sample(x, 0, z);
+            return source.getNoiseBiome(new net.minecraft.world.level.biome.Climate.TargetPoint(climate.temperature(), climate.humidity(),
+                    climate.continentalness(), climate.erosion(), 0, climate.weirdness()));
+        }));
+        Function<BlockPos, Holder<Biome>> result = pos -> manager.getBiome(pos.atY(0));
+        if (pass != null && pass.world == world && pass.generator == generator) pass.surfaceQuery = result;
+        return result;
     }
 
     private static Function<BlockPos, Holder<Biome>> create(WorldGenLevel world, ChunkGenerator generator) {

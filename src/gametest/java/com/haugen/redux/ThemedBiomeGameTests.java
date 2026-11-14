@@ -39,6 +39,54 @@ import java.util.Map;
 
 public class ThemedBiomeGameTests implements FabricGameTest {
     @GameTest(template = EMPTY_STRUCTURE)
+    public void caveVegetationUsesValidPlantsAndFitsLargeChambers(GameTestHelper helper) {
+        var configured = helper.getLevel().registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE);
+        var generator = helper.getLevel().getChunkSource().getGenerator();
+        var dripleaf = configured.get(MinecraftRedux.id("cave/thermal/dripleaf"));
+        var level = helper.getLevel();
+        var plantOrigin = helper.absolutePos(new BlockPos(1, 2, 1));
+        for (var ground : java.util.List.of(Blocks.CLAY, Blocks.MOSS_BLOCK, Blocks.DIRT, Blocks.BLACKSTONE)) {
+            boolean wet = ground == Blocks.DIRT;
+            level.setBlock(plantOrigin.below(), ground.defaultBlockState(), 2);
+            level.setBlock(plantOrigin, (wet ? Blocks.WATER : Blocks.AIR).defaultBlockState(), 2);
+            level.setBlock(plantOrigin.above(), (wet ? Blocks.WATER : Blocks.AIR).defaultBlockState(), 2);
+            level.setBlock(plantOrigin.above(2), Blocks.AIR.defaultBlockState(), 2);
+            boolean placed = dripleaf.place(level, generator, RandomSource.create(7), plantOrigin);
+            if (ground == Blocks.BLACKSTONE) {
+                helper.assertTrue(!placed && level.isEmptyBlock(plantOrigin), "Dripleaf must reject dry blackstone");
+                continue;
+            }
+            var lower = level.getBlockState(plantOrigin);
+            var upper = level.getBlockState(plantOrigin.above());
+            helper.assertTrue(placed && lower.is(Blocks.SMALL_DRIPLEAF) && upper.is(Blocks.SMALL_DRIPLEAF)
+                    && level.isEmptyBlock(plantOrigin.above(2)), "Small dripleaf must have exactly two halves on " + ground);
+            helper.assertTrue(lower.getValue(net.minecraft.world.level.block.DoublePlantBlock.HALF)
+                    == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER
+                    && upper.getValue(net.minecraft.world.level.block.DoublePlantBlock.HALF)
+                    == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER, "Dripleaf halves are malformed");
+            helper.assertTrue(lower.canSurvive(level, plantOrigin) && upper.canSurvive(level, plantOrigin.above()),
+                    "Both dripleaf halves need valid support");
+            helper.assertTrue(lower.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED) == wet
+                    && upper.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED) == wet,
+                    "Dripleaf must preserve the water in each occupied block");
+        }
+        var origin = new BlockPos(8, 16, 8);
+        long logs = 0, leaves = 0;
+        for (int seed = 0; seed < 64; seed++) {
+            var terrain = new Terrain(helper.getLevel(), "tropical_basin", 16, Blocks.MOSS_BLOCK);
+            // A roof makes this a bounded underground chamber, rather than an outdoor tree fixture.
+            for (int x = -8; x < 25; x++) for (int z = -8; z < 25; z++)
+                terrain.blocks.put(new BlockPos(x, 32, z), Blocks.STONE.defaultBlockState());
+            configured.get(MinecraftRedux.id("cave/jungle/trees")).place(terrain.level, generator,
+                    RandomSource.create(seed * 341873128712L + 132897987541L), origin);
+            logs += terrain.blocks.values().stream().filter(block -> block.is(net.minecraft.tags.BlockTags.LOGS)).count();
+            leaves += terrain.blocks.values().stream().filter(block -> block.is(net.minecraft.tags.BlockTags.LEAVES)).count();
+        }
+        helper.assertTrue(logs > 0 && leaves > 0, "Underground jungle trees must grow in chambers with sufficient headroom");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
     public void surfaceChunkPassesRunAboveCaveBiomes(GameTestHelper helper) {
         var registry = helper.getLevel().registryAccess().registryOrThrow(Registries.PLACED_FEATURE);
         var generator = helper.getLevel().getChunkSource().getGenerator();
@@ -120,7 +168,9 @@ public class ThemedBiomeGameTests implements FabricGameTest {
             };
             try (var level = new ServerLevel(server, net.minecraft.Util.backgroundExecutor(), storage,
                     new net.minecraft.world.level.storage.DerivedLevelData(server.getWorldData(), (net.minecraft.world.level.storage.ServerLevelData)helper.getLevel().getLevelData()),
-                    key, stem, progress, false, 1234L, java.util.List.of(), false, null)) {
+                    key, stem, progress, false, net.minecraft.world.level.biome.BiomeManager.obfuscateSeed(1234L), java.util.List.of(), false, null) {
+                @Override public long getSeed() { return 1234L; }
+            }) {
                 int centerX = 0, centerZ = 0;
                 if (wetland.equals(ReduxBiomes.CALANCHI) || wetland.equals(ReduxBiomes.BAMBOO_WETLANDS)) {
                     // FixedBiomeSource changes biome identity, not the noise router's
@@ -206,11 +256,12 @@ public class ThemedBiomeGameTests implements FabricGameTest {
                 if (wetland.equals(ReduxBiomes.CALANCHI)) helper.assertTrue(shortGrassCount > sampledChunks.size() && shortGrassCount < sampledChunks.size() * 32,
                         "Calanchi needs more grass on its expanded soil patches: " + shortGrassCount);
                 // Neighbors may place foliage before this chunk receives its raw terrain pass.
-                var pending = level.getChunkSource().getChunk(32, 32, net.minecraft.world.level.chunk.status.ChunkStatus.CARVERS, true);
+                var pending = level.getChunkSource().getChunk(32, 32, net.minecraft.world.level.chunk.status.ChunkStatus.NOISE, true);
                 BlockPos shortGrass = new BlockPos(518, 105, 520), tallGrass = new BlockPos(520, 105, 520);
                 for (BlockPos plant : java.util.List.of(shortGrass, tallGrass)) {
                     int floor = pending.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, plant.getX() & 15, plant.getZ() & 15);
                     for (int y = Math.min(floor, 104); y < 104; y++) pending.setBlockState(plant.atY(y), Blocks.STONE.defaultBlockState(), false);
+                    for (int y = 105; y < level.getMaxBuildHeight(); y++) pending.setBlockState(plant.atY(y), Blocks.AIR.defaultBlockState(), false);
                     pending.setBlockState(plant.below(), Blocks.GRASS_BLOCK.defaultBlockState(), false);
                 }
                 pending.setBlockState(shortGrass, Blocks.SHORT_GRASS.defaultBlockState(), false);
@@ -219,7 +270,7 @@ public class ThemedBiomeGameTests implements FabricGameTest {
                         net.minecraft.world.level.block.DoublePlantBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER), false);
                 // Direct proto-chunk fixture writes need their pre-feature heightmaps refreshed.
                 Heightmap.primeHeightmaps(pending, java.util.Set.of(Heightmap.Types.OCEAN_FLOOR_WG, Heightmap.Types.WORLD_SURFACE_WG));
-                helper.assertTrue(pending.getPersistedStatus() == net.minecraft.world.level.chunk.status.ChunkStatus.CARVERS, "Grass regression must start before feature generation");
+                helper.assertTrue(pending.getPersistedStatus() == net.minecraft.world.level.chunk.status.ChunkStatus.NOISE, "Grass regression must start before surface terrain generation");
                 level.getChunk(32, 32);
                 for (BlockPos plant : java.util.List.of(shortGrass, tallGrass, tallGrass.above())) {
                     var state = level.getBlockState(plant);
@@ -1365,6 +1416,7 @@ public class ThemedBiomeGameTests implements FabricGameTest {
                 case "getBiomeManager" -> manager;
                 case "getBlockState" -> get((BlockPos)args[0]);
                 case "getFluidState" -> get((BlockPos)args[0]).getFluidState();
+                case "getBlockEntity" -> args.length == 2 ? java.util.Optional.empty() : null;
                 case "isEmptyBlock" -> get((BlockPos)args[0]).isAir();
                 case "scheduleTick" -> { scheduled.add(((BlockPos)args[0]).immutable()); yield null; }
                 case "setBlock", "removeBlock", "destroyBlock" -> {

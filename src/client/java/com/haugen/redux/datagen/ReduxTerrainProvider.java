@@ -22,6 +22,8 @@ import java.util.zip.ZipFile;
 public final class ReduxTerrainProvider implements DataProvider {
 	private static final String PREFIX = "minecraft-redux:";
 	private final FabricDataOutput output;
+	private final java.util.Map<String, JsonElement> generatedDensities = new java.util.HashMap<>();
+	private final java.util.Map<String, String> continentalCopies = new java.util.HashMap<>();
 
 	public ReduxTerrainProvider(FabricDataOutput output) {
 		this.output = output;
@@ -144,7 +146,9 @@ public final class ReduxTerrainProvider implements DataProvider {
 				var surfaceRules = new com.google.gson.JsonArray();
 				surfaceRules.add(net.minecraft.world.level.levelgen.SurfaceRules.RuleSource.CODEC.encodeStart(com.mojang.serialization.JsonOps.INSTANCE,
 						com.haugen.redux.worldgen.ReduxSurfaceRules.makeRules()).getOrThrow());
-				surfaceRules.add(settings.get("surface_rule"));
+				JsonElement inheritedSurfaces = settings.get("surface_rule").deepCopy();
+				inheritBiomeSurfaces(inheritedSurfaces);
+				surfaceRules.add(inheritedSurfaces);
 				var surfaces = new JsonObject(); surfaces.addProperty("type", "minecraft:sequence"); surfaces.add("sequence", surfaceRules);
 				settings.add("surface_rule", surfaces);
 				JsonObject router = settings.getAsJsonObject("noise_router");
@@ -154,6 +158,7 @@ public final class ReduxTerrainProvider implements DataProvider {
 				router.add("fluid_level_floodedness", choice(wetId, 0.5, 1.5, 1, router.get("fluid_level_floodedness")));
 				router.add("barrier", choice(wetId, 0.5, 1.5, -1, router.get("barrier")));
 				save(saves, cache, "minecraft", "noise_settings/" + preset, settings);
+				ContinentalTerrainData.generate(output, cache, saves, preset, settings, generatedDensities, continentalCopies);
 			}
 		} catch (IOException e) {
 			throw new UncheckedIOException(e);
@@ -164,8 +169,26 @@ public final class ReduxTerrainProvider implements DataProvider {
 	}
 
 	private void save(ArrayList<CompletableFuture<?>> saves, CachedOutput cache, String namespace, String path, JsonObject data) {
+		if (path.startsWith("density_function/")) generatedDensities.put(namespace + ":" + path.substring("density_function/".length()), data);
 		saves.add(DataProvider.saveStable(cache, data,
 				output.getOutputFolder().resolve("data/" + namespace + "/worldgen/" + path + ".json")));
+	}
+
+	/** Biome tags do not make vanilla's exact-ID surface predicates recognize Redux variants. */
+	private static void inheritBiomeSurfaces(JsonElement element) {
+		if (element.isJsonArray()) {
+			for (var child : element.getAsJsonArray()) inheritBiomeSurfaces(child);
+		} else if (element.isJsonObject()) {
+			var object = element.getAsJsonObject();
+			if (object.has("type") && object.get("type").getAsString().equals("minecraft:biome")) {
+				var ids = object.getAsJsonArray("biome_is");
+				var parents = ids.asList().stream().map(JsonElement::getAsString).collect(java.util.stream.Collectors.toSet());
+				com.haugen.redux.content.biome.BiomeCatalog.entries().forEach((id, definition) -> {
+					if (parents.contains(definition.vanillaSource().toString())) ids.add(id.toString());
+				});
+			}
+			for (var entry : object.entrySet()) inheritBiomeSurfaces(entry.getValue());
+		}
 	}
 
 	private static JsonObject read(ZipFile vanilla, String path) throws IOException {

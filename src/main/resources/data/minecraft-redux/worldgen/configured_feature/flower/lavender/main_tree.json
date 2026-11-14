@@ -35,7 +35,7 @@
         },
         {
           "data": {
-            "Name": "minecraft-redux:palm_leaves",
+            "Name": "minecraft:jungle_leaves",
             "Properties": {
               "distance": "7",
               "persistent": "false",

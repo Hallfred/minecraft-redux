@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:interpolated",
+  "argument": {
+    "type": "minecraft:add",
+    "argument1": -1,
+    "argument2": {
+      "type": "minecraft:add",
+      "argument1": {
+        "type": "minecraft:mul",
+        "argument1": 12,
+        "argument2": {
+          "type": "minecraft:abs",
+          "argument": "minecraft-redux:continental/minecraft-redux/lava/path"
+        }
+      },
+      "argument2": {
+        "type": "minecraft:abs",
+        "argument": {
+          "type": "minecraft:y_clamped_gradient",
+          "from_value": -1.0,
+          "from_y": -60,
+          "to_value": 1.0,
+          "to_y": -44
+        }
+      }
+    }
+  }
+}

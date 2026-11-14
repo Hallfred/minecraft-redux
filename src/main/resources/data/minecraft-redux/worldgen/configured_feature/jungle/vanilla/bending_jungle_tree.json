@@ -30,7 +30,7 @@
     "foliage_provider": {
       "type": "minecraft:simple_state_provider",
       "state": {
-        "Name": "minecraft-redux:palm_leaves",
+        "Name": "minecraft:jungle_leaves",
         "Properties": {
           "distance": "7",
           "persistent": "false",
@@ -70,7 +70,7 @@
     "trunk_provider": {
       "type": "minecraft:simple_state_provider",
       "state": {
-        "Name": "minecraft-redux:palm_log",
+        "Name": "minecraft:jungle_log",
         "Properties": {
           "axis": "y"
         }

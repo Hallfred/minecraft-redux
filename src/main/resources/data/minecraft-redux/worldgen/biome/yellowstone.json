@@ -33,6 +33,7 @@
       "minecraft-redux:yellowstone/vents"
     ],
     [
+      "minecraft-redux:pools/geyser_spring",
       "minecraft:lake_lava_underground",
       "minecraft:lake_lava_surface"
     ],

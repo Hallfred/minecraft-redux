@@ -16,6 +16,8 @@ public final class ReduxFeatures {
 		Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("water_delta_feature"), new ReduxDeltaFeature(DeltaFeatureConfiguration.CODEC));
 		Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("leveled_random_patch_feature"), new LeveledRandomPatch(LeveledRandomPatchConfig.CODEC));
 		Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("landscape_component"), new LandscapeFeature());
+        Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("cave_surface"), new CaveSurfaceFeature());
+        Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("small_dripleaf"), new SmallDripleafFeature());
         Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("stone_pillars"), new StonePillarFeature());
 	}
 }

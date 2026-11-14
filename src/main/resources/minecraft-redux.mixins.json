@@ -3,6 +3,9 @@
   "package": "com.haugen.redux.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "ContinentalRandomStateMixin",
+    "ContinentalStructureStateMixin",
+    "LandscapeSurfaceMixin",
     "ReduxAdvancementTreeMixin",
     "AdvancementFurnaceResultMixin",
     "AdvancementPlayerTravelMixin",

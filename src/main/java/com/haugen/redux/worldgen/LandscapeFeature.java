@@ -33,6 +33,10 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         SNOW_DRIFTS(Stage.TERRAIN),
         ROLLING_LOWLANDS(Stage.TERRAIN),
         GENTLE_HILLS(Stage.TERRAIN),
+        DESERT_SPIRES(Stage.TERRAIN),
+        STONE_SPIRES(Stage.TERRAIN),
+        WINDSWEPT_SPIRES(Stage.TERRAIN),
+        DUNES(Stage.TERRAIN),
         PALE_CLAY_SOIL(Stage.TERRAIN),
         LOWLAND_SOIL(Stage.TERRAIN),
         WETLAND_CHANNELS(Stage.TERRAIN),
@@ -52,6 +56,7 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         BASALT_OUTCROPS(Stage.TERRAIN),
         LIMESTONE_SPRING(Stage.POOLS),
         GEOTHERMAL_SPRING(Stage.POOLS),
+        GEYSER_SPRING(Stage.POOLS),
         BROAD_CLAY_SPRING(Stage.POOLS),
         CANOPY_VINES(Stage.VEGETATION),
         FLOODED_BAMBOO(Stage.VEGETATION),
@@ -93,6 +98,9 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         WorldGenLevel level = context.level();
         Config config = context.config();
         Component component = config.component();
+        if (component.stage == Stage.TERRAIN && level instanceof net.minecraft.server.level.WorldGenRegion
+                && context.chunkGenerator() instanceof net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator
+                && !LandscapeTerrain.active()) return true;
         RandomSource random = context.random();
         int x0 = context.origin().getX() & ~15, z0 = context.origin().getZ() & ~15;
         LandscapeNoise noise = new LandscapeNoise(level.getSeed());
@@ -103,6 +111,15 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
             default -> { }
         }
         Predicate<BlockPos> edge = component == Component.WETLAND_CHANNELS ? SurfaceFeatureBiomes.family(context) : allowed;
+        int blendRadius = switch (component) {
+            case WETLAND_CHANNELS -> 48;
+            case GENTLE_HILLS -> 24;
+            case DESERT_SPIRES, STONE_SPIRES, WINDSWEPT_SPIRES, DUNES -> 32;
+            case TERRACES, ROLLING_LOWLANDS, MARBLE_CLIFFS, BASIN -> 12;
+            default -> 0;
+        };
+        java.util.function.ToDoubleFunction<BlockPos> edgeWeight = blendRadius == 0 ? pos -> 1
+                : SurfaceFeatureBiomes.edgeWeights(edge, x0, z0, context.origin().getY(), blendRadius);
         if (component.stage == Stage.POOLS || component == Component.ANCIENT_OAK || component == Component.EXPOSED_FOSSIL) {
             boolean broadSpring = component == Component.BROAD_CLAY_SPRING;
             BlockPos center = groundSurface(level, x0 + (broadSpring ? 7 + random.nextInt(2) : 4 + random.nextInt(8)),
@@ -110,6 +127,10 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
             if (StructureClearance.blocksOrigin(level, center) || !allowed.test(center) || random.nextFloat() >= config.chance()) return false;
             switch (component) {
                 case LIMESTONE_SPRING, GEOTHERMAL_SPRING -> spring(level, center, component == Component.GEOTHERMAL_SPRING, noise, allowed);
+                case GEYSER_SPRING -> {
+                    if (center.getY() >= 64 && center.getY() <= 140 && natural(level.getBlockState(center.below())))
+                        pool(level, center, Blocks.CALCITE, true, noise, allowed, false);
+                }
                 case BROAD_CLAY_SPRING -> {
                     if (center.getY() >= 64 && center.getY() <= 140 && natural(level.getBlockState(center.below())))
                         pool(level, center, Blocks.CLAY, false, noise, allowed, true);
@@ -129,7 +150,7 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
                     ? level.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR_WG, new BlockPos(x, 0, z))
                     : groundSurface(level, x, z);
             if (!allowed.test(pos) || StructureClearance.blocksOrigin(level, pos)) continue;
-            if (component.stage == Stage.TERRAIN) terrain(level, pos, config, noise, edge);
+            if (component.stage == Stage.TERRAIN) terrain(level, pos, config, noise, edgeWeight.applyAsDouble(pos));
             else if (pos.getY() < config.maxHeight() && random.nextFloat() < config.chance())
                 decorate(level, pos, component, random, noise, context.chunkGenerator());
         }
@@ -151,18 +172,33 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
     }
     private static void set(WorldGenLevel level, BlockPos pos, Block block) { level.setBlock(pos, block.defaultBlockState(), 2); }
 
-    private static void terrain(WorldGenLevel level, BlockPos pos, Config config, LandscapeNoise noise, Predicate<BlockPos> allowed) {
+    private static void terrain(WorldGenLevel level, BlockPos pos, Config config, LandscapeNoise noise, double edge) {
         if (!natural(level.getBlockState(pos.below()))) return;
         int x = pos.getX(), z = pos.getZ(), height = pos.getY();
         int depth = noise.depth(x, z, 2);
         Component component = config.component();
-        double edge = switch (component) {
-            case TERRACES, ROLLING_LOWLANDS, MARBLE_CLIFFS, BASIN -> biomeEdge(pos, allowed, 12, 2);
-            case WETLAND_CHANNELS -> biomeEdge(pos, allowed, 48, 4);
-            case GENTLE_HILLS -> biomeEdge(pos, allowed, 24, 2);
-            default -> 1;
-        };
         switch (component) {
+            case DESERT_SPIRES, STONE_SPIRES, WINDSWEPT_SPIRES -> {
+                double uplift = 0;
+                int cellX = Math.floorDiv(x, 48), cellZ = Math.floorDiv(z, 48);
+                for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
+                    int cx = cellX + dx, cz = cellZ + dz;
+                    double centerX = cx * 48.0 + 10 + noise.chance(cx, cz, 80) * 28;
+                    double centerZ = cz * 48.0 + 10 + noise.chance(cx, cz, 81) * 28;
+                    double radius = 17 + noise.chance(cx, cz, 82) * 8;
+                    double profile = 1 - smooth(0, radius, Math.hypot(x - centerX, z - centerZ));
+                    uplift = Math.max(uplift, profile * profile * (28 + noise.chance(cx, cz, 83) * 24));
+                }
+                int target = (int) Math.round(height + uplift * edge * smooth(62, 78, height));
+                boolean desert = component == Component.DESERT_SPIRES, grassy = component == Component.WINDSWEPT_SPIRES;
+                Block top = desert ? uplift > 30 ? Blocks.CALCITE : Blocks.SANDSTONE : grassy ? Blocks.GRASS_BLOCK : Blocks.STONE;
+                column(level, pos, target, top, desert ? Blocks.SANDSTONE : grassy ? Blocks.DIRT : Blocks.STONE, 1, 3);
+            }
+            case DUNES -> {
+                double wave = 0.5 + 0.5 * Math.sin((x + noise.field(x, z, 220, 86) * 24) / 34 + z / 190.0);
+                int target = (int) Math.round(height + wave * wave * 12 * edge * smooth(62, 78, height));
+                column(level, pos, target, Blocks.SAND, Blocks.SANDSTONE, 3, 3);
+            }
             case GENTLE_HILLS -> {
                 double hills = 82 + (height - 82) * 0.25 + noise.field(x, z, 112, 70) * 6
                         + noise.field(x, z, 37, 71) * 1.5;
@@ -239,7 +275,7 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
             }
             case MARBLE_CLIFFS -> {
                 double lift = Math.max(0, 83 + noise.field(x, z, 74, 12) * 10 - height);
-                int top = (int)Math.round(height + (Math.min(3, lift) * smooth(0, 0.45, edge)
+                int top = (int)Math.round(height + (Math.min(3, lift) * smooth(0, 0.25, edge)
                         + Math.max(0, lift - 3) * smooth(0.25, 1, edge)) * (1 - smooth(88, 112, height)));
                 if (height >= 60 && height < 112) {
                     double warp = noise.field(x, z, 55, 13) * 5;
@@ -286,19 +322,6 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         }
     }
 
-    private static double biomeEdge(BlockPos pos, Predicate<BlockPos> allowed, int radius, int step) {
-        double weight = 1;
-        for (Direction direction : Direction.Plane.HORIZONTAL) for (int distance = step; distance <= radius; distance += step) {
-            if (allowed.test(pos.relative(direction, distance))) continue;
-            int boundary = distance;
-            if (radius == 48) for (int fine = distance - step + 1; fine < distance; fine++)
-                if (!allowed.test(pos.relative(direction, fine))) { boundary = fine; break; }
-            weight = Math.min(weight, smooth(0, radius, boundary - 1));
-            break;
-        }
-        return weight;
-    }
-
     /** Variable soil horizons stop at cave air and leave existing structures alone. */
     private static void column(WorldGenLevel level, BlockPos original, int target, Block top, Block under, int coverDepth, int subsoilDepth) {
         target = Math.clamp(target, level.getMinBuildHeight() + coverDepth + subsoilDepth, level.getMaxBuildHeight() - 2);
@@ -311,9 +334,13 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
             BlockPos fill = original.atY(y);
             if (level.getBlockState(fill).canBeReplaced()) set(level, fill, under);
         }
+        boolean buildRoof = target < original.getY() && level.getBlockState(original.atY(target - 1)).canBeReplaced();
         for (int dy = 1; dy <= coverDepth + subsoilDepth; dy++) {
             BlockPos at = original.atY(target - dy);
-            if (!natural(level.getBlockState(at))) break;
+            BlockState old = level.getBlockState(at);
+            // Lowering can intersect a noise cave. Build the new soil roof instead of
+            // dropping the apparent floor to the cavern below; coating unchanged ground still stops at cave air.
+            if (!natural(old) && !(buildRoof && old.canBeReplaced())) break;
             set(level, at, dy <= coverDepth ? top : under);
         }
         if (target < original.getY()) {
@@ -333,7 +360,7 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
     static BlockPos groundSurface(WorldGenLevel level, int x, int z) {
         // Decoration must use the updated terrain, not the pre-feature worldgen heightmap.
         BlockPos pos = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
-        for (int i = 0; i < 64 && pos.getY() > level.getMinBuildHeight(); i++) {
+        while (pos.getY() > level.getMinBuildHeight()) {
             BlockState below = level.getBlockState(pos.below());
             if (below.isAir() || below.is(BlockTags.LEAVES) || below.is(BlockTags.LOGS)
                     || below.is(BlockTags.REPLACEABLE_BY_TREES) || below.getBlock() instanceof BushBlock
@@ -487,7 +514,8 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
             } else {
                 // Low banks gradually rejoin the original slope instead of forming a flat circular rim.
                 int top = (int)Math.round(mix(waterY + 1, ground.getY(), smooth(waterEdge, 1.15, radius)));
-                Block bank = broad ? StoneContent.LIMESTONE.base() : lining;
+                Block bank = broad ? StoneContent.LIMESTONE.base() : vent && lining == Blocks.CALCITE
+                        ? radius < 0.85 ? Blocks.YELLOW_TERRACOTTA : radius < 1.0 ? Blocks.ORANGE_TERRACOTTA : Blocks.CALCITE : lining;
                 column(level, ground, top, bank, broad ? bank : Blocks.DIRT, 1 + noise.depth(x, z, 28) / 2, 2);
             }
         }

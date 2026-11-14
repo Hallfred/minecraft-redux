@@ -72,6 +72,11 @@ public final class StructureTerrain {
         } else if (structure.type() == StructureType.SWAMP_HUT || structure.type() == StructureType.JUNGLE_TEMPLE
                 || structure.type() == StructureType.DESERT_PYRAMID) {
             shifts.add(entrance - bounds.minY());
+        } else if (structure.type() == StructureType.STRONGHOLD
+                && com.haugen.redux.worldgen.continent.ContinentalDensity.model(context.randomState()) != null) {
+            // A continent has one progression site. Retain its portal layout and seek a dry depth
+            // before rejecting it because an aquifer intersects the default deep anchor.
+            for (int dy = 0; dy <= 48; dy += 4) shifts.add(dy);
         } else shifts.add(0);
 
         boolean deferredVanillaGrounding = structure.type() == StructureType.OCEAN_RUIN || structure.type() == StructureType.SHIPWRECK

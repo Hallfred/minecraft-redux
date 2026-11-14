@@ -122,10 +122,11 @@ public class WorldPresetGameTests implements FabricGameTest {
     @GameTest(template = EMPTY_STRUCTURE)
     public void terrainPresetsKeepTheirSettingsAndReduxBiomes(GameTestHelper helper) {
         var presets = helper.getLevel().registryAccess().registryOrThrow(Registries.WORLD_PRESET);
-        for (var entry : java.util.Map.of(WorldPresets.NORMAL, NoiseGeneratorSettings.OVERWORLD,
-                WorldPresets.LARGE_BIOMES, NoiseGeneratorSettings.LARGE_BIOMES, WorldPresets.AMPLIFIED, NoiseGeneratorSettings.AMPLIFIED).entrySet()) {
+        for (var entry : java.util.Map.of(WorldPresets.NORMAL, "overworld",
+                WorldPresets.LARGE_BIOMES, "large_biomes", WorldPresets.AMPLIFIED, "amplified").entrySet()) {
             var generator = presets.getHolderOrThrow(entry.getKey()).value().createWorldDimensions().overworld();
-            helper.assertTrue(generator instanceof NoiseBasedChunkGenerator noise && noise.stable(entry.getValue()),
+            var settings = ResourceKey.create(Registries.NOISE_SETTINGS, MinecraftRedux.id("continents_" + entry.getValue()));
+            helper.assertTrue(generator instanceof NoiseBasedChunkGenerator noise && noise.stable(settings),
                     "World preset must retain its matching noise settings: " + entry.getKey().location());
             for (var biome : ReduxBiomes.keys()) helper.assertTrue(generator.getBiomeSource().possibleBiomes().stream().anyMatch(holder -> holder.is(biome)),
                     "Terrain preset must retain Redux biome " + biome.location());

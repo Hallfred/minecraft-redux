@@ -33,6 +33,7 @@
   },
   "features": [
     [
+      "minecraft-redux:cave/desert_caves/surfaces",
       "minecraft-redux:cave/desert/floors",
       "minecraft-redux:cave/desert/sand_slope"
     ],
@@ -41,7 +42,6 @@
       "minecraft:lake_lava_surface"
     ],
     [
-      "minecraft-redux:cave/desert/dead_bush",
       "minecraft-redux:cave/desert/lava",
       "minecraft:amethyst_geode"
     ],
@@ -87,7 +87,8 @@
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane",
-      "minecraft:patch_pumpkin"
+      "minecraft:patch_pumpkin",
+      "minecraft-redux:cave/desert/dead_bush"
     ],
     [
       "minecraft:freeze_top_layer"

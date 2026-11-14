@@ -83,7 +83,7 @@ public class ContentRemovalGameTests implements FabricGameTest {
                 "Replacing stairs must retain orientation, shape, half and contained water");
         var log = Blocks.STRIPPED_JUNGLE_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z);
         var replacedLog = policy.replaceGeneratedBlock(log);
-        helper.assertTrue(replacedLog.is(com.haugen.redux.registry.ReduxBlocks.PALM_LOG)
+        helper.assertTrue(replacedLog.is(Blocks.JUNGLE_LOG)
                         && replacedLog.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Z,
                 "Replacing stripped logs must retain their axis");
         helper.assertTrue(policy.replaceGeneratedBlock(Blocks.WHITE_CONCRETE_POWDER.defaultBlockState()).is(Blocks.SAND),

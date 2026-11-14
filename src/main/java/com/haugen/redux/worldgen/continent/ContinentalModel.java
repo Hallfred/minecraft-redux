@@ -1,0 +1,143 @@
+package com.haugen.redux.worldgen.continent;
+
+/**
+ * Pure coordinate geography. No chunk reads, mutable RNG, world references or generation-order state.
+ * Noise is smooth value noise with independent salted channels. All lengths are in blocks.
+ */
+public final class ContinentalModel {
+    public record Continent(int x, int z, double centerX, double centerZ, double radiusX, double radiusZ, long identity) {}
+    public record Sample(Continent continent, double mainlandDistance, double continentalness,
+                         double temperature, double humidity, double erosion, double weirdness,
+                         double mountains, double riverDistance) {}
+    private static final int CACHE_SIZE = 2048;
+    private static final class Cache {
+        final long[] keys = new long[CACHE_SIZE];
+        final Sample[] samples = new Sample[CACHE_SIZE];
+    }
+    private final long seed;
+    private final ContinentSettings settings;
+    private final ThreadLocal<Cache> cache = ThreadLocal.withInitial(Cache::new);
+
+    public ContinentalModel(long seed, ContinentSettings settings) { this.seed = seed; this.settings = settings; }
+    public ContinentSettings settings() { return settings; }
+    public int cellX(double x) { return (int) Math.floor(x / settings.spacingX() + 0.5); }
+    public int cellZ(double z) { return (int) Math.floor(z / settings.spacingZ() + 0.5); }
+
+    public Continent continent(int x, int z) {
+        long id = hash(seed ^ (long) x * 341873128712L ^ (long) z * 132897987541L);
+        // The origin continent is centered near spawn, as are all other continents near their cell centers.
+        return new Continent(x, z, (double) x * settings.spacingX() + signed(id, 1) * 320,
+                (double) z * settings.spacingZ() + signed(id, 2) * 320,
+                settings.width() * (0.44 + unit(id, 3) * 0.12),
+                settings.length() * (0.44 + unit(id, 4) * 0.12), id);
+    }
+
+    public Sample sample(int x, int z) {
+        long key = (long) x << 32 ^ (z & 0xffffffffL);
+        int slot = (int) hash(key) & (CACHE_SIZE - 1);
+        Cache local = cache.get();
+        if (local.samples[slot] != null && local.keys[slot] == key) return local.samples[slot];
+        Sample result = compute(x, z);
+        local.keys[slot] = key;
+        local.samples[slot] = result;
+        return result;
+    }
+
+    private Sample compute(int x, int z) {
+        int cellX = cellX(x), cellZ = cellZ(z);
+        double warpX = noise(x, z, 1900, 10) * 440;
+        double warpZ = noise(x, z, 1900, 11) * 440;
+        double coast = noise(x, z, 1400, 12) * 0.18 + noise(x, z, 420, 13) * 0.06;
+        Continent owner = null;
+        double distance = -Double.MAX_VALUE;
+        // Nine cells suffice even at maximum shape distortion; owner changes only offshore.
+        for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
+            Continent candidate = continent(cellX + dx, cellZ + dz);
+            double u = (x + warpX - candidate.centerX()) / candidate.radiusX();
+            double v = (z + warpZ - candidate.centerZ()) / candidate.radiusZ();
+            // Continent-specific shear gives peninsulas and different orientations without rotating latitude.
+            u += signed(candidate.identity(), 5) * 0.26 * v;
+            double angle = Math.atan2(v, u);
+            double lobes = 0.12 * Math.sin(angle * 3 + unit(candidate.identity(), 40) * 6.28)
+                    + 0.08 * Math.cos(angle * 2 + unit(candidate.identity(), 41) * 6.28);
+            double edge = (1 + coast + lobes - Math.sqrt(u * u + v * v)) * Math.min(candidate.radiusX(), candidate.radiusZ());
+            // Reserve a connected ocean corridor even when neighboring peninsulas point at each other.
+            edge = Math.min(edge, settings.spacingX() * 0.5 - settings.oceanGap() * 0.35 - Math.abs(x - (double) candidate.x() * settings.spacingX()));
+            edge = Math.min(edge, settings.spacingZ() * 0.5 - settings.oceanGap() * 0.35 - Math.abs(z - (double) candidate.z() * settings.spacingZ()));
+            if (edge > distance) { distance = edge; owner = candidate; }
+        }
+        double landDistance = distance;
+        // Small, low islands and archipelagos. Keep their height separate from the major mainland mask.
+        double islandThreshold = 0.70 - Math.max(0, noise(x, z, 2600, 16)) * 0.45;
+        double islands = (noise(x, z, 330, 14) - islandThreshold) * 2600;
+        landDistance = Math.max(landDistance, islands);
+        // Rare broad inland lakes. This cannot remove the continent's central spine or spawn area.
+        double lake = noise(x, z, 620, 15);
+        double lakeMask = smooth(400, 800, distance)
+                * smooth(owner.radiusX() * 0.22, owner.radiusX() * 0.35, Math.abs(x - owner.centerX()));
+        landDistance = mix(landDistance, Math.min(landDistance, (0.76 - lake) * 6000), lakeMask);
+        double continents = clamp(-0.11 + landDistance / (landDistance < 0 ? 1250 : 2500), -0.95, 0.72);
+        // The original rare-island climate cells use C < -1.05. Reserve that range for
+        // isolated offshore island cores; using it on mainland would confuse ocean separation.
+        double rareProvince = smooth(0.55, 0.75, noise(x, z, 4100, 51)) * (1 - smooth(-1200, -500, distance));
+        if (rareProvince > 0) {
+            double islandContinents = -0.95 - 0.17 * smooth(-60, 180, islands);
+            continents = mix(continents, islandContinents, rareProvince);
+        }
+        double localX = x - owner.centerX(), localZ = z - owner.centerZ();
+        double latitude = localZ / owner.radiusZ();
+        double bend = noise(x, z, settings.climateScale(), 20) * 0.13;
+        double temperature = latitude * 1.2 + bend + signed(owner.identity(), 6) * 0.04;
+        double humidity = clamp(noise(x, z, settings.humidityScale(), 21) * 1.5
+                + noise(x, z, settings.humidityScale() * 2.8, 22) * 0.3 + signed(owner.identity(), 7) * 0.18, -1, 1);
+        // A long, wandering belt, with foothills. Height varies along it instead of independent peak blobs.
+        double axis = owner.radiusX() * (signed(owner.identity(), 8) * 0.30
+                + 0.20 * Math.sin(localZ / (owner.radiusZ() * 0.62) + unit(owner.identity(), 9) * 6.28));
+        axis += noise(x, z, 1300, 23) * 210;
+        double mountains = (1 - smooth(120, 900, Math.abs(localX - axis))) * smooth(80, 900, landDistance);
+        mountains *= 0.70 + noise(x, z, 950, 24) * 0.25;
+        // Two continuous drainage corridors traverse the mainland to both coasts.
+        double river = Double.MAX_VALUE;
+        for (int branch = -1; branch <= 1; branch += 2) {
+            double riverZ = branch * owner.radiusZ() * 0.36 + localX * signed(owner.identity(), 10 + branch) * 0.12
+                    + noise(x, (int) owner.centerZ(), 1300, 30 + branch) * 250;
+            river = Math.min(river, Math.abs(localZ - riverZ));
+        }
+        double valley = 1 - smooth(35, 180, river);
+        mountains *= 1 - valley;
+        double erosion = clamp(0.42 + noise(x, z, 1000, 25) * 0.52 - mountains * 1.60 + valley * 0.25, -1, 1);
+        double rockyCoast = (1 - smooth(0, 650, Math.abs(distance))) * smooth(0.05, 0.65, noise(x, z, 1200, 27));
+        erosion = clamp(erosion - rockyCoast * 1.1, -1, 1);
+        double regional = noise(x, z, 1000, 26);
+        double weirdness = (regional < 0 ? -1 : 1) * (0.22 + Math.abs(regional) * 0.72);
+        weirdness = mix(weirdness, Math.copySign(0.666, weirdness), smooth(0.15, 0.6, mountains));
+        weirdness *= 1 - valley;
+        // A local lapse rate follows the terrain-producing mountain belt, including southern alpine regions.
+        temperature = clamp(temperature - mountains * 0.65, -1, 1);
+        return new Sample(owner, distance, continents, temperature, humidity, erosion, weirdness, mountains, river);
+    }
+
+    public double noise(double x, double z, double scale, int channel) {
+        double u = x / scale, v = z / scale;
+        int ix = (int) Math.floor(u), iz = (int) Math.floor(v);
+        double tx = smooth(0, 1, u - ix), tz = smooth(0, 1, v - iz);
+        return mix(mix(lattice(ix, iz, channel), lattice(ix + 1, iz, channel), tx),
+                mix(lattice(ix, iz + 1, channel), lattice(ix + 1, iz + 1, channel), tx), tz);
+    }
+    private double lattice(int x, int z, int channel) {
+        return signed(seed ^ (long) x * 341873128712L ^ (long) z * 132897987541L, channel);
+    }
+    private static long hash(long value) {
+        value = (value ^ (value >>> 30)) * 0xbf58476d1ce4e5b9L;
+        value = (value ^ (value >>> 27)) * 0x94d049bb133111ebL;
+        return value ^ (value >>> 31);
+    }
+    private static double unit(long value, int salt) { return (hash(value + salt * 0x9e3779b97f4a7c15L) >>> 11) * 0x1.0p-53; }
+    private static double signed(long value, int salt) { return unit(value, salt) * 2 - 1; }
+    public static double clamp(double value, double min, double max) { return Math.max(min, Math.min(max, value)); }
+    private static double mix(double a, double b, double t) { return a + (b - a) * t; }
+    private static double smooth(double min, double max, double value) {
+        double t = clamp((value - min) / (max - min), 0, 1);
+        return t * t * (3 - 2 * t);
+    }
+}

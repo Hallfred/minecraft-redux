@@ -36,7 +36,9 @@
     "water_fog_color": 329011
   },
   "features": [
-    [],
+    [
+      "minecraft-redux:terrain/dunes"
+    ],
     [
       "minecraft:lake_lava_underground",
       "minecraft:lake_lava_surface"

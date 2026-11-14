@@ -27,6 +27,7 @@
   },
   "features": [
     [
+      "minecraft-redux:cave/ice_caves/surfaces",
       "minecraft-redux:cave/ice/icicle",
       "minecraft-redux:cave/ice/puddle"
     ],

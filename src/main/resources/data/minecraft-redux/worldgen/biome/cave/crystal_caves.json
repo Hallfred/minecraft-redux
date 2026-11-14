@@ -30,7 +30,9 @@
     "water_fog_color": 329011
   },
   "features": [
-    [],
+    [
+      "minecraft-redux:cave/crystal_caves/surfaces"
+    ],
     [
       "minecraft:lake_lava_underground",
       "minecraft:lake_lava_surface"

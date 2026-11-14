@@ -27,6 +27,7 @@
   },
   "features": [
     [
+      "minecraft-redux:terrain/stone_spires",
       "minecraft-redux:spires/cliff",
       "minecraft-redux:spires/dripstone"
     ],

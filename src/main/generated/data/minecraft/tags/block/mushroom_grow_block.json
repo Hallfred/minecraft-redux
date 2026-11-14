@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft-redux:luminous_moss",
+    "minecraft:gravel",
+    "minecraft:moss_block"
+  ]
+}

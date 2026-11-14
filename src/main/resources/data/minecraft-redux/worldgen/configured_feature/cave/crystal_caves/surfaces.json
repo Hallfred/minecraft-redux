@@ -1,0 +1,6 @@
+{
+  "type": "minecraft-redux:cave_surface",
+  "config": {
+    "material": "crystal"
+  }
+}

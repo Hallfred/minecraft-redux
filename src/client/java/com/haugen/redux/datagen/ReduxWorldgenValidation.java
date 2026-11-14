@@ -56,6 +56,13 @@ public final class ReduxWorldgenValidation {
 					RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY), RegistryDataLoader.WORLDGEN_REGISTRIES);
 			ReduxGrapevineValidation.verify(resources, registries);
 			ReduxContentValidation.verify(resources, registries);
+			// RegistryDataLoader resolves tag holders but does not populate them like a server reload does.
+			var biomeRegistry = registries.registryOrThrow(Registries.BIOME);
+			var biomeTags = new net.minecraft.tags.TagLoader<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>>(
+					biomeRegistry::getHolder, "tags/worldgen/biome").loadAndBuild(resources);
+			biomeRegistry.bindTags(biomeTags.entrySet().stream().collect(java.util.stream.Collectors.toMap(
+					entry -> net.minecraft.tags.TagKey.create(Registries.BIOME, entry.getKey()), entry -> List.copyOf(entry.getValue()))));
+			ContinentalValidation.verify(generated, registries);
 			verifyPlacementSpread(registries);
 			verifyStructureRarity(registries);
 			verifyStrongholds(registries);

@@ -25,7 +25,8 @@
       "allowed_search_condition": {
         "type": "minecraft:matching_blocks",
         "blocks": [
-          "minecraft:air"
+          "minecraft:air",
+          "minecraft:cave_air"
         ]
       },
       "direction_of_search": "down",
@@ -33,6 +34,11 @@
       "target_condition": {
         "type": "minecraft:solid"
       }
+    },
+    {
+      "type": "minecraft:random_offset",
+      "xz_spread": 0,
+      "y_spread": 1
     },
     {
       "type": "minecraft:noise_based_count",

@@ -80,13 +80,13 @@ public class CommandVisibilityGameTests implements FabricGameTest {
         var argument = ResourceOrTagArgument.resourceOrTag(context, Registries.BIOME);
         var target = argument.parse(new StringReader("#" + mixed));
         var registry = world.registryAccess().registryOrThrow(Registries.BIOME);
-        var jungle = registry.getHolderOrThrow(Biomes.JUNGLE);
-        helper.assertTrue(registry.getTag(TagKey.create(Registries.BIOME, mixed)).orElseThrow().contains(jungle),
+        var removedBiome = registry.getHolderOrThrow(Biomes.SAVANNA);
+        helper.assertTrue(registry.getTag(TagKey.create(Registries.BIOME, mixed)).orElseThrow().contains(removedBiome),
                 "The underlying datapack tag must keep its original compatibility membership");
-        helper.assertTrue(target.test(registry.getHolderOrThrow(Biomes.PLAINS)) && !target.test(jungle),
+        helper.assertTrue(target.test(registry.getHolderOrThrow(Biomes.PLAINS)) && !target.test(removedBiome),
                 "Mixed command tags must match surviving members only");
         var lookup = context.lookupOrThrow(Registries.BIOME).get(TagKey.create(Registries.BIOME, mixed)).orElseThrow();
-        helper.assertTrue(lookup.size() == 1 && !lookup.contains(jungle), "Both tag iteration and membership must be filtered");
+        helper.assertTrue(lookup.size() == 1 && !lookup.contains(removedBiome), "Both tag iteration and membership must be filtered");
         var biomeTags = suggestions(helper, "locate biome #minecraft-redux-gametest:");
         helper.assertTrue(biomeTags.contains("#" + mixed) && !biomeTags.contains("#" + removed), "Hide tags without surviving targets");
         var structureTags = suggestions(helper, "locate structure #minecraft-redux-gametest:");
@@ -147,7 +147,7 @@ public class CommandVisibilityGameTests implements FabricGameTest {
         members.add(registry.getHolderOrThrow(Biomes.PLAINS));
         helper.assertTrue(target.test(members.getFirst()), "A parsed command must see members bound later during reload");
         members.clear();
-        members.add(registry.getHolderOrThrow(Biomes.JUNGLE));
+        members.add(registry.getHolderOrThrow(Biomes.SAVANNA));
         helper.assertTrue(!target.test(members.getFirst()) && context.lookupOrThrow(Registries.BIOME).listTags().findAny().isEmpty(),
                 "A rebound tag containing only removed members must stop matching and disappear from suggestions");
         helper.succeed();

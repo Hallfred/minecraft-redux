@@ -1,0 +1,7 @@
+{
+  "type": "minecraft-redux:landscape_component",
+  "config": {
+    "component": "geyser_spring",
+    "chance": 1.0
+  }
+}

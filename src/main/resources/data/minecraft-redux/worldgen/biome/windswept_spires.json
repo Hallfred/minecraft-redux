@@ -21,6 +21,7 @@
   },
   "features": [
     [
+      "minecraft-redux:terrain/windswept_spires",
       "minecraft-redux:canyon/cliff/grass_upper",
       "minecraft-redux:canyon/cliff/grass_lower"
     ],

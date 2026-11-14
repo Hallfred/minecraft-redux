@@ -14,6 +14,7 @@ public abstract class StructureTerrainMixin {
     private Optional<Structure.GenerationStub> redux$requireSuitableTerrain(Optional<Structure.GenerationStub> candidate,
                                                                            Structure.GenerationContext context) {
         var structure = (Structure) (Object) this;
+        if (!com.haugen.redux.worldgen.continent.ContinentalStructures.allows(structure, context)) return Optional.empty();
         var result = StructureTerrain.validate(structure, context, candidate);
         if (result.isPresent() || structure.biomes().size() == 0
                 || !(structure instanceof net.minecraft.world.level.levelgen.structure.structures.JigsawStructure jigsaw)) return result;

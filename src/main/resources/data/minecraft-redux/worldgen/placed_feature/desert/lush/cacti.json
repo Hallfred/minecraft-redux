@@ -107,7 +107,8 @@
                 {
                   "type": "minecraft:matching_blocks",
                   "blocks": [
-                    "minecraft:sand"
+                    "minecraft:sand",
+                    "minecraft:red_sand"
                   ],
                   "offset": [
                     0,

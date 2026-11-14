@@ -29,6 +29,7 @@
   },
   "features": [
     [
+      "minecraft-redux:terrain/desert_spires",
       "minecraft-redux:desert/spires/calcite_tip",
       "minecraft-redux:canyon/sandstone/sandstone",
       "minecraft-redux:canyon/sandstone/cliff",

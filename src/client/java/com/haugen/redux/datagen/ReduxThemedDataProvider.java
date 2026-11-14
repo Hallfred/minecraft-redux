@@ -31,6 +31,7 @@ final class ReduxThemedDataProvider implements DataProvider {
         tag("block", "minecraft", "mineable/pickaxe", "marble", "marble_bricks", "marble_pillar", "spring_limestone", "steam_vent", "charred_wood", "fulgurite");
         tag("block", "minecraft", "needs_diamond_tool", "charred_wood");
         tag("block", "minecraft", "dirt", "luminous_moss", "peat_mud");
+        tag("block", "minecraft", "mushroom_grow_block", "luminous_moss");
         tag("block", "minecraft", "bamboo_plantable_on", "peat_mud");
         tag("block", "minecraft", "replaceable_by_trees", "ash");
         tag("block", "minecraft", "flower_pots", "potted_golden_grass");

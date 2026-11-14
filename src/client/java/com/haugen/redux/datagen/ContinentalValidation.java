@@ -1,0 +1,167 @@
+package com.haugen.redux.datagen;
+
+import com.haugen.redux.MinecraftRedux;
+import com.haugen.redux.registry.ReduxBiomes;
+import com.haugen.redux.worldgen.continent.ContinentalDensity;
+import com.haugen.redux.worldgen.continent.ContinentalModel;
+import com.haugen.redux.worldgen.continent.ContinentalStrongholds;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
+import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
+import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+
+import javax.imageio.ImageIO;
+import java.awt.Color;
+import java.awt.image.BufferedImage;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.HashSet;
+
+/** Reproducible maps and engine-level checks, run by the normal datagen verification pipeline. */
+final class ContinentalValidation {
+    static void verify(Path generated, RegistryAccess registries) {
+        Path reports = generated.toAbsolutePath().getParent().getParent().getParent().resolve("build/reports/continents");
+        var presets = registries.registryOrThrow(Registries.WORLD_PRESET);
+        var allSeen = new HashSet<net.minecraft.resources.ResourceLocation>();
+        for (long seed : new long[]{1, 8675309, -2026}) {
+            var generator = (NoiseBasedChunkGenerator) presets.getOrThrow(WorldPresets.NORMAL).createWorldDimensions().overworld();
+            var key = ResourceKey.create(Registries.NOISE_SETTINGS, MinecraftRedux.id("continents_overworld"));
+            var state = RandomState.create(registries.lookupOrThrow(Registries.NOISE_SETTINGS).getOrThrow(key).value(),
+                    registries.lookupOrThrow(Registries.NOISE), seed);
+            var model = ContinentalDensity.model(state);
+            require(model != null, "Continental seed binding did not run");
+            var fresh = new ContinentalModel(seed, model.settings());
+            verifyMountainHeights(model, generator, state, seed);
+            verifyRiverWater(model, generator, state);
+            for (int z = -16000; z <= 16000; z += 256)
+                require(model.sample(model.settings().spacingX() / 2, z).mainlandDistance() < -model.settings().oceanGap() * 0.3,
+                        "Neighboring major continents merged across their ocean corridor");
+            var stronghold = registries.registryOrThrow(Registries.STRUCTURE)
+                    .get(net.minecraft.resources.ResourceLocation.withDefaultNamespace("stronghold"));
+            var placement = new ContinentalStrongholds(model, generator.getBiomeSource(), state.sampler(), stronghold);
+            for (int cx = -1; cx <= 1; cx++) for (int cz = -1; cz <= 1; cz++) {
+                var continent = model.continent(cx, cz);
+                int[] zones = new int[5];
+                for (int dx = (int) -continent.radiusX(); dx <= continent.radiusX(); dx += 256)
+                    for (int dz = (int) -continent.radiusZ(); dz <= continent.radiusZ(); dz += 256) {
+                        var region = model.sample((int) continent.centerX() + dx, (int) continent.centerZ() + dz);
+                        if (region.continentalness() <= 0 || !region.continent().equals(continent)) continue;
+                        double t = region.temperature();
+                        zones[t < -0.45 ? 0 : t < -0.15 ? 1 : t < 0.2 ? 2 : t < 0.55 ? 3 : 4]++;
+                    }
+                require(java.util.Arrays.stream(zones).allMatch(count -> count >= 12), "Continent lacks a meaningful climate zone: " + java.util.Arrays.toString(zones));
+                int x = (int) (continent.centerX() + continent.radiusX() * 0.40);
+                double north = model.sample(x, (int) (continent.centerZ() - continent.radiusZ() * 0.75)).temperature();
+                double south = model.sample(x, (int) (continent.centerZ() + continent.radiusZ() * 0.75)).temperature();
+                require(north + 0.6 < south, "North/south climate direction reversed: " + seed + " " + continent);
+                var pos = placement.getPotentialStructureChunk(seed, (int) continent.centerX() >> 4, (int) continent.centerZ() >> 4);
+                var site = model.sample(pos.getMiddleBlockX(), pos.getMiddleBlockZ());
+                require(site.mainlandDistance() > 500 && site.temperature() < -0.25, "Stronghold lost cold mainland site");
+                require(placement.getPotentialStructureChunk(seed, pos.x, pos.z).equals(pos), "Stronghold candidate does not own its cell");
+                require(placement.isStructureChunk(net.minecraft.world.level.chunk.ChunkGeneratorStructureState.createForNormal(
+                        state, seed, generator.getBiomeSource(), registries.lookupOrThrow(Registries.STRUCTURE_SET)), pos.x, pos.z),
+                        "Stronghold placement disagrees with locate");
+                // Check real structure starts, including Redux's existing terrain safeguards and portal-room retry loop.
+                var context = new net.minecraft.world.level.levelgen.structure.Structure.GenerationContext(registries, generator,
+                        generator.getBiomeSource(), state, null, seed, pos, LevelHeightAccessor.create(-64, 384), stronghold.biomes()::contains);
+                var result = stronghold.findValidGenerationPoint(context);
+                require(result.isPresent(), "Continental stronghold failed at " + pos + " seed=" + seed);
+                require(result.orElseThrow().getPiecesBuilder().build().pieces().stream().anyMatch(piece ->
+                        piece instanceof net.minecraft.world.level.levelgen.structure.structures.StrongholdPieces.PortalRoom), "Stronghold lost its portal room");
+            }
+            var climate = new BufferedImage(512, 512, BufferedImage.TYPE_INT_RGB);
+            var biomes = new BufferedImage(512, 512, BufferedImage.TYPE_INT_RGB);
+            var seen = new java.util.TreeSet<String>();
+            int oceanColumns = 0, landColumns = 0, lakeColumns = 0;
+            long start = System.nanoTime();
+            for (int pz = 0; pz < 512; pz++) for (int px = 0; px < 512; px++) {
+                int x = (px - 256) * 64, z = (pz - 256) * 64;
+                var sample = model.sample(x, z);
+                if ((px & 63) == 0 && (pz & 63) == 0) {
+                    require(sample.equals(fresh.sample(x, z)), "Generation order changed geography");
+                    var point = state.sampler().sample(x >> 2, 16, z >> 2);
+                    require(Math.abs(net.minecraft.world.level.biome.Climate.unquantizeCoord(point.continentalness()) - sample.continentalness()) < 0.001,
+                            "Biome and terrain geography disagree");
+                    int floor = generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, LevelHeightAccessor.create(-64, 384), state);
+                    if (sample.continentalness() < -0.5 && sample.continentalness() >= -1) { require(floor < 63, "Ocean mask produced dry land at " + x + "," + z + " floor=" + floor); oceanColumns++; }
+                    if (sample.continentalness() > 0.2 && sample.riverDistance() > 200) {
+                        // Vanilla/Redux erosion and underground rivers may open a low depression to the sky.
+                        if (floor > 63) landColumns++;
+                        else lakeColumns++;
+                    }
+                }
+                var biome = generator.getBiomeSource().getNoiseBiome(x >> 2, 24, z >> 2, state.sampler());
+                var id = biome.unwrapKey().orElseThrow().location();
+                allSeen.add(id); seen.add(id.toString());
+                int color;
+                if (sample.continentalness() < -0.11 && sample.continentalness() > -1.05) color = Color.HSBtoRGB(0.59F, 0.70F, (float) (0.4 + (sample.continentalness() + 1) * 0.3));
+                else if (sample.riverDistance() < 45) color = 0x359fd9;
+                else color = Color.HSBtoRGB((float) (0.65 - (sample.temperature() + 1) * 0.325),
+                            (float) (0.35 + (1 - sample.humidity()) * 0.22), (float) (0.95 - sample.mountains() * 0.42));
+                climate.setRGB(px, pz, color);
+                biomes.setRGB(px, pz, Color.HSBtoRGB((id.hashCode() & 0xffff) / 65536F, 0.5F, 0.85F));
+            }
+            require(oceanColumns > 5 && landColumns > 5, "Insufficient real terrain columns");
+            require(lakeColumns <= Math.max(2, (landColumns + lakeColumns) / 5), "Most modeled mainland became ocean");
+            var spawn = state.sampler().findSpawnPosition();
+            var spawnSample = model.sample(spawn.getX(), spawn.getZ());
+            require(spawnSample.continentalness() > 0 && Math.abs(spawnSample.temperature()) < 0.4, "Spawn did not prefer temperate mainland");
+            try {
+                Files.createDirectories(reports);
+                ImageIO.write(climate, "png", reports.resolve("climate-" + seed + ".png").toFile());
+                ImageIO.write(biomes, "png", reports.resolve("biomes-" + seed + ".png").toFile());
+                Files.writeString(reports.resolve("biomes-" + seed + ".txt"), String.join("\n", seen));
+            } catch (java.io.IOException exception) { throw new java.io.UncheckedIOException(exception); }
+            MinecraftRedux.LOGGER.info("Validated continents seed={}: {} biomes, {} ocean/{} land columns, 9 strongholds; maps {} ({} ms)",
+                    seed, seen.size(), oceanColumns, landColumns, reports, (System.nanoTime() - start) / 1_000_000);
+        }
+        var source = presets.getOrThrow(WorldPresets.NORMAL).createWorldDimensions().overworld().getBiomeSource();
+        for (var biome : ReduxBiomes.keys()) require(source.possibleBiomes().stream().anyMatch(holder -> holder.is(biome)),
+                "Redux biome missing from continental climate palette: " + biome.location());
+        MinecraftRedux.LOGGER.info("Continental maps sampled {} distinct biomes; regional Redux biomes absent from these samples: {}",
+                allSeen.size(), ReduxBiomes.keys().stream().filter(key -> !allSeen.contains(key.location())).map(ResourceKey::location).toList());
+    }
+    private static void verifyRiverWater(ContinentalModel model, NoiseBasedChunkGenerator generator, RandomState state) {
+        var continent = model.continent(0, 0);
+        for (int branch : new int[]{-1, 1}) for (double longitude : new double[]{-0.55, 0, 0.55}) {
+            int x = (int) (continent.centerX() + continent.radiusX() * longitude);
+            int center = (int) (continent.centerZ() + branch * continent.radiusZ() * 0.36), bestZ = center;
+            double bestDistance = Double.MAX_VALUE;
+            for (int z = center - 800; z < center + 800; z += 4) {
+                var sample = model.sample(x, z);
+                if (sample.riverDistance() < bestDistance) {
+                    bestDistance = sample.riverDistance(); bestZ = z;
+                }
+            }
+            require(bestDistance < 4, "Missing inland drainage corridor");
+            var column = generator.getBaseColumn(x, bestZ, LevelHeightAccessor.create(-64, 384), state);
+            require(column.getBlock(62).is(net.minecraft.world.level.block.Blocks.WATER) && column.getBlock(67).isAir(),
+                    "River channel is dry or roofed at " + x + "," + bestZ);
+        }
+    }
+    private static void verifyMountainHeights(ContinentalModel model, NoiseBasedChunkGenerator generator, RandomState state, long seed) {
+        var continent = model.continent(0, 0);
+        int mountains = 0, lowlands = 0, mountainHeight = 0, lowlandHeight = 0;
+        for (double latitude : new double[]{-0.6, -0.1, 0.6}) {
+            int z = (int) (continent.centerZ() + continent.radiusZ() * latitude);
+            for (int x = (int) (continent.centerX() - continent.radiusX() * 0.8); x < continent.centerX() + continent.radiusX() * 0.8; x += 128) {
+                var sample = model.sample(x, z);
+                if (sample.continentalness() < 0.15 || sample.riverDistance() < 200) continue;
+                int height = generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, LevelHeightAccessor.create(-64, 384), state);
+                if (sample.mountains() > 0.45) { mountains++; mountainHeight += height; }
+                else if (sample.mountains() < 0.1) { lowlands++; lowlandHeight += height; }
+            }
+        }
+        require(mountains >= 3 && lowlands >= 10, "Missing mountain/lowland transect samples");
+        double high = (double) mountainHeight / mountains, low = (double) lowlandHeight / lowlands;
+        require(high > low + 20, "Modeled mountain belt did not shape real terrain: " + high + " vs " + low);
+        MinecraftRedux.LOGGER.info("Continental terrain seed={}: mountain mean Y={}, lowland mean Y={}", seed, high, low);
+    }
+    private static void require(boolean condition, String message) { if (!condition) throw new IllegalStateException(message); }
+    private ContinentalValidation() {}
+}

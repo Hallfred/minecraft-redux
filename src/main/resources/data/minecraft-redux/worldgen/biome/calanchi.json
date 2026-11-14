@@ -70,7 +70,6 @@
     ],
     [
       "minecraft:glow_lichen",
-      "minecraft-redux:vegetation/clearing_boulders",
       "minecraft-redux:vegetation/oak_cypress_scattered",
       "minecraft-redux:vegetation/oak_cypress_groves",
       "minecraft-redux:vegetation/sparse_dry_shrubs",

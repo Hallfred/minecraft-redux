@@ -1,0 +1,52 @@
+{
+  "type": "minecraft:interpolated",
+  "argument": {
+    "type": "minecraft:range_choice",
+    "input": {
+      "type": "minecraft:range_choice",
+      "input": "minecraft-redux:continental/minecraft/overworld/offset",
+      "max_exclusive": 2.0,
+      "min_inclusive": -0.35,
+      "when_in_range": {
+        "type": "minecraft:range_choice",
+        "input": {
+          "type": "minecraft-redux:continental",
+          "field": "continents"
+        },
+        "max_exclusive": 2.0,
+        "min_inclusive": -0.11,
+        "when_in_range": 1,
+        "when_out_of_range": 0
+      },
+      "when_out_of_range": 0
+    },
+    "max_exclusive": 1.5,
+    "min_inclusive": 0.5,
+    "when_in_range": {
+      "type": "minecraft:add",
+      "argument1": -1,
+      "argument2": {
+        "type": "minecraft:add",
+        "argument1": {
+          "type": "minecraft:mul",
+          "argument1": 12,
+          "argument2": {
+            "type": "minecraft:abs",
+            "argument": "minecraft-redux:continental/minecraft-redux/river/path"
+          }
+        },
+        "argument2": {
+          "type": "minecraft:abs",
+          "argument": {
+            "type": "minecraft:y_clamped_gradient",
+            "from_value": -1.0,
+            "from_y": 50,
+            "to_value": 1.0,
+            "to_y": 78
+          }
+        }
+      }
+    },
+    "when_out_of_range": 1
+  }
+}
