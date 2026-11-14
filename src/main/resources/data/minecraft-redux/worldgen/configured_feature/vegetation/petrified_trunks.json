@@ -1,7 +1,0 @@
-{
-  "type": "minecraft-redux:landscape_component",
-  "config": {
-    "component": "petrified_trunks",
-    "chance": 0.005555555555555556
-  }
-}

@@ -49,8 +49,11 @@ final class SurfaceFeatureBiomes {
     }
 
     private static Predicate<BlockPos> matching(FeaturePlaceContext<?> context, boolean family) {
+        boolean terrain = context.config() instanceof LandscapeFeature.Config config
+                && config.component().stage == LandscapeFeature.Stage.TERRAIN;
         Function<BlockPos, Holder<Biome>> query = context.chunkGenerator() == null ? context.level()::getBiome
-                : LandscapeBiomes.surfaceQuery(context.level(), context.chunkGenerator());
+                : terrain ? LandscapeBiomes.surfaceQuery(context.level(), context.chunkGenerator())
+                : LandscapeBiomes.query(context.level(), context.chunkGenerator());
         var matches = new HashMap<Holder<Biome>, Boolean>();
         return pos -> matches.computeIfAbsent(query.apply(pos), biome ->
                 biome.value().getGenerationSettings().features().stream().flatMap(set -> set.stream())

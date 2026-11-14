@@ -64,10 +64,8 @@ public class CustomBiomeAuditGameTests implements FabricGameTest {
                     int x = dx * 256, z = dz * 256;
                     var geography = model.sample(x, z);
                     if (missing.stream().anyMatch(name -> !name.startsWith("cave/"))) {
-                        var point = state.sampler().sample(x >> 2, 24, z >> 2);
-                        var surface = new net.minecraft.world.level.biome.Climate.TargetPoint(point.temperature(), point.humidity(),
-                                point.continentalness(), point.erosion(), 0, point.weirdness());
-                        String name = source.getNoiseBiome(surface).unwrapKey().orElseThrow().location().getPath();
+                        String name = com.haugen.redux.worldgen.continent.ContinentalClimate.seed(state.sampler())
+                                .surface(source).surfaceBiome(x >> 2, z >> 2).unwrapKey().orElseThrow().location().getPath();
                         boolean island = name.equals("mirage_isles") || name.equals("warped_mesa");
                         if (missing.contains(name) && !name.startsWith("cave/") && (!island || generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG,
                                 net.minecraft.world.level.LevelHeightAccessor.create(-64, 384), state) > 65)) {
@@ -199,14 +197,12 @@ public class CustomBiomeAuditGameTests implements FabricGameTest {
             case "cave/thermal_caves" -> groups("blackstone", "smooth_basalt", "magma_block", "clay", "water");
             case "cave/tuff_caves" -> groups("tuff");
             case "cave/underground_jungle" -> groups("moss_block", "mud", "cave_vines", "big_dripleaf,small_dripleaf");
-            case "charred_forest" -> groups("minecraft-redux:charred_wood", "minecraft-redux:ash", "coarse_dirt");
             case "cypress_fields" -> groups("minecraft-redux:cypress_log", "minecraft-redux:cypress_leaves");
             case "desert_oasis", "sandstone_valley" -> groups("sandstone", "jungle_log", "moss_block", "water");
             case "desert_spires" -> groups("sandstone", "calcite");
             case "emerald_peaks" -> groups("deepslate_emerald_ore", "snow,snow_block");
             case "forested_highlands" -> groups("spruce_log", "spruce_leaves");
             case "frozen_cliffs", "glacial_chasm" -> groups("packed_ice", "blue_ice");
-            case "golden_wilds" -> groups("oak_log", "minecraft-redux:golden_grass");
             case "grapevine_fields" -> groups("minecraft-redux:cypress_log", "minecraft-redux:golden_grass", "minecraft-redux:lavender");
             case "haze_mountain" -> groups("oak_log,spruce_log,birch_log", "tuff");
             case "lavender_forest", "lavender_valley" -> groups("minecraft-redux:lavender", "spruce_log,birch_log,jungle_log");
@@ -217,11 +213,9 @@ public class CustomBiomeAuditGameTests implements FabricGameTest {
             case "mirage_isles" -> groups("spruce_log", "red_mushroom_block,brown_mushroom_block", "mushroom_stem");
             case "moonlight_grove", "moonlight_valley" -> groups("oak_log,spruce_log", "blue_orchid", "small_amethyst_bud,medium_amethyst_bud,large_amethyst_bud");
             case "painted_mountains" -> groups("red_terracotta", "purple_terracotta,blue_terracotta", "yellow_terracotta");
-            case "petrified_badlands" -> groups("minecraft-redux:charred_wood", "minecraft-redux:ash", "terracotta");
             case "rocky_mountains" -> groups("cobbled_deepslate", "tuff", "snow,snow_block");
             case "rocky_shrubland" -> groups("spruce_log", "spruce_leaves", "short_grass");
             case "scorched_dunes" -> groups("red_sand", "red_sandstone", "cactus");
-            case "shrubland" -> groups("oak_log", "oak_leaves", "short_grass");
             case "stony_spires" -> groups("dripstone_block", "moss_block", "oak_log");
             case "temperate_highlands" -> groups("birch_log", "oak_leaves,spruce_leaves,birch_leaves");
             case "tropical_basin" -> groups("jungle_log", "vine", "smooth_basalt", "water");
@@ -335,7 +329,7 @@ public class CustomBiomeAuditGameTests implements FabricGameTest {
         return path.resolve("build/reports/biome-audit");
     }
 
-    private static ServerLevel world(GameTestHelper helper, NoiseBasedChunkGenerator generator, long seed) throws Exception {
+    static ServerLevel world(GameTestHelper helper, NoiseBasedChunkGenerator generator, long seed) throws Exception {
         var server = helper.getLevel().getServer();
         var storageField = Arrays.stream(MinecraftServer.class.getDeclaredFields())
                 .filter(field -> field.getType() == LevelStorageSource.LevelStorageAccess.class).findFirst().orElseThrow();

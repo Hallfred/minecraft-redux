@@ -30,9 +30,7 @@ public final class ReduxBiomePlacement {
                 && weirdness.min() < Climate.quantizeCoord(0.65F)) {
             long start = weirdness.min();
             // Two woodland skirts separate a treeless core from its parent taiga.
-            // Include the existing charred-forest cuts when a coarse cell spans both ranges.
-            for (long end : new long[]{Climate.quantizeCoord(-0.72F), Climate.quantizeCoord(-0.64F),
-                    Climate.quantizeCoord(0.15F), Climate.quantizeCoord(0.25F),
+            for (long end : new long[]{Climate.quantizeCoord(0.15F), Climate.quantizeCoord(0.25F),
                     Climate.quantizeCoord(0.55F), Climate.quantizeCoord(0.65F), weirdness.max()}) {
                 if (end <= start || end > weirdness.max()) continue;
                 var selected = select(original, t, h, Climate.unquantizeCoord((start + end) / 2));
@@ -56,22 +54,6 @@ public final class ReduxBiomePlacement {
                 start = end;
             }
             return true;
-        }
-        // Split a narrow climate interval rather than requiring a coarse vanilla cell's midpoint to land in it.
-        if ((original.equals(Biomes.TAIGA) || original.equals(Biomes.FOREST)) && h < 0.1) {
-            long low = Math.max(weirdness.min(), Climate.quantizeCoord(-0.72F));
-            long high = Math.min(weirdness.max(), Climate.quantizeCoord(-0.64F));
-            if (low < high) {
-                for (float depth : new float[]{0, 1}) {
-                    if (weirdness.min() < low) output.accept(Pair.of(Climate.parameters(temperature, humidity, continents, erosion,
-                            Climate.Parameter.point(depth), new Climate.Parameter(weirdness.min(), low), offset), original));
-                    output.accept(Pair.of(Climate.parameters(temperature, humidity, continents, erosion,
-                            Climate.Parameter.point(depth), new Climate.Parameter(low, high), offset), ReduxBiomes.CHARRED_FOREST));
-                    if (high < weirdness.max()) output.accept(Pair.of(Climate.parameters(temperature, humidity, continents, erosion,
-                            Climate.Parameter.point(depth), new Climate.Parameter(high, weirdness.max()), offset), original));
-                }
-                return true;
-            }
         }
         // Split shore temperature and humidity so both cliff variants have natural climate cells.
         if (w > 0 && original.equals(Biomes.STONY_SHORE)) {
@@ -108,9 +90,7 @@ public final class ReduxBiomePlacement {
         if (original.equals(Biomes.FOREST) && t > 0.2 && h <= 0.1 && w > 0) return ReduxBiomes.CYPRESS_FIELDS;
         if ((original.equals(Biomes.OLD_GROWTH_SPRUCE_TAIGA) || original.equals(Biomes.OLD_GROWTH_PINE_TAIGA)
                 || original.equals(Biomes.DARK_FOREST)) && w < -0.75 && h > 0.1) return ReduxBiomes.ANCIENT_FOREST;
-        if ((original.equals(Biomes.TAIGA) || original.equals(Biomes.FOREST)) && h < 0.1 && w >= -0.72 && w <= -0.64) return ReduxBiomes.CHARRED_FOREST;
         if (badlands(original)) {
-            if (w < 0) return ReduxBiomes.PETRIFIED_BADLANDS;
             if (w >= 0.15F && w <= 0.55F) return ReduxBiomes.CALANCHI;
         }
         if (original.equals(Biomes.DESERT) && h < -0.1 && w > 0) return ReduxBiomes.SCORCHED_DUNES;

@@ -1,6 +1,27 @@
 # Surface cave biome investigation
 
-Investigated the current continental world-generation working tree on Fabric 1.21.1, 2026-11-14. This investigation adds an opt-in diagnostic runner and records its findings; production generation is unchanged.
+Investigated the continental world-generation working tree on Fabric 1.21.1, 2026-11-14. The measurements below document the original defect before the depth correction.
+
+The subsequent fix uses a terrain-relative depth field shared by all coordinate biome queries, with cached vanilla noise heights and the same landform formulas as terrain generation. The three affected wetland fixtures now retain their surface biomes, flower filters and underground cave layers; the Amplified height-ceiling fixture also passes. Deliberately rare, seeded cave discovery patches replace uncontrolled exposure from large terrain cuts. See [the implementation and tuning notes](continental-worldgen.md) for the current behavior and parameters. The diagnostics now report corrected coordinate queries; the column profile retains both raw terrain depth and corrected biome depth.
+
+Height correction alone was insufficient: seed 8675309 at X768, Z-2304 selected Lush Caves at the Y234 surface even with depth zero. Other climate coordinates made the broad cave box closer than any surface box. The repair therefore uses surface climate cells in the upper 12 blocks of modeled cover, unless the seeded discovery lift makes cave selection eligible. The same restricted surface projection supplies landscape shaping and diagnostic maps. This protects ordinary highlands while retaining caves at high absolute elevations.
+
+## Validation after the fix
+
+The matching 286-chunk survey follows the same initially dry columns through NOISE and SURFACE:
+
+| Seed | Columns | Surface cave positions before fix | Surface cave positions after fix | Newly exposed by shaping after fix |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 25,407 | 257 | 1 | 0 |
+| 8675309 | 21,349 | 849 | 0 | 0 |
+| -2026 | 20,628 | 94 | 0 | 0 |
+| Total | 67,384 | **1,200 (1.78%)** | **1 (0.0015%)** | **0** |
+
+The remaining column is seed 1 at X15, Z1537, ground Y117, with a sampled quart-floor estimate of Y132. It is outside a deliberate discovery and already present at NOISE. It records the remaining height-grid/biome-zoom resolution limit rather than exposure added by a landscape cut. Existing chunks are not rewritten by this repair.
+
+This central-continent survey did not intersect a deliberate discovery. A separate bounded seed-1 regression found seven cave discovery-core samples among 28,786 mainland samples. Its Ice Caves example at X11648, Z-14976 generates identifying ice visible from the sky. The three lowered-wetland regressions keep their surface biomes and flower eligibility across all 256 columns per fixture, while retaining cave biomes below them. The Normal depth-zero Lush Caves and Amplified build-height fixtures also retain surface biomes.
+
+The final build passed all 200 standard GameTests plus the optional surface-survey test: 201 required tests in total. Datagen validation passed beforehand, and a resource audit found no active references to the four retired biome IDs across 3,326 JSON resources. All 15 exclusive feature files are absent from the packaged JAR.
 
 ## Main finding
 
@@ -70,13 +91,13 @@ A separate Normal-world survey sampled 286 chunks on a 768-block grid across the
 
 The number of near-surface cave positions increased **2.87 times**. Newly exposed positions in these samples were concentrated in Marsh, Bamboo Wetlands and Calanchi; eight occurred in Alpine Massif near a depth boundary. The targeted full-decoration cases are deliberately chosen examples and should not be interpreted as a biome-wide probability.
 
-## Other consequences
+## Observed consequences before the fix
 
 - **Surface and cave features conflict.** Cave patches can replace visible ground, while surface features with vanilla biome filters become ineligible. Features that use Redux's depth-zero surface query can still run, producing mixed vegetation and materials. A biome remaining in the chunk's air above the ground can also keep its chunk-wide features scheduled, so missing at ground does not mean every feature disappears.
 - **Custom cave identity can be incomplete outdoors.** The crystal/ice/sandstone wall-coating pass deliberately stops 12 blocks below the local surface. In a sampled Amplified Ice Caves area, the geological surface had 209 stone columns and 47 snow columns, with no ice cap. A cave-biome label is not evidence that its identifying cave wall treatment reaches the exposed surface. That pass also caps its scan at Y128, which is a separate limitation for genuine high-altitude underground caves.
 - **Creature pools change.** In both complete Dripstone conversions, the intended seven available creature types become an empty creature pool at all sampled ground positions. At the screenshot location, the Bamboo Wetlands pool, including alligators and crabs, is replaced by the Underground Jungle frog/turtle pool. These measurements concern eligibility, not observed entity counts; normal spawn conditions still apply.
 - **Structure biome eligibility changes.** Expected witch huts and swamp portals lose biome eligibility at affected wetland positions. In other samples, village, desert structure or iceologer-cabin eligibility is lost. This measures biome predicates, not a guarantee that a structure candidate would otherwise have generated; structures have their own heights, rarity and terrain checks. It does not demonstrate inaccessible strongholds.
-- **Weather and climate effects can disagree with latitude and materials.** Biome selection temperature is distinct from the selected biome's intrinsic temperature. Ice Caves currently has intrinsic temperature 0.5, for example, so selecting it on a snowy slope changes the precipitation/freezing conditions. Colors, sounds, biome particles, local Redux effects and fishing/spawning rules can follow the cave identity where they query the actual biome.
+- **Weather and climate effects can disagree with latitude and materials.** Biome selection temperature is distinct from the selected biome's intrinsic temperature. Ice Caves had intrinsic temperature 0.5 in the investigated build, for example, so selecting it on a snowy slope changed the precipitation/freezing conditions. The fix sets it to 0. Colors, sounds, biome particles, local Redux effects and fishing/spawning rules can follow the cave identity where they query the actual biome.
 - **Air can retain a different surface identity.** Flying upward can return the expected surface biome without horizontal travel. Biome searches sample three-dimensional space and can therefore identify a biome layer above the ground. Exploration advancement criteria also consume actual biome identity, allowing cave-biome discovery without entering an underground chamber.
 
 The earlier audit checked feature generation with fixed-biome fixtures and checked broad climate maps at depth zero. Those checks established that biomes were reachable and features worked in their intended environments, but missed agreement between the **final surface** and the **stored three-dimensional biome field**. The added diagnostics explicitly compare those stages.
@@ -106,6 +127,7 @@ Outputs in `build/reports/surface-caves/`:
 - `noise-surfaces.json`: three seeds for each of the three presets, including vertical offsets and representative coordinates.
 - `chunk-stages.json`: 21 targeted cases through NOISE, SURFACE, CARVERS and full decoration; ground materials, creature pools, biome-filter decisions and structure predicates.
 - `screenshot-column.json`: the measured vertical biome/depth profile used in the illustration.
+- `surface-survey.json`: matching NOISE/SURFACE column counts, discovery-region membership and remaining outlier coordinates across three seeds.
 - `surface-survey.json`: the paired Normal-world sample before and after landscape shaping.
 
 Existing saves retain their serialized biome palettes and noise-setting keys, so their exact frequencies may differ from this working tree's newly created continental presets.

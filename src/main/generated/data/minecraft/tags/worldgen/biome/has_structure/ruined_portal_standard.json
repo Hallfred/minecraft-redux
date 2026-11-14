@@ -11,9 +11,7 @@
     "minecraft-redux:cave/thermal_caves",
     "minecraft-redux:cave/tuff_caves",
     "minecraft-redux:cave/underground_jungle",
-    "minecraft-redux:golden_wilds",
     "minecraft-redux:grapevine_fields",
-    "minecraft-redux:shrubland",
     "minecraft-redux:tundra",
     "minecraft-redux:wintry_lowlands"
   ]

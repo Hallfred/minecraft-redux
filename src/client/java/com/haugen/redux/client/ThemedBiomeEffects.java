@@ -15,7 +15,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import org.joml.Vector3f;
 
 public final class ThemedBiomeEffects {
-    private static final DustParticleOptions GOLD = new DustParticleOptions(new Vector3f(0.85F, 0.72F, 0.44F), 0.6F);
     private static net.minecraft.client.multiplayer.ClientLevel mistLevel;
     private static float previousMist;
     private static float mist;
@@ -64,10 +63,6 @@ public final class ThemedBiomeEffects {
         var pos = client.player.blockPosition();
         var biome = level.getBiome(pos);
         var random = level.random;
-        if (BiomeEnvironment.goldenHaze(level, biome) && random.nextInt(2) == 0) {
-            level.addParticle(GOLD, pos.getX() + random.nextGaussian() * 15,
-                    pos.getY() + random.nextDouble() * 7, pos.getZ() + random.nextGaussian() * 15, 0.08, 0, 0.03);
-        }
         int ground = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos.getX(), pos.getZ());
         if (pos.getY() >= ground - 2 && pos.getY() <= ground + 3 && random.nextFloat() < mist * 0.5F) {
             level.addParticle(ParticleTypes.CLOUD, pos.getX() + random.nextGaussian() * 10,

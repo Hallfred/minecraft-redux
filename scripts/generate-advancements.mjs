@@ -72,7 +72,7 @@ add('monster_hunter','Monster Hunter','time_to_strike','Kill a hostile mob','rot
 add('sniper_duel','Sniper Duel','monster_hunter','Kill a Skeleton with an arrow from at least 50 blocks away','bow',6,-4,trigger('player_killed_entity',{entity:{type:'minecraft:skeleton',distance:{horizontal:{min:50}}},killing_blow:{direct_entity:{type:'#minecraft:arrows'}}}),'challenge');
 add('overkill','Overkill','monster_hunter','Deal at least nine hearts of damage in one attack','diamond_sword',6,-2,trigger('player_hurt_entity',{damage:{taken:{min:18},type:{is_direct:true,direct_entity:{type:'minecraft:player'}}}}),'challenge');
 add('a_wider_world','A Wider World','benchmarking','Discover a new biome','map',2,0,location({biomes:'#minecraft-redux:advancement_biomes'}));
-const biomes = ['marsh','bamboo_wetlands','golden_wilds','cypress_fields','marble_cliffs','alpine_massif','alpine_meadows','tropical_basin','scorched_dunes','grapevine_fields','ancient_forest','charred_forest','petrified_badlands','tundra','lichen_woodlands','calanchi'];
+const biomes = ['marsh','bamboo_wetlands','cypress_fields','marble_cliffs','alpine_massif','alpine_meadows','tropical_basin','scorched_dunes','grapevine_fields','ancient_forest','tundra','lichen_woodlands','calanchi'];
 // The server expands this from the loaded biome registry, including other mods and datapacks.
 add('adventuring_time','Adventuring Time','a_wider_world','Visit every biome in the World','diamond_boots',4,0,impossible(),'challenge',true);
 add('civilization','Civilization!','a_wider_world','Trade with a Villager','emerald',4,2,trigger('villager_trade'));

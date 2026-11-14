@@ -22,11 +22,22 @@ aquifers, ore generation, surface rules and biome-dependent landscape features r
 The climate points in Redux's existing multi-noise biome source select the surface and cave
 biomes, including Redux's custom biomes and their intermediate vanilla neighbors.
 
+`SurfaceClimate` corrects coordinate-based multi-noise queries to use depth below the shaped
+terrain. It batches quart-column heights through Minecraft's seeded `NoiseChunk` interpolator,
+then applies `LandscapeHeight`, the same pure landform targets used by terrain writes. The
+terrain density graph is unchanged. Bounded caches and a conservative footprint for biome
+zoom keep the result independent of chunk order without loading chunks or inspecting neighbors.
+Generation, biome location queries and structure checks therefore use the same corrected field.
+Outside discovery patches, the upper 12 blocks use the surface climate palette. This eligibility
+rule prevents broad cave climate boxes from winning nearest-match selection even at depth zero.
+It measures cover below the modeled terrain, so high-altitude caves remain possible.
+
 Biome-local landforms finish during the surface stage, before neighboring chunks can place
 trees or plants. Their ecological boundaries use a stable surface climate projection and a
 two-dimensional distance field, rather than sampling cave biomes at the changing ground
 height or blending along four rays. This prevents tall walls at narrow biome boundaries and
 vegetation suspended over later terrain cuts. Heightmaps are rebuilt before decoration.
+Decoration and pools use the actual corrected biome, including deliberate rare cave discoveries.
 Vanilla surface predicates inherit Redux variants from the biome catalog; explicit Redux
 surfaces override those defaults. Glacial Chasm/Frozen Cliffs supply ice and snow foundations,
 and Sandstone Valley supplies deep sandstone faces with occasional wet accents.
@@ -64,7 +75,10 @@ Override the selected noise settings through a datapack. Add a `settings` object
     "length": 10000,
     "ocean_gap": 2000,
     "climate_scale": 1800,
-    "humidity_scale": 1500
+    "humidity_scale": 1500,
+    "exposed_cave_spacing": 1536,
+    "exposed_cave_chance": 0.125,
+    "exposed_cave_radius": 96
   }
 }
 ```
@@ -76,6 +90,25 @@ parameter rather than a strict water-width guarantee. Mainland masks reserve con
 corridors, with smaller islands allowed offshore. Humidity/climate scales are measured in blocks. Smaller scales
 increase regional variation. Keep a world's configuration unchanged once exploration begins.
 
+Exposed cave discoveries use a seeded cell layout: by default one potential site per 1,536-block
+cell, with a 12.5% chance of a site and a nominal 96-block radius. These are not a 12.5% surface
+coverage rate. The cave climate must also be suitable, the location must be dry mainland,
+and the patch blends into surrounding surface biomes. Its influence fades within 12 blocks
+above ground and rejoins ordinary cave depth below the discovery. Sites close to the build-height
+ceiling are excluded. Set `exposed_cave_chance` to zero to disable these deliberate surface
+patches; ordinary cave mouths produced by carvers can still expose underground terrain.
+
+The early rarity regression found seven discovery-core samples among 28,786 mainland samples
+on seed 1; that is a bounded sample, not a promised coverage rate for every seed. Discovery
+biomes receive their own decoration, and crystal/ice/sandstone cave foundations can treat
+their exposed ground. Genuine high-altitude cave walls are no longer excluded by a Y128 cap.
+
+Shrubland, Golden Wilds, Petrified Badlands and Charred Forest are retired. Their active
+climate cells fall back to Plains, Badlands or Taiga. Shared Golden Grass, remaining shrubland
+tree/bush features, and Rocky Shrubland remain. Exclusive ash/trunk/fossil features and the
+shard-to-marble recipe were removed. Ash, Charred Wood and Petrified Shards are disabled by
+the content-removal policy; minimal registry/rendering compatibility remains for old saves.
+
 ## Compatibility and 1.21.1 constraints
 
 Saved worlds retain their serialized biome source and noise-setting key. The legacy
@@ -84,6 +117,9 @@ Superflat, Single Biome and Debug generators are unaffected. Converting an exist
 changing its noise-setting key is not seamless: generated chunks cannot be reshaped and
 there may be sharp terrain transitions. Minecraft's ordinary blending still operates where
 Minecraft supplies blending data; it does not migrate arbitrary same-version terrain changes.
+The depth correction and biome retirement affect newly generated chunks. Existing chunk biome
+arrays and placed blocks are not rewritten. The four retired biome IDs remain decodable but
+are excluded from new selection, biome tags, command discovery and exploration requirements.
 
 Vanilla density functions have no continent identity or world seed interface. The custom
 density codec and the narrow RandomState binding hook provide those capabilities. The biome
@@ -98,6 +134,11 @@ cells. Cooling follows modeled mountain elevation, rather than a costly exact su
 Rare biomes and optional structures need not exist on every continent. Custom datapacks
 that remove eligible biomes or change stronghold rules can invalidate its candidate.
 Amplified retains its terrain character and is inherently less traversable.
+Climate depth follows the noise surface and shared landform targets; it is not recomputed for
+player construction, tree canopies, structure foundations or every later small feature write.
+The height field and biome grid have quart resolution. Very narrow depressions between height
+samples can still borrow a neighboring underground biome through Minecraft's seeded biome zoom.
+Carvers may legitimately open a cave to the surface. This does not force caves below a global Y.
 
 ## Validation
 
@@ -109,6 +150,11 @@ continents per seed, checks climate direction and spawn preference, and checks t
 Redux surface biome remains in the climate palette. Maps report observed biome coverage;
 rare regional biomes can be absent from the sample. It also checks deterministic
 recomputation independently of coordinate-cache state.
+`BiomeDepthGameTests` additionally compares cached heights with vanilla heights across all
+three presets, exercises negative coordinates and concurrent query order, verifies the three
+wetland regressions and the Amplified height ceiling, and checks rare cave decoration and
+retired/shared content. See [the original investigation](surface-cave-investigation.md) for
+the opt-in before/after diagnostic runner.
 
 Maps and biome inventories are written to `build/reports/continents/`:
 

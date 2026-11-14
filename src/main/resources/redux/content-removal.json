@@ -131,7 +131,9 @@
     "minecraft:acacia_leaves",
     "minecraft:acacia_sapling",
     "minecraft:potted_acacia_sapling",
-    "minecraft:deepslate_copper_ore"
+    "minecraft:deepslate_copper_ore",
+    "minecraft-redux:ash",
+    "minecraft-redux:charred_wood"
   ],
   "items": [
     "minecraft:glow_ink_sac",
@@ -159,7 +161,10 @@
     "minecraft:swamp_hut_map",
     "minecraft:taiga_village_map",
     "minecraft:warm_ocean_ruins_map",
-    "minecraft:woodland_mansion_map"
+    "minecraft:woodland_mansion_map",
+    "minecraft-redux:petrified_shard"
   ],
-  "recipes": []
+  "recipes": [
+    "minecraft-redux:marble_from_shards"
+  ]
 }

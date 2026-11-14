@@ -43,7 +43,11 @@
     "minecraft:savanna_plateau": "minecraft:plains",
     "minecraft:windswept_savanna": "minecraft:forest",
     "minecraft:windswept_hills": "minecraft:plains",
-    "minecraft:snowy_beach": "minecraft:stony_shore"
+    "minecraft:snowy_beach": "minecraft:stony_shore",
+    "minecraft-redux:shrubland": "minecraft:plains",
+    "minecraft-redux:golden_wilds": "minecraft:plains",
+    "minecraft-redux:petrified_badlands": "minecraft:badlands",
+    "minecraft-redux:charred_forest": "minecraft:taiga"
   },
   "configured_features": [
     "minecraft:ore_diorite",
@@ -170,6 +174,8 @@
     "minecraft:acacia_leaves": "minecraft:oak_leaves",
     "minecraft:acacia_sapling": "minecraft:oak_sapling",
     "minecraft:potted_acacia_sapling": "minecraft:potted_oak_sapling",
-    "minecraft:deepslate_copper_ore": "minecraft:deepslate"
+    "minecraft:deepslate_copper_ore": "minecraft:deepslate",
+    "minecraft-redux:ash": "minecraft:gravel",
+    "minecraft-redux:charred_wood": "minecraft:basalt"
   }
 }

@@ -49,7 +49,9 @@ public final class LandscapeBiomes {
         Pass pass = CURRENT.get();
         if (pass != null && pass.world == world && pass.generator == generator && pass.surfaceQuery != null) return pass.surfaceQuery;
         var sampler = world.getLevel().getChunkSource().randomState().sampler();
+        var continental = com.haugen.redux.worldgen.continent.ContinentalClimate.seed(sampler);
         var manager = world.getBiomeManager().withDifferentSource(new CachedNoiseBiomeSource((x, y, z) -> {
+            if (continental != null) return continental.surface(source).surfaceBiome(x, z);
             var climate = sampler.sample(x, 0, z);
             return source.getNoiseBiome(new net.minecraft.world.level.biome.Climate.TargetPoint(climate.temperature(), climate.humidity(),
                     climate.continentalness(), climate.erosion(), 0, climate.weirdness()));

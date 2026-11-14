@@ -48,9 +48,9 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         CLIFF_SOIL(Stage.TERRAIN),
         BASIN(Stage.TERRAIN),
         RED_SAND_SOIL(Stage.TERRAIN),
-        BADLANDS_SOIL(Stage.TERRAIN),
+
         PODZOL_SOIL(Stage.TERRAIN),
-        COARSE_DIRT_SOIL(Stage.TERRAIN),
+
         PATCHY_GRASS_SOIL(Stage.TERRAIN),
         UPLIFTED_DEEPSLATE(Stage.TERRAIN),
         BASALT_OUTCROPS(Stage.TERRAIN),
@@ -65,12 +65,9 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         LICHEN_CARPET(Stage.VEGETATION),
         LAVENDER(Stage.VEGETATION),
         GROTTO_FLOWERS(Stage.VEGETATION),
-        CHARRED_TRUNKS(Stage.VEGETATION),
-        ASH_LAYERS(Stage.VEGETATION),
-        PETRIFIED_TRUNKS(Stage.VEGETATION),
-        ASH_PATCHES(Stage.VEGETATION),
+
         ANCIENT_OAK(Stage.VEGETATION),
-        EXPOSED_FOSSIL(Stage.VEGETATION),
+
         WATERSIDE_TREES(Stage.VEGETATION),
         DRY_CLEARINGS(Stage.VEGETATION),
         CLEARING_BOULDERS(Stage.VEGETATION),
@@ -111,16 +108,10 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
             default -> { }
         }
         Predicate<BlockPos> edge = component == Component.WETLAND_CHANNELS ? SurfaceFeatureBiomes.family(context) : allowed;
-        int blendRadius = switch (component) {
-            case WETLAND_CHANNELS -> 48;
-            case GENTLE_HILLS -> 24;
-            case DESERT_SPIRES, STONE_SPIRES, WINDSWEPT_SPIRES, DUNES -> 32;
-            case TERRACES, ROLLING_LOWLANDS, MARBLE_CLIFFS, BASIN -> 12;
-            default -> 0;
-        };
+        int blendRadius = LandscapeHeight.blendRadius(component);
         java.util.function.ToDoubleFunction<BlockPos> edgeWeight = blendRadius == 0 ? pos -> 1
                 : SurfaceFeatureBiomes.edgeWeights(edge, x0, z0, context.origin().getY(), blendRadius);
-        if (component.stage == Stage.POOLS || component == Component.ANCIENT_OAK || component == Component.EXPOSED_FOSSIL) {
+        if (component.stage == Stage.POOLS || component == Component.ANCIENT_OAK) {
             boolean broadSpring = component == Component.BROAD_CLAY_SPRING;
             BlockPos center = groundSurface(level, x0 + (broadSpring ? 7 + random.nextInt(2) : 4 + random.nextInt(8)),
                     z0 + (broadSpring ? 7 + random.nextInt(2) : 4 + random.nextInt(8)));
@@ -136,7 +127,6 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
                         pool(level, center, Blocks.CLAY, false, noise, allowed, true);
                 }
                 case ANCIENT_OAK -> { if (!StructureClearance.blocksTreeOrigin(level, center)) ancientTree(level, center, random); }
-                case EXPOSED_FOSSIL -> fossil(level, center);
                 default -> throw new IllegalStateException("Unexpected landmark: " + component);
             }
             return true;
@@ -177,34 +167,22 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         int x = pos.getX(), z = pos.getZ(), height = pos.getY();
         int depth = noise.depth(x, z, 2);
         Component component = config.component();
+        int shaped = LandscapeHeight.target(config, x, z, height, level.getSeaLevel(), noise, edge);
         switch (component) {
             case DESERT_SPIRES, STONE_SPIRES, WINDSWEPT_SPIRES -> {
-                double uplift = 0;
-                int cellX = Math.floorDiv(x, 48), cellZ = Math.floorDiv(z, 48);
-                for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
-                    int cx = cellX + dx, cz = cellZ + dz;
-                    double centerX = cx * 48.0 + 10 + noise.chance(cx, cz, 80) * 28;
-                    double centerZ = cz * 48.0 + 10 + noise.chance(cx, cz, 81) * 28;
-                    double radius = 17 + noise.chance(cx, cz, 82) * 8;
-                    double profile = 1 - smooth(0, radius, Math.hypot(x - centerX, z - centerZ));
-                    uplift = Math.max(uplift, profile * profile * (28 + noise.chance(cx, cz, 83) * 24));
-                }
-                int target = (int) Math.round(height + uplift * edge * smooth(62, 78, height));
+                double uplift = LandscapeHeight.spireUplift(x, z, noise);
+                int target = shaped;
                 boolean desert = component == Component.DESERT_SPIRES, grassy = component == Component.WINDSWEPT_SPIRES;
                 Block top = desert ? uplift > 30 ? Blocks.CALCITE : Blocks.SANDSTONE : grassy ? Blocks.GRASS_BLOCK : Blocks.STONE;
                 column(level, pos, target, top, desert ? Blocks.SANDSTONE : grassy ? Blocks.DIRT : Blocks.STONE, 1, 3);
             }
             case DUNES -> {
-                double wave = 0.5 + 0.5 * Math.sin((x + noise.field(x, z, 220, 86) * 24) / 34 + z / 190.0);
-                int target = (int) Math.round(height + wave * wave * 12 * edge * smooth(62, 78, height));
+                int target = shaped;
                 column(level, pos, target, Blocks.SAND, Blocks.SANDSTONE, 3, 3);
             }
             case GENTLE_HILLS -> {
-                double hills = 82 + (height - 82) * 0.25 + noise.field(x, z, 112, 70) * 6
-                        + noise.field(x, z, 37, 71) * 1.5;
-                double weight = smooth(level.getSeaLevel() + 1, level.getSeaLevel() + 13, height) * edge;
                 Block limestone = StoneContent.LIMESTONE.base();
-                column(level, pos, (int)Math.round(mix(height, hills, weight)), limestone, limestone, 1, depth + 5);
+                column(level, pos, shaped, limestone, limestone, 1, depth + 5);
             }
             case PALE_CLAY_SOIL -> {
                 Block limestone = StoneContent.LIMESTONE.base();
@@ -228,13 +206,7 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
                     column(level, pos, height, Blocks.SMOOTH_BASALT, Blocks.SMOOTH_BASALT, 1, 5 + depth);
             }
             case TERRACES -> {
-                double spacing = 4 + noise.field(x, z, 140, 3) * 1.4;
-                double phase = noise.field(x, z, 85, 4) * 3;
-                double band = (height + phase) / spacing;
-                double terrace = (Math.floor(band) + smooth(0.12, 0.90, band - Math.floor(band))) * spacing - phase;
-                double weight = smooth(65, 76, height) * (1 - smooth(135, 170, height)) * edge;
-                int target = (int)Math.round(mix(height, terrace + noise.field(x, z, 26, 5), weight * 0.75));
-                column(level, pos, target, Blocks.COARSE_DIRT, Blocks.TERRACOTTA, depth, 3 + depth);
+                column(level, pos, shaped, Blocks.COARSE_DIRT, Blocks.TERRACOTTA, depth, 3 + depth);
             }
             case TERRACE_GRASS -> {
                 if (noise.field(x, z, 28, 45) + noise.field(x, z, 9, 46) * 0.25 > 0.08
@@ -248,17 +220,10 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
                 }
             }
             case ROLLING_LOWLANDS -> {
-                double weight = smooth(65, 79, height) * (1 - smooth(92, 125, height)) * edge;
-                double lowlands = 72 + (height - 72) * 0.65 + noise.field(x, z, 62, 9) * 3.5;
-                column(level, pos, (int)Math.round(mix(height, lowlands, weight)), Blocks.DIRT, Blocks.DIRT, 1, depth + 3);
+                column(level, pos, shaped, Blocks.DIRT, Blocks.DIRT, 1, depth + 3);
             }
             case WETLAND_CHANNELS -> {
-                int sea = level.getSeaLevel();
-                double plain = sea + 1.2 + noise.field(x, z, 128, 40) * 1.2 + noise.field(x, z, 35, 41) * 0.3;
-                double channels = smooth(-0.25, 0.22, 0.12 - noise.field(x, z, 72, 42));
-                double floor = plain - channels * config.depth();
-                double weight = smooth(sea - 12, sea - 5, height) * (1 - smooth(sea + 48, sea + 104, height)) * edge;
-                int target = (int)Math.round(mix(height, floor, weight));
+                int target = shaped;
                 column(level, pos, target, Blocks.DIRT, Blocks.DIRT, 1, depth + 3);
             }
             case PEAT_SOIL -> {
@@ -274,9 +239,7 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
                 for (int y = height; y < level.getSeaLevel(); y++) if (level.getBlockState(pos.atY(y)).canBeReplaced()) set(level, pos.atY(y), Blocks.WATER);
             }
             case MARBLE_CLIFFS -> {
-                double lift = Math.max(0, 83 + noise.field(x, z, 74, 12) * 10 - height);
-                int top = (int)Math.round(height + (Math.min(3, lift) * smooth(0, 0.25, edge)
-                        + Math.max(0, lift - 3) * smooth(0.25, 1, edge)) * (1 - smooth(88, 112, height)));
+                int top = shaped;
                 if (height >= 60 && height < 112) {
                     double warp = noise.field(x, z, 55, 13) * 5;
                     for (int y = Math.max(level.getMinBuildHeight(), height - 8 - depth); y < top; y++) {
@@ -304,18 +267,10 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
                 }
             }
             case BASIN -> {
-                double weight = smooth(63, 75, height) * (1 - smooth(88, 130, height)) * edge;
-                double valley = height - (height - 64) * 0.35 + noise.field(x, z, 67, 18) * 3;
-                column(level, pos, (int)Math.round(mix(height, valley, weight)), Blocks.GRASS_BLOCK, Blocks.DIRT, 1, depth + 3);
+                column(level, pos, shaped, Blocks.GRASS_BLOCK, Blocks.DIRT, 1, depth + 3);
             }
             case RED_SAND_SOIL -> column(level, pos, height, Blocks.RED_SAND, Blocks.RED_SANDSTONE, depth + 1, 3);
-            case BADLANDS_SOIL -> {
-                boolean grassy = noise.field(x, z, 18, 49) + noise.field(x, z, 9, 50) * 0.25 > 0.3;
-                Block cover = grassy ? Blocks.GRASS_BLOCK : noise.field(x, z, 35, 20) > 0 ? Blocks.SAND : Blocks.SANDSTONE;
-                column(level, pos, height, cover, grassy ? Blocks.DIRT : Blocks.CLAY, grassy ? 1 : depth + 1, 3);
-            }
             case PODZOL_SOIL -> column(level, pos, height, Blocks.PODZOL, Blocks.DIRT, 1, depth + 2);
-            case COARSE_DIRT_SOIL -> column(level, pos, height, Blocks.COARSE_DIRT, Blocks.DIRT, depth, 3);
             case LOWLAND_SOIL -> column(level, pos, height, noise.field(x, z, 31, 47) > 0.32 ? Blocks.COARSE_DIRT : Blocks.GRASS_BLOCK, Blocks.DIRT, 1, depth + 3);
             case PATCHY_GRASS_SOIL -> column(level, pos, height, noise.field(x, z, 30, 48) > 0.38 ? Blocks.COARSE_DIRT : Blocks.GRASS_BLOCK, Blocks.DIRT, 1, depth + 2);
             default -> throw new IllegalStateException("Not terrain: " + component);
@@ -411,19 +366,6 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
                     com.haugen.redux.content.biome.NocturnalPlants.startWorldgenTicks(level, pos.below());
                 }
             }
-            case CHARRED_TRUNKS, PETRIFIED_TRUNKS -> {
-                if (component == Component.PETRIFIED_TRUNKS && ground.is(Blocks.GRASS_BLOCK) || StructureClearance.blocksTreeOrigin(level, pos)) return;
-                int height = component == Component.CHARRED_TRUNKS ? 6 + random.nextInt(9) : 3 + random.nextInt(4);
-                for (int y = 0; y < height; y++) {
-                    if (!level.isEmptyBlock(pos.above(y))) break;
-                    set(level, pos.above(y), ThemedBlocks.CHARRED_WOOD);
-                }
-            }
-            case ASH_LAYERS -> {
-                if (noise.field(pos.getX(), pos.getZ(), 19, 22) > -0.25) level.setBlock(pos, ThemedBlocks.ASH.defaultBlockState()
-                        .setValue(BlockStateProperties.LAYERS, 1 + (int)Math.floor(noise.unit(pos.getX(), pos.getZ(), 11, 23) * 6)), 2);
-            }
-            case ASH_PATCHES -> { if (!ground.is(Blocks.GRASS_BLOCK)) set(level, pos, ThemedBlocks.ASH); }
             default -> throw new IllegalStateException("Not vegetation: " + component);
         }
     }
@@ -517,21 +459,6 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
                 Block bank = broad ? StoneContent.LIMESTONE.base() : vent && lining == Blocks.CALCITE
                         ? radius < 0.85 ? Blocks.YELLOW_TERRACOTTA : radius < 1.0 ? Blocks.ORANGE_TERRACOTTA : Blocks.CALCITE : lining;
                 column(level, ground, top, bank, broad ? bank : Blocks.DIRT, 1 + noise.depth(x, z, 28) / 2, 2);
-            }
-        }
-    }
-    private static void fossil(WorldGenLevel level, BlockPos pos) {
-        // Sink the 15-block spine and ribs into the soil, leaving only their crowns exposed.
-        pos = pos.below(4);
-        for (int z = -7; z <= 7; z++) {
-            level.setBlock(pos.offset(0, 1, z), Blocks.BONE_BLOCK.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z), 2);
-            if (z % 3 == 0) for (int side : new int[]{-1, 1}) {
-                for (int x = 1; x <= 5; x++) {
-                    int y = x < 3 ? 3 : x == 3 ? 4 : 3;
-                    set(level, pos.offset(side * x, y, z), Blocks.BONE_BLOCK);
-                }
-                for (int y = 0; y < 3; y++) set(level, pos.offset(side * 5, y, z), Blocks.BONE_BLOCK);
-                set(level, pos.offset(side, 2, z), Blocks.BONE_BLOCK);
             }
         }
     }

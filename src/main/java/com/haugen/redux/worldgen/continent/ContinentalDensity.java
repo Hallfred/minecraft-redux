@@ -9,6 +9,7 @@ import net.minecraft.util.KeyDispatchDataCodec;
 import net.minecraft.world.level.levelgen.DensityFunction;
 import net.minecraft.world.level.levelgen.DensityFunctions;
 import net.minecraft.world.level.levelgen.NoiseRouter;
+import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.RandomState;
 
 /** Serializable density fields, bound to one seed before vanilla wires its noise graph. */
@@ -20,12 +21,13 @@ public final class ContinentalDensity implements DensityFunction.SimpleFunction 
     private final String field;
     private final ContinentSettings settings;
     private final ContinentalModel model;
+    private final ContinentalClimate.Seed climate;
 
     public ContinentalDensity(String field, ContinentSettings settings) { this(field, settings, null); }
-    private ContinentalDensity(String field, ContinentSettings settings, ContinentalModel model) {
+    private ContinentalDensity(String field, ContinentSettings settings, ContinentalClimate.Seed climate) {
         if (!java.util.Set.of("continents", "temperature", "humidity", "erosion", "ridges", "river_cut", "river_wet").contains(field))
             throw new IllegalArgumentException("Unknown continental field: " + field);
-        this.field = field; this.settings = settings; this.model = model;
+        this.field = field; this.settings = settings; this.climate = climate; this.model = climate == null ? null : climate.model;
     }
     public static void register() {
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, MinecraftRedux.id("continental"), CODEC.codec());
@@ -37,8 +39,16 @@ public final class ContinentalDensity implements DensityFunction.SimpleFunction 
     public static NoiseRouter bind(NoiseRouter router, long seed) {
         if (!(unwrap(router.temperature()) instanceof ContinentalDensity marker)) return router;
         var model = new ContinentalModel(seed, marker.settings);
+        var climate = new ContinentalClimate.Seed(seed, model);
         return router.mapAll(function -> function instanceof ContinentalDensity density
-                ? new ContinentalDensity(density.field, marker.settings, model) : function);
+                ? new ContinentalDensity(density.field, marker.settings, climate) : function);
+    }
+    public static void initializeClimate(RandomState state, NoiseGeneratorSettings settings) {
+        var climate = climate(state.sampler());
+        if (climate != null) climate.initialize(state, settings);
+    }
+    static ContinentalClimate.Seed climate(net.minecraft.world.level.biome.Climate.Sampler sampler) {
+        return unwrap(sampler.temperature()) instanceof ContinentalDensity density ? density.climate : null;
     }
     public static ContinentalModel model(RandomState state) {
         return unwrap(state.sampler().temperature()) instanceof ContinentalDensity density ? density.model : null;

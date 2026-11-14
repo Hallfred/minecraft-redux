@@ -34,8 +34,6 @@ public final class ThemedBlocks {
     public static final Block SMOOTH_BASALT_IRON_ORE = add("smooth_basalt_iron_ore", new Block(copy(Blocks.DEEPSLATE_IRON_ORE)));
     public static final Block LUMINOUS_MOSS = add("luminous_moss", new NocturnalPlants.Moss(copy(Blocks.MOSS_BLOCK).randomTicks()
             .lightLevel(state -> state.getValue(NocturnalPlants.LIT) ? 4 : 0)));
-    public static final Block ASH = add("ash", new Ash());
-    public static final Block CHARRED_WOOD = add("charred_wood", new RotatedPillarBlock(copy(Blocks.SPRUCE_LOG).strength(50.0F, 1200.0F).requiresCorrectToolForDrops()) {});
     public static final Block MARBLE = material("marble", com.haugen.redux.content.stone.StoneContent.MARBLE.base());
     public static final Block SPRING_LIMESTONE = add("spring_limestone", new Block(copy(Blocks.CALCITE)));
     public static final Block BLUE_GROTTO_FLOWER = add("blue_grotto_flower", new GrottoFlower(copy(Blocks.BLUE_ORCHID).lightLevel(state -> 4)));
@@ -65,7 +63,6 @@ public final class ThemedBlocks {
             level.addParticle(ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 0, 0.12, 0);
         }
     });
-    public static final Item PETRIFIED_SHARD = Registry.register(BuiltInRegistries.ITEM, MinecraftRedux.id("petrified_shard"), new Item(new Item.Properties()));
 
     private static BlockBehaviour.Properties copy(Block block) { return BlockBehaviour.Properties.ofFullCopy(block); }
     private static Block material(String name, Block block) { ALL.put(name, block); return block; }
@@ -81,16 +78,10 @@ public final class ThemedBlocks {
         }
     }
     public static void register() {
+        com.haugen.redux.content.removal.RetiredBiomeContent.register();
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(entries -> ALL.values().forEach(entries::accept));
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(entries -> entries.accept(PETRIFIED_SHARD));
     }
 
-    private static class Ash extends SnowLayerBlock {
-        Ash() { super(copy(Blocks.SNOW)); }
-        @Override protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-            // Ash persists in sunlight instead of inheriting snow's melting behavior.
-        }
-    }
     private static class GrottoFlower extends BushBlock {
         GrottoFlower(Properties properties) { super(properties); }
         @Override protected com.mojang.serialization.MapCodec<? extends BushBlock> codec() { return simpleCodec(GrottoFlower::new); }

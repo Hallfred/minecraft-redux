@@ -29,6 +29,7 @@ public final class CaveSurfaceFeature extends Feature<CaveSurfaceFeature.Config>
     @Override public boolean place(FeaturePlaceContext<Config> context) {
         var world = context.level();
         var noise = new LandscapeNoise(world.getSeed());
+        var geography = com.haugen.redux.worldgen.continent.ContinentalDensity.model(world.getLevel().getChunkSource().randomState());
         var query = LandscapeBiomes.query(world, context.chunkGenerator());
         var key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME,
                 MinecraftRedux.id(switch (context.config().material()) {
@@ -39,29 +40,36 @@ public final class CaveSurfaceFeature extends Feature<CaveSurfaceFeature.Config>
         int x0 = context.origin().getX() & ~15, z0 = context.origin().getZ() & ~15;
         boolean changed = false;
         for (int x = x0; x < x0 + 16; x++) for (int z = z0; z < z0 + 16; z++) {
-            int top = Math.min(128, world.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z) - 12);
+            int height = world.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z);
+            boolean exposed = geography != null && height > world.getSeaLevel() + 4
+                    && geography.sample(x, z).continentalness() > 0.05 && geography.exposedCaveStrength(x, z) > 0;
+            int top = Math.min(world.getMaxBuildHeight() - 1, height - (exposed ? 0 : 12));
             for (int y = world.getMinBuildHeight() + 8; y < top; y++) {
                 var pos = new BlockPos(x, y, z);
                 var state = world.getBlockState(pos);
-                if (!state.is(BlockTags.BASE_STONE_OVERWORLD)) continue;
-                Direction exposed = null;
-                for (var direction : Direction.values()) if (world.isEmptyBlock(pos.relative(direction))) { exposed = direction; break; }
-                if (exposed == null || !query.apply(pos).is(key)) continue;
+                boolean surfaceSoil = exposed && y >= height - 8 && (state.is(BlockTags.DIRT) || state.is(BlockTags.SAND)
+                        || state.is(Blocks.SNOW_BLOCK) || state.is(Blocks.SANDSTONE) || state.is(Blocks.CLAY)
+                        || state.is(com.haugen.redux.content.biome.ThemedBlocks.PEAT_MUD)
+                        || state.is(com.haugen.redux.content.biome.ThemedBlocks.SCREE));
+                if (!state.is(BlockTags.BASE_STONE_OVERWORLD) && !surfaceSoil) continue;
+                Direction face = null;
+                for (var direction : Direction.values()) if (world.isEmptyBlock(pos.relative(direction))) { face = direction; break; }
+                if (face == null || !query.apply(pos).is(key)) continue;
                 double patch = noise.field(x + y * 0.35, z, 28, 101);
                 if (context.config().material() == Material.ICE) {
                     world.setBlock(pos, (patch > 0.2 ? Blocks.BLUE_ICE : Blocks.PACKED_ICE).defaultBlockState(), 2);
                 } else if (context.config().material() == Material.SANDSTONE) {
                     // Existing floor patches replace sandstone; the foundation must precede them.
-                    var material = exposed == Direction.UP && patch > 0.1 ? Blocks.SAND
+                    var material = face == Direction.UP && patch > 0.1 ? Blocks.SAND
                             : patch > 0.2 ? Blocks.SMOOTH_SANDSTONE : Blocks.SANDSTONE;
                     world.setBlock(pos, material.defaultBlockState(), 2);
                 } else if (patch > -0.25) {
                     world.setBlock(pos, (noise.chance(x, z, 110 + y) < 0.06 ? Blocks.BUDDING_AMETHYST : Blocks.AMETHYST_BLOCK).defaultBlockState(), 2);
-                    var at = pos.relative(exposed);
+                    var at = pos.relative(face);
                     // Every write belongs to this chunk; neighboring generation order cannot overwrite its wall coating.
                     if ((at.getX() & ~15) == x0 && (at.getZ() & ~15) == z0 && noise.chance(x, z, 710 + y) < 0.18) {
                         var crystal = (noise.chance(x, z, 910 + y) < 0.3 ? Blocks.AMETHYST_CLUSTER : Blocks.LARGE_AMETHYST_BUD)
-                                .defaultBlockState().setValue(AmethystClusterBlock.FACING, exposed);
+                                .defaultBlockState().setValue(AmethystClusterBlock.FACING, face);
                         if (crystal.canSurvive(world, at)) world.setBlock(at, crystal, 2);
                     }
                 }

@@ -41,7 +41,7 @@ public class SurfaceCaveDiagnostics implements FabricGameTest {
                 }));
     }
     record Point(int x, int z, int y, double depth, String biome, String surface, double mountains, double riverDistance) {}
-    record Transect(long seed, String preset, int land, int exposedCaves, Map<String,Integer> caves,
+    record Transect(long seed, String preset, int land, int exposedCaves, int uncorrectedCaves, Map<String,Integer> caves,
                     Map<String,Integer> countsAtOffsets, Map<String,Integer> categories, List<Point> examples) {}
     static String id(Holder<Biome> biome) { return biome.unwrapKey().orElseThrow().location().toString(); }
     static boolean cave(String name) { return name.contains(":cave/") || name.equals("minecraft:lush_caves") || name.equals("minecraft:dripstone_caves") || name.equals("minecraft:deep_dark"); }
@@ -62,7 +62,7 @@ public class SurfaceCaveDiagnostics implements FabricGameTest {
             for (long seed : new long[]{1,8675309,-2026}) {
                 var state = RandomState.create(settings,registry.lookupOrThrow(Registries.NOISE),seed);
                 var model = com.haugen.redux.worldgen.continent.ContinentalDensity.model(state);
-                int land=0,exposed=0;
+                int land=0,exposed=0,uncorrected=0;
                 Map<String,Integer> caves=new TreeMap<>(), heights=new TreeMap<>(), categories=new TreeMap<>();
                 List<Point> examples=new ArrayList<>();
                 for (int gx=-20;gx<=20;gx++) for(int gz=-24;gz<=24;gz++) {
@@ -73,7 +73,11 @@ public class SurfaceCaveDiagnostics implements FabricGameTest {
                     if(y<64)continue;
                     land++;
                     var climate=state.sampler().sample(x>>2,(y+1)>>2,z>>2);
-                    String actual=id(source.getNoiseBiome(climate));
+                    String raw=id(source.getNoiseBiome(climate));
+                    String actual=id(source.getNoiseBiome(x>>2,(y+1)>>2,z>>2,state.sampler()));
+                    if(cave(raw))uncorrected++;
+                    if(cave(raw)&&examples.stream().filter(e->e.biome().equals(raw)).count()<4)
+                        examples.add(new Point(x,z,y,Climate.unquantizeCoord(climate.depth()),raw,id(source.getNoiseBiome(depth(climate,0))),geography.mountains(),geography.riverDistance()));
                     String surface=id(source.getNoiseBiome(depth(climate,0)));
                     boolean isCave=cave(actual);
                     String category=geography.riverDistance()<120?"river":geography.mountains()>.35?"mountain":"other";
@@ -87,7 +91,7 @@ public class SurfaceCaveDiagnostics implements FabricGameTest {
                         if(cave(at)) heights.merge("ground+"+offset,1,Integer::sum);
                     }
                 }
-                var report=new Transect(seed,preset,land,exposed,caves,heights,categories,examples); reports.add(report);
+                var report=new Transect(seed,preset,land,exposed,uncorrected,caves,heights,categories,examples); reports.add(report);
                 MinecraftRedux.LOGGER.info("Surface cave probe {} seed={}: {}/{} exposed, {}, categories={}, air={}",preset,seed,exposed,land,caves,categories,heights);
                 Files.writeString(REPORT.resolve("noise-surfaces.json"),new GsonBuilder().setPrettyPrinting().create().toJson(reports));
             }
@@ -214,7 +218,9 @@ public class SurfaceCaveDiagnostics implements FabricGameTest {
         method.setAccessible(true);return (ServerLevel)method.invoke(null,helper,generator,seed);
     }
 
-    record Survey(long seed,int chunks,int columns,int noiseCaves,int surfaceCaves,int newlyExposed,int cutMoreThan16,Map<String,Integer> newCavesBySurface,Map<String,Integer> allSurfaceBiomes) {}
+    record SurfaceDiscovery(int x,int y,int z,String biome,double seededStrength,int predictedFloor) {}
+    record Survey(long seed,int chunks,int columns,int noiseCaves,int surfaceCaves,int newlyExposed,int cutMoreThan16,
+                  int deliberateDiscoveries,List<SurfaceDiscovery> remainingExamples,Map<String,Integer> newCavesBySurface,Map<String,Integer> allSurfaceBiomes) {}
     public void survey(GameTestHelper helper)throws Exception {
         if(!System.getProperty("redux.surfaceCavePhase","noise").equals("survey")){helper.succeed();return;}
         Files.createDirectories(REPORT);
@@ -225,7 +231,8 @@ public class SurfaceCaveDiagnostics implements FabricGameTest {
             var source=(MultiNoiseBiomeSource)generator.getBiomeSource();
             var model=com.haugen.redux.worldgen.continent.ContinentalDensity.model(level.getChunkSource().randomState());
             var manager=level.getBiomeManager().withDifferentSource((x,y,z)->source.getNoiseBiome(x,y,z,sampler));
-            int chunks=0,columns=0,noiseCaves=0,surfaceCaves=0,newly=0,cuts=0;
+            int chunks=0,columns=0,noiseCaves=0,surfaceCaves=0,newly=0,cuts=0,deliberate=0;
+            List<SurfaceDiscovery> remaining=new ArrayList<>();
             Map<String,Integer> changes=new TreeMap<>(),surfaceBiomes=new TreeMap<>();
             for(int gx=-5;gx<=5;gx++)for(int gz=-6;gz<=6;gz++) {
                 int x0=gx*768,z0=gz*768;
@@ -237,6 +244,7 @@ public class SurfaceCaveDiagnostics implements FabricGameTest {
                     oldCaves[i]=cave(id(manager.getBiome(new BlockPos(x0+x,y+1,z0+z))));
                 }
                 chunk=level.getChunkSource().getChunk(x0>>4,z0>>4,ChunkStatus.SURFACE,true);chunks++;
+                boolean recorded=false;
                 for(int x=0;x<16;x++)for(int z=0;z<16;z++) {
                     int i=x*16+z;if(heights[i]<64)continue;
                     int y=chunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG,x,z)+1;
@@ -244,14 +252,26 @@ public class SurfaceCaveDiagnostics implements FabricGameTest {
                     String expected=id(source.getNoiseBiome(depth(sampler.sample((x0+x)>>2,0,(z0+z)>>2),0)));
                     boolean exposed=cave(actual);columns++;
                     if(oldCaves[i])noiseCaves++;
-                    if(exposed)surfaceCaves++;
+                    if(exposed){
+                        surfaceCaves++;
+                        double strength=0;
+                        // Account for the few blocks of horizontal biome zoom around a discovery's rim.
+                        for(int dx=-8;dx<=8;dx+=8)for(int dz=-8;dz<=8;dz+=8)
+                            strength=Math.max(strength,model.exposedCaveStrength(x0+x+dx,z0+z+dz));
+                        if(strength>0)deliberate++;
+                        if(!recorded){
+                            remaining.add(new SurfaceDiscovery(x0+x,y,z0+z,actual,strength,
+                                    com.haugen.redux.worldgen.continent.ContinentalClimate.seed(sampler).surface(source).surfaceHeight((x0+x)>>2,(z0+z)>>2)));
+                            recorded=true;
+                        }
+                    }
                     if(heights[i]-y>16)cuts++;
                     if(exposed&&!oldCaves[i]){newly++;changes.merge(expected,1,Integer::sum);}
                     surfaceBiomes.merge(actual,1,Integer::sum);
                 }
             }
-            var row=new Survey(seed,chunks,columns,noiseCaves,surfaceCaves,newly,cuts,changes,surfaceBiomes);reports.add(row);
-            MinecraftRedux.LOGGER.info("Surface cave survey seed={}: {} chunks, {} dry columns, noise={}, surface={}, new={}, cuts>16={}, new={}",seed,chunks,columns,noiseCaves,surfaceCaves,newly,cuts,changes);
+            var row=new Survey(seed,chunks,columns,noiseCaves,surfaceCaves,newly,cuts,deliberate,remaining,changes,surfaceBiomes);reports.add(row);
+            MinecraftRedux.LOGGER.info("Surface cave survey seed={}: {} chunks, {} dry columns, noise={}, surface={}, deliberate={}, new={}, cuts>16={}, remaining={}",seed,chunks,columns,noiseCaves,surfaceCaves,deliberate,newly,cuts,remaining);
             Files.writeString(REPORT.resolve("surface-survey.json"),new GsonBuilder().setPrettyPrinting().create().toJson(reports));
         }
         helper.succeed();
@@ -269,7 +289,7 @@ public class SurfaceCaveDiagnostics implements FabricGameTest {
                 &&state.isSolid()&&!state.is(net.minecraft.tags.BlockTags.LOGS)&&!state.is(net.minecraft.tags.BlockTags.LEAVES)
                 &&!(state.getBlock() instanceof net.minecraft.world.level.block.BushBlock);
     }
-    record Layer(int y,double depth,String noiseBiome,String zoomedBiome) {}
+    record Layer(int y,double rawTerrainDepth,double correctedBiomeDepth,String uncorrectedBiome,String actualBiome) {}
     record Profile(long seed,int x,int z,int originalGround,int shapedGround,List<Layer> layers) {}
     static void profile(GameTestHelper helper)throws Exception {
         var generator=(NoiseBasedChunkGenerator)helper.getLevel().registryAccess().registryOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.NORMAL).createWorldDimensions().overworld();
@@ -286,7 +306,7 @@ public class SurfaceCaveDiagnostics implements FabricGameTest {
             List<Layer> layers=new ArrayList<>();
             for(int y=32;y<=176;y++) {
                 var climate=sampler.sample(x>>2,y>>2,z>>2);
-                layers.add(new Layer(y,Climate.unquantizeCoord(climate.depth()),id(source.getNoiseBiome(climate)),id(manager.getBiome(new BlockPos(x,y,z)))));
+                layers.add(new Layer(y,Climate.unquantizeCoord(climate.depth()),com.haugen.redux.worldgen.continent.ContinentalClimate.seed(sampler).surface(source).depth(x>>2,y>>2,z>>2),id(source.getNoiseBiome(climate)),id(manager.getBiome(new BlockPos(x,y,z)))));
             }
             Files.writeString(REPORT.resolve("screenshot-column.json"),new GsonBuilder().setPrettyPrinting().create().toJson(new Profile(seed,x,z,before,after,layers)));
         }

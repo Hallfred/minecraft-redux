@@ -44,14 +44,12 @@ public final class BiomeEnvironment {
                     return true;
                 }
             });
+    // Registry compatibility for existing entities; Golden Wilds no longer spawns tumbleweeds.
     public static final EntityType<Tumbleweed> TUMBLEWEED = Registry.register(BuiltInRegistries.ENTITY_TYPE,
             MinecraftRedux.id("tumbleweed"), com.haugen.redux.registry.EntityTypeRegistration.build(
                     EntityType.Builder.of(Tumbleweed::new, MobCategory.MISC)
                             .sized(0.5F, 0.5F).clientTrackingRange(8).updateInterval(3), "minecraft-redux:tumbleweed"));
 
-    public static boolean goldenHaze(Level level, Holder<Biome> biome) {
-        return biome.is(ReduxBiomes.GOLDEN_WILDS) && (level.isRaining() || Math.floorMod(level.getDayTime(), 48000) >= 30000);
-    }
     public static void register() {
         UseBlockCallback.EVENT.register((player, world, hand, hit) -> {
             BlockPos pos = hit.getBlockPos();
@@ -91,10 +89,7 @@ public final class BiomeEnvironment {
                 LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(level);
                 if (lightning != null) { lightning.moveTo(Vec3.atBottomCenterOf(surface)); level.addFreshEntity(lightning); }
             }
-            if (goldenHaze(level, biome) && !EntityQueries.hasAtLeast(level, Tumbleweed.class, player.getBoundingBox().inflate(48), 4)) {
-                Tumbleweed tumbleweed = TUMBLEWEED.create(level);
-                if (tumbleweed != null) { tumbleweed.moveTo(Vec3.atBottomCenterOf(surface)); level.addFreshEntity(tumbleweed); }
-            }
+
         }
     }
     public static void applyWaterEffects(ServerLevel level, Entity entity, long tick) {

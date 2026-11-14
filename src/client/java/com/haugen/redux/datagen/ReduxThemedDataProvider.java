@@ -27,13 +27,13 @@ final class ReduxThemedDataProvider implements DataProvider {
     }
     @Override public CompletableFuture<?> run(CachedOutput cache) {
         this.cache = cache;
-        tag("block", "minecraft", "mineable/shovel", "scree", "peat_mud", "peat_farmland", "ash");
-        tag("block", "minecraft", "mineable/pickaxe", "marble", "marble_bricks", "marble_pillar", "spring_limestone", "steam_vent", "charred_wood", "fulgurite");
-        tag("block", "minecraft", "needs_diamond_tool", "charred_wood");
+        tag("block", "minecraft", "mineable/shovel", "scree", "peat_mud", "peat_farmland");
+        tag("block", "minecraft", "mineable/pickaxe", "marble", "marble_bricks", "marble_pillar", "spring_limestone", "steam_vent", "fulgurite");
+        tag("block", "minecraft", "needs_diamond_tool");
         tag("block", "minecraft", "dirt", "luminous_moss", "peat_mud");
         tag("block", "minecraft", "mushroom_grow_block", "luminous_moss");
         tag("block", "minecraft", "bamboo_plantable_on", "peat_mud");
-        tag("block", "minecraft", "replaceable_by_trees", "ash");
+        tag("block", "minecraft", "replaceable_by_trees");
         tag("block", "minecraft", "flower_pots", "potted_golden_grass");
         tag("block", "minecraft", "mineable/hoe", "yellow_moss", "orange_moss", "red_moss");
         tag("block", "minecraft", "dirt", "yellow_moss", "orange_moss", "red_moss");
@@ -45,7 +45,6 @@ final class ReduxThemedDataProvider implements DataProvider {
         JsonObject lang = new JsonObject();
         ThemedBlocks.ALL.keySet().forEach(name -> lang.addProperty("block.minecraft-redux." + name, title(name)));
         ReduxBiomes.definitions().forEach(definition -> lang.addProperty("biome.minecraft-redux." + definition.name(), title(definition.name())));
-        lang.addProperty("item.minecraft-redux.petrified_shard", "Petrified Shard");
         lang.addProperty("effect.minecraft-redux.restoration", "Restoration");
         lang.addProperty("entity.minecraft-redux.tumbleweed", "Tumbleweed");
         save("assets/minecraft-redux/lang/en_us.json", lang);

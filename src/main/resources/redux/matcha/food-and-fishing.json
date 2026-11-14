@@ -3531,8 +3531,7 @@
         "minecraft:windswept_gravelly_hills",
         "minecraft:stony_peaks",
         "minecraft-redux:alpine_meadows",
-        "minecraft-redux:ancient_forest",
-        "minecraft-redux:charred_forest"
+        "minecraft-redux:ancient_forest"
       ]
     },
     "data/minecraft-redux/tags/worldgen/biome/fishing/freshwater_temperate.json": {
@@ -3544,7 +3543,6 @@
         "minecraft:flower_forest",
         "minecraft:cherry_grove",
         "minecraft-redux:cypress_fields",
-        "minecraft-redux:golden_wilds",
         "minecraft-redux:grapevine_fields"
       ]
     },
@@ -3565,7 +3563,6 @@
         "minecraft:savanna_plateau",
         "minecraft:eroded_badlands",
         "minecraft:windswept_savanna",
-        "minecraft-redux:petrified_badlands",
         "minecraft-redux:scorched_dunes"
       ]
     },

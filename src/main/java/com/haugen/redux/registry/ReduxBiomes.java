@@ -16,7 +16,6 @@ public final class ReduxBiomes {
 
     public static final ResourceKey<Biome> MARSH = register("marsh");
     public static final ResourceKey<Biome> BAMBOO_WETLANDS = register("bamboo_wetlands");
-    public static final ResourceKey<Biome> GOLDEN_WILDS = register("golden_wilds");
     public static final ResourceKey<Biome> CYPRESS_FIELDS = register("cypress_fields");
     public static final ResourceKey<Biome> MARBLE_CLIFFS = register("marble_cliffs");
     public static final ResourceKey<Biome> WOODED_MARBLE_CLIFFS = register("wooded_marble_cliffs");
@@ -26,8 +25,6 @@ public final class ReduxBiomes {
     public static final ResourceKey<Biome> SCORCHED_DUNES = register("scorched_dunes");
     public static final ResourceKey<Biome> GRAPEVINE_FIELDS = register("grapevine_fields");
     public static final ResourceKey<Biome> ANCIENT_FOREST = register("ancient_forest");
-    public static final ResourceKey<Biome> CHARRED_FOREST = register("charred_forest");
-    public static final ResourceKey<Biome> PETRIFIED_BADLANDS = register("petrified_badlands");
     public static final ResourceKey<Biome> TUNDRA = register("tundra");
     public static final ResourceKey<Biome> LICHEN_WOODLANDS = register("lichen_woodlands");
     public static final ResourceKey<Biome> CALANCHI = register("calanchi");

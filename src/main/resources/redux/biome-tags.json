@@ -105,8 +105,7 @@
   "cave/ice_caves": {
     "vanilla_source": "minecraft:dripstone_caves",
     "tags": [
-      "minecraft-redux:is_cave",
-      "minecraft-redux:is_hot"
+      "minecraft-redux:is_cave"
     ]
   },
   "cave/thermal_caves": {
@@ -126,14 +125,6 @@
     "vanilla_source": "minecraft:lush_caves",
     "tags": [
       "minecraft-redux:is_cave"
-    ]
-  },
-  "charred_forest": {
-    "vanilla_source": "minecraft:taiga",
-    "tags": [
-      "minecraft-redux:is_scorched",
-      "minecraft-redux:collections/taigas",
-      "minecraft-redux:has_vulture"
     ]
   },
   "cypress_fields": {
@@ -195,16 +186,6 @@
       "minecraft-redux:is_alpine",
       "minecraft-redux:collections/snowy",
       "minecraft-redux:collections/snowy_mountains"
-    ]
-  },
-  "golden_wilds": {
-    "vanilla_source": "minecraft:savanna",
-    "tags": [
-      "minecraft-redux:is_hot",
-      "minecraft-redux:shrublands",
-      "minecraft-redux:is_frontier",
-      "minecraft-redux:has_lizard",
-      "minecraft-redux:has_vulture"
     ]
   },
   "grapevine_fields": {
@@ -301,14 +282,6 @@
       "minecraft-redux:spawns_warm_goats"
     ]
   },
-  "petrified_badlands": {
-    "vanilla_source": "minecraft:badlands",
-    "tags": [
-      "minecraft-redux:is_hot",
-      "minecraft-redux:has_lizard",
-      "minecraft-redux:has_vulture"
-    ]
-  },
   "rocky_mountains": {
     "vanilla_source": "minecraft:stony_peaks",
     "tags": [
@@ -344,15 +317,6 @@
       "minecraft-redux:has_lizard",
       "minecraft-redux:has_vulture",
       "minecraft-redux:has_desert_mauler"
-    ]
-  },
-  "shrubland": {
-    "vanilla_source": "minecraft:savanna",
-    "tags": [
-      "minecraft-redux:is_hot",
-      "minecraft-redux:shrublands",
-      "minecraft-redux:has_lizard",
-      "minecraft-redux:has_vulture"
     ]
   },
   "stony_spires": {

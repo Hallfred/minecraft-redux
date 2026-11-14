@@ -2,9 +2,7 @@
   "replace": false,
   "values": [
     "minecraft-redux:brushland",
-    "minecraft-redux:golden_wilds",
     "minecraft-redux:rocky_shrubland",
-    "minecraft-redux:shrubland",
     "minecraft-redux:calanchi"
   ]
 }

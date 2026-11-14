@@ -372,7 +372,7 @@ public class ThemedBiomeGameTests implements FabricGameTest {
 
     @GameTest(template = EMPTY_STRUCTURE)
     public void fittingBiomesHaveGrassAndGrottoFlowers(GameTestHelper helper) {
-        for (String theme : java.util.List.of("cypress_fields", "grapevine_fields", "alpine_meadows", "tropical_basin", "golden_wilds")) {
+        for (String theme : java.util.List.of("cypress_fields", "grapevine_fields", "alpine_meadows", "tropical_basin")) {
             Terrain terrain = new Terrain(helper.getLevel(), theme, 75, Blocks.GRASS_BLOCK);
             terrain.place(false, 7);
             long cover = theme.equals("grapevine_fields")
@@ -396,7 +396,7 @@ public class ThemedBiomeGameTests implements FabricGameTest {
 
     @GameTest(template = EMPTY_STRUCTURE)
     public void stonePillarsGenerateTallWeatheredStacks(GameTestHelper helper) {
-        for (String theme : java.util.List.of("cypress_fields", "alpine_meadows", "petrified_badlands", "marble_cliffs")) {
+        for (String theme : java.util.List.of("cypress_fields", "alpine_meadows", "marble_cliffs")) {
             Terrain terrain = new Terrain(helper.getLevel(), theme, 85, Blocks.GRASS_BLOCK);
             boolean placed = new com.haugen.redux.worldgen.StonePillarFeature().place(
                     net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.INSTANCE,
@@ -448,25 +448,18 @@ public class ThemedBiomeGameTests implements FabricGameTest {
     }
 
     @GameTest(template = EMPTY_STRUCTURE)
-    public void forestsFossilsAndRareSpringsActuallyGenerate(GameTestHelper helper) {
-        long ancient = 0, fossils = 0, springs = 0, vents = 0, petrifiedWood = 0, ash = 0;
+    public void ancientTreesAndRareSpringsActuallyGenerate(GameTestHelper helper) {
+        long ancient = 0, springs = 0, vents = 0;
         for (int seed = 0; seed < 96; seed++) {
             Terrain forest = new Terrain(helper.getLevel(), "ancient_forest", 85, Blocks.PODZOL);
             forest.place(false, seed); ancient += forest.count(Blocks.OAK_LOG);
-            Terrain badlands = new Terrain(helper.getLevel(), "petrified_badlands", 85, Blocks.WHITE_TERRACOTTA);
-            badlands.place(false, seed); fossils += badlands.count(Blocks.BONE_BLOCK);
-            badlands.blocks.forEach((pos, state) -> {
-                if (state.is(Blocks.BONE_BLOCK)) helper.assertTrue(pos.getY() <= 85, "Fossil ribs must be sunk into the ground");
-            });
-            petrifiedWood += badlands.count(ThemedBlocks.CHARRED_WOOD); ash += badlands.count(ThemedBlocks.ASH);
             Terrain cypress = new Terrain(helper.getLevel(), "cypress_fields", 75, Blocks.GRASS_BLOCK);
             cypress.placePools(seed); springs += cypress.count(ThemedBlocks.SPRING_LIMESTONE);
             Terrain basin = new Terrain(helper.getLevel(), "tropical_basin", 70, Blocks.GRASS_BLOCK);
             basin.placePools(seed); vents += basin.count(ThemedBlocks.STEAM_VENT);
         }
-        helper.assertTrue(ancient > 500 && fossils > 100 && springs > 0 && vents > 0,
-                "Missing generated landmarks: ancient=" + ancient + ", fossils=" + fossils + ", springs=" + springs + ", vents=" + vents);
-        helper.assertTrue(petrifiedWood > 100 && ash > 1000, "Petrified trunks and gray ash must generate on white terracotta");
+        helper.assertTrue(ancient > 500 && springs > 0 && vents > 0,
+                "Missing generated landmarks: ancient=" + ancient + ", springs=" + springs + ", vents=" + vents);
         long powder = 0, ice = 0;
         for (int seed = 0; seed < 8; seed++) {
             Terrain massif = new Terrain(helper.getLevel(), "alpine_massif", 150, ThemedBlocks.SCREE, seed, 0);
@@ -528,36 +521,6 @@ public class ThemedBiomeGameTests implements FabricGameTest {
         BiomeEnvironment.applyWaterEffects(level, pig, 40);
         helper.assertTrue(pig.getDeltaMovement().y == 0, "Sneaking must let players avoid vent launch");
         helper.succeed();
-    }
-
-    @GameTest(template = EMPTY_STRUCTURE)
-    public void charredWoodDropsShards(GameTestHelper helper) {
-        var drops = Block.getDrops(ThemedBlocks.CHARRED_WOOD.defaultBlockState(), helper.getLevel(),
-                helper.absolutePos(new BlockPos(2, 2, 2)), null, null, new ItemStack(Items.DIAMOND_PICKAXE));
-        helper.assertTrue(drops.size() == 1 && drops.getFirst().is(ThemedBlocks.PETRIFIED_SHARD) && drops.getFirst().getCount() == 3,
-                "Petrified wood must yield shards instead of timber");
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 60)
-    public void allAshLayersAreSafeOnContact(GameTestHelper helper) {
-        var thin = helper.spawn(EntityType.PIG, new BlockPos(2, 3, 2));
-        var thick = helper.spawn(EntityType.PIG, new BlockPos(4, 3, 2));
-        thin.setNoAi(true); thick.setNoAi(true);
-        helper.setBlock(new BlockPos(2, 1, 2), Blocks.STONE);
-        helper.setBlock(new BlockPos(4, 1, 2), Blocks.STONE);
-        helper.setBlock(new BlockPos(2, 2, 2), ThemedBlocks.ASH.defaultBlockState());
-        helper.setBlock(new BlockPos(4, 2, 2), ThemedBlocks.ASH.defaultBlockState().setValue(net.minecraft.world.level.block.SnowLayerBlock.LAYERS, 8));
-        helper.runAtTickTime(5, () -> {
-            // NoAI mobs are stationary. Move them through real block collision before checking damage.
-            thin.move(net.minecraft.world.entity.MoverType.SELF, new Vec3(0, -2, 0));
-            thick.move(net.minecraft.world.entity.MoverType.SELF, new Vec3(0, -2, 0));
-        });
-        helper.runAtTickTime(35, () -> {
-            helper.assertTrue(thin.getHealth() == thin.getMaxHealth(), "Thin ash layers must be safe on contact");
-            helper.assertTrue(thick.getHealth() == thick.getMaxHealth(), "Full ash layers must also be safe on contact");
-            helper.succeed();
-        });
     }
 
     @GameTest(template = EMPTY_STRUCTURE)
@@ -1035,20 +998,6 @@ public class ThemedBiomeGameTests implements FabricGameTest {
     }
 
     @GameTest(template = EMPTY_STRUCTURE)
-    public void goldenWildsHaveRegularOakGroves(GameTestHelper helper) {
-        var trees = helper.getLevel().registryAccess().registryOrThrow(Registries.PLACED_FEATURE)
-                .getOrThrow(net.minecraft.resources.ResourceKey.create(Registries.PLACED_FEATURE, MinecraftRedux.id("golden_oaks")));
-        long logs = 0;
-        for (int seed = 0; seed < 12; seed++) {
-            Terrain terrain = new Terrain(helper.getLevel(), "golden_wilds", 75, Blocks.GRASS_BLOCK);
-            trees.placeWithBiomeCheck(terrain.level, helper.getLevel().getChunkSource().getGenerator(), RandomSource.create(seed * 341873128712L), new BlockPos(0, 75, 0));
-            logs += terrain.count(Blocks.OAK_LOG);
-        }
-        helper.assertTrue(logs >= 100, "Golden Wilds should have several oaks per chunk, not occasional plains trees: logs=" + logs);
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY_STRUCTURE)
     public void woodedMarbleCliffsHaveDenseForestsAndNaturalPlacement(GameTestHelper helper) {
         var trees = helper.getLevel().registryAccess().registryOrThrow(Registries.PLACED_FEATURE)
                 .getOrThrow(net.minecraft.resources.ResourceKey.create(Registries.PLACED_FEATURE, MinecraftRedux.id("wooded_marble_cliff_trees")));
@@ -1255,15 +1204,12 @@ public class ThemedBiomeGameTests implements FabricGameTest {
     public void calanchiHasBothTreesShrubsAndGoldenGrass(GameTestHelper helper) {
         var registry = helper.getLevel().registryAccess().registryOrThrow(Registries.PLACED_FEATURE);
         var generator = helper.getLevel().getChunkSource().getGenerator();
-        long oaks = 0, cypresses = 0, shrubs = 0, grass = 0, shortGrass = 0, rocks = 0;
+        long oaks = 0, cypresses = 0, shrubs = 0, grass = 0, shortGrass = 0;
         int woodedChunks = 0;
         for (int seed = 0; seed < 96; seed++) {
             Terrain terrain = new Terrain(helper.getLevel(), "calanchi", 110, Blocks.CLAY, seed * 8675309L, 0);
             terrain.staleWorldgenHeightmaps = true;
             terrain.place(true, seed);
-            registry.get(MinecraftRedux.id("vegetation/clearing_boulders")).placeWithBiomeCheck(terrain.level, generator,
-                    RandomSource.create(seed * 341873128712L), BlockPos.ZERO);
-            rocks += terrain.count(Blocks.STONE);
             for (String placement : java.util.List.of("vegetation/oak_cypress_scattered", "vegetation/oak_cypress_groves"))
                 registry.get(MinecraftRedux.id(placement)).placeWithBiomeCheck(terrain.level, generator,
                         RandomSource.create(seed * 341873128712L + placement.hashCode()), BlockPos.ZERO);
@@ -1288,7 +1234,6 @@ public class ThemedBiomeGameTests implements FabricGameTest {
         helper.assertTrue(woodedChunks > 20 && woodedChunks < 72, "Calanchi needs more trees while retaining open ground: wooded=" + woodedChunks);
         helper.assertTrue(shrubs > 0 && grass > 0, "Calanchi needs occasional shrubs and golden grass: shrubs=" + shrubs + " grass=" + grass);
         helper.assertTrue(shortGrass > 96 && shortGrass < 96 * 32, "Expanded soil patches need more short grass: " + shortGrass);
-        helper.assertTrue(rocks > 0, "Existing clearing boulders must generate on Calanchi sand pockets");
         helper.succeed();
     }
 
@@ -1344,7 +1289,7 @@ public class ThemedBiomeGameTests implements FabricGameTest {
             com.haugen.redux.worldgen.ReduxBiomePlacement.emit(cells::add, parent, all, all, all, all, all, 0);
             var surface = cells.stream().filter(cell -> cell.getFirst().depth().min() == 0).toList();
             helper.assertTrue(surface.stream().map(cell -> cell.getSecond()).collect(java.util.stream.Collectors.toSet())
-                    .equals(java.util.Set.of(parent, ReduxBiomes.CALANCHI, ReduxBiomes.PETRIFIED_BADLANDS)), "Calanchi must coexist with original and petrified badlands");
+                    .equals(java.util.Set.of(parent, ReduxBiomes.CALANCHI)), "Calanchi must coexist with the original badlands");
             long next = all.min();
             for (var cell : surface) {
                 helper.assertTrue(cell.getFirst().weirdness().min() == next, "Badlands climate intervals must not have gaps");

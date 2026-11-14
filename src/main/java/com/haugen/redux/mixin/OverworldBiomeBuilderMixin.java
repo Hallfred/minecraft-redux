@@ -34,10 +34,8 @@ abstract class OverworldBiomeBuilderMixin {
 		for (float depth : new float[]{0, 1}) {
 			consumer.accept(Pair.of(Climate.parameters(Climate.Parameter.span(0.2F, 0.4F), humidity,
 					continentalness, erosion, Climate.Parameter.point(depth), weirdness, offset), mediterranean));
-			ResourceKey<Biome> hot = humidity.max() <= Climate.quantizeCoord(-0.35F) && weirdness.min() >= 0
-					? ReduxBiomes.GOLDEN_WILDS : biome;
 			consumer.accept(Pair.of(Climate.parameters(Climate.Parameter.span(0.4F, 0.55F), humidity,
-					continentalness, erosion, Climate.Parameter.point(depth), weirdness, offset), hot));
+					continentalness, erosion, Climate.Parameter.point(depth), weirdness, offset), biome));
 		}
 		ci.cancel();
 	}

@@ -2,8 +2,6 @@
   "replace": false,
   "values": [
     "minecraft-redux:brushland",
-    "minecraft-redux:golden_wilds",
-    "minecraft-redux:grapevine_fields",
-    "minecraft-redux:shrubland"
+    "minecraft-redux:grapevine_fields"
   ]
 }

@@ -1,7 +1,0 @@
-{
-  "type": "minecraft-redux:landscape_component",
-  "config": {
-    "component": "charred_trunks",
-    "chance": 0.013333333333333334
-  }
-}

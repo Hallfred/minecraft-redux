@@ -13,7 +13,6 @@
     "minecraft:windswept_gravelly_hills",
     "minecraft:stony_peaks",
     "minecraft-redux:alpine_meadows",
-    "minecraft-redux:ancient_forest",
-    "minecraft-redux:charred_forest"
+    "minecraft-redux:ancient_forest"
   ]
 }

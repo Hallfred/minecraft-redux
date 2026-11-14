@@ -3,7 +3,6 @@
   "values": [
     "minecraft-redux:marsh",
     "minecraft-redux:bamboo_wetlands",
-    "minecraft-redux:golden_wilds",
     "minecraft-redux:cypress_fields",
     "minecraft-redux:marble_cliffs",
     "minecraft-redux:alpine_massif",
@@ -12,8 +11,6 @@
     "minecraft-redux:scorched_dunes",
     "minecraft-redux:grapevine_fields",
     "minecraft-redux:ancient_forest",
-    "minecraft-redux:charred_forest",
-    "minecraft-redux:petrified_badlands",
     "minecraft-redux:tundra",
     "minecraft-redux:lichen_woodlands",
     "minecraft-redux:calanchi",

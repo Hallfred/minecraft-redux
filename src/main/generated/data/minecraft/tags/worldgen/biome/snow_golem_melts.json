@@ -6,13 +6,10 @@
     "minecraft-redux:calanchi",
     "minecraft-redux:desert_oasis",
     "minecraft-redux:desert_spires",
-    "minecraft-redux:golden_wilds",
     "minecraft-redux:grapevine_fields",
     "minecraft-redux:painted_mountains",
-    "minecraft-redux:petrified_badlands",
     "minecraft-redux:sandstone_valley",
     "minecraft-redux:scorched_dunes",
-    "minecraft-redux:shrubland",
     "minecraft-redux:warped_mesa"
   ]
 }

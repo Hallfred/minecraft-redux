@@ -95,7 +95,8 @@ final class ContinentalValidation {
                         else lakeColumns++;
                     }
                 }
-                var biome = generator.getBiomeSource().getNoiseBiome(x >> 2, 24, z >> 2, state.sampler());
+                var biome = com.haugen.redux.worldgen.continent.ContinentalClimate.seed(state.sampler())
+                        .surface((net.minecraft.world.level.biome.MultiNoiseBiomeSource) generator.getBiomeSource()).surfaceBiome(x >> 2, z >> 2);
                 var id = biome.unwrapKey().orElseThrow().location();
                 allSeen.add(id); seen.add(id.toString());
                 int color;

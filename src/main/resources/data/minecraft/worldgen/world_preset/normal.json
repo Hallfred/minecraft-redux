@@ -1538,7 +1538,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -1748,7 +1748,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:charred_forest",
+              "biome": "minecraft:taiga",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -1838,7 +1838,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:charred_forest",
+              "biome": "minecraft:taiga",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -2018,7 +2018,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -2258,7 +2258,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -2288,7 +2288,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -2978,7 +2978,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -3008,7 +3008,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -3308,7 +3308,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -3518,7 +3518,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -3548,7 +3548,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -3848,7 +3848,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:charred_forest",
+              "biome": "minecraft:taiga",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -3938,7 +3938,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:charred_forest",
+              "biome": "minecraft:taiga",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -4148,7 +4148,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -4928,7 +4928,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -5948,7 +5948,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -5978,7 +5978,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -6128,7 +6128,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -6338,7 +6338,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -6638,7 +6638,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:charred_forest",
+              "biome": "minecraft:taiga",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -6728,7 +6728,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:charred_forest",
+              "biome": "minecraft:taiga",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -6788,7 +6788,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -7118,7 +7118,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -7268,7 +7268,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -7298,7 +7298,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -7718,7 +7718,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -7748,7 +7748,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -8378,7 +8378,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -8708,7 +8708,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -8978,7 +8978,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -9098,7 +9098,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -9158,7 +9158,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -9278,7 +9278,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -9578,7 +9578,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -9968,7 +9968,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:charred_forest",
+              "biome": "minecraft:taiga",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -10058,7 +10058,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:charred_forest",
+              "biome": "minecraft:taiga",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -11288,7 +11288,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:charred_forest",
+              "biome": "minecraft:taiga",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -11378,7 +11378,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:charred_forest",
+              "biome": "minecraft:taiga",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -11558,7 +11558,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -11798,7 +11798,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -12518,7 +12518,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -13118,7 +13118,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -13568,7 +13568,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -14018,7 +14018,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -14138,7 +14138,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -14198,7 +14198,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -15158,7 +15158,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -15338,7 +15338,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -15368,7 +15368,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -15428,7 +15428,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -15638,7 +15638,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -15758,7 +15758,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -15788,7 +15788,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -15818,7 +15818,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -16088,7 +16088,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -16238,7 +16238,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -16868,7 +16868,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -16898,7 +16898,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -16928,7 +16928,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -17198,7 +17198,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -17288,7 +17288,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -17408,7 +17408,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -17558,7 +17558,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -17918,7 +17918,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -18398,7 +18398,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -18548,7 +18548,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -18668,7 +18668,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -18728,7 +18728,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -18848,7 +18848,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -18938,7 +18938,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -18968,7 +18968,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -19088,7 +19088,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -19118,7 +19118,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -19268,7 +19268,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -19388,7 +19388,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -19418,7 +19418,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -19628,7 +19628,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -19748,7 +19748,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -19808,7 +19808,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -19898,7 +19898,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -20018,7 +20018,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -20648,7 +20648,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -20798,7 +20798,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -21008,7 +21008,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -21218,7 +21218,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -21428,7 +21428,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -21518,7 +21518,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -21848,7 +21848,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -21938,7 +21938,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -22268,7 +22268,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -22328,7 +22328,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -22448,7 +22448,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -22568,7 +22568,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -23228,7 +23228,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -23618,7 +23618,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -23648,7 +23648,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -23768,7 +23768,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -24038,7 +24038,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -24068,7 +24068,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -24428,7 +24428,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -24578,7 +24578,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -24758,7 +24758,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -24848,7 +24848,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -24908,7 +24908,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -25118,7 +25118,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -25508,7 +25508,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -25778,7 +25778,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -26048,7 +26048,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -26588,7 +26588,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -26828,7 +26828,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:golden_wilds",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -26978,7 +26978,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -27218,7 +27218,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -27818,7 +27818,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -28148,7 +28148,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -28418,7 +28418,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -29018,7 +29018,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -29708,7 +29708,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -29858,7 +29858,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -30098,7 +30098,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -30158,7 +30158,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:golden_wilds",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -31508,7 +31508,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -32108,7 +32108,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -32498,7 +32498,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -32558,7 +32558,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:golden_wilds",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -33608,7 +33608,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -34058,7 +34058,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -34808,7 +34808,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -35378,7 +35378,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -35558,7 +35558,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:golden_wilds",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -36038,7 +36038,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -36698,7 +36698,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -36728,7 +36728,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -37418,7 +37418,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -38228,7 +38228,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -38288,7 +38288,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -38528,7 +38528,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -38918,7 +38918,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:golden_wilds",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -40568,7 +40568,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:golden_wilds",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -40988,7 +40988,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:golden_wilds",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -41828,7 +41828,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -42008,7 +42008,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -42338,7 +42338,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -42668,7 +42668,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -43028,7 +43028,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -43598,7 +43598,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -43628,7 +43628,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:golden_wilds",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -43898,7 +43898,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -44018,7 +44018,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -44078,7 +44078,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:golden_wilds",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -44258,7 +44258,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:golden_wilds",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -44588,7 +44588,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -44738,7 +44738,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:golden_wilds",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -45038,7 +45038,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -45278,7 +45278,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:golden_wilds",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -45908,7 +45908,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -46088,7 +46088,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -47918,7 +47918,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -47948,7 +47948,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:golden_wilds",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -48338,7 +48338,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -49028,7 +49028,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -49778,7 +49778,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -50798,7 +50798,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -51128,7 +51128,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -51188,7 +51188,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -51788,7 +51788,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -52148,7 +52148,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -52808,7 +52808,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -52838,7 +52838,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:golden_wilds",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -53078,7 +53078,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -53258,7 +53258,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -53318,7 +53318,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:golden_wilds",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -53948,7 +53948,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -53978,7 +53978,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:golden_wilds",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -55328,7 +55328,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -55358,7 +55358,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:golden_wilds",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -55598,7 +55598,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -55778,7 +55778,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -55838,7 +55838,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:golden_wilds",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -56228,7 +56228,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:petrified_badlands",
+              "biome": "minecraft:badlands",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -56258,7 +56258,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:golden_wilds",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -56468,7 +56468,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -56528,7 +56528,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:shrubland",
+              "biome": "minecraft:plains",
               "parameters": {
                 "continentalness": [
                   0.3,

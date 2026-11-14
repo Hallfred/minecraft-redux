@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:charred_forest",
     "minecraft-redux:scorched_dunes"
   ]
 }

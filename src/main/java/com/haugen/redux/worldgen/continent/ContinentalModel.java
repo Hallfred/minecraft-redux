@@ -20,6 +20,23 @@ public final class ContinentalModel {
 
     public ContinentalModel(long seed, ContinentSettings settings) { this.seed = seed; this.settings = settings; }
     public ContinentSettings settings() { return settings; }
+
+    /** Sparse, seeded discovery patches; independent of chunk order and ordinary cave depth. */
+    public double exposedCaveStrength(int x, int z) {
+        int spacing = settings.exposedCaveSpacing();
+        int cellX = Math.floorDiv(x, spacing), cellZ = Math.floorDiv(z, spacing);
+        double strength = 0;
+        for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
+            int cx = cellX + dx, cz = cellZ + dz;
+            long identity = hash(seed ^ (long) cx * 341873128712L ^ (long) cz * 132897987541L ^ 0x636176655f736974L);
+            if (unit(identity, 70) >= settings.exposedCaveChance()) continue;
+            double centerX = cx * (double) spacing + spacing * (0.25 + unit(identity, 71) * 0.5);
+            double centerZ = cz * (double) spacing + spacing * (0.25 + unit(identity, 72) * 0.5);
+            double radius = settings.exposedCaveRadius() * (0.8 + unit(identity, 73) * 0.4);
+            strength = Math.max(strength, 1 - smooth(radius * 0.2, radius, Math.hypot(x - centerX, z - centerZ)));
+        }
+        return strength;
+    }
     public int cellX(double x) { return (int) Math.floor(x / settings.spacingX() + 0.5); }
     public int cellZ(double z) { return (int) Math.floor(z / settings.spacingZ() + 0.5); }
 
