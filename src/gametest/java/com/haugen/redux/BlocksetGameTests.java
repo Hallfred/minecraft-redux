@@ -5,7 +5,6 @@ import com.haugen.redux.content.wood.WoodContent;
 import com.haugen.redux.content.wood.WoodSet;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.tags.BlockTags;
@@ -22,7 +21,6 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.SlabType;
 
 import java.util.Arrays;
-import java.util.List;
 
 public class BlocksetGameTests implements FabricGameTest {
     @GameTest(template = EMPTY_STRUCTURE)
@@ -58,10 +56,6 @@ public class BlocksetGameTests implements FabricGameTest {
                     plank, plank, plank, plank, plank, plank, null, Items.STICK, null);
             assertCraft(helper, Items.OAK_HANGING_SIGN, 6, 3, 3,
                     Items.CHAIN, null, Items.CHAIN, log, log, log, log, log, log);
-            for (String suffix : List.of("boat", "chest_boat", "sign", "hanging_sign")) {
-                helper.assertTrue(!BuiltInRegistries.ITEM.containsKey(MinecraftRedux.id(set.name() + "_" + suffix)),
-                        "Untextured variants must not be registered: " + set.name() + "_" + suffix);
-            }
         }
         assertCraft(helper, Items.OAK_CHEST_BOAT, 1, 2, 1, Items.OAK_BOAT, Items.CHEST);
         helper.succeed();

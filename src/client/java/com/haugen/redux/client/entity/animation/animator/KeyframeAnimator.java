@@ -72,7 +72,7 @@ public final class KeyframeAnimator {
             ModelPart modelPart = bound.part();
             Keyframe[] keyframes = bound.keyframes();
             if (keyframes.length == 0) continue;
-            int i = Keyframe.previousIndex(keyframes, g, speedModifier);
+            int i = previousIndex(keyframes, g, speedModifier);
             int j = Math.min(keyframes.length - 1, i + 1);
 
             Keyframe keyframe = keyframes[i];
@@ -97,6 +97,17 @@ public final class KeyframeAnimator {
                 modelPart.offsetScale(vector3f);
             }
         }
+    }
+
+    /** Find the lower interpolation interval without allocating a predicate each frame. */
+    private static int previousIndex(Keyframe[] frames, float elapsedSeconds, float speedModifier) {
+        int low = 0, high = frames.length;
+        while (low < high) {
+            int middle = (low + high) >>> 1;
+            if (elapsedSeconds <= frames[middle].timestamp() * speedModifier) high = middle;
+            else low = middle + 1;
+        }
+        return Math.max(0, low - 1);
     }
 
     private static float getElapsedSeconds(AnimationDefinition animationDefinition, long l, float speedModifier) {

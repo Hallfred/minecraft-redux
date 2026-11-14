@@ -17,15 +17,4 @@ public record Keyframe(float timestamp, float preX, float preY, float preZ,
         this(f, vector3fc, vector3fc, interpolation);
     }
 
-    /** Same lower-bound interval as vanilla's binarySearch, without a capturing predicate. */
-    public static int previousIndex(Keyframe[] frames, float elapsedSeconds, float speedModifier) {
-        int low = 0;
-        int high = frames.length;
-        while (low < high) {
-            int middle = (low + high) >>> 1;
-            if (elapsedSeconds <= frames[middle].timestamp() * speedModifier) high = middle;
-            else low = middle + 1;
-        }
-        return Math.max(0, low - 1);
-    }
 }

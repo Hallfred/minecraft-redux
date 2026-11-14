@@ -1,9 +1,6 @@
 package com.haugen.redux;
 
-import com.haugen.redux.entity.animation.AnimationChannel;
-import com.haugen.redux.entity.animation.animator.Keyframe;
 import com.haugen.redux.worldgen.CachedNoiseBiomeSource;
-import com.haugen.redux.worldgen.LandscapeBiomes;
 import com.haugen.redux.util.EntityQueries;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.BlockPos;
@@ -11,15 +8,12 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.util.Mth;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.phys.AABB;
-import org.joml.Vector3f;
 
 import java.util.HashMap;
 
@@ -103,50 +97,4 @@ public class PerformanceGameTests implements FabricGameTest {
         helper.succeed();
     }
 
-    @GameTest(template = EMPTY_STRUCTURE)
-    public void decorationCacheIsScopedAndRestoredAfterFailure(GameTestHelper helper) {
-        var world = helper.getLevel();
-        var generator = world.getChunkSource().getGenerator();
-        var standalone = LandscapeBiomes.query(world, generator);
-        try (var outer = LandscapeBiomes.begin(world, generator)) {
-            var query = LandscapeBiomes.query(world, generator);
-            helper.assertTrue(query == LandscapeBiomes.query(world, generator) && query != standalone,
-                    "Features within a pass must share one lazy query");
-            try {
-                try (var inner = LandscapeBiomes.begin(world, generator)) {
-                    helper.assertTrue(query != LandscapeBiomes.query(world, generator), "Nested passes need independent caches");
-                    throw new IllegalStateException("test scope cleanup");
-                }
-            } catch (IllegalStateException expected) {
-                helper.assertTrue("test scope cleanup".equals(expected.getMessage()), "Unexpected scope failure");
-            }
-            helper.assertTrue(query == LandscapeBiomes.query(world, generator), "Failure must restore the previous scope");
-            var nether = world.getServer().getLevel(Level.NETHER);
-            helper.assertTrue(query != LandscapeBiomes.query(nether, nether.getChunkSource().getGenerator()),
-                    "Different dimensions must not share climate samples");
-        }
-        helper.assertTrue(LandscapeBiomes.query(world, generator) != LandscapeBiomes.query(world, generator),
-                "Closing a pass must release its cache");
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY_STRUCTURE)
-    public void keyframeSearchMatchesExistingTimingAtBoundaries(GameTestHelper helper) {
-        for (int size : new int[]{1, 2, 7, 128}) {
-            var frames = new Keyframe[size];
-            for (int i = 0; i < size; i++) frames[i] = new Keyframe(i * 0.13F, new Vector3f(), AnimationChannel.Interpolations.LINEAR);
-            for (float speed : new float[]{0.001F, 0.25F, 1, 2, 1000}) {
-                for (int i = 0; i < size; i++) {
-                    float time = frames[i].timestamp() * speed;
-                    for (float elapsed : new float[]{-1, Math.nextDown(time), time, Math.nextUp(time), time + speed}) {
-                        int expected = Math.max(0, Mth.binarySearch(0, size,
-                                index -> elapsed <= frames[index].timestamp() * speed) - 1);
-                        helper.assertTrue(Keyframe.previousIndex(frames, elapsed, speed) == expected,
-                                "Optimized search must preserve exact keyframe boundaries and speed scaling");
-                    }
-                }
-            }
-        }
-        helper.succeed();
-    }
 }

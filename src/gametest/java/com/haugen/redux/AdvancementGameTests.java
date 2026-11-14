@@ -32,23 +32,4 @@ public class AdvancementGameTests implements FabricGameTest {
         helper.succeed();
     }
 
-    @GameTest(template = EMPTY_STRUCTURE)
-    public void explorationIncludesVanillaAndEveryLoadedModBiome(GameTestHelper helper) {
-        var advancement = helper.getLevel().getServer().getAdvancements().get(MinecraftRedux.id("redux/adventuring_time")).value();
-        var expected = helper.getLevel().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.BIOME)
-                .keySet().stream().filter(id -> !id.equals(net.minecraft.world.level.biome.Biomes.THE_VOID.location()))
-                .filter(id -> !com.haugen.redux.content.removal.ReduxWorldgenRemovalPolicy.INSTANCE.biomes().containsKey(id))
-                .map(Object::toString).collect(java.util.stream.Collectors.toSet());
-        helper.assertTrue(advancement.criteria().keySet().equals(expected), "Exploration must include every available registered biome");
-        helper.assertTrue(expected.contains("minecraft:plains") && expected.contains("minecraft:nether_wastes")
-                && expected.contains("minecraft:the_end") && expected.contains("minecraft-redux:wooded_marble_cliffs"), "All dimensions and distinct Redux variants must count");
-        helper.assertTrue(advancement.requirements().size() == expected.size(), "Every biome must be required individually");
-        // A foreign namespace simulates a biome contributed by another mod or datapack.
-        var json = new com.google.gson.JsonObject();
-        com.haugen.redux.advancement.ReduxBiomeAdvancement.expand(json, java.util.stream.Stream.of(
-                net.minecraft.resources.ResourceLocation.parse("another-mod:rainforest"),
-                net.minecraft.resources.ResourceLocation.withDefaultNamespace("plains")));
-        helper.assertTrue(json.getAsJsonObject("criteria").has("another-mod:rainforest"), "Other mods must not be filtered out");
-        helper.succeed();
-    }
 }

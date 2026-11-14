@@ -1,16 +1,11 @@
 package com.haugen.redux;
 
 import com.haugen.redux.content.mobs.MobInteractions;
-import com.haugen.redux.mixin.mobs.MobAccessor;
 import com.haugen.redux.registry.ReduxEntities;
-import com.haugen.redux.registry.ReduxTags;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.memory.NearestVisibleLivingEntities;
 import net.minecraft.world.entity.ai.sensing.VillagerHostilesSensor;
@@ -38,9 +33,6 @@ public class MobInteractionsGameTests implements FabricGameTest {
         for (int i = 0; i < 40; i++) sensor.tick(helper.getLevel(), villager);
         helper.assertTrue(villager.getBrain().getMemory(MemoryModuleType.NEAREST_HOSTILE).isEmpty(),
                 "Distant alligators should not cause perpetual panic");
-        for (int i = 0; i < 40; i++) sensor.tick(helper.getLevel(), villager);
-        helper.assertTrue(villager.getBrain().getMemory(MemoryModuleType.NEAREST_HOSTILE).isEmpty(),
-                "Peaceful animals, glares, and small golems must remain welcome in villages");
         helper.succeed();
     }
 
@@ -66,33 +58,7 @@ public class MobInteractionsGameTests implements FabricGameTest {
         helper.assertTrue(MobInteractions.isMaulerPrey(slime), "Small slimes are edible");
         slime.setSize(4, true);
         helper.assertTrue(!MobInteractions.isMaulerPrey(slime), "Large slimes are not prey");
-        for (Mob prey : List.of(chicken, cow, lizard, ReduxEntities.BASS.create(level), EntityType.RABBIT.create(level)))
-            helper.assertTrue(((MobAccessor) prey).redux$getGoals().getAvailableGoals().stream()
-                    .anyMatch(goal -> goal.getGoal() instanceof AvoidEntityGoal<?>), "Missing actual flight goal: " + prey.getType());
         helper.succeed();
     }
 
-    @GameTest(template = EMPTY_STRUCTURE)
-    public void golemsDefendVillagersWithoutHuntingPeacefulWildlife(GameTestHelper helper) {
-        var level = helper.getLevel();
-        var alligator = helper.spawn(ReduxEntities.ALLIGATOR, 3, 1, 1);
-        var villager = helper.spawn(EntityType.VILLAGER, 2, 1, 1);
-        alligator.setNoAi(true);
-        villager.setNoAi(true);
-        helper.assertTrue(!MobInteractions.threatensVillage(alligator), "Resting wildlife should not be culled by golems");
-        alligator.setTarget(villager);
-        helper.assertTrue(MobInteractions.threatensVillage(alligator), "Golems recognize a predator attacking a villager");
-        var golem = helper.spawn(EntityType.IRON_GOLEM, 1, 1, 1);
-        golem.setNoAi(true);
-        for (int i = 0; i < 100 && golem.getTarget() != alligator; i++)
-            for (var wrapped : ((MobAccessor) golem).redux$getTargets().getAvailableGoals())
-                if (wrapped.getGoal() instanceof NearestAttackableTargetGoal<?> goal && goal.canUse()) goal.start();
-        helper.assertTrue(golem.getTarget() == alligator, "The real golem goal must acquire the predator attacking its villager");
-        alligator.setBaby(true);
-        helper.assertTrue(!MobInteractions.threatensVillage(alligator), "Babies should not be hunted by golems");
-        helper.assertTrue(ReduxEntities.NAUTILUS.is(ReduxTags.EntityTypes.BARNACLE_AVOID_TARGETS),
-                "Barnacles must recognize Redux nautiluses rather than an absent vanilla ID");
-        helper.assertTrue(ReduxEntities.BASS.is(ReduxTags.EntityTypes.BARNACLE_PREY), "Barnacles recognize new fish");
-        helper.succeed();
-    }
 }

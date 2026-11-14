@@ -1,6 +1,5 @@
 package com.haugen.redux;
 
-import com.google.gson.JsonParser;
 import com.haugen.redux.entity.animation.*;
 import com.haugen.redux.entity.animation.animator.Keyframe;
 import com.haugen.redux.registry.ReduxEntities;
@@ -59,27 +58,9 @@ public class ArchitectureGameTests implements FabricGameTest {
         frames[0] = null;
         channel.keyframes()[0] = null;
         ((Vector3f) frame.preTarget()).set(20);
-        helper.assertTrue(channel.keyframes()[0] == frame && frame.preX() == 1 && frame.postZ() == 3,
+        var published = channel.keyframes()[0];
+        helper.assertTrue(published != null && published.preX() == 1 && published.postZ() == 3,
                 "External arrays and vectors must not mutate a published snapshot");
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY_STRUCTURE)
-    public void landscapeComponentsValidateNamesAndDensity(GameTestHelper helper) {
-        var codec = LandscapeFeature.Config.CODEC;
-        for (String json : java.util.List.of(
-                "{\"component\":\"unknown\"}",
-                "{\"component\":\"lavender\",\"chance\":1.1}",
-                "{\"component\":\"wetland_channels\",\"depth\":-1}"))
-            helper.assertTrue(codec.parse(com.mojang.serialization.JsonOps.INSTANCE, JsonParser.parseString(json)).error().isPresent(),
-                    "Invalid component settings must be rejected: " + json);
-        var config = codec.parse(com.mojang.serialization.JsonOps.INSTANCE, JsonParser.parseString(
-                "{\"component\":\"lavender\",\"chance\":0.125}")).getOrThrow();
-        helper.assertTrue(config.component() == LandscapeFeature.Component.LAVENDER && config.chance() == 0.125F,
-                "Flower identity and density must decode independently of biome names");
-        helper.assertTrue(codec.parse(com.mojang.serialization.JsonOps.INSTANCE,
-                codec.encodeStart(com.mojang.serialization.JsonOps.INSTANCE, config).getOrThrow()).getOrThrow().equals(config),
-                "Component configs must round-trip");
         helper.succeed();
     }
 

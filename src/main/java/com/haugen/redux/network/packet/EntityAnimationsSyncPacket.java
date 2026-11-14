@@ -38,7 +38,7 @@ public record EntityAnimationsSyncPacket(
         encodedBytes = null;
     }
 
-    static synchronized byte[] encodedPayload(EntityAnimationsSyncPacket packet) {
+    private static synchronized byte[] encodedPayload(EntityAnimationsSyncPacket packet) {
         if (encodedBytes != null && encodedSnapshot.get() == packet.entityAnimations()) return encodedBytes;
         var buffer = new FriendlyByteBuf(Unpooled.buffer());
         try {

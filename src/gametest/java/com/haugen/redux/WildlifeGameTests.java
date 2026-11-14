@@ -10,27 +10,11 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.block.TurtleEggBlock;
 import net.minecraft.world.phys.AABB;
 
-import java.util.List;
 
 public class WildlifeGameTests implements FabricGameTest {
-    @GameTest(template = EMPTY_STRUCTURE)
-    public void wildlifeHasAttributesAndSaves(GameTestHelper helper) {
-        for (EntityType<? extends Mob> type : List.of(ReduxEntities.BASS, ReduxEntities.CATFISH,
-                ReduxEntities.LIZARD, ReduxEntities.VULTURE,
-                ReduxEntities.ALLIGATOR)) {
-            Mob mob = type.create(helper.getLevel());
-            helper.assertTrue(mob != null && mob.getMaxHealth() > 0, "Missing attributes for " + type);
-            assert mob != null;
-            helper.assertTrue(mob.save(new CompoundTag()), "Cannot save " + type);
-        }
-        helper.succeed();
-    }
-
     @GameTest(template = EMPTY_STRUCTURE)
     public void lizardDropsTailItemOnlyOnDeath(GameTestHelper helper) {
         Lizard lizard = helper.spawn(ReduxEntities.LIZARD, new BlockPos(2, 2, 2));

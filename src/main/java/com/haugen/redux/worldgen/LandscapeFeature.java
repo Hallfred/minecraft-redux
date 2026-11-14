@@ -126,7 +126,7 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
                     if (center.getY() >= 64 && center.getY() <= 140 && natural(level.getBlockState(center.below())))
                         pool(level, center, Blocks.CLAY, false, noise, allowed, true);
                 }
-                case ANCIENT_OAK -> { if (!StructureClearance.blocksTreeOrigin(level, center)) ancientTree(level, center, random); }
+                case ANCIENT_OAK -> { if (!StructureClearance.blocksTreeOrigin(level, center)) AncientOakTree.place(level, center, random); }
                 default -> throw new IllegalStateException("Unexpected landmark: " + component);
             }
             return true;
@@ -394,14 +394,11 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         }
     }
     /** Reuse the taiga's tall spruce, keeping alpine density and elevation limits. */
-    public static boolean tallSpruce(WorldGenLevel level, BlockPos pos, RandomSource random,
+    private static boolean tallSpruce(WorldGenLevel level, BlockPos pos, RandomSource random,
                                      net.minecraft.world.level.chunk.ChunkGenerator generator) {
         return level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE)
                 .getHolderOrThrow(ReduxConfiguredFeatures.key("mountains/emerald/trees/tall/spruce_tall"))
                 .value().place(level, generator, random, pos);
-    }
-    public static void ancientTree(WorldGenLevel level, BlockPos pos, RandomSource random) {
-        AncientOakTree.place(level, pos, random);
     }
     private static void spring(WorldGenLevel level, BlockPos pos, boolean geothermal, LandscapeNoise noise, Predicate<BlockPos> allowed) {
         if (pos.getY() < 64 || pos.getY() > 110 || !natural(level.getBlockState(pos.below()))) return;

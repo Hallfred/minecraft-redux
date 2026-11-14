@@ -22,12 +22,6 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 
 public class ContentRemovalGameTests implements FabricGameTest {
-    @GameTest(template = EMPTY_STRUCTURE)
-    public void recipesAreFilteredAfterIngredientTagsLoad(GameTestHelper helper) {
-        verifyRecipes(helper);
-        helper.succeed();
-    }
-
     private static void verifyRecipes(GameTestHelper helper) {
         var manager = helper.getLevel().getRecipeManager();
         for (String name : List.of("acacia_planks", "andesite", "diorite", "granite",
@@ -47,12 +41,6 @@ public class ContentRemovalGameTests implements FabricGameTest {
                 "Ordinary recipes using a mixed vanilla tag must survive");
     }
 
-    @GameTest(template = EMPTY_STRUCTURE)
-    public void lootFilteringPreservesAvailableDrops(GameTestHelper helper) {
-        verifyLoot(helper);
-        helper.succeed();
-    }
-
     private static void verifyLoot(GameTestHelper helper) {
         var registries = helper.getLevel().getServer().reloadableRegistries();
         var params = new LootParams.Builder(helper.getLevel())
@@ -69,7 +57,7 @@ public class ContentRemovalGameTests implements FabricGameTest {
     }
 
     @GameTest(template = EMPTY_STRUCTURE)
-    public void cachedWorldgenReplacementsPreserveBlockProperties(GameTestHelper helper) {
+    public void worldgenReplacementsPreserveBlockProperties(GameTestHelper helper) {
         var policy = ReduxWorldgenRemovalPolicy.INSTANCE;
         var stairs = Blocks.ACACIA_STAIRS.defaultBlockState()
                 .setValue(StairBlock.FACING, Direction.WEST).setValue(StairBlock.HALF, Half.TOP)
@@ -95,6 +83,8 @@ public class ContentRemovalGameTests implements FabricGameTest {
 
     @GameTest(template = EMPTY_STRUCTURE, batch = "content_removal_reload", timeoutTicks = 600)
     public void removalSurvivesDatapackReload(GameTestHelper helper) {
+        verifyRecipes(helper);
+        verifyLoot(helper);
         var server = helper.getLevel().getServer();
         var reload = server.reloadResources(server.getPackRepository().getSelectedIds());
         helper.succeedWhen(() -> {

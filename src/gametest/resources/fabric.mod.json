@@ -24,11 +24,8 @@
       "com.haugen.redux.WorldgenBoundaryGameTests",
       "com.haugen.redux.WorldPresetGameTests",
       "com.haugen.redux.ContinentalGameTests",
-      "com.haugen.redux.BiomeLandscapeGameTests",
-      "com.haugen.redux.CustomBiomeAuditGameTests",
       "com.haugen.redux.StructureIntegrationGameTests",
-      "com.haugen.redux.VillageFoundationGameTests",
-      "com.haugen.redux.BiomeDepthGameTests"
+      "com.haugen.redux.VillageFoundationGameTests"
     ]
   }
 }

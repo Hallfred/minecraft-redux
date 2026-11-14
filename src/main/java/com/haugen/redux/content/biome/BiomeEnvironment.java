@@ -92,7 +92,7 @@ public final class BiomeEnvironment {
 
         }
     }
-    public static void applyWaterEffects(ServerLevel level, Entity entity, long tick) {
+    private static void applyWaterEffects(ServerLevel level, Entity entity, long tick) {
         var below = entity.blockPosition().mutable();
         for (int depth = 0; depth <= 3; depth++) {
             below.setY(entity.blockPosition().getY() - depth);

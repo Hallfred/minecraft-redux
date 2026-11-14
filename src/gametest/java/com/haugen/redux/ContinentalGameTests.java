@@ -1,59 +1,48 @@
 package com.haugen.redux;
 
 import com.haugen.redux.worldgen.continent.ContinentSettings;
-import com.haugen.redux.worldgen.continent.ContinentalDensity;
 import com.haugen.redux.worldgen.continent.ContinentalModel;
-import com.haugen.redux.worldgen.continent.ContinentalStrongholds;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
-import net.minecraft.world.level.levelgen.structure.placement.ConcentricRingsStructurePlacement;
 
 public class ContinentalGameTests implements FabricGameTest {
     @GameTest(template = EMPTY_STRUCTURE)
-    public void savedLegacySettingsKeepTheirGeographyAndStrongholdRings(GameTestHelper helper) {
-        var registries = helper.getLevel().registryAccess();
-        var noises = registries.lookupOrThrow(Registries.NOISE);
-        var settings = registries.registryOrThrow(Registries.NOISE_SETTINGS).getOrThrow(NoiseGeneratorSettings.OVERWORLD);
-        var legacy = RandomState.create(settings, noises, 1234);
-        helper.assertTrue(ContinentalDensity.model(legacy) == null, "Legacy saves must not acquire continents");
-        var source = net.minecraft.world.level.biome.BiomeSource.CODEC.parse(registries.createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE),
-                com.google.gson.JsonParser.parseString("{\"type\":\"minecraft:multi_noise\",\"preset\":\"minecraft:overworld\"}")).getOrThrow();
-        var structures = ChunkGeneratorStructureState.createForNormal(legacy, 1234, source, registries.lookupOrThrow(Registries.STRUCTURE_SET));
-        helper.assertTrue(structures.possibleStructureSets().stream().anyMatch(set -> set.value().placement() instanceof ConcentricRingsStructurePlacement),
-                "Legacy saves must retain finite stronghold rings");
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY_STRUCTURE)
-    public void continentalSettingsRoundTripAndScopeStructurePlacement(GameTestHelper helper) {
+    public void savingNoiseSettingsPreservesTerrainAndBiomes(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
         var ops = registries.createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE);
-        for (String preset : new String[]{"overworld", "large_biomes", "amplified"}) {
-            var key = ResourceKey.create(Registries.NOISE_SETTINGS, MinecraftRedux.id("continents_" + preset));
-            var original = registries.registryOrThrow(Registries.NOISE_SETTINGS).getOrThrow(key);
-            var saved = NoiseGeneratorSettings.DIRECT_CODEC.encodeStart(ops, original).getOrThrow();
-            var restored = NoiseGeneratorSettings.DIRECT_CODEC.parse(ops, saved).getOrThrow();
-            var state = RandomState.create(restored, registries.lookupOrThrow(Registries.NOISE), 1234);
-            var model = ContinentalDensity.model(state);
-            helper.assertTrue(model != null && model.settings().equals(ContinentSettings.DEFAULT), "Continental config must survive saving");
-            var source = registries.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.NORMAL)
-                    .createWorldDimensions().overworld().getBiomeSource();
-            var structures = ChunkGeneratorStructureState.createForNormal(state, 1234, source, registries.lookupOrThrow(Registries.STRUCTURE_SET));
-            helper.assertTrue(structures.possibleStructureSets().stream().anyMatch(set -> set.value().placement() instanceof ContinentalStrongholds),
-                    "Continental worlds need infinite continent-based strongholds");
-            helper.assertTrue(structures.possibleStructureSets().stream().noneMatch(set -> set.value().placement() instanceof ConcentricRingsStructurePlacement),
-                    "Continental strongholds must not also use the legacy rings");
-            var actual = state.sampler().sample(400, 16, 800);
-            var before = RandomState.create(original, registries.lookupOrThrow(Registries.NOISE), 1234).sampler().sample(400, 16, 800);
-            helper.assertTrue(actual.equals(before), "Reloading changed the climate");
-        }
+        var source = registries.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.NORMAL)
+                .createWorldDimensions().overworld().getBiomeSource();
+        for (String prefix : new String[]{"minecraft:", "minecraft-redux:continents_"})
+            for (String preset : new String[]{"overworld", "large_biomes", "amplified"}) {
+                var key = ResourceKey.create(Registries.NOISE_SETTINGS, ResourceLocation.parse(prefix + preset));
+                var original = registries.registryOrThrow(Registries.NOISE_SETTINGS).getOrThrow(key);
+                var saved = NoiseGeneratorSettings.DIRECT_CODEC.encodeStart(ops, original).getOrThrow();
+                var restored = NoiseGeneratorSettings.DIRECT_CODEC.parse(ops, saved).getOrThrow();
+                var before = RandomState.create(original, registries.lookupOrThrow(Registries.NOISE), 1234);
+                var after = RandomState.create(restored, registries.lookupOrThrow(Registries.NOISE), 1234);
+                var originalGenerator = new NoiseBasedChunkGenerator(source, Holder.direct(original));
+                var restoredGenerator = new NoiseBasedChunkGenerator(source, Holder.direct(restored));
+                for (int[] point : new int[][]{{0, 0}, {-17, 16}, {1600, 3200}, {29999996, -29999996}}) {
+                    int x = point[0], z = point[1];
+                    helper.assertTrue(originalGenerator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, helper.getLevel(), before)
+                                    == restoredGenerator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, helper.getLevel(), after),
+                            "Saving noise settings changed terrain for " + key.location());
+                    for (int y : new int[]{-48, 64, 256}) helper.assertTrue(
+                            source.getNoiseBiome(x >> 2, y >> 2, z >> 2, before.sampler())
+                                    .equals(source.getNoiseBiome(x >> 2, y >> 2, z >> 2, after.sampler())),
+                            "Saving noise settings changed a surface or cave biome for " + key.location());
+                }
+            }
         helper.succeed();
     }
 

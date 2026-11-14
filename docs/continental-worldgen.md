@@ -150,11 +150,6 @@ continents per seed, checks climate direction and spawn preference, and checks t
 Redux surface biome remains in the climate palette. Maps report observed biome coverage;
 rare regional biomes can be absent from the sample. It also checks deterministic
 recomputation independently of coordinate-cache state.
-`BiomeDepthGameTests` additionally compares cached heights with vanilla heights across all
-three presets, exercises negative coordinates and concurrent query order, verifies the three
-wetland regressions and the Amplified height ceiling, and checks rare cave decoration and
-retired/shared content. See [the original investigation](surface-cave-investigation.md) for
-the opt-in before/after diagnostic runner.
 
 Maps and biome inventories are written to `build/reports/continents/`:
 

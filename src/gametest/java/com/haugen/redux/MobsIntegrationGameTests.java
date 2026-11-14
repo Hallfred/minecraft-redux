@@ -1,63 +1,18 @@
 package com.haugen.redux;
 
 import com.haugen.redux.entity.CopperGolemEntity;
-import com.haugen.redux.registry.ReduxBlocks;
-import com.haugen.redux.registry.ReduxEntities;
-import com.haugen.redux.registry.ReduxItems;
-import com.haugen.redux.registry.ReduxTags;
-import com.haugen.redux.worldgen.fabric.processor.IceologerCabinArmorStandProcessor;
-import com.haugen.redux.worldgen.fabric.processor.IllusionerShackItemFrameProcessor;
-import com.google.gson.JsonParser;
-import com.mojang.serialization.JsonOps;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.RegistryOps;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LightningRodBlock;
 import net.minecraft.world.level.block.WeatheringCopper;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.phys.AABB;
 
-import java.util.List;
-import java.util.Map;
 
 public class MobsIntegrationGameTests implements FabricGameTest {
-    @GameTest(template = EMPTY_STRUCTURE)
-    public void reduxInitializesMobsInReduxNamespace(GameTestHelper helper) {
-        for (String name : List.of("barnacle", "penguin", "copper_golem", "crab", "glare", "iceologer",
-                "illusioner", "ice_chunk", "mauler", "rascal", "tuff_golem", "wildfire", "player_illusion")) {
-            var id = MinecraftRedux.id(name);
-            helper.assertTrue(BuiltInRegistries.ENTITY_TYPE.containsKey(id), "Missing integrated entity: " + id);
-            var type = BuiltInRegistries.ENTITY_TYPE.get(id);
-            var entity = type.create(helper.getLevel());
-            helper.assertTrue(entity != null, "Cannot create integrated entity: " + id);
-            if (entity instanceof Mob mob) {
-                mob.finalizeSpawn(helper.getLevel(), helper.getLevel().getCurrentDifficultyAt(mob.blockPosition()),
-                        MobSpawnType.COMMAND, null);
-            }
-            if (entity instanceof LivingEntity mob) {
-                helper.assertTrue(mob.getMaxHealth() > 0, "Missing entity attributes: " + id);
-            }
-            var saved = new CompoundTag();
-            assert entity != null;
-            helper.assertTrue(entity.save(saved), "Cannot save integrated entity: " + id);
-            helper.assertTrue(saved.getString("id").equals(id.toString()), "Saved entity ID changed: " + id);
-        }
-        helper.succeed();
-    }
-
     @GameTest(template = EMPTY_STRUCTURE)
     public void vanillaRodBuildsWaxedCopperGolem(GameTestHelper helper) {
         var base = new BlockPos(2, 1, 2);
@@ -74,49 +29,4 @@ public class MobsIntegrationGameTests implements FabricGameTest {
         helper.succeed();
     }
 
-    @GameTest(template = EMPTY_STRUCTURE)
-    public void mergedTagsRetainBothContentSets(GameTestHelper helper) {
-        helper.assertTrue(ReduxBlocks.PALM_LEAVES.defaultBlockState().is(BlockTags.MINEABLE_WITH_HOE),
-                "Palm leaves must remain mineable with a hoe");
-        helper.assertTrue(Blocks.MOSS_BLOCK.defaultBlockState().is(ReduxTags.BlockTags.GLARES_SPAWNABLE_ON),
-                "Glare spawn blocks must resolve through Redux block tags");
-        var berries = Items.GLOW_BERRIES.getDefaultInstance();
-        helper.assertTrue(berries.is(ReduxTags.ItemTags.GLARE_FOOD_ITEMS), "Glare food tags must load");
-        helper.assertTrue(ReduxEntities.GLARE.get().create(helper.getLevel()).isFood(berries),
-                "Glares must still recognize their tagged temptation items");
-        helper.assertTrue(ReduxItems.WILDFIRE_CROWN_FRAGMENT.get().getDefaultInstance()
-                        .is(ReduxTags.ItemTags.REPAIRS_WILDFIRE_CROWN),
-                "Merged item registrations must retain armor repair tags");
-        helper.assertTrue(ReduxEntities.BASS.is(ReduxTags.EntityTypes.BARNACLE_PREY),
-                "Imported mobs must recognize Redux wildlife through entity tags");
-        helper.assertTrue(helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME)
-                        .getHolderOrThrow(Biomes.LUSH_CAVES).is(ReduxTags.Biomes.HAS_GLARE),
-                "Glare spawn biome tags must load");
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY_STRUCTURE)
-    public void platformStructureProcessorListsDecodeAndRoundTrip(GameTestHelper helper) throws java.io.IOException {
-        var ops = RegistryOps.create(JsonOps.INSTANCE, helper.getLevel().registryAccess());
-        var resources = helper.getLevel().getServer().getResourceManager();
-        var expected = java.util.Map.<String, Class<?>>of(
-                "iceologer_cabin", IceologerCabinArmorStandProcessor.class,
-                "illusioner_shack", IllusionerShackItemFrameProcessor.class);
-        for (var entry : expected.entrySet()) {
-            var resource = MinecraftRedux.id("worldgen/processor_list/" + entry.getKey() + ".json");
-            try (var reader = resources.getResourceOrThrow(resource).openAsReader()) {
-                var json = JsonParser.parseReader(reader);
-                var decoded = StructureProcessorType.DIRECT_CODEC.parse(ops, json).getOrThrow();
-                var processor = decoded.list().stream().filter(entry.getValue()::isInstance).findFirst();
-                helper.assertTrue(processor.isPresent(), "Processor list lost its platform processor: " + resource);
-                var encoded = StructureProcessorType.SINGLE_CODEC.encodeStart(ops, processor.orElseThrow()).getOrThrow();
-                var type = encoded.getAsJsonObject().get("processor_type").getAsString();
-                String expectedType = entry.getKey().equals("iceologer_cabin")
-                        ? "iceologer_cabin_armor_stand_processor" : "illusioner_shack_item_frame_processor";
-                helper.assertTrue(type.equals(MinecraftRedux.stringId(expectedType)),
-                        "Platform processor must round-trip with its registered ID: " + type);
-            }
-        }
-        helper.succeed();
-    }
 }

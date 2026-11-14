@@ -81,7 +81,7 @@ public final class SurfaceClimate {
         return found;
     }
 
-    public double depth(int quartX, int quartY, int quartZ) {
+    private double depth(int quartX, int quartY, int quartZ) {
         int y = quartY * 4;
         int floor = surfaceHeight(quartX, quartZ);
         double depth = (floor - y) / 128.0;
@@ -92,14 +92,14 @@ public final class SurfaceClimate {
         return LandscapeNoise.clamp(depth, -2, 2);
     }
 
-    public double exposedStrength(int x, int z, int floor) {
+    private double exposedStrength(int x, int z, int floor) {
         return floor > settings.seaLevel() + 4 && floor < heightAccessor.getMaxBuildHeight() - 16
                 && seed.model.sample(x, z).continentalness() > 0.05
                 ? seed.model.exposedCaveStrength(x, z) : 0;
     }
 
     /** Conservatively cover the horizontal footprint of vanilla's seeded 3D biome zoom. */
-    public int surfaceHeight(int quartX, int quartZ) {
+    private int surfaceHeight(int quartX, int quartZ) {
         var cache = caches.get();
         long key = ChunkPos.asLong(quartX, quartZ);
         int cached = cache.floors.getAndMoveToFirst(key);
@@ -113,7 +113,7 @@ public final class SurfaceClimate {
         return height;
     }
 
-    public int predictedHeight(int quartX, int quartZ) {
+    private int predictedHeight(int quartX, int quartZ) {
         var cache = caches.get();
         long key = ChunkPos.asLong(quartX, quartZ);
         int height = cache.heights.getAndMoveToFirst(key);
@@ -135,7 +135,7 @@ public final class SurfaceClimate {
         return height;
     }
 
-    public int noiseHeight(int quartX, int quartZ) {
+    private int noiseHeight(int quartX, int quartZ) {
         return noiseHeights.getUnchecked(ChunkPos.asLong(quartX >> 2, quartZ >> 2))[(quartX & 3) * 4 + (quartZ & 3)];
     }
 
