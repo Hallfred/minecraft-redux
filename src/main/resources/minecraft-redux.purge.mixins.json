@@ -12,6 +12,7 @@
     "RemovedEntityMixin",
     "RemovedLogStrippingMixin",
     "RemovedLootItemsMixin",
+    "RemovedOreBlocksMixin",
     "RemovedRecipesMixin",
     "RemovedRegistrySuggestionsMixin",
     "RemovedResourceKeyArgumentMixin",

@@ -5,7 +5,6 @@ import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
 import it.unimi.dsi.fastutil.longs.Long2IntLinkedOpenHashMap;
-import it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.ChunkPos;
@@ -31,7 +30,8 @@ public final class SurfaceClimate {
     private final RandomState state;
     private final NoiseGeneratorSettings settings;
     private final ContinentalClimate.Seed seed;
-    private final Climate.ParameterList<Holder<Biome>> surfaceParameters;
+    private final SurfaceBiomeRegions regions;
+    private final boolean hasSurfacePalette;
     private final LevelHeightAccessor heightAccessor;
     private final LoadingCache<Long, int[]> noiseHeights;
     private final ThreadLocal<Cache> caches;
@@ -45,8 +45,10 @@ public final class SurfaceClimate {
         var parameters = com.haugen.redux.content.removal.ReduxWorldgenRemovalPolicy.INSTANCE.replaceBiomes(
                 ((com.haugen.redux.mixin.MultiNoiseBiomeSourceAccessor) source).redux$parameters());
         var surface = parameters.values().stream().filter(entry -> entry.getFirst().depth().min() <= 0).toList();
+        hasSurfacePalette = !surface.isEmpty();
         // Explicit cave-only datapacks retain their chosen palette.
-        surfaceParameters = surface.isEmpty() ? parameters : new Climate.ParameterList<>(surface);
+        regions = new SurfaceBiomeRegions(state.sampler(), seed.model, surface.isEmpty() ? parameters.values() : surface,
+                hasSurfacePalette ? seed.model.settings().surfaceBiomeSmoothing() : 0);
         long worldSeed = seed.seed;
         caches = ThreadLocal.withInitial(() -> new Cache(worldSeed));
         surfaceManager = new BiomeManager((x, y, z) -> surfaceBiome(x, z), BiomeManager.obfuscateSeed(worldSeed));
@@ -64,21 +66,14 @@ public final class SurfaceClimate {
                 point.erosion(), Climate.quantizeCoord((float) depth), point.weirdness());
         // Nearest-box selection alone can choose a cave even at depth zero. Require shallow cover;
         // the deliberate exposure lift above permits cave selection only inside a seeded discovery.
-        return depth <= 12.0 / 128.0 ? surfaceParameters.findValue(corrected) : source.getNoiseBiome(corrected);
+        if (hasSurfacePalette && depth <= 12.0 / 128.0) return surfaceBiome(quartX, quartZ);
+        var biome = source.getNoiseBiome(corrected);
+        return hasSurfacePalette && regions.isSurface(biome) ? surfaceBiome(quartX, quartZ) : biome;
     }
 
     /** Pure depth-zero projection, restricted to surface climate cells. Does not calculate heights. */
     public Holder<Biome> surfaceBiome(int quartX, int quartZ) {
-        var cache = caches.get();
-        long key = ChunkPos.asLong(quartX, quartZ);
-        var found = cache.biomes.getAndMoveToFirst(key);
-        if (found != null) return found;
-        var point = state.sampler().sample(quartX, 0, quartZ);
-        found = surfaceParameters.findValue(new Climate.TargetPoint(point.temperature(), point.humidity(), point.continentalness(),
-                point.erosion(), 0, point.weirdness()));
-        cache.biomes.putAndMoveToFirst(key, found);
-        if (cache.biomes.size() > CACHE_SIZE) cache.biomes.removeLast();
-        return found;
+        return regions.biome(quartX, quartZ);
     }
 
     private double depth(int quartX, int quartY, int quartZ) {
@@ -209,7 +204,6 @@ public final class SurfaceClimate {
     private static final class Cache {
         final Long2IntLinkedOpenHashMap heights = new Long2IntLinkedOpenHashMap();
         final Long2IntLinkedOpenHashMap floors = new Long2IntLinkedOpenHashMap();
-        final Long2ObjectLinkedOpenHashMap<Holder<Biome>> biomes = new Long2ObjectLinkedOpenHashMap<>();
         final LandscapeNoise noise;
         final Map<Long, Plan> plans = new LinkedHashMap<>(16, 0.75F, true) {
             @Override protected boolean removeEldestEntry(Map.Entry<Long, Plan> eldest) { return size() > 64; }

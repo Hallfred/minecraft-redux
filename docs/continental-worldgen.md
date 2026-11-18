@@ -32,6 +32,28 @@ Outside discovery patches, the upper 12 blocks use the surface climate palette. 
 rule prevents broad cave climate boxes from winning nearest-match selection even at depth zero.
 It measures cover below the modeled terrain, so high-altitude caves remain possible.
 
+Surface biome selection checks nearby coverage before accepting a narrow inland patch. A
+neighbor with broader coverage can absorb a thin strip. Rivers, oceans, beaches and coastal
+cliffs keep their own boundaries. The same protection applies to rare islands and selected
+landmarks and narrow biome belts, including Valley Clearing, Birch Taiga and Lichen Woodlands.
+A datapack can protect its own biomes with `#minecraft-redux:preserve_surface_biome_shape`.
+Brushland separates dry and green regions where they meet, and groves provide a wooded
+transition between snowy and green regions. Terrain shaping and decoration use the same
+surface selection.
+
+Shallow oceans retain the adjacent continent's latitude. Beyond the continental shelf,
+marine biome selection blends toward a broad, seed-dependent temperature field so cold,
+temperate and lukewarm deep waters have room between frozen and warm regions. Beaches,
+coastal cliffs and rare islands keep their original climate selection.
+
+New preset palettes reserve Tropical Basin for humid lowlands. Jungle, Sparse Jungle and
+Mangrove Swamp cover more of the warm regions, alongside the remaining Redux biomes.
+Older continental worlds with the original broad Basin palette use biomes already present
+in their saved palette to fill unsuitable Basin terrain.
+Glacial Chasm favors cold inland lowlands, Sandstone Valley favors dry hot lowlands, and
+Desert Oasis favors humid margins of hot regions. Outside those climates the generator
+chooses the closest suitable biome from the same palette, including in older continental saves.
+
 Biome-local landforms finish during the surface stage, before neighboring chunks can place
 trees or plants. Their ecological boundaries use a stable surface climate projection and a
 two-dimensional distance field, rather than sampling cave biomes at the changing ground
@@ -78,7 +100,8 @@ Override the selected noise settings through a datapack. Add a `settings` object
     "humidity_scale": 1500,
     "exposed_cave_spacing": 1536,
     "exposed_cave_chance": 0.125,
-    "exposed_cave_radius": 96
+    "exposed_cave_radius": 96,
+    "surface_biome_smoothing": 40
   }
 }
 ```
@@ -88,7 +111,9 @@ Widths/lengths describe nominal major mainland dimensions. Seeded size variation
 coasts and diagonal crossings change measured coast-to-coast distances; `ocean_gap` is a layout
 parameter rather than a strict water-width guarantee. Mainland masks reserve connected ocean
 corridors, with smaller islands allowed offshore. Humidity/climate scales are measured in blocks. Smaller scales
-increase regional variation. Keep a world's configuration unchanged once exploration begins.
+increase regional variation. The surface biome smoothing radius is measured in blocks and
+defaults to 40. A value of zero disables absorption, transition placement and the adjustment
+to older Tropical Basin palettes. These rules apply when generating new chunks.
 
 Exposed cave discoveries use a seeded cell layout: by default one potential site per 1,536-block
 cell, with a 12.5% chance of a site and a nominal 96-block radius. These are not a 12.5% surface

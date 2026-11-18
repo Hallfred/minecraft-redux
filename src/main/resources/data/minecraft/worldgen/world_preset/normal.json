@@ -2438,7 +2438,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:mangrove_swamp",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -4298,7 +4298,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:mangrove_swamp",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -4598,7 +4598,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -4658,7 +4658,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -4988,7 +4988,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:jungle",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -5048,7 +5048,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:jungle",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -5348,7 +5348,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft-redux:brushland",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -5438,7 +5438,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft-redux:brushland",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -6968,7 +6968,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -7028,7 +7028,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -7088,7 +7088,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:jungle",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -8408,7 +8408,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -8468,7 +8468,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -8738,7 +8738,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -9458,7 +9458,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:forest",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -9518,7 +9518,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -10208,7 +10208,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -10268,7 +10268,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -10508,7 +10508,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -10598,7 +10598,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -11948,7 +11948,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:mangrove_swamp",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -12248,7 +12248,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -12278,7 +12278,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -12578,7 +12578,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:jungle",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -12608,7 +12608,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:jungle",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -14108,7 +14108,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:jungle",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -14738,7 +14738,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft-redux:brushland",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -14768,7 +14768,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft-redux:brushland",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -16418,7 +16418,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:mangrove_swamp",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -16478,7 +16478,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:mangrove_swamp",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -17258,7 +17258,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:mangrove_swamp",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -17678,7 +17678,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:mangrove_swamp",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -17738,7 +17738,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:mangrove_swamp",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -18518,7 +18518,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -19358,7 +19358,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:jungle",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -19778,7 +19778,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:jungle",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -20768,7 +20768,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -21908,7 +21908,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:jungle",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -22148,7 +22148,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:jungle",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -24398,7 +24398,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -25748,7 +25748,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -31238,7 +31238,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:mangrove_swamp",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -36938,7 +36938,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -37868,7 +37868,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -39008,7 +39008,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   0.62,
@@ -40658,7 +40658,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -43718,7 +43718,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:mangrove_swamp",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -44348,7 +44348,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -45308,7 +45308,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -48038,7 +48038,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -49268,7 +49268,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   0.3,
@@ -50888,7 +50888,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -52928,7 +52928,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:mangrove_swamp",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -54068,7 +54068,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -54668,7 +54668,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:mangrove_swamp",
               "parameters": {
                 "continentalness": [
                   -0.2,
@@ -54878,7 +54878,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:mangrove_swamp",
               "parameters": {
                 "continentalness": [
                   -0.11,
@@ -55448,7 +55448,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   0.03,
@@ -56288,7 +56288,7 @@
               }
             },
             {
-              "biome": "minecraft-redux:tropical_basin",
+              "biome": "minecraft:sparse_jungle",
               "parameters": {
                 "continentalness": [
                   0.3,
