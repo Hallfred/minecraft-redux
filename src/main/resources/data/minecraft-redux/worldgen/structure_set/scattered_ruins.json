@@ -1,0 +1,90 @@
+{
+  "structures": [
+    {
+      "structure": "minecraft-redux:ruins/all_abandoned",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:ruins/castle_ruins",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:ruins/destroyed_house",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:ruins/field_stone_ruins1",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:ruins/field_stone_ruins2",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:ruins/field_stone_ruins3",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:ruins/field_stone_ruins4",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:ruins/field_stone_ruins5",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:ruins/ruin1",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:ruins/ruin2",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:ruins/ruin3",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:ruins/ruin4",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:ruins/ruin_tower_1",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:ruins/ruin_tower_2",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:ruins/ruin_tower_3",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:ruins/small_desert_ruins",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:ruins/small_ruin",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:ruins/small_swamp_ruins",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:ruins/stone_pillars",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:ruins/tree_monument",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 157493857,
+    "spacing": 35,
+    "separation": 16
+  }
+}

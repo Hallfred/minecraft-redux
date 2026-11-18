@@ -1,0 +1,38 @@
+{
+  "structures": [
+    {
+      "structure": "minecraft-redux:villager/dirt_hut",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:villager/plains_villager_camp",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:villager/taiga_villager_camp_1",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:villager/taiga_villager_camp_2",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:villager/wandering_trader_oak",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:villager/wandering_trader_spruce",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 157493861,
+    "spacing": 32,
+    "separation": 16,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 4
+    }
+  }
+}

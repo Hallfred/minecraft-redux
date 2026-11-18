@@ -1,0 +1,58 @@
+{
+  "structures": [
+    {
+      "structure": "minecraft-redux:pillager/beach_pillager_camp",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:pillager/dark_forest_pillager_farm",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:pillager/dark_forest_pillager_ruins",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:pillager/desert_pillager_fort",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:pillager/forest_pillager_tower",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:pillager/grove_pillager_fort",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:pillager/mushroom_fields_pillager_tower",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:pillager/old_growth_taiga_pillager_fort",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:pillager/snowy_plains_pillager_tower",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:pillager/snowy_slopes_pillager_tower",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:pillager/swamp_pillager_tower",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 157493851,
+    "spacing": 44,
+    "separation": 24,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 6
+    }
+  }
+}

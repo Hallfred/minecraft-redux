@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": [
+    "minecraft:nether_wastes",
+    "minecraft:warped_forest"
+  ],
+  "step": "underground_decoration",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "start_pool": "minecraft-redux:nether/overworld_leak_2",
+  "size": 1,
+  "start_height": {
+    "type": "minecraft:uniform",
+    "min_inclusive": {
+      "absolute": 34
+    },
+    "max_inclusive": {
+      "absolute": 88
+    }
+  },
+  "max_distance_from_center": 32,
+  "use_expansion_hack": false
+}

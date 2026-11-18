@@ -1,0 +1,34 @@
+{
+  "structures": [
+    {
+      "structure": "minecraft-redux:nature/frozen_remains",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:nature/ice_claw",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:nature/ice_fingers",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:nature/ice_tree",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:nature/tower_of_ice",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:other/cold_stray_hideout",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 157493840,
+    "spacing": 30,
+    "separation": 14
+  }
+}

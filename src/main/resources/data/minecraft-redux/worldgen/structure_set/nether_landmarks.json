@@ -1,0 +1,26 @@
+{
+  "structures": [
+    {
+      "structure": "minecraft-redux:nether/crimson_enchanting_table",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:nether/nether_pillar",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:nether/overworld_leak_1",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft-redux:nether/overworld_leak_2",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 157493843,
+    "spacing": 28,
+    "separation": 12
+  }
+}

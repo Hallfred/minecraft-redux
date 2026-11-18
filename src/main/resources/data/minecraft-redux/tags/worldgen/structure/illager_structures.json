@@ -6,6 +6,17 @@
     "minecraft:pillager_outpost",
     "minecraft-redux:desert_outpost",
     "minecraft-redux:illusioner_shack",
-    "minecraft-redux:iceologer_cabin"
+    "minecraft-redux:iceologer_cabin",
+    "minecraft-redux:pillager/beach_pillager_camp",
+    "minecraft-redux:pillager/dark_forest_pillager_farm",
+    "minecraft-redux:pillager/dark_forest_pillager_ruins",
+    "minecraft-redux:pillager/desert_pillager_fort",
+    "minecraft-redux:pillager/forest_pillager_tower",
+    "minecraft-redux:pillager/grove_pillager_fort",
+    "minecraft-redux:pillager/mushroom_fields_pillager_tower",
+    "minecraft-redux:pillager/old_growth_taiga_pillager_fort",
+    "minecraft-redux:pillager/snowy_plains_pillager_tower",
+    "minecraft-redux:pillager/snowy_slopes_pillager_tower",
+    "minecraft-redux:pillager/swamp_pillager_tower"
   ]
 }

@@ -17,10 +17,25 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
+import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
+import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.animal.allay.Allay;
+import net.minecraft.world.entity.monster.Pillager;
+import net.minecraft.world.entity.monster.Stray;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.npc.VillagerProfession;
+import net.minecraft.world.entity.raid.Raid;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.nbt.NbtOps;
 
 import java.util.List;
@@ -253,7 +268,94 @@ public class StructureIntegrationGameTests implements FabricGameTest {
         if (id.getNamespace().equals("minecraft")) return path.startsWith("illager_mansion/") || path.startsWith("nether_fortress/") || path.equals("end_city/ship");
         return id.getNamespace().equals(MinecraftRedux.MOD_ID) && (path.startsWith("donjon/")
                 || path.startsWith("end_castle/") || path.startsWith("end_lighthouse/") || path.startsWith("end_ships/")
-                || path.startsWith("piglin_camp/") || path.startsWith("hamlet/") || path.startsWith("illager_camp") || path.startsWith("remnant/"));
+                || path.startsWith("piglin_camp/") || path.startsWith("hamlet/") || path.startsWith("illager_camp")
+                || path.startsWith("remnant/") || isStandaloneImport(id));
+    }
+
+    private static boolean isStandaloneImport(ResourceLocation id) {
+        return id.getNamespace().equals(MinecraftRedux.MOD_ID)
+                && List.of("nature/", "nether/", "other/", "pillager/", "ruins/", "villager/").stream().anyMatch(id.getPath()::startsWith);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void standaloneImportsAssembleAndHaveNaturalBiomes(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var access = level.registryAccess();
+        var structures = access.registryOrThrow(Registries.STRUCTURE);
+        var sets = access.registryOrThrow(Registries.STRUCTURE_SET);
+        var overworldBiomes = access.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.NORMAL)
+                .createWorldDimensions().overworld().getBiomeSource().possibleBiomes();
+        var netherBiomes = level.getServer().getLevel(Level.NETHER).getChunkSource().getGenerator().getBiomeSource().possibleBiomes();
+        var generator = level.getChunkSource().getGenerator();
+        var chunk = new ChunkPos(helper.absolutePos(BlockPos.ZERO));
+        var ids = structures.keySet().stream().filter(StructureIntegrationGameTests::isStandaloneImport).toList();
+        helper.assertTrue(ids.size() == 57, "Every uploaded template needs a standalone structure ID");
+        for (var id : ids) {
+            var structure = (JigsawStructure) structures.get(id);
+            var biomes = id.getPath().startsWith("nether/") ? netherBiomes : overworldBiomes;
+            helper.assertTrue(structure.biomes().stream().anyMatch(biomes::contains), "No natural biome for " + id);
+            helper.assertTrue(sets.stream().anyMatch(set -> set.structures().stream()
+                    .anyMatch(entry -> entry.structure().value() == structure)), "No structure set for " + id);
+            var context = new Structure.GenerationContext(access, generator, generator.getBiomeSource(),
+                    level.getChunkSource().randomState(), level.getStructureManager(), 1, chunk, level, biome -> true);
+            var start = structure.findGenerationPoint(context).orElseThrow();
+            helper.assertTrue(start.getPiecesBuilder().build().pieces().size() == 1, "Expected one assembled piece for " + id);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void standaloneImportsPlaceMobsAndRollContainerLoot(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var beach = placeStandaloneImport(helper, "pillager/beach_pillager_camp", 20, Rotation.CLOCKWISE_90);
+        var pillagers = level.getEntitiesOfClass(Pillager.class, AABB.of(beach));
+        helper.assertTrue(pillagers.size() == 8 && pillagers.stream().allMatch(pillager ->
+                pillager.isPersistenceRequired() && pillager.getMainHandItem().is(Items.CROSSBOW)),
+                "Beach camp must place eight armed, persistent pillagers");
+        var ominousBanner = Raid.getLeaderBannerInstance(level.registryAccess().lookupOrThrow(Registries.BANNER_PATTERN));
+        helper.assertTrue(pillagers.stream().anyMatch(pillager ->
+                        pillager.isPatrolLeader()
+                                && ItemStack.isSameItemSameComponents(pillager.getItemBySlot(EquipmentSlot.HEAD), ominousBanner)),
+                "Beach camp must place a banner-wearing captain");
+        helper.assertTrue(level.getEntitiesOfClass(Allay.class, AABB.of(beach)).size() == 1, "Beach camp must keep its captive allay");
+        // The beach supplies barrel at template position (4, 1, 1), rotated around the template origin.
+        var barrel = level.getBlockEntity(helper.absolutePos(new BlockPos(-1, 21, 4)));
+        helper.assertTrue(barrel instanceof RandomizableContainerBlockEntity, "Camp supplies barrel must place");
+        var supplies = (RandomizableContainerBlockEntity) barrel;
+        helper.assertTrue(ResourceKey.create(Registries.LOOT_TABLE, MinecraftRedux.id("chests/pillager/beach_supplies"))
+                .equals(supplies.getLootTable()) && !supplies.isEmpty(),
+                "Camp supplies barrel must resolve and roll loot");
+
+        var tower = placeStandaloneImport(helper, "nature/tower_of_ice", 55, Rotation.NONE);
+        var strays = level.getEntitiesOfClass(Stray.class, AABB.of(tower));
+        helper.assertTrue(strays.size() == 5 && strays.stream().allMatch(stray -> stray.getMainHandItem().is(Items.BOW)),
+                "Ice tower must place five bow-wielding strays");
+        var hut = placeStandaloneImport(helper, "villager/dirt_hut", 90, Rotation.NONE);
+        var villagers = level.getEntitiesOfClass(Villager.class, AABB.of(hut));
+        helper.assertTrue(villagers.size() == 1 && villagers.getFirst().getVillagerData().getProfession() == VillagerProfession.NITWIT,
+                "Dirt hut must place a nitwit");
+
+        var bounds = placeStandaloneImport(helper, "ruins/field_stone_ruins4", 105, Rotation.NONE);
+        var spawner = BlockPos.betweenClosedStream(bounds).map(level::getBlockEntity)
+                .filter(net.minecraft.world.level.block.entity.SpawnerBlockEntity.class::isInstance).findFirst().orElseThrow();
+        var data = spawner.saveWithFullMetadata(level.registryAccess());
+        helper.assertTrue(data.getCompound("SpawnData").getCompound("entity").getString("id").equals("minecraft:zombie"),
+                "Field stone ruins must retain the configured zombie spawner");
+
+        helper.succeed();
+    }
+
+    private static BoundingBox placeStandaloneImport(GameTestHelper helper, String name, int y, Rotation rotation) {
+        var level = helper.getLevel();
+        var pool = level.registryAccess().registryOrThrow(Registries.TEMPLATE_POOL).get(MinecraftRedux.id(name));
+        var random = RandomSource.create(1);
+        var piece = pool.getShuffledTemplates(random).getFirst();
+        var origin = helper.absolutePos(new BlockPos(0, y, 0));
+        var bounds = piece.getBoundingBox(level.getStructureManager(), origin, rotation);
+        helper.assertTrue(piece.place(level.getStructureManager(), level, level.structureManager(),
+                level.getChunkSource().getGenerator(), origin, origin, rotation, bounds, random,
+                LiquidSettings.APPLY_WATERLOGGING, false), "Could not place " + name);
+        return bounds;
     }
 
     @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 1200)
