@@ -39,13 +39,9 @@ public class ReduxModelProvider extends FabricModelProvider {
         for (var block : List.of(com.haugen.redux.content.biome.ThemedBlocks.YELLOW_MOSS,
                 com.haugen.redux.content.biome.ThemedBlocks.ORANGE_MOSS,
                 com.haugen.redux.content.biome.ThemedBlocks.RED_MOSS,
-                com.haugen.redux.content.biome.ThemedBlocks.MARL,
-                com.haugen.redux.content.biome.ThemedBlocks.DRY_CLAY,
-                com.haugen.redux.content.biome.ThemedBlocks.HARDENED_DIRT,
                 com.haugen.redux.content.biome.ThemedBlocks.SMOOTH_BASALT_IRON_ORE)) gen.createTrivialCube(block);
         for (var block : List.of(com.haugen.redux.content.biome.ThemedBlocks.YELLOW_SHRUB,
                 com.haugen.redux.content.biome.ThemedBlocks.ORANGE_SHRUB,
-                com.haugen.redux.content.biome.ThemedBlocks.DESERT_LILY,
                 com.haugen.redux.content.biome.ThemedBlocks.STUNTED_RED_SHRUB))
             gen.createCrossBlock(block, BlockModelGenerators.TintState.NOT_TINTED);
         var materials = new BlockModelGenerators(gen.blockStateOutput,
@@ -68,13 +64,6 @@ public class ReduxModelProvider extends FabricModelProvider {
         }
         gen.createCrossBlock(ReduxPlants.GOLDEN_GRASS, BlockModelGenerators.TintState.NOT_TINTED);
         gen.skipAutoItemBlock(ReduxPlants.GOLDEN_GRASS);
-        gen.createCrossBlockWithDefaultItem(ReduxPlants.SHORT_GOLDEN_GRASS, BlockModelGenerators.TintState.NOT_TINTED);
-        new BlockModelGenerators(gen.blockStateOutput, gen.modelOutput,
-                item -> gen.skipAutoItemBlock(net.minecraft.world.level.block.Block.byItem(item))) {
-            @Override public void createSimpleFlatItemModel(net.minecraft.world.item.Item item) {
-                createSimpleFlatItemModel(net.minecraft.world.level.block.Block.byItem(item));
-            }
-        }.createFlowerBed(ReduxPlants.AZALEA_FLOWERS);
         var grapes = PropertyDispatch.property(CropBlock.AGE);
         for (int age = 0; age < 8; age++) grapes.select(age, variant("grapevine_age" + age));
         gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(ReduxPlants.GRAPEVINE).with(grapes));

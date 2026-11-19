@@ -3,8 +3,7 @@
   "biomes": [
     "minecraft:badlands",
     "minecraft:wooded_badlands",
-    "minecraft-redux:painted_mountains",
-    "minecraft-redux:calanchi"
+    "minecraft-redux:painted_mountains"
   ],
   "step": "surface_structures",
   "spawn_overrides": {},

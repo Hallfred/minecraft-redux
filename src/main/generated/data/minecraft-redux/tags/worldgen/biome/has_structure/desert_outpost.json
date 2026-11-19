@@ -1,8 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "minecraft-redux:scorched_dunes",
-    "minecraft:desert",
-    "minecraft-redux:desert_oasis"
-  ]
-}

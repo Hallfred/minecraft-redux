@@ -15,7 +15,6 @@ public final class ReduxWorldGeneration {
      */
     public static void register() {
         com.haugen.redux.worldgen.continent.ContinentalDensity.register();
-        CalanchiSurfaceCondition.register();
         BasementPoolElement.register();
         com.haugen.redux.worldgen.tree.ReduxTreePlacers.register();
         ReduxFeatures.register();

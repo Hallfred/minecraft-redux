@@ -4,7 +4,6 @@
         "minecraft-redux:underground/giant_bee_hive",
         "minecraft-redux:underground/mining_outpost",
         "minecraft-redux:underground/oak_cabin",
-        "minecraft-redux:underground/old_refinery",
-        "minecraft-redux:underground/sunken_tower"
+        "minecraft-redux:underground/old_refinery"
     ]
 }

@@ -1,7 +1,0 @@
-{
-  "type": "minecraft-redux:landscape_component",
-  "config": {
-    "component": "broad_clay_spring",
-    "chance": 0.1111111111111111
-  }
-}

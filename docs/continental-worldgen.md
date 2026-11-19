@@ -134,11 +134,9 @@ on seed 1; that is a bounded sample, not a promised coverage rate for every seed
 biomes receive their own decoration, and crystal/ice/sandstone cave foundations can treat
 their exposed ground. Genuine high-altitude cave walls are no longer excluded by a Y128 cap.
 
-Shrubland, Golden Wilds, Petrified Badlands and Charred Forest are retired. Their active
-climate cells fall back to Plains, Badlands or Taiga. Shared Golden Grass, remaining shrubland
-tree/bush features, and Rocky Shrubland remain. Exclusive ash/trunk/fossil features and the
-shard-to-marble recipe were removed. Ash, Charred Wood and Petrified Shards are disabled by
-the content-removal policy; minimal registry/rendering compatibility remains for old saves.
+Badlands fills the former Calanchi climate cells, Marble Cliffs fills the former Wooded
+Marble Cliffs cells, and Taiga fills the former Rocky Shrubland cells. The retired Shrubland,
+Golden Wilds, Petrified Badlands and Charred Forest biome definitions have been removed.
 
 ## Compatibility and 1.21.1 constraints
 

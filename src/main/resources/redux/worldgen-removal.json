@@ -4,6 +4,7 @@
     "minecraft:trail_ruins",
     "minecraft:trial_chambers",
     "minecraft:igloo",
+    "minecraft:swamp_hut",
     "minecraft:mansion",
     "minecraft:pillager_outpost",
     "minecraft:monument",
@@ -43,11 +44,7 @@
     "minecraft:savanna_plateau": "minecraft:plains",
     "minecraft:windswept_savanna": "minecraft:forest",
     "minecraft:windswept_hills": "minecraft:plains",
-    "minecraft:snowy_beach": "minecraft:stony_shore",
-    "minecraft-redux:shrubland": "minecraft:plains",
-    "minecraft-redux:golden_wilds": "minecraft:plains",
-    "minecraft-redux:petrified_badlands": "minecraft:badlands",
-    "minecraft-redux:charred_forest": "minecraft:taiga"
+    "minecraft:snowy_beach": "minecraft:stony_shore"
   },
   "configured_features": [
     "minecraft:ore_diorite",

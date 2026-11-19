@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:forested_highlands",
-    "minecraft-redux:rocky_shrubland"
+    "minecraft-redux:forested_highlands"
   ]
 }

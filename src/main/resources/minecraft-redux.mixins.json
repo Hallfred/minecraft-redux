@@ -9,8 +9,6 @@
     "MultiNoiseBiomeSourceAccessor",
     "ContinentalStructureStateMixin",
     "LandscapeSurfaceMixin",
-    "CalanchiNoiseChunkMixin",
-    "CalanchiNoiseGeneratorMixin",
     "ReduxAdvancementTreeMixin",
     "AdvancementFurnaceResultMixin",
     "AdvancementPlayerTravelMixin",

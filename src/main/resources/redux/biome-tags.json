@@ -42,7 +42,6 @@
       "minecraft-redux:has_bass",
       "minecraft-redux:has_catfish",
       "minecraft-redux:has_alligator",
-      "minecraft-redux:has_structure/witch_hut",
       "minecraft-redux:has_crab"
     ]
   },
@@ -259,17 +258,6 @@
       "minecraft-redux:has_vulture"
     ]
   },
-  "wooded_marble_cliffs": {
-    "vanilla_source": "minecraft:stony_shore",
-    "tags": [
-      "minecraft-redux:is_coast",
-      "minecraft-redux:cliffs",
-      "minecraft:is_forest",
-      "minecraft-redux:has_crab",
-      "minecraft-redux:spawns_warm_goats",
-      "minecraft-redux:has_vulture"
-    ]
-  },
   "marsh": {
     "vanilla_source": "minecraft:swamp",
     "tags": [
@@ -277,7 +265,6 @@
       "minecraft-redux:has_bass",
       "minecraft-redux:has_catfish",
       "minecraft-redux:has_alligator",
-      "minecraft-redux:has_structure/witch_hut",
       "minecraft-redux:has_crab"
     ]
   },
@@ -327,14 +314,6 @@
       "minecraft-redux:highlands"
     ]
   },
-  "rocky_shrubland": {
-    "vanilla_source": "minecraft:taiga",
-    "tags": [
-      "minecraft-redux:shrublands",
-      "minecraft-redux:collections/taigas",
-      "minecraft-redux:collections/snowy"
-    ]
-  },
   "sandstone_valley": {
     "vanilla_source": "minecraft:desert",
     "tags": [
@@ -351,7 +330,6 @@
       "minecraft-redux:is_desert",
       "minecraft-redux:is_hot",
       "minecraft-redux:is_scorched",
-      "minecraft-redux:has_structure/desert_outpost",
       "minecraft-redux:has_lizard",
       "minecraft-redux:has_vulture",
       "minecraft-redux:has_desert_mauler"
@@ -449,35 +427,6 @@
     "tags": [
       "minecraft-redux:is_tundra",
       "minecraft-redux:collections/taigas"
-    ]
-  },
-  "calanchi": {
-    "vanilla_source": "minecraft:badlands",
-    "tags": [
-      "minecraft-redux:is_hot",
-      "minecraft-redux:shrublands",
-      "minecraft-redux:has_lizard",
-      "minecraft-redux:has_vulture",
-      "minecraft-redux:spawns_warm_goats"
-    ]
-  },
-  "biancane_flats": {
-    "vanilla_source": "minecraft:badlands",
-    "tags": [
-      "minecraft-redux:is_hot",
-      "minecraft-redux:shrublands",
-      "minecraft-redux:has_lizard",
-      "minecraft-redux:has_vulture"
-    ]
-  },
-  "calanchi_crest": {
-    "vanilla_source": "minecraft:wooded_badlands",
-    "tags": [
-      "minecraft-redux:is_hot",
-      "minecraft-redux:shrublands",
-      "minecraft-redux:has_lizard",
-      "minecraft-redux:has_vulture",
-      "minecraft-redux:spawns_warm_goats"
     ]
   }
 }

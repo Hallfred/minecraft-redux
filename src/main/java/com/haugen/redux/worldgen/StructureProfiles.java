@@ -13,16 +13,15 @@ public final class StructureProfiles {
     private static Map<ResourceLocation, StructureTerrain.Site> profiles() {
         var entries = new HashMap<ResourceLocation, StructureTerrain.Site>();
         add(entries, StructureTerrain.Site.FLOATING, "minecraft-redux", "end_castle", "end_ship");
-        add(entries, StructureTerrain.Site.ISLAND, "minecraft-redux", "end_lighthouse");
         add(entries, StructureTerrain.Site.NETHER_GROUND, "minecraft-redux", "hamlet", "piglin_camp");
         add(entries, StructureTerrain.Site.NETHER_GROUND, "minecraft-redux", "nether/crimson_enchanting_table",
                 "nether/nether_pillar", "nether/overworld_leak_1", "nether/overworld_leak_2");
         add(entries, StructureTerrain.Site.SPAN, "minecraft-redux", "piglin_donjon", "citadel");
         add(entries, StructureTerrain.Site.SPAN, "minecraft", "fortress", "ruined_portal_nether");
-        add(entries, StructureTerrain.Site.CAVE, "minecraft-redux", "underground/sunken_tower",
+        add(entries, StructureTerrain.Site.CAVE, "minecraft-redux",
                 "underground/old_refinery", "underground/oak_cabin", "underground/mining_outpost",
                 "underground/giant_bee_hive", "underground/frosted_dungeon");
-        add(entries, StructureTerrain.Site.WETLAND, "minecraft-redux", "witch_hut", "pillager/beach_pillager_camp",
+        add(entries, StructureTerrain.Site.WETLAND, "minecraft-redux", "pillager/beach_pillager_camp",
                 "pillager/swamp_pillager_tower", "ruins/small_swamp_ruins");
         add(entries, StructureTerrain.Site.SEABED, "minecraft", "ruined_portal_ocean");
         add(entries, StructureTerrain.Site.BURIED, "minecraft", "ancient_city", "fossil", "trail_ruins", "trial_chambers");

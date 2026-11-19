@@ -69,8 +69,6 @@ public final class StructureTerrain {
         } else if (structure instanceof net.minecraft.world.level.levelgen.structure.structures.ShipwreckStructure wreck && wreck.isBeached) {
             // Beach wrecks deliberately sink half their hull into otherwise suitable sand.
             shifts.add(entrance - bounds.minY() - bounds.getYSpan() / 2 - 1);
-        } else if (site == Site.ISLAND && id != null && id.getPath().equals("end_lighthouse")) {
-            shifts.add(terrain.column(stub.position().getX(), stub.position().getZ()).floor - entrance);
         } else if (structure.type() == StructureType.SWAMP_HUT || structure.type() == StructureType.JUNGLE_TEMPLE
                 || structure.type() == StructureType.DESERT_PYRAMID) {
             shifts.add(entrance - bounds.minY());

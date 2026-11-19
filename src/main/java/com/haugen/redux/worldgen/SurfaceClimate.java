@@ -156,8 +156,7 @@ public final class SurfaceClimate {
         int minimumCell = Math.floorDiv(noiseSettings.minY(), height);
         var water = new Aquifer.FluidStatus(settings.seaLevel(), settings.defaultFluid());
         var lava = new Aquifer.FluidStatus(-54, Blocks.LAVA.defaultBlockState());
-        var noise = CalanchiTerrain.withNoise(source, state, Blender.empty(),
-                () -> new HeightNoise(state, settings, x0, z0, (x, y, z) -> y < Math.min(-54, settings.seaLevel()) ? lava : water));
+        var noise = new HeightNoise(state, settings, x0, z0, (x, y, z) -> y < Math.min(-54, settings.seaLevel()) ? lava : water);
         int[] heights = new int[16];
         Arrays.fill(heights, noiseSettings.minY());
         var opaque = net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG.isOpaque();

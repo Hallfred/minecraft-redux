@@ -15,10 +15,6 @@
     {
       "structure": "minecraft-redux:underground/old_refinery",
       "weight": 5
-    },
-    {
-      "structure": "minecraft-redux:underground/sunken_tower",
-      "weight": 5
     }
   ],
   "placement": {

@@ -32,12 +32,10 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         ICE_SCREE(Stage.TERRAIN),
         SNOW_DRIFTS(Stage.TERRAIN),
         ROLLING_LOWLANDS(Stage.TERRAIN),
-        GENTLE_HILLS(Stage.TERRAIN),
         DESERT_SPIRES(Stage.TERRAIN),
         STONE_SPIRES(Stage.TERRAIN),
         WINDSWEPT_SPIRES(Stage.TERRAIN),
         DUNES(Stage.TERRAIN),
-        PALE_CLAY_SOIL(Stage.TERRAIN),
         LOWLAND_SOIL(Stage.TERRAIN),
         WETLAND_CHANNELS(Stage.TERRAIN),
         WETLAND_MUD(Stage.TERRAIN),
@@ -57,8 +55,6 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         LIMESTONE_SPRING(Stage.POOLS),
         GEOTHERMAL_SPRING(Stage.POOLS),
         GEYSER_SPRING(Stage.POOLS),
-        BROAD_CLAY_SPRING(Stage.POOLS),
-        WADI_POOL(Stage.POOLS),
         CANOPY_VINES(Stage.VEGETATION),
         FLOODED_BAMBOO(Stage.VEGETATION),
         TALL_SPRUCE(Stage.VEGETATION),
@@ -73,7 +69,6 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         DRY_CLEARINGS(Stage.VEGETATION),
         CLEARING_BOULDERS(Stage.VEGETATION),
         SHRUB_SWATHS(Stage.VEGETATION),
-        CYPRESS_ROWS(Stage.VEGETATION),
         CLEARING_GOLDEN_GRASS(Stage.VEGETATION),
         SHRUB_LAVENDER(Stage.VEGETATION);
         public final Stage stage;
@@ -105,8 +100,6 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         LandscapeNoise noise = new LandscapeNoise(level.getSeed());
         Predicate<BlockPos> allowed = SurfaceFeatureBiomes.matching(context);
         switch (component) {
-            case WADI_POOL -> { return CalanchiFeatures.pool(context, allowed); }
-            case CYPRESS_ROWS -> { return CalanchiFeatures.cypressRows(context, allowed, noise); }
             case WATERSIDE_TREES, DRY_CLEARINGS, CLEARING_BOULDERS, SHRUB_SWATHS,
                     CLEARING_GOLDEN_GRASS, SHRUB_LAVENDER -> { return ShrublandFeatures.place(context, allowed); }
             default -> { }
@@ -116,19 +109,13 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         java.util.function.ToDoubleFunction<BlockPos> edgeWeight = blendRadius == 0 ? pos -> 1
                 : SurfaceFeatureBiomes.edgeWeights(edge, x0, z0, context.origin().getY(), blendRadius);
         if (component.stage == Stage.POOLS || component == Component.ANCIENT_OAK) {
-            boolean broadSpring = component == Component.BROAD_CLAY_SPRING;
-            BlockPos center = groundSurface(level, x0 + (broadSpring ? 7 + random.nextInt(2) : 4 + random.nextInt(8)),
-                    z0 + (broadSpring ? 7 + random.nextInt(2) : 4 + random.nextInt(8)));
+            BlockPos center = groundSurface(level, x0 + 4 + random.nextInt(8), z0 + 4 + random.nextInt(8));
             if (StructureClearance.blocksOrigin(level, center) || !allowed.test(center) || random.nextFloat() >= config.chance()) return false;
             switch (component) {
                 case LIMESTONE_SPRING, GEOTHERMAL_SPRING -> spring(level, center, component == Component.GEOTHERMAL_SPRING, noise, allowed);
                 case GEYSER_SPRING -> {
                     if (center.getY() >= 64 && center.getY() <= 140 && natural(level.getBlockState(center.below())))
-                        pool(level, center, Blocks.CALCITE, true, noise, allowed, false);
-                }
-                case BROAD_CLAY_SPRING -> {
-                    if (center.getY() >= 64 && center.getY() <= 140 && natural(level.getBlockState(center.below())))
-                        pool(level, center, Blocks.CLAY, false, noise, allowed, true);
+                        pool(level, center, Blocks.CALCITE, true, noise, allowed);
                 }
                 case ANCIENT_OAK -> { if (!StructureClearance.blocksTreeOrigin(level, center)) AncientOakTree.place(level, center, random); }
                 default -> throw new IllegalStateException("Unexpected landmark: " + component);
@@ -138,7 +125,7 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         for (int x = x0; x < x0 + 16; x++) for (int z = z0; z < z0 + 16; z++) {
             // Channels and hills change the surface without updating the pre-feature
             // heightmap. Their soil and flooding passes must follow the carved floor.
-            BlockPos pos = component.stage == Stage.TERRAIN && component != Component.PALE_CLAY_SOIL
+            BlockPos pos = component.stage == Stage.TERRAIN
                     && component != Component.PEAT_SOIL && component != Component.WETLAND_MUD
                     && component != Component.FLOODWATER
                     ? level.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR_WG, new BlockPos(x, 0, z))
@@ -183,21 +170,6 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
             case DUNES -> {
                 int target = shaped;
                 column(level, pos, target, Blocks.SAND, Blocks.SANDSTONE, 3, 3);
-            }
-            case GENTLE_HILLS -> {
-                Block limestone = StoneContent.LIMESTONE.base();
-                column(level, pos, shaped, limestone, limestone, 1, depth + 5);
-            }
-            case PALE_CLAY_SOIL -> {
-                Block limestone = StoneContent.LIMESTONE.base();
-                double sediment = noise.field(x, z, 64, 72);
-                boolean clayPocket = noise.field(x, z, 12, 73) > 0.5 && noise.field(x, z, 55, 77) > 0.1;
-                boolean wooded = noise.field(x, z, 55, 74) > 0.14;
-                Block cover = wooded ? (noise.field(x, z, 23, 75) > 0.1 ? Blocks.GRASS_BLOCK : Blocks.COARSE_DIRT)
-                        : clayPocket ? Blocks.CLAY : sediment < -0.47 ? Blocks.SAND
-                        : sediment > 0.4 ? Blocks.LIGHT_GRAY_TERRACOTTA : limestone;
-                Block under = wooded ? Blocks.DIRT : cover == Blocks.SAND ? Blocks.SANDSTONE : limestone;
-                column(level, pos, height, cover, under, cover == Blocks.SAND ? 2 : 1, depth + 4);
             }
             case UPLIFTED_DEEPSLATE -> {
                 // A coherent exposed horizon, preserving the terrain silhouette and cave ceilings.
@@ -406,28 +378,23 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
     }
     private static void spring(WorldGenLevel level, BlockPos pos, boolean geothermal, LandscapeNoise noise, Predicate<BlockPos> allowed) {
         if (pos.getY() < 64 || pos.getY() > 110 || !natural(level.getBlockState(pos.below()))) return;
-        pool(level, pos, geothermal ? Blocks.SMOOTH_BASALT : ThemedBlocks.SPRING_LIMESTONE, geothermal, noise, allowed, false);
+        pool(level, pos, geothermal ? Blocks.SMOOTH_BASALT : ThemedBlocks.SPRING_LIMESTONE, geothermal, noise, allowed);
     }
     private record PoolColumn(BlockPos ground, double radius) {}
     private static void pool(WorldGenLevel level, BlockPos center, Block lining, boolean vent, LandscapeNoise noise,
-                             Predicate<BlockPos> allowed, boolean broad) {
-        // Broad springs have a larger water-to-bank ratio and fit inside their own
-        // chunk, whose terrain pass is complete. A neighbor's later raw terrain
-        // pass must never cut through a finished basin or reject its unfinished rim.
-        double radiusX = broad ? 6 + noise.unit(center.getX(), center.getZ(), 31, 24) * 0.7
-                : 3.5 + noise.unit(center.getX(), center.getZ(), 31, 24) * 2;
-        double radiusZ = broad ? 5.5 + noise.unit(center.getX(), center.getZ(), 29, 25) * 1.2
-                : 3 + noise.unit(center.getX(), center.getZ(), 29, 25) * 2;
-        double waterEdge = broad ? 0.85 : 0.68;
+                             Predicate<BlockPos> allowed) {
+        double radiusX = 3.5 + noise.unit(center.getX(), center.getZ(), 31, 24) * 2;
+        double radiusZ = 3 + noise.unit(center.getX(), center.getZ(), 29, 25) * 2;
+        double waterEdge = 0.68;
         var columns = new java.util.ArrayList<PoolColumn>();
         int lowest = Integer.MAX_VALUE, highest = Integer.MIN_VALUE;
         // Validate the entire basin before writing: skipped columns can leave leaking
         // water shelves, holes in the lining, or pools cut through existing structures.
-        int reach = broad ? 8 : 9;
+        int reach = 9;
         for (int dx = -reach; dx <= reach; dx++) for (int dz = -reach; dz <= reach; dz++) {
             int x = center.getX() + dx, z = center.getZ() + dz;
             double radius = Math.sqrt(dx * dx / (radiusX * radiusX) + dz * dz / (radiusZ * radiusZ));
-            radius += noise.field(x, z, 8, 26) * (broad ? 0.03 : 0.20);
+            radius += noise.field(x, z, 8, 26) * 0.20;
             if (radius > 1.15) continue;
             BlockPos ground = groundSurface(level, x, z);
             if (!allowed.test(ground) || StructureClearance.blocksOrigin(level, ground) || Math.abs(ground.getY() - center.getY()) > 3 || !level.getFluidState(ground).isEmpty()
@@ -457,9 +424,9 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
             } else {
                 // Low banks gradually rejoin the original slope instead of forming a flat circular rim.
                 int top = (int)Math.round(mix(waterY + 1, ground.getY(), smooth(waterEdge, 1.15, radius)));
-                Block bank = broad ? StoneContent.LIMESTONE.base() : vent && lining == Blocks.CALCITE
+                Block bank = vent && lining == Blocks.CALCITE
                         ? radius < 0.85 ? Blocks.YELLOW_TERRACOTTA : radius < 1.0 ? Blocks.ORANGE_TERRACOTTA : Blocks.CALCITE : lining;
-                column(level, ground, top, bank, broad ? bank : Blocks.DIRT, 1 + noise.depth(x, z, 28) / 2, 2);
+                column(level, ground, top, bank, Blocks.DIRT, 1 + noise.depth(x, z, 28) / 2, 2);
             }
         }
     }

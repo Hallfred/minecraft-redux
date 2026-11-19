@@ -18,7 +18,6 @@ public final class ReduxBiomes {
     public static final ResourceKey<Biome> BAMBOO_WETLANDS = register("bamboo_wetlands");
     public static final ResourceKey<Biome> CYPRESS_FIELDS = register("cypress_fields");
     public static final ResourceKey<Biome> MARBLE_CLIFFS = register("marble_cliffs");
-    public static final ResourceKey<Biome> WOODED_MARBLE_CLIFFS = register("wooded_marble_cliffs");
     public static final ResourceKey<Biome> ALPINE_MASSIF = register("alpine_massif");
     public static final ResourceKey<Biome> ALPINE_MEADOWS = register("alpine_meadows");
     public static final ResourceKey<Biome> TROPICAL_BASIN = register("tropical_basin");
@@ -27,9 +26,6 @@ public final class ReduxBiomes {
     public static final ResourceKey<Biome> ANCIENT_FOREST = register("ancient_forest");
     public static final ResourceKey<Biome> TUNDRA = register("tundra");
     public static final ResourceKey<Biome> LICHEN_WOODLANDS = register("lichen_woodlands");
-    public static final ResourceKey<Biome> CALANCHI = register("calanchi");
-    public static final ResourceKey<Biome> BIANCANE_FLATS = register("biancane_flats");
-    public static final ResourceKey<Biome> CALANCHI_CREST = register("calanchi_crest");
 
     private static final List<Definition> DEFINITIONS = List.copyOf(BY_NAME.values());
     private static final List<ResourceKey<Biome>> KEYS = DEFINITIONS.stream().map(Definition::key).toList();

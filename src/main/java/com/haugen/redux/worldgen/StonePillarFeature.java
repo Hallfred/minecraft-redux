@@ -28,7 +28,7 @@ public final class StonePillarFeature extends Feature<NoneFeatureConfiguration> 
             if (!level.getFluidState(base).isEmpty() || !level.isEmptyBlock(base)) continue;
             int height = 5 + random.nextInt(9);
             if (base.getY() + height >= level.getMaxBuildHeight()) continue;
-            boolean marble = (level.getBiome(base).is(ReduxBiomes.MARBLE_CLIFFS) || level.getBiome(base).is(ReduxBiomes.WOODED_MARBLE_CLIFFS));
+            boolean marble = level.getBiome(base).is(ReduxBiomes.MARBLE_CLIFFS);
             for (int dy = -2; dy < height; dy++) {
                 double radius = 1.7 - Math.max(0, dy) / (double)height + noise.field(base.getX(), base.getZ(), 17, 30) * 0.4;
                 for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) {

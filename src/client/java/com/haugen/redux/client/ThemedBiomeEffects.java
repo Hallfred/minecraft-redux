@@ -51,9 +51,6 @@ public final class ThemedBiomeEffects {
     public static void register() {
         EntityRendererRegistry.register(BiomeEnvironment.TUMBLEWEED, ItemEntityRenderer::new);
         BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), ThemedBlocks.BLUE_GROTTO_FLOWER);
-        BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), ThemedBlocks.DESERT_LILY,
-                com.haugen.redux.content.plant.ReduxPlants.SHORT_GOLDEN_GRASS,
-                com.haugen.redux.content.plant.ReduxPlants.AZALEA_FLOWERS);
         BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), ThemedBlocks.YELLOW_SHRUB,
                 ThemedBlocks.ORANGE_SHRUB, ThemedBlocks.STUNTED_RED_SHRUB);
         BlockRenderLayerMap.INSTANCE.putBlock(ThemedBlocks.FULGURITE, RenderType.translucent());

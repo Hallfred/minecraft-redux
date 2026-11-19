@@ -25,11 +25,6 @@ import java.util.Map;
 public final class ThemedBlocks {
     public static final Map<String, Block> ALL = new LinkedHashMap<>();
     public static final Block SCREE = add("scree", new Block(copy(Blocks.PACKED_MUD)));
-    public static final Block MARL = add("marl", new Block(copy(Blocks.TUFF)));
-    public static final Block DRY_CLAY = add("dry_clay", new Block(copy(Blocks.CLAY).strength(0.8F)));
-    public static final Block HARDENED_DIRT = add("hardened_dirt", new Block(copy(Blocks.COARSE_DIRT).strength(0.9F)));
-    public static final Block GYPSUM = add("gypsum", new Block(copy(Blocks.CALCITE)));
-    public static final Block DESERT_LILY = add("desert_lily", new com.haugen.redux.block.DryGrassBlock(copy(Blocks.POPPY)));
     public static final Block YELLOW_MOSS = add("yellow_moss", new Block(copy(Blocks.MOSS_BLOCK)));
     public static final Block ORANGE_MOSS = add("orange_moss", new Block(copy(Blocks.MOSS_BLOCK)));
     public static final Block RED_MOSS = add("red_moss", new Block(copy(Blocks.MOSS_BLOCK)));

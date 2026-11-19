@@ -242,24 +242,23 @@ public class StructureIntegrationGameTests implements FabricGameTest {
         var level = helper.getLevel();
         var pools = level.registryAccess().registryOrThrow(Registries.TEMPLATE_POOL);
         var origin = helper.absolutePos(new BlockPos(1, 2, 1));
-        for (var name : List.of("end_castle/chorus_plant", "end_lighthouse/chorus_plant")) {
-            var pool = pools.get(ResourceLocation.fromNamespaceAndPath(MinecraftRedux.MOD_ID, name));
-            var element = pool.getShuffledTemplates(RandomSource.create(0)).stream()
-                    .filter(piece -> piece instanceof net.minecraft.world.level.levelgen.structure.pools.FeaturePoolElement)
-                    .findFirst().orElseThrow();
-            boolean grew = false;
-            for (int seed = 0; seed < 16; seed++) {
-                level.setBlock(origin.below(), net.minecraft.world.level.block.Blocks.END_STONE.defaultBlockState(), 3);
-                level.setBlock(origin, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
-                element.place(level.getStructureManager(), level, level.structureManager(), level.getChunkSource().getGenerator(),
-                        origin, origin, net.minecraft.world.level.block.Rotation.NONE,
-                        net.minecraft.world.level.levelgen.structure.BoundingBox.fromCorners(origin.offset(-8, -1, -8), origin.offset(8, 16, 8)),
-                        RandomSource.create(seed), net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings.APPLY_WATERLOGGING, false);
-                grew |= level.getBlockState(origin).is(net.minecraft.world.level.block.Blocks.CHORUS_PLANT)
-                        || level.getBlockState(origin).is(net.minecraft.world.level.block.Blocks.CHORUS_FLOWER);
-            }
-            helper.assertTrue(grew, "Structure chorus decoration must grow at its jigsaw position: " + name);
+        var name = "end_castle/chorus_plant";
+        var pool = pools.get(ResourceLocation.fromNamespaceAndPath(MinecraftRedux.MOD_ID, name));
+        var element = pool.getShuffledTemplates(RandomSource.create(0)).stream()
+                .filter(piece -> piece instanceof net.minecraft.world.level.levelgen.structure.pools.FeaturePoolElement)
+                .findFirst().orElseThrow();
+        boolean grew = false;
+        for (int seed = 0; seed < 16; seed++) {
+            level.setBlock(origin.below(), net.minecraft.world.level.block.Blocks.END_STONE.defaultBlockState(), 3);
+            level.setBlock(origin, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+            element.place(level.getStructureManager(), level, level.structureManager(), level.getChunkSource().getGenerator(),
+                    origin, origin, net.minecraft.world.level.block.Rotation.NONE,
+                    net.minecraft.world.level.levelgen.structure.BoundingBox.fromCorners(origin.offset(-8, -1, -8), origin.offset(8, 16, 8)),
+                    RandomSource.create(seed), net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings.APPLY_WATERLOGGING, false);
+            grew |= level.getBlockState(origin).is(net.minecraft.world.level.block.Blocks.CHORUS_PLANT)
+                    || level.getBlockState(origin).is(net.minecraft.world.level.block.Blocks.CHORUS_FLOWER);
         }
+        helper.assertTrue(grew, "Structure chorus decoration must grow at its jigsaw position: " + name);
         helper.succeed();
     }
 
@@ -267,7 +266,7 @@ public class StructureIntegrationGameTests implements FabricGameTest {
         String path = id.getPath();
         if (id.getNamespace().equals("minecraft")) return path.startsWith("illager_mansion/") || path.startsWith("nether_fortress/") || path.equals("end_city/ship");
         return id.getNamespace().equals(MinecraftRedux.MOD_ID) && (path.startsWith("donjon/")
-                || path.startsWith("end_castle/") || path.startsWith("end_lighthouse/") || path.startsWith("end_ships/")
+                || path.startsWith("end_castle/") || path.startsWith("end_ships/")
                 || path.startsWith("piglin_camp/") || path.startsWith("hamlet/") || path.startsWith("illager_camp")
                 || path.startsWith("remnant/") || isStandaloneImport(id));
     }

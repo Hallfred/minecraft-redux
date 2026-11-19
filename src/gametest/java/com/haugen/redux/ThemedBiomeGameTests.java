@@ -436,76 +436,37 @@ public class ThemedBiomeGameTests implements FabricGameTest {
 
     @GameTest(template = EMPTY_STRUCTURE)
     public void springsStayEnclosedAndRejectUnsafeSitesWithoutPartialWrites(GameTestHelper helper) {
-        for (String theme : java.util.List.of("cypress_fields", "calanchi")) {
-            boolean wadi = theme.equals("calanchi");
-            int height = wadi ? 70 : 85;
-            Block sediment = wadi ? Blocks.PACKED_MUD : Blocks.CLAY;
-            long water = 0;
-            for (long sample = 0; sample < 160; sample++) {
-                long seed = sample * 341873128712L;
-                var flat = new Terrain(helper.getLevel(), theme, height, sediment);
-                flat.placePools(seed);
-                water += flat.count(Blocks.WATER);
-                flat.blocks.forEach((pos, state) -> {
-                    if (!state.is(Blocks.WATER)) return;
-                    helper.assertTrue(!flat.get(pos.below()).isAir(), "Spring water needs a complete floor");
-                    if (wadi) helper.assertTrue(flat.get(pos.below()).is(Blocks.MUD) && flat.get(pos.above()).isAir(),
-                            "Wadi water must be one block deep with a mud bed");
-                    for (var side : Direction.Plane.HORIZONTAL)
-                        helper.assertTrue(!flat.get(pos.relative(side)).isAir(), "Spring water leaked through its banks");
-                });
-                var cave = new Terrain(helper.getLevel(), theme, height, sediment);
-                for (int x = -12; x <= 27; x++) for (int z = -12; z <= 27; z++)
-                    cave.blocks.put(new BlockPos(x, height - (wadi ? 2 : 3), z), Blocks.AIR.defaultBlockState());
-                var before = new HashMap<>(cave.blocks);
-                cave.placePools(seed);
-                helper.assertTrue(cave.blocks.equals(before), "A rejected spring partially excavated a cave ceiling");
-                var slope = new Terrain(helper.getLevel(), theme, height, sediment, 1234, 1);
-                slope.placePools(seed);
-                helper.assertTrue(slope.blocks.isEmpty(), "A steep hillside produced a broken water shelf");
-                var boundary = new Terrain(helper.getLevel(), theme, height, sediment);
-                boundary.biomeBoundaryX = 8;
-                boundary.placePools(seed);
-                helper.assertTrue(boundary.blocks.keySet().stream().allMatch(pos -> pos.getX() < 8),
-                        "A spring overwrote a neighboring biome");
-            }
-            helper.assertTrue(water > 0, "Valid basins never produced a spring in " + theme);
+        String theme = "cypress_fields";
+        int height = 85;
+        Block sediment = Blocks.CLAY;
+        long water = 0;
+        for (long sample = 0; sample < 160; sample++) {
+            long seed = sample * 341873128712L;
+            var flat = new Terrain(helper.getLevel(), theme, height, sediment);
+            flat.placePools(seed);
+            water += flat.count(Blocks.WATER);
+            flat.blocks.forEach((pos, state) -> {
+                if (!state.is(Blocks.WATER)) return;
+                helper.assertTrue(!flat.get(pos.below()).isAir(), "Spring water needs a complete floor");
+                for (var side : Direction.Plane.HORIZONTAL)
+                    helper.assertTrue(!flat.get(pos.relative(side)).isAir(), "Spring water leaked through its banks");
+            });
+            var cave = new Terrain(helper.getLevel(), theme, height, sediment);
+            for (int x = -12; x <= 27; x++) for (int z = -12; z <= 27; z++)
+                cave.blocks.put(new BlockPos(x, height - 3, z), Blocks.AIR.defaultBlockState());
+            var before = new HashMap<>(cave.blocks);
+            cave.placePools(seed);
+            helper.assertTrue(cave.blocks.equals(before), "A rejected spring partially excavated a cave ceiling");
+            var slope = new Terrain(helper.getLevel(), theme, height, sediment, 1234, 1);
+            slope.placePools(seed);
+            helper.assertTrue(slope.blocks.isEmpty(), "A steep hillside produced a broken water shelf");
+            var boundary = new Terrain(helper.getLevel(), theme, height, sediment);
+            boundary.biomeBoundaryX = 8;
+            boundary.placePools(seed);
+            helper.assertTrue(boundary.blocks.keySet().stream().allMatch(pos -> pos.getX() < 8),
+                    "A spring overwrote a neighboring biome");
         }
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY_STRUCTURE)
-    public void calanchiDensitySeparatesRillsFlatsAndCrests(GameTestHelper helper) {
-        var registries = helper.getLevel().registryAccess();
-        var settings = registries.registryOrThrow(Registries.NOISE_SETTINGS).getHolderOrThrow(
-                net.minecraft.resources.ResourceKey.create(Registries.NOISE_SETTINGS, MinecraftRedux.id("continents_overworld")));
-        var state = net.minecraft.world.level.levelgen.RandomState.create(settings.value(), registries.lookupOrThrow(Registries.NOISE), 8675309L);
-        var bounds = net.minecraft.world.level.LevelHeightAccessor.create(-64, 384);
-        var type = net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG;
-        for (var key : java.util.List.of(ReduxBiomes.CALANCHI, ReduxBiomes.BIANCANE_FLATS, ReduxBiomes.CALANCHI_CREST)) {
-            net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> biome =
-                    registries.registryOrThrow(Registries.BIOME).getHolderOrThrow(key);
-            var list = java.util.List.of(com.mojang.datafixers.util.Pair.of(
-                    net.minecraft.world.level.biome.Climate.parameters(0, 0, 0, 0, 0, 0, 0), biome));
-            var source = net.minecraft.world.level.biome.MultiNoiseBiomeSource.createFromList(
-                    new net.minecraft.world.level.biome.Climate.ParameterList<>(list));
-            var generator = new net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator(source, settings);
-            int minimum = Integer.MAX_VALUE, maximum = Integer.MIN_VALUE;
-            for (int x = 0; x < 144; x += 6) for (int z = 0; z < 144; z += 6) {
-                int height = generator.getBaseHeight(x, z, type, bounds, state);
-                if (key.equals(ReduxBiomes.CALANCHI) && height > 96) {
-                    var column = generator.getBaseColumn(x, z, bounds, state);
-                    for (int y = 94; y < height; y++)
-                        helper.assertTrue(!column.getBlock(y).isAir(), "The Calanchi rim has a detached shelf at " + x + "," + y + "," + z);
-                }
-                minimum = Math.min(minimum, height);
-                maximum = Math.max(maximum, height);
-            }
-            String range = key.location() + " sampled Y " + minimum + ".." + maximum;
-            if (key.equals(ReduxBiomes.CALANCHI)) helper.assertTrue(minimum >= 65 && minimum <= 74 && maximum >= 100, range);
-            else if (key.equals(ReduxBiomes.BIANCANE_FLATS)) helper.assertTrue(minimum >= 65 && maximum >= 75 && maximum <= 84, range);
-            else helper.assertTrue(minimum >= 100 && maximum - minimum <= 12, range);
-        }
+        helper.assertTrue(water > 0, "Valid basins never produced a spring in " + theme);
         helper.succeed();
     }
 

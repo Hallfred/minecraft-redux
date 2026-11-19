@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/flowerbed_3",
-  "textures": {
-    "flowerbed": "minecraft-redux:block/azalea_flowers",
-    "stem": "minecraft-redux:block/azalea_flowers_stem"
-  }
-}

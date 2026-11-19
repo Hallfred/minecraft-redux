@@ -12,8 +12,6 @@
     "minecraft-redux:grapevine_fields",
     "minecraft-redux:ancient_forest",
     "minecraft-redux:tundra",
-    "minecraft-redux:lichen_woodlands",
-    "minecraft-redux:calanchi",
-    "minecraft-redux:wooded_marble_cliffs"
+    "minecraft-redux:lichen_woodlands"
   ]
 }

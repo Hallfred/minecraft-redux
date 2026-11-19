@@ -32,9 +32,9 @@ final class SurfaceBiomeRegions {
     private static final int[][] RING = {{1, 0}, {1, 1}, {0, 1}, {-1, 1}, {-1, 0}, {-1, -1}, {0, -1}, {1, -1}};
     private static final Set<String> PROTECTED_REDUX = Set.of("warm_river", "blackwater_river", "mirage_isles", "warped_mesa",
             "frozen_shore", "mud_beach", "tropical_beach",
-            "frozen_cliffs", "basalt_cliffs", "marble_cliffs", "wooded_marble_cliffs",
+            "frozen_cliffs", "basalt_cliffs", "marble_cliffs",
             "valley_clearing", "birch_taiga", "lichen_woodlands", "bamboo_wetlands",
-            "emerald_peaks", "yellowstone", "desert_oasis", "calanchi", "biancane_flats", "calanchi_crest");
+            "emerald_peaks", "yellowstone", "desert_oasis");
     private static final Set<String> CUSTOM_DRY = Set.of("ancient_sands", "scorched_dunes", "desert_spires",
             "desert_oasis", "sandstone_valley", "canyon");
     private static final Set<ResourceKey<Biome>> DRY = Set.of(Biomes.DESERT, Biomes.BADLANDS,

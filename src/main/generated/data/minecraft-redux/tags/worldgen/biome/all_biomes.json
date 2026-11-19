@@ -7,12 +7,9 @@
     "minecraft-redux:ancient_sands",
     "minecraft-redux:bamboo_wetlands",
     "minecraft-redux:basalt_cliffs",
-    "minecraft-redux:biancane_flats",
     "minecraft-redux:birch_taiga",
     "minecraft-redux:blackwater_river",
     "minecraft-redux:brushland",
-    "minecraft-redux:calanchi",
-    "minecraft-redux:calanchi_crest",
     "minecraft-redux:cave/crystal_caves",
     "minecraft-redux:cave/deep_caves",
     "minecraft-redux:cave/desert_caves",
@@ -45,7 +42,6 @@
     "minecraft-redux:mud_beach",
     "minecraft-redux:painted_mountains",
     "minecraft-redux:rocky_mountains",
-    "minecraft-redux:rocky_shrubland",
     "minecraft-redux:sandstone_valley",
     "minecraft-redux:scorched_dunes",
     "minecraft-redux:stony_spires",
@@ -59,7 +55,6 @@
     "minecraft-redux:windswept_spires",
     "minecraft-redux:wintry_forest",
     "minecraft-redux:wintry_lowlands",
-    "minecraft-redux:wooded_marble_cliffs",
     "minecraft-redux:yellowstone"
   ]
 }
