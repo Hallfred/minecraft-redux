@@ -36,6 +36,8 @@ public final class StructureTerrain {
         if (candidate.isEmpty()) return candidate;
         var stub = candidate.get();
         var id = context.registryAccess().registryOrThrow(Registries.STRUCTURE).getKey(structure);
+        if (id != null && id.equals(com.haugen.redux.MinecraftRedux.id("hilltop_ruins")) && stub.position().getY() < 101)
+            return Optional.empty();
         var site = site(id, structure);
         var terrain = new Terrain(context);
         // Underground ruined portals deliberately carve into rock, like strongholds.

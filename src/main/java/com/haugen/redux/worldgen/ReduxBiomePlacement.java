@@ -8,21 +8,24 @@ import java.util.function.Consumer;
 
 /** Selected surface climate cells retain their original terrain and river boundaries. */
 public final class ReduxBiomePlacement {
+    // Positive weirdness in [7/12, 3/4] corresponds to peaks-and-valleys >= 0.75.
+    private static final float CREST_START = 7F / 12;
+    private static final float CREST_END = 0.75F;
+
     public static boolean emit(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> output,
             ResourceKey<Biome> original, Climate.Parameter temperature, Climate.Parameter humidity,
             Climate.Parameter continents, Climate.Parameter erosion, Climate.Parameter weirdness, float offset) {
         float t = Climate.unquantizeCoord((temperature.min() + temperature.max()) / 2);
         float h = Climate.unquantizeCoord((humidity.min() + humidity.max()) / 2);
         float w = Climate.unquantizeCoord((weirdness.min() + weirdness.max()) / 2);
-        if (badlands(original) && weirdness.min() < weirdness.max()) {
-            long start = weirdness.min();
-            for (long end : new long[]{Climate.quantizeCoord(0), Climate.quantizeCoord(0.15F),
-                    Climate.quantizeCoord(0.55F), weirdness.max()}) {
-                if (end <= start || end > weirdness.max()) continue;
-                var selected = select(original, t, h, Climate.unquantizeCoord((start + end) / 2));
-                for (float depth : new float[]{0, 1}) output.accept(Pair.of(Climate.parameters(temperature,
-                        humidity, continents, erosion, Climate.Parameter.point(depth), new Climate.Parameter(start, end), offset), selected));
-                start = end;
+        if (badlands(original) && weirdness.max() >= Climate.quantizeCoord(0.15F)
+                && weirdness.min() <= Climate.quantizeCoord(CREST_END)) {
+            for (var ridge : split(weirdness, 0.15F, CREST_START, CREST_END)) {
+                for (var erosionBand : split(erosion, -0.20F, 0.10F)) {
+                    var selected = selectBadlands(original, midpoint(ridge), midpoint(erosionBand));
+                    for (float depth : new float[]{0, 1}) output.accept(Pair.of(Climate.parameters(temperature,
+                            humidity, continents, erosionBand, Climate.Parameter.point(depth), ridge, offset), selected));
+                }
             }
             return true;
         }
@@ -90,9 +93,6 @@ public final class ReduxBiomePlacement {
         if (original.equals(Biomes.FOREST) && t > 0.2 && h <= 0.1 && w > 0) return ReduxBiomes.CYPRESS_FIELDS;
         if ((original.equals(Biomes.OLD_GROWTH_SPRUCE_TAIGA) || original.equals(Biomes.OLD_GROWTH_PINE_TAIGA)
                 || original.equals(Biomes.DARK_FOREST)) && w < -0.75 && h > 0.1) return ReduxBiomes.ANCIENT_FOREST;
-        if (badlands(original)) {
-            if (w >= 0.15F && w <= 0.55F) return ReduxBiomes.CALANCHI;
-        }
         if (original.equals(Biomes.DESERT) && h < -0.1 && w > 0) return ReduxBiomes.SCORCHED_DUNES;
         if (original.equals(Biomes.STONY_SHORE) && t > -0.15 && w > 0) return h > 0.1F ? ReduxBiomes.WOODED_MARBLE_CLIFFS : ReduxBiomes.MARBLE_CLIFFS;
         if (original.equals(Biomes.MEADOW) && w < 0) return ReduxBiomes.ALPINE_MEADOWS;
@@ -101,6 +101,31 @@ public final class ReduxBiomePlacement {
         if ((original.equals(Biomes.SPARSE_JUNGLE) || original.equals(Biomes.JUNGLE)) && w > 0) return ReduxBiomes.TROPICAL_BASIN;
         if (original.equals(Biomes.BAMBOO_JUNGLE) && w > 0.4F) return ReduxBiomes.BAMBOO_WETLANDS;
         return original;
+    }
+
+    private static ResourceKey<Biome> selectBadlands(ResourceKey<Biome> original, float weirdness, float erosion) {
+        if (weirdness >= CREST_START && weirdness <= CREST_END) return ReduxBiomes.CALANCHI_CREST;
+        if (weirdness >= 0.15F && weirdness < CREST_START)
+            return erosion >= -0.20F && erosion <= 0.10F ? ReduxBiomes.BIANCANE_FLATS : ReduxBiomes.CALANCHI;
+        return original;
+    }
+
+    private static float midpoint(Climate.Parameter parameter) {
+        return Climate.unquantizeCoord((parameter.min() + parameter.max()) / 2);
+    }
+
+    private static java.util.List<Climate.Parameter> split(Climate.Parameter parameter, float... boundaries) {
+        var result = new java.util.ArrayList<Climate.Parameter>();
+        long start = parameter.min();
+        for (float boundary : boundaries) {
+            long end = Climate.quantizeCoord(boundary);
+            if (start < end && end < parameter.max()) {
+                result.add(new Climate.Parameter(start, end));
+                start = end;
+            }
+        }
+        result.add(new Climate.Parameter(start, parameter.max()));
+        return result;
     }
     private static boolean taiga(ResourceKey<Biome> biome) {
         return biome.equals(Biomes.TAIGA) || biome.equals(Biomes.SNOWY_TAIGA)

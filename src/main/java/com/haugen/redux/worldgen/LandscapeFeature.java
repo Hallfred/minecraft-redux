@@ -58,6 +58,7 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         GEOTHERMAL_SPRING(Stage.POOLS),
         GEYSER_SPRING(Stage.POOLS),
         BROAD_CLAY_SPRING(Stage.POOLS),
+        WADI_POOL(Stage.POOLS),
         CANOPY_VINES(Stage.VEGETATION),
         FLOODED_BAMBOO(Stage.VEGETATION),
         TALL_SPRUCE(Stage.VEGETATION),
@@ -72,6 +73,7 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         DRY_CLEARINGS(Stage.VEGETATION),
         CLEARING_BOULDERS(Stage.VEGETATION),
         SHRUB_SWATHS(Stage.VEGETATION),
+        CYPRESS_ROWS(Stage.VEGETATION),
         CLEARING_GOLDEN_GRASS(Stage.VEGETATION),
         SHRUB_LAVENDER(Stage.VEGETATION);
         public final Stage stage;
@@ -103,6 +105,8 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         LandscapeNoise noise = new LandscapeNoise(level.getSeed());
         Predicate<BlockPos> allowed = SurfaceFeatureBiomes.matching(context);
         switch (component) {
+            case WADI_POOL -> { return CalanchiFeatures.pool(context, allowed); }
+            case CYPRESS_ROWS -> { return CalanchiFeatures.cypressRows(context, allowed, noise); }
             case WATERSIDE_TREES, DRY_CLEARINGS, CLEARING_BOULDERS, SHRUB_SWATHS,
                     CLEARING_GOLDEN_GRASS, SHRUB_LAVENDER -> { return ShrublandFeatures.place(context, allowed); }
             default -> { }

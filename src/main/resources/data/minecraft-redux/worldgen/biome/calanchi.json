@@ -2,33 +2,29 @@
   "carvers": {
     "air": [
       "minecraft:cave",
-      "minecraft:cave_extra_underground",
-      "minecraft:canyon"
+      "minecraft:cave_extra_underground"
     ]
   },
   "downfall": 0.18,
   "effects": {
-    "water_color": 5016219,
+    "water_color": 5727053,
     "fog_color": 13225412,
     "sky_color": 9221856,
-    "water_fog_color": 3694180,
+    "water_fog_color": 4015931,
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2,
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000
     },
-    "grass_color": 12496754,
-    "foliage_color": 9278043
+    "grass_color": 10854764,
+    "foliage_color": 9082211
   },
   "features": [
-    [
-      "minecraft-redux:terrain/gentle_hills",
-      "minecraft-redux:terrain/pale_clay_soil"
-    ],
+    [],
     [
       "minecraft:lake_lava_underground",
-      "minecraft-redux:pools/broad_clay_spring"
+      "minecraft-redux:pools/wadi_pool"
     ],
     [
       "minecraft:amethyst_geode"
@@ -59,25 +55,12 @@
       "minecraft:ore_lapis",
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
-      "minecraft:underwater_magma",
-      "minecraft:disk_sand",
-      "minecraft:disk_clay",
-      "minecraft:disk_gravel"
+      "minecraft:underwater_magma"
     ],
     [],
+    [],
     [
-      "minecraft:spring_water"
-    ],
-    [
-      "minecraft:glow_lichen",
-      "minecraft-redux:vegetation/oak_cypress_scattered",
-      "minecraft-redux:vegetation/oak_cypress_groves",
-      "minecraft-redux:vegetation/sparse_dry_shrubs",
-      "minecraft-redux:vegetation/sparse_short_grass",
-      "minecraft:patch_dead_bush",
-      "minecraft:patch_waterlily",
-      "minecraft:patch_sugar_cane",
-      "minecraft-redux:golden_grass_patch"
+      "minecraft-redux:vegetation/calanchi_esparto"
     ],
     []
   ],

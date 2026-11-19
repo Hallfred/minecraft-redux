@@ -3,6 +3,8 @@
   "values": [
     "minecraft-redux:scree",
     "minecraft-redux:peat_mud",
-    "minecraft-redux:peat_farmland"
+    "minecraft-redux:peat_farmland",
+    "minecraft-redux:hardened_dirt",
+    "minecraft-redux:dry_clay"
   ]
 }

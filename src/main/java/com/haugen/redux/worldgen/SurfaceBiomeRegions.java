@@ -30,10 +30,11 @@ final class SurfaceBiomeRegions {
     private static final float ISLAND_PROVINCE = -1.05F;
     private static final TagKey<Biome> PRESERVE_SHAPE = TagKey.create(Registries.BIOME, MinecraftRedux.id("preserve_surface_biome_shape"));
     private static final int[][] RING = {{1, 0}, {1, 1}, {0, 1}, {-1, 1}, {-1, 0}, {-1, -1}, {0, -1}, {1, -1}};
-    private static final Set<String> PROTECTED_REDUX = Set.of("warm_river", "mirage_isles", "warped_mesa",
+    private static final Set<String> PROTECTED_REDUX = Set.of("warm_river", "blackwater_river", "mirage_isles", "warped_mesa",
+            "frozen_shore", "mud_beach", "tropical_beach",
             "frozen_cliffs", "basalt_cliffs", "marble_cliffs", "wooded_marble_cliffs",
             "valley_clearing", "birch_taiga", "lichen_woodlands", "bamboo_wetlands",
-            "emerald_peaks", "yellowstone", "desert_oasis");
+            "emerald_peaks", "yellowstone", "desert_oasis", "calanchi", "biancane_flats", "calanchi_crest");
     private static final Set<String> CUSTOM_DRY = Set.of("ancient_sands", "scorched_dunes", "desert_spires",
             "desert_oasis", "sandstone_valley", "canyon");
     private static final Set<ResourceKey<Biome>> DRY = Set.of(Biomes.DESERT, Biomes.BADLANDS,
@@ -189,20 +190,18 @@ final class SurfaceBiomeRegions {
         long key = ChunkPos.asLong(x, z);
         var cached = cache.raw.getAndMoveToFirst(key);
         if (cached != null) return cached;
-        var climate = sampler.sample(x, 0, z);
-        var point = new Climate.TargetPoint(climate.temperature(), climate.humidity(), climate.continentalness(),
-                climate.erosion(), 0, climate.weirdness());
+        var point = SurfaceClimate.sampleAtDepth(sampler, x, 0, z, 0);
         long[] coordinates = point.toParameterArray();
-        var entry = nearest(index, coordinates);
-        if (entry.niche() != Niche.ANY && !entry.niche().fits(point, limitOldBasin)) {
+        var original = nearest(index, coordinates);
+        var entry = original.value;
+        if (entry.niche() != Niche.ANY && entry.niche().rejects(point, limitOldBasin)) {
             var rejected = EnumSet.noneOf(Niche.class);
-            for (var niche : Niche.values()) if (!niche.fits(point, limitOldBasin)) rejected.add(niche);
-            // Exclude only the disallowed leaves. Subtrees keep vanilla's distance
-            // lower bound, so the nearest suitable biome still comes from this palette.
-            var alternative = index.root.search(coordinates, null, (node, target) ->
+            for (var niche : Niche.values()) if (niche.rejects(point, limitOldBasin)) rejected.add(niche);
+            // Begin with the rejected original at maximum distance. It keeps the search
+            // nonnull through fully rejected subtrees and serves as the fallback.
+            entry = index.root.search(coordinates, original, (node, target) ->
                     node instanceof Climate.RTree.Leaf<Sample> leaf && rejected.contains(leaf.value.niche())
-                            ? Long.MAX_VALUE : node.distance(target));
-            if (alternative != null) entry = alternative.value;
+                            ? Long.MAX_VALUE : node.distance(target)).value;
         }
         if (entry.kind() == Kind.OCEAN) entry = offshoreBiome(x, z, point, entry);
         var result = entry.kind() != Kind.PROTECTED && entry.kind() != Kind.OCEAN
@@ -224,12 +223,12 @@ final class SurfaceBiomeRegions {
         double temperature = LandscapeNoise.mix(Climate.unquantizeCoord(point.temperature()), offshore, blend);
         var marinePoint = new Climate.TargetPoint(Climate.quantizeCoord((float) temperature), point.humidity(),
                 point.continentalness(), point.erosion(), point.depth(), point.weirdness());
-        return nearest(oceans, marinePoint.toParameterArray());
+        return nearest(oceans, marinePoint.toParameterArray()).value;
     }
 
-    private static Sample nearest(Climate.RTree<Sample> index, long[] coordinates) {
+    private static Climate.RTree.Leaf<Sample> nearest(Climate.RTree<Sample> index, long[] coordinates) {
         // Vanilla's last-hit shortcut can settle exact ties differently by thread and traversal order.
-        return index.root.search(coordinates, null, Climate.RTree.Node::distance).value;
+        return index.root.search(coordinates, null, Climate.RTree.Node::distance);
     }
 
     private enum Niche {
@@ -243,15 +242,15 @@ final class SurfaceBiomeRegions {
             return ANY;
         }
 
-        boolean fits(Climate.TargetPoint point, boolean limitOldBasin) {
+        boolean rejects(Climate.TargetPoint point, boolean limitOldBasin) {
             float t = Climate.unquantizeCoord(point.temperature()), h = Climate.unquantizeCoord(point.humidity());
             float c = Climate.unquantizeCoord(point.continentalness()), e = Climate.unquantizeCoord(point.erosion());
             return switch (this) {
-                case ANY -> true;
-                case TROPICAL_BASIN -> !limitOldBasin || t >= 0.2F && t <= 0.55F && h >= 0.3F && c >= 0.03F && e >= 0.05F && e <= 0.4F;
-                case GLACIAL_CHASM -> t <= -0.55F && h >= -0.3F && h <= 0.5F && c >= 0.06F && e >= 0.4F && e <= 0.82F;
-                case SANDSTONE_VALLEY -> t >= 0.55F && h <= 0.05F && c >= 0.06F && e >= 0.4F && e <= 0.78F;
-                case DESERT_OASIS -> t >= 0.55F && h >= 0.35F && c >= -0.09F && c <= 0.28F && e >= 0.05F && e <= 0.78F;
+                case ANY -> false;
+                case TROPICAL_BASIN -> limitOldBasin && (t < 0.2F || t > 0.55F || h < 0.3F || c < 0.03F || e < 0.05F || e > 0.4F);
+                case GLACIAL_CHASM -> t > -0.55F || h < -0.3F || h > 0.5F || c < 0.06F || e < 0.4F || e > 0.82F;
+                case SANDSTONE_VALLEY -> t < 0.55F || h > 0.05F || c < 0.06F || e < 0.4F || e > 0.78F;
+                case DESERT_OASIS -> t < 0.55F || h < 0.35F || c < -0.09F || c > 0.28F || e < 0.05F || e > 0.78F;
             };
         }
     }

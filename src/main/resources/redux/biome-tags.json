@@ -46,6 +46,14 @@
       "minecraft-redux:has_crab"
     ]
   },
+  "blackwater_river": {
+    "vanilla_source": "minecraft:river",
+    "tags": [
+      "minecraft-redux:is_wetland",
+      "minecraft-redux:has_bass",
+      "minecraft-redux:has_catfish"
+    ]
+  },
   "basalt_cliffs": {
     "vanilla_source": "minecraft:stony_shore",
     "tags": [
@@ -134,6 +142,20 @@
       "minecraft-redux:has_lizard"
     ]
   },
+  "dark_swamp": {
+    "vanilla_source": "minecraft:swamp",
+    "tags": [
+      "minecraft-redux:is_wetland",
+      "minecraft-redux:has_bass",
+      "minecraft-redux:has_catfish"
+    ]
+  },
+  "dark_taiga": {
+    "vanilla_source": "minecraft:old_growth_spruce_taiga",
+    "tags": [
+      "minecraft-redux:collections/taigas"
+    ]
+  },
   "desert_oasis": {
     "vanilla_source": "minecraft:desert",
     "tags": [
@@ -177,6 +199,14 @@
       "minecraft-redux:cliffs",
       "minecraft-redux:collections/snowy",
       "minecraft-redux:collections/snowy_mountains",
+      "minecraft-redux:has_penguin"
+    ]
+  },
+  "frozen_shore": {
+    "vanilla_source": "minecraft:stony_shore",
+    "tags": [
+      "minecraft-redux:is_coast",
+      "minecraft-redux:collections/snowy",
       "minecraft-redux:has_penguin"
     ]
   },
@@ -272,6 +302,14 @@
       "minecraft-redux:has_glare"
     ]
   },
+  "mud_beach": {
+    "vanilla_source": "minecraft:beach",
+    "tags": [
+      "minecraft-redux:is_coast",
+      "minecraft-redux:is_wetland",
+      "minecraft-redux:has_crab"
+    ]
+  },
   "painted_mountains": {
     "vanilla_source": "minecraft:badlands",
     "tags": [
@@ -342,6 +380,14 @@
       "minecraft-redux:has_crab"
     ]
   },
+  "tropical_beach": {
+    "vanilla_source": "minecraft:beach",
+    "tags": [
+      "minecraft-redux:is_coast",
+      "minecraft-redux:is_tropical",
+      "minecraft-redux:has_crab"
+    ]
+  },
   "valley_clearing": {
     "vanilla_source": "minecraft:meadow",
     "tags": []
@@ -407,6 +453,25 @@
   },
   "calanchi": {
     "vanilla_source": "minecraft:badlands",
+    "tags": [
+      "minecraft-redux:is_hot",
+      "minecraft-redux:shrublands",
+      "minecraft-redux:has_lizard",
+      "minecraft-redux:has_vulture",
+      "minecraft-redux:spawns_warm_goats"
+    ]
+  },
+  "biancane_flats": {
+    "vanilla_source": "minecraft:badlands",
+    "tags": [
+      "minecraft-redux:is_hot",
+      "minecraft-redux:shrublands",
+      "minecraft-redux:has_lizard",
+      "minecraft-redux:has_vulture"
+    ]
+  },
+  "calanchi_crest": {
+    "vanilla_source": "minecraft:wooded_badlands",
     "tags": [
       "minecraft-redux:is_hot",
       "minecraft-redux:shrublands",

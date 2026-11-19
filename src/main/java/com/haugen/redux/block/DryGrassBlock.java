@@ -15,6 +15,8 @@ public final class DryGrassBlock extends BushBlock {
     @Override protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
         return super.mayPlaceOn(state, level, pos) || state.is(Blocks.SAND) || state.is(Blocks.RED_SAND)
                 || state.is(net.minecraft.tags.BlockTags.TERRACOTTA) || state.is(Blocks.CLAY) || state.is(Blocks.COARSE_DIRT)
+                || state.is(com.haugen.redux.content.biome.ThemedBlocks.MARL)
+                || state.is(com.haugen.redux.content.biome.ThemedBlocks.DRY_CLAY) || state.is(Blocks.PACKED_MUD)
                 || state.is(StoneContent.LIMESTONE.base());
     }
 }

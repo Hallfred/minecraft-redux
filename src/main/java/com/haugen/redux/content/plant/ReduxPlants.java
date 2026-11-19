@@ -10,10 +10,13 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemNameBlockItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.PinkPetalsBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 public final class ReduxPlants {
     public static final Block GOLDEN_GRASS = block("golden_grass", new com.haugen.redux.block.DryGrassBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS)), true);
+    public static final Block SHORT_GOLDEN_GRASS = block("short_golden_grass", new com.haugen.redux.block.DryGrassBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS)), true);
+    public static final Block AZALEA_FLOWERS = block("azalea_flowers", new PinkPetalsBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PINK_PETALS)), true);
     public static final Block GRAPEVINE = block("grapevine", new GrapevineBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)), false);
     public static final Item GRAPES = item("grapes", new Item(new Item.Properties().food(food(3, 0.3F))));
     public static final Item GRAPE_SEEDS = item("grape_seeds", new ItemNameBlockItem(GRAPEVINE, new Item.Properties()));
@@ -36,6 +39,8 @@ public final class ReduxPlants {
     public static void register() {
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(entries -> {
             entries.accept(GOLDEN_GRASS);
+            entries.accept(SHORT_GOLDEN_GRASS);
+            entries.accept(AZALEA_FLOWERS);
             entries.accept(GRAPE_SEEDS);
         });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(entries -> {

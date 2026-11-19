@@ -8,7 +8,7 @@
   },
   "downfall": 0.9,
   "effects": {
-    "fog_color": 12638463,
+    "fog_color": 11258070,
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2,
@@ -21,9 +21,11 @@
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.jungle"
     },
-    "sky_color": 7842047,
-    "water_color": 4159204,
-    "water_fog_color": 329011
+    "sky_color": 7907327,
+    "water_color": 4492984,
+    "water_fog_color": 329011,
+    "grass_color": 5940037,
+    "foliage_color": 3635258
   },
   "features": [
     [],

@@ -5,14 +5,17 @@ import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
 import it.unimi.dsi.fastutil.longs.Long2IntLinkedOpenHashMap;
+import it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.QuartPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.biome.*;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Aquifer;
+import net.minecraft.world.level.levelgen.DensityFunction;
 import net.minecraft.world.level.levelgen.DensityFunctions;
 import net.minecraft.world.level.levelgen.NoiseChunk;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
@@ -20,6 +23,7 @@ import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.blending.Blender;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import java.util.function.ToDoubleFunction;
 
@@ -36,6 +40,7 @@ public final class SurfaceClimate {
     private final LoadingCache<Long, int[]> noiseHeights;
     private final ThreadLocal<Cache> caches;
     private final BiomeManager surfaceManager;
+    private final Map<Holder<Biome>, List<LandscapeFeature.Config>> terrainByBiome = new ConcurrentHashMap<>();
 
     public SurfaceClimate(MultiNoiseBiomeSource source, RandomState state, NoiseGeneratorSettings settings, ContinentalClimate.Seed seed) {
         this.source = source;
@@ -60,15 +65,20 @@ public final class SurfaceClimate {
     }
 
     public Holder<Biome> biome(int quartX, int quartY, int quartZ, Climate.Sampler sampler) {
-        var point = sampler.sample(quartX, quartY, quartZ);
         double depth = depth(quartX, quartY, quartZ);
-        var corrected = new Climate.TargetPoint(point.temperature(), point.humidity(), point.continentalness(),
-                point.erosion(), Climate.quantizeCoord((float) depth), point.weirdness());
         // Nearest-box selection alone can choose a cave even at depth zero. Require shallow cover;
         // the deliberate exposure lift above permits cave selection only inside a seeded discovery.
         if (hasSurfacePalette && depth <= 12.0 / 128.0) return surfaceBiome(quartX, quartZ);
-        var biome = source.getNoiseBiome(corrected);
+        var biome = source.getNoiseBiome(sampleAtDepth(sampler, quartX, quartY, quartZ, (float) depth));
         return hasSurfacePalette && regions.isSurface(biome) ? surfaceBiome(quartX, quartZ) : biome;
+    }
+
+    /** Sample the climate axes at quart coordinates with the caller's terrain-relative depth. */
+    static Climate.TargetPoint sampleAtDepth(Climate.Sampler sampler, int x, int y, int z, float depth) {
+        var point = new DensityFunction.SinglePointContext(QuartPos.toBlock(x), QuartPos.toBlock(y), QuartPos.toBlock(z));
+        return Climate.target((float) sampler.temperature().compute(point), (float) sampler.humidity().compute(point),
+                (float) sampler.continentalness().compute(point), (float) sampler.erosion().compute(point), depth,
+                (float) sampler.weirdness().compute(point));
     }
 
     /** Pure depth-zero projection, restricted to surface climate cells. Does not calculate heights. */
@@ -77,13 +87,15 @@ public final class SurfaceClimate {
     }
 
     private double depth(int quartX, int quartY, int quartZ) {
-        int y = quartY * 4;
-        int floor = surfaceHeight(quartX, quartZ);
+        int y = QuartPos.toBlock(quartY);
+        var column = column(quartX, quartZ);
+        int floor = column.floor();
         double depth = (floor - y) / 128.0;
-        double exposure = exposedStrength(quartX * 4, quartZ * 4, floor);
         // A discovery follows the ground, fades out in the air, and rejoins normal underground depth below it.
-        depth += 0.42 * exposure * LandscapeNoise.smooth(floor - 80, floor - 32, y)
-                * (1 - LandscapeNoise.smooth(floor + 2, floor + 12, y));
+        if (column.exposure() > 0 && y > floor - 80 && y < floor + 12) {
+            depth += 0.42 * column.exposure() * LandscapeNoise.smooth(floor - 80, floor - 32, y)
+                    * (1 - LandscapeNoise.smooth(floor + 2, floor + 12, y));
+        }
         return LandscapeNoise.clamp(depth, -2, 2);
     }
 
@@ -93,19 +105,23 @@ public final class SurfaceClimate {
                 ? seed.model.exposedCaveStrength(x, z) : 0;
     }
 
+    private record Column(int floor, double exposure) {}
+
     /** Conservatively cover the horizontal footprint of vanilla's seeded 3D biome zoom. */
-    private int surfaceHeight(int quartX, int quartZ) {
+    private Column column(int quartX, int quartZ) {
         var cache = caches.get();
         long key = ChunkPos.asLong(quartX, quartZ);
-        int cached = cache.floors.getAndMoveToFirst(key);
-        if (cached != Integer.MIN_VALUE) return cached;
+        var cached = cache.columns.getAndMoveToFirst(key);
+        if (cached != null) return cached;
         int height = Integer.MAX_VALUE;
         // A chosen quart cell can serve positions from two blocks before it through five blocks after it.
         // Using the surrounding floor prevents a high neighboring slope from painting cave biome into valley air.
         for (int dx = -1; dx <= 2; dx++) for (int dz = -1; dz <= 2; dz++)
             height = Math.min(height, predictedHeight(quartX + dx, quartZ + dz));
-        remember(cache.floors, key, height);
-        return height;
+        var result = new Column(height, exposedStrength(QuartPos.toBlock(quartX), QuartPos.toBlock(quartZ), height));
+        cache.columns.putAndMoveToFirst(key, result);
+        if (cache.columns.size() > CACHE_SIZE) cache.columns.removeLast();
+        return result;
     }
 
     private int predictedHeight(int quartX, int quartZ) {
@@ -122,7 +138,7 @@ public final class SurfaceClimate {
             var plan = cache.plans.computeIfAbsent(chunk, ignored -> new Plan(x & ~15, z & ~15));
             for (var config : components) {
                 height = LandscapeHeight.target(config, x, z, height, settings.seaLevel(), cache.noise,
-                        plan.edge(config, surfaceManager::getBiome).applyAsDouble(new BlockPos(x, 0, z)));
+                        plan.edge(config, surfaceManager::getBiome, this::terrain).applyAsDouble(new BlockPos(x, 0, z)));
                 height = Math.clamp(height, heightAccessor.getMinBuildHeight() + 4, heightAccessor.getMaxBuildHeight() - 2);
             }
         }
@@ -140,7 +156,8 @@ public final class SurfaceClimate {
         int minimumCell = Math.floorDiv(noiseSettings.minY(), height);
         var water = new Aquifer.FluidStatus(settings.seaLevel(), settings.defaultFluid());
         var lava = new Aquifer.FluidStatus(-54, Blocks.LAVA.defaultBlockState());
-        var noise = new HeightNoise(state, settings, x0, z0, (x, y, z) -> y < Math.min(-54, settings.seaLevel()) ? lava : water);
+        var noise = CalanchiTerrain.withNoise(source, state, Blender.empty(),
+                () -> new HeightNoise(state, settings, x0, z0, (x, y, z) -> y < Math.min(-54, settings.seaLevel()) ? lava : water));
         int[] heights = new int[16];
         Arrays.fill(heights, noiseSettings.minY());
         var opaque = net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG.isOpaque();
@@ -187,12 +204,13 @@ public final class SurfaceClimate {
         BlockState sample() { return getInterpolatedState(); }
     }
 
-    private static List<LandscapeFeature.Config> terrain(Holder<Biome> biome) {
-        return biome.value().getGenerationSettings().features().stream().flatMap(net.minecraft.core.HolderSet::stream)
+    private List<LandscapeFeature.Config> terrain(Holder<Biome> biome) {
+        return terrainByBiome.computeIfAbsent(biome, holder -> holder.value().getGenerationSettings().features().stream()
+                .flatMap(net.minecraft.core.HolderSet::stream)
                 .map(feature -> feature.value().feature().value().config())
                 .filter(config -> config instanceof LandscapeFeature.Config landscape
                         && landscape.component().stage == LandscapeFeature.Stage.TERRAIN)
-                .map(config -> (LandscapeFeature.Config) config).distinct().toList();
+                .map(config -> (LandscapeFeature.Config) config).distinct().toList());
     }
 
     private static void remember(Long2IntLinkedOpenHashMap map, long key, int value) {
@@ -203,7 +221,7 @@ public final class SurfaceClimate {
     // Values on persistent generation workers must not retain a world, source, sampler, or their ThreadLocal key.
     private static final class Cache {
         final Long2IntLinkedOpenHashMap heights = new Long2IntLinkedOpenHashMap();
-        final Long2IntLinkedOpenHashMap floors = new Long2IntLinkedOpenHashMap();
+        final Long2ObjectLinkedOpenHashMap<Column> columns = new Long2ObjectLinkedOpenHashMap<>();
         final LandscapeNoise noise;
         final Map<Long, Plan> plans = new LinkedHashMap<>(16, 0.75F, true) {
             @Override protected boolean removeEldestEntry(Map.Entry<Long, Plan> eldest) { return size() > 64; }
@@ -212,7 +230,6 @@ public final class SurfaceClimate {
         Cache(long seed) {
             noise = new LandscapeNoise(seed);
             heights.defaultReturnValue(Integer.MIN_VALUE);
-            floors.defaultReturnValue(Integer.MIN_VALUE);
         }
     }
 
@@ -222,13 +239,14 @@ public final class SurfaceClimate {
 
         Plan(int x, int z) { this.x = x; this.z = z; }
 
-        ToDoubleFunction<BlockPos> edge(LandscapeFeature.Config config, Function<BlockPos, Holder<Biome>> surfaceQuery) {
+        ToDoubleFunction<BlockPos> edge(LandscapeFeature.Config config, Function<BlockPos, Holder<Biome>> surfaceQuery,
+                Function<Holder<Biome>, List<LandscapeFeature.Config>> terrain) {
             return edges.computeIfAbsent(config, current -> {
                 int radius = LandscapeHeight.blendRadius(current.component());
                 if (radius == 0) return pos -> 1;
                 Map<Holder<Biome>, Boolean> matches = new HashMap<>();
                 return SurfaceFeatureBiomes.edgeWeights(pos -> matches.computeIfAbsent(surfaceQuery.apply(pos), biome ->
-                        terrain(biome).stream().anyMatch(other -> current.component() == LandscapeFeature.Component.WETLAND_CHANNELS
+                        terrain.apply(biome).stream().anyMatch(other -> current.component() == LandscapeFeature.Component.WETLAND_CHANNELS
                                 ? other.component() == current.component() : other.equals(current))), x, z, 0, radius);
             });
         }

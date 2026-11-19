@@ -22,6 +22,12 @@ aquifers, ore generation, surface rules and biome-dependent landscape features r
 The climate points in Redux's existing multi-noise biome source select the surface and cave
 biomes, including Redux's custom biomes and their intermediate vanilla neighbors.
 
+Normal, Large Biomes and Amplified share the `minecraft-redux:continental` climate palette.
+Edit `data/minecraft-redux/worldgen/multi_noise_biome_source_parameter_list/continental.json`
+to tune biome placement across these presets. Each preset selects its own terrain settings.
+Worlds created with these presets save a reference to the palette, so edits affect their
+future chunks. Earlier saves that store their climate cells inline continue to use them.
+
 `SurfaceClimate` corrects coordinate-based multi-noise queries to use depth below the shaped
 terrain. It batches quart-column heights through Minecraft's seeded `NoiseChunk` interpolator,
 then applies `LandscapeHeight`, the same pure landform targets used by terrain writes. The

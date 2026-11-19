@@ -48,6 +48,7 @@ final class LandscapeNoise {
     double unit(double x, double z, double scale, int channel) {
         return clamp(0.5 + field(x, z, scale, channel) * 0.9, 0, 1);
     }
+    double detail2D(double x, double z) { return detail.getValue(x, z); }
     int depth(int x, int z, int channel) { return 1 + (int)Math.floor(unit(x, z, 23, channel) * 6); }
     double chance(int x, int z, int channel) {
         long hash = seed ^ (long)x * 341873128712L ^ (long)z * 132897987541L ^ (long)channel * 0x9E3779B97F4A7C15L;

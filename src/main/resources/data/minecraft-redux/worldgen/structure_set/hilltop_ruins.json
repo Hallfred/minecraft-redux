@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "minecraft-redux:hilltop_ruins",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 129543987,
+    "spacing": 19,
+    "separation": 9
+  }
+}

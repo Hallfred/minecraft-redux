@@ -27,14 +27,17 @@ final class ReduxThemedDataProvider implements DataProvider {
     }
     @Override public CompletableFuture<?> run(CachedOutput cache) {
         this.cache = cache;
-        tag("block", "minecraft", "mineable/shovel", "scree", "peat_mud", "peat_farmland");
-        tag("block", "minecraft", "mineable/pickaxe", "marble", "marble_bricks", "marble_pillar", "spring_limestone", "steam_vent", "fulgurite");
+        tag("block", "minecraft", "mineable/shovel", "scree", "peat_mud", "peat_farmland", "hardened_dirt", "dry_clay");
+        tag("block", "minecraft", "mineable/pickaxe", "marble", "marble_bricks", "marble_pillar", "spring_limestone", "steam_vent",
+                "fulgurite", "marl", "gypsum");
         tag("block", "minecraft", "needs_diamond_tool");
-        tag("block", "minecraft", "dirt", "luminous_moss", "peat_mud");
+        tag("block", "minecraft", "dirt", "luminous_moss", "peat_mud", "hardened_dirt");
         tag("block", "minecraft", "mushroom_grow_block", "luminous_moss");
         tag("block", "minecraft", "bamboo_plantable_on", "peat_mud");
         tag("block", "minecraft", "replaceable_by_trees");
-        tag("block", "minecraft", "flower_pots", "potted_golden_grass");
+        tag("block", "minecraft", "flowers", "azalea_flowers");
+        tag("item", "minecraft", "flowers", "azalea_flowers");
+        tag("block", "minecraft", "flower_pots", "potted_golden_grass", "potted_desert_lily");
         tag("block", "minecraft", "mineable/hoe", "yellow_moss", "orange_moss", "red_moss");
         tag("block", "minecraft", "dirt", "yellow_moss", "orange_moss", "red_moss");
         tag("block", "minecraft", "mineable/pickaxe", "smooth_basalt_iron_ore");
@@ -45,6 +48,13 @@ final class ReduxThemedDataProvider implements DataProvider {
         JsonObject lang = new JsonObject();
         ThemedBlocks.ALL.keySet().forEach(name -> lang.addProperty("block.minecraft-redux." + name, title(name)));
         ReduxBiomes.definitions().forEach(definition -> lang.addProperty("biome.minecraft-redux." + definition.name(), title(definition.name())));
+        lang.addProperty("biome.minecraft-redux.calanchi", "Calanchi Badlands");
+        lang.addProperty("block.minecraft-redux.potted_desert_lily", "Potted Desert Lily");
+        lang.addProperty("block.minecraft-redux.short_golden_grass", "Short Golden Grass");
+        lang.addProperty("block.minecraft-redux.azalea_flowers", "Azalea Flowers");
+        for (String biome : List.of("blackwater_river", "dark_swamp", "dark_taiga", "frozen_shore", "mud_beach", "tropical_beach")) {
+            lang.addProperty("biome.minecraft-redux." + biome, title(biome));
+        }
         lang.addProperty("effect.minecraft-redux.restoration", "Restoration");
         lang.addProperty("entity.minecraft-redux.tumbleweed", "Tumbleweed");
         save("assets/minecraft-redux/lang/en_us.json", lang);

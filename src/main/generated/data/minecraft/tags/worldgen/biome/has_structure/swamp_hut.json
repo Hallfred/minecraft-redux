@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "minecraft-redux:dark_swamp",
     "minecraft-redux:marsh"
   ]
 }

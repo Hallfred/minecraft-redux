@@ -1,7 +1,9 @@
 package com.haugen.redux;
 
-import com.haugen.redux.worldgen.continent.ContinentSettings;
+import com.haugen.redux.worldgen.continent.ContinentalClimate;
 import com.haugen.redux.worldgen.continent.ContinentalModel;
+import com.haugen.redux.worldgen.continent.ContinentSettings;
+import com.mojang.datafixers.util.Pair;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -9,13 +11,47 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.biome.Climate;
+import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class ContinentalGameTests implements FabricGameTest {
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void surfaceBiomeSearchCanSkipRejectedSubtrees(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        var generator = (NoiseBasedChunkGenerator) registries.registryOrThrow(Registries.WORLD_PRESET)
+                .getOrThrow(WorldPresets.NORMAL).createWorldDimensions().overworld();
+        var state = RandomState.create(generator.generatorSettings().value(), registries.lookupOrThrow(Registries.NOISE), 1234);
+        var climate = ContinentalClimate.seed(state.sampler());
+        var point = state.sampler().sample(0, 0, 0);
+        var biomes = registries.registryOrThrow(Registries.BIOME);
+        String incompatibleBiome = point.temperature() < 0 ? "sandstone_valley" : "glacial_chasm";
+        var incompatible = biomes.getHolderOrThrow(ResourceKey.create(Registries.BIOME, MinecraftRedux.id(incompatibleBiome)));
+        var plains = biomes.getHolderOrThrow(Biomes.PLAINS);
+        var cells = new ArrayList<Pair<Climate.ParameterPoint, Holder<Biome>>>();
+        for (int i = 0; i < 20; i++) {
+            cells.add(Pair.of(Climate.parameters(0, 0, 0, 0, 0, i / 100F, 0), incompatible));
+        }
+        var restricted = MultiNoiseBiomeSource.createFromList(new Climate.ParameterList<>(List.copyOf(cells)));
+        helper.assertTrue(climate.surface(restricted).surfaceBiome(0, 0).equals(incompatible),
+                "A palette with no eligible biome should use its nearest fallback");
+        float farWeirdness = point.weirdness() < 0 ? 2 : -2;
+        cells.add(Pair.of(Climate.parameters(0, 0, 0, 0, 0, farWeirdness, 0), plains));
+        var mixed = MultiNoiseBiomeSource.createFromList(new Climate.ParameterList<>(List.copyOf(cells)));
+        helper.assertTrue(climate.surface(mixed).surfaceBiome(0, 0).equals(plains),
+                "An eligible biome should win even when nearer subtrees only contain rejected biomes");
+        helper.succeed();
+    }
+
     @GameTest(template = EMPTY_STRUCTURE)
     public void savingNoiseSettingsPreservesTerrainAndBiomes(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();

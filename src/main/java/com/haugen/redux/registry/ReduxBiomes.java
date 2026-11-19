@@ -28,6 +28,8 @@ public final class ReduxBiomes {
     public static final ResourceKey<Biome> TUNDRA = register("tundra");
     public static final ResourceKey<Biome> LICHEN_WOODLANDS = register("lichen_woodlands");
     public static final ResourceKey<Biome> CALANCHI = register("calanchi");
+    public static final ResourceKey<Biome> BIANCANE_FLATS = register("biancane_flats");
+    public static final ResourceKey<Biome> CALANCHI_CREST = register("calanchi_crest");
 
     private static final List<Definition> DEFINITIONS = List.copyOf(BY_NAME.values());
     private static final List<ResourceKey<Biome>> KEYS = DEFINITIONS.stream().map(Definition::key).toList();

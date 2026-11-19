@@ -18,6 +18,11 @@ public class ReduxLootTableProvider extends FabricBlockLootTableProvider {
     @Override
     public void generate() {
         for (var block : java.util.List.of(com.haugen.redux.content.biome.ThemedBlocks.YELLOW_MOSS,
+                com.haugen.redux.content.biome.ThemedBlocks.MARL,
+                com.haugen.redux.content.biome.ThemedBlocks.HARDENED_DIRT,
+                com.haugen.redux.content.biome.ThemedBlocks.GYPSUM,
+                com.haugen.redux.content.biome.ThemedBlocks.DRY_CLAY,
+                com.haugen.redux.content.biome.ThemedBlocks.DESERT_LILY,
                 com.haugen.redux.content.biome.ThemedBlocks.ORANGE_MOSS,
                 com.haugen.redux.content.biome.ThemedBlocks.RED_MOSS,
                 com.haugen.redux.content.biome.ThemedBlocks.YELLOW_SHRUB,
@@ -49,6 +54,8 @@ public class ReduxLootTableProvider extends FabricBlockLootTableProvider {
             add(set.tree().leaves, block -> createLeavesDrops(block, set.tree().sapling, NORMAL_LEAVES_SAPLING_CHANCES));
         }
         add(com.haugen.redux.content.plant.ReduxPlants.GOLDEN_GRASS,
+                this::createGrassDrops);
+        add(com.haugen.redux.content.plant.ReduxPlants.SHORT_GOLDEN_GRASS,
                 this::createGrassDrops);
         add(com.haugen.redux.content.plant.ReduxPlants.GRAPEVINE, block -> createCropDrops(block,
                 com.haugen.redux.content.plant.ReduxPlants.GRAPES, com.haugen.redux.content.plant.ReduxPlants.GRAPE_SEEDS,

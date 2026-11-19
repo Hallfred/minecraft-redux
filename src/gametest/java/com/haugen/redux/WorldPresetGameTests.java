@@ -22,9 +22,23 @@ import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.chunk.UpgradeData;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList;
 import net.minecraft.world.level.block.Blocks;
 
 public class WorldPresetGameTests implements FabricGameTest {
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void sharedClimatePaletteRoundTripsWithoutMovingBiomeBoundaries(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        var palette = registries.registryOrThrow(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST)
+                .getOrThrow(ResourceKey.create(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST, MinecraftRedux.id("continental")));
+        var ops = registries.createSerializationContext(JsonOps.INSTANCE);
+        var codec = MultiNoiseBiomeSourceParameterList.DIRECT_CODEC;
+        var restored = codec.parse(ops, codec.encodeStart(ops, palette).getOrThrow()).getOrThrow();
+        helper.assertTrue(palette.parameters().values().equals(restored.parameters().values()),
+                "Registry serialization changed climate intervals or biome assignments");
+        helper.succeed();
+    }
+
     @GameTest(template = EMPTY_STRUCTURE)
     public void noiseWorldsOrderFeaturesAfterFabricBiomeModifications(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();

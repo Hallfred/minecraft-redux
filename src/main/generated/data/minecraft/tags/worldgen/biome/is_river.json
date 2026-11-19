@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "minecraft-redux:blackwater_river",
     "minecraft-redux:warm_river"
   ]
 }

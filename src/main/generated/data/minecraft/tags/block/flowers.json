@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:lavender"
+    "minecraft-redux:lavender",
+    "minecraft-redux:azalea_flowers"
   ]
 }

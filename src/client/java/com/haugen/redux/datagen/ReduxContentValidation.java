@@ -8,6 +8,9 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.biome.FeatureSorter;
+import net.minecraft.world.level.biome.Climate;
+import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -95,46 +98,36 @@ final class ReduxContentValidation {
                 } catch (IOException exception) { throw new UncheckedIOException(exception); }
             }
         });
-        var dimension = ResourceLocation.withDefaultNamespace("worldgen/world_preset/normal.json");
-        try (var reader = resources.getResourceOrThrow(dimension).openAsReader()) {
-            var json = JsonParser.parseReader(reader).getAsJsonObject().getAsJsonObject("dimensions").getAsJsonObject("minecraft:overworld").getAsJsonObject("generator").getAsJsonObject("biome_source");
-            var source = (net.minecraft.world.level.biome.MultiNoiseBiomeSource) net.minecraft.world.level.biome.BiomeSource.CODEC
-                    .parse(registries.createSerializationContext(JsonOps.INSTANCE), json).getOrThrow();
-            FeatureSorter.buildFeaturesPerStep(source.possibleBiomes().stream().toList(), biome -> biome.value().getGenerationSettings().features(), true);
-            var reached = new java.util.HashSet<ResourceLocation>();
-            var themes = ReduxBiomes.keys().stream().map(net.minecraft.resources.ResourceKey::location).collect(java.util.stream.Collectors.toSet());
-            for (var element : json.getAsJsonArray("biomes")) {
-                var cell = element.getAsJsonObject();
-                var id = ResourceLocation.parse(cell.get("biome").getAsString());
-                if (!themes.contains(id) || reached.contains(id)) continue;
-                var parameters = cell.getAsJsonObject("parameters");
-                // Check interior climate points: merely listing a biome can leave it shadowed by another cell.
-                search: for (float t : new float[]{0.5F, 0.2F, 0.8F}) for (float h : new float[]{0.5F, 0.2F, 0.8F})
-                    for (float c : new float[]{0.5F, 0.2F, 0.8F}) for (float e : new float[]{0.5F, 0.2F, 0.8F}) for (float w : new float[]{0.5F, 0.2F, 0.8F}) {
-                        var point = net.minecraft.world.level.biome.Climate.target(
-                                climateValue(parameters, "temperature", t), climateValue(parameters, "humidity", h),
-                                climateValue(parameters, "continentalness", c), climateValue(parameters, "erosion", e),
-                                climateValue(parameters, "depth", 0.5F), climateValue(parameters, "weirdness", w));
-                        if (source.getNoiseBiome(point).is(net.minecraft.resources.ResourceKey.create(Registries.BIOME, id))) {
-                            reached.add(id);
-                            break search;
-                        }
+        var source = (MultiNoiseBiomeSource) registries.registryOrThrow(Registries.WORLD_PRESET)
+                .getOrThrow(WorldPresets.NORMAL).createWorldDimensions().overworld().getBiomeSource();
+        FeatureSorter.buildFeaturesPerStep(source.possibleBiomes().stream().toList(), biome -> biome.value().getGenerationSettings().features(), true);
+        var missing = new java.util.HashSet<>(ReduxBiomes.keys());
+        var palette = ((com.haugen.redux.mixin.MultiNoiseBiomeSourceAccessor) source).redux$parameters();
+        for (var cell : palette.values()) {
+            var biome = cell.getSecond().unwrapKey().orElseThrow();
+            if (!missing.contains(biome)) continue;
+            var parameters = cell.getFirst();
+            // A biome listed in the palette can still be shadowed by other climate cells.
+            float[] fractions = {0.5F, 0.2F, 0.8F};
+            search: for (float t : fractions) for (float h : fractions) for (float c : fractions)
+                for (float e : fractions) for (float w : fractions) {
+                    var point = new Climate.TargetPoint(climateValue(parameters.temperature(), t),
+                            climateValue(parameters.humidity(), h), climateValue(parameters.continentalness(), c),
+                            climateValue(parameters.erosion(), e), climateValue(parameters.depth(), 0.5F),
+                            climateValue(parameters.weirdness(), w));
+                    if (source.getNoiseBiome(point).is(biome)) {
+                        missing.remove(biome);
+                        break search;
                     }
-            }
-            if (!reached.containsAll(themes)) {
-                themes.removeAll(reached);
-                throw new IllegalStateException("Unreachable original biomes in the normal world preset: " + themes);
-            }
-            MinecraftRedux.LOGGER.info("Validated tag coverage for {} authored biomes, explicit climate placement for all landscape themes, and feature ordering across {} dimension biomes",
-                    loaded.size(), source.possibleBiomes().size());
-        } catch (IOException exception) { throw new UncheckedIOException(exception); }
+                }
+        }
+        if (!missing.isEmpty()) throw new IllegalStateException("Unreachable original biomes in the normal world preset: " + missing);
+        MinecraftRedux.LOGGER.info("Validated tag coverage for {} authored biomes, explicit climate placement for all landscape themes, and feature ordering across {} dimension biomes",
+                loaded.size(), source.possibleBiomes().size());
     }
 
-    private static float climateValue(JsonObject parameters, String name, float fraction) {
-        var value = parameters.get(name);
-        if (!value.isJsonArray()) return value.getAsFloat();
-        var range = value.getAsJsonArray();
-        return range.get(0).getAsFloat() + (range.get(1).getAsFloat() - range.get(0).getAsFloat()) * fraction;
+    private static long climateValue(Climate.Parameter parameter, float fraction) {
+        return parameter.min() + Math.round((parameter.max() - parameter.min()) * fraction);
     }
 
     private static void verifyFoodAndRecipes(ResourceManager resources, RegistryAccess registries) {
