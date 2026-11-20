@@ -3,7 +3,6 @@ package com.haugen.redux.worldgen;
 import com.haugen.redux.content.stone.StoneContent;
 
 import com.haugen.redux.content.biome.ThemedBlocks;
-import com.haugen.redux.content.plant.BiomePlants;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.function.Predicate;
@@ -34,7 +33,6 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         ROLLING_LOWLANDS(Stage.TERRAIN),
         DESERT_SPIRES(Stage.TERRAIN),
         STONE_SPIRES(Stage.TERRAIN),
-        WINDSWEPT_SPIRES(Stage.TERRAIN),
         DUNES(Stage.TERRAIN),
         LOWLAND_SOIL(Stage.TERRAIN),
         WETLAND_CHANNELS(Stage.TERRAIN),
@@ -60,17 +58,9 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         TALL_SPRUCE(Stage.VEGETATION),
         LUMINOUS_MOSS(Stage.VEGETATION),
         LICHEN_CARPET(Stage.VEGETATION),
-        LAVENDER(Stage.VEGETATION),
         GROTTO_FLOWERS(Stage.VEGETATION),
 
-        ANCIENT_OAK(Stage.VEGETATION),
-
-        WATERSIDE_TREES(Stage.VEGETATION),
-        DRY_CLEARINGS(Stage.VEGETATION),
-        CLEARING_BOULDERS(Stage.VEGETATION),
-        SHRUB_SWATHS(Stage.VEGETATION),
-        CLEARING_GOLDEN_GRASS(Stage.VEGETATION),
-        SHRUB_LAVENDER(Stage.VEGETATION);
+        ANCIENT_OAK(Stage.VEGETATION);
         public final Stage stage;
         Component(Stage stage) { this.stage = stage; }
         @Override public String getSerializedName() { return name().toLowerCase(java.util.Locale.ROOT); }
@@ -99,11 +89,6 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         int x0 = context.origin().getX() & ~15, z0 = context.origin().getZ() & ~15;
         LandscapeNoise noise = new LandscapeNoise(level.getSeed());
         Predicate<BlockPos> allowed = SurfaceFeatureBiomes.matching(context);
-        switch (component) {
-            case WATERSIDE_TREES, DRY_CLEARINGS, CLEARING_BOULDERS, SHRUB_SWATHS,
-                    CLEARING_GOLDEN_GRASS, SHRUB_LAVENDER -> { return ShrublandFeatures.place(context, allowed); }
-            default -> { }
-        }
         Predicate<BlockPos> edge = component == Component.WETLAND_CHANNELS ? SurfaceFeatureBiomes.family(context) : allowed;
         int blendRadius = LandscapeHeight.blendRadius(component);
         java.util.function.ToDoubleFunction<BlockPos> edgeWeight = blendRadius == 0 ? pos -> 1
@@ -160,12 +145,12 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         Component component = config.component();
         int shaped = LandscapeHeight.target(config, x, z, height, level.getSeaLevel(), noise, edge);
         switch (component) {
-            case DESERT_SPIRES, STONE_SPIRES, WINDSWEPT_SPIRES -> {
+            case DESERT_SPIRES, STONE_SPIRES -> {
                 double uplift = LandscapeHeight.spireUplift(x, z, noise);
                 int target = shaped;
-                boolean desert = component == Component.DESERT_SPIRES, grassy = component == Component.WINDSWEPT_SPIRES;
-                Block top = desert ? uplift > 30 ? Blocks.CALCITE : Blocks.SANDSTONE : grassy ? Blocks.GRASS_BLOCK : Blocks.STONE;
-                column(level, pos, target, top, desert ? Blocks.SANDSTONE : grassy ? Blocks.DIRT : Blocks.STONE, 1, 3);
+                boolean desert = component == Component.DESERT_SPIRES;
+                Block top = desert ? uplift > 30 ? Blocks.CALCITE : Blocks.SANDSTONE : Blocks.STONE;
+                column(level, pos, target, top, desert ? Blocks.SANDSTONE : Blocks.STONE, 1, 3);
             }
             case DUNES -> {
                 int target = shaped;
@@ -334,7 +319,6 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         }
         if ((!natural(ground) && !ground.is(ThemedBlocks.LUMINOUS_MOSS)) || !level.isEmptyBlock(pos)) return;
         switch (component) {
-            case LAVENDER -> plant(level, pos, BiomePlants.LAVENDER);
             case TALL_SPRUCE -> { if (!StructureClearance.blocksTreeOrigin(level, pos)) tallSpruce(level, pos, random, generator); }
             case LUMINOUS_MOSS -> {
                 if (noise.field(pos.getX(), pos.getZ(), 24, 21) > -0.22) {

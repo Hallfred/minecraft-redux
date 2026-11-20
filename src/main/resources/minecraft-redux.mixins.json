@@ -56,7 +56,6 @@
     "GoatMixin",
     "OverworldBiomeBuilderMixin",
     "StrongholdStructureMixin",
-    "DuneLightningMixin",
     "PeatCropMixin",
     "WaterloggedBambooMixin"
   ],

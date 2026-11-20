@@ -59,7 +59,7 @@ public class MinecraftReduxClient implements ClientModInitializer {
             var pot = set.tree().parts.get(TreeContent.Part.POTTED_SAPLING);
             if (pot != null) BlockRenderLayerMap.INSTANCE.putBlock(pot, RenderType.cutout());
         }
-        BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.haugen.redux.content.plant.BiomePlants.CATTAIL, com.haugen.redux.content.plant.BiomePlants.GOLDEN_GRASS, com.haugen.redux.content.plant.BiomePlants.LAVENDER);
+        BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.haugen.redux.content.plant.BiomePlants.CATTAIL, com.haugen.redux.content.plant.BiomePlants.GOLDEN_GRASS);
         DropBlocks.CROSS_MODELS.forEach(block -> BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout()));
         BlockRenderLayerMap.INSTANCE.putBlock(DropBlocks.WILDFLOWERS, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(DropBlocks.RESIN_CLUMP, RenderType.cutout());
@@ -92,14 +92,7 @@ public class MinecraftReduxClient implements ClientModInitializer {
             });
         }
         ReduxSquidRenderer.register();
-        for (var block : List.of(
-                ReduxPlants.GOLDEN_GRASS,
-                ReduxPlants.GRAPEVINE
-        )) {
-            BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout());
-        }
-        ColorProviderRegistry.BLOCK.register(
-                (state, world, pos, index) -> 0x5C8F40, ReduxPlants.GRAPEVINE);
+        BlockRenderLayerMap.INSTANCE.putBlock(ReduxPlants.GOLDEN_GRASS, RenderType.cutout());
         SpearRendering.register();
         com.haugen.redux.client.content.steel.SteelRendering.register();
         BlockRenderLayerMap.INSTANCE.putBlock(ReduxBlocks.DRIED_GHAST, RenderType.cutout());

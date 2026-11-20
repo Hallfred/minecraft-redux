@@ -25,11 +25,11 @@ public final class ReduxWorldGeneration {
         ReduxFeatures.register();
         ReduxPlacementModifiers.register();
         com.haugen.redux.worldgen.plant.ReduxPlantFeatures.registerBiomes();
-        addVegetation("bush", Biomes.PLAINS, Biomes.FOREST, Biomes.BIRCH_FOREST, ReduxBiomes.CYPRESS_FIELDS);
+        addVegetation("bush", Biomes.PLAINS, Biomes.FOREST, Biomes.BIRCH_FOREST);
         addVegetation("firefly_bush", Biomes.SWAMP, Biomes.RIVER, ReduxBiomes.MARSH);
         addVegetation("wildflowers", Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.MEADOW,
                 ReduxBiomes.ALPINE_MEADOWS, ReduxBiomes.DAPPLED_FOREST);
-        addVegetation("dry_grass", Biomes.DESERT, Biomes.BADLANDS, Biomes.ERODED_BADLANDS, ReduxBiomes.SCORCHED_DUNES);
+        addVegetation("dry_grass", Biomes.DESERT, Biomes.BADLANDS, Biomes.ERODED_BADLANDS);
         addVegetation("fallen_oak", Biomes.FOREST, Biomes.FLOWER_FOREST);
         addVegetation("fallen_birch", Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST);
         addVegetation("fallen_spruce", Biomes.TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA);

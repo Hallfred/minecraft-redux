@@ -1,7 +1,0 @@
-{
-  "type": "minecraft-redux:landscape_component",
-  "config": {
-    "component": "lavender",
-    "chance": 0.005555555555555556
-  }
-}

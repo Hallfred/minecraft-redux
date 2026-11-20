@@ -4,7 +4,6 @@
     "minecraft:desert",
     "minecraft-redux:ancient_sands",
     "minecraft-redux:desert_spires",
-    "minecraft-redux:scorched_dunes",
     "minecraft-redux:desert_oasis"
   ],
   "step": "surface_structures",

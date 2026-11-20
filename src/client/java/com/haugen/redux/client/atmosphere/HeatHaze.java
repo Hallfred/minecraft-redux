@@ -1,7 +1,6 @@
 package com.haugen.redux.client.atmosphere;
 
 import com.haugen.redux.MinecraftRedux;
-import com.haugen.redux.registry.ReduxBiomes;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -34,7 +33,7 @@ final class HeatHaze {
         var pos = camera.getBlockPosition();
         if (target > 0 && world.canSeeSky(pos)) {
             var biome = world.getBiome(pos);
-            if (!(biome.is(Biomes.DESERT) || biome.is(BiomeTags.IS_BADLANDS) || biome.is(ReduxBiomes.SCORCHED_DUNES)
+            if (!(biome.is(Biomes.DESERT) || biome.is(BiomeTags.IS_BADLANDS)
                     || biome.is(SANDSTONE_VALLEY))) target = 0;
         } else {
             target = 0;

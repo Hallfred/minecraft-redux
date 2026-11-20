@@ -35,7 +35,6 @@ public final class ReduxTerrainProvider implements DataProvider {
 		// Read the Minecraft jar explicitly: classloader lookups would read our own overrides on reruns.
 		try (var vanilla = new ZipFile(Path.of(SharedConstants.class.getProtectionDomain()
 				.getCodeSource().getLocation().toURI()).toFile())) {
-			ReduxGrapevineProvider.generate(output, cache, saves);
 			ReduxContentProvider.generate(output, cache, saves, vanilla);
 			for (var entry : vanilla.stream().filter(entry -> entry.getName().startsWith("data/minecraft/worldgen/structure_set/")
 					&& entry.getName().endsWith(".json")).toList()) {

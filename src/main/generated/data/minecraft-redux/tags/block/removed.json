@@ -154,6 +154,54 @@
       "required": false
     },
     {
+      "id": "minecraft-redux:cypress_button",
+      "required": false
+    },
+    {
+      "id": "minecraft-redux:cypress_door",
+      "required": false
+    },
+    {
+      "id": "minecraft-redux:cypress_fence",
+      "required": false
+    },
+    {
+      "id": "minecraft-redux:cypress_fence_gate",
+      "required": false
+    },
+    {
+      "id": "minecraft-redux:cypress_leaves",
+      "required": false
+    },
+    {
+      "id": "minecraft-redux:cypress_log",
+      "required": false
+    },
+    {
+      "id": "minecraft-redux:cypress_planks",
+      "required": false
+    },
+    {
+      "id": "minecraft-redux:cypress_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "minecraft-redux:cypress_sapling",
+      "required": false
+    },
+    {
+      "id": "minecraft-redux:cypress_slab",
+      "required": false
+    },
+    {
+      "id": "minecraft-redux:cypress_stairs",
+      "required": false
+    },
+    {
+      "id": "minecraft-redux:cypress_trapdoor",
+      "required": false
+    },
+    {
       "id": "minecraft-redux:cypress_wood",
       "required": false
     },
@@ -202,6 +250,10 @@
       "required": false
     },
     {
+      "id": "minecraft-redux:grapevine",
+      "required": false
+    },
+    {
       "id": "minecraft:gray_concrete",
       "required": false
     },
@@ -219,6 +271,10 @@
     },
     {
       "id": "minecraft:jungle_wood",
+      "required": false
+    },
+    {
+      "id": "minecraft-redux:lavender",
       "required": false
     },
     {
@@ -319,6 +375,14 @@
     },
     {
       "id": "minecraft:potted_acacia_sapling",
+      "required": false
+    },
+    {
+      "id": "minecraft-redux:potted_cypress_sapling",
+      "required": false
+    },
+    {
+      "id": "minecraft-redux:potted_lavender",
       "required": false
     },
     {

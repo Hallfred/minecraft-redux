@@ -1,8 +1,6 @@
 package com.haugen.redux.content.biome;
 
 import com.haugen.redux.MinecraftRedux;
-import com.haugen.redux.registry.ReduxBiomes;
-import com.haugen.redux.util.EntityQueries;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
@@ -19,19 +17,14 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FarmBlock;
-import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.phys.Vec3;
 
 
 /** Local climate effects never change the world's shared rain or thunder state. */
@@ -77,19 +70,6 @@ public final class BiomeEnvironment {
                 visited.add(entity.getId());
                 applyWaterEffects(level, entity, tick);
             }
-            if (tick % 200 != 0) continue;
-            // Use already loaded chunks and bound effects per player; no chunk loads or world-wide scans.
-            int dx = 16 + level.random.nextInt(24), dz = level.random.nextInt(65) - 32;
-            BlockPos sample = player.blockPosition().offset(level.random.nextBoolean() ? dx : -dx, 0, dz);
-            if (!level.hasChunkAt(sample)) continue;
-            BlockPos surface = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, sample);
-            Holder<Biome> biome = level.getBiome(surface);
-            if (!level.canSeeSky(surface)) continue;
-            if (biome.is(ReduxBiomes.SCORCHED_DUNES) && tick % 600 == 0 && level.random.nextInt(3) == 0) {
-                LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(level);
-                if (lightning != null) { lightning.moveTo(Vec3.atBottomCenterOf(surface)); level.addFreshEntity(lightning); }
-            }
-
         }
     }
     private static void applyWaterEffects(ServerLevel level, Entity entity, long tick) {
@@ -106,13 +86,6 @@ public final class BiomeEnvironment {
                 level.sendParticles(ParticleTypes.CLOUD, below.getX() + 0.5, below.getY() + 1.5, below.getZ() + 0.5, 5, 0.3, 0.3, 0.3, 0.03);
                 break;
             }
-        }
-    }
-    public static void lightningStrike(ServerLevel level, BlockPos at) {
-        if (!level.getBiome(at).is(ReduxBiomes.SCORCHED_DUNES)) return;
-        for (BlockPos pos : BlockPos.betweenClosed(at.offset(-1, -2, -1), at.offset(1, 0, 1))) {
-            if (level.getBlockState(pos).is(Blocks.RED_SAND) || level.getBlockState(pos).is(Blocks.SAND))
-                level.setBlock(pos, ThemedBlocks.FULGURITE.defaultBlockState(), Block.UPDATE_ALL);
         }
     }
 

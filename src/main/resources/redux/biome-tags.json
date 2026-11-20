@@ -7,10 +7,6 @@
     "vanilla_source": "minecraft:birch_forest",
     "tags": []
   },
-  "sulfur_caves": {
-    "vanilla_source": "minecraft:dripstone_caves",
-    "tags": ["minecraft-redux:is_cave"]
-  },
   "cave/sulfur_caves": {
     "vanilla_source": "minecraft:dripstone_caves",
     "tags": ["minecraft-redux:is_cave"]
@@ -105,38 +101,6 @@
       "minecraft-redux:has_vulture"
     ]
   },
-  "cave/crystal_caves": {
-    "vanilla_source": "minecraft:lush_caves",
-    "tags": [
-      "minecraft-redux:is_cave",
-      "minecraft-redux:is_hot"
-    ]
-  },
-  "cave/deep_caves": {
-    "vanilla_source": "minecraft:dripstone_caves",
-    "tags": [
-      "minecraft-redux:is_cave"
-    ]
-  },
-  "cave/desert_caves": {
-    "vanilla_source": "minecraft:lush_caves",
-    "tags": [
-      "minecraft-redux:is_cave"
-    ]
-  },
-  "cave/frostfire_caves": {
-    "vanilla_source": "minecraft:dripstone_caves",
-    "tags": [
-      "minecraft-redux:is_cave"
-    ]
-  },
-  "cave/fungal_caves": {
-    "vanilla_source": "minecraft:lush_caves",
-    "tags": [
-      "minecraft-redux:is_cave",
-      "minecraft-redux:is_hot"
-    ]
-  },
   "cave/ice_caves": {
     "vanilla_source": "minecraft:dripstone_caves",
     "tags": [
@@ -147,26 +111,6 @@
     "vanilla_source": "minecraft:lush_caves",
     "tags": [
       "minecraft-redux:is_cave"
-    ]
-  },
-  "cave/tuff_caves": {
-    "vanilla_source": "minecraft:dripstone_caves",
-    "tags": [
-      "minecraft-redux:is_cave",
-      "minecraft-redux:is_hot"
-    ]
-  },
-  "cave/underground_jungle": {
-    "vanilla_source": "minecraft:lush_caves",
-    "tags": [
-      "minecraft-redux:is_cave"
-    ]
-  },
-  "cypress_fields": {
-    "vanilla_source": "minecraft:forest",
-    "tags": [
-      "minecraft-redux:has_bass",
-      "minecraft-redux:has_lizard"
     ]
   },
   "dark_swamp": {
@@ -245,35 +189,11 @@
       "minecraft-redux:collections/snowy_mountains"
     ]
   },
-  "grapevine_fields": {
-    "vanilla_source": "minecraft:savanna",
-    "tags": [
-      "minecraft-redux:is_hot",
-      "minecraft-redux:is_frontier",
-      "minecraft-redux:has_lizard",
-      "minecraft-redux:has_vulture",
-      "minecraft-redux:spawns_warm_goats"
-    ]
-  },
   "haze_mountain": {
     "vanilla_source": "minecraft:windswept_hills",
     "tags": [
       "minecraft-redux:is_highlands",
       "minecraft-redux:highlands"
-    ]
-  },
-  "lavender_forest": {
-    "vanilla_source": "minecraft:forest",
-    "tags": [
-      "minecraft-redux:mystical",
-      "minecraft-redux:has_glare"
-    ]
-  },
-  "lavender_valley": {
-    "vanilla_source": "minecraft:forest",
-    "tags": [
-      "minecraft-redux:mystical",
-      "minecraft-redux:has_glare"
     ]
   },
   "marble_cliffs": {
@@ -297,20 +217,6 @@
     ]
   },
   "mirage_isles": {
-    "vanilla_source": "minecraft:forest",
-    "tags": [
-      "minecraft-redux:mystical",
-      "minecraft-redux:has_glare"
-    ]
-  },
-  "moonlight_grove": {
-    "vanilla_source": "minecraft:forest",
-    "tags": [
-      "minecraft-redux:mystical",
-      "minecraft-redux:has_glare"
-    ]
-  },
-  "moonlight_valley": {
     "vanilla_source": "minecraft:forest",
     "tags": [
       "minecraft-redux:mystical",
@@ -347,17 +253,6 @@
     "tags": [
       "minecraft-redux:is_desert",
       "minecraft-redux:is_hot",
-      "minecraft-redux:has_lizard",
-      "minecraft-redux:has_vulture",
-      "minecraft-redux:has_desert_mauler"
-    ]
-  },
-  "scorched_dunes": {
-    "vanilla_source": "minecraft:desert",
-    "tags": [
-      "minecraft-redux:is_desert",
-      "minecraft-redux:is_hot",
-      "minecraft-redux:is_scorched",
       "minecraft-redux:has_lizard",
       "minecraft-redux:has_vulture",
       "minecraft-redux:has_desert_mauler"
@@ -403,22 +298,6 @@
     "tags": [
       "minecraft-redux:has_bass",
       "minecraft-redux:has_catfish"
-    ]
-  },
-  "warped_mesa": {
-    "vanilla_source": "minecraft:badlands",
-    "tags": [
-      "minecraft-redux:is_hot",
-      "minecraft-redux:mystical",
-      "minecraft-redux:has_lizard",
-      "minecraft-redux:has_vulture"
-    ]
-  },
-  "windswept_spires": {
-    "vanilla_source": "minecraft:windswept_hills",
-    "tags": [
-      "minecraft-redux:is_highlands",
-      "minecraft-redux:highlands"
     ]
   },
   "wintry_forest": {

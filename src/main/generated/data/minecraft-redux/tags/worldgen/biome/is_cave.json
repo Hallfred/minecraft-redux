@@ -1,17 +1,9 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:sulfur_caves",
     "minecraft-redux:cave/sulfur_caves",
-    "minecraft-redux:cave/crystal_caves",
-    "minecraft-redux:cave/deep_caves",
-    "minecraft-redux:cave/desert_caves",
-    "minecraft-redux:cave/frostfire_caves",
-    "minecraft-redux:cave/fungal_caves",
     "minecraft-redux:cave/ice_caves",
     "minecraft-redux:cave/thermal_caves",
-    "minecraft-redux:cave/tuff_caves",
-    "minecraft-redux:cave/underground_jungle",
     "minecraft-redux:cave/inferno"
   ]
 }

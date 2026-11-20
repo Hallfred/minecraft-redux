@@ -3,7 +3,6 @@
   "values": [
     "#minecraft:is_badlands",
     "minecraft:desert",
-    "minecraft-redux:scorched_dunes",
     "minecraft-redux:marble_cliffs"
   ]
 }

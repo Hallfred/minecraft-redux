@@ -55,9 +55,9 @@ public final class ReduxWorldgenValidation {
 			var registries = RegistryDataLoader.load(resources,
 					RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY), RegistryDataLoader.WORLDGEN_REGISTRIES);
 			// RegistryDataLoader resolves tag holders but does not populate them like a server reload does.
+			bindTags(resources, BuiltInRegistries.BLOCK, "tags/block");
 			bindTags(resources, registries.registryOrThrow(Registries.PLACED_FEATURE), "tags/worldgen/placed_feature");
 			bindTags(resources, registries.registryOrThrow(Registries.BIOME), "tags/worldgen/biome");
-			ReduxGrapevineValidation.verify(resources, registries);
 			ReduxContentValidation.verify(resources, registries);
 			ContinentalValidation.verify(reports, registries, Boolean.getBoolean("redux.datagen.continentalSurvey"));
 			verifyPlacementSpread(registries);

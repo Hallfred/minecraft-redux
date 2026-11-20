@@ -1,7 +1,0 @@
-{
-  "type": "minecraft-redux:landscape_component",
-  "config": {
-    "component": "limestone_spring",
-    "chance": 0.07142857142857142
-  }
-}

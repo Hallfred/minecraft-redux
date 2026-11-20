@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:haze_mountain",
-    "minecraft-redux:windswept_spires"
+    "minecraft-redux:haze_mountain"
   ]
 }

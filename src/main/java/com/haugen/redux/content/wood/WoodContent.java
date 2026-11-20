@@ -15,10 +15,6 @@ public final class WoodContent {
     public static final WoodSet PALM = add(WoodSet.register("Palm",
             TreeContent.register("palm", TreeContent.Profile.PALM, TreeContent.Assets.SIMPLE, "palm", net.minecraft.world.item.CreativeModeTabs.BUILDING_BLOCKS),
             WoodSet.Assets.uploaded("palm", Map.of()), WoodSet.Fallbacks.OAK));
-    public static final WoodSet CYPRESS_SET = add(WoodSet.register("Cypress",
-            TreeContent.register("cypress", TreeContent.Profile.DECIDUOUS, TreeContent.Assets.OAK_TEMPLATE, "cypress_tree", net.minecraft.world.item.CreativeModeTabs.NATURAL_BLOCKS),
-            WoodSet.Assets.uploaded("cypress", Map.of("trapdoor", "trapdoor")), WoodSet.Fallbacks.OAK));
-    public static final TreeContent CYPRESS = CYPRESS_SET.tree();
     public static final WoodSet PALE_OAK = add(WoodSet.register("Pale Oak",
             TreeContent.register("pale_oak", TreeContent.Profile.DECIDUOUS, TreeContent.Assets.OAK_TEMPLATE,
                     "pale_oak_tree", CreativeModeTabs.NATURAL_BLOCKS),

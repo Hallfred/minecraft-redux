@@ -13,7 +13,6 @@ public final class ReduxSurfaceRules {
     private static RuleSource state(Block block) { return SurfaceRules.state(block.defaultBlockState()); }
     public static RuleSource makeRules() {
         var wet = theme("marsh", "tropical_basin", "bamboo_wetlands", "dark_swamp");
-        var scorched = isBiome(ReduxBiomes.SCORCHED_DUNES);
         var cliffs = isBiome(ReduxBiomes.MARBLE_CLIFFS);
         var alpine = isBiome(ReduxBiomes.ALPINE_MASSIF);
         return ifTrue(abovePreliminarySurface(), sequence(
@@ -32,16 +31,12 @@ public final class ReduxSurfaceRules {
                         ifTrue(isBiome(ReduxBiomes.BAMBOO_WETLANDS), sequence(
                                 ifTrue(noiseCondition(Noises.SURFACE, 0.4, 1.0), state(ThemedBlocks.PEAT_MUD)), state(Blocks.GRASS_BLOCK))), state(Blocks.GRASS_BLOCK))),
                 ifTrue(UNDER_FLOOR, state(Blocks.DIRT)))),
-            ifTrue(scorched, sequence(
-                ifTrue(ON_FLOOR, sequence(ifTrue(noiseCondition(Noises.SURFACE, -0.2, 0.2), state(Blocks.TERRACOTTA)), state(Blocks.RED_SAND))),
-                ifTrue(UNDER_FLOOR, state(Blocks.RED_SANDSTONE)))),
             ifTrue(cliffs, sequence(
                 ifTrue(ON_FLOOR, state(Blocks.GRASS_BLOCK)),
                 ifTrue(UNDER_FLOOR, state(Blocks.DIRT)))),
             ifTrue(alpine, sequence(
                 ifTrue(ON_FLOOR, sequence(ifTrue(noiseCondition(Noises.SURFACE, -0.2, 0.2), state(Blocks.PACKED_ICE)), state(ThemedBlocks.SCREE))),
                 ifTrue(UNDER_FLOOR, state(ThemedBlocks.SCREE)))),
-            soil(isBiome(ReduxBiomes.GRAPEVINE_FIELDS), Blocks.COARSE_DIRT, Blocks.TERRACOTTA),
             soil(isBiome(ReduxBiomes.ALPINE_MEADOWS), Blocks.GRASS_BLOCK, Blocks.DIRT),
             soil(isBiome(ReduxBiomes.ANCIENT_FOREST), Blocks.PODZOL, Blocks.DIRT)
         ));

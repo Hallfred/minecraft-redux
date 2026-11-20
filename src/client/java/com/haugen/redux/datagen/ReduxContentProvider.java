@@ -58,11 +58,11 @@ final class ReduxContentProvider {
         values.forEach(value -> { if (!array.contains(new JsonPrimitive(value))) array.add(value); });
     }
     private void plants() throws IOException {
-        var plants = new ArrayList<>(List.of("golden_grass", "lavender"));
+        var plants = new ArrayList<>(List.of("golden_grass"));
         for (String name : plants) {
             String blockTexture = "minecraft-redux:block/" + name;
-            String plantTexture = name.equals("lavender") ? "minecraft-redux:block/potted_lavender" : blockTexture;
-            String itemTexture = name.equals("lavender") ? "minecraft-redux:item/" + name : blockTexture;
+            String plantTexture = blockTexture;
+            String itemTexture = blockTexture;
             if (!name.equals("golden_grass")) {
             asset("blockstates/" + name, "{\"variants\":{\"\":{\"model\":\"minecraft-redux:block/" + name + "\"}}}");
             asset("models/block/" + name, "{\"parent\":\"minecraft:block/cross\",\"textures\":{\"cross\":\"" + blockTexture + "\"}}");
@@ -99,8 +99,6 @@ final class ReduxContentProvider {
         plants.add("cattail");
         tag("block", "replaceable", plants.stream().map(name -> "minecraft-redux:" + name).toList());
         tag("block", "replaceable_by_trees", plants.stream().map(name -> "minecraft-redux:" + name).toList());
-        tag("block", "flowers", List.of("minecraft-redux:lavender"));
-        tag("item", "flowers", List.of("minecraft-redux:lavender"));
         tag("block", "flower_pots", plants.stream().filter(name -> !name.equals("cattail"))
                 .map(name -> "minecraft-redux:potted_" + name).toList());
     }
@@ -147,8 +145,8 @@ final class ReduxContentProvider {
     private void dropBlocks() throws IOException {
         var textures = Map.of(
                 "pale_hanging_moss", "minecraft:block/hanging_roots",
-                "closed_eyeblossom", "minecraft-redux:block/potted_lavender",
                 "open_eyeblossom", "minecraft-redux:block/cactus_flower_orange",
+                "closed_eyeblossom", "minecraft-redux:block/cactus_flower_orange",
                 "bush", "minecraft:block/azalea_side",
                 "firefly_bush", "minecraft:block/flowering_azalea_side",
                 "cactus_flower", "minecraft-redux:block/cactus_flower_pink",

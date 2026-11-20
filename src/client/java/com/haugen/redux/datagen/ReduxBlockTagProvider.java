@@ -17,7 +17,6 @@ public class ReduxBlockTagProvider extends FabricTagProvider.BlockTagProvider {
     protected void addTags(HolderLookup.Provider wrapperLookup) {
         getOrCreateTagBuilder(com.haugen.redux.item.SteelMattockItem.MINEABLE)
                 .forceAddTag(BlockTags.MINEABLE_WITH_AXE).forceAddTag(BlockTags.MINEABLE_WITH_PICKAXE);
-        getOrCreateTagBuilder(BlockTags.CROPS).add(com.haugen.redux.content.plant.ReduxPlants.GRAPEVINE);
         for (var set : WoodContent.sets()) {
             getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_AXE).add(set.log(), set.planks());
             getOrCreateTagBuilder(BlockTags.LOGS).add(set.log());

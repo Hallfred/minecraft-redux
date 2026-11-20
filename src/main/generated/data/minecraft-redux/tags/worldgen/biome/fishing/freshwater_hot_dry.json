@@ -6,7 +6,6 @@
     "minecraft:wooded_badlands",
     "minecraft:savanna_plateau",
     "minecraft:eroded_badlands",
-    "minecraft:windswept_savanna",
-    "minecraft-redux:scorched_dunes"
+    "minecraft:windswept_savanna"
   ]
 }

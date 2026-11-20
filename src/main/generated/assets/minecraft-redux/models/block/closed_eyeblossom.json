@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cross",
   "textures": {
-    "cross": "minecraft-redux:block/potted_lavender"
+    "cross": "minecraft-redux:block/cactus_flower_orange"
   }
 }

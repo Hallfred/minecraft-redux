@@ -66,10 +66,6 @@ public class ReduxModelProvider extends FabricModelProvider {
         }
         gen.createCrossBlock(ReduxPlants.GOLDEN_GRASS, BlockModelGenerators.TintState.NOT_TINTED);
         gen.skipAutoItemBlock(ReduxPlants.GOLDEN_GRASS);
-        var grapes = PropertyDispatch.property(CropBlock.AGE);
-        for (int age = 0; age < 8; age++) grapes.select(age, variant("grapevine_age" + age));
-        gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(ReduxPlants.GRAPEVINE).with(grapes));
-        gen.skipAutoItemBlock(ReduxPlants.GRAPEVINE);
     }
 
     @Override

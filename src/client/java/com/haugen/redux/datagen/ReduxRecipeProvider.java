@@ -130,10 +130,6 @@ public class ReduxRecipeProvider extends FabricRecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, StoneContent.SULFUR.base())
                 .pattern("##").pattern("##").define('#', spike)
                 .unlockedBy("has_sulfur_spike", has(spike)).save(output, MinecraftRedux.id("sulfur_from_spikes"));
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, com.haugen.redux.content.plant.ReduxPlants.GRAPE_SEEDS)
-                .requires(com.haugen.redux.content.plant.ReduxPlants.GRAPES)
-                .unlockedBy("has_grapes", has(com.haugen.redux.content.plant.ReduxPlants.GRAPES))
-                .save(output, MinecraftRedux.id("grape_seeds"));
 
         hangingSign(output, Items.OAK_HANGING_SIGN, Blocks.OAK_LOG);
         hangingSign(output, Items.SPRUCE_HANGING_SIGN, Blocks.SPRUCE_LOG);

@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:simple_random_selector",
-  "config": {
-    "features": [
-      "minecraft:oak_checked",
-      "minecraft-redux:cypress_checked"
-    ]
-  }
-}

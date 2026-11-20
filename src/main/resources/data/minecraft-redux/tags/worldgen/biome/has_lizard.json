@@ -3,9 +3,6 @@
   "values": [
     "minecraft:desert",
     "#minecraft:is_jungle",
-    "#minecraft:is_savanna",
-    "minecraft-redux:scorched_dunes",
-    "minecraft-redux:cypress_fields",
-    "minecraft-redux:grapevine_fields"
+    "#minecraft:is_savanna"
   ]
 }

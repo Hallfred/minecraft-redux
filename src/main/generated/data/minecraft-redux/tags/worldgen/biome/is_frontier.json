@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:brushland",
-    "minecraft-redux:grapevine_fields"
+    "minecraft-redux:brushland"
   ]
 }

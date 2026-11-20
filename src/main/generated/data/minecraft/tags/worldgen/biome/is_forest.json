@@ -1,13 +1,8 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:cypress_fields",
     "minecraft-redux:dappled_forest",
-    "minecraft-redux:lavender_forest",
-    "minecraft-redux:lavender_valley",
     "minecraft-redux:mirage_isles",
-    "minecraft-redux:moonlight_grove",
-    "minecraft-redux:moonlight_valley",
     "minecraft-redux:pale_garden",
     "minecraft-redux:sparse_forest",
     "minecraft-redux:temperate_highlands"

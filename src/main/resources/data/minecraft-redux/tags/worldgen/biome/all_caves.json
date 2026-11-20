@@ -1,6 +1,8 @@
 {
   "values": [
-    "#minecraft-redux:caves",
-    "#minecraft-redux:deep_caves"
+    "minecraft:lush_caves",
+    "minecraft:dripstone_caves",
+    "minecraft-redux:cave/ice_caves",
+    "minecraft-redux:cave/sulfur_caves"
   ]
 }

@@ -30,12 +30,12 @@ final class SurfaceBiomeRegions {
     private static final float ISLAND_PROVINCE = -1.05F;
     private static final TagKey<Biome> PRESERVE_SHAPE = TagKey.create(Registries.BIOME, MinecraftRedux.id("preserve_surface_biome_shape"));
     private static final int[][] RING = {{1, 0}, {1, 1}, {0, 1}, {-1, 1}, {-1, 0}, {-1, -1}, {0, -1}, {1, -1}};
-    private static final Set<String> PROTECTED_REDUX = Set.of("mirage_isles", "warped_mesa", "desert_cliff", "glacier_valley",
+    private static final Set<String> PROTECTED_REDUX = Set.of("mirage_isles", "desert_cliff", "glacier_valley",
             "frozen_shore", "mud_beach", "tropical_beach",
             "frozen_cliffs", "basalt_cliffs", "marble_cliffs",
             "valley_clearing", "birch_taiga", "lichen_woodlands", "bamboo_wetlands",
             "emerald_peaks", "yellowstone", "desert_oasis");
-    private static final Set<String> CUSTOM_DRY = Set.of("ancient_sands", "scorched_dunes", "desert_spires",
+    private static final Set<String> CUSTOM_DRY = Set.of("ancient_sands", "desert_spires",
             "desert_oasis", "sandstone_valley", "canyon", "sulfur_crags", "coniferous_badlands");
     private static final Set<ResourceKey<Biome>> DRY = Set.of(Biomes.DESERT, Biomes.BADLANDS,
             Biomes.ERODED_BADLANDS, Biomes.WOODED_BADLANDS);
@@ -43,8 +43,8 @@ final class SurfaceBiomeRegions {
     private static final Set<ResourceKey<Biome>> GREEN = Set.of(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS,
             Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.FLOWER_FOREST,
             Biomes.DARK_FOREST, Biomes.MEADOW, Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE);
-    private static final Set<String> CUSTOM_GREEN = Set.of("grapevine_fields", "cypress_fields",
-            "temperate_highlands", "forested_highlands", "valley_clearing", "tropical_basin", "lavender_valley",
+    private static final Set<String> CUSTOM_GREEN = Set.of(
+            "temperate_highlands", "forested_highlands", "valley_clearing", "tropical_basin",
             "pale_garden", "dappled_forest", "sparse_forest");
 
     private enum Kind { PROTECTED, OCEAN, RIVER, DRY, SNOW, GREEN, OTHER }

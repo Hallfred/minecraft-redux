@@ -7,7 +7,7 @@ final class LandscapeHeight {
     static int blendRadius(LandscapeFeature.Component component) {
         return switch (component) {
             case WETLAND_CHANNELS -> 48;
-            case DESERT_SPIRES, STONE_SPIRES, WINDSWEPT_SPIRES, DUNES -> 32;
+            case DESERT_SPIRES, STONE_SPIRES, DUNES -> 32;
             case TERRACES, ROLLING_LOWLANDS, MARBLE_CLIFFS, BASIN -> 12;
             default -> 0;
         };
@@ -15,7 +15,7 @@ final class LandscapeHeight {
 
     static int target(LandscapeFeature.Config config, int x, int z, int height, int sea, LandscapeNoise noise, double edge) {
         double result = switch (config.component()) {
-            case DESERT_SPIRES, STONE_SPIRES, WINDSWEPT_SPIRES -> height + spireUplift(x, z, noise) * edge * smooth(62, 78, height);
+            case DESERT_SPIRES, STONE_SPIRES -> height + spireUplift(x, z, noise) * edge * smooth(62, 78, height);
             case DUNES -> {
                 double wave = 0.5 + 0.5 * Math.sin((x + noise.field(x, z, 220, 86) * 24) / 34 + z / 190.0);
                 yield height + wave * wave * 12 * edge * smooth(62, 78, height);

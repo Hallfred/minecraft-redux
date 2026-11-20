@@ -5,7 +5,6 @@
     "minecraft-redux:forested_highlands",
     "minecraft-redux:haze_mountain",
     "minecraft-redux:rocky_mountains",
-    "minecraft-redux:temperate_highlands",
-    "minecraft-redux:windswept_spires"
+    "minecraft-redux:temperate_highlands"
   ]
 }

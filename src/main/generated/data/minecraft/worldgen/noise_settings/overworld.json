@@ -802,72 +802,6 @@
               "if_true": {
                 "type": "minecraft:biome",
                 "biome_is": [
-                  "minecraft-redux:scorched_dunes"
-                ]
-              },
-              "then_run": {
-                "type": "minecraft:sequence",
-                "sequence": [
-                  {
-                    "type": "minecraft:condition",
-                    "if_true": {
-                      "type": "minecraft:stone_depth",
-                      "add_surface_depth": false,
-                      "offset": 0,
-                      "secondary_depth_range": 0,
-                      "surface_type": "floor"
-                    },
-                    "then_run": {
-                      "type": "minecraft:sequence",
-                      "sequence": [
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "max_threshold": 0.2,
-                            "min_threshold": -0.2,
-                            "noise": "minecraft:surface"
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": {
-                              "Name": "minecraft:terracotta"
-                            }
-                          }
-                        },
-                        {
-                          "type": "minecraft:block",
-                          "result_state": {
-                            "Name": "minecraft:red_sand"
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "type": "minecraft:condition",
-                    "if_true": {
-                      "type": "minecraft:stone_depth",
-                      "add_surface_depth": true,
-                      "offset": 0,
-                      "secondary_depth_range": 0,
-                      "surface_type": "floor"
-                    },
-                    "then_run": {
-                      "type": "minecraft:block",
-                      "result_state": {
-                        "Name": "minecraft:red_sandstone"
-                      }
-                    }
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:condition",
-              "if_true": {
-                "type": "minecraft:biome",
-                "biome_is": [
                   "minecraft-redux:marble_cliffs"
                 ]
               },
@@ -972,52 +906,6 @@
                       "type": "minecraft:block",
                       "result_state": {
                         "Name": "minecraft-redux:scree"
-                      }
-                    }
-                  }
-                ]
-              }
-            },
-            {
-              "type": "minecraft:condition",
-              "if_true": {
-                "type": "minecraft:biome",
-                "biome_is": [
-                  "minecraft-redux:grapevine_fields"
-                ]
-              },
-              "then_run": {
-                "type": "minecraft:sequence",
-                "sequence": [
-                  {
-                    "type": "minecraft:condition",
-                    "if_true": {
-                      "type": "minecraft:stone_depth",
-                      "add_surface_depth": false,
-                      "offset": 0,
-                      "secondary_depth_range": 0,
-                      "surface_type": "floor"
-                    },
-                    "then_run": {
-                      "type": "minecraft:block",
-                      "result_state": {
-                        "Name": "minecraft:coarse_dirt"
-                      }
-                    }
-                  },
-                  {
-                    "type": "minecraft:condition",
-                    "if_true": {
-                      "type": "minecraft:stone_depth",
-                      "add_surface_depth": true,
-                      "offset": 0,
-                      "secondary_depth_range": 0,
-                      "surface_type": "floor"
-                    },
-                    "then_run": {
-                      "type": "minecraft:block",
-                      "result_state": {
-                        "Name": "minecraft:terracotta"
                       }
                     }
                   }
@@ -1387,7 +1275,6 @@
                       "minecraft:eroded_badlands",
                       "minecraft:wooded_badlands",
                       "minecraft-redux:painted_mountains",
-                      "minecraft-redux:warped_mesa",
                       "minecraft-redux:coniferous_badlands",
                       "minecraft-redux:sulfur_crags"
                     ]
@@ -2083,8 +1970,7 @@
                                     "type": "minecraft:biome",
                                     "biome_is": [
                                       "minecraft:windswept_hills",
-                                      "minecraft-redux:haze_mountain",
-                                      "minecraft-redux:windswept_spires"
+                                      "minecraft-redux:haze_mountain"
                                     ]
                                   },
                                   "then_run": {
@@ -2153,7 +2039,6 @@
                                       "minecraft-redux:desert_oasis",
                                       "minecraft-redux:desert_spires",
                                       "minecraft-redux:sandstone_valley",
-                                      "minecraft-redux:scorched_dunes",
                                       "minecraft-redux:shrubland"
                                     ]
                                   },
@@ -2191,12 +2076,8 @@
                                     "type": "minecraft:biome",
                                     "biome_is": [
                                       "minecraft:dripstone_caves",
-                                      "minecraft-redux:sulfur_caves",
                                       "minecraft-redux:cave/sulfur_caves",
-                                      "minecraft-redux:cave/deep_caves",
-                                      "minecraft-redux:cave/frostfire_caves",
                                       "minecraft-redux:cave/ice_caves",
-                                      "minecraft-redux:cave/tuff_caves",
                                       "minecraft-redux:cave/inferno"
                                     ]
                                   },
@@ -2890,8 +2771,7 @@
                                     "type": "minecraft:biome",
                                     "biome_is": [
                                       "minecraft:windswept_hills",
-                                      "minecraft-redux:haze_mountain",
-                                      "minecraft-redux:windswept_spires"
+                                      "minecraft-redux:haze_mountain"
                                     ]
                                   },
                                   "then_run": {
@@ -2960,7 +2840,6 @@
                                       "minecraft-redux:desert_oasis",
                                       "minecraft-redux:desert_spires",
                                       "minecraft-redux:sandstone_valley",
-                                      "minecraft-redux:scorched_dunes",
                                       "minecraft-redux:shrubland"
                                     ]
                                   },
@@ -2998,12 +2877,8 @@
                                     "type": "minecraft:biome",
                                     "biome_is": [
                                       "minecraft:dripstone_caves",
-                                      "minecraft-redux:sulfur_caves",
                                       "minecraft-redux:cave/sulfur_caves",
-                                      "minecraft-redux:cave/deep_caves",
-                                      "minecraft-redux:cave/frostfire_caves",
                                       "minecraft-redux:cave/ice_caves",
-                                      "minecraft-redux:cave/tuff_caves",
                                       "minecraft-redux:cave/inferno"
                                     ]
                                   },
@@ -3211,7 +3086,6 @@
                             "minecraft-redux:desert_oasis",
                             "minecraft-redux:desert_spires",
                             "minecraft-redux:sandstone_valley",
-                            "minecraft-redux:scorched_dunes",
                             "minecraft-redux:shrubland"
                           ]
                         },

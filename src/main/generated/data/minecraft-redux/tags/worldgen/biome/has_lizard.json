@@ -3,15 +3,11 @@
   "values": [
     "minecraft-redux:ancient_sands",
     "minecraft-redux:brushland",
-    "minecraft-redux:cypress_fields",
     "minecraft-redux:desert_oasis",
     "minecraft-redux:desert_spires",
-    "minecraft-redux:grapevine_fields",
     "minecraft-redux:painted_mountains",
     "minecraft-redux:sandstone_valley",
-    "minecraft-redux:scorched_dunes",
     "minecraft-redux:tropical_basin",
-    "minecraft-redux:warped_mesa",
     "minecraft:desert",
     "#minecraft:is_jungle",
     "#minecraft:is_savanna"

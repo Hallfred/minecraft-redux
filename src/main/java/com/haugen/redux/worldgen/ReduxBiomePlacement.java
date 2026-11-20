@@ -73,12 +73,10 @@ public final class ReduxBiomePlacement {
             if (w < -0.15F) return ReduxBiomes.TROPICAL_BASIN;
             if (w > 0.15F) return ReduxBiomes.BAMBOO_WETLANDS;
         }
-        if (original.equals(Biomes.FOREST) && t > 0.2 && h <= 0.1 && w > 0) return ReduxBiomes.CYPRESS_FIELDS;
         if ((original.equals(Biomes.OLD_GROWTH_SPRUCE_TAIGA) || original.equals(Biomes.OLD_GROWTH_PINE_TAIGA)
                 || original.equals(Biomes.DARK_FOREST)) && w < -0.75 && h > 0.1) return ReduxBiomes.ANCIENT_FOREST;
         if (original.equals(Biomes.DARK_FOREST) && w > 0.25 && h > 0.3) return ReduxBiomes.PALE_GARDEN;
         if (original.equals(Biomes.BIRCH_FOREST) && w > 0.25) return ReduxBiomes.DAPPLED_FOREST;
-        if (original.equals(Biomes.DESERT) && h < -0.1 && w > 0) return ReduxBiomes.SCORCHED_DUNES;
         if (original.equals(Biomes.STONY_SHORE) && t > -0.15 && w > 0) return ReduxBiomes.MARBLE_CLIFFS;
         if (original.equals(Biomes.MEADOW) && w < 0) return ReduxBiomes.ALPINE_MEADOWS;
         if ((original.equals(Biomes.JAGGED_PEAKS) || original.equals(Biomes.FROZEN_PEAKS) || original.equals(Biomes.STONY_PEAKS)) && w > 0)

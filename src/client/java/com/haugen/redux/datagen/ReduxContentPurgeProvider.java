@@ -56,6 +56,14 @@ public final class ReduxContentPurgeProvider implements DataProvider {
         writes.add(writeTag(cache, "item", policy.effectiveItems()));
         writes.add(writeTag(cache, "block", policy.blocks()));
         ReduxWorldgenRemovalPolicy worldgen = ReduxWorldgenRemovalPolicy.INSTANCE;
+        worldgen.biomes().forEach((id, replacement) -> {
+            if (!id.getNamespace().equals(MinecraftRedux.MOD_ID)) return;
+            // Existing chunks and inline biome palettes still decode these IDs.
+            JsonObject biome = readRequiredJson(replacement, "worldgen/biome");
+            biome.add("carvers", new JsonObject());
+            biome.add("features", new JsonArray());
+            writes.add(DataProvider.saveStable(cache, biome, dataPath(id, "worldgen/biome")));
+        });
         for (ResourceLocation id : worldgen.structures()) {
             JsonObject structure = readRequiredJson(id, "worldgen/structure");
             structure.add("biomes", new JsonArray());

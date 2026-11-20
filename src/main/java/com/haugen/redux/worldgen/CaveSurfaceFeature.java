@@ -6,7 +6,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.StringRepresentable;
-import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -16,7 +15,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfigur
 /** Chunk-local cave foundations: wall materials must exist before attached crystal/ice decorations can grow. */
 public final class CaveSurfaceFeature extends Feature<CaveSurfaceFeature.Config> {
     public enum Material implements StringRepresentable {
-        CRYSTAL, ICE, SANDSTONE;
+        ICE;
         @Override public String getSerializedName() { return name().toLowerCase(java.util.Locale.ROOT); }
         static final com.mojang.serialization.Codec<Material> CODEC = StringRepresentable.fromEnum(Material::values);
     }
@@ -34,8 +33,6 @@ public final class CaveSurfaceFeature extends Feature<CaveSurfaceFeature.Config>
         var key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME,
                 MinecraftRedux.id(switch (context.config().material()) {
                     case ICE -> "cave/ice_caves";
-                    case CRYSTAL -> "cave/crystal_caves";
-                    case SANDSTONE -> "cave/desert_caves";
                 }));
         int x0 = context.origin().getX() & ~15, z0 = context.origin().getZ() & ~15;
         boolean changed = false;
@@ -58,20 +55,6 @@ public final class CaveSurfaceFeature extends Feature<CaveSurfaceFeature.Config>
                 double patch = noise.field(x + y * 0.35, z, 28, 101);
                 if (context.config().material() == Material.ICE) {
                     world.setBlock(pos, (patch > 0.2 ? Blocks.BLUE_ICE : Blocks.PACKED_ICE).defaultBlockState(), 2);
-                } else if (context.config().material() == Material.SANDSTONE) {
-                    // Existing floor patches replace sandstone; the foundation must precede them.
-                    var material = face == Direction.UP && patch > 0.1 ? Blocks.SAND
-                            : patch > 0.2 ? Blocks.SMOOTH_SANDSTONE : Blocks.SANDSTONE;
-                    world.setBlock(pos, material.defaultBlockState(), 2);
-                } else if (patch > -0.25) {
-                    world.setBlock(pos, (noise.chance(x, z, 110 + y) < 0.06 ? Blocks.BUDDING_AMETHYST : Blocks.AMETHYST_BLOCK).defaultBlockState(), 2);
-                    var at = pos.relative(face);
-                    // Every write belongs to this chunk; neighboring generation order cannot overwrite its wall coating.
-                    if ((at.getX() & ~15) == x0 && (at.getZ() & ~15) == z0 && noise.chance(x, z, 710 + y) < 0.18) {
-                        var crystal = (noise.chance(x, z, 910 + y) < 0.3 ? Blocks.AMETHYST_CLUSTER : Blocks.LARGE_AMETHYST_BUD)
-                                .defaultBlockState().setValue(AmethystClusterBlock.FACING, face);
-                        if (crystal.canSurvive(world, at)) world.setBlock(at, crystal, 2);
-                    }
                 }
                 changed = true;
             }

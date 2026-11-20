@@ -3,7 +3,6 @@
   "values": [
     "minecraft-redux:coniferous_badlands",
     "minecraft-redux:painted_mountains",
-    "minecraft-redux:sulfur_crags",
-    "minecraft-redux:warped_mesa"
+    "minecraft-redux:sulfur_crags"
   ]
 }

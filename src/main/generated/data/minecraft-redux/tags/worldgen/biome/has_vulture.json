@@ -5,12 +5,9 @@
     "minecraft-redux:brushland",
     "minecraft-redux:desert_oasis",
     "minecraft-redux:desert_spires",
-    "minecraft-redux:grapevine_fields",
     "minecraft-redux:marble_cliffs",
     "minecraft-redux:painted_mountains",
     "minecraft-redux:sandstone_valley",
-    "minecraft-redux:scorched_dunes",
-    "minecraft-redux:warped_mesa",
     "#minecraft:is_badlands",
     "minecraft:desert"
   ]

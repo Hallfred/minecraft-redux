@@ -109,19 +109,6 @@ public class ThemedBiomeGameTests implements FabricGameTest {
                     && upper.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED) == wet,
                     "Dripleaf must preserve the water in each occupied block");
         }
-        var origin = new BlockPos(8, 16, 8);
-        long logs = 0, leaves = 0;
-        for (int seed = 0; seed < 64; seed++) {
-            var terrain = new Terrain(helper.getLevel(), "tropical_basin", 16, Blocks.MOSS_BLOCK);
-            // A roof makes this a bounded underground chamber, rather than an outdoor tree fixture.
-            for (int x = -8; x < 25; x++) for (int z = -8; z < 25; z++)
-                terrain.blocks.put(new BlockPos(x, 32, z), Blocks.STONE.defaultBlockState());
-            configured.get(MinecraftRedux.id("cave/jungle/trees")).place(terrain.level, generator,
-                    RandomSource.create(seed * 341873128712L + 132897987541L), origin);
-            logs += terrain.blocks.values().stream().filter(block -> block.is(net.minecraft.tags.BlockTags.LOGS)).count();
-            leaves += terrain.blocks.values().stream().filter(block -> block.is(net.minecraft.tags.BlockTags.LEAVES)).count();
-        }
-        helper.assertTrue(logs > 0 && leaves > 0, "Underground jungle trees must grow in chambers with sufficient headroom");
         helper.succeed();
     }
 
@@ -150,8 +137,9 @@ public class ThemedBiomeGameTests implements FabricGameTest {
 
     @GameTest(template = EMPTY_STRUCTURE)
     public void slopesAndSoilStayNaturalAcrossChunkBorders(GameTestHelper helper) {
-        for (String theme : java.util.List.of("grapevine_fields", "cypress_fields", "tropical_basin")) {
-            int height = theme.equals("tropical_basin") ? 82 : 105;
+        {
+            String theme = "tropical_basin";
+            int height = 82;
             Terrain forward = new Terrain(helper.getLevel(), theme, height, Blocks.GRASS_BLOCK, 1234, 4);
             Terrain reverse = new Terrain(helper.getLevel(), theme, height, Blocks.GRASS_BLOCK, 1234, 4);
             Terrain otherSeed = new Terrain(helper.getLevel(), theme, height, Blocks.GRASS_BLOCK, 8765, 4);
@@ -159,23 +147,11 @@ public class ThemedBiomeGameTests implements FabricGameTest {
             for (int origin : new int[]{16, 0, -16}) reverse.placeAt(true, 99, origin, 0);
             helper.assertTrue(forward.blocks.equals(reverse.blocks), "Terrain must not depend on chunk order or feature RNG: " + theme);
             helper.assertTrue(!forward.blocks.equals(otherSeed.blocks), "World seeds must change terrain detail: " + theme);
-            if (theme.equals("grapevine_fields")) {
-                helper.assertTrue(forward.count(Blocks.GRASS_BLOCK) > 0 && forward.count(Blocks.COARSE_DIRT) > 0,
-                        "Grapevine terraces need mixed grass patches and exposed soil");
-                forward.blocks.forEach((pos, state) -> {
-                    if (state.is(Blocks.GRASS_BLOCK)) helper.assertTrue(pos.getY() == forward.surface(pos.getX(), pos.getZ()) - 1,
-                            "Grass patches must stay on the surface");
-                });
-            }
             for (int x = -15; x < 31; x++) for (int z = 1; z < 15; z++) {
                 int top = forward.surface(x, z);
                 helper.assertTrue(Math.abs(top - forward.surface(x + 1, z)) <= 3, "Artificial slope wall at " + theme + " x=" + x);
             }
         }
-        Terrain cave = new Terrain(helper.getLevel(), "grapevine_fields", 103, Blocks.GRASS_BLOCK);
-        BlockPos air = new BlockPos(8, 98, 8);
-        cave.blocks.put(air, Blocks.AIR.defaultBlockState()); cave.place(true, 7);
-        helper.assertTrue(cave.get(air).isAir(), "Deep soil must not fill existing caves");
         helper.succeed();
     }
 
@@ -210,21 +186,6 @@ public class ThemedBiomeGameTests implements FabricGameTest {
         }
         helper.assertTrue(peatAge > normalAge * 1.4, "Moist peat should grow crops faster: " + peatAge + " vs " + normalAge);
         helper.succeed();
-    }
-
-    @GameTest(template = EMPTY_STRUCTURE, batch = "themed_lightning", timeoutTicks = 40)
-    public void actualLightningConvertsScorchedSand(GameTestHelper helper) {
-        helper.setBiome(ReduxBiomes.SCORCHED_DUNES);
-        var level = helper.getLevel();
-        BlockPos sand = helper.absolutePos(new BlockPos(2, 2, 2));
-        level.setBlockAndUpdate(sand.below(), Blocks.RED_SANDSTONE.defaultBlockState());
-        level.setBlockAndUpdate(sand, Blocks.RED_SAND.defaultBlockState());
-        var bolt = EntityType.LIGHTNING_BOLT.create(level);
-        bolt.setVisualOnly(true); bolt.moveTo(Vec3.atBottomCenterOf(sand.above())); level.addFreshEntity(bolt);
-        helper.runAtTickTime(5, () -> {
-            helper.assertTrue(level.getBlockState(sand).is(ThemedBlocks.FULGURITE), "Lightning mixin must form lightning glass");
-            helper.succeed();
-        });
     }
 
     @GameTest(template = EMPTY_STRUCTURE, batch = "themed_night", timeoutTicks = 280)
@@ -388,8 +349,8 @@ public class ThemedBiomeGameTests implements FabricGameTest {
 
     @GameTest(template = EMPTY_STRUCTURE)
     public void pillarsHaveContinuousSupportedStone(GameTestHelper helper) {
-        for (String theme : java.util.List.of("cypress_fields", "marble_cliffs")) for (int seed = 0; seed < 48; seed++) {
-            Terrain terrain = new Terrain(helper.getLevel(), theme, 85, Blocks.GRASS_BLOCK, seed, 0);
+        for (int seed = 0; seed < 48; seed++) {
+            Terrain terrain = new Terrain(helper.getLevel(), "marble_cliffs", 85, Blocks.GRASS_BLOCK, seed, 0);
             boolean placed = new com.haugen.redux.worldgen.StonePillarFeature().place(
                     net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.INSTANCE,
                     terrain.level, helper.getLevel().getChunkSource().getGenerator(), RandomSource.create(seed), new BlockPos(8, 85, 8));
@@ -436,7 +397,7 @@ public class ThemedBiomeGameTests implements FabricGameTest {
 
     @GameTest(template = EMPTY_STRUCTURE)
     public void springsStayEnclosedAndRejectUnsafeSitesWithoutPartialWrites(GameTestHelper helper) {
-        String theme = "cypress_fields";
+        String theme = "tropical_basin";
         int height = 85;
         Block sediment = Blocks.CLAY;
         long water = 0;
