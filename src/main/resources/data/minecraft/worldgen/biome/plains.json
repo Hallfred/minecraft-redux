@@ -8,25 +8,21 @@
   },
   "downfall": 0.4,
   "effects": {
-    "fog_color": 12638463,
+    "fog_color": 11457020,
     "mood_sound": {
       "block_search_extent": 8,
-      "offset": 2,
+      "offset": 2.0,
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000
     },
-    "sky_color": 7907327,
-    "water_color": 4159204,
-    "water_fog_color": 329011
+    "sky_color": 6073571,
+    "water_color": 2983612,
+    "water_fog_color": 198410
   },
   "features": [
+    [],
     [
-      "minecraft-redux:canyon/cliff/grass_upper",
-      "minecraft-redux:canyon/cliff/grass_lower"
-    ],
-    [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode"
@@ -36,7 +32,9 @@
       "minecraft:monster_room_deep"
     ],
     [],
-    [],
+    [
+      
+    ],
     [
       "minecraft:ore_dirt",
       "minecraft:ore_gravel",
@@ -58,28 +56,28 @@
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
       "minecraft:underwater_magma",
-      "minecraft:disk_sand",
-      "minecraft:disk_clay",
-      "minecraft:disk_gravel"
+      "minecraft:disk_clay"
     ],
-    [],
     [
       "minecraft:spring_water",
       "minecraft:spring_lava"
     ],
     [
       "minecraft:glow_lichen",
-      "minecraft-redux:plains/patch_grass",
-      "minecraft-redux:plains/patch_tall_grass",
+      "minecraft:patch_tall_grass_2",
       "minecraft:trees_plains",
       "minecraft:flower_plains",
+      "minecraft-redux:flower_tulip",
       "minecraft:patch_grass_plain",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane",
-      "minecraft:patch_pumpkin"
+      "minecraft:patch_pumpkin",
+      "minecraft-redux:flower_dandelion"
     ],
     [
+      
+      
       "minecraft:freeze_top_layer"
     ]
   ],
@@ -100,7 +98,7 @@
         "type": "minecraft:sheep",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 12
+        "weight": 8
       },
       {
         "type": "minecraft:pig",
@@ -122,8 +120,8 @@
       },
       {
         "type": "minecraft:horse",
-        "maxCount": 3,
-        "minCount": 1,
+        "maxCount": 6,
+        "minCount": 2,
         "weight": 5
       },
       {
@@ -195,5 +193,6 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.8
+  "temperature": 0.85,
+  "creature_spawn_probability": 0.15
 }

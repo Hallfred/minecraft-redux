@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:snowy_taiga",
+    "minecraft-redux:snowy_old_growth_taiga",
+    "minecraft:snowy_plains",
+    "minecraft:frozen_river",
+    "minecraft-redux:bog",
+    "minecraft-redux:tundra"
+  ]
+}

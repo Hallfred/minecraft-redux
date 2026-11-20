@@ -1,0 +1,10 @@
+{
+  "replace": false,  
+  "values": [
+    "minecraft-redux:bog",
+    "minecraft-redux:snowy_old_growth_taiga",
+    "minecraft-redux:glacier_valley",
+    "minecraft-redux:tundra",
+    "minecraft-redux:cold_river"
+  ]
+}

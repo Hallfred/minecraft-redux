@@ -121,7 +121,7 @@ final class ReduxGrapevineValidation {
         for (var step : biome.getGenerationSettings().features()) for (var placed : step) {
             var feature = placed.value().feature().value();
             if (feature.config() instanceof LandscapeFeature.Config config && config.component().stage == LandscapeFeature.Stage.VEGETATION)
-                feature.place(terrain.level, null, RandomSource.create(seed++ * 341873128712L), terrain.origin);
+                feature.place(terrain.level, generator, RandomSource.create(seed++ * 341873128712L), terrain.origin);
             else if (placed.is(MinecraftRedux.id("desert/lush/cacti")))
                 placed.value().placeWithBiomeCheck(terrain.level, generator, RandomSource.create(seed++ * 341873128712L), terrain.origin);
         }
@@ -165,8 +165,11 @@ final class ReduxGrapevineValidation {
 		Terrain(RegistryAccess registries, boolean creek, int index) {
 			this.creek = creek;
 			origin = new BlockPos((index % 12) * 16, 64, (index / 12) * 16);
+			var biomeManager = new net.minecraft.world.level.biome.BiomeManager(
+					(x, y, z) -> registries.registryOrThrow(Registries.BIOME).getHolderOrThrow(biomeKey), 8675309L);
 			level = (WorldGenLevel) Proxy.newProxyInstance(WorldGenLevel.class.getClassLoader(), new Class<?>[]{WorldGenLevel.class}, (proxy, method, args) -> switch (method.getName()) {
                 case "getSeed" -> 8675309L;
+                case "getBiomeManager" -> biomeManager;
                 case "ensureCanWrite" -> true;
                 case "getMinBuildHeight" -> -64;
                 case "getMaxBuildHeight" -> 320;

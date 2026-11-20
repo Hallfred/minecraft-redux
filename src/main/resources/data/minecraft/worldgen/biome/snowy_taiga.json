@@ -8,25 +8,32 @@
   },
   "downfall": 0.4,
   "effects": {
-    "fog_color": 14145761,
+    "fog_color": 14871807,
     "mood_sound": {
       "block_search_extent": 8,
-      "offset": 2,
+      "offset": 2.0,
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000
     },
-    "sky_color": 10858685,
-    "water_color": 3750089,
-    "water_fog_color": 329011
+    "music": {
+      "max_delay": 24000,
+      "min_delay": 12000,
+      "replace_current_music": false,
+      "sound": "minecraft:music.overworld.grove"
+    },
+    "grass_color": 7911573,
+    "sky_color": 10009068,
+    "water_color": 8303069,
+    "water_fog_color": 1319727
   },
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "minecraft-redux:fallen_log_spruce_snow"
     ],
     [
       "minecraft:monster_room",
@@ -55,36 +62,32 @@
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
       "minecraft:underwater_magma",
-      "minecraft:disk_sand",
-      "minecraft:disk_clay",
-      "minecraft:disk_gravel"
+      "minecraft-redux:disk_snowy_grass"
     ],
-    [],
     [
       "minecraft:spring_water",
       "minecraft:spring_lava"
     ],
     [
-      "minecraft-redux:taiga/tall/trees_tall",
-      "minecraft-redux:taiga/mid/trees_mid",
-      "minecraft-redux:taiga/small/trees_small",
-      "minecraft-redux:taiga/tiny/trees_tiny",
+      
       "minecraft:glow_lichen",
       "minecraft:patch_large_fern",
+      "minecraft-redux:trees_snowy_taiga",
       "minecraft:flower_default",
       "minecraft:patch_grass_taiga_2",
+      "minecraft-redux:patch_taiga_grass",
       "minecraft:brown_mushroom_taiga",
       "minecraft:red_mushroom_taiga",
-      "minecraft:brown_mushroom_normal",
-      "minecraft:red_mushroom_normal",
-      "minecraft:patch_sugar_cane",
       "minecraft:patch_pumpkin",
-      "minecraft:patch_berry_rare"
+      "minecraft:patch_berry_common",
+      "minecraft-redux:snow_patches",
+      "minecraft-redux:snow_remove"
     ],
     [
+      
+      
       "minecraft:freeze_top_layer",
-      "minecraft-redux:snowy/fix_snow",
-      "minecraft-redux:snowy/fix_grass"
+      "minecraft-redux:remove_snow_from_ice"
     ]
   ],
   "has_precipitation": true,
@@ -104,13 +107,7 @@
         "type": "minecraft:sheep",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 12
-      },
-      {
-        "type": "minecraft:pig",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 10
+        "weight": 4
       },
       {
         "type": "minecraft:chicken",
@@ -122,25 +119,31 @@
         "type": "minecraft:cow",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 8
-      },
-      {
-        "type": "minecraft:wolf",
-        "maxCount": 4,
-        "minCount": 4,
         "weight": 5
       },
       {
+        "type": "minecraft:pig",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 10
+      },
+      {
+        "type": "minecraft:wolf",
+        "maxCount": 6,
+        "minCount": 4,
+        "weight": 6
+      },
+      {
         "type": "minecraft:rabbit",
-        "maxCount": 3,
-        "minCount": 2,
-        "weight": 4
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 10
       },
       {
         "type": "minecraft:fox",
-        "maxCount": 2,
-        "minCount": 1,
-        "weight": 8
+        "maxCount": 3,
+        "minCount": 2,
+        "weight": 5
       }
     ],
     "misc": [],
@@ -149,7 +152,7 @@
         "type": "minecraft:spider",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 100
+        "weight": 60
       },
       {
         "type": "minecraft:zombie",
@@ -167,7 +170,7 @@
         "type": "minecraft:skeleton",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 100
+        "weight": 20
       },
       {
         "type": "minecraft:creeper",
@@ -192,6 +195,12 @@
         "maxCount": 1,
         "minCount": 1,
         "weight": 5
+      },
+      {
+        "type": "minecraft:stray",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 80
       }
     ],
     "underground_water_creature": [
@@ -205,5 +214,6 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": -0.5
+  "temperature": -0.5,
+  "creature_spawn_probability": 0.15
 }

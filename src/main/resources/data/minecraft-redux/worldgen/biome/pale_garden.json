@@ -6,20 +6,20 @@
       "minecraft:canyon"
     ]
   },
-  "downfall": 0.95,
+  "downfall": 0.8,
   "effects": {
-    "water_color": 4159204,
-    "fog_color": 6317936,
-    "sky_color": 8752277,
-    "water_fog_color": 329011,
+    "fog_color": 8484720,
+    "foliage_color": 8883574,
+    "grass_color": 7832178,
     "mood_sound": {
       "block_search_extent": 8,
-      "offset": 2,
+      "offset": 2.0,
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000
     },
-    "grass_color": 6712680,
-    "foliage_color": 9475484
+    "sky_color": 12171705,
+    "water_color": 7768221,
+    "water_fog_color": 5597568
   },
   "features": [
     [],
@@ -68,7 +68,8 @@
       "minecraft-redux:drops/pale_moss",
       "minecraft-redux:pale_oak_tree",
       "minecraft-redux:drops/pale_moss_carpet",
-      "minecraft-redux:drops/eyeblossom"
+      "minecraft-redux:drops/eyeblossom",
+      "minecraft-redux:patch_pumpkin_pale_garden"
     ],
     []
   ],

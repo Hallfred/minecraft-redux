@@ -8,10 +8,10 @@
   },
   "downfall": 0.8,
   "effects": {
-    "fog_color": 14145761,
+    "fog_color": 14871807,
     "mood_sound": {
       "block_search_extent": 8,
-      "offset": 2,
+      "offset": 2.0,
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000
     },
@@ -21,15 +21,15 @@
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.grove"
     },
-    "sky_color": 10858685,
-    "water_color": 3750089,
-    "water_fog_color": 329011
+    "grass_color": 7911573,
+    "sky_color": 7706333,
+    "water_color": 8303069,
+    "water_fog_color": 1319727
   },
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode"
@@ -61,33 +61,26 @@
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
       "minecraft:underwater_magma",
-      "minecraft:disk_sand",
-      "minecraft:disk_clay",
-      "minecraft:disk_gravel",
-      "minecraft:ore_emerald"
+      "minecraft-redux:disk_snowy_podzol",
+      "minecraft:ore_emerald",
+      "minecraft-redux:ice_to_snow"
+    ],
+    "#minecraft-redux:infested_mountain",
+    [
+      "minecraft:spring_water",
+      "minecraft:spring_lava",
+      "minecraft:spring_lava_frozen"
     ],
     [
-      "minecraft:ore_infested"
-    ],
-    [
-      "minecraft:spring_lava"
-    ],
-    [
-      "minecraft-redux:grove/tall/trees_tall",
-      "minecraft-redux:grove/mid/trees_mid",
-      "minecraft-redux:grove/small/trees_small",
-      "minecraft-redux:grove/tiny/trees_tiny",
       "minecraft:glow_lichen",
-      "minecraft:patch_sugar_cane",
-      "minecraft:patch_pumpkin"
+      "minecraft:trees_grove",
+      "minecraft:patch_pumpkin",
+      "minecraft-redux:patch_berry_grove",
+      "minecraft-redux:snow_patches"
     ],
     [
-      "minecraft:freeze_top_layer",
-      "minecraft-redux:snowy/layer/first",
-      "minecraft-redux:snowy/layer/second",
-      "minecraft-redux:snowy/layer/third",
-      "minecraft-redux:snowy/fix_snow",
-      "minecraft-redux:snowy/fix_grass"
+      
+      "minecraft:freeze_top_layer"
     ]
   ],
   "has_precipitation": true,
@@ -104,47 +97,24 @@
     "axolotls": [],
     "creature": [
       {
-        "type": "minecraft:sheep",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 12
-      },
-      {
-        "type": "minecraft:pig",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 10
-      },
-      {
-        "type": "minecraft:chicken",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 10
-      },
-      {
-        "type": "minecraft:cow",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 8
-      },
-      {
         "type": "minecraft:wolf",
         "maxCount": 1,
         "minCount": 1,
-        "weight": 8
+        "weight": 1
       },
       {
         "type": "minecraft:rabbit",
         "maxCount": 3,
         "minCount": 2,
-        "weight": 4
+        "weight": 8
       },
       {
         "type": "minecraft:fox",
-        "maxCount": 2,
-        "minCount": 1,
-        "weight": 8
+        "maxCount": 4,
+        "minCount": 2,
+        "weight": 4
       }
+
     ],
     "misc": [],
     "monster": [
@@ -152,7 +122,7 @@
         "type": "minecraft:spider",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 100
+        "weight": 50
       },
       {
         "type": "minecraft:zombie",
@@ -170,7 +140,13 @@
         "type": "minecraft:skeleton",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 100
+        "weight": 50
+      },
+      {
+        "type": "minecraft:stray",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 50
       },
       {
         "type": "minecraft:creeper",
@@ -208,5 +184,6 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": -0.2
+  "temperature": -0.2,
+  "creature_spawn_probability": 0.15
 }

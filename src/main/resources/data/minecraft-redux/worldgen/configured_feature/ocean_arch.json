@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:fossil",
+  "config": {
+    "fossil_processors": "minecraft-redux:ocean_rock",
+    "fossil_structures": [
+      "minecraft-redux:ocean_rock/arch1",
+      "minecraft-redux:ocean_rock/arch2",
+      "minecraft-redux:ocean_rock/arch3",
+      "minecraft-redux:ocean_rock/arch4",
+      "minecraft-redux:ocean_rock/arch5",
+      "minecraft-redux:ocean_rock/arch6",
+      "minecraft-redux:ocean_rock/arch7",
+      "minecraft-redux:ocean_rock/arch8"
+    ],
+    "max_empty_corners_allowed": 4,
+    "overlay_processors": "minecraft:empty",
+    "overlay_structures": [
+      "minecraft-redux:ocean_rock/arch1",
+      "minecraft-redux:ocean_rock/arch2",
+      "minecraft-redux:ocean_rock/arch3",
+      "minecraft-redux:ocean_rock/arch4",
+      "minecraft-redux:ocean_rock/arch5",
+      "minecraft-redux:ocean_rock/arch6",
+      "minecraft-redux:ocean_rock/arch7",
+      "minecraft-redux:ocean_rock/arch8"
+    ]
+  }
+}

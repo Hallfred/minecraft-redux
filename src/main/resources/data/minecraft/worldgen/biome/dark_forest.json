@@ -8,11 +8,11 @@
   },
   "downfall": 0.8,
   "effects": {
-    "fog_color": 12638463,
+    "fog_color": 11457020,
     "grass_color_modifier": "dark_forest",
     "mood_sound": {
       "block_search_extent": 8,
-      "offset": 2,
+      "offset": 2.0,
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000
     },
@@ -22,17 +22,14 @@
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.forest"
     },
-    "sky_color": 7972607,
-    "water_color": 6722436,
-    "water_fog_color": 329011
+    "sky_color": 5479112,
+    "water_color": 2983612,
+    "water_fog_color": 198410
   },
   "features": [
+    [],
     [
-      "minecraft-redux:taiga/mega/boulders"
-    ],
-    [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode"
@@ -42,7 +39,9 @@
       "minecraft:monster_room_deep"
     ],
     [],
-    [],
+    [
+      
+    ],
     [
       "minecraft:ore_dirt",
       "minecraft:ore_gravel",
@@ -63,33 +62,33 @@
       "minecraft:ore_lapis",
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
-      "minecraft:underwater_magma"
+      "minecraft:underwater_magma",
+      "minecraft:disk_clay"
     ],
-    [],
     [
       "minecraft:spring_water",
       "minecraft:spring_lava"
     ],
     [
-      "minecraft-redux:dark/patch_mushroom",
-      "minecraft-redux:dark/grass",
-      "minecraft-redux:dark/disk_podzol",
-      "minecraft-redux:dark/disk_mud",
-      "minecraft-redux:dark/trees",
-      "minecraft-redux:dark/lichen",
-      "minecraft-redux:dark/lichen_log",
       "minecraft:glow_lichen",
       "minecraft:dark_forest_vegetation",
       "minecraft:forest_flowers",
+      "minecraft:patch_tall_grass_2",
       "minecraft:flower_default",
       "minecraft:patch_grass_forest",
+      "minecraft:brown_mushroom_old_growth",
+      "minecraft:red_mushroom_old_growth",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
+      "minecraft-redux:dark_forest_mushroom",
       "minecraft:patch_sugar_cane",
       "minecraft:patch_pumpkin",
-      "minecraft:patch_berry_common"
+      "minecraft-redux:forest_fern",
+      "minecraft-redux:pale_neighbor_vegetation"
     ],
-    [
+    [ 
+      
+      
       "minecraft:freeze_top_layer"
     ]
   ],
@@ -108,27 +107,27 @@
     "creature": [
       {
         "type": "minecraft:sheep",
-        "maxCount": 2,
-        "minCount": 2,
-        "weight": 12
-      },
-      {
-        "type": "minecraft:pig",
-        "maxCount": 2,
-        "minCount": 2,
-        "weight": 10
-      },
-      {
-        "type": "minecraft:chicken",
-        "maxCount": 2,
-        "minCount": 2,
-        "weight": 10
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 5
       },
       {
         "type": "minecraft:cow",
-        "maxCount": 2,
-        "minCount": 2,
-        "weight": 8
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 5
+      },
+      {
+        "type": "minecraft:chicken",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 5
+      },
+      {
+        "type": "minecraft:rabbit",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 5
       }
     ],
     "misc": [],
@@ -143,13 +142,13 @@
         "type": "minecraft:zombie",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 95
+        "weight": 85
       },
       {
         "type": "minecraft:zombie_villager",
         "maxCount": 1,
         "minCount": 1,
-        "weight": 5
+        "weight": 25
       },
       {
         "type": "minecraft:skeleton",
@@ -179,7 +178,7 @@
         "type": "minecraft:witch",
         "maxCount": 1,
         "minCount": 1,
-        "weight": 5
+        "weight": 10
       }
     ],
     "underground_water_creature": [

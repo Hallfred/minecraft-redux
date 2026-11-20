@@ -8,12 +8,12 @@
   },
   "downfall": 0.8,
   "effects": {
-    "fog_color": 12638463,
+    "fog_color": 11457020,
     "foliage_color": 11983713,
     "grass_color": 11983713,
     "mood_sound": {
       "block_search_extent": 8,
-      "offset": 2,
+      "offset": 2.0,
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000
     },
@@ -23,29 +23,28 @@
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.cherry_grove"
     },
-    "sky_color": 8103167,
+    "sky_color": 6073571,
     "water_color": 6141935,
-    "water_fog_color": 6141935
+    "water_fog_color": 198410
   },
   "features": [
+    [],
     [
-      "minecraft-redux:canyon/cliff/grass_upper",
-      "minecraft-redux:canyon/cliff/grass_lower"
-    ],
-    [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode",
-      "minecraft-redux:cherry/rock"
+      "minecraft-redux:cherry_pool",
+      "minecraft-redux:fallen_log_cherry"
     ],
     [
       "minecraft:monster_room",
       "minecraft:monster_room_deep"
     ],
     [],
-    [],
+    [
+      
+    ],
     [
       "minecraft:ore_dirt",
       "minecraft:ore_gravel",
@@ -66,30 +65,23 @@
       "minecraft:ore_lapis",
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
-      "minecraft:underwater_magma",
-      "minecraft:disk_sand",
-      "minecraft:disk_clay",
-      "minecraft:disk_gravel",
-      "minecraft:ore_emerald"
-    ],
-    [
-      "minecraft:ore_infested"
+      "minecraft:underwater_magma"
     ],
     [
       "minecraft:spring_water",
       "minecraft:spring_lava"
     ],
     [
-      "minecraft-redux:sakura/bamboo",
       "minecraft:glow_lichen",
       "minecraft:patch_tall_grass_2",
       "minecraft:patch_grass_plain",
-      "minecraft:flower_cherry",
-      "minecraft-redux:cherry/flowers_extra",
-      "minecraft:trees_cherry",
-      "minecraft-redux:cherry/azalea_bush"
+      "minecraft-redux:flower_cherry",
+      "minecraft-redux:trees_cherry",
+      "minecraft-redux:flower_pink_tulip",
+      "minecraft-redux:cherry_snow",
+      "minecraft-redux:grass_skylight"
     ],
-    [
+    [ 
       "minecraft:freeze_top_layer"
     ]
   ],
@@ -113,16 +105,28 @@
         "weight": 1
       },
       {
-        "type": "minecraft:rabbit",
-        "maxCount": 3,
+        "type": "minecraft:llama",
+        "maxCount": 2,
         "minCount": 1,
         "weight": 2
       },
       {
+        "type": "minecraft:fox",
+        "maxCount": 3,
+        "minCount": 3,
+        "weight": 1
+      },
+      {
+        "type": "minecraft:rabbit",
+        "maxCount": 6,
+        "minCount": 4,
+        "weight": 4
+      },
+      {
         "type": "minecraft:sheep",
-        "maxCount": 2,
-        "minCount": 1,
-        "weight": 2
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 3
       }
     ],
     "misc": [],
@@ -137,13 +141,13 @@
         "type": "minecraft:zombie",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 95
+        "weight": 85
       },
       {
         "type": "minecraft:zombie_villager",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 5
+        "maxCount": 2,
+        "minCount": 2,
+        "weight": 15
       },
       {
         "type": "minecraft:skeleton",
@@ -155,7 +159,7 @@
         "type": "minecraft:creeper",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 100
+        "weight": 80
       },
       {
         "type": "minecraft:slime",
@@ -187,5 +191,6 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.5
+  "temperature": 0.5,
+  "creature_spawn_probability": 0.15
 }

@@ -8,6 +8,8 @@
     "minecraft-redux:wintry_forest",
     "minecraft-redux:yellowstone",
     "minecraft-redux:lichen_woodlands",
+    "minecraft-redux:mantled_forest",
+    "minecraft-redux:snowy_old_growth_taiga",
     "#minecraft:is_taiga",
     {
       "id": "#c:taiga",

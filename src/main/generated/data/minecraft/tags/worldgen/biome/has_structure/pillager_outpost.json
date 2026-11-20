@@ -11,9 +11,15 @@
     "minecraft-redux:lichen_woodlands",
     "minecraft-redux:sandstone_valley",
     "minecraft-redux:scorched_dunes",
+    "minecraft-redux:shrubland",
     "minecraft-redux:tundra",
     "minecraft-redux:wintry_lowlands",
     "minecraft-redux:yellowstone",
-    "minecraft-redux:lavender_forest"
+    "minecraft:savanna_plateau",
+    "minecraft:badlands",
+    "minecraft:wooded_badlands",
+    "windswept_hills",
+    "windswept_gravelly_hills",
+    "minecraft:sunflower_plains"
   ]
 }

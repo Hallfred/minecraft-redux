@@ -8,22 +8,22 @@
   },
   "downfall": 0.5,
   "effects": {
-    "fog_color": 14145761,
+    "fog_color": 14871807,
     "mood_sound": {
       "block_search_extent": 8,
-      "offset": 2,
+      "offset": 2.0,
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000
     },
-    "sky_color": 10858685,
-    "water_color": 3750089,
-    "water_fog_color": 329011
+    "grass_color": 7911573,
+    "sky_color": 10009068,
+    "water_color": 8303069,
+    "water_fog_color": 1319727
   },
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode"
@@ -35,6 +35,7 @@
     [],
     [],
     [
+      "minecraft-redux:ice_blobs",
       "minecraft:ore_dirt",
       "minecraft:ore_gravel",
       "minecraft:ore_tuff",
@@ -54,10 +55,7 @@
       "minecraft:ore_lapis",
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
-      "minecraft:underwater_magma",
-      "minecraft:disk_sand",
-      "minecraft:disk_clay",
-      "minecraft:disk_gravel"
+      "minecraft:underwater_magma"
     ],
     [],
     [
@@ -71,11 +69,16 @@
       "minecraft:patch_grass_badlands",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
-      "minecraft:patch_sugar_cane",
-      "minecraft:patch_pumpkin"
+      "minecraft:patch_pumpkin",
+      "minecraft-redux:snow_patches",
+      "minecraft-redux:snow_river_ceiling",
+      "minecraft-redux:glow_lichen_cave_river"
     ],
     [
-      "minecraft:freeze_top_layer"
+      
+      
+      "minecraft:freeze_top_layer",
+      "minecraft-redux:remove_snow_from_ice"
     ]
   ],
   "has_precipitation": true,
@@ -94,12 +97,6 @@
     "misc": [],
     "monster": [
       {
-        "type": "minecraft:spider",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 100
-      },
-      {
         "type": "minecraft:zombie",
         "maxCount": 4,
         "minCount": 4,
@@ -115,7 +112,7 @@
         "type": "minecraft:skeleton",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 100
+        "weight": 20
       },
       {
         "type": "minecraft:creeper",
@@ -146,6 +143,12 @@
         "maxCount": 1,
         "minCount": 1,
         "weight": 1
+      },
+      {
+        "type": "minecraft:stray",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 80
       }
     ],
     "underground_water_creature": [
@@ -173,5 +176,5 @@
       }
     ]
   },
-  "temperature": 0
+  "temperature": 0.0
 }

@@ -6,26 +6,25 @@
       "minecraft:canyon"
     ]
   },
-  "downfall": 0.5,
+  "downfall": 0.4,
   "effects": {
-    "fog_color": 12711423,
-    "sky_color": 6800872,
-    "foliage_color": 7516981,
-    "grass_color": 8174674,
+    "fog_color": 13098953,
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000
     },
-    "water_color": 4106959,
-    "water_fog_color": 3048361
+    "sky_color": 8109009,
+    "water_color": 2523567,
+    "water_fog_color": 198666
   },
   "features": [
-    [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft-redux:tropical_beach_surface"
+    ],
+    [
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode"
@@ -56,12 +55,14 @@
       "minecraft:ore_redstone",
       "minecraft:ore_redstone_lower",
       "minecraft:ore_diamond",
+      "minecraft:ore_diamond_medium",
       "minecraft:ore_diamond_large",
       "minecraft:ore_diamond_buried",
       "minecraft:ore_lapis",
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
-      "minecraft:underwater_magma"
+      "minecraft:underwater_magma",
+      "minecraft:disk_clay"
     ],
     [],
     [
@@ -70,16 +71,15 @@
     ],
     [
       "minecraft:glow_lichen",
-      "minecraft:flower_warm",
-      "minecraft:patch_grass_jungle",
+      "minecraft:flower_default",
+      "minecraft:patch_grass_badlands",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
-      "minecraft:patch_sugar_cane",
-      "minecraft:seagrass_warm",
-      "minecraft:sea_pickle",
-      "minecraft:patch_melon"
+      "minecraft:patch_pumpkin",
+      "minecraft:seagrass_river",
+      "minecraft-redux:patch_dry_grass_beach"
     ],
-    [
+    [ 
       "minecraft:freeze_top_layer"
     ]
   ],
@@ -109,7 +109,7 @@
         "type": "minecraft:spider",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 100
+        "weight": 110
       },
       {
         "type": "minecraft:zombie",
@@ -162,34 +162,8 @@
         "weight": 10
       }
     ],
-    "water_ambient": [
-      {
-        "type": "minecraft:pufferfish",
-        "maxCount": 3,
-        "minCount": 1,
-        "weight": 4
-      },
-      {
-        "type": "minecraft:tropical_fish",
-        "maxCount": 8,
-        "minCount": 8,
-        "weight": 20
-      }
-    ],
-    "water_creature": [
-      {
-        "type": "minecraft:squid",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 4
-      },
-      {
-        "type": "minecraft:dolphin",
-        "maxCount": 2,
-        "minCount": 1,
-        "weight": 2
-      }
-    ]
+    "water_ambient": [],
+    "water_creature": []
   },
-  "temperature": 0.5
+  "temperature": 0.85
 }

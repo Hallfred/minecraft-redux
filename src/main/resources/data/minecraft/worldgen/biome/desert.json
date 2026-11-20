@@ -6,26 +6,32 @@
       "minecraft:canyon"
     ]
   },
-  "downfall": 0,
+  "downfall": 0.0,
   "effects": {
-    "fog_color": 13494015,
+    "fog_color": 14411213,
     "mood_sound": {
       "block_search_extent": 8,
-      "offset": 2,
+      "offset": 2.0,
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000
     },
-    "sky_color": 11653631,
-    "water_color": 7856375,
-    "water_fog_color": 329011
+    "music": {
+      "max_delay": 24000,
+      "min_delay": 12000,
+      "replace_current_music": false,
+      "sound": "minecraft:music.overworld.desert"
+    },
+    "sky_color": 8109009,
+    "water_color": 2854026,
+    "water_fog_color": 198922
   },
   "features": [
     [
-      "minecraft-redux:desert/sandstone"
     ],
     [
       "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft-redux:lake_lava_surface_sandstone",
+      "minecraft-redux:disk_sandstone_filler"
     ],
     [
       "minecraft:amethyst_geode"
@@ -37,7 +43,7 @@
       "minecraft:monster_room_deep"
     ],
     [
-      "minecraft:desert_well"
+      "minecraft-redux:desert_well_common"
     ],
     [],
     [
@@ -60,12 +66,8 @@
       "minecraft:ore_lapis",
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
-      "minecraft:underwater_magma",
-      "minecraft:disk_sand",
-      "minecraft:disk_clay",
-      "minecraft:disk_gravel"
+      "minecraft:underwater_magma"
     ],
-    [],
     [
       "minecraft:spring_water",
       "minecraft:spring_lava"
@@ -81,7 +83,8 @@
       "minecraft:patch_pumpkin",
       "minecraft:patch_cactus_desert"
     ],
-    [
+    [ 
+    
       "minecraft:freeze_top_layer"
     ]
   ],
@@ -100,9 +103,9 @@
     "creature": [
       {
         "type": "minecraft:rabbit",
-        "maxCount": 3,
-        "minCount": 2,
-        "weight": 4
+        "maxCount": 4,
+        "minCount": 3,
+        "weight": 9
       }
     ],
     "misc": [],
@@ -117,13 +120,13 @@
         "type": "minecraft:zombie",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 19
+        "weight": 15
       },
       {
         "type": "minecraft:zombie_villager",
         "maxCount": 1,
         "minCount": 1,
-        "weight": 1
+        "weight": 5
       },
       {
         "type": "minecraft:skeleton",
@@ -173,5 +176,6 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 2
+  "temperature": 2.0,
+  "creature_spawn_probability": 0.07
 }

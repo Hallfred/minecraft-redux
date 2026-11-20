@@ -2,8 +2,11 @@
   "replace": false,
   "values": [
     "minecraft-redux:basalt_cliffs",
+    "minecraft-redux:desert_cliff",
     "minecraft-redux:frozen_cliffs",
     "minecraft-redux:frozen_shore",
-    "minecraft-redux:marble_cliffs"
+    "minecraft-redux:marble_cliffs",
+    "#minecraft-redux:is_cliff",
+    "grove"
   ]
 }

@@ -1174,7 +1174,8 @@
                         "if_true": {
                           "type": "minecraft:biome",
                           "biome_is": [
-                            "minecraft:wooded_badlands"
+                            "minecraft:wooded_badlands",
+                            "minecraft-redux:coniferous_badlands"
                           ]
                         },
                         "then_run": {
@@ -1275,7 +1276,8 @@
                           "biome_is": [
                             "minecraft:swamp",
                             "minecraft-redux:dark_swamp",
-                            "minecraft-redux:marsh"
+                            "minecraft-redux:marsh",
+                            "minecraft-redux:bog"
                           ]
                         },
                         "then_run": {
@@ -1387,7 +1389,9 @@
                       "minecraft:eroded_badlands",
                       "minecraft:wooded_badlands",
                       "minecraft-redux:painted_mountains",
-                      "minecraft-redux:warped_mesa"
+                      "minecraft-redux:warped_mesa",
+                      "minecraft-redux:coniferous_badlands",
+                      "minecraft-redux:sulfur_crags"
                     ]
                   },
                   "then_run": {
@@ -1817,7 +1821,8 @@
                                 "type": "minecraft:biome",
                                 "biome_is": [
                                   "minecraft:snowy_slopes",
-                                  "minecraft-redux:glacial_chasm"
+                                  "minecraft-redux:glacial_chasm",
+                                  "minecraft-redux:glacier_valley"
                                 ]
                               },
                               "then_run": {
@@ -2022,7 +2027,8 @@
                                       "minecraft-redux:basalt_cliffs",
                                       "minecraft-redux:frozen_cliffs",
                                       "minecraft-redux:frozen_shore",
-                                      "minecraft-redux:marble_cliffs"
+                                      "minecraft-redux:marble_cliffs",
+                                      "minecraft-redux:desert_cliff"
                                     ]
                                   },
                                   "then_run": {
@@ -2149,7 +2155,8 @@
                                       "minecraft-redux:desert_oasis",
                                       "minecraft-redux:desert_spires",
                                       "minecraft-redux:sandstone_valley",
-                                      "minecraft-redux:scorched_dunes"
+                                      "minecraft-redux:scorched_dunes",
+                                      "minecraft-redux:shrubland"
                                     ]
                                   },
                                   "then_run": {
@@ -2187,10 +2194,12 @@
                                     "biome_is": [
                                       "minecraft:dripstone_caves",
                                       "minecraft-redux:sulfur_caves",
+                                      "minecraft-redux:cave/sulfur_caves",
                                       "minecraft-redux:cave/deep_caves",
                                       "minecraft-redux:cave/frostfire_caves",
                                       "minecraft-redux:cave/ice_caves",
-                                      "minecraft-redux:cave/tuff_caves"
+                                      "minecraft-redux:cave/tuff_caves",
+                                      "minecraft-redux:cave/inferno"
                                     ]
                                   },
                                   "then_run": {
@@ -2654,7 +2663,8 @@
                                 "type": "minecraft:biome",
                                 "biome_is": [
                                   "minecraft:snowy_slopes",
-                                  "minecraft-redux:glacial_chasm"
+                                  "minecraft-redux:glacial_chasm",
+                                  "minecraft-redux:glacier_valley"
                                 ]
                               },
                               "then_run": {
@@ -2824,7 +2834,8 @@
                                       "minecraft-redux:basalt_cliffs",
                                       "minecraft-redux:frozen_cliffs",
                                       "minecraft-redux:frozen_shore",
-                                      "minecraft-redux:marble_cliffs"
+                                      "minecraft-redux:marble_cliffs",
+                                      "minecraft-redux:desert_cliff"
                                     ]
                                   },
                                   "then_run": {
@@ -2951,7 +2962,8 @@
                                       "minecraft-redux:desert_oasis",
                                       "minecraft-redux:desert_spires",
                                       "minecraft-redux:sandstone_valley",
-                                      "minecraft-redux:scorched_dunes"
+                                      "minecraft-redux:scorched_dunes",
+                                      "minecraft-redux:shrubland"
                                     ]
                                   },
                                   "then_run": {
@@ -2989,10 +3001,12 @@
                                     "biome_is": [
                                       "minecraft:dripstone_caves",
                                       "minecraft-redux:sulfur_caves",
+                                      "minecraft-redux:cave/sulfur_caves",
                                       "minecraft-redux:cave/deep_caves",
                                       "minecraft-redux:cave/frostfire_caves",
                                       "minecraft-redux:cave/ice_caves",
-                                      "minecraft-redux:cave/tuff_caves"
+                                      "minecraft-redux:cave/tuff_caves",
+                                      "minecraft-redux:cave/inferno"
                                     ]
                                   },
                                   "then_run": {
@@ -3199,7 +3213,8 @@
                             "minecraft-redux:desert_oasis",
                             "minecraft-redux:desert_spires",
                             "minecraft-redux:sandstone_valley",
-                            "minecraft-redux:scorched_dunes"
+                            "minecraft-redux:scorched_dunes",
+                            "minecraft-redux:shrubland"
                           ]
                         },
                         "then_run": {

@@ -1,0 +1,10 @@
+{
+    "values": [
+      "#minecraft-redux:caves",
+      "#minecraft:is_taiga",
+      "#minecraft-redux:is_desert",
+      "minecraft-redux:tundra",
+      "minecraft-redux:glacier_valley",
+      "#is_forest"
+    ]
+  }

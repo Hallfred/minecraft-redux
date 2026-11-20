@@ -1,5 +1,5 @@
 {
-  "replace": false,
+  "replace": true,
   "values": [
     "minecraft-redux:brushland",
     "minecraft-redux:cave/crystal_caves",
@@ -8,12 +8,25 @@
     "minecraft-redux:cave/frostfire_caves",
     "minecraft-redux:cave/fungal_caves",
     "minecraft-redux:cave/ice_caves",
+    "minecraft-redux:cave/inferno",
+    "minecraft-redux:cave/sulfur_caves",
     "minecraft-redux:cave/thermal_caves",
     "minecraft-redux:cave/tuff_caves",
     "minecraft-redux:cave/underground_jungle",
     "minecraft-redux:grapevine_fields",
     "minecraft-redux:sulfur_caves",
     "minecraft-redux:tundra",
-    "minecraft-redux:wintry_lowlands"
+    "minecraft-redux:wintry_lowlands",
+    "#minecraft:is_beach",
+    "#minecraft:is_taiga",
+    "#minecraft:is_forest",
+    "minecraft:mushroom_fields",
+    "minecraft:ice_spikes",
+    "minecraft:savanna",
+    "minecraft:snowy_plains",
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "#minecraft-redux:caves",
+    "minecraft-redux:glacier_valley"
   ]
 }

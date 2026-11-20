@@ -30,13 +30,13 @@ final class SurfaceBiomeRegions {
     private static final float ISLAND_PROVINCE = -1.05F;
     private static final TagKey<Biome> PRESERVE_SHAPE = TagKey.create(Registries.BIOME, MinecraftRedux.id("preserve_surface_biome_shape"));
     private static final int[][] RING = {{1, 0}, {1, 1}, {0, 1}, {-1, 1}, {-1, 0}, {-1, -1}, {0, -1}, {1, -1}};
-    private static final Set<String> PROTECTED_REDUX = Set.of("warm_river", "blackwater_river", "mirage_isles", "warped_mesa",
+    private static final Set<String> PROTECTED_REDUX = Set.of("mirage_isles", "warped_mesa", "desert_cliff", "glacier_valley",
             "frozen_shore", "mud_beach", "tropical_beach",
             "frozen_cliffs", "basalt_cliffs", "marble_cliffs",
             "valley_clearing", "birch_taiga", "lichen_woodlands", "bamboo_wetlands",
             "emerald_peaks", "yellowstone", "desert_oasis");
     private static final Set<String> CUSTOM_DRY = Set.of("ancient_sands", "scorched_dunes", "desert_spires",
-            "desert_oasis", "sandstone_valley", "canyon");
+            "desert_oasis", "sandstone_valley", "canyon", "sulfur_crags", "coniferous_badlands");
     private static final Set<ResourceKey<Biome>> DRY = Set.of(Biomes.DESERT, Biomes.BADLANDS,
             Biomes.ERODED_BADLANDS, Biomes.WOODED_BADLANDS);
     private static final Set<ResourceKey<Biome>> SNOW = Set.of(Biomes.SNOWY_PLAINS, Biomes.ICE_SPIKES);
@@ -45,14 +45,15 @@ final class SurfaceBiomeRegions {
             Biomes.DARK_FOREST, Biomes.MEADOW, Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE);
     private static final Set<String> CUSTOM_GREEN = Set.of("grapevine_fields", "cypress_fields",
             "temperate_highlands", "forested_highlands", "valley_clearing", "tropical_basin", "lavender_valley",
-            "pale_garden", "dappled_forest");
+            "pale_garden", "dappled_forest", "sparse_forest");
 
-    private enum Kind { PROTECTED, OCEAN, DRY, SNOW, GREEN, OTHER }
+    private enum Kind { PROTECTED, OCEAN, RIVER, DRY, SNOW, GREEN, OTHER }
     private record Sample(Holder<Biome> biome, Kind kind, Niche niche, boolean inland) {}
     private final Climate.Sampler sampler;
     private final ContinentalModel geography;
     private final Climate.RTree<Sample> index;
     private final Climate.RTree<Sample> oceans;
+    private final Climate.RTree<Sample> rivers;
     private final boolean limitOldBasin;
     private final int radius;
     private final int coreRadius;
@@ -74,7 +75,10 @@ final class SurfaceBiomeRegions {
         Map<Holder<Biome>, Sample> entries = new HashMap<>();
         var cells = palette.stream().map(entry -> Pair.of(entry.getFirst(),
                 entries.computeIfAbsent(entry.getSecond(), biome -> new Sample(biome, kind(biome), Niche.of(biome), true)))).toList();
-        index = Climate.RTree.create(cells);
+        var riverCells = cells.stream().filter(cell -> cell.getSecond().kind() == Kind.RIVER).toList();
+        var otherCells = cells.stream().filter(cell -> cell.getSecond().kind() != Kind.RIVER).toList();
+        rivers = riverCells.isEmpty() || otherCells.isEmpty() ? null : Climate.RTree.create(riverCells);
+        index = Climate.RTree.create(rivers == null ? cells : otherCells);
         var oceanCells = cells.stream().filter(cell -> cell.getSecond().kind() == Kind.OCEAN).toList();
         oceans = oceanCells.isEmpty() ? null : Climate.RTree.create(oceanCells);
         limitOldBasin = radius > 0 && cells.stream().anyMatch(cell -> cell.getSecond().niche() == Niche.TROPICAL_BASIN
@@ -193,6 +197,13 @@ final class SurfaceBiomeRegions {
         if (cached != null) return cached;
         var point = SurfaceClimate.sampleAtDepth(sampler, x, 0, z, 0);
         long[] coordinates = point.toParameterArray();
+        if (rivers != null && point.continentalness() >= Climate.quantizeCoord(-0.16F)
+                && geography.sample(QuartPos.toBlock(x), QuartPos.toBlock(z)).riverDistance() < ContinentalModel.RIVER_CHANNEL_RADIUS) {
+            var river = nearest(rivers, coordinates).value;
+            var result = new Sample(river.biome(), river.kind(), river.niche(), false);
+            remember(cache.raw, key, result);
+            return result;
+        }
         var original = nearest(index, coordinates);
         var entry = original.value;
         if (entry.niche() != Niche.ANY && entry.niche().rejects(point, limitOldBasin)) {
@@ -205,7 +216,7 @@ final class SurfaceBiomeRegions {
                             ? Long.MAX_VALUE : node.distance(target)).value;
         }
         if (entry.kind() == Kind.OCEAN) entry = offshoreBiome(x, z, point, entry);
-        var result = entry.kind() != Kind.PROTECTED && entry.kind() != Kind.OCEAN
+        var result = entry.kind() != Kind.PROTECTED && entry.kind() != Kind.OCEAN && entry.kind() != Kind.RIVER
                 && point.continentalness() > Climate.quantizeCoord(-0.06F)
                 ? entry : new Sample(entry.biome(), entry.kind(), entry.niche(), false);
         remember(cache.raw, key, result);
@@ -262,19 +273,24 @@ final class SurfaceBiomeRegions {
     }
 
     private static Kind kind(Holder<Biome> biome) {
-        if (biome.is(PRESERVE_SHAPE) || biome.is(BiomeTags.IS_RIVER) || biome.is(BiomeTags.IS_BEACH)) return Kind.PROTECTED;
+        if (biome.is(BiomeTags.IS_RIVER)) return Kind.RIVER;
+        if (biome.is(PRESERVE_SHAPE) || biome.is(BiomeTags.IS_BEACH)) return Kind.PROTECTED;
         if (biome.is(BiomeTags.IS_OCEAN)) return Kind.OCEAN;
         var key = biome.unwrapKey().orElse(null);
         if (key == null) return Kind.OTHER;
         var id = key.location();
         var path = id.getPath();
+        if ((id.getNamespace().equals("minecraft") || id.getNamespace().equals(MinecraftRedux.MOD_ID))
+                && path.endsWith("river")) return Kind.RIVER;
         if (id.getNamespace().equals(MinecraftRedux.MOD_ID)) {
+            if (path.equals("mantled_forest") || path.equals("snowy_old_growth_taiga")) return Kind.SNOW;
+            if (path.equals("kelp_forest") || path.equals("stone_ocean")) return Kind.OCEAN;
             if (PROTECTED_REDUX.contains(path)) return Kind.PROTECTED;
             if (CUSTOM_DRY.contains(path)) return Kind.DRY;
             if (CUSTOM_GREEN.contains(path)) return Kind.GREEN;
         } else if (id.getNamespace().equals("minecraft")) {
             if (path.endsWith("ocean")) return Kind.OCEAN;
-            if (path.endsWith("river") || path.endsWith("beach") || key.equals(Biomes.STONY_SHORE)
+            if (path.endsWith("beach") || key.equals(Biomes.STONY_SHORE)
                     || key.equals(Biomes.MUSHROOM_FIELDS) || key.equals(Biomes.JUNGLE) || key.equals(Biomes.ICE_SPIKES))
                 return Kind.PROTECTED;
             if (DRY.contains(key)) return Kind.DRY;

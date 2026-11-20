@@ -1,6 +1,12 @@
 {
-  "replace": false,
   "values": [
-    "#minecraft-redux:all_biomes"
+    "#minecraft-redux:caves",
+    "#minecraft-redux:is_cliff",
+    "#minecraft-redux:is_swamp",
+    "#minecraft-redux:snowy",
+    "#minecraft-redux:is_desert",
+    "#is_beach",
+    "#is_river",
+    "#is_forest"
   ]
 }

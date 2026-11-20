@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": "minecraft-redux:mangrove_checked_worldgen",
+    "features": [
+      {
+        "chance": 0.85,
+        "feature": "minecraft-redux:tall_mangrove_checked_worldgen"
+      }
+    ]
+  }
+}

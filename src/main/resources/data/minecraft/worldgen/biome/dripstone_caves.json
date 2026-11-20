@@ -8,10 +8,9 @@
   },
   "downfall": 0.4,
   "effects": {
-    "fog_color": 12638463,
     "mood_sound": {
       "block_search_extent": 8,
-      "offset": 2,
+      "offset": 2.0,
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000
     },
@@ -21,25 +20,26 @@
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.dripstone_caves"
     },
-    "sky_color": 7907327,
-    "water_color": 4159204,
-    "water_fog_color": 329011
+    "sky_color": 3032681,
+    "fog_color": 6123105,
+    "water_color": 4875125,
+    "water_fog_color": 2367782
   },
   "features": [
-    [
-      "minecraft-redux:cave/stone/dripstone_calcite",
-      "minecraft-redux:cave/fuck_art_just_need_performance/split/smooth_stone",
-      "minecraft-redux:cave/fuck_art_just_need_performance/split/dark_stone"
-    ],
+    [],
     [
       "minecraft:lake_lava_underground",
+      "minecraft-redux:lake_lava_underground_deepslate",
       "minecraft:lake_lava_surface"
     ],
     [
       "minecraft:amethyst_geode",
-      "minecraft:large_dripstone"
+      "minecraft:large_dripstone",
+      "minecraft-redux:ore_diamond_tuff"
     ],
-    [
+    [ 
+      "minecraft:fossil_upper",
+      "minecraft:fossil_lower",
       "minecraft:monster_room",
       "minecraft:monster_room_deep"
     ],
@@ -66,24 +66,20 @@
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper_large",
       "minecraft:underwater_magma",
-      "minecraft:disk_sand",
-      "minecraft:disk_clay",
-      "minecraft:disk_gravel"
+      "minecraft-redux:tuff_noise",
+      "minecraft-redux:tuff_noise_ceiling",
+      "minecraft-redux:ore_gravel_deep"
     ],
     [
-      "minecraft-redux:cave/stone/dark_stone_roots",
-      "minecraft-redux:cave/stone/smooth_stone_boulders",
-      "minecraft-redux:cave/stone/pale_stone_clearing",
       "minecraft:dripstone_cluster",
-      "minecraft:pointed_dripstone"
+      "minecraft:pointed_dripstone",
+      "minecraft-redux:ore_infested"
     ],
     [
       "minecraft:spring_water",
       "minecraft:spring_lava"
     ],
     [
-      "minecraft-redux:cave/generic/noise_reducer",
-      "minecraft-redux:cave/generic/noise_reducer_small",
       "minecraft:glow_lichen",
       "minecraft:patch_tall_grass_2",
       "minecraft:trees_plains",
@@ -92,7 +88,8 @@
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane",
-      "minecraft:patch_pumpkin"
+      "minecraft:patch_pumpkin",
+      "minecraft-redux:seagrass_cave"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -127,9 +124,9 @@
       },
       {
         "type": "minecraft:zombie_villager",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 5
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 10
       },
       {
         "type": "minecraft:skeleton",
@@ -156,16 +153,10 @@
         "weight": 10
       },
       {
-        "type": "minecraft:witch",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 5
-      },
-      {
         "type": "minecraft:drowned",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 95
+        "weight": 195
       }
     ],
     "underground_water_creature": [

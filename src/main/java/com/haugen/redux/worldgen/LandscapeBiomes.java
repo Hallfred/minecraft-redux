@@ -62,8 +62,12 @@ public final class LandscapeBiomes {
     }
 
     private static Function<BlockPos, Holder<Biome>> create(WorldGenLevel world, ChunkGenerator generator) {
-        var sampler = world.getLevel().getChunkSource().randomState().sampler();
         var source = generator.getBiomeSource();
+        if (source instanceof net.minecraft.world.level.biome.FixedBiomeSource) {
+            var biome = source.possibleBiomes().iterator().next();
+            return world.getBiomeManager().withDifferentSource((x, y, z) -> biome)::getBiome;
+        }
+        var sampler = world.getLevel().getChunkSource().randomState().sampler();
         // Preserve vanilla's seeded biome zoom, without requesting BIOMES status on distant chunks.
         var manager = world.getBiomeManager().withDifferentSource(new CachedNoiseBiomeSource(
                 (x, y, z) -> source.getNoiseBiome(x, y, z, sampler)));

@@ -1,0 +1,19 @@
+{
+  "values": [
+    "minecraft-redux:bog",
+    "minecraft-redux:snowy_old_growth_taiga",
+    "minecraft-redux:glacier_valley",
+    "minecraft-redux:tundra",
+    "snowy_plains",
+    "snowy_taiga",
+    "snowy_slopes",
+    "grove",
+    "frozen_peaks",
+    "frozen_river",
+    "jagged_peaks",
+    "snowy_beach",
+    "ice_spikes",
+    "frozen_ocean",
+    "deep_frozen_ocean"
+  ]
+}

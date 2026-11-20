@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft-redux:sapling_cannot_grow_warm",
+    "#minecraft-redux:sapling_cannot_grow_cold",
+    "mud",
+    "muddy_mangrove_roots"
+  ]
+}

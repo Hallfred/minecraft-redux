@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:fossil",
+  "config": {
+    "fossil_processors": "minecraft-redux:ocean_rock_stack",
+    "fossil_structures": [
+      "minecraft-redux:ocean_rock/spire1",
+      "minecraft-redux:ocean_rock/spire2",
+      "minecraft-redux:ocean_rock/spire3",
+      "minecraft-redux:ocean_rock/spire4",
+      "minecraft-redux:ocean_rock/spire5",
+      "minecraft-redux:ocean_rock/spire6",
+      "minecraft-redux:ocean_rock/spire7",
+      "minecraft-redux:ocean_rock/spire8",
+      "minecraft-redux:ocean_rock/spire9",
+      "minecraft-redux:ocean_rock/spire10"
+    ],
+    "max_empty_corners_allowed": 4,
+    "overlay_processors": "minecraft:empty",
+    "overlay_structures": [
+      "minecraft-redux:ocean_rock/spire1",
+      "minecraft-redux:ocean_rock/spire2",
+      "minecraft-redux:ocean_rock/spire3",
+      "minecraft-redux:ocean_rock/spire4",
+      "minecraft-redux:ocean_rock/spire5",
+      "minecraft-redux:ocean_rock/spire6",
+      "minecraft-redux:ocean_rock/spire7",
+      "minecraft-redux:ocean_rock/spire8",
+      "minecraft-redux:ocean_rock/spire9",
+      "minecraft-redux:ocean_rock/spire10"
+    ]
+  }
+}

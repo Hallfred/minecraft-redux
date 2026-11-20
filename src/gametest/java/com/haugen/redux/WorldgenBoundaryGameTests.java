@@ -8,6 +8,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.progress.ChunkProgressListener;
 import net.minecraft.world.level.ChunkPos;
@@ -59,6 +60,7 @@ public class WorldgenBoundaryGameTests implements FabricGameTest {
                             "A reopened world must finish generating neighboring noise chunks");
                 }
                 level.save(null, true, false);
+                finishLevelTasks(server);
             }
         }
         helper.succeed();
@@ -93,7 +95,16 @@ public class WorldgenBoundaryGameTests implements FabricGameTest {
                 // Completing real decoration, rather than inspecting modifier lists, is the check.
                 level.getChunk(x, z);
             }
+            finishLevelTasks(server);
         }
         helper.succeed();
+    }
+
+    private static void finishLevelTasks(MinecraftServer server) {
+        // Block placement can queue POI updates on the server. Run them while the temporary
+        // level's storage worker can still service reads.
+        var drained = new java.util.concurrent.atomic.AtomicBoolean();
+        server.tell(new TickTask(server.getTickCount(), () -> drained.set(true)));
+        server.managedBlock(drained::get);
     }
 }

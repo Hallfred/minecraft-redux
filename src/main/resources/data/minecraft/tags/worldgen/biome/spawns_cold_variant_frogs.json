@@ -1,9 +1,9 @@
 {
+  "replace": false,
   "values": [
-    "minecraft-redux:emerald_peaks",
-    "minecraft-redux:frozen_cliffs",
-    "minecraft-redux:glacial_chasm",
-    "minecraft-redux:wintry_forest",
-    "minecraft-redux:wintry_lowlands"
+    "minecraft-redux:bog",
+    "minecraft-redux:glacier_valley",
+    "minecraft-redux:snowy_old_growth_taiga",
+    "minecraft-redux:tundra"
   ]
 }

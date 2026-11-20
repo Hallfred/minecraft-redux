@@ -11,6 +11,10 @@
     "vanilla_source": "minecraft:dripstone_caves",
     "tags": ["minecraft-redux:is_cave"]
   },
+  "cave/sulfur_caves": {
+    "vanilla_source": "minecraft:dripstone_caves",
+    "tags": ["minecraft-redux:is_cave"]
+  },
   "alpine_massif": {
     "vanilla_source": "minecraft:jagged_peaks",
     "tags": [
@@ -64,6 +68,18 @@
       "minecraft-redux:has_bass",
       "minecraft-redux:has_catfish"
     ]
+  },
+  "cold_river": {
+    "vanilla_source": "minecraft:river",
+    "tags": []
+  },
+  "dusty_river": {
+    "vanilla_source": "minecraft:river",
+    "tags": ["minecraft-redux:is_hot"]
+  },
+  "tropical_river": {
+    "vanilla_source": "minecraft:river",
+    "tags": ["minecraft-redux:is_tropical", "minecraft-redux:has_catfish"]
   },
   "basalt_cliffs": {
     "vanilla_source": "minecraft:stony_shore",
@@ -440,5 +456,53 @@
       "minecraft-redux:is_tundra",
       "minecraft-redux:collections/taigas"
     ]
+  },
+  "bog": {
+    "vanilla_source": "minecraft:swamp",
+    "tags": ["minecraft-redux:is_wetland", "minecraft-redux:has_bass", "minecraft-redux:has_catfish"]
+  },
+  "coniferous_badlands": {
+    "vanilla_source": "minecraft:wooded_badlands",
+    "tags": ["minecraft-redux:is_hot"]
+  },
+  "desert_cliff": {
+    "vanilla_source": "minecraft:stony_shore",
+    "tags": ["minecraft-redux:is_coast", "minecraft-redux:cliffs", "minecraft-redux:is_desert", "minecraft-redux:is_hot"]
+  },
+  "glacier_valley": {
+    "vanilla_source": "minecraft:snowy_slopes",
+    "tags": ["minecraft-redux:collections/snowy", "minecraft-redux:is_alpine"]
+  },
+  "kelp_forest": {
+    "vanilla_source": "minecraft:cold_ocean",
+    "tags": ["minecraft-redux:is_coast"]
+  },
+  "mantled_forest": {
+    "vanilla_source": "minecraft:snowy_taiga",
+    "tags": ["minecraft-redux:collections/snowy", "minecraft-redux:collections/taigas"]
+  },
+  "shrubland": {
+    "vanilla_source": "minecraft:desert",
+    "tags": ["minecraft-redux:shrublands", "minecraft-redux:is_hot"]
+  },
+  "snowy_old_growth_taiga": {
+    "vanilla_source": "minecraft:snowy_taiga",
+    "tags": ["minecraft-redux:collections/snowy", "minecraft-redux:collections/taigas"]
+  },
+  "sparse_forest": {
+    "vanilla_source": "minecraft:forest",
+    "tags": []
+  },
+  "stone_ocean": {
+    "vanilla_source": "minecraft:deep_ocean",
+    "tags": []
+  },
+  "sulfur_crags": {
+    "vanilla_source": "minecraft:badlands",
+    "tags": ["minecraft-redux:is_hot", "minecraft-redux:volcanic"]
+  },
+  "cave/inferno": {
+    "vanilla_source": "minecraft:dripstone_caves",
+    "tags": ["minecraft-redux:is_cave", "minecraft-redux:is_hot"]
   }
 }

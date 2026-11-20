@@ -1,8 +1,7 @@
 {
-  "replace": false,
   "values": [
-    "minecraft-redux:birch_taiga",
-    "minecraft-redux:forested_highlands",
-    "minecraft-redux:valley_clearing"
+    "minecraft-redux:snowy_old_growth_taiga",
+    "windswept_hills",
+    "windswept_forest"
   ]
 }

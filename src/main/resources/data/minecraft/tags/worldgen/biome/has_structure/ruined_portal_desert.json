@@ -1,8 +1,5 @@
 {
-  "replace": false,
   "values": [
-    "minecraft-redux:sandstone_valley",
-    "minecraft-redux:desert_spires",
-    "minecraft-redux:desert_oasis"
+    "minecraft-redux:shrubland"
   ]
 }

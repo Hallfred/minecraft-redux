@@ -3,27 +3,28 @@
     "air": [
       "minecraft:cave",
       "minecraft:cave_extra_underground",
-      "minecraft:canyon"
+      "minecraft-redux:ocean_canyon"
     ]
   },
   "downfall": 0.5,
   "effects": {
-    "fog_color": 14145761,
+    "fog_color": 13692400,
     "mood_sound": {
       "block_search_extent": 8,
-      "offset": 2,
+      "offset": 2.0,
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000
     },
-    "sky_color": 10858685,
-    "water_color": 3750089,
-    "water_fog_color": 329011
+    "sky_color": 9812717,
+    "water_color": 5403556,
+    "water_fog_color": 2699581
   },
   "features": [
-    [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft-redux:disk_gravel_deep_ocean_floor"
+    ],
+    [
+      "minecraft-redux:ocean_ravine_magma"
     ],
     [
       "minecraft:iceberg_packed",
@@ -39,6 +40,7 @@
     ],
     [],
     [
+      "minecraft-redux:ice_blobs",
       "minecraft:ore_dirt",
       "minecraft:ore_gravel",
       "minecraft:ore_tuff",
@@ -59,11 +61,8 @@
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
       "minecraft:underwater_magma",
-      "minecraft:disk_sand",
-      "minecraft:disk_clay",
-      "minecraft:disk_gravel"
+      "minecraft-redux:shore_gravel"
     ],
-    [],
     [
       "minecraft:spring_water",
       "minecraft:spring_lava"
@@ -71,14 +70,13 @@
     [
       "minecraft:glow_lichen",
       "minecraft:trees_water",
-      "minecraft:flower_default",
-      "minecraft:patch_grass_badlands",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
-      "minecraft:patch_sugar_cane",
-      "minecraft:patch_pumpkin"
+      "minecraft-redux:ocean_basalt"
     ],
     [
+      
+      
       "minecraft:freeze_top_layer"
     ]
   ],
@@ -108,7 +106,7 @@
         "type": "minecraft:spider",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 100
+        "weight": 20
       },
       {
         "type": "minecraft:zombie",
@@ -154,9 +152,15 @@
       },
       {
         "type": "minecraft:drowned",
-        "maxCount": 1,
-        "minCount": 1,
+        "maxCount": 4,
+        "minCount": 2,
         "weight": 5
+      },
+      {
+        "type": "minecraft:stray",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 80
       }
     ],
     "underground_water_creature": [
@@ -170,8 +174,8 @@
     "water_ambient": [
       {
         "type": "minecraft:salmon",
-        "maxCount": 5,
-        "minCount": 1,
+        "maxCount": 8,
+        "minCount": 5,
         "weight": 15
       }
     ],
@@ -184,6 +188,6 @@
       }
     ]
   },
-  "temperature": 0,
+  "temperature": 0.5,
   "temperature_modifier": "frozen"
 }

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:fossil",
+  "config": {
+    "fossil_processors": "minecraft-redux:ocean_rock",
+    "fossil_structures": [
+      "minecraft-redux:ocean_rock/plateau1",
+      "minecraft-redux:ocean_rock/plateau2",
+      "minecraft-redux:ocean_rock/plateau3",
+      "minecraft-redux:ocean_rock/plateau4",
+      "minecraft-redux:ocean_rock/plateau5",
+      "minecraft-redux:ocean_rock/plateau6",
+      "minecraft-redux:ocean_rock/plateau7",
+      "minecraft-redux:ocean_rock/plateau8",
+      "minecraft-redux:ocean_rock/plateau9"
+    ],
+    "max_empty_corners_allowed": 4,
+    "overlay_processors": "minecraft:empty",
+    "overlay_structures": [
+      "minecraft-redux:ocean_rock/plateau1",
+      "minecraft-redux:ocean_rock/plateau2",
+      "minecraft-redux:ocean_rock/plateau3",
+      "minecraft-redux:ocean_rock/plateau4",
+      "minecraft-redux:ocean_rock/plateau5",
+      "minecraft-redux:ocean_rock/plateau6",
+      "minecraft-redux:ocean_rock/plateau7",
+      "minecraft-redux:ocean_rock/plateau8",
+      "minecraft-redux:ocean_rock/plateau9"
+    ]
+  }
+}

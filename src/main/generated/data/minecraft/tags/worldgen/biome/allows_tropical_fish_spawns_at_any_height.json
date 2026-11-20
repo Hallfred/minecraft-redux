@@ -5,6 +5,7 @@
     "minecraft-redux:cave/desert_caves",
     "minecraft-redux:cave/fungal_caves",
     "minecraft-redux:cave/thermal_caves",
-    "minecraft-redux:cave/underground_jungle"
+    "minecraft-redux:cave/underground_jungle",
+    "#minecraft:is_ocean"
   ]
 }

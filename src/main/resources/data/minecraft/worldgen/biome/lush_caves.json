@@ -8,10 +8,11 @@
   },
   "downfall": 0.5,
   "effects": {
-    "fog_color": 12638463,
+    "grass_color": 11851346,
+    "foliage_color": 8563742,
     "mood_sound": {
       "block_search_extent": 8,
-      "offset": 2,
+      "offset": 2.0,
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000
     },
@@ -21,24 +22,22 @@
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.lush_caves"
     },
-    "sky_color": 8103167,
-    "water_color": 7856375,
-    "water_fog_color": 329011
+    "sky_color": 3032681,
+    "fog_color": 1077089,
+    "water_color": 4640202,
+    "water_fog_color": 467748
   },
   "features": [
+    [],
     [
-      "minecraft-redux:cave/fuck_art_just_need_performance/split/pale_stone",
-      "minecraft-redux:cave/fuck_art_just_need_performance/split/smooth_stone",
-      "minecraft-redux:cave/fuck_art_just_need_performance/split/dark_stone"
     ],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:amethyst_geode",
+      "minecraft-redux:ore_diamond_tuff"
     ],
-    [
-      "minecraft:amethyst_geode"
-    ],
-    [
+    [ 
+      "minecraft:fossil_upper",
+      "minecraft:fossil_lower",
       "minecraft:monster_room",
       "minecraft:monster_room_deep"
     ],
@@ -49,6 +48,7 @@
       "minecraft:ore_gravel",
       "minecraft:ore_tuff",
       "minecraft:ore_coal_upper",
+      "minecraft-redux:ore_coal_lush",
       "minecraft:ore_coal_lower",
       "minecraft:ore_iron_upper",
       "minecraft:ore_iron_middle",
@@ -66,31 +66,26 @@
       "minecraft:ore_copper",
       "minecraft:underwater_magma",
       "minecraft:ore_clay",
-      "minecraft:disk_sand",
-      "minecraft:disk_clay",
-      "minecraft:disk_gravel"
+      "minecraft-redux:tuff_noise",
+      "minecraft-redux:tuff_noise_ceiling",
+      "minecraft-redux:ore_gravel_deep"
     ],
     [
-      "minecraft-redux:cave/stone/dark_stone_roots",
-      "minecraft-redux:cave/stone/smooth_stone_boulders",
-      "minecraft-redux:cave/stone/pale_stone_clearing"
+      "minecraft-redux:ore_infested"
     ],
     [
       "minecraft:spring_water",
-      "minecraft:spring_lava"
+      "minecraft-redux:vine_column"
     ],
     [
-      "minecraft-redux:cave/generic/noise_reducer",
-      "minecraft-redux:cave/generic/noise_reducer_small",
       "minecraft:glow_lichen",
-      "minecraft:patch_tall_grass_2",
-      "minecraft:lush_caves_ceiling_vegetation",
       "minecraft:cave_vines",
       "minecraft:lush_caves_clay",
       "minecraft:lush_caves_vegetation",
       "minecraft:rooted_azalea_tree",
       "minecraft:spore_blossom",
-      "minecraft:classic_vines_cave_feature"
+      "minecraft:classic_vines_cave_feature",
+      "minecraft-redux:seagrass_cave"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -132,9 +127,9 @@
       },
       {
         "type": "minecraft:zombie_villager",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 5
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 10
       },
       {
         "type": "minecraft:skeleton",
@@ -159,12 +154,6 @@
         "maxCount": 4,
         "minCount": 1,
         "weight": 10
-      },
-      {
-        "type": "minecraft:witch",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 5
       }
     ],
     "underground_water_creature": [

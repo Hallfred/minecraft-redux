@@ -1,4 +1,7 @@
 {
-  "replace": false,
-  "values": []
+  "values": [
+    "minecraft-redux:tropical_beach",
+    "minecraft:beach",
+    "minecraft:snowy_beach"
+  ]
 }

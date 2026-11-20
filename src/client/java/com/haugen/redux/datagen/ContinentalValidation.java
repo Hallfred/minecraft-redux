@@ -8,6 +8,7 @@ import com.haugen.redux.worldgen.continent.ContinentalStrongholds;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
@@ -151,6 +152,13 @@ final class ContinentalValidation {
             var column = generator.getBaseColumn(x, bestZ, LevelHeightAccessor.create(-64, 384), state);
             require(column.getBlock(62).is(net.minecraft.world.level.block.Blocks.WATER) && column.getBlock(67).isAir(),
                     "River channel is dry or roofed at " + x + "," + bestZ);
+            var biome = generator.getBiomeSource().getNoiseBiome(x >> 2, 62 >> 2, bestZ >> 2, state.sampler());
+            require(biome.is(BiomeTags.IS_RIVER), "Water channel lost its river biome at " + x + "," + bestZ);
+            int bankZ = bestZ + 96;
+            var surface = com.haugen.redux.worldgen.continent.ContinentalClimate.seed(state.sampler())
+                    .surface((net.minecraft.world.level.biome.MultiNoiseBiomeSource) generator.getBiomeSource());
+            require(!surface.surfaceBiome(x >> 2, bankZ >> 2).is(BiomeTags.IS_RIVER),
+                    "River biome extends past the channel at " + x + "," + bankZ);
         }
     }
     private static void verifyMountainHeights(ContinentalModel model, NoiseBasedChunkGenerator generator, RandomState state, long seed) {

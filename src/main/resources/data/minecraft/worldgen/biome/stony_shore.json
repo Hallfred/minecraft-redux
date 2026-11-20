@@ -8,19 +8,22 @@
   },
   "downfall": 0.3,
   "effects": {
-    "fog_color": 12638463,
+    "fog_color": 11457020,
+    "grass_color": 9874287,
+    "foliage_color": 9020503,
     "mood_sound": {
       "block_search_extent": 8,
-      "offset": 2,
+      "offset": 2.0,
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000
     },
-    "sky_color": 8233727,
-    "water_color": 4159204,
-    "water_fog_color": 329011
+    "sky_color": 6073571,
+    "water_color": 2983612,
+    "water_fog_color": 464420
   },
   "features": [
-    [],
+    [
+    ],
     [
       "minecraft:lake_lava_underground",
       "minecraft:lake_lava_surface"
@@ -55,11 +58,8 @@
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
       "minecraft:underwater_magma",
-      "minecraft:disk_sand",
-      "minecraft:disk_clay",
-      "minecraft:disk_gravel"
+      "minecraft-redux:shore_sand"
     ],
-    [],
     [
       "minecraft:spring_water",
       "minecraft:spring_lava"
@@ -70,10 +70,11 @@
       "minecraft:patch_grass_badlands",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
-      "minecraft:patch_sugar_cane",
-      "minecraft:patch_pumpkin"
+      "minecraft-redux:patch_dry_grass_beach"
     ],
     [
+      
+      
       "minecraft:freeze_top_layer"
     ]
   ],
@@ -89,7 +90,14 @@
       }
     ],
     "axolotls": [],
-    "creature": [],
+    "creature": [
+      {
+        "type": "minecraft:turtle",
+        "maxCount": 2,
+        "minCount": 2,
+        "weight": 5
+      }
+    ],
     "misc": [],
     "monster": [
       {
@@ -152,5 +160,5 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.6
+  "temperature": 0.5
 }

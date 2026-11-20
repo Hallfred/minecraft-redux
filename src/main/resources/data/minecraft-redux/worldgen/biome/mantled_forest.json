@@ -1,0 +1,201 @@
+{
+  "carvers": {
+    "air": [
+      "minecraft:cave",
+      "minecraft:cave_extra_underground",
+      "minecraft:canyon"
+    ]
+  },
+  "downfall": 0.6,
+  "effects": {
+    "foliage_color": 11294499,
+    "grass_color": 9590054,
+    "water_color": 3625300,
+    "sky_color": 9080790,
+    "fog_color": 14871807,
+    "water_fog_color": 3625300,
+    "music": {
+      "replace_current_music": false,
+      "max_delay": 24000,
+      "min_delay": 12000,
+      "sound": "minecraft:music.overworld.forest"
+    }
+  },
+  "features": [
+    [],
+    [
+      "minecraft:lake_lava_underground"
+    ],
+    [
+      "minecraft:amethyst_geode",
+      "minecraft-redux:drops/fallen_poplar"
+    ],
+    [
+      "minecraft:monster_room",
+      "minecraft:monster_room_deep"
+    ],
+    [],
+    [],
+    [
+      "minecraft:ore_dirt",
+      "minecraft:ore_gravel",
+      "minecraft:ore_granite_upper",
+      "minecraft:ore_granite_lower",
+      "minecraft:ore_diorite_upper",
+      "minecraft:ore_diorite_lower",
+      "minecraft:ore_andesite_upper",
+      "minecraft:ore_andesite_lower",
+      "minecraft:ore_tuff",
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_coal_lower",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_iron_middle",
+      "minecraft:ore_iron_small",
+      "minecraft:ore_gold",
+      "minecraft:ore_gold_lower",
+      "minecraft:ore_redstone",
+      "minecraft:ore_redstone_lower",
+      "minecraft:ore_diamond",
+      "minecraft:ore_diamond_medium",
+      "minecraft:ore_diamond_large",
+      "minecraft:ore_diamond_buried",
+      "minecraft:ore_lapis",
+      "minecraft:ore_lapis_buried",
+      "minecraft:ore_copper",
+      "minecraft:underwater_magma"
+    ],
+    [],
+    [
+      "minecraft:spring_water",
+      "minecraft:spring_lava"
+    ],
+    [
+      "minecraft:glow_lichen",
+      "minecraft-redux:poplar_tree",
+      "minecraft:trees_taiga",
+      "minecraft:patch_grass_taiga",
+      "minecraft:brown_mushroom_normal",
+      "minecraft-redux:drops/red_shrub",
+      "minecraft-redux:forest_fern",
+      "minecraft-redux:snow_patches"
+    ],
+    [
+      "minecraft:freeze_top_layer"
+    ]
+  ],
+  "has_precipitation": true,
+  "temperature": -0.5,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [
+      {
+        "type": "minecraft:bat",
+        "weight": 10,
+        "minCount": 12,
+        "maxCount": 12
+      }
+    ],
+    "creature": [
+      {
+        "type": "minecraft:sheep",
+        "weight": 12,
+        "minCount": 4,
+        "maxCount": 4
+      },
+      {
+        "type": "minecraft:pig",
+        "weight": 10,
+        "minCount": 4,
+        "maxCount": 4
+      },
+      {
+        "type": "minecraft:chicken",
+        "weight": 10,
+        "minCount": 4,
+        "maxCount": 4
+      },
+      {
+        "type": "minecraft:cow",
+        "weight": 8,
+        "minCount": 4,
+        "maxCount": 4
+      },
+      {
+        "type": "minecraft:rabbit",
+        "weight": 4,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "minecraft:fox",
+        "weight": 4,
+        "minCount": 2,
+        "maxCount": 4
+      }
+    ],
+    "monster": [
+      {
+        "weight": 80,
+        "type": "minecraft:spider",
+        "minCount": 4,
+        "maxCount": 4
+      },
+      {
+        "weight": 95,
+        "type": "minecraft:zombie",
+        "minCount": 4,
+        "maxCount": 4
+      },
+      {
+        "weight": 5,
+        "type": "minecraft:zombie_villager",
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "weight": 20,
+        "type": "minecraft:skeleton",
+        "minCount": 4,
+        "maxCount": 4
+      },
+      {
+        "weight": 80,
+        "type": "minecraft:stray",
+        "minCount": 4,
+        "maxCount": 4
+      },
+      {
+        "weight": 80,
+        "type": "minecraft:creeper",
+        "minCount": 4,
+        "maxCount": 4
+      },
+      {
+        "weight": 100,
+        "type": "minecraft:slime",
+        "minCount": 4,
+        "maxCount": 4
+      },
+      {
+        "weight": 10,
+        "type": "minecraft:enderman",
+        "minCount": 1,
+        "maxCount": 4
+      },
+      {
+        "weight": 25,
+        "type": "minecraft:witch",
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
+    "underground_water_creature": [
+      {
+        "type": "minecraft:glow_squid",
+        "weight": 10,
+        "minCount": 4,
+        "maxCount": 6
+      }
+    ]
+  }
+}

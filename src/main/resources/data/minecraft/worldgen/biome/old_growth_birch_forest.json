@@ -8,10 +8,10 @@
   },
   "downfall": 0.6,
   "effects": {
-    "fog_color": 12638463,
+    "fog_color": 11457020,
     "mood_sound": {
       "block_search_extent": 8,
-      "offset": 2,
+      "offset": 2.0,
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000
     },
@@ -21,27 +21,28 @@
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.forest"
     },
-    "sky_color": 8037887,
-    "water_color": 4159204,
-    "water_fog_color": 329011
+    "sky_color": 6073571,
+    "grass_color": 9355614,
+    "water_color": 1070759,
+    "water_fog_color": 198410
   },
   "features": [
+    [],
     [
-      "minecraft-redux:canyon/generic/slab_stone"
+      "minecraft:lake_lava_underground"
     ],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
-    ],
-    [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "minecraft-redux:fallen_log_super_birch"
     ],
     [
       "minecraft:monster_room",
       "minecraft:monster_room_deep"
     ],
     [],
-    [],
+    [
+      
+    ],
     [
       "minecraft:ore_dirt",
       "minecraft:ore_gravel",
@@ -63,11 +64,8 @@
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
       "minecraft:underwater_magma",
-      "minecraft:disk_sand",
-      "minecraft:disk_clay",
-      "minecraft:disk_gravel"
+      "minecraft:disk_clay"
     ],
-    [],
     [
       "minecraft:spring_water",
       "minecraft:spring_lava"
@@ -75,20 +73,21 @@
     [
       "minecraft:glow_lichen",
       "minecraft:forest_flowers",
-      "minecraft-redux:birch/birch_tall",
-      "minecraft-redux:birch/fallen_tree",
-      "minecraft-redux:birch/tree_moss",
-      "minecraft:flower_default",
-      "minecraft-redux:birch/minecon_flowers",
-      "minecraft:patch_grass_forest",
+      "minecraft:birch_tall",
+      "minecraft:flower_plains",
+      "minecraft:patch_grass_plain",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane",
       "minecraft:patch_pumpkin",
-      "minecraft-redux:birch/tree_log",
-      "minecraft-redux:birch/tree_log_extra"
+      "minecraft-redux:wildflowers_extra",
+      "minecraft-redux:pale_neighbor_vegetation"
     ],
     [
+      
+      
+      "minecraft-redux:super_birch_branch",
+      "minecraft-redux:birch_vine_remove",
       "minecraft:freeze_top_layer"
     ]
   ],
@@ -107,26 +106,32 @@
     "creature": [
       {
         "type": "minecraft:sheep",
-        "maxCount": 2,
-        "minCount": 2,
-        "weight": 12
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 10
       },
       {
         "type": "minecraft:pig",
-        "maxCount": 2,
-        "minCount": 2,
-        "weight": 10
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 2
       },
       {
         "type": "minecraft:chicken",
-        "maxCount": 2,
-        "minCount": 2,
-        "weight": 10
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 4
       },
       {
         "type": "minecraft:cow",
-        "maxCount": 2,
-        "minCount": 2,
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 10
+      },
+      {
+        "type": "minecraft:rabbit",
+        "maxCount": 4,
+        "minCount": 4,
         "weight": 8
       }
     ],
@@ -136,7 +141,7 @@
         "type": "minecraft:spider",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 100
+        "weight": 120
       },
       {
         "type": "minecraft:zombie",
@@ -192,5 +197,6 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.6
+  "temperature": 0.6,
+  "creature_spawn_probability": 0.15
 }

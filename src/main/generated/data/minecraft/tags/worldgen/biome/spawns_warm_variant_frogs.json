@@ -7,7 +7,10 @@
     "minecraft-redux:desert_spires",
     "minecraft-redux:sandstone_valley",
     "minecraft-redux:scorched_dunes",
-    "minecraft-redux:brushland",
-    "minecraft-redux:warm_river"
+    "minecraft-redux:shrubland",
+    "minecraft-redux:cave/inferno",
+    "minecraft-redux:warm_river",
+    "minecraft-redux:tropical_river",
+    "minecraft-redux:desert_cliff"
   ]
 }

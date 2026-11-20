@@ -8,10 +8,10 @@
   },
   "downfall": 0.9,
   "effects": {
-    "fog_color": 11258070,
+    "fog_color": 10018544,
     "mood_sound": {
       "block_search_extent": 8,
-      "offset": 2,
+      "offset": 2.0,
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000
     },
@@ -21,27 +21,30 @@
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.jungle"
     },
-    "sky_color": 7907327,
-    "water_color": 4492984,
-    "water_fog_color": 329011,
-    "grass_color": 5940037,
-    "foliage_color": 3635258
+    "sky_color": 7128017,
+    "water_color": 1350060,
+    "water_fog_color": 270369,
+    "grass_color": 6140979,
+    "foliage_color": 4955671
   },
   "features": [
     [],
     [
       "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft-redux:mud_patch_jungle"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "minecraft-redux:fallen_log_jungle"
     ],
     [
       "minecraft:monster_room",
       "minecraft:monster_room_deep"
     ],
     [],
-    [],
+    [
+      
+    ],
     [
       "minecraft:ore_dirt",
       "minecraft:ore_gravel",
@@ -63,29 +66,38 @@
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
       "minecraft:underwater_magma",
-      "minecraft:disk_sand",
-      "minecraft:disk_clay",
-      "minecraft:disk_gravel"
+      "minecraft-redux:disk_sand_tropic"
     ],
-    [],
     [
       "minecraft:spring_water",
       "minecraft:spring_lava"
     ],
     [
       "minecraft:glow_lichen",
+      "minecraft-redux:jungle_flowers",
       "minecraft:bamboo_light",
-      "minecraft-redux:jungle/vanilla/trees_jungle",
+      "minecraft:trees_jungle",
       "minecraft:flower_warm",
+      "minecraft-redux:jungle_bushes",
       "minecraft:patch_grass_jungle",
+      "minecraft:patch_large_fern",
+      "minecraft:brown_mushroom_old_growth",
+      "minecraft:red_mushroom_old_growth",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane",
       "minecraft:patch_pumpkin",
       "minecraft:vines",
-      "minecraft:patch_melon"
+      "minecraft:patch_melon",
+      "minecraft-redux:grass_skylight",
+      "minecraft-redux:patch_bush_jungle",
+      "minecraft-redux:patch_firefly_bush_skylight",
+      "minecraft-redux:patch_firefly_bush_skylight_near_water",
+      "minecraft-redux:jungle_mushroom"
     ],
     [
+      
+      
       "minecraft:freeze_top_layer"
     ]
   ],
@@ -103,22 +115,10 @@
     "axolotls": [],
     "creature": [
       {
-        "type": "minecraft:sheep",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 12
-      },
-      {
         "type": "minecraft:pig",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 10
-      },
-      {
-        "type": "minecraft:chicken",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 10
+        "weight": 8
       },
       {
         "type": "minecraft:cow",
@@ -128,20 +128,20 @@
       },
       {
         "type": "minecraft:chicken",
-        "maxCount": 2,
-        "minCount": 2,
-        "weight": 10
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 12
       },
       {
         "type": "minecraft:parrot",
-        "maxCount": 2,
-        "minCount": 1,
-        "weight": 40
+        "maxCount": 8,
+        "minCount": 4,
+        "weight": 5
       },
       {
         "type": "minecraft:panda",
-        "maxCount": 2,
-        "minCount": 1,
+        "maxCount": 3,
+        "minCount": 3,
         "weight": 1
       }
     ],
@@ -149,27 +149,33 @@
     "monster": [
       {
         "type": "minecraft:spider",
-        "maxCount": 4,
+        "maxCount": 8,
         "minCount": 4,
-        "weight": 100
+        "weight": 140
       },
       {
         "type": "minecraft:zombie",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 95
+        "weight": 75
       },
       {
         "type": "minecraft:zombie_villager",
         "maxCount": 1,
         "minCount": 1,
-        "weight": 5
+        "weight": 10
       },
       {
         "type": "minecraft:skeleton",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 100
+        "weight": 70
+      },
+      {
+        "type": "minecraft:bogged",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 10
       },
       {
         "type": "minecraft:creeper",
@@ -198,7 +204,7 @@
       {
         "type": "minecraft:ocelot",
         "maxCount": 3,
-        "minCount": 1,
+        "minCount": 3,
         "weight": 2
       }
     ],
@@ -213,5 +219,6 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.95
+  "temperature": 0.95,
+  "creature_spawn_probability": 0.3
 }

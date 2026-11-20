@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft-redux:dirt_and_snow",
+	"#minecraft-redux:base_overworld_terrain"
+  ]
+}

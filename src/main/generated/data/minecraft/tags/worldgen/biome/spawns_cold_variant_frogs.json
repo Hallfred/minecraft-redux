@@ -4,9 +4,12 @@
     "minecraft-redux:alpine_massif",
     "minecraft-redux:emerald_peaks",
     "minecraft-redux:glacial_chasm",
+    "minecraft-redux:glacier_valley",
+    "minecraft-redux:mantled_forest",
+    "minecraft-redux:snowy_old_growth_taiga",
     "minecraft-redux:tundra",
     "minecraft-redux:wintry_forest",
     "minecraft-redux:wintry_lowlands",
-    "minecraft-redux:frozen_cliffs"
+    "minecraft-redux:bog"
   ]
 }

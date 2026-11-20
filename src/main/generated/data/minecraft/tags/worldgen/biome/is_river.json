@@ -2,6 +2,9 @@
   "replace": false,
   "values": [
     "minecraft-redux:blackwater_river",
+    "minecraft-redux:cold_river",
+    "minecraft-redux:dusty_river",
+    "minecraft-redux:tropical_river",
     "minecraft-redux:warm_river"
   ]
 }

@@ -1,0 +1,132 @@
+{
+  "type": "minecraft:simple_random_selector",
+  "config": {
+    "features": [
+      {
+        "feature": {
+          "type": "minecraft:fossil",
+          "config": {
+            "fossil_processors": "minecraft-redux:coral_brain",
+            "fossil_structures": [
+              "minecraft-redux:coral/coral_crust_1",
+              "minecraft-redux:coral/coral_crust_2",
+              "minecraft-redux:coral/coral_crust_3",
+              "minecraft-redux:coral/coral_crust_4",
+              "minecraft-redux:coral/coral_crust_5"
+            ],
+            "max_empty_corners_allowed": 4,
+            "overlay_processors": "minecraft-redux:coral_brain",
+            "overlay_structures": [
+              "minecraft-redux:coral/coral_crust_1",
+              "minecraft-redux:coral/coral_crust_2",
+              "minecraft-redux:coral/coral_crust_3",
+              "minecraft-redux:coral/coral_crust_4",
+              "minecraft-redux:coral/coral_crust_5"
+            ]
+          }
+        },
+        "placement": []
+      },
+      {
+        "feature": {
+          "type": "minecraft:fossil",
+          "config": {
+            "fossil_processors": "minecraft-redux:coral_tube",
+            "fossil_structures": [
+              "minecraft-redux:coral/coral_crust_1",
+              "minecraft-redux:coral/coral_crust_2",
+              "minecraft-redux:coral/coral_crust_3",
+              "minecraft-redux:coral/coral_crust_4",
+              "minecraft-redux:coral/coral_crust_5"
+            ],
+            "max_empty_corners_allowed": 4,
+            "overlay_processors": "minecraft-redux:coral_tube",
+            "overlay_structures": [
+              "minecraft-redux:coral/coral_crust_1",
+              "minecraft-redux:coral/coral_crust_2",
+              "minecraft-redux:coral/coral_crust_3",
+              "minecraft-redux:coral/coral_crust_4",
+              "minecraft-redux:coral/coral_crust_5"
+            ]
+          }
+        },
+        "placement": []
+      },
+      {
+        "feature": {
+          "type": "minecraft:fossil",
+          "config": {
+            "fossil_processors": "minecraft-redux:coral_bubble",
+            "fossil_structures": [
+              "minecraft-redux:coral/coral_crust_1",
+              "minecraft-redux:coral/coral_crust_2",
+              "minecraft-redux:coral/coral_crust_3",
+              "minecraft-redux:coral/coral_crust_4",
+              "minecraft-redux:coral/coral_crust_5"
+            ],
+            "max_empty_corners_allowed": 4,
+            "overlay_processors": "minecraft-redux:coral_bubble",
+            "overlay_structures": [
+              "minecraft-redux:coral/coral_crust_1",
+              "minecraft-redux:coral/coral_crust_2",
+              "minecraft-redux:coral/coral_crust_3",
+              "minecraft-redux:coral/coral_crust_4",
+              "minecraft-redux:coral/coral_crust_5"
+            ]
+          }
+        },
+        "placement": []
+      },
+      {
+        "feature": {
+          "type": "minecraft:fossil",
+          "config": {
+            "fossil_processors": "minecraft-redux:coral_fire",
+            "fossil_structures": [
+              "minecraft-redux:coral/coral_crust_1",
+              "minecraft-redux:coral/coral_crust_2",
+              "minecraft-redux:coral/coral_crust_3",
+              "minecraft-redux:coral/coral_crust_4",
+              "minecraft-redux:coral/coral_crust_5"
+            ],
+            "max_empty_corners_allowed": 4,
+            "overlay_processors": "minecraft-redux:coral_fire",
+            "overlay_structures": [
+              "minecraft-redux:coral/coral_crust_1",
+              "minecraft-redux:coral/coral_crust_2",
+              "minecraft-redux:coral/coral_crust_3",
+              "minecraft-redux:coral/coral_crust_4",
+              "minecraft-redux:coral/coral_crust_5"
+            ]
+          }
+        },
+        "placement": []
+      },
+      {
+        "feature": {
+          "type": "minecraft:fossil",
+          "config": {
+            "fossil_processors": "minecraft-redux:coral_horn",
+            "fossil_structures": [
+              "minecraft-redux:coral/coral_crust_1",
+              "minecraft-redux:coral/coral_crust_2",
+              "minecraft-redux:coral/coral_crust_3",
+              "minecraft-redux:coral/coral_crust_4",
+              "minecraft-redux:coral/coral_crust_5"
+            ],
+            "max_empty_corners_allowed": 4,
+            "overlay_processors": "minecraft-redux:coral_horn",
+            "overlay_structures": [
+              "minecraft-redux:coral/coral_crust_1",
+              "minecraft-redux:coral/coral_crust_2",
+              "minecraft-redux:coral/coral_crust_3",
+              "minecraft-redux:coral/coral_crust_4",
+              "minecraft-redux:coral/coral_crust_5"
+            ]
+          }
+        },
+        "placement": []
+      }
+    ]
+  }
+}

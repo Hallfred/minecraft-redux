@@ -16,6 +16,12 @@ public class MinecraftReduxDataGenerator implements DataGeneratorEntrypoint {
 
     @Override
     public void buildRegistry(RegistrySetBuilder registryBuilder) {
+        registryBuilder.add(Registries.CONFIGURED_CARVER, context -> AuthoredWorldgenBootstrap.load(context,
+                Registries.CONFIGURED_CARVER, net.minecraft.world.level.levelgen.carver.ConfiguredWorldCarver.DIRECT_CODEC,
+                "configured_carver", java.util.Set.of()));
+        registryBuilder.add(Registries.PROCESSOR_LIST, context -> AuthoredWorldgenBootstrap.load(context,
+                Registries.PROCESSOR_LIST, net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType.DIRECT_CODEC,
+                "processor_list", java.util.Set.of()));
         registryBuilder.add(Registries.CONFIGURED_FEATURE, context -> {
             ReduxConfiguredFeatures.bootstrap(context);
             AuthoredWorldgenBootstrap.load(context, Registries.CONFIGURED_FEATURE,

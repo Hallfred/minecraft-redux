@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:yellowstone"
+    "minecraft-redux:yellowstone",
+    "minecraft-redux:sulfur_crags"
   ]
 }

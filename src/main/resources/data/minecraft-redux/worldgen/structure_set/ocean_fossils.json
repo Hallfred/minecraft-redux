@@ -1,0 +1,18 @@
+{
+    "placement": {
+      "type": "minecraft:random_spread",
+      "salt": 7562381,
+      "separation": 6,
+      "spacing": 20
+    },
+    "structures": [
+      {
+        "structure": "minecraft-redux:ocean_fossil",
+        "weight": 49
+      },
+      {
+        "structure": "minecraft-redux:whale_skeleton",
+        "weight": 1
+      }
+    ]
+  }

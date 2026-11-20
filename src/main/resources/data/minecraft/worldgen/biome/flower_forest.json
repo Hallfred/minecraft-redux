@@ -8,31 +8,34 @@
   },
   "downfall": 0.8,
   "effects": {
-    "fog_color": 12638463,
+    "fog_color": 11457020,
     "mood_sound": {
       "block_search_extent": 8,
-      "offset": 2,
+      "offset": 2.0,
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000
     },
-    "music": {
-      "max_delay": 24000,
-      "min_delay": 12000,
-      "replace_current_music": false,
-      "sound": "minecraft:music.overworld.forest"
-    },
-    "sky_color": 7972607,
-    "water_color": 4159204,
-    "water_fog_color": 329011
+    "music": 
+      {
+          "max_delay": 24000,
+          "min_delay": 12000,
+          "replace_current_music": false,
+          "sound": "minecraft:music.overworld.flower_forest"
+        
+      }
+    ,
+    "sky_color": 6073571,
+    "water_color": 3569353,
+    "water_fog_color": 198410
   },
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "minecraft-redux:flower_forest_pool"
     ],
     [
       "minecraft:monster_room",
@@ -40,7 +43,7 @@
     ],
     [],
     [
-      "minecraft-redux:birch/disk_stone"
+      
     ],
     [
       "minecraft:ore_dirt",
@@ -62,12 +65,8 @@
       "minecraft:ore_lapis",
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
-      "minecraft:underwater_magma",
-      "minecraft:disk_sand",
-      "minecraft:disk_clay",
-      "minecraft:disk_gravel"
+      "minecraft:underwater_magma"
     ],
-    [],
     [
       "minecraft:spring_water",
       "minecraft:spring_lava"
@@ -75,16 +74,20 @@
     [
       "minecraft:glow_lichen",
       "minecraft:flower_forest_flowers",
-      "minecraft-redux:forest/vanilla/trees_flower",
-      "minecraft-redux:forest/vanilla/flowers",
-      "minecraft:flower_flower_forest",
-      "minecraft:patch_grass_badlands",
+      "minecraft-redux:pink_petals_flower_forest",
+      "minecraft:trees_flower_forest",
+      "minecraft-redux:flower_flower_forest",
+      "minecraft:patch_grass_meadow",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane",
-      "minecraft:patch_pumpkin"
+      "minecraft:patch_pumpkin",
+      "minecraft-redux:grass_skylight",
+      "minecraft-redux:patch_firefly_bush_skylight_near_water"
     ],
-    [
+    [ 
+      
+      
       "minecraft:freeze_top_layer"
     ]
   ],
@@ -105,31 +108,31 @@
         "type": "minecraft:sheep",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 12
+        "weight": 10
       },
       {
         "type": "minecraft:pig",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 10
+        "weight": 2
       },
       {
         "type": "minecraft:chicken",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 10
+        "weight": 4
       },
       {
         "type": "minecraft:cow",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 8
+        "weight": 10
       },
       {
         "type": "minecraft:rabbit",
-        "maxCount": 3,
-        "minCount": 2,
-        "weight": 4
+        "maxCount": 6,
+        "minCount": 4,
+        "weight": 12
       }
     ],
     "misc": [],
@@ -137,13 +140,13 @@
       {
         "type": "minecraft:spider",
         "maxCount": 4,
-        "minCount": 4,
+        "minCount": 2,
         "weight": 100
       },
       {
         "type": "minecraft:zombie",
         "maxCount": 4,
-        "minCount": 4,
+        "minCount": 2,
         "weight": 95
       },
       {
@@ -155,13 +158,13 @@
       {
         "type": "minecraft:skeleton",
         "maxCount": 4,
-        "minCount": 4,
+        "minCount": 2,
         "weight": 100
       },
       {
         "type": "minecraft:creeper",
         "maxCount": 4,
-        "minCount": 4,
+        "minCount": 1,
         "weight": 100
       },
       {
@@ -194,5 +197,6 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.7
+  "temperature": 0.7,
+  "creature_spawn_probability": 0.15
 }

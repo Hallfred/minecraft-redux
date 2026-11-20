@@ -9,22 +9,28 @@
   "creature_spawn_probability": 0.07,
   "downfall": 0.5,
   "effects": {
-    "fog_color": 14145761,
+    "fog_color": 14871807,
+    "grass_color": 10400419,
     "mood_sound": {
       "block_search_extent": 8,
-      "offset": 2,
+      "offset": 2.0,
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000
     },
-    "sky_color": 10858685,
-    "water_color": 4159204,
-    "water_fog_color": 329011
+    "music": {
+      "max_delay": 24000,
+      "min_delay": 12000,
+      "replace_current_music": false,
+      "sound": "minecraft:music.overworld.grove"
+    },
+    "sky_color": 10466533,
+    "water_color": 8303069,
+    "water_fog_color": 1319727
   },
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode"
@@ -33,12 +39,10 @@
       "minecraft:monster_room",
       "minecraft:monster_room_deep"
     ],
-    [
-      "minecraft:ice_spike",
-      "minecraft:ice_patch"
-    ],
+    [],
     [],
     [
+      "minecraft-redux:ice_blobs",
       "minecraft:ore_dirt",
       "minecraft:ore_gravel",
       "minecraft:ore_tuff",
@@ -58,28 +62,29 @@
       "minecraft:ore_lapis",
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
-      "minecraft:underwater_magma",
-      "minecraft:disk_sand",
-      "minecraft:disk_clay",
-      "minecraft:disk_gravel"
+      "minecraft:underwater_magma"
     ],
-    [],
+    [
+      "minecraft-redux:ice_spike",
+      "minecraft-redux:ice_patch"
+    ],
     [
       "minecraft:spring_water",
       "minecraft:spring_lava"
     ],
     [
       "minecraft:glow_lichen",
-      "minecraft:trees_snowy",
       "minecraft:flower_default",
-      "minecraft:patch_grass_badlands",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
-      "minecraft:patch_sugar_cane",
-      "minecraft:patch_pumpkin"
+      "minecraft:patch_pumpkin",
+      "minecraft-redux:snow_patches"
     ],
     [
-      "minecraft:freeze_top_layer"
+      
+      
+      "minecraft:freeze_top_layer",
+      "minecraft-redux:remove_snow_from_ice"
     ]
   ],
   "has_precipitation": true,
@@ -97,12 +102,18 @@
     "creature": [
       {
         "type": "minecraft:rabbit",
-        "maxCount": 3,
-        "minCount": 2,
+        "maxCount": 4,
+        "minCount": 4,
         "weight": 10
       },
       {
         "type": "minecraft:polar_bear",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 1
+      },
+      {
+        "type": "minecraft:fox",
         "maxCount": 2,
         "minCount": 1,
         "weight": 1
@@ -114,7 +125,7 @@
         "type": "minecraft:spider",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 100
+        "weight": 20
       },
       {
         "type": "minecraft:zombie",
@@ -176,5 +187,5 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0
+  "temperature": 0.0
 }

@@ -1,4 +1,6 @@
 {
-  "replace": false,
-  "values": []
+  "values": [
+    "minecraft:snowy_taiga",
+    "minecraft-redux:snowy_old_growth_taiga"
+  ]
 }

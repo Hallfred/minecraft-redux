@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "minecraft-redux:tundra",
-    "minecraft-redux:wintry_lowlands"
+    "minecraft-redux:wintry_lowlands",
+    "minecraft:snowy_taiga",
+    "minecraft-redux:snowy_old_growth_taiga"
   ]
 }

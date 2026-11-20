@@ -9,10 +9,7 @@
     "minecraft-redux:moonlight_grove",
     "minecraft-redux:moonlight_valley",
     "minecraft-redux:pale_garden",
-    "minecraft-redux:temperate_highlands",
-    "minecraft-redux:birch_taiga",
-    "minecraft-redux:forested_highlands",
-    "minecraft-redux:wintry_forest",
-    "minecraft-redux:wintry_lowlands"
+    "minecraft-redux:sparse_forest",
+    "minecraft-redux:temperate_highlands"
   ]
 }

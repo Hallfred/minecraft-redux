@@ -6,28 +6,27 @@
       "minecraft:canyon"
     ]
   },
-  "downfall": 1,
+  "downfall": 1.0,
   "effects": {
-    "fog_color": 12638463,
+    "fog_color": 11047114,
     "mood_sound": {
       "block_search_extent": 8,
-      "offset": 2,
+      "offset": 2.0,
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000
     },
-    "sky_color": 7842047,
-    "water_color": 10128356,
-    "water_fog_color": 329011
+    "sky_color": 6201320,
+    "water_color": 6315863,
+    "water_fog_color": 2302246,
+    "grass_color": 12427945
   },
   "features": [
+    [],
     [
-      "minecraft-redux:mushroom/destroy_cliff"
+      "minecraft:lake_lava_underground"
     ],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
-    ],
-    [
+      "minecraft-redux:island_rock",
       "minecraft:amethyst_geode"
     ],
     [
@@ -37,9 +36,11 @@
     [],
     [],
     [
+      "minecraft:ore_dirt",
       "minecraft:ore_gravel",
       "minecraft:ore_tuff",
       "minecraft:ore_coal_upper",
+      "minecraft-redux:ore_coal_lush",
       "minecraft:ore_coal_lower",
       "minecraft:ore_iron_upper",
       "minecraft:ore_iron_middle",
@@ -55,25 +56,25 @@
       "minecraft:ore_lapis",
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
-      "minecraft:underwater_magma",
-      "minecraft:disk_sand",
-      "minecraft:disk_clay",
-      "minecraft:disk_gravel"
+      "minecraft:underwater_magma"
     ],
-    [],
     [
       "minecraft:spring_water",
       "minecraft:spring_lava"
     ],
     [
-      "minecraft-redux:mushroom/huge_mushroom_scattered",
-      "minecraft-redux:mushroom/patch_mushroom",
       "minecraft:glow_lichen",
+      "minecraft-redux:patch_grass_island",
+      "minecraft-redux:huge_red_mushroom",
+      "minecraft-redux:huge_brown_mushroom",
       "minecraft:mushroom_island_vegetation",
-      "minecraft:brown_mushroom_taiga",
-      "minecraft:red_mushroom_taiga",
+      "minecraft-redux:mushroom_field_patch",
+      "minecraft-redux:patch_mushroom_mud",
       "minecraft:patch_sugar_cane",
-      "minecraft:patch_pumpkin"
+      "minecraft:patch_pumpkin",
+      "minecraft-redux:shelf_fungus",
+      "minecraft-redux:shelf_fungus_cave",
+      "minecraft-redux:island_cave_mushroom"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -85,8 +86,8 @@
     "ambient": [
       {
         "type": "minecraft:bat",
-        "maxCount": 8,
-        "minCount": 8,
+        "maxCount": 4,
+        "minCount": 4,
         "weight": 10
       }
     ],
@@ -94,8 +95,8 @@
     "creature": [
       {
         "type": "minecraft:mooshroom",
-        "maxCount": 4,
-        "minCount": 2,
+        "maxCount": 8,
+        "minCount": 4,
         "weight": 8
       }
     ],
@@ -112,5 +113,6 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.9
+  "temperature": 0.9,
+  "creature_spawn_probability": 0.15
 }

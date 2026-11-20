@@ -5,6 +5,7 @@ package com.haugen.redux.worldgen.continent;
  * Noise is smooth value noise with independent salted channels. All lengths are in blocks.
  */
 public final class ContinentalModel {
+    public static final int RIVER_CHANNEL_RADIUS = 30;
     public record Continent(int x, int z, double centerX, double centerZ, double radiusX, double radiusZ, long identity) {}
     public record Sample(Continent continent, double mainlandDistance, double continentalness,
                          double temperature, double humidity, double erosion, double weirdness,

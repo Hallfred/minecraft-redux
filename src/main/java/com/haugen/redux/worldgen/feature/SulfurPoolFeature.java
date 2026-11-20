@@ -12,6 +12,7 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 public final class SulfurPoolFeature extends Feature<NoneFeatureConfiguration> {
+    private static final net.minecraft.resources.ResourceLocation CAVE_VARIANT = com.haugen.redux.MinecraftRedux.id("cave/sulfur_caves");
     public SulfurPoolFeature() {
         super(NoneFeatureConfiguration.CODEC);
     }
@@ -21,7 +22,8 @@ public final class SulfurPoolFeature extends Feature<NoneFeatureConfiguration> {
         var level = context.level();
         var origin = context.origin();
         if (!level.isEmptyBlock(origin)) return false;
-        boolean cave = level.getBiome(origin).is(ReduxBiomes.SULFUR_CAVES);
+        var biome = level.getBiome(origin);
+        boolean cave = biome.is(ReduxBiomes.SULFUR_CAVES) || biome.is(CAVE_VARIANT);
         if (!cave && !aboveSulfurCaves(level, origin)) return false;
         var center = origin.below();
         int radius = 1 + context.random().nextInt(2);
@@ -58,7 +60,8 @@ public final class SulfurPoolFeature extends Feature<NoneFeatureConfiguration> {
 
     private static boolean aboveSulfurCaves(net.minecraft.world.level.WorldGenLevel level, BlockPos surface) {
         for (int depth = 40; depth <= 88 && surface.getY() - depth > level.getMinBuildHeight(); depth += 12) {
-            if (level.getBiome(surface.below(depth)).is(ReduxBiomes.SULFUR_CAVES)) return true;
+            var biome = level.getBiome(surface.below(depth));
+            if (biome.is(ReduxBiomes.SULFUR_CAVES) || biome.is(CAVE_VARIANT)) return true;
         }
         return false;
     }

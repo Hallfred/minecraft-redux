@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": "minecraft-redux:pale_garden_normal_oak",
+    "features": [
+      {
+        "chance": 0.3,
+        "feature": "minecraft-redux:pale_garden_normal_fancy_oak"
+      }
+    ]
+  }
+}

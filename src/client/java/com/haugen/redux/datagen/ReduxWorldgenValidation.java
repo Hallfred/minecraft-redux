@@ -54,14 +54,11 @@ public final class ReduxWorldgenValidation {
 				ServerPacksSource.createVanillaPackSource(), new PathPackResources(info, authored), new PathPackResources(info, generated)))) {
 			var registries = RegistryDataLoader.load(resources,
 					RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY), RegistryDataLoader.WORLDGEN_REGISTRIES);
+			// RegistryDataLoader resolves tag holders but does not populate them like a server reload does.
+			bindTags(resources, registries.registryOrThrow(Registries.PLACED_FEATURE), "tags/worldgen/placed_feature");
+			bindTags(resources, registries.registryOrThrow(Registries.BIOME), "tags/worldgen/biome");
 			ReduxGrapevineValidation.verify(resources, registries);
 			ReduxContentValidation.verify(resources, registries);
-			// RegistryDataLoader resolves tag holders but does not populate them like a server reload does.
-			var biomeRegistry = registries.registryOrThrow(Registries.BIOME);
-			var biomeTags = new net.minecraft.tags.TagLoader<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>>(
-					biomeRegistry::getHolder, "tags/worldgen/biome").loadAndBuild(resources);
-			biomeRegistry.bindTags(biomeTags.entrySet().stream().collect(java.util.stream.Collectors.toMap(
-					entry -> net.minecraft.tags.TagKey.create(Registries.BIOME, entry.getKey()), entry -> List.copyOf(entry.getValue()))));
 			ContinentalValidation.verify(reports, registries, Boolean.getBoolean("redux.datagen.continentalSurvey"));
 			verifyPlacementSpread(registries);
 			verifyStructureRarity(registries);
@@ -71,6 +68,13 @@ public final class ReduxWorldgenValidation {
 				for (long seed : new long[]{1, 8675309, -2026}) verifyColumns(registries, preset, seed);
 			}
 		}
+	}
+
+	private static <T> void bindTags(ResourceManager resources, net.minecraft.core.Registry<T> registry, String path) {
+		var tags = new net.minecraft.tags.TagLoader<net.minecraft.core.Holder<T>>(
+				registry::getHolder, path).loadAndBuild(resources);
+		registry.bindTags(tags.entrySet().stream().collect(java.util.stream.Collectors.toMap(
+				entry -> net.minecraft.tags.TagKey.create(registry.key(), entry.getKey()), entry -> List.copyOf(entry.getValue()))));
 	}
 
 	private static void verifyPlacementSpread(RegistryAccess registries) {

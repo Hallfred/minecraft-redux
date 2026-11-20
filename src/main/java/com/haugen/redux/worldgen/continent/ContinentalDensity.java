@@ -63,7 +63,7 @@ public final class ContinentalDensity implements DensityFunction.SimpleFunction 
             case "erosion" -> sample.erosion();
             case "ridges" -> sample.weirdness();
             case "river_cut" -> Math.max(ContinentalModel.clamp((60.0 - context.blockY()) / 18, -1, 1),
-                    ContinentalModel.clamp((sample.riverDistance() - 30) / 24, -1, 1));
+                    ContinentalModel.clamp((sample.riverDistance() - ContinentalModel.RIVER_CHANNEL_RADIUS) / 24, -1, 1));
             // Include nearby aquifer centers, not just the channel's visible cross section.
             case "river_wet" -> sample.riverDistance() < 120 && context.blockY() >= 16 && context.blockY() <= 112 ? 1 : 0;
             default -> throw new IllegalStateException(field);

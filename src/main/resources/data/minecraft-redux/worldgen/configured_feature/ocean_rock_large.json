@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:fossil",
+  "config": {
+    "fossil_processors": "minecraft-redux:ocean_rock",
+    "fossil_structures": [
+      "minecraft-redux:ocean_rock/large_rock_1",
+      "minecraft-redux:ocean_rock/large_rock_2",
+      "minecraft-redux:ocean_rock/large_rock_3",
+      "minecraft-redux:ocean_rock/large_rock_4"
+    ],
+    "max_empty_corners_allowed": 4,
+    "overlay_processors": "minecraft:empty",
+    "overlay_structures": [
+      "minecraft-redux:ocean_rock/large_rock_1",
+      "minecraft-redux:ocean_rock/large_rock_2",
+      "minecraft-redux:ocean_rock/large_rock_3",
+      "minecraft-redux:ocean_rock/large_rock_4"
+    ]
+  }
+}

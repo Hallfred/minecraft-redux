@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "minecraft-redux:ancient_sands",
+    "minecraft-redux:dusty_river",
     "minecraft-redux:brushland",
     "minecraft-redux:cave/crystal_caves",
     "minecraft-redux:cave/fungal_caves",
@@ -13,6 +14,11 @@
     "minecraft-redux:sandstone_valley",
     "minecraft-redux:scorched_dunes",
     "minecraft-redux:warped_mesa",
+    "minecraft-redux:coniferous_badlands",
+    "minecraft-redux:desert_cliff",
+    "minecraft-redux:shrubland",
+    "minecraft-redux:sulfur_crags",
+    "minecraft-redux:cave/inferno",
     "#minecraft-redux:is_desert",
     "#minecraft-redux:is_tropical"
   ]
