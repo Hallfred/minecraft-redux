@@ -1,3 +1,6 @@
 {
-  "parent": "minecraft-redux:block/pale_moss_carpet"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft-redux:block/pale_moss_carpet"
+  }
 }

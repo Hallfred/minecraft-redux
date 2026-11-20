@@ -30,6 +30,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.phys.Vec3;
 
 public final class SulfurCubeEntity extends Slime {
@@ -56,9 +57,16 @@ public final class SulfurCubeEntity extends Slime {
         if (!stack.isEmpty()) setPersistenceRequired();
     }
 
-    private static boolean canAbsorb(ItemStack stack) {
+    private static boolean canStore(ItemStack stack) {
         return stack.getItem() instanceof BlockItem block && !block.getBlock().defaultBlockState().hasBlockEntity()
                 && !ReduxContentRemovalPolicy.INSTANCE.removesItem(stack);
+    }
+
+    private boolean canAbsorb(ItemStack stack) {
+        if (!canStore(stack)) return false;
+        var state = ((BlockItem) stack.getItem()).getBlock().defaultBlockState();
+        return !(state.getBlock() instanceof LeavesBlock) && !state.is(BlockTags.LEAVES)
+                && state.isCollisionShapeFullBlock(level(), blockPosition());
     }
 
     @Override
@@ -104,6 +112,11 @@ public final class SulfurCubeEntity extends Slime {
         boolean airborne = !onGround();
         super.tick();
         if (level().isClientSide || !isAlive()) return;
+        if (!absorbed().isEmpty() && !canAbsorb(absorbed())) {
+            spawnAtLocation(absorbed().copy());
+            absorb(ItemStack.EMPTY);
+            return;
+        }
         if (absorbed().isEmpty()) {
             if (tickCount % 10 == 0) {
                 for (ItemEntity item : level().getEntitiesOfClass(ItemEntity.class, getBoundingBox().inflate(0.25))) {
@@ -183,7 +196,7 @@ public final class SulfurCubeEntity extends Slime {
         super.readAdditionalSaveData(tag);
         if (tag.contains("AbsorbedBlock")) {
             var stack = ItemStack.parseOptional(registryAccess(), tag.getCompound("AbsorbedBlock"));
-            absorb(canAbsorb(stack) ? stack : ItemStack.EMPTY);
+            absorb(canStore(stack) ? stack : ItemStack.EMPTY);
         }
     }
 }

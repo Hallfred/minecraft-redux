@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "minecraft:block/jungle_planks"
+    "all": "minecraft-redux:block/poplar_planks"
   }
 }

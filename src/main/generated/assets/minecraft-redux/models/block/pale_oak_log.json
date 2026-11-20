@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_column",
   "textures": {
-    "end": "minecraft:block/stripped_birch_log_top",
-    "side": "minecraft:block/stripped_birch_log"
+    "end": "minecraft-redux:block/pale_oak_log_top",
+    "side": "minecraft-redux:block/pale_oak_log"
   }
 }

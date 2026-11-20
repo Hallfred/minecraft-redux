@@ -3,22 +3,22 @@
     {
       "faces": {
         "down": {
-          "texture": "#surface"
+          "texture": "minecraft-redux:block/straw_bed"
         },
         "east": {
-          "texture": "#surface"
+          "texture": "minecraft-redux:block/straw_bed"
         },
         "north": {
-          "texture": "#surface"
+          "texture": "minecraft-redux:block/straw_bed"
         },
         "south": {
-          "texture": "#surface"
+          "texture": "minecraft-redux:block/straw_bed"
         },
         "up": {
-          "texture": "#surface"
+          "texture": "minecraft-redux:block/straw_bed"
         },
         "west": {
-          "texture": "#surface"
+          "texture": "minecraft-redux:block/straw_bed"
         }
       },
       "from": [
@@ -34,7 +34,7 @@
     }
   ],
   "textures": {
-    "particle": "minecraft:block/hay_block_side",
-    "surface": "minecraft:block/hay_block_side"
+    "particle": "minecraft-redux:block/straw_bed_particle",
+    "surface": "minecraft-redux:block/straw_bed"
   }
 }

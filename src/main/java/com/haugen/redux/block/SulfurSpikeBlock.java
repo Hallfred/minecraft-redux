@@ -10,62 +10,89 @@ import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.ThrownTrident;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.PointedDripstoneBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.DripstoneThickness;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.VoxelShape;
 
-public final class SulfurSpikeBlock extends Block {
-    private static final MapCodec<SulfurSpikeBlock> CODEC = simpleCodec(SulfurSpikeBlock::new);
-    private static final VoxelShape SHAPE = box(5, 0, 5, 11, 16, 11);
-    public static final net.minecraft.world.level.block.state.properties.DirectionProperty DIRECTION = PointedDripstoneBlock.TIP_DIRECTION;
+public final class SulfurSpikeBlock extends PointedDripstoneBlock {
+    private static final MapCodec<PointedDripstoneBlock> CODEC = simpleCodec(SulfurSpikeBlock::new);
+    public static final DirectionProperty DIRECTION = PointedDripstoneBlock.TIP_DIRECTION;
+    public static final EnumProperty<DripstoneThickness> THICKNESS = PointedDripstoneBlock.THICKNESS;
 
     public SulfurSpikeBlock(Properties properties) {
         super(properties);
-        registerDefaultState(defaultBlockState().setValue(DIRECTION, Direction.UP));
     }
 
     @Override
-    protected MapCodec<SulfurSpikeBlock> codec() {
+    public MapCodec<PointedDripstoneBlock> codec() {
         return CODEC;
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(DIRECTION);
-    }
-
-    @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        Direction preferred = context.getNearestLookingVerticalDirection().getOpposite();
-        var state = defaultBlockState().setValue(DIRECTION, preferred);
-        if (state.canSurvive(context.getLevel(), context.getClickedPos())) return state;
-        state = state.setValue(DIRECTION, preferred.getOpposite());
-        return state.canSurvive(context.getLevel(), context.getClickedPos()) ? state : null;
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        Direction direction = context.getNearestLookingVerticalDirection().getOpposite();
+        if (!canAttach(level, pos, direction)) direction = direction.getOpposite();
+        if (!canAttach(level, pos, direction)) return null;
+        return spikeState(level, pos, direction, !context.isSecondaryUseActive());
     }
 
     @Override
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        Direction tip = state.getValue(DIRECTION);
-        BlockPos support = pos.relative(tip.getOpposite());
-        var block = level.getBlockState(support);
-        return block.is(this) ? block.getValue(DIRECTION) == tip : block.isFaceSturdy(level, support, tip);
+        return canAttach(level, pos, state.getValue(DIRECTION));
+    }
+
+    private boolean canAttach(LevelReader level, BlockPos pos, Direction direction) {
+        BlockPos support = pos.relative(direction.getOpposite());
+        BlockState state = level.getBlockState(support);
+        return points(state, direction) || state.isFaceSturdy(level, support, direction);
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
+    protected BlockState updateShape(BlockState state, Direction changedSide, BlockState neighbor,
                                      LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-        if (direction == state.getValue(DIRECTION).getOpposite() && !state.canSurvive(level, pos)) {
-            level.scheduleTick(pos, this, 1);
+        if (state.getValue(WATERLOGGED)) level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+        if (!changedSide.getAxis().isVertical()) return state;
+        Direction direction = state.getValue(DIRECTION);
+        if (!canAttach(level, pos, direction)) {
+            level.scheduleTick(pos, this, direction == Direction.DOWN ? 2 : 1);
+            return state;
         }
-        return state;
+        return state.setValue(THICKNESS, thickness(level, pos, direction,
+                state.getValue(THICKNESS) == DripstoneThickness.TIP_MERGE));
+    }
+
+    private BlockState spikeState(LevelReader level, BlockPos pos, Direction direction, boolean merge) {
+        return defaultBlockState().setValue(DIRECTION, direction)
+                .setValue(THICKNESS, thickness(level, pos, direction, merge))
+                .setValue(WATERLOGGED, level.getFluidState(pos).getType() == Fluids.WATER);
+    }
+
+    private DripstoneThickness thickness(LevelReader level, BlockPos pos, Direction direction, boolean merge) {
+        BlockState ahead = level.getBlockState(pos.relative(direction));
+        if (points(ahead, direction.getOpposite())) {
+            return merge || ahead.getValue(THICKNESS) == DripstoneThickness.TIP_MERGE
+                    ? DripstoneThickness.TIP_MERGE : DripstoneThickness.TIP;
+        }
+        if (!points(ahead, direction)) return DripstoneThickness.TIP;
+        var nextThickness = ahead.getValue(THICKNESS);
+        if (nextThickness == DripstoneThickness.TIP || nextThickness == DripstoneThickness.TIP_MERGE) {
+            return DripstoneThickness.FRUSTUM;
+        }
+        return points(level.getBlockState(pos.relative(direction.getOpposite())), direction)
+                ? DripstoneThickness.MIDDLE : DripstoneThickness.BASE;
+    }
+
+    private boolean points(BlockState state, Direction direction) {
+        return state.is(this) && state.getValue(DIRECTION) == direction;
     }
 
     @Override
@@ -87,7 +114,7 @@ public final class SulfurSpikeBlock extends Block {
             BlockPos tip = pos.below(depth);
             var current = level.getBlockState(tip);
             if (current.isAir()) {
-                level.setBlockAndUpdate(tip, state);
+                level.setBlockAndUpdate(tip, spikeState(level, tip, Direction.DOWN, true));
                 return;
             }
             if (!current.is(this) || current.getValue(DIRECTION) != Direction.DOWN) return;
@@ -100,8 +127,4 @@ public final class SulfurSpikeBlock extends Block {
                 && projectile.mayInteract(level, hit.getBlockPos())) level.destroyBlock(hit.getBlockPos(), true);
     }
 
-    @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
-    }
 }

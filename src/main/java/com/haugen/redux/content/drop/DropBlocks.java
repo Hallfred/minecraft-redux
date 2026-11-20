@@ -1,24 +1,23 @@
 package com.haugen.redux.content.drop;
 
 import com.haugen.redux.block.DryGrassBlock;
+import com.haugen.redux.block.GeyserBlock;
 import com.haugen.redux.block.CreakingHeartBlock;
+import com.haugen.redux.block.PaleMossCarpetBlock;
 import com.haugen.redux.block.ResinClumpBlock;
 import com.haugen.redux.block.ShelfMushroomBlock;
 import com.haugen.redux.block.SulfurSpikeBlock;
 import com.haugen.redux.block.StrawBedBlock;
 import com.haugen.redux.registry.BlockRegistration;
+import com.haugen.redux.registry.ReduxParticleTypes;
 import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.fabricmc.fabric.api.registry.CompostingChanceRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
@@ -29,12 +28,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.BushBlock;
-import net.minecraft.world.level.block.CarpetBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.PinkPetalsBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
@@ -47,7 +44,7 @@ public final class DropBlocks {
     public static final Block PALE_MOSS = BlockRegistration.withItem("pale_moss_block",
             new PaleMoss(copy(Blocks.MOSS_BLOCK)));
     public static final Block PALE_MOSS_CARPET = BlockRegistration.withItem("pale_moss_carpet",
-            new CarpetBlock(copy(Blocks.MOSS_CARPET)));
+            new PaleMossCarpetBlock(copy(Blocks.MOSS_CARPET)));
     public static final Block PALE_HANGING_MOSS = BlockRegistration.withItem("pale_hanging_moss",
             new HangingMoss(copy(Blocks.HANGING_ROOTS)));
     public static final Block CLOSED_EYEBLOSSOM = BlockRegistration.withItem("closed_eyeblossom",
@@ -60,7 +57,7 @@ public final class DropBlocks {
             new ResinClumpBlock(copy(Blocks.GLOW_LICHEN).lightLevel(state -> 0)));
     public static final Block RESIN_BLOCK = BlockRegistration.withItem("resin_block", new Block(copy(Blocks.HONEYCOMB_BLOCK)));
 
-    public static final Block BUSH = BlockRegistration.withItem("bush", new GroundPlant(copy(Blocks.FERN)));
+    public static final Block BUSH = BlockRegistration.withItem("bush", new Bush(copy(Blocks.FERN)));
     public static final Block FIREFLY_BUSH = BlockRegistration.withItem("firefly_bush",
             new FireflyBush(copy(Blocks.FERN).lightLevel(state -> 2)));
     public static final Block WILDFLOWERS = BlockRegistration.withItem("wildflowers",
@@ -73,9 +70,9 @@ public final class DropBlocks {
             new SpringDryGrass(copy(Blocks.SHORT_GRASS)));
 
     public static final Block POTENT_SULFUR = BlockRegistration.withItem("potent_sulfur",
-            new PotentSulfur(copy(Blocks.MAGMA_BLOCK)));
+            new GeyserBlock(copy(Blocks.MAGMA_BLOCK).randomTicks(), true));
     public static final Block SULFUR_SPIKE = BlockRegistration.withItem("sulfur_spike",
-            new SulfurSpikeBlock(copy(Blocks.POINTED_DRIPSTONE).randomTicks().offsetType(BlockBehaviour.OffsetType.NONE)));
+            new SulfurSpikeBlock(copy(Blocks.POINTED_DRIPSTONE).randomTicks().offsetType(BlockBehaviour.OffsetType.XZ)));
     public static final Block RED_SHRUB = BlockRegistration.withItem("red_shrub", new GroundPlant(copy(Blocks.FERN)));
     public static final Block RED_POPLAR_LEAVES = poplarLeaves("red");
     public static final Block ORANGE_POPLAR_LEAVES = poplarLeaves("orange");
@@ -155,7 +152,9 @@ public final class DropBlocks {
                 BlockState ground = level.getBlockState(target);
                 if (ground.is(net.minecraft.tags.BlockTags.MOSS_REPLACEABLE)) level.setBlockAndUpdate(target, state);
                 else if (!ground.is(this)) continue;
-                if (random.nextInt(4) == 0) level.setBlockAndUpdate(target.above(), PALE_MOSS_CARPET.defaultBlockState());
+                if (random.nextInt(4) == 0) {
+                    PaleMossCarpetBlock.placeAt(level, target.above(), random, Block.UPDATE_ALL);
+                }
             }
         }
     }
@@ -168,6 +167,55 @@ public final class DropBlocks {
         @Override
         protected MapCodec<? extends BushBlock> codec() {
             return simpleCodec(GroundPlant::new);
+        }
+    }
+
+    private static class Bush extends GroundPlant implements BonemealableBlock {
+        private static final net.minecraft.world.phys.shapes.VoxelShape SHAPE =
+                Block.box(0, 0, 0, 16, 13, 16);
+
+        Bush(Properties properties) {
+            super(properties);
+        }
+
+        @Override
+        protected MapCodec<? extends BushBlock> codec() {
+            return simpleCodec(Bush::new);
+        }
+
+        @Override
+        protected net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state, BlockGetter level,
+                                                                       BlockPos pos,
+                                                                       net.minecraft.world.phys.shapes.CollisionContext context) {
+            return SHAPE;
+        }
+
+        @Override
+        public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+            for (Direction direction : Direction.Plane.HORIZONTAL) {
+                BlockPos target = pos.relative(direction);
+                if (level.isEmptyBlock(target) && defaultBlockState().canSurvive(level, target)) return true;
+            }
+            return false;
+        }
+
+        @Override
+        public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
+            return true;
+        }
+
+        @Override
+        public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
+            BlockPos target = findSpreadTarget(level, pos, random);
+            if (target != null) level.setBlockAndUpdate(target, defaultBlockState());
+        }
+
+        private BlockPos findSpreadTarget(LevelReader level, BlockPos origin, RandomSource random) {
+            for (Direction direction : Direction.Plane.HORIZONTAL.shuffledCopy(random)) {
+                BlockPos target = origin.relative(direction);
+                if (level.isEmptyBlock(target) && defaultBlockState().canSurvive(level, target)) return target;
+            }
+            return null;
         }
     }
 
@@ -215,7 +263,7 @@ public final class DropBlocks {
         }
     }
 
-    private static final class FireflyBush extends GroundPlant {
+    private static final class FireflyBush extends Bush {
         FireflyBush(Properties properties) {
             super(properties);
         }
@@ -227,10 +275,12 @@ public final class DropBlocks {
 
         @Override
         public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-            if (level.getSkyDarken() < 10 || random.nextInt(3) != 0) return;
-            level.addParticle(ParticleTypes.GLOW, pos.getX() - 0.5 + random.nextDouble() * 2,
-                    pos.getY() + 0.35 + random.nextDouble(), pos.getZ() - 0.5 + random.nextDouble() * 2,
-                    0, 0.01, 0);
+            boolean dark = level.getSkyDarken() >= 10 || level.getMaxLocalRawBrightness(pos) <= 13;
+            if (dark && random.nextFloat() < 0.7F) {
+                level.addParticle(ReduxParticleTypes.FIREFLY.get(), pos.getX() - 4.5 + random.nextDouble() * 10,
+                        pos.getY() + random.nextDouble() * 5, pos.getZ() - 4.5 + random.nextDouble() * 10,
+                        0, 0, 0);
+            }
         }
     }
 
@@ -287,64 +337,4 @@ public final class DropBlocks {
         }
     }
 
-    private static final class PotentSulfur extends Block {
-        PotentSulfur(Properties properties) {
-            super(properties);
-        }
-
-        @Override
-        protected MapCodec<PotentSulfur> codec() {
-            return simpleCodec(PotentSulfur::new);
-        }
-
-        private static int waterDepth(Level level, BlockPos pos) {
-            int depth = 0;
-            while (depth < 5 && level.getBlockState(pos.above(depth + 1)).is(Blocks.WATER)
-                    && level.getFluidState(pos.above(depth + 1)).isSource()) depth++;
-            return depth > 4 ? 0 : depth;
-        }
-
-        @Override
-        protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState previous, boolean moving) {
-            if (!level.isClientSide) level.scheduleTick(pos, this, 10);
-        }
-
-        @Override
-        protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-            int depth = waterDepth(level, pos);
-            if (depth == 0) {
-                if (level.getBlockState(pos.above()).is(Blocks.WATER)) level.scheduleTick(pos, this, 100);
-                return;
-            }
-            BlockPos surface = pos.above(depth + 1);
-            boolean lava = level.getBlockState(pos.below()).is(Blocks.LAVA);
-            level.scheduleTick(pos, this, lava ? 10 : 70 + random.nextInt(80));
-            level.sendParticles(ParticleTypes.CLOUD, surface.getX() + 0.5, surface.getY(),
-                    surface.getZ() + 0.5, 10, 0.8, 0.15, 0.8, 0.01);
-            boolean heated = lava || level.getBlockState(pos.below()).is(Blocks.MAGMA_BLOCK);
-            for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, new AABB(surface).inflate(2, 1, 2))) {
-                if (entity.isSpectator()) continue;
-                entity.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 160));
-                if (heated && entity.distanceToSqr(surface.getX() + 0.5, entity.getY(), surface.getZ() + 0.5) < 2) {
-                    entity.push(0, 0.85, 0);
-                    entity.hurtMarked = true;
-                }
-            }
-        }
-
-        @Override
-        protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
-                                         LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-            if (direction == Direction.UP || direction == Direction.DOWN) level.scheduleTick(pos, this, 10);
-            return state;
-        }
-
-        @Override
-        public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-            int depth = waterDepth(level, pos);
-            if (depth == 0) return;
-            level.addParticle(ParticleTypes.BUBBLE_COLUMN_UP, pos.getX() + random.nextDouble(),
-                    pos.getY() + 1.05, pos.getZ() + random.nextDouble(), 0, 0.1, 0);
-        }
-    }
 }

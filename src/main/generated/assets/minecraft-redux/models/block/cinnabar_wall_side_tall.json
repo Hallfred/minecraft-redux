@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/template_wall_side_tall",
   "textures": {
-    "wall": "minecraft-redux:block/red_rock"
+    "wall": "minecraft-redux:block/cinnabar"
   }
 }

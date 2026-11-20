@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/template_wall_post",
   "textures": {
-    "wall": "minecraft:block/mud_bricks"
+    "wall": "minecraft-redux:block/sulfur_bricks"
   }
 }

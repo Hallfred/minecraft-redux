@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "minecraft:block/calcite"
+    "all": "minecraft-redux:block/pale_moss_block"
   }
 }

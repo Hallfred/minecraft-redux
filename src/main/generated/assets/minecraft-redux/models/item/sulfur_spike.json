@@ -1,3 +1,6 @@
 {
-  "parent": "minecraft-redux:block/sulfur_spike"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft-redux:item/sulfur_spike"
+  }
 }

@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:block/hanging_roots"
+    "layer0": "minecraft-redux:block/pale_hanging_moss",
+    "layer1": "minecraft-redux:block/pale_hanging_moss_tip"
   }
 }

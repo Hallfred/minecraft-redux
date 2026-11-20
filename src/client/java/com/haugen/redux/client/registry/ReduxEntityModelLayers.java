@@ -13,6 +13,11 @@ import net.minecraft.client.model.geom.ModelLayers;
 public final class ReduxEntityModelLayers {
 
     public static final ModelLayerLocation BARNACLE_LAYER = new ModelLayerLocation(MinecraftRedux.id("barnacle"), "main");
+    public static final ModelLayerLocation CREAKING_LAYER = new ModelLayerLocation(MinecraftRedux.id("creaking"), "main");
+    public static final ModelLayerLocation SULFUR_CUBE_LAYER = new ModelLayerLocation(MinecraftRedux.id("sulfur_cube"), "main");
+    public static final ModelLayerLocation SULFUR_CUBE_INNER_LAYER = new ModelLayerLocation(MinecraftRedux.id("sulfur_cube"), "inner");
+    public static final ModelLayerLocation SMALL_SULFUR_CUBE_LAYER = new ModelLayerLocation(MinecraftRedux.id("small_sulfur_cube"), "main");
+    public static final ModelLayerLocation SMALL_SULFUR_CUBE_INNER_LAYER = new ModelLayerLocation(MinecraftRedux.id("small_sulfur_cube"), "inner");
     public static final ModelLayerLocation PENGUIN_LAYER = new ModelLayerLocation(MinecraftRedux.id("penguin"), "main");
     public static final ModelLayerLocation COPPER_GOLEM_LAYER = new ModelLayerLocation(MinecraftRedux.id("copper_golem"), "main");
 
@@ -31,6 +36,11 @@ public final class ReduxEntityModelLayers {
 
     public static void registerEntityLayers(RegisterEntityLayersEvent event) {
         event.register(BARNACLE_LAYER, BarnacleEntityModel::getTexturedModelData);
+        event.register(CREAKING_LAYER, CreakingModel::createBodyLayer);
+        event.register(SULFUR_CUBE_LAYER, SulfurCubeModel::createBodyLayer);
+        event.register(SULFUR_CUBE_INNER_LAYER, SulfurCubeModel::createInnerBodyLayer);
+        event.register(SMALL_SULFUR_CUBE_LAYER, SmallSulfurCubeModel::createOuterBodyLayer);
+        event.register(SMALL_SULFUR_CUBE_INNER_LAYER, SmallSulfurCubeModel::createInnerBodyLayer);
         event.register(PENGUIN_LAYER, PenguinEntityModel::getTexturedModelData);
 
         event.register(COPPER_GOLEM_LAYER, CopperGolemEntityModel::getTexturedModelData);

@@ -21,6 +21,7 @@ public final class ShelfMushroomDecorator extends TreeDecorator {
         var direction = Direction.Plane.HORIZONTAL.getRandomDirection(context.random());
         var pos = context.logs().get(1).relative(direction);
         if (context.isAir(pos)) context.setBlock(pos, DropBlocks.SHELF_MUSHROOM.defaultBlockState()
-                .setValue(ShelfMushroomBlock.FACING, direction).setValue(ShelfMushroomBlock.AMOUNT, 1 + context.random().nextInt(3)));
+                .setValue(ShelfMushroomBlock.FACING, direction)
+                .setValue(ShelfMushroomBlock.STAGE, context.random().nextInt(2)));
     }
 }

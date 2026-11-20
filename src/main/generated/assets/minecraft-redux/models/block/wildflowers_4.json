@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/flowerbed_4",
   "textures": {
-    "flowerbed": "minecraft:block/oxeye_daisy",
-    "stem": "minecraft:block/pink_petals_stem"
+    "flowerbed": "minecraft-redux:block/wildflowers",
+    "stem": "minecraft-redux:block/wildflowers_stem"
   }
 }

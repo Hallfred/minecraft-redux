@@ -8,7 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Holder;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionResult;
@@ -79,11 +78,6 @@ public final class BiomeEnvironment {
             var state = level.getBlockState(below);
             if (state.is(ThemedBlocks.SPRING_LIMESTONE)) {
                 if (tick % 20 == 0 && entity instanceof LivingEntity living) living.addEffect(new MobEffectInstance(RESTORATION, 100, 0, true, true));
-                break;
-            }
-            if (state.is(ThemedBlocks.STEAM_VENT)) {
-                ThemedBlocks.launch(entity);
-                level.sendParticles(ParticleTypes.CLOUD, below.getX() + 0.5, below.getY() + 1.5, below.getZ() + 0.5, 5, 0.3, 0.3, 0.3, 0.03);
                 break;
             }
         }

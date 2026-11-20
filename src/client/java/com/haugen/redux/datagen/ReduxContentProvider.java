@@ -12,6 +12,7 @@ import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.zip.ZipFile;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
@@ -27,6 +28,57 @@ final class ReduxContentProvider {
 
     private ReduxContentProvider(FabricDataOutput output, CachedOutput cache, ArrayList<CompletableFuture<?>> saves) {
         this.output = output; this.cache = cache; this.saves = saves;
+    }
+
+    private void paleMossCarpet() {
+        asset("models/block/pale_moss_carpet", """
+                {"parent":"minecraft:block/carpet","textures":{"wool":"minecraft-redux:block/pale_moss_carpet"}}
+                """);
+        for (String size : List.of("small", "tall")) {
+            int height = size.equals("small") ? 10 : 16;
+            asset("models/block/pale_moss_carpet_side_" + size, """
+                    {"textures":{"side":"minecraft-redux:block/pale_moss_carpet_side_%s"},
+                    "elements":[{"from":[0,0,0],"to":[16,%d,1],"faces":{
+                    "north":{"texture":"#side","uv":[0,%d,16,16]},
+                    "south":{"texture":"#side","uv":[0,%d,16,16]}}}]}
+                    """.formatted(size, height, 16 - height, 16 - height));
+        }
+        JsonArray multipart = new JsonArray();
+        addMultipart(multipart, "bottom", "true", "minecraft-redux:block/pale_moss_carpet", 0);
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            int rotation = switch (side) {
+                case EAST -> 90;
+                case SOUTH -> 180;
+                case WEST -> 270;
+                default -> 0;
+            };
+            for (String height : List.of("low", "tall")) {
+                addMultipart(multipart, side.getName(), height,
+                        "minecraft-redux:block/pale_moss_carpet_side_" + (height.equals("low") ? "small" : "tall"),
+                        rotation);
+            }
+        }
+        JsonObject state = new JsonObject();
+        state.add("multipart", multipart);
+        save("assets/minecraft-redux/blockstates/pale_moss_carpet.json", state);
+        asset("models/item/pale_moss_carpet", """
+                {"parent":"minecraft:item/generated","textures":{"layer0":"minecraft-redux:block/pale_moss_carpet"}}
+                """);
+    }
+
+    private static void addMultipart(JsonArray multipart, String property, String value, String model, int rotation) {
+        JsonObject when = new JsonObject();
+        when.addProperty(property, value);
+        JsonObject apply = new JsonObject();
+        apply.addProperty("model", model);
+        if (rotation != 0) {
+            apply.addProperty("y", rotation);
+            apply.addProperty("uvlock", true);
+        }
+        JsonObject part = new JsonObject();
+        part.add("when", when);
+        part.add("apply", apply);
+        multipart.add(part);
     }
     static void generate(FabricDataOutput output, CachedOutput cache, ArrayList<CompletableFuture<?>> saves, ZipFile vanilla) throws IOException {
         var provider = new ReduxContentProvider(output, cache, saves);
@@ -144,42 +196,61 @@ final class ReduxContentProvider {
 
     private void dropBlocks() throws IOException {
         var textures = Map.of(
-                "pale_hanging_moss", "minecraft:block/hanging_roots",
-                "open_eyeblossom", "minecraft-redux:block/cactus_flower_orange",
-                "closed_eyeblossom", "minecraft-redux:block/cactus_flower_orange",
-                "bush", "minecraft:block/azalea_side",
-                "firefly_bush", "minecraft:block/flowering_azalea_side",
-                "cactus_flower", "minecraft-redux:block/cactus_flower_pink",
+                "pale_hanging_moss", "minecraft-redux:block/pale_hanging_moss",
+                "open_eyeblossom", "minecraft-redux:block/open_eyeblossom",
+                "closed_eyeblossom", "minecraft-redux:block/closed_eyeblossom",
+                "bush", "minecraft-redux:block/bush",
+                "firefly_bush", "minecraft-redux:block/firefly_bush",
+                "cactus_flower", "minecraft-redux:block/cactus_flower",
                 "short_dry_grass", "minecraft-redux:block/short_golden_grass",
                 "tall_dry_grass", "minecraft-redux:block/golden_grass",
-                "red_shrub", "minecraft-redux:block/stunted_red_shrub");
+                "red_shrub", "minecraft-redux:block/red_shrub");
         for (var block : DropBlocks.CROSS_MODELS) {
             String name = BuiltInRegistries.BLOCK.getKey(block).getPath();
             asset("blockstates/" + name, """
                     {"variants":{"":{"model":"minecraft-redux:block/%s"}}}
                     """.formatted(name));
-            asset("models/block/" + name, """
-                    {"parent":"minecraft:block/cross","textures":{"cross":"%s"}}
-                    """.formatted(textures.get(name)));
-            asset("models/item/" + name, """
-                    {"parent":"minecraft:item/generated","textures":{"layer0":"%s"}}
-                    """.formatted(textures.get(name)));
+            if (name.equals("open_eyeblossom")) {
+                emissiveCross(name, "minecraft-redux:block/open_eyeblossom", "minecraft-redux:block/open_eyeblossom_emissive");
+            } else if (name.equals("firefly_bush")) {
+                emissiveCross(name, "minecraft-redux:block/firefly_bush", "minecraft-redux:block/firefly_bush_emissive");
+            } else if (!name.equals("pale_hanging_moss")) {
+                String parent = name.equals("bush") ? "tinted_cross" : "cross";
+                asset("models/block/" + name, """
+                        {"parent":"minecraft:block/%s","textures":{"cross":"%s"}}
+                        """.formatted(parent, textures.get(name)));
+            }
+            if (!name.equals("pale_hanging_moss")) {
+                asset("models/item/" + name, """
+                        {"parent":"minecraft:item/generated","textures":{"layer0":"%s"}}
+                        """.formatted(name.equals("firefly_bush") ? "minecraft-redux:item/firefly_bush" : textures.get(name)));
+            }
         }
-        dropBlockModel("pale_moss_block", "cube_all", "all", "minecraft:block/calcite");
-        dropBlockModel("pale_moss_carpet", "carpet", "wool", "minecraft:block/calcite");
-        dropBlockModel("potent_sulfur", "cube_all", "all", "minecraft-redux:block/steam_vent_top");
-        asset("blockstates/sulfur_spike", """
-                {"variants":{"vertical_direction=up":{"model":"minecraft-redux:block/sulfur_spike"},
-                "vertical_direction=down":{"model":"minecraft-redux:block/sulfur_spike","x":180}}}
-                """);
-        asset("models/block/sulfur_spike", """
-                {"textures":{"particle":"minecraft:block/yellow_terracotta","surface":"minecraft:block/yellow_terracotta"},
-                "elements":[%s,%s,%s]}
-                """.formatted(cuboid(4, 0, 4, 12, 6, 12), cuboid(5, 6, 5, 11, 12, 11), cuboid(7, 12, 7, 9, 16, 9)));
+        hangingMoss();
+        dropBlockModel("pale_moss_block", "cube_all", "all", "minecraft-redux:block/pale_moss_block");
+        paleMossCarpet();
+        dropBlockModel("potent_sulfur", "cube_all", "all", "minecraft-redux:block/potent_sulfur");
+        var spikeVariants = new JsonObject();
+        var spikeThicknesses = List.of("base", "frustum", "middle", "tip", "tip_merge");
+        var spikeBlockstate = new JsonObject();
+        for (String thickness : spikeThicknesses) {
+            for (String direction : List.of("up", "down")) {
+                String modelName = "sulfur_spike_" + direction + "_" + thickness;
+                JsonObject variant = new JsonObject();
+                variant.addProperty("model", "minecraft-redux:block/" + modelName);
+                spikeVariants.add("thickness=" + thickness + ",vertical_direction=" + direction, variant);
+                asset("models/block/" + modelName, """
+                        {"parent":"minecraft:block/pointed_dripstone",
+                        "textures":{"cross":"minecraft-redux:block/sulfur_spike_%s_%s"}}
+                        """.formatted(direction, thickness));
+            }
+        }
+        spikeBlockstate.add("variants", spikeVariants);
+        save("assets/minecraft-redux/blockstates/sulfur_spike.json", spikeBlockstate);
         asset("models/item/sulfur_spike", """
-                {"parent":"minecraft-redux:block/sulfur_spike"}
+                {"parent":"minecraft:item/generated","textures":{"layer0":"minecraft-redux:item/sulfur_spike"}}
                 """);
-        dropBlockModel("resin_block", "cube_all", "all", "minecraft:block/honeycomb_block");
+        dropBlockModel("resin_block", "cube_all", "all", "minecraft-redux:block/resin_block");
         creakingHeart();
         resinClump();
         shelfMushroom();
@@ -190,8 +261,8 @@ final class ReduxContentProvider {
         }
         for (String egg : List.of("blue_egg", "brown_egg")) {
             asset("models/item/" + egg, """
-                    {"parent":"minecraft:item/generated","textures":{"layer0":"minecraft:item/egg"}}
-                    """);
+                    {"parent":"minecraft:item/generated","textures":{"layer0":"minecraft-redux:item/%s"}}
+                    """.formatted(egg));
         }
         tag("item", "minecraft-redux:chicken_eggs", List.of("minecraft:egg", "minecraft-redux:blue_egg", "minecraft-redux:brown_egg"));
         language.addProperty("tag.item.minecraft-redux.chicken_eggs", "Chicken Eggs");
@@ -201,12 +272,8 @@ final class ReduxContentProvider {
                     json(base.toString().replace("\"item\":\"minecraft:egg\"", "\"tag\":\"minecraft-redux:chicken_eggs\"")));
         }
         asset("models/item/sulfur_cube_bucket", """
-                {"parent":"minecraft:block/block","textures":{"particle":"minecraft:block/iron_block",
-                "surface":"minecraft:block/iron_block","cube":"minecraft:block/honeycomb_block"},
-                "elements":[%s,%s,%s,%s,%s,%s]}
-                """.formatted(cuboid(3, 1, 3, 13, 3, 13), cuboid(3, 3, 3, 13, 10, 4),
-                cuboid(3, 3, 12, 13, 10, 13), cuboid(3, 3, 4, 4, 10, 12), cuboid(12, 3, 4, 13, 10, 12),
-                cuboid(5, 3, 5, 11, 12, 11).replace("#surface", "#cube")));
+                {"parent":"minecraft:item/generated","textures":{"layer0":"minecraft-redux:item/sulfur_cube_bucket"}}
+                """);
         strawBed();
 
         var wildflowers = resource("/assets/minecraft/blockstates/pink_petals.json");
@@ -218,24 +285,25 @@ final class ReduxContentProvider {
         save("assets/minecraft-redux/blockstates/wildflowers.json", wildflowers);
         for (int part = 1; part <= 4; part++) {
             asset("models/block/wildflowers_" + part, """
-                    {"parent":"minecraft:block/flowerbed_%s","textures":{"flowerbed":"minecraft:block/oxeye_daisy",
-                    "stem":"minecraft:block/pink_petals_stem"}}
+                    {"parent":"minecraft:block/flowerbed_%s","textures":{"flowerbed":"minecraft-redux:block/wildflowers",
+                    "stem":"minecraft-redux:block/wildflowers_stem"}}
                     """.formatted(part));
         }
         asset("models/item/wildflowers", """
-                {"parent":"minecraft:item/generated","textures":{"layer0":"minecraft:block/oxeye_daisy"}}
+                {"parent":"minecraft:item/generated","textures":{"layer0":"minecraft-redux:block/wildflowers"}}
                 """);
         var petalLoot = resource("/data/minecraft/loot_table/blocks/pink_petals.json");
         save("data/minecraft-redux/loot_table/blocks/wildflowers.json",
                 json(petalLoot.toString().replace("minecraft:pink_petals", "minecraft-redux:wildflowers")));
-        var shelfLoot = json(petalLoot.toString().replace("minecraft:pink_petals", "minecraft-redux:shelf_mushroom")
-                .replace("flower_amount", "amount"));
-        shelfLoot.getAsJsonArray("pools").get(0).getAsJsonObject().getAsJsonArray("entries").get(0)
-                .getAsJsonObject().getAsJsonArray("functions").remove(3);
-        save("data/minecraft-redux/loot_table/blocks/shelf_mushroom.json", shelfLoot);
+        save("data/minecraft-redux/loot_table/blocks/shelf_mushroom.json", json("""
+                {"type":"minecraft:block","pools":[{"rolls":1.0,"entries":[{"type":"minecraft:item",
+                "name":"minecraft-redux:shelf_mushroom","functions":[{"function":"minecraft:set_count","count":2,
+                "conditions":[{"condition":"minecraft:block_state_property","block":"minecraft-redux:shelf_mushroom",
+                "properties":{"age":"1"}}]},{"function":"minecraft:explosion_decay"}]}]}]}
+                """));
         var poplarLeaves = List.of("red_poplar_leaves", "orange_poplar_leaves", "yellow_poplar_leaves");
         for (String leaves : poplarLeaves) {
-            dropBlockModel(leaves, "leaves", "all", "minecraft:block/birch_leaves");
+            dropBlockModel(leaves, "leaves", "all", "minecraft-redux:block/" + leaves);
             language.addProperty("block.minecraft-redux." + leaves, title(leaves));
         }
         var leafIds = poplarLeaves.stream().map(name -> "minecraft-redux:" + name).toList();
@@ -257,23 +325,123 @@ final class ReduxContentProvider {
 
     private void shelfMushroom() {
         var variants = new JsonObject();
-        var elements = new ArrayList<String>();
-        for (int amount = 1; amount <= 3; amount++) {
-            String model = "shelf_mushroom_" + amount;
-            int y = 2 + (amount - 1) * 5;
-            elements.add(cuboid(3, y, 8, 13, y + 2, 16));
-            asset("models/block/" + model, """
-                    {"textures":{"particle":"minecraft:block/brown_mushroom_block",
-                    "surface":"minecraft:block/brown_mushroom_block"},"elements":[%s]}
-                    """.formatted(String.join(",", elements)));
-            addHorizontalVariants(variants, "amount=" + amount, model);
+        for (int stage = 0; stage <= 1; stage++) {
+            String texture = "minecraft-redux:block/shelf_mushroom_stage" + stage;
+            JsonObject model = new JsonObject();
+            model.addProperty("gui_light", "front");
+            JsonObject textures = new JsonObject();
+            textures.addProperty("particle", "minecraft-redux:block/shelf_mushroom_particle");
+            textures.addProperty("cap", texture);
+            model.add("textures", textures);
+            JsonArray elements = new JsonArray();
+            if (stage == 0) {
+                elements.add(shelfElement(new int[]{3, 9, 9}, new int[]{13, 11, 16}, "cap",
+                        new double[][]{{5, 2, 10, 3}, {5, 0, 8.5, 1}, {5, 3, 10, 4},
+                                {5, 1, 8.5, 2}, {5, 3.5, 0, 0}, {5, 3.5, 0, 7}}));
+                elements.add(shelfElement(new int[]{5, 8, 12}, new int[]{11, 9, 16}, "cap",
+                        new double[][]{{5, 5, 8, 5.5}, {5, 4, 7, 4.5}, {5, 5.5, 8, 6},
+                                {5, 4.5, 7, 5}, {3, 9, 0, 7}, {3, 9, 0, 11}}));
+            } else {
+                elements.add(shelfElement(new int[]{1, 8, 6}, new int[]{15, 11, 16}, "cap",
+                        new double[][]{{7, 3, 14, 4.5}, {7, 0, 12, 1.5}, {7, 4.5, 14, 6},
+                                {7, 1.5, 12, 3}, {7, 5, 0, 0}, {7, 5, 0, 10}}));
+                elements.add(shelfElement(new int[]{4, 6, 10}, new int[]{12, 8, 16}, "cap",
+                        new double[][]{{4, 12, 8, 13}, {4, 10, 7, 11}, {4, 13, 8, 14},
+                                {4, 11, 7, 12}, {4, 13, 0, 10}, {4, 13, 0, 16}}));
+            }
+            model.add("elements", elements);
+            save("assets/minecraft-redux/models/block/shelf_mushroom_stage" + stage + ".json", model);
+            addHorizontalVariants(variants, "age=" + stage, "shelf_mushroom_stage" + stage);
         }
         var state = new JsonObject();
         state.add("variants", variants);
         save("assets/minecraft-redux/blockstates/shelf_mushroom.json", state);
         asset("models/item/shelf_mushroom", """
-                {"parent":"minecraft:item/generated","textures":{"layer0":"minecraft:block/brown_mushroom"}}
+                {"parent":"minecraft-redux:block/shelf_mushroom_stage0"}
                 """);
+    }
+
+    private static JsonObject shelfElement(int[] from, int[] to, String texture, double[][] uvs) {
+        JsonObject element = new JsonObject();
+        element.add("from", intArray(from));
+        element.add("to", intArray(to));
+        JsonObject faces = new JsonObject();
+        String[] directions = {"north", "east", "south", "west", "up", "down"};
+        for (int index = 0; index < directions.length; index++) {
+            JsonObject face = new JsonObject();
+            face.addProperty("texture", "#" + texture);
+            face.add("uv", doubleArray(uvs[index]));
+            if (directions[index].equals("south")) face.addProperty("cullface", "south");
+            faces.add(directions[index], face);
+        }
+        element.add("faces", faces);
+        return element;
+    }
+
+    private static JsonArray intArray(int[] values) {
+        JsonArray array = new JsonArray();
+        for (int value : values) array.add(value);
+        return array;
+    }
+
+    private static JsonArray doubleArray(double[] values) {
+        JsonArray array = new JsonArray();
+        for (double value : values) array.add(value);
+        return array;
+    }
+
+    private void hangingMoss() throws IOException {
+        var model = resource("/assets/minecraft/models/block/cross.json");
+        var overlay = model.getAsJsonArray("elements");
+        var tip = new JsonArray();
+        overlay.forEach(element -> {
+            var copy = element.deepCopy().getAsJsonObject();
+            offsetOverlayPlane(copy);
+            for (var face : copy.getAsJsonObject("faces").entrySet()) {
+                face.getValue().getAsJsonObject().addProperty("texture", "#tip");
+            }
+            tip.add(copy);
+        });
+        overlay.addAll(tip);
+        model.add("textures", json("""
+                {"cross":"minecraft-redux:block/pale_hanging_moss","tip":"minecraft-redux:block/pale_hanging_moss_tip"}
+                """).getAsJsonObject("textures"));
+        save("assets/minecraft-redux/models/block/pale_hanging_moss.json", model);
+        asset("models/item/pale_hanging_moss", """
+                {"parent":"minecraft:item/generated","textures":{"layer0":"minecraft-redux:block/pale_hanging_moss",
+                "layer1":"minecraft-redux:block/pale_hanging_moss_tip"}}
+                """);
+    }
+
+    private void emissiveCross(String name, String baseTexture, String emissiveTexture) throws IOException {
+        var model = resource("/assets/minecraft/models/block/cross.json");
+        var elements = model.getAsJsonArray("elements");
+        var overlays = new JsonArray();
+        elements.forEach(element -> {
+            var copy = element.deepCopy().getAsJsonObject();
+            offsetOverlayPlane(copy);
+            for (var face : copy.getAsJsonObject("faces").entrySet()) {
+                face.getValue().getAsJsonObject().addProperty("texture", "#emissive");
+            }
+            overlays.add(copy);
+        });
+        elements.addAll(overlays);
+        model.add("textures", json("""
+                {"particle":"#cross","cross":"%s","emissive":"%s"}
+                """.formatted(baseTexture, emissiveTexture)));
+        save("assets/minecraft-redux/models/block/" + name + ".json", model);
+    }
+
+    private static void offsetOverlayPlane(JsonObject element) {
+        var from = element.getAsJsonArray("from");
+        var to = element.getAsJsonArray("to");
+        if (from.get(2).getAsFloat() == to.get(2).getAsFloat()) {
+            from.set(2, new JsonPrimitive(from.get(2).getAsFloat() + 0.01F));
+            to.set(2, new JsonPrimitive(to.get(2).getAsFloat() + 0.01F));
+        } else if (from.get(0).getAsFloat() == to.get(0).getAsFloat()) {
+            from.set(0, new JsonPrimitive(from.get(0).getAsFloat() + 0.01F));
+            to.set(0, new JsonPrimitive(to.get(0).getAsFloat() + 0.01F));
+        }
     }
 
     private void resinClump() {
@@ -289,13 +457,13 @@ final class ReduxContentProvider {
                 """);
         save("assets/minecraft-redux/blockstates/resin_clump.json", state);
         asset("models/block/resin_clump", """
-                {"textures":{"particle":"minecraft:block/honeycomb_block","resin":"minecraft:block/honeycomb_block"},
+                {"textures":{"particle":"minecraft-redux:block/resin_clump","resin":"minecraft-redux:block/resin_clump"},
                 "elements":[{"from":[3,4,0],"to":[12,12,0.7],"faces":{"south":{"texture":"#resin"}}},
                 {"from":[6,2,0],"to":[10,9,1.1],"faces":{"south":{"texture":"#resin"}}},
                 {"from":[2,8,0],"to":[6,13,1.45],"faces":{"south":{"texture":"#resin"}}}]}
                 """);
         asset("models/item/resin_clump", """
-                {"parent":"minecraft:item/generated","textures":{"layer0":"minecraft:item/honeycomb"}}
+                {"parent":"minecraft:item/generated","textures":{"layer0":"minecraft-redux:item/resin_clump"}}
                 """);
     }
 
@@ -304,9 +472,9 @@ final class ReduxContentProvider {
         for (boolean active : List.of(false, true)) {
             String name = "creaking_heart" + (active ? "_active" : "");
             asset("models/block/" + name, """
-                    {"parent":"minecraft:block/cube_column","textures":{"end":"minecraft:block/stripped_birch_log_top",
-                    "side":"%s"}}
-                    """.formatted(active ? "minecraft:block/honeycomb_block" : "minecraft:block/stripped_birch_log"));
+                    {"parent":"minecraft:block/cube_column","textures":{"end":"minecraft-redux:block/creaking_heart_top_%s",
+                    "side":"minecraft-redux:block/creaking_heart_%s"}}
+                    """.formatted(active ? "awake" : "dormant", active ? "awake" : "dormant"));
             for (String axis : List.of("x", "y", "z")) {
                 var variant = new JsonObject();
                 variant.addProperty("model", "minecraft-redux:block/" + name);
@@ -318,8 +486,12 @@ final class ReduxContentProvider {
         var state = new JsonObject();
         state.add("variants", variants);
         save("assets/minecraft-redux/blockstates/creaking_heart.json", state);
+        asset("models/block/creaking_heart_item", """
+                {"parent":"minecraft:block/cube_column","textures":{"end":"minecraft-redux:block/creaking_heart_top",
+                "side":"minecraft-redux:block/creaking_heart"}}
+                """);
         asset("models/item/creaking_heart", """
-                {"parent":"minecraft-redux:block/creaking_heart"}
+                {"parent":"minecraft-redux:block/creaking_heart_item"}
                 """);
     }
 
@@ -327,10 +499,11 @@ final class ReduxContentProvider {
         var variants = new JsonObject();
         for (String part : List.of("head", "foot")) {
             addHorizontalVariants(variants, "part=" + part, "straw_bed_" + part);
-            String base = cuboid(0, 0, 0, 16, 4, 16);
-            String elements = part.equals("head") ? base + "," + cuboid(1, 4, 1, 15, 5, 7) : base;
+            String base = cuboid(0, 0, 0, 16, 4, 16).replace("#surface", "minecraft-redux:block/straw_bed");
+            String elements = part.equals("head") ? base + "," + cuboid(1, 4, 1, 15, 5, 7)
+                    .replace("#surface", "minecraft-redux:block/straw_bed") : base;
             asset("models/block/straw_bed_" + part, """
-                    {"textures":{"particle":"minecraft:block/hay_block_side","surface":"minecraft:block/hay_block_side"},
+                    {"textures":{"particle":"minecraft-redux:block/straw_bed_particle","surface":"minecraft-redux:block/straw_bed"},
                     "elements":[%s]}
                     """.formatted(elements));
         }

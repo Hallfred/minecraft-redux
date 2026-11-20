@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft-redux:block/stunted_red_shrub"
+    "layer0": "minecraft-redux:block/red_shrub"
   }
 }

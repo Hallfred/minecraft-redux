@@ -18,12 +18,12 @@ final class MaterialTextures {
         path("limestone_bricks", "limestone/brick_limestone");
         path("cobbled_limestone", "limestone/cobbled_limestone");
         path("carved_limestone", "limestone/carved_limestone");
-        path("cinnabar", "red_rock");
-        PATHS.put("minecraft-redux:block/cinnabar_bricks", "minecraft:block/red_nether_bricks");
-        PATHS.put("minecraft-redux:block/chiseled_cinnabar", "minecraft:block/chiseled_nether_bricks");
-        PATHS.put("minecraft-redux:block/sulfur", "minecraft:block/yellow_terracotta");
-        PATHS.put("minecraft-redux:block/sulfur_bricks", "minecraft:block/mud_bricks");
-        PATHS.put("minecraft-redux:block/chiseled_sulfur", "minecraft:block/chiseled_sandstone");
+        path("cinnabar", "cinnabar");
+        path("cinnabar_bricks", "cinnabar_bricks");
+        path("chiseled_cinnabar", "chiseled_cinnabar");
+        path("sulfur", "sulfur");
+        path("sulfur_bricks", "sulfur_bricks");
+        path("chiseled_sulfur", "chiseled_sulfur");
     }
 
     private static void path(String name, String asset) {

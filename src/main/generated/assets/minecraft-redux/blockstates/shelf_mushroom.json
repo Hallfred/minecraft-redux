@@ -1,48 +1,33 @@
 {
   "variants": {
-    "facing=east,amount=1": {
-      "model": "minecraft-redux:block/shelf_mushroom_1",
+    "facing=east,age=0": {
+      "model": "minecraft-redux:block/shelf_mushroom_stage0",
       "y": 90
     },
-    "facing=east,amount=2": {
-      "model": "minecraft-redux:block/shelf_mushroom_2",
+    "facing=east,age=1": {
+      "model": "minecraft-redux:block/shelf_mushroom_stage1",
       "y": 90
     },
-    "facing=east,amount=3": {
-      "model": "minecraft-redux:block/shelf_mushroom_3",
-      "y": 90
+    "facing=north,age=0": {
+      "model": "minecraft-redux:block/shelf_mushroom_stage0"
     },
-    "facing=north,amount=1": {
-      "model": "minecraft-redux:block/shelf_mushroom_1"
+    "facing=north,age=1": {
+      "model": "minecraft-redux:block/shelf_mushroom_stage1"
     },
-    "facing=north,amount=2": {
-      "model": "minecraft-redux:block/shelf_mushroom_2"
-    },
-    "facing=north,amount=3": {
-      "model": "minecraft-redux:block/shelf_mushroom_3"
-    },
-    "facing=south,amount=1": {
-      "model": "minecraft-redux:block/shelf_mushroom_1",
+    "facing=south,age=0": {
+      "model": "minecraft-redux:block/shelf_mushroom_stage0",
       "y": 180
     },
-    "facing=south,amount=2": {
-      "model": "minecraft-redux:block/shelf_mushroom_2",
+    "facing=south,age=1": {
+      "model": "minecraft-redux:block/shelf_mushroom_stage1",
       "y": 180
     },
-    "facing=south,amount=3": {
-      "model": "minecraft-redux:block/shelf_mushroom_3",
-      "y": 180
-    },
-    "facing=west,amount=1": {
-      "model": "minecraft-redux:block/shelf_mushroom_1",
+    "facing=west,age=0": {
+      "model": "minecraft-redux:block/shelf_mushroom_stage0",
       "y": 270
     },
-    "facing=west,amount=2": {
-      "model": "minecraft-redux:block/shelf_mushroom_2",
-      "y": 270
-    },
-    "facing=west,amount=3": {
-      "model": "minecraft-redux:block/shelf_mushroom_3",
+    "facing=west,age=1": {
+      "model": "minecraft-redux:block/shelf_mushroom_stage1",
       "y": 270
     }
   }

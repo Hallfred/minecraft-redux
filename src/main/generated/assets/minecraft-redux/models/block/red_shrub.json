@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cross",
   "textures": {
-    "cross": "minecraft-redux:block/stunted_red_shrub"
+    "cross": "minecraft-redux:block/red_shrub"
   }
 }

@@ -73,6 +73,15 @@ public record WoodSet(String name, String displayName, TreeContent tree, Block p
             }
             return new Assets(paths);
         }
+        public static Assets uploadedRoot(String name, Map<String, String> overrides) {
+            var paths = new LinkedHashMap<String, String>();
+            for (String part : PARTS) {
+                paths.put("minecraft-redux:block/" + name + "_" + part,
+                        "minecraft-redux:block/" + overrides.getOrDefault(part, name + "_" + part));
+            }
+            paths.put("minecraft-redux:item/" + name + "_door", "minecraft-redux:item/" + name + "_door");
+            return new Assets(paths);
+        }
         public static Assets reuse(String name, String source, Map<String, String> overrides) {
             var paths = new LinkedHashMap<String, String>();
             for (String part : PARTS) {

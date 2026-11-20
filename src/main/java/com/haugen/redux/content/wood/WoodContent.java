@@ -18,14 +18,11 @@ public final class WoodContent {
     public static final WoodSet PALE_OAK = add(WoodSet.register("Pale Oak",
             TreeContent.register("pale_oak", TreeContent.Profile.DECIDUOUS, TreeContent.Assets.OAK_TEMPLATE,
                     "pale_oak_tree", CreativeModeTabs.NATURAL_BLOCKS),
-            WoodSet.Assets.reuse("pale_oak", "birch", Map.of("log", "stripped_birch_log",
-                    "log_top", "stripped_birch_log_top", "leaves", "flowering_azalea_leaves")), WoodSet.Fallbacks.OAK));
+            WoodSet.Assets.uploadedRoot("pale_oak", Map.of()), WoodSet.Fallbacks.OAK));
     public static final WoodSet POPLAR = add(WoodSet.register("Poplar",
             TreeContent.register("poplar", TreeContent.Profile.DECIDUOUS, TreeContent.Assets.OAK_TEMPLATE,
                     "poplar_tree", CreativeModeTabs.NATURAL_BLOCKS),
-            WoodSet.Assets.reuse("poplar", "birch", Map.of("log", "stripped_jungle_log",
-                    "log_top", "stripped_jungle_log_top", "planks", "jungle_planks", "door_bottom", "jungle_door_bottom",
-                    "door_top", "jungle_door_top", "door", "jungle_door", "trapdoor", "jungle_trapdoor")), WoodSet.Fallbacks.OAK));
+            WoodSet.Assets.uploadedRoot("poplar", Map.of("leaves", "orange_poplar_leaves")), WoodSet.Fallbacks.OAK));
 
     private WoodContent() {
     }

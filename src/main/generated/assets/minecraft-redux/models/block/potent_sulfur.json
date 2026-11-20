@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "minecraft-redux:block/steam_vent_top"
+    "all": "minecraft-redux:block/potent_sulfur"
   }
 }

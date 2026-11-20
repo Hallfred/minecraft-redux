@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/button",
   "textures": {
-    "texture": "minecraft:block/birch_planks"
+    "texture": "minecraft-redux:block/pale_oak_planks"
   }
 }

@@ -1,0 +1,39 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "uv": [
+            0,
+            6,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            0,
+            6,
+            16,
+            16
+          ]
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        10,
+        1
+      ]
+    }
+  ],
+  "textures": {
+    "side": "minecraft-redux:block/pale_moss_carpet_side_small"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/wall_inventory",
   "textures": {
-    "wall": "minecraft-redux:block/red_rock"
+    "wall": "minecraft-redux:block/cinnabar"
   }
 }

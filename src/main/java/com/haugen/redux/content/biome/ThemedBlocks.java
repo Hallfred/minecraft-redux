@@ -1,19 +1,17 @@
 package com.haugen.redux.content.biome;
 
 import com.haugen.redux.MinecraftRedux;
+import com.haugen.redux.block.GeyserBlock;
 import com.haugen.redux.registry.BlockRegistration;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -55,27 +53,14 @@ public final class ThemedBlocks {
         }
     });
     public static final Block FULGURITE = add("fulgurite", new TransparentBlock(copy(Blocks.GLASS).strength(1.5F).lightLevel(state -> 3)));
-    public static final Block STEAM_VENT = add("steam_vent", new Block(copy(Blocks.MAGMA_BLOCK).lightLevel(state -> 6)) {
-        @Override public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
-            launch(entity);
-        }
-        @Override public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-            level.addParticle(ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 0, 0.12, 0);
-        }
-    });
+    public static final Block STEAM_VENT = add("steam_vent",
+            new GeyserBlock(copy(Blocks.MAGMA_BLOCK).lightLevel(state -> 6).randomTicks(), false));
 
     private static BlockBehaviour.Properties copy(Block block) { return BlockBehaviour.Properties.ofFullCopy(block); }
     private static Block material(String name, Block block) { ALL.put(name, block); return block; }
     private static Block add(String name, Block block) {
         ALL.put(name, block);
         return BlockRegistration.withItem(name, block);
-    }
-    public static void launch(Entity entity) {
-        if (!entity.isShiftKeyDown()) {
-            entity.setDeltaMovement(entity.getDeltaMovement().x, Math.max(0.85, entity.getDeltaMovement().y), entity.getDeltaMovement().z);
-            entity.fallDistance = 0;
-            entity.hasImpulse = true;
-        }
     }
     public static void register() {
         com.haugen.redux.content.removal.RetiredBiomeContent.register();

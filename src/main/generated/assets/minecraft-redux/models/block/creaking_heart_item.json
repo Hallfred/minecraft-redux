@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "minecraft-redux:block/creaking_heart_top",
+    "side": "minecraft-redux:block/creaking_heart"
+  }
+}

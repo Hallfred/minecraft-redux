@@ -404,7 +404,11 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
                     else if (y <= waterY) set(level, at, Blocks.WATER);
                     else if (natural(level.getBlockState(at)) || level.getBlockState(at).canBeReplaced()) set(level, at, Blocks.AIR);
                 }
-                if (vent && x == center.getX() && z == center.getZ()) set(level, new BlockPos(x, floorY, z), ThemedBlocks.STEAM_VENT);
+                if (vent && x == center.getX() && z == center.getZ()) {
+                    BlockPos ventPos = new BlockPos(x, floorY, z);
+                    set(level, ventPos, ThemedBlocks.STEAM_VENT);
+                    level.scheduleTick(ventPos, ThemedBlocks.STEAM_VENT, 1);
+                }
             } else {
                 // Low banks gradually rejoin the original slope instead of forming a flat circular rim.
                 int top = (int)Math.round(mix(waterY + 1, ground.getY(), smooth(waterEdge, 1.15, radius)));

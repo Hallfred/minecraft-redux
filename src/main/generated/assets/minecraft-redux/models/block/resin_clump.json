@@ -53,7 +53,7 @@
     }
   ],
   "textures": {
-    "particle": "minecraft:block/honeycomb_block",
-    "resin": "minecraft:block/honeycomb_block"
+    "particle": "minecraft-redux:block/resin_clump",
+    "resin": "minecraft-redux:block/resin_clump"
   }
 }

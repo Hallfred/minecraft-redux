@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cross",
   "textures": {
-    "cross": "minecraft:block/birch_sapling"
+    "cross": "minecraft-redux:block/poplar_sapling"
   }
 }

@@ -10,6 +10,7 @@ import com.haugen.redux.client.entity.renderer.ReduxEndermanRenderer;
 import com.haugen.redux.client.entity.renderer.ReduxSquidRenderer;
 import com.haugen.redux.client.event.RegisterParticlesEvent;
 import com.haugen.redux.client.particle.FreezingTotemParticle;
+import com.haugen.redux.client.particle.FireflyParticle;
 import com.haugen.redux.client.particle.IllusionTotemParticle;
 import com.haugen.redux.client.util.TotemEffects;
 import com.haugen.redux.content.plant.ReduxPlants;
@@ -40,6 +41,7 @@ public class MinecraftReduxClient implements ClientModInitializer {
         RegisterParticlesEvent.EVENT.addListener(event -> {
             event.register(ReduxParticleTypes.TOTEM_OF_FREEZING.get(), FreezingTotemParticle.Factory::new);
             event.register(ReduxParticleTypes.TOTEM_OF_ILLUSION.get(), IllusionTotemParticle.Factory::new);
+            event.register(ReduxParticleTypes.FIREFLY.get(), FireflyParticle.Factory::new);
         });
 
     }
@@ -61,17 +63,18 @@ public class MinecraftReduxClient implements ClientModInitializer {
         }
         BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.haugen.redux.content.plant.BiomePlants.CATTAIL, com.haugen.redux.content.plant.BiomePlants.GOLDEN_GRASS);
         DropBlocks.CROSS_MODELS.forEach(block -> BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout()));
+        BlockRenderLayerMap.INSTANCE.putBlock(DropBlocks.SULFUR_SPIKE, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(DropBlocks.WILDFLOWERS, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(DropBlocks.RESIN_CLUMP, RenderType.cutout());
-        DropBlocks.POPLAR_FOLIAGE.forEach((leaf, color) -> {
-            BlockRenderLayerMap.INSTANCE.putBlock(leaf, RenderType.cutoutMipped());
-            ColorProviderRegistry.BLOCK.register((state, level, pos, tint) -> color, leaf);
-            ColorProviderRegistry.ITEM.register((stack, tint) -> color, leaf.asItem());
-        });
+        DropBlocks.POPLAR_FOLIAGE.keySet().forEach(leaf ->
+                BlockRenderLayerMap.INSTANCE.putBlock(leaf, RenderType.cutoutMipped()));
         ColorProviderRegistry.ITEM.register((stack, tint) -> 0xA2C9DC, DropMobs.BLUE_EGG);
         ColorProviderRegistry.ITEM.register((stack, tint) -> 0xB17C52, DropMobs.BROWN_EGG);
         ColorProviderRegistry.BLOCK.register((state, level, pos, tint) -> level == null || pos == null
-                ? GrassColor.getDefaultColor() : BiomeColors.getAverageGrassColor(level, pos), DropBlocks.WILDFLOWERS);
+                ? GrassColor.getDefaultColor() : BiomeColors.getAverageGrassColor(level, pos),
+                DropBlocks.WILDFLOWERS, DropBlocks.BUSH);
+        ColorProviderRegistry.ITEM.register((stack, tint) -> tint == 0 ? GrassColor.getDefaultColor() : -1,
+                DropBlocks.BUSH.asItem());
         net.minecraft.core.registries.BuiltInRegistries.BLOCK.stream().filter(block -> net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals("minecraft-redux") && block instanceof net.minecraft.world.level.block.FlowerPotBlock).forEach(block -> BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout()));
         ColorProviderRegistry.BLOCK.register((state, level, pos, tint) -> level != null && pos != null
                 ? BiomeColors.getAverageGrassColor(level, pos) : GrassColor.getDefaultColor(), com.haugen.redux.content.plant.BiomePlants.CATTAIL);

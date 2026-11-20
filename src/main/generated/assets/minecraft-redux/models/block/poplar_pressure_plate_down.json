@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/pressure_plate_down",
   "textures": {
-    "texture": "minecraft:block/jungle_planks"
+    "texture": "minecraft-redux:block/poplar_planks"
   }
 }
