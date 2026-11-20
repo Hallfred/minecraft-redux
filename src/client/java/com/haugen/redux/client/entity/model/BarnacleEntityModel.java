@@ -4,7 +4,6 @@ import com.haugen.redux.client.entity.animation.BarnacleAnimations;
 import com.haugen.redux.client.entity.renderer.BarnacleEntityRenderer;
 import com.haugen.redux.entity.BarnacleEntity;
 import net.minecraft.client.animation.AnimationDefinition;
-import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
@@ -15,7 +14,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 
-public final class BarnacleEntityModel<T extends BarnacleEntity> extends HierarchicalModel<T> {
+public final class BarnacleEntityModel<T extends BarnacleEntity> extends PoseResettingModel<T> {
     private static final String MODEL_PART_BODY = "body";
     private static final String MODEL_PART_HEAD = "head";
     private static final String MODEL_PART_TENTACLE = "tentacle";
@@ -97,7 +96,7 @@ public final class BarnacleEntityModel<T extends BarnacleEntity> extends Hierarc
 
     public void setupAnim(T barnacle, float limbSwing, float limbSwingAmount, float ageInTicks, float headYaw, float headPitch) {
 
-        this.root().getAllParts().forEach(ModelPart::resetPose);
+        resetPose();
 
         this.updateKeyframeAnimations(barnacle.idleAnimationState, barnacle.tentacleAttackAnimationState, barnacle.attackAnimationState, limbSwing, limbSwingAmount, ageInTicks);
 

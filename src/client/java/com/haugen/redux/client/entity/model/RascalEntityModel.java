@@ -2,12 +2,11 @@ package com.haugen.redux.client.entity.model;
 
 import com.haugen.redux.client.entity.model.animation.KeyframeModelAnimator;
 import com.haugen.redux.entity.RascalEntity;
-import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 
-public final class RascalEntityModel<T extends RascalEntity> extends HierarchicalModel<T> {
+public final class RascalEntityModel<T extends RascalEntity> extends PoseResettingModel<T> {
     private static final String MODEL_PART_HEAD = "head";
     private static final String MODEL_PART_BODY = "body";
     private static final String MODEL_PART_BAG = "bag";
@@ -57,7 +56,7 @@ public final class RascalEntityModel<T extends RascalEntity> extends Hierarchica
 
     public void setupAnim(T rascal, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
 
-        this.root().getAllParts().forEach(ModelPart::resetPose);
+        resetPose();
         this.updateAnimations(rascal, limbAngle, limbDistance, animationProgress);
     }
 

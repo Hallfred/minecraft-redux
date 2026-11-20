@@ -3,12 +3,11 @@ package com.haugen.redux.client.entity.model;
 import com.haugen.redux.client.entity.model.animation.KeyframeModelAnimator;
 import com.haugen.redux.entity.MaulerEntity;
 import com.haugen.redux.entity.animation.MaulerAnimations;
-import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 
-public final class MaulerEntityModel<T extends MaulerEntity> extends HierarchicalModel<T> {
+public final class MaulerEntityModel<T extends MaulerEntity> extends PoseResettingModel<T> {
     private static final String MODEL_PART_HEAD = "head";
     private static final String MODEL_PART_UPPER_JAW = "upperJaw";
     private static final String MODEL_PART_LOWER_JAW = "lowerJaw";
@@ -61,7 +60,7 @@ public final class MaulerEntityModel<T extends MaulerEntity> extends Hierarchica
 
     public void setupAnim(T mauler, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
 
-        this.root().getAllParts().forEach(ModelPart::resetPose);
+        resetPose();
         this.updateKeyframeAnimations(mauler, limbAngle, limbDistance, animationProgress);
 
     }

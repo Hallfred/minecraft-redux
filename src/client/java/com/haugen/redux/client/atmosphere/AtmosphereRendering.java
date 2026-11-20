@@ -1,11 +1,15 @@
 package com.haugen.redux.client.atmosphere;
 
 import com.haugen.redux.MinecraftRedux;
+import com.mojang.blaze3d.pipeline.MainTarget;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.pipeline.TextureTarget;
+import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
@@ -13,23 +17,28 @@ import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.PostPass;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceProvider;
 import org.joml.Matrix4f;
+import org.lwjgl.opengl.ARBTextureBarrier;
+import org.lwjgl.opengl.GL;
 import org.lwjgl.opengl.GL11;
+import org.lwjgl.opengl.GL30;
 
 /** World-only presentation; never replaces spectator post effects or processes the HUD/hand. */
 public final class AtmosphereRendering {
     private static final WaterSurfaceFog WATER = new WaterSurfaceFog();
     private static final List<PostPass> PASSES = new ArrayList<>(4);
     private static final Matrix4f INVERSE_PROJECTION = new Matrix4f();
-    private static RenderTarget bloom, blur, graded;
+    private static RenderTarget bloom, blur, compositeOutput, sceneTarget;
     private static PostPass extract, composite;
-    private static int width, height;
+    private static int width, height, sceneTexture;
     private static boolean failed;
 
     public static void register() {
@@ -49,14 +58,25 @@ public final class AtmosphereRendering {
         ClientLifecycleEvents.CLIENT_STOPPING.register(client -> resetOnRenderThread());
     }
 
+    public static void invalidateWaterColumn(ClientLevel level, int x, int z) {
+        WATER.invalidateColumn(level, x, z);
+    }
+
+    public static void invalidateWaterChunk(ClientLevel level, int x, int z) {
+        WATER.invalidateChunk(level, x, z);
+    }
+
     private static void renderPresentation(WorldRenderContext context, boolean glow, boolean grade) {
         if (failed) return;
         var client = Minecraft.getInstance();
         var main = client.getMainRenderTarget();
         if (main.viewWidth < 4 || main.viewHeight < 4) return;
         try {
-            if (composite == null || width != main.viewWidth || height != main.viewHeight) {
+            if (composite == null || sceneTarget != main || sceneTexture != main.getColorTextureId()
+                    || width != main.viewWidth || height != main.viewHeight) {
                 close();
+                sceneTarget = main;
+                sceneTexture = main.getColorTextureId();
                 width = main.viewWidth;
                 height = main.viewHeight;
                 // 1.21.1's effect loader assumes minecraft: for program paths; keep our assets owned by Redux.
@@ -65,16 +85,17 @@ public final class AtmosphereRendering {
                                 ? MinecraftRedux.id(id.getPath()) : id);
                 bloom = new TextureTarget(Math.max(1, width / 4), Math.max(1, height / 4), false, Minecraft.ON_OSX);
                 blur = new TextureTarget(Math.max(1, width / 4), Math.max(1, height / 4), false, Minecraft.ON_OSX);
-                graded = new TextureTarget(width, height, false, Minecraft.ON_OSX);
                 bloom.setFilterMode(GL11.GL_LINEAR);
                 blur.setFilterMode(GL11.GL_LINEAR);
                 extract = pass(programs, "bloom_extract", main, bloom);
                 extract.addAuxAsset("DepthSampler", main::getDepthTextureId, width, height);
                 pass(programs, "bloom_blur", bloom, blur).getEffect().safeGetUniform("Direction").set(1F, 0F);
                 pass(programs, "bloom_blur", blur, bloom).getEffect().safeGetUniform("Direction").set(0F, 1F);
-                composite = pass(programs, "color_grade", main, graded);
+                compositeOutput = compositeTarget(main, client);
+                composite = pass(programs, "color_grade", main, compositeOutput);
                 composite.addAuxAsset("BloomSampler", bloom::getColorTextureId, bloom.width, bloom.height);
                 composite.addAuxAsset("DepthSampler", main::getDepthTextureId, width, height);
+                composite.getEffect().safeGetUniform("InPlace").set(compositeOutput instanceof SceneColorAttachment ? 1 : 0);
             }
             var config = AtmosphereConfig.INSTANCE;
             INVERSE_PROJECTION.set(context.projectionMatrix()).invert();
@@ -98,10 +119,20 @@ public final class AtmosphereRendering {
                 for (int i = 0; i < 3; i++) PASSES.get(i).process(0);
                 main.setFilterMode(GL11.GL_NEAREST);
             }
-            composite.process(0);
-            main.bindWrite(true);
-            // Copy color only; scene depth remains available to subsequent renderers.
-            graded.blitToScreen(width, height);
+            if (compositeOutput instanceof SceneColorAttachment) {
+                // One fetch from the same pixel per fragment. Depth is absent from the draw FBO.
+                ARBTextureBarrier.glTextureBarrier();
+                RenderSystem.colorMask(true, true, true, false);
+                try {
+                    composite.process(0);
+                } finally {
+                    RenderSystem.colorMask(true, true, true, true);
+                }
+            } else {
+                composite.process(0);
+                main.bindWrite(true);
+                compositeOutput.blitToScreen(width, height);
+            }
         } catch (IOException | RuntimeException exception) {
             close();
             failed = true;
@@ -113,6 +144,75 @@ public final class AtmosphereRendering {
             RenderSystem.disableBlend();
             RenderSystem.depthMask(true);
             RenderSystem.enableDepthTest();
+        }
+    }
+
+    private static RenderTarget compositeTarget(RenderTarget main, Minecraft client) {
+        var capabilities = GL.getCapabilities();
+        if ((capabilities.OpenGL45 || capabilities.GL_ARB_texture_barrier)
+                && main instanceof MainTarget
+                && main.width == main.viewWidth && main.height == main.viewHeight
+                && bundledShaders(client)) {
+            var attachment = new SceneColorAttachment(main);
+            try {
+                attachment.checkStatus();
+                return attachment;
+            } catch (RuntimeException failure) {
+                attachment.destroyBuffers();
+                MinecraftRedux.LOGGER.debug("Could not attach scene color for in-place compositing", failure);
+            }
+        }
+        return new TextureTarget(main.viewWidth, main.viewHeight, false, Minecraft.ON_OSX);
+    }
+
+    private static boolean bundledShaders(Minecraft client) {
+        // In-place feedback is safe only with the bundled vertex coverage, blend mode and texel fetch.
+        var resources = client.getResourceManager();
+        var mod = FabricLoader.getInstance().getModContainer(MinecraftRedux.MOD_ID).orElseThrow();
+        try {
+            for (String file : List.of("color_grade.json", "color_grade.fsh", "fullscreen.vsh")) {
+                var id = MinecraftRedux.id("shaders/program/redux/" + file);
+                var bundled = mod.findPath("assets/" + id.getNamespace() + "/" + id.getPath());
+                if (bundled.isEmpty() || !matches(resources, id, Files.readAllBytes(bundled.get()))) return false;
+            }
+            // A resource pack may also customize the vanilla copy being skipped.
+            var vanilla = client.getVanillaPackResources();
+            for (String suffix : List.of(".json", ".fsh", ".vsh")) {
+                var id = ResourceLocation.withDefaultNamespace("shaders/core/blit_screen" + suffix);
+                var bundled = vanilla.getResource(PackType.CLIENT_RESOURCES, id);
+                if (bundled == null) return false;
+                try (var stream = bundled.get()) {
+                    if (!matches(resources, id, stream.readAllBytes())) return false;
+                }
+            }
+        } catch (IOException failure) {
+            return false;
+        }
+        return true;
+    }
+
+    private static boolean matches(ResourceManager resources, ResourceLocation id, byte[] bundled) throws IOException {
+        var active = resources.getResource(id);
+        if (active.isEmpty()) return false;
+        try (var stream = active.get().open()) {
+            return Arrays.equals(stream.readAllBytes(), bundled);
+        }
+    }
+
+    private static final class SceneColorAttachment extends RenderTarget {
+        SceneColorAttachment(RenderTarget scene) {
+            super(false);
+            width = viewWidth = scene.viewWidth;
+            height = viewHeight = scene.viewHeight;
+            frameBufferId = GlStateManager.glGenFramebuffers();
+            bindWrite(false);
+            // RenderTarget owns the FBO only. Leave its texture IDs unset so destroyBuffers cannot delete scene textures.
+            GlStateManager._glFramebufferTexture2D(GL30.GL_FRAMEBUFFER, GL30.GL_COLOR_ATTACHMENT0,
+                    GL11.GL_TEXTURE_2D, scene.getColorTextureId(), 0);
+        }
+
+        @Override public void clear(boolean onOsx) {
+            // Preserve the source texels until the fragment shader fetches them.
         }
     }
 
@@ -135,10 +235,11 @@ public final class AtmosphereRendering {
         PASSES.clear();
         if (bloom != null) bloom.destroyBuffers();
         if (blur != null) blur.destroyBuffers();
-        if (graded != null) graded.destroyBuffers();
+        if (compositeOutput != null) compositeOutput.destroyBuffers();
         bloom = null;
         blur = null;
-        graded = null;
+        compositeOutput = sceneTarget = null;
+        sceneTexture = 0;
         extract = composite = null;
         width = height = 0;
     }

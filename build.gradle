@@ -1,3 +1,5 @@
+import com.haugen.redux.datagen.GenerationInputs
+
 plugins {
     id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
     id 'maven-publish'
@@ -110,41 +112,23 @@ def verifyAdvancements = tasks.register('verifyAdvancements', com.github.gradle.
     script = file('scripts/generate-advancements.mjs')
     args = ['--check']
 }
-tasks.named('runDatagen') { dependsOn generateAdvancements }
+tasks.named('runDatagen', JavaExec) {
+    dependsOn generateAdvancements
+    systemProperty 'redux.datagen.continentalSurvey', providers.gradleProperty('continentalSurvey').getOrElse('false')
+}
 tasks.named('processResources') { mustRunAfter generateAdvancements }
 
-def generationRoots = ['src/main/resources', 'src/main/java', 'src/client/java/com/haugen/redux/datagen']
-def generationFiles = ['build.gradle', 'scripts/generate-advancements.mjs']
 def generationManifest = file('src/main/generated/redux/datagen-inputs.json')
 def generationProject = projectDir.toPath()
-def generationTrees = generationRoots.collect { fileTree(it) }
-def generationSingles = generationFiles.collect { file(it) }
 def verifyGeneratedTags = tasks.register('verifyGeneratedTags') {
     group = 'verification'
     description = 'Rejects generated data with edited, added or deleted inputs.'
-    inputs.files(generationTrees)
-    inputs.files(generationSingles)
+    inputs.files(GenerationInputs.DIRECTORIES.collect { fileTree(it) })
+    inputs.files(GenerationInputs.FILES.collect { file(it) })
     inputs.file(generationManifest).optional()
     doLast {
         if (!generationManifest.isFile()) throw new GradleException('Missing generated input manifest. Run ./gradlew runDatagen.')
-        def hashes = new TreeMap<String, String>()
-        def digest = { File source ->
-            def bytes = source.bytes
-            if (source.name ==~ /.*\.(java|json|mcmeta|properties|txt|gradle|mjs|accesswidener)$/)
-                bytes = new String(bytes, 'UTF-8').replace('\r\n', '\n').getBytes('UTF-8')
-            java.security.MessageDigest.getInstance('SHA-256').digest(bytes).encodeHex().toString()
-        }
-        generationTrees.eachWithIndex { tree, index ->
-            def filesByPath = new TreeMap<String, String>()
-            tree.files.each { source ->
-                def relative = generationProject.relativize(source.toPath()).toString().replace('\\', '/')
-                filesByPath[relative] = digest(source)
-            }
-            def summary = filesByPath.collect { path, hash -> path + '\u0000' + hash + '\n' }.join('')
-            hashes[generationRoots[index]] = java.security.MessageDigest.getInstance('SHA-256')
-                    .digest(summary.getBytes('UTF-8')).encodeHex().toString()
-        }
-        generationSingles.eachWithIndex { source, index -> hashes[generationFiles[index]] = digest(source) }
+        def hashes = GenerationInputs.snapshot(generationProject)
         def recorded = new groovy.json.JsonSlurper().parse(generationManifest)
         if (recorded != hashes) {
             def changed = (recorded.keySet() + hashes.keySet()).findAll { recorded[it] != hashes[it] }.sort()

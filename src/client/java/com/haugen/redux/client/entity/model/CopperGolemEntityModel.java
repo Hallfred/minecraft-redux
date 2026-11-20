@@ -5,12 +5,11 @@ import com.haugen.redux.entity.CopperGolemEntity;
 import com.haugen.redux.entity.animation.animator.context.AnimationContextTracker;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationHolder;
 import com.haugen.redux.entity.pose.ReduxEntityPose;
-import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 
-public final class CopperGolemEntityModel<T extends CopperGolemEntity> extends HierarchicalModel<T> {
+public final class CopperGolemEntityModel<T extends CopperGolemEntity> extends PoseResettingModel<T> {
     private static final String MODEL_PART_BODY = "body";
     private static final String MODEL_PART_LEFT_ARM = "leftArm";
     private static final String MODEL_PART_RIGHT_ARM = "rightArm";
@@ -72,7 +71,7 @@ public final class CopperGolemEntityModel<T extends CopperGolemEntity> extends H
             animationProgress = copperGolem.tickCount;
         }
 
-        this.root().getAllParts().forEach(ModelPart::resetPose);
+        resetPose();
         this.setHeadAngle(headYaw);
 
         if (copperGolem.isOxidized()) {

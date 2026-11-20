@@ -29,20 +29,17 @@ final class ReduxThemedDataProvider implements DataProvider {
         this.cache = cache;
         tag("block", "minecraft", "mineable/shovel", "scree", "peat_mud", "peat_farmland");
         tag("block", "minecraft", "mineable/pickaxe", "marble", "marble_bricks", "marble_pillar", "spring_limestone", "steam_vent",
-                "fulgurite");
+                "fulgurite", "smooth_basalt_iron_ore");
         tag("block", "minecraft", "needs_diamond_tool");
-        tag("block", "minecraft", "dirt", "luminous_moss", "peat_mud");
+        tag("block", "minecraft", "dirt", "luminous_moss", "peat_mud", "yellow_moss", "orange_moss", "red_moss");
         tag("block", "minecraft", "mushroom_grow_block", "luminous_moss");
         tag("block", "minecraft", "bamboo_plantable_on", "peat_mud");
-        tag("block", "minecraft", "replaceable_by_trees");
+        tag("block", "minecraft", "replaceable_by_trees", "yellow_shrub", "orange_shrub", "stunted_red_shrub");
         tag("block", "minecraft", "flower_pots", "potted_golden_grass");
         tag("block", "minecraft", "mineable/hoe", "yellow_moss", "orange_moss", "red_moss");
-        tag("block", "minecraft", "dirt", "yellow_moss", "orange_moss", "red_moss");
-        tag("block", "minecraft", "mineable/pickaxe", "smooth_basalt_iron_ore");
         tag("block", "minecraft", "needs_stone_tool", "smooth_basalt_iron_ore");
         tag("block", "minecraft", "iron_ores", "smooth_basalt_iron_ore");
         tag("item", "minecraft", "iron_ores", "smooth_basalt_iron_ore");
-        tag("block", "minecraft", "replaceable_by_trees", "yellow_shrub", "orange_shrub", "stunted_red_shrub");
         JsonObject lang = new JsonObject();
         ThemedBlocks.ALL.keySet().forEach(name -> lang.addProperty("block.minecraft-redux." + name, title(name)));
         ReduxBiomes.definitions().forEach(definition -> lang.addProperty("biome.minecraft-redux." + definition.name(), title(definition.name())));

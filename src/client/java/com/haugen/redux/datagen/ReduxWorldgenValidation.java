@@ -47,11 +47,11 @@ public final class ReduxWorldgenValidation {
 	private ReduxWorldgenValidation() {
 	}
 
-	public static void verify(Path generated) {
-		ReduxContentValidation.verifyAssets(generated);
+	public static void verify(Path generated, Path authored, Path reports) {
+		ReduxContentValidation.verifyAssets(generated, authored);
 		var info = new PackLocationInfo("redux-validation", Component.literal("Redux validation"), PackSource.BUILT_IN, Optional.empty());
 		try (var resources = new MultiPackResourceManager(PackType.SERVER_DATA, List.of(
-				ServerPacksSource.createVanillaPackSource(), new PathPackResources(info, generated.resolveSibling("resources")), new PathPackResources(info, generated)))) {
+				ServerPacksSource.createVanillaPackSource(), new PathPackResources(info, authored), new PathPackResources(info, generated)))) {
 			var registries = RegistryDataLoader.load(resources,
 					RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY), RegistryDataLoader.WORLDGEN_REGISTRIES);
 			ReduxGrapevineValidation.verify(resources, registries);
@@ -62,7 +62,7 @@ public final class ReduxWorldgenValidation {
 					biomeRegistry::getHolder, "tags/worldgen/biome").loadAndBuild(resources);
 			biomeRegistry.bindTags(biomeTags.entrySet().stream().collect(java.util.stream.Collectors.toMap(
 					entry -> net.minecraft.tags.TagKey.create(Registries.BIOME, entry.getKey()), entry -> List.copyOf(entry.getValue()))));
-			ContinentalValidation.verify(generated, registries);
+			ContinentalValidation.verify(reports, registries, Boolean.getBoolean("redux.datagen.continentalSurvey"));
 			verifyPlacementSpread(registries);
 			verifyStructureRarity(registries);
 			verifyStrongholds(registries);

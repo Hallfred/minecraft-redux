@@ -4,7 +4,6 @@ import com.haugen.redux.client.entity.animation.PenguinAnimations;
 import com.haugen.redux.entity.PenguinEntity;
 import com.haugen.redux.util.animation.AnimationMath;
 import net.minecraft.client.animation.AnimationDefinition;
-import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
@@ -12,7 +11,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.AnimationState;
 
 
-public final class PenguinEntityModel<T extends PenguinEntity> extends HierarchicalModel<T> {
+public final class PenguinEntityModel<T extends PenguinEntity> extends PoseResettingModel<T> {
 
 
     private static final String MAIN = "main";
@@ -94,7 +93,7 @@ public final class PenguinEntityModel<T extends PenguinEntity> extends Hierarchi
 
     public void setupAnim(T penguin, float limbSwing, float limbSwingAmount, float ageInTicks, float headYaw, float headPitch) {
 
-        this.root().getAllParts().forEach(ModelPart::resetPose);
+        resetPose();
 
         this.updateKeyframeAnimations(penguin.wingFlapAnimationState, penguin.idleAnimationState, penguin.idleWaterAnimationState, limbSwing, limbSwingAmount, ageInTicks, penguin.isUnderWater(), penguin.isSwimming());
         this.animateSwimming(penguin.getSwimProgress(ageInTicks - penguin.tickCount));

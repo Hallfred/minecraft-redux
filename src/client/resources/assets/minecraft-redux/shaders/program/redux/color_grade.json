@@ -10,6 +10,7 @@
     { "name": "FogRange", "type": "float", "count": 2, "values": [32, 128] },
     { "name": "BloomStrength", "type": "float", "count": 1, "values": [0.08] },
     { "name": "Contrast", "type": "float", "count": 1, "values": [1.12] },
-    { "name": "Vibrance", "type": "float", "count": 1, "values": [0.22] }
+    { "name": "Vibrance", "type": "float", "count": 1, "values": [0.22] },
+    { "name": "InPlace", "type": "int", "count": 1, "values": [0] }
   ]
 }

@@ -32,7 +32,7 @@ jobs:
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
       - name: generate and validate data
-        run: xvfb-run -a ./gradlew runDatagen
+        run: xvfb-run -a ./gradlew runDatagen -PcontinentalSurvey=true
       - name: verify generated data is committed
         run: |
           changes=$(git status --porcelain --untracked-files=all -- src/main/generated src/main/resources/data/minecraft-redux/advancement/redux src/main/resources/data/minecraft-redux/tags/worldgen/biome/advancement_biomes.json src/main/resources/data/minecraft-redux/tags/entity_type/advancement_hostiles.json)

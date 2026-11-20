@@ -114,9 +114,9 @@ public final class ModelPartModelAnimator {
         animateModelPartRotationBasedOnProgress(
                 animationContextTracker,
                 modelPart,
-                targetZ,
+                modelPart.xRot,
                 modelPart.yRot,
-                modelPart.zRot,
+                targetZ,
                 progress
         );
     }
@@ -206,16 +206,16 @@ public final class ModelPartModelAnimator {
             AnimationContextTracker animationContextTracker,
             ModelPart modelPart,
             int currentEntityTick,
-            float targetX,
+            float targetZ,
             int ticks
     ) {
         animateModelPartPositionBasedOnTicks(
                 animationContextTracker,
                 modelPart,
                 currentEntityTick,
-                targetX,
+                modelPart.x,
                 modelPart.y,
-                modelPart.z,
+                targetZ,
                 ticks
         );
     }
@@ -286,8 +286,8 @@ public final class ModelPartModelAnimator {
                 animationContextTracker,
                 modelPart,
                 currentEntityTick,
+                modelPart.xRot,
                 modelPart.yRot,
-                modelPart.zRot,
                 targetZ,
                 ticks
         );

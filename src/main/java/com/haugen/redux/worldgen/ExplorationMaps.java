@@ -3,9 +3,12 @@ package com.haugen.redux.worldgen;
 import com.haugen.redux.MinecraftRedux;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -44,6 +47,14 @@ public final class ExplorationMaps {
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
             var store = STORES.remove(server);
             if (store != null) List.copyOf(store.active.values()).forEach(StructureLocateSearch.Search::cancel);
+        });
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            var store = STORES.get(server);
+            if (store != null) store.renderPreviews();
+        });
+        ServerWorldEvents.UNLOAD.register((server, level) -> {
+            var store = STORES.get(server);
+            if (store != null) store.previews.values().removeIf(preview -> preview.level == level);
         });
     }
 
@@ -139,9 +150,14 @@ public final class ExplorationMaps {
     static final class Store extends SavedData {
         private final Map<Integer, Request> requests = new HashMap<>();
         private final Map<Integer, StructureLocateSearch.Search> active = new HashMap<>();
+        private final LinkedHashMap<Integer, ExplorerMapPreview> previews = new LinkedHashMap<>();
 
         private void queue(ServerLevel level, int id, Request request) {
-            if (active.containsKey(id)) return;
+            if (active.containsKey(id) || previews.containsKey(id)) return;
+            if (request.target != null) {
+                queuePreview(level, id, request);
+                return;
+            }
             var structures = level.registryAccess().registryOrThrow(Registries.STRUCTURE)
                     .getTag(TagKey.create(Registries.STRUCTURE, request.destination));
             if (structures.isEmpty()) {
@@ -155,21 +171,50 @@ public final class ExplorationMaps {
                 // Preserve pending requests on shutdown so the next session can resume them.
                 if (search.isCancelled()) return;
                 if (failure != null) MinecraftRedux.LOGGER.warn("Explorer map {} could not find {}", id, request.destination, failure);
-                finish(level, id, request, found == null ? null : found.getFirst());
+                if (found == null) {
+                    finish(level, id, request, null);
+                } else {
+                    request.target = found.getFirst().immutable();
+                    setDirty();
+                    queuePreview(level, id, request);
+                }
             });
         }
 
-        private void finish(ServerLevel level, int id, Request request, BlockPos target) {
-            request.done = true;
-            request.target = target;
-            setDirty();
-            var center = target == null ? request.origin : target;
-            level.setMapData(new MapId(id), MapItemSavedData.createFresh(center.getX(), center.getZ(), request.zoom, true, true, request.dimension));
-            if (target != null) {
-                var stack = new ItemStack(Items.FILLED_MAP);
-                stack.set(DataComponents.MAP_ID, new MapId(id));
-                MapItem.renderBiomePreviewMap(level, stack);
+        private void queuePreview(ServerLevel level, int id, Request request) {
+            var target = request.target;
+            var data = MapItemSavedData.createFresh(target.getX(), target.getZ(), request.zoom, true, true, request.dimension);
+            previews.put(id, new ExplorerMapPreview(level, data));
+        }
+
+        private void renderPreviews() {
+            if (previews.isEmpty()) return;
+            long deadline = System.nanoTime() + 1_000_000;
+            for (int steps = 0; steps < 64 && !previews.isEmpty() && System.nanoTime() - deadline < 0; steps++) {
+                var entry = previews.pollFirstEntry();
+                int id = entry.getKey();
+                var preview = entry.getValue();
+                try {
+                    if (!preview.step()) {
+                        previews.putLast(id, preview);
+                        continue;
+                    }
+                    finish(preview.level, id, requests.get(id), preview.data);
+                } catch (RuntimeException failure) {
+                    MinecraftRedux.LOGGER.warn("Could not render explorer map {}", id, failure);
+                    finish(preview.level, id, requests.get(id), null);
+                }
             }
+        }
+
+        private void finish(ServerLevel level, int id, Request request, MapItemSavedData data) {
+            if (data == null) {
+                var center = request.target == null ? request.origin : request.target;
+                data = MapItemSavedData.createFresh(center.getX(), center.getZ(), request.zoom, true, true, request.dimension);
+            }
+            level.setMapData(new MapId(id), data);
+            request.done = true;
+            setDirty();
         }
 
         private static Store load(CompoundTag tag, HolderLookup.Provider registries) {

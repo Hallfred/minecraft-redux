@@ -5,6 +5,7 @@ import com.haugen.redux.mixin.StructureLocateChunkAccess;
 import com.haugen.redux.mixin.StructureLocateRingAccess;
 import com.mojang.datafixers.util.Pair;
 import java.time.Duration;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.IdentityHashMap;
@@ -13,11 +14,11 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.PriorityQueue;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionStage;
 import java.util.concurrent.TimeoutException;
-import java.util.stream.IntStream;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
@@ -47,7 +48,7 @@ import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement
 public final class StructureLocateSearch {
     private static final TicketType<Long> TICKET = TicketType.create("redux_structure_locate", Long::compareTo);
     private static final int TICKET_LEVEL = ChunkLevel.byStatus(ChunkStatus.STRUCTURE_STARTS);
-    private static final Map<MinecraftServer, List<Search>> SEARCHES = new IdentityHashMap<>();
+    private static final Map<MinecraftServer, ArrayDeque<Search>> SEARCHES = new IdentityHashMap<>();
     private static long nextTicket;
 
     public static void register() {
@@ -99,7 +100,7 @@ public final class StructureLocateSearch {
     public static Search start(ServerLevel level, HolderSet<Structure> structures, BlockPos origin, int radius, boolean skipKnown) {
         if (!level.getServer().isSameThread()) throw new IllegalStateException("Structure searches must start on the server thread");
         var search = new Search(level, structures, origin, radius, skipKnown);
-        SEARCHES.computeIfAbsent(level.getServer(), server -> new ArrayList<>()).add(search);
+        SEARCHES.computeIfAbsent(level.getServer(), server -> new ArrayDeque<>()).addLast(search);
         return search;
     }
 
@@ -113,16 +114,18 @@ public final class StructureLocateSearch {
     private static void tick(MinecraftServer server) {
         var searches = SEARCHES.get(server);
         if (searches == null) return;
-        // Never wait on a future, including for concentric-ring biome searches.
         long deadline = System.nanoTime() + 2_000_000;
-        for (var search : List.copyOf(searches)) {
+        // Rotate even when the deadline leaves some searches unvisited.
+        int turns = searches.size();
+        while (turns-- > 0 && !searches.isEmpty() && System.nanoTime() - deadline < 0) {
+            var search = searches.removeFirst();
             try {
                 if (search.disconnected.getAsBoolean()) search.cancel();
                 if (!search.result.isDone()) search.advance(deadline);
             } catch (Exception failure) {
                 search.fail(failure);
             }
-            if (search.result.isDone()) searches.remove(search);
+            if (!search.result.isDone()) searches.addLast(search);
         }
         if (searches.isEmpty()) SEARCHES.remove(server);
     }
@@ -142,9 +145,11 @@ public final class StructureLocateSearch {
         private java.util.function.BooleanSupplier disconnected = () -> false;
         private Object sender;
         private int ringGroup, spreadGroup, distance;
-        private Iterator<ChunkPos> positions;
+        private RingCandidates ringCandidates;
+        private SpreadCandidates spreadCandidates;
         private boolean foundOnRing;
-        private record Pending(Group group, ChunkPos pos, CompletableFuture<ChunkResult<ChunkAccess>> future, ChunkTicket lease) {}
+        private record Pending(Group group, Iterator<Holder<Structure>> holders,
+                               CompletableFuture<ChunkResult<ChunkAccess>> future, ChunkTicket lease) {}
         private Pending pending;
         private Pair<BlockPos, Holder<Structure>> best;
         private StructureStart bestStart;
@@ -173,11 +178,13 @@ public final class StructureLocateSearch {
             if (!level.getServer().isSameThread()) { level.getServer().execute(this::cancel); return; }
             if (result.isDone()) return;
             release();
+            ringCandidates = null;
             result.cancel(false);
         }
 
         private void fail(Throwable failure) {
             release();
+            ringCandidates = null;
             result.completeExceptionally(failure);
         }
 
@@ -186,73 +193,90 @@ public final class StructureLocateSearch {
                 fail(new TimeoutException("Structure search exceeded two minutes"));
                 return;
             }
-            for (int steps = 0; steps < 16 && System.nanoTime() < deadline && !result.isDone(); steps++) {
+            for (int steps = 0; steps < 16 && System.nanoTime() - deadline < 0 && !result.isDone(); steps++) {
                 if (pending != null) {
                     if (!pending.future().isDone()) return;
-                    var chunk = pending.future().getNow(null).orElseThrow(() -> new IllegalStateException("Structure search chunk unloaded"));
-                    for (var holder : pending.group().structures) {
-                        var start = chunk.getStartForStructure(holder.value());
-                        if (start == null || !start.isValid() || skipKnown && !start.canBeReferenced()) continue;
-                        var found = Pair.of(pending.group().placement.getLocatePos(start.getChunkPos()), holder);
-                        if (best == null || origin.distSqr(found.getFirst()) < origin.distSqr(best.getFirst())) {
-                            best = found;
-                            bestStart = start;
-                        }
-                        if (ringGroup < rings.size()) ringGroup++;
-                        else { spreadGroup++; foundOnRing = true; }
-                        positions = null;
-                        break;
-                    }
-                    release();
+                    checkStart();
+                } else if (!nextCandidate()) {
+                    return;
                 }
-                var group = nextGroup();
-                if (group == null) return;
-                var position = positions.next();
-                var lease = new ChunkTicket(level, position, ticket);
-                try {
-                    var access = (StructureLocateChunkAccess) level.getChunkSource();
-                    pending = new Pending(group, position, access.redux$requestChunk(position.x, position.z, ChunkStatus.STRUCTURE_STARTS, true), lease);
-                } catch (RuntimeException failure) { lease.close(); throw failure; }
             }
         }
 
-        private Group nextGroup() {
+        private void checkStart() {
+            var chunk = pending.future().getNow(null).orElseThrow(() -> new IllegalStateException("Structure search chunk unloaded"));
+            var holder = pending.holders().next();
+            var start = chunk.getStartForStructure(holder.value());
+            if (start == null || !start.isValid() || skipKnown && !start.canBeReferenced()) {
+                if (!pending.holders().hasNext()) release();
+                return;
+            }
+            var found = Pair.of(pending.group().placement.getLocatePos(start.getChunkPos()), holder);
+            if (best == null || origin.distSqr(found.getFirst()) < origin.distSqr(best.getFirst())) {
+                best = found;
+                bestStart = start;
+            }
+            if (ringGroup < rings.size()) {
+                ringGroup++;
+                ringCandidates = null;
+            } else {
+                spreadGroup++;
+                spreadCandidates = null;
+                foundOnRing = true;
+            }
+            release();
+        }
+
+        private boolean nextCandidate() {
             var state = level.getChunkSource().getGeneratorState();
-            while (ringGroup < rings.size()) {
+            if (ringGroup < rings.size()) {
                 var group = rings.get(ringGroup);
-                if (positions == null) {
+                if (ringCandidates == null) {
                     var future = ((StructureLocateRingAccess) state).redux$ringPositions().get((ConcentricRingsStructurePlacement) group.placement);
                     if (future == null) throw new IllegalStateException("Missing structure ring positions");
-                    if (!future.isDone()) return null;
-                    positions = future.getNow(List.of()).stream().sorted(Comparator.comparingDouble(pos -> origin.distSqr(
-                            new BlockPos(pos.getMinBlockX() + 8, 32, pos.getMinBlockZ() + 8)))).iterator();
+                    if (!future.isDone()) return false;
+                    ringCandidates = new RingCandidates(future.getNow(List.of()).iterator());
                 }
-                if (positions.hasNext()) return group;
-                ringGroup++;
-                positions = null;
+                if (ringCandidates.collect(origin)) return true;
+                ChunkPos candidate = ringCandidates.poll();
+                if (candidate != null) request(group, candidate);
+                else {
+                    ringGroup++;
+                    ringCandidates = null;
+                }
+                return true;
             }
-            while (!spread.isEmpty() && distance <= radius) {
-                if (spreadGroup == spread.size()) {
-                    if (foundOnRing) { complete(); return null; }
-                    spreadGroup = 0;
-                    distance++;
-                    if (distance > radius) break;
-                }
-                var group = spread.get(spreadGroup);
-                if (positions == null) {
-                    var placement = (RandomSpreadStructurePlacement) group.placement;
-                    int r = distance;
-                    positions = IntStream.rangeClosed(-r, r).boxed().flatMap(x ->
-                            (x == -r || x == r ? IntStream.rangeClosed(-r, r) : IntStream.of(-r, r)).mapToObj(z ->
-                                    placement.getPotentialStructureChunk(state.getLevelSeed(), (origin.getX() >> 4) + placement.spacing() * x,
-                                            (origin.getZ() >> 4) + placement.spacing() * z))).iterator();
-                }
-                if (positions.hasNext()) return group;
+            if (spread.isEmpty() || distance > radius || spreadGroup == spread.size() && foundOnRing) {
+                complete();
+                return false;
+            }
+            if (spreadGroup == spread.size()) {
+                spreadGroup = 0;
+                distance++;
+                return true;
+            }
+            var group = spread.get(spreadGroup);
+            if (spreadCandidates == null) spreadCandidates = new SpreadCandidates(distance);
+            if (spreadCandidates.exhausted()) {
+                spreadCandidates = null;
                 spreadGroup++;
-                positions = null;
+                return true;
             }
-            complete();
-            return null;
+            var placement = (RandomSpreadStructurePlacement) group.placement;
+            request(group, spreadCandidates.next(placement, state.getLevelSeed(), origin));
+            return true;
+        }
+
+        private void request(Group group, ChunkPos position) {
+            var lease = new ChunkTicket(level, position, ticket);
+            try {
+                var access = (StructureLocateChunkAccess) level.getChunkSource();
+                pending = new Pending(group, group.structures().iterator(),
+                        access.redux$requestChunk(position.x, position.z, ChunkStatus.STRUCTURE_STARTS, true), lease);
+            } catch (RuntimeException failure) {
+                lease.close();
+                throw failure;
+            }
         }
 
         private void complete() {
@@ -280,6 +304,61 @@ public final class StructureLocateSearch {
                 open = false;
                 ((StructureLocateChunkAccess) level.getChunkSource()).redux$distanceManager().removeTicket(TICKET, position, TICKET_LEVEL, ticket);
             }
+        }
+    }
+
+    private record RingCandidate(ChunkPos position, double distance, int ordinal) {}
+
+    private static final class RingCandidates {
+        private final Iterator<ChunkPos> source;
+        private final PriorityQueue<RingCandidate> ordered = new PriorityQueue<>(
+                Comparator.comparingDouble(RingCandidate::distance).thenComparingInt(RingCandidate::ordinal));
+        private int ordinal;
+
+        RingCandidates(Iterator<ChunkPos> source) {
+            this.source = source;
+        }
+
+        boolean collect(BlockPos origin) {
+            for (int count = 0; count < 32 && source.hasNext(); count++) {
+                var pos = source.next();
+                double distance = origin.distToLowCornerSqr(pos.getMinBlockX() + 8, 32, pos.getMinBlockZ() + 8);
+                // Equal distances keep the stable order of the original ring list.
+                ordered.add(new RingCandidate(pos, distance, ordinal++));
+            }
+            return source.hasNext();
+        }
+
+        ChunkPos poll() {
+            var candidate = ordered.poll();
+            return candidate == null ? null : candidate.position();
+        }
+    }
+
+    private static final class SpreadCandidates {
+        private final int radius;
+        private int x, z;
+
+        SpreadCandidates(int radius) {
+            this.radius = radius;
+            x = z = -radius;
+        }
+
+        boolean exhausted() {
+            return x > radius;
+        }
+
+        ChunkPos next(RandomSpreadStructurePlacement placement, long seed, BlockPos origin) {
+            int spacing = placement.spacing();
+            var position = placement.getPotentialStructureChunk(seed, (origin.getX() >> 4) + spacing * x,
+                    (origin.getZ() >> 4) + spacing * z);
+            if (z == radius) {
+                x++;
+                z = -radius;
+            } else {
+                z = x == -radius || x == radius ? z + 1 : radius;
+            }
+            return position;
         }
     }
 

@@ -22,10 +22,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashSet;
 
-/** Reproducible maps and engine-level checks, run by the normal datagen verification pipeline. */
+/** Continental geography checks with optional high-resolution survey maps. */
 final class ContinentalValidation {
-    static void verify(Path generated, RegistryAccess registries) {
-        Path reports = generated.toAbsolutePath().getParent().getParent().getParent().resolve("build/reports/continents");
+    static void verify(Path reports, RegistryAccess registries, boolean fullSurvey) {
         var presets = registries.registryOrThrow(Registries.WORLD_PRESET);
         var allSeen = new HashSet<net.minecraft.resources.ResourceLocation>();
         for (long seed : new long[]{1, 8675309, -2026}) {
@@ -74,12 +73,14 @@ final class ContinentalValidation {
                 require(result.orElseThrow().getPiecesBuilder().build().pieces().stream().anyMatch(piece ->
                         piece instanceof net.minecraft.world.level.levelgen.structure.structures.StrongholdPieces.PortalRoom), "Stronghold lost its portal room");
             }
-            var climate = new BufferedImage(512, 512, BufferedImage.TYPE_INT_RGB);
-            var biomes = new BufferedImage(512, 512, BufferedImage.TYPE_INT_RGB);
+            var climate = fullSurvey ? new BufferedImage(512, 512, BufferedImage.TYPE_INT_RGB) : null;
+            var biomes = fullSurvey ? new BufferedImage(512, 512, BufferedImage.TYPE_INT_RGB) : null;
             var seen = new java.util.TreeSet<String>();
             int oceanColumns = 0, landColumns = 0, lakeColumns = 0;
             long start = System.nanoTime();
-            for (int pz = 0; pz < 512; pz++) for (int px = 0; px < 512; px++) {
+            // Terrain assertions use the same 8×8 grid in both modes.
+            int stride = fullSurvey ? 1 : 64;
+            for (int pz = 0; pz < 512; pz += stride) for (int px = 0; px < 512; px += stride) {
                 int x = (px - 256) * 64, z = (pz - 256) * 64;
                 var sample = model.sample(x, z);
                 if ((px & 63) == 0 && (pz & 63) == 0) {
@@ -95,6 +96,7 @@ final class ContinentalValidation {
                         else lakeColumns++;
                     }
                 }
+                if (!fullSurvey) continue;
                 var biome = com.haugen.redux.worldgen.continent.ContinentalClimate.seed(state.sampler())
                         .surface((net.minecraft.world.level.biome.MultiNoiseBiomeSource) generator.getBiomeSource()).surfaceBiome(x >> 2, z >> 2);
                 var id = biome.unwrapKey().orElseThrow().location();
@@ -112,20 +114,26 @@ final class ContinentalValidation {
             var spawn = state.sampler().findSpawnPosition();
             var spawnSample = model.sample(spawn.getX(), spawn.getZ());
             require(spawnSample.continentalness() > 0 && Math.abs(spawnSample.temperature()) < 0.4, "Spawn did not prefer temperate mainland");
-            try {
-                Files.createDirectories(reports);
-                ImageIO.write(climate, "png", reports.resolve("climate-" + seed + ".png").toFile());
-                ImageIO.write(biomes, "png", reports.resolve("biomes-" + seed + ".png").toFile());
-                Files.writeString(reports.resolve("biomes-" + seed + ".txt"), String.join("\n", seen));
-            } catch (java.io.IOException exception) { throw new java.io.UncheckedIOException(exception); }
-            MinecraftRedux.LOGGER.info("Validated continents seed={}: {} biomes, {} ocean/{} land columns, 9 strongholds; maps {} ({} ms)",
-                    seed, seen.size(), oceanColumns, landColumns, reports, (System.nanoTime() - start) / 1_000_000);
+            if (fullSurvey) {
+                try {
+                    Files.createDirectories(reports);
+                    ImageIO.write(climate, "png", reports.resolve("climate-" + seed + ".png").toFile());
+                    ImageIO.write(biomes, "png", reports.resolve("biomes-" + seed + ".png").toFile());
+                    Files.writeString(reports.resolve("biomes-" + seed + ".txt"), String.join("\n", seen));
+                } catch (java.io.IOException exception) { throw new java.io.UncheckedIOException(exception); }
+                MinecraftRedux.LOGGER.info("Continental survey seed={} sampled {} biomes; maps {} ({} ms)",
+                        seed, seen.size(), reports, (System.nanoTime() - start) / 1_000_000);
+            }
+            MinecraftRedux.LOGGER.info("Validated continents seed={}: {} ocean/{} land columns, 9 strongholds",
+                    seed, oceanColumns, landColumns);
         }
         var source = presets.getOrThrow(WorldPresets.NORMAL).createWorldDimensions().overworld().getBiomeSource();
         for (var biome : ReduxBiomes.keys()) require(source.possibleBiomes().stream().anyMatch(holder -> holder.is(biome)),
                 "Redux biome missing from continental climate palette: " + biome.location());
-        MinecraftRedux.LOGGER.info("Continental maps sampled {} distinct biomes; regional Redux biomes absent from these samples: {}",
-                allSeen.size(), ReduxBiomes.keys().stream().filter(key -> !allSeen.contains(key.location())).map(ResourceKey::location).toList());
+        if (fullSurvey) {
+            MinecraftRedux.LOGGER.info("Continental maps sampled {} distinct biomes; regional Redux biomes absent from these samples: {}",
+                    allSeen.size(), ReduxBiomes.keys().stream().filter(key -> !allSeen.contains(key.location())).map(ResourceKey::location).toList());
+        }
     }
     private static void verifyRiverWater(ContinentalModel model, NoiseBasedChunkGenerator generator, RandomState state) {
         var continent = model.continent(0, 0);

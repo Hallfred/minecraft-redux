@@ -3,14 +3,13 @@ package com.haugen.redux.client.entity.model;
 import com.haugen.redux.client.entity.model.animation.KeyframeModelAnimator;
 import com.haugen.redux.entity.WildfireEntity;
 import com.haugen.redux.entity.animation.WildfireAnimations;
-import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 
 import java.util.List;
 
-public final class WildfireEntityModel<T extends WildfireEntity> extends HierarchicalModel<T> {
+public final class WildfireEntityModel<T extends WildfireEntity> extends PoseResettingModel<T> {
     private static final String MODEL_PART_BODY = "body";
     private static final String MODEL_PART_HEAD = "head";
     private static final String MODEL_PART_HELMET = "helmet";
@@ -76,7 +75,7 @@ public final class WildfireEntityModel<T extends WildfireEntity> extends Hierarc
             this.shieldsModelParts.get(i).skipDraw = i > activeShieldsCount;
         }
 
-        this.root().getAllParts().forEach(ModelPart::resetPose);
+        resetPose();
         this.updateKeyframeAnimations(wildfire, limbAngle, limbDistance, animationProgress);
 
         this.head.yRot = headYaw * 0.017453292F;

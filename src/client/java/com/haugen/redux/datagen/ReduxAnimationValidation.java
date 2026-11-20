@@ -2,6 +2,7 @@ package com.haugen.redux.datagen;
 
 import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.client.entity.animation.animator.KeyframeAnimator;
+import com.haugen.redux.client.entity.model.animation.KeyframeModelAnimator;
 import com.haugen.redux.client.entity.model.animation.ModelPartModelAnimator;
 import com.haugen.redux.entity.animation.AnimationChannel;
 import com.haugen.redux.entity.animation.AnimationDefinition;
@@ -55,12 +56,32 @@ final class ReduxAnimationValidation {
             require(model.head.x == 0.5F, "Speed scaling must preserve existing timing");
             KeyframeAnimator.animateKeyframe(model, animation, 500, 1, scratch, Float.NaN);
             require(model.head.x == 0.5F, "Invalid speeds must leave the model unchanged");
+            verifyKeyframePlayback(model);
             verifyModelInterpolation();
+            verifySingleAxisInterpolation();
             MinecraftRedux.LOGGER.info("Validated cached client animation bindings, missing bones, interpolation and reload cleanup");
         } finally {
             AnimationLoader.CLIENT.apply(original);
             KeyframeAnimator.clearBindings();
         }
+    }
+
+    private static void verifyKeyframePlayback(TestModel model) {
+        var holder = AnimationLoader.CLIENT.getAnimationHolder(MinecraftRedux.id("validation"));
+        var tracker = new AnimationContextTracker();
+        tracker.add(holder);
+        model.head.x = 0;
+        KeyframeModelAnimator.updateKeyframeAnimations(model, tracker, List.of(holder), 10, 1);
+        require(model.head.x == 0, "Stopped keyframes must leave the model unchanged");
+
+        KeyframeModelAnimator.updateStaticKeyframeAnimation(model, tracker, holder, 0, 5, 1);
+        require(model.head.x == 1, "Static keyframes must start at tick zero");
+        model.head.x = 0;
+        KeyframeModelAnimator.updateStaticKeyframeAnimation(model, tracker, holder, 5, 10, 1);
+        require(model.head.x == 2, "Static keyframes must continue from their original start tick");
+        model.head.x = 0;
+        KeyframeModelAnimator.updateKeyframeAnimations(model, tracker, List.of(holder), 15, 1);
+        require(model.head.x == 3, "Active keyframes must advance through regular playback");
     }
 
     private static void verifyModelInterpolation() {
@@ -85,6 +106,23 @@ final class ReduxAnimationValidation {
         var otherPart = new ModelPart(List.of(), Map.of());
         ModelPartModelAnimator.animateModelPartPositionWithProgress(tracker, otherPart, 100, 0, 0, 1);
         require(otherPart.x == 100 && part.x == 1, "Model parts must animate independently");
+    }
+
+    private static void verifySingleAxisInterpolation() {
+        var tracker = new AnimationContextTracker();
+        var part = new ModelPart(List.of(), Map.of());
+        part.setPos(1, 2, 3);
+        ModelPartModelAnimator.animateZPositionBasedOnTicks(tracker, part, 0, 7, 4);
+        ModelPartModelAnimator.animateZPositionBasedOnTicks(tracker, part, 2, 7, 4);
+        require(part.x == 1 && part.y == 2 && part.z == 5, "Tick-based Z translation must preserve X and Y");
+
+        part.setRotation(1, 2, 3);
+        ModelPartModelAnimator.animateModelPartZRotationBasedOnTicks(tracker, part, 0, 7, 4);
+        ModelPartModelAnimator.animateModelPartZRotationBasedOnTicks(tracker, part, 2, 7, 4);
+        require(part.xRot == 1 && part.yRot == 2 && part.zRot == 5, "Tick-based Z rotation must preserve X and Y");
+
+        ModelPartModelAnimator.animateZRotationBasedOnProgress(tracker, part, 9, 0.5F);
+        require(part.xRot == 1 && part.yRot == 2 && part.zRot == 7, "Progress-based Z rotation must preserve X and Y");
     }
 
     private static AnimationDefinition animation(float target) {

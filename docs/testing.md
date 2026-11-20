@@ -44,5 +44,5 @@ to the implementation that preserves that behavior.
 ## Running checks
 
 Run `./gradlew.bat runDatagen`, then `./gradlew.bat build`. The build includes the GameTests.
-Datagen also validates resource dependencies and generates climate and biome maps in
-`build/reports/continents/`; a GameTest need not repeat an asset inventory to prove it ran.
+Datagen also validates resource dependencies. CI runs `runDatagen -PcontinentalSurvey=true`
+to generate the full climate and biome survey in `build/reports/continents/`.

@@ -3,13 +3,12 @@ package com.haugen.redux.client.entity.model;
 import com.haugen.redux.client.entity.model.animation.KeyframeModelAnimator;
 import com.haugen.redux.client.entity.model.animation.ModelPartModelAnimator;
 import com.haugen.redux.entity.CrabEntity;
-import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import org.jetbrains.annotations.NotNull;
 
-public final class CrabEntityModel<T extends CrabEntity> extends HierarchicalModel<T> {
+public final class CrabEntityModel<T extends CrabEntity> extends PoseResettingModel<T> {
 
     private static final String MAIN = "main";
     private static final String BODY = "body";
@@ -96,7 +95,7 @@ public final class CrabEntityModel<T extends CrabEntity> extends HierarchicalMod
 
     public void setupAnim(T crab, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
 
-        this.root().getAllParts().forEach(ModelPart::resetPose);
+        resetPose();
         this.updateKeyframeAnimations(crab, limbAngle, limbDistance, animationProgress);
         this.updateModelPartAnimations(crab);
     }

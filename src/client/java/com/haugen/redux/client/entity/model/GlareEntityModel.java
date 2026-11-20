@@ -4,14 +4,13 @@ import com.haugen.redux.client.entity.animation.animator.ModelPartAnimator;
 import com.haugen.redux.client.entity.model.animation.ModelPartModelAnimator;
 import com.haugen.redux.entity.GlareEntity;
 import com.haugen.redux.util.animation.AnimationMath;
-import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec2;
 
-public final class GlareEntityModel<T extends GlareEntity> extends HierarchicalModel<T> {
+public final class GlareEntityModel<T extends GlareEntity> extends PoseResettingModel<T> {
 
     private static final String MODEL_PART_BODY = "body";
     private static final String MODEL_PART_HEAD = "head";
@@ -83,7 +82,7 @@ public final class GlareEntityModel<T extends GlareEntity> extends HierarchicalM
 
     public void setupAnim(T glare, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
 
-        this.root().getAllParts().forEach(ModelPart::resetPose);
+        resetPose();
 
         this.animateEyes(glare);
         this.animateFloating(glare, animationProgress);

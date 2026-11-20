@@ -1,17 +1,17 @@
 // Adapted from ItsBlackGear/VanillaBackport, branch 1.21.1. See THIRD_PARTY_NOTICES.md.
 package com.haugen.redux.client.entity.nautilus;
 
+import com.haugen.redux.client.entity.model.PoseResettingModel;
 import com.haugen.redux.entity.nautilus.AbstractNautilus;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.util.Mth;
 
 @Environment(EnvType.CLIENT)
-public class NautilusModel<T extends AbstractNautilus> extends HierarchicalModel<T> {
+public class NautilusModel<T extends AbstractNautilus> extends PoseResettingModel<T> {
     protected final ModelPart body;
     protected final ModelPart nautilus;
 
@@ -127,7 +127,7 @@ public class NautilusModel<T extends AbstractNautilus> extends HierarchicalModel
 
     @Override
     public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-        this.root().getAllParts().forEach(ModelPart::resetPose);
+        resetPose();
         this.applyBodyRotation(netHeadYaw, headPitch);
         this.animateWalk(NautilusAnimation.SWIMMING, limbSwing + ageInTicks / 5.0F, limbSwingAmount + 0.2F, 2.0F, 3.0F);
     }

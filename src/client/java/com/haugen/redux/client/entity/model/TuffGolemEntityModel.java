@@ -2,12 +2,11 @@ package com.haugen.redux.client.entity.model;
 
 import com.haugen.redux.client.entity.model.animation.KeyframeModelAnimator;
 import com.haugen.redux.entity.TuffGolemEntity;
-import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 
-public final class TuffGolemEntityModel<T extends TuffGolemEntity> extends HierarchicalModel<T> {
+public final class TuffGolemEntityModel<T extends TuffGolemEntity> extends PoseResettingModel<T> {
     private static final String MODEL_PART_BODY = "body";
     private static final String MODEL_PART_NOSE = "nose";
     private static final String MODEL_PART_FRONT_CLOTH = "frontCloth";
@@ -68,7 +67,7 @@ public final class TuffGolemEntityModel<T extends TuffGolemEntity> extends Hiera
         var animationContextTracker = tuffGolem.getAnimationContextTracker();
         var animationSpeedModifier = 1.0F;
 
-        this.root().getAllParts().forEach(ModelPart::resetPose);
+        resetPose();
         KeyframeModelAnimator.updateMovementKeyframeAnimations(this, movementAnimation, limbAngle, limbDistance, 4.0F * tuffGolem.getMovementSpeedModifier(), 4.0F * tuffGolem.getMovementSpeedModifier(), animationSpeedModifier);
         KeyframeModelAnimator.updateKeyframeAnimations(this, animationContextTracker, animations, animationProgress, animationSpeedModifier);
     }

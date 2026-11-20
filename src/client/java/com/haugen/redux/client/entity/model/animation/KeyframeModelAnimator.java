@@ -1,7 +1,6 @@
 package com.haugen.redux.client.entity.model.animation;
 
 import com.haugen.redux.client.entity.animation.animator.KeyframeAnimator;
-import com.haugen.redux.entity.animation.AnimationDefinition;
 import com.haugen.redux.entity.animation.AnimationState;
 import com.haugen.redux.entity.animation.animator.context.AnimationContextTracker;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationHolder;
@@ -22,7 +21,9 @@ public final class KeyframeModelAnimator {
             float animationProgress,
             float speedModifier
     ) {
-        animations.forEach((keyframeAnimation -> updateKeyframeAnimation(model, animationContextTracker, keyframeAnimation, animationProgress, speedModifier)));
+        for (var animation : animations) {
+            updateKeyframeAnimation(model, animationContextTracker, animation, animationProgress, speedModifier);
+        }
     }
 
     public static void updateMovementKeyframeAnimations(
@@ -51,16 +52,9 @@ public final class KeyframeModelAnimator {
             float animationProgress,
             float speedModifier
     ) {
-        var animation = animationHolder.get(AnimationLoader.CLIENT);
-
-        AnimationState animationState = animationContextTracker.get(animationHolder);
-
-        if (!animationState.isStarted()) {
-            animationState.start(currentTick);
-        }
-
-        animationState.updateTime(animationProgress, 1.0F);
-        KeyframeAnimator.animateKeyframe(model, animation, animationState.getAccumulatedTime(), 1.0F, TEMP, speedModifier);
+        var state = animationContextTracker.get(animationHolder);
+        state.startIfStopped(currentTick);
+        applyKeyframeAnimation(model, animationHolder, state, animationProgress, speedModifier);
     }
 
     public static void updateKeyframeAnimation(
@@ -72,14 +66,21 @@ public final class KeyframeModelAnimator {
             float animationProgress,
             float speedModifier
     ) {
-        var animation = animationHolder.get(AnimationLoader.CLIENT);
+        var state = animationContextTracker.get(animationHolder);
+        if (state.isStarted()) {
+            applyKeyframeAnimation(model, animationHolder, state, animationProgress, speedModifier);
+        }
+    }
 
-        AnimationState animationState = animationContextTracker.get(animationHolder);
-
-        animationState.ifStarted((state) -> {
-            state.updateTime(animationProgress, 1.0F);
-            KeyframeAnimator.animateKeyframe(model, animation, state.getAccumulatedTime(), 1.0F, TEMP, speedModifier);
-        });
+    private static void applyKeyframeAnimation(
+            HierarchicalModel<?> model,
+            AnimationHolder holder,
+            AnimationState state,
+            float animationProgress,
+            float speedModifier
+    ) {
+        state.updateTime(animationProgress, 1.0F);
+        KeyframeAnimator.animateKeyframe(model, holder.get(AnimationLoader.CLIENT), state.getAccumulatedTime(), 1.0F, TEMP, speedModifier);
     }
 
     public static void updateMovementKeyframeAnimation(
@@ -91,7 +92,7 @@ public final class KeyframeModelAnimator {
             float scale,
             float speedModifier
     ) {
-        AnimationDefinition animation = movementAnimation.get(AnimationLoader.CLIENT);
+        var animation = movementAnimation.get(AnimationLoader.CLIENT);
         KeyframeAnimator.animateKeyframe(model, animation, runningTime, scale, TEMP, speedModifier);
     }
 }

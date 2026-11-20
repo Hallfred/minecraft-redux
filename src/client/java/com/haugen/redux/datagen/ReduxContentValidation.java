@@ -4,9 +4,11 @@ import com.haugen.redux.content.biome.BiomeCatalog;
 
 import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.registry.ReduxBiomes;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.PackType;
 import net.minecraft.world.level.biome.FeatureSorter;
 import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
@@ -24,8 +26,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 final class ReduxContentValidation {
-    static void verifyAssets(Path generated) {
-        var roots = java.util.List.of(generated, generated.resolveSibling("resources"));
+    static void verifyAssets(Path generated, Path authored) {
+        var roots = java.util.List.of(generated, authored);
         int checked = 0;
         try {
             for (var root : roots) {
@@ -53,12 +55,14 @@ final class ReduxContentValidation {
 
     private static void requireAsset(java.util.List<Path> roots, String folder, String id, String extension, Path source) {
         if (id.startsWith("#") || id.contains("builtin/")) return;
-        if (!id.contains(":")) id = "minecraft:" + id;
-        String path = "assets/" + id.replace(":", "/" + folder) + extension;
-        if (roots.stream().anyMatch(root -> Files.isRegularFile(root.resolve(path)))) return;
-        try (var resource = ReduxContentValidation.class.getResourceAsStream("/" + path)) {
-            if (resource == null) throw new IllegalStateException("Missing asset " + id + " referenced by " + source);
-        } catch (IOException exception) { throw new UncheckedIOException(exception); }
+        var asset = ResourceLocation.parse(id).withPath(path -> folder + path + extension);
+        String path = "assets/" + asset.getNamespace() + "/" + asset.getPath();
+        for (Path root : roots) {
+            if (Files.isRegularFile(root.resolve(path))) return;
+        }
+        // Processed resources on the classpath can contain yesterday's generated files.
+        if (Minecraft.getInstance().getVanillaPackResources().getResource(PackType.CLIENT_RESOURCES, asset) == null)
+            throw new IllegalStateException("Missing asset " + id + " referenced by " + source);
     }
 
     static void verify(ResourceManager resources, RegistryAccess registries) {

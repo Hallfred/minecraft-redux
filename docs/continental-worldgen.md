@@ -180,7 +180,8 @@ Redux surface biome remains in the climate palette. Maps report observed biome c
 rare regional biomes can be absent from the sample. It also checks deterministic
 recomputation independently of coordinate-cache state.
 
-Maps and biome inventories are written to `build/reports/continents/`:
+Run `./gradlew runDatagen -PcontinentalSurvey=true` to generate the same 512×512
+survey that CI runs. It writes maps and biome inventories to `build/reports/continents/`.
 
 * `climate-SEED.png`: north is up; blue water, purple/blue cold land, green temperate land,
   orange/red hot land. Darker land marks mountain belts. Bright blue lines mark river corridors.
