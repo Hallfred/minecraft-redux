@@ -4,6 +4,10 @@
     "minecraft-redux:marble_brick_wall",
     "minecraft-redux:limestone_wall",
     "minecraft-redux:cobbled_limestone_wall",
-    "minecraft-redux:limestone_brick_wall"
+    "minecraft-redux:limestone_brick_wall",
+    "minecraft-redux:cinnabar_wall",
+    "minecraft-redux:cinnabar_brick_wall",
+    "minecraft-redux:sulfur_wall",
+    "minecraft-redux:sulfur_brick_wall"
   ]
 }

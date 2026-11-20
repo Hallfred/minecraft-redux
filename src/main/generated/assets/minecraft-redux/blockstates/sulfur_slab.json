@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "minecraft-redux:block/sulfur_slab"
+    },
+    "type=double": {
+      "model": "minecraft-redux:block/sulfur"
+    },
+    "type=top": {
+      "model": "minecraft-redux:block/sulfur_slab_top"
+    }
+  }
+}

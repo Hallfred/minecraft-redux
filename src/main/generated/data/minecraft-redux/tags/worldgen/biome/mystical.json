@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "minecraft-redux:pale_garden",
     "minecraft-redux:ancient_forest",
     "minecraft-redux:lavender_forest",
     "minecraft-redux:lavender_valley",

@@ -4,6 +4,10 @@
     "minecraft-redux:marble_brick_stairs",
     "minecraft-redux:limestone_stairs",
     "minecraft-redux:cobbled_limestone_stairs",
-    "minecraft-redux:limestone_brick_stairs"
+    "minecraft-redux:limestone_brick_stairs",
+    "minecraft-redux:cinnabar_stairs",
+    "minecraft-redux:cinnabar_brick_stairs",
+    "minecraft-redux:sulfur_stairs",
+    "minecraft-redux:sulfur_brick_stairs"
   ]
 }

@@ -62,14 +62,25 @@ public record WoodSet(String name, String displayName, TreeContent tree, Block p
     }
 
     public record Assets(Map<String, String> textures) {
+        private static final List<String> PARTS = List.of("log", "log_top", "planks", "leaves", "sapling",
+                "door_bottom", "door_top", "trapdoor");
         public Assets { textures = Map.copyOf(textures); }
         public static Assets uploaded(String name, Map<String, String> overrides) {
             var paths = new LinkedHashMap<String, String>();
-            for (String part : List.of("log", "log_top", "planks", "leaves", "sapling",
-                    "door_bottom", "door_top", "trapdoor")) {
+            for (String part : PARTS) {
                 paths.put("minecraft-redux:block/" + name + "_" + part,
                         "minecraft-redux:block/" + name + "/" + overrides.getOrDefault(part, name + "_" + part));
             }
+            return new Assets(paths);
+        }
+        public static Assets reuse(String name, String source, Map<String, String> overrides) {
+            var paths = new LinkedHashMap<String, String>();
+            for (String part : PARTS) {
+                paths.put("minecraft-redux:block/" + name + "_" + part,
+                        "minecraft:block/" + overrides.getOrDefault(part, source + "_" + part));
+            }
+            paths.put("minecraft-redux:item/" + name + "_door",
+                    "minecraft:item/" + overrides.getOrDefault("door", source + "_door"));
             return new Assets(paths);
         }
     }

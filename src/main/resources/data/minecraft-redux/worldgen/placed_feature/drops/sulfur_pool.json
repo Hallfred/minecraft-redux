@@ -1,0 +1,12 @@
+{
+  "feature": "minecraft-redux:drops/sulfur_pool",
+  "placement": [
+    {
+      "type": "minecraft:count_on_every_layer",
+      "count": 12
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

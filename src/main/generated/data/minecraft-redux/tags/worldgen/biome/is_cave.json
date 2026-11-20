@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "minecraft-redux:sulfur_caves",
     "minecraft-redux:cave/crystal_caves",
     "minecraft-redux:cave/deep_caves",
     "minecraft-redux:cave/desert_caves",

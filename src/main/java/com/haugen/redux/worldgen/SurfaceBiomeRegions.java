@@ -44,7 +44,8 @@ final class SurfaceBiomeRegions {
             Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.FLOWER_FOREST,
             Biomes.DARK_FOREST, Biomes.MEADOW, Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE);
     private static final Set<String> CUSTOM_GREEN = Set.of("grapevine_fields", "cypress_fields",
-            "temperate_highlands", "forested_highlands", "valley_clearing", "tropical_basin", "lavender_valley");
+            "temperate_highlands", "forested_highlands", "valley_clearing", "tropical_basin", "lavender_valley",
+            "pale_garden", "dappled_forest");
 
     private enum Kind { PROTECTED, OCEAN, DRY, SNOW, GREEN, OTHER }
     private record Sample(Holder<Biome> biome, Kind kind, Niche niche, boolean inland) {}

@@ -7,6 +7,7 @@
   "entrypoints": {
     "fabric-gametest": [
       "com.haugen.redux.BlocksetGameTests",
+      "com.haugen.redux.DropIntegrationGameTests",
       "com.haugen.redux.ArchitectureGameTests",
       "com.haugen.redux.BiomeRemovalGameTests",
       "com.haugen.redux.ContentRemovalGameTests",

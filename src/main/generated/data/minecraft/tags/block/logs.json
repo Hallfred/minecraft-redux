@@ -1,6 +1,8 @@
 {
   "values": [
     "minecraft-redux:palm_log",
-    "minecraft-redux:cypress_log"
+    "minecraft-redux:cypress_log",
+    "minecraft-redux:pale_oak_log",
+    "minecraft-redux:poplar_log"
   ]
 }

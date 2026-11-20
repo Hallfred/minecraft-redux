@@ -107,6 +107,23 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(StoneContent.MARBLE_PILLAR, "Marble Pillar");
         translationBuilder.add(StoneContent.MARBLE_CAPSTONE, "Marble Capstone");
         translationBuilder.add(StoneContent.CARVED_LIMESTONE, "Carved Limestone");
+        translationBuilder.add(StoneContent.CHISELED_CINNABAR, "Chiseled Cinnabar");
+        translationBuilder.add(StoneContent.CHISELED_SULFUR, "Chiseled Sulfur");
+        translationBuilder.add(com.haugen.redux.content.drop.DropBlocks.STRAW_BED, "Straw Bed");
+        translationBuilder.add(com.haugen.redux.content.drop.DropMobs.CREAKING, "Creaking");
+        translationBuilder.add(com.haugen.redux.content.drop.DropMobs.SULFUR_CUBE, "Sulfur Cube");
+        translationBuilder.add(com.haugen.redux.content.drop.DropMobs.CREAKING_SPAWN_EGG, "Creaking Spawn Egg");
+        translationBuilder.add(com.haugen.redux.content.drop.DropMobs.SULFUR_CUBE_SPAWN_EGG, "Sulfur Cube Spawn Egg");
+        translationBuilder.add(com.haugen.redux.content.drop.DropMobs.SULFUR_CUBE_BUCKET, "Bucket of Sulfur Cube");
+        translationBuilder.add(com.haugen.redux.content.drop.DropMobs.BLUE_EGG, "Blue Egg");
+        translationBuilder.add(com.haugen.redux.content.drop.DropMobs.BROWN_EGG, "Brown Egg");
+        for (var block : com.haugen.redux.content.drop.DropBlocks.NATURAL_BLOCKS) {
+            String path = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block).getPath();
+            String name = java.util.Arrays.stream(path.split("_"))
+                    .map(word -> Character.toUpperCase(word.charAt(0)) + word.substring(1))
+                    .collect(java.util.stream.Collectors.joining(" "));
+            translationBuilder.add(block, name);
+        }
         for (var set : WoodContent.sets()) {
             if (set.tree().assets != TreeContent.Assets.SIMPLE) continue;
             translationBuilder.add(set.tree().leaves, set.displayName() + " Leaves");

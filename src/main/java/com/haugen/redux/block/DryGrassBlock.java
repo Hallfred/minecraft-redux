@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Single-block grass that also survives on dry sand, clay, limestone, and terracotta. */
-public final class DryGrassBlock extends BushBlock {
+public class DryGrassBlock extends BushBlock {
     public static final MapCodec<DryGrassBlock> CODEC = simpleCodec(DryGrassBlock::new);
     public DryGrassBlock(Properties properties) { super(properties); }
     @Override public MapCodec<DryGrassBlock> codec() { return CODEC; }

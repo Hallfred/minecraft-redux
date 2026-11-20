@@ -2,6 +2,13 @@
   "values": [
     "minecraft-redux:palm_leaves",
     "minecraft-redux:cypress_leaves",
+    "minecraft-redux:pale_oak_leaves",
+    "minecraft-redux:poplar_leaves",
+    "minecraft-redux:red_poplar_leaves",
+    "minecraft-redux:orange_poplar_leaves",
+    "minecraft-redux:yellow_poplar_leaves",
+    "minecraft-redux:pale_moss_block",
+    "minecraft-redux:pale_moss_carpet",
     "minecraft-redux:yellow_moss",
     "minecraft-redux:orange_moss",
     "minecraft-redux:red_moss"

@@ -2186,6 +2186,7 @@
                                     "type": "minecraft:biome",
                                     "biome_is": [
                                       "minecraft:dripstone_caves",
+                                      "minecraft-redux:sulfur_caves",
                                       "minecraft-redux:cave/deep_caves",
                                       "minecraft-redux:cave/frostfire_caves",
                                       "minecraft-redux:cave/ice_caves",
@@ -2987,6 +2988,7 @@
                                     "type": "minecraft:biome",
                                     "biome_is": [
                                       "minecraft:dripstone_caves",
+                                      "minecraft-redux:sulfur_caves",
                                       "minecraft-redux:cave/deep_caves",
                                       "minecraft-redux:cave/frostfire_caves",
                                       "minecraft-redux:cave/ice_caves",

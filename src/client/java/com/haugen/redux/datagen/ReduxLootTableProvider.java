@@ -1,5 +1,6 @@
 package com.haugen.redux.datagen;
 
+import com.haugen.redux.content.drop.DropBlocks;
 import com.haugen.redux.content.stone.StoneContent;
 import com.haugen.redux.content.wood.TreeContent;
 import com.haugen.redux.content.wood.WoodContent;
@@ -17,6 +18,12 @@ public class ReduxLootTableProvider extends FabricBlockLootTableProvider {
 
     @Override
     public void generate() {
+        DropBlocks.NATURAL_BLOCKS.stream().filter(block -> block != DropBlocks.WILDFLOWERS && block != DropBlocks.SHELF_MUSHROOM)
+                .forEach(this::dropSelf);
+        DropBlocks.POPLAR_FOLIAGE.keySet().forEach(leaf -> add(leaf,
+                block -> createLeavesDrops(block, WoodContent.POPLAR.tree().sapling, NORMAL_LEAVES_SAPLING_CHANCES)));
+        add(DropBlocks.STRAW_BED, block -> createSinglePropConditionTable(block,
+                net.minecraft.world.level.block.BedBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.HEAD));
         for (var block : java.util.List.of(com.haugen.redux.content.biome.ThemedBlocks.YELLOW_MOSS,
                 com.haugen.redux.content.biome.ThemedBlocks.ORANGE_MOSS,
                 com.haugen.redux.content.biome.ThemedBlocks.RED_MOSS,

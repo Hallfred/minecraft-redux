@@ -1,6 +1,8 @@
 {
   "values": [
     "minecraft-redux:palm_pressure_plate",
-    "minecraft-redux:cypress_pressure_plate"
+    "minecraft-redux:cypress_pressure_plate",
+    "minecraft-redux:pale_oak_pressure_plate",
+    "minecraft-redux:poplar_pressure_plate"
   ]
 }

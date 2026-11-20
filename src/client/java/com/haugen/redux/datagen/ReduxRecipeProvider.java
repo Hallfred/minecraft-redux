@@ -106,6 +106,30 @@ public class ReduxRecipeProvider extends FabricRecipeProvider {
             stonecutting(output, RecipeCategory.DECORATIONS, set.wall(), set.base(), 1);
         }
         masonryRecipes(output);
+        var paleMoss = com.haugen.redux.content.drop.DropBlocks.PALE_MOSS;
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Blocks.LODESTONE)
+                .pattern("###").pattern("#I#").pattern("###").define('#', Blocks.CHISELED_STONE_BRICKS)
+                .define('I', Items.IRON_INGOT).unlockedBy("has_chiseled_stone_bricks", has(Blocks.CHISELED_STONE_BRICKS))
+                .save(output, ResourceLocation.withDefaultNamespace("lodestone"));
+        var resin = com.haugen.redux.content.drop.DropBlocks.RESIN_CLUMP;
+        var resinBlock = com.haugen.redux.content.drop.DropBlocks.RESIN_BLOCK;
+        nineBlockStorageRecipes(output, RecipeCategory.DECORATIONS, resin, RecipeCategory.BUILDING_BLOCKS, resinBlock);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, com.haugen.redux.content.drop.DropBlocks.CREAKING_HEART)
+                .pattern("L").pattern("R").pattern("L").define('L', WoodContent.PALE_OAK.log()).define('R', resinBlock)
+                .unlockedBy("has_resin_block", has(resinBlock)).save(output, MinecraftRedux.id("creaking_heart"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, com.haugen.redux.content.drop.DropBlocks.STRAW_BED, 4)
+                .pattern("###").define('#', Blocks.HAY_BLOCK).unlockedBy("has_hay", has(Blocks.HAY_BLOCK))
+                .save(output, MinecraftRedux.id("straw_bed"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, com.haugen.redux.content.drop.DropBlocks.PALE_MOSS_CARPET, 3)
+                .pattern("##").define('#', paleMoss).unlockedBy("has_pale_moss", has(paleMoss))
+                .save(output, MinecraftRedux.id("pale_moss_carpet"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, com.haugen.redux.content.drop.DropBlocks.POTENT_SULFUR)
+                .pattern("###").pattern("###").pattern("###").define('#', StoneContent.SULFUR.base())
+                .unlockedBy("has_sulfur", has(StoneContent.SULFUR.base())).save(output, MinecraftRedux.id("potent_sulfur"));
+        var spike = com.haugen.redux.content.drop.DropBlocks.SULFUR_SPIKE;
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, StoneContent.SULFUR.base())
+                .pattern("##").pattern("##").define('#', spike)
+                .unlockedBy("has_sulfur_spike", has(spike)).save(output, MinecraftRedux.id("sulfur_from_spikes"));
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, com.haugen.redux.content.plant.ReduxPlants.GRAPE_SEEDS)
                 .requires(com.haugen.redux.content.plant.ReduxPlants.GRAPES)
                 .unlockedBy("has_grapes", has(com.haugen.redux.content.plant.ReduxPlants.GRAPES))
@@ -123,7 +147,9 @@ public class ReduxRecipeProvider extends FabricRecipeProvider {
 
     private static void masonryRecipes(RecipeOutput output) {
         for (var pair : List.of(new com.haugen.redux.content.stone.StoneSet[]{StoneContent.MARBLE, StoneContent.MARBLE_BRICKS},
-                new com.haugen.redux.content.stone.StoneSet[]{StoneContent.LIMESTONE, StoneContent.LIMESTONE_BRICKS})) {
+                new com.haugen.redux.content.stone.StoneSet[]{StoneContent.LIMESTONE, StoneContent.LIMESTONE_BRICKS},
+                new com.haugen.redux.content.stone.StoneSet[]{StoneContent.CINNABAR, StoneContent.CINNABAR_BRICKS},
+                new com.haugen.redux.content.stone.StoneSet[]{StoneContent.SULFUR, StoneContent.SULFUR_BRICKS})) {
             ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, pair[1].base(), 4)
                     .pattern("##").pattern("##").define('#', pair[0].base())
                     .unlockedBy("has_stone", has(pair[0].base())).save(output, BuiltInRegistries.BLOCK.getKey(pair[1].base()));
@@ -139,6 +165,8 @@ public class ReduxRecipeProvider extends FabricRecipeProvider {
         for (var decoration : List.of(StoneContent.MARBLE_PILLAR, StoneContent.MARBLE_CAPSTONE))
             stonecutting(output, RecipeCategory.BUILDING_BLOCKS, decoration, StoneContent.MARBLE.base(), 1);
         stonecutting(output, RecipeCategory.BUILDING_BLOCKS, StoneContent.CARVED_LIMESTONE, StoneContent.LIMESTONE.base(), 1);
+        stonecutting(output, RecipeCategory.BUILDING_BLOCKS, StoneContent.CHISELED_CINNABAR, StoneContent.CINNABAR.base(), 1);
+        stonecutting(output, RecipeCategory.BUILDING_BLOCKS, StoneContent.CHISELED_SULFUR, StoneContent.SULFUR.base(), 1);
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, StoneContent.MARBLE_PILLAR, 2)
                 .pattern("#").pattern("#").define('#', StoneContent.MARBLE.base())
                 .unlockedBy("has_marble", has(StoneContent.MARBLE.base())).save(output, MinecraftRedux.id("marble_pillar"));

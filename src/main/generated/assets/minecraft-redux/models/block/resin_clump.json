@@ -1,0 +1,59 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "south": {
+          "texture": "#resin"
+        }
+      },
+      "from": [
+        3,
+        4,
+        0
+      ],
+      "to": [
+        12,
+        12,
+        0.7
+      ]
+    },
+    {
+      "faces": {
+        "south": {
+          "texture": "#resin"
+        }
+      },
+      "from": [
+        6,
+        2,
+        0
+      ],
+      "to": [
+        10,
+        9,
+        1.1
+      ]
+    },
+    {
+      "faces": {
+        "south": {
+          "texture": "#resin"
+        }
+      },
+      "from": [
+        2,
+        8,
+        0
+      ],
+      "to": [
+        6,
+        13,
+        1.45
+      ]
+    }
+  ],
+  "textures": {
+    "particle": "minecraft:block/honeycomb_block",
+    "resin": "minecraft:block/honeycomb_block"
+  }
+}

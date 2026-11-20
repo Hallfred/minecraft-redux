@@ -1,0 +1,72 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#surface"
+        },
+        "east": {
+          "texture": "#surface"
+        },
+        "north": {
+          "texture": "#surface"
+        },
+        "south": {
+          "texture": "#surface"
+        },
+        "up": {
+          "texture": "#surface"
+        },
+        "west": {
+          "texture": "#surface"
+        }
+      },
+      "from": [
+        3,
+        2,
+        8
+      ],
+      "to": [
+        13,
+        4,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#surface"
+        },
+        "east": {
+          "texture": "#surface"
+        },
+        "north": {
+          "texture": "#surface"
+        },
+        "south": {
+          "texture": "#surface"
+        },
+        "up": {
+          "texture": "#surface"
+        },
+        "west": {
+          "texture": "#surface"
+        }
+      },
+      "from": [
+        3,
+        7,
+        8
+      ],
+      "to": [
+        13,
+        9,
+        16
+      ]
+    }
+  ],
+  "textures": {
+    "particle": "minecraft:block/brown_mushroom_block",
+    "surface": "minecraft:block/brown_mushroom_block"
+  }
+}

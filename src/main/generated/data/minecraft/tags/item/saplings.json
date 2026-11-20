@@ -1,6 +1,8 @@
 {
   "values": [
     "minecraft-redux:palm_sapling",
-    "minecraft-redux:cypress_sapling"
+    "minecraft-redux:cypress_sapling",
+    "minecraft-redux:pale_oak_sapling",
+    "minecraft-redux:poplar_sapling"
   ]
 }

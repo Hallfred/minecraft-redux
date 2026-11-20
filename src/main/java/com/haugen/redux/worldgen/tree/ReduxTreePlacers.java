@@ -7,8 +7,15 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
+import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType;
 
 public final class ReduxTreePlacers {
+    public static final TreeDecoratorType<CreakingHeartDecorator> CREAKING_HEART = Registry.register(
+            BuiltInRegistries.TREE_DECORATOR_TYPE, MinecraftRedux.id("creaking_heart"),
+            new TreeDecoratorType<>(CreakingHeartDecorator.CODEC));
+    public static final TreeDecoratorType<ShelfMushroomDecorator> SHELF_MUSHROOM = Registry.register(
+            BuiltInRegistries.TREE_DECORATOR_TYPE, MinecraftRedux.id("shelf_mushroom"),
+            new TreeDecoratorType<>(ShelfMushroomDecorator.CODEC));
     public static final TrunkPlacerType<PalmTrunkPlacer> PALM_TRUNK = Registry.register(
             BuiltInRegistries.TRUNK_PLACER_TYPE, MinecraftRedux.id("palm_trunk"),
             TrunkPlacerTypeInvoker.redux$create(PalmTrunkPlacer.CODEC));

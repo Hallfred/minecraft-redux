@@ -19,5 +19,7 @@ public final class ReduxFeatures {
         Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("cave_surface"), new CaveSurfaceFeature());
         Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("small_dripleaf"), new SmallDripleafFeature());
         Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("stone_pillars"), new StonePillarFeature());
+        Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("fallen_log"), new com.haugen.redux.worldgen.feature.FallenLogFeature());
+        Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("sulfur_pool"), new com.haugen.redux.worldgen.feature.SulfurPoolFeature());
 	}
 }

@@ -17,6 +17,14 @@ import java.util.function.Consumer;
 
 @Mixin(OverworldBiomeBuilder.class)
 abstract class OverworldBiomeBuilderMixin {
+	@Inject(method = "addUndergroundBiomes", at = @At("TAIL"))
+	private void redux$sulfurCaves(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> consumer, CallbackInfo ci) {
+		consumer.accept(Pair.of(Climate.parameters(Climate.Parameter.span(0.35F, 0.7F),
+				Climate.Parameter.span(-0.72F, -0.45F), Climate.Parameter.span(0.35F, 0.78F),
+				Climate.Parameter.span(-0.2F, 0.45F), Climate.Parameter.span(0.35F, 0.82F),
+				Climate.Parameter.span(0.3F, 0.8F), 0.005F), ReduxBiomes.SULFUR_CAVES));
+	}
+
 	@Inject(method = "addSurfaceBiome", at = @At("HEAD"), cancellable = true)
 	private void redux$mediterraneanTransition(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> consumer,
 			Climate.Parameter temperature, Climate.Parameter humidity, Climate.Parameter continentalness,

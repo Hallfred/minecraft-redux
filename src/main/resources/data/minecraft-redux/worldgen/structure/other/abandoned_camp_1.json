@@ -1,6 +1,6 @@
 {
   "type": "minecraft:jigsaw",
-  "biomes": "#minecraft-redux:collections/oak_structure_biomes",
+  "biomes": "#minecraft-redux:has_structure/abandoned_oak_camp",
   "step": "surface_structures",
   "spawn_overrides": {},
   "terrain_adaptation": "beard_thin",

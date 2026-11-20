@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "minecraft-redux:pale_moss_block",
     "minecraft-redux:luminous_moss",
     "minecraft-redux:peat_mud",
     "minecraft-redux:yellow_moss",

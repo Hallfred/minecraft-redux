@@ -1,6 +1,36 @@
 {
   "biomes": [
     {
+      "biome": "minecraft-redux:sulfur_caves",
+      "parameters": {
+        "temperature": [
+          0.35,
+          0.7
+        ],
+        "humidity": [
+          -0.72,
+          -0.45
+        ],
+        "continentalness": [
+          0.35,
+          0.78
+        ],
+        "erosion": [
+          -0.2,
+          0.45
+        ],
+        "weirdness": [
+          0.3,
+          0.8
+        ],
+        "depth": [
+          0.35,
+          0.82
+        ],
+        "offset": 0.005
+      }
+    },
+    {
       "biome": "minecraft-redux:cave/crystal_caves",
       "parameters": {
         "temperature": [-0.4, 0.3],
@@ -10971,13 +11001,61 @@
     {
       "biome": "minecraft:old_growth_birch_forest",
       "parameters": {
-        "continentalness": [0.3, 1],
-        "depth": [-0.005, 0],
-        "erosion": [-0.78, -0.375],
-        "humidity": [-0.1, 0.1],
+        "continentalness": [
+          0.3,
+          0.57
+        ],
+        "depth": [
+          -0.005,
+          0
+        ],
+        "erosion": [
+          -0.78,
+          -0.375
+        ],
+        "humidity": [
+          -0.1,
+          0.1
+        ],
         "offset": 0,
-        "temperature": [-0.155, 0.2],
-        "weirdness": [-0.26666668, -0.05]
+        "temperature": [
+          -0.155,
+          0.2
+        ],
+        "weirdness": [
+          -0.26666668,
+          -0.05
+        ]
+      }
+    },
+    {
+      "biome": "minecraft-redux:dappled_forest",
+      "parameters": {
+        "continentalness": [
+          0.57,
+          1
+        ],
+        "depth": [
+          -0.005,
+          0
+        ],
+        "erosion": [
+          -0.78,
+          -0.375
+        ],
+        "humidity": [
+          -0.1,
+          0.1
+        ],
+        "offset": 0,
+        "temperature": [
+          -0.155,
+          0.2
+        ],
+        "weirdness": [
+          -0.26666668,
+          -0.05
+        ]
       }
     },
     {
@@ -22395,25 +22473,121 @@
     {
       "biome": "minecraft:forest",
       "parameters": {
-        "continentalness": [0.62, 1],
-        "depth": [-0.005, 0],
-        "erosion": [-0.375, -0.2225],
-        "humidity": [0.3, 0.5650000000000001],
+        "continentalness": [
+          0.62,
+          1
+        ],
+        "depth": [
+          -0.005,
+          0
+        ],
+        "erosion": [
+          -0.375,
+          -0.2225
+        ],
+        "humidity": [
+          0.3,
+          0.5650000000000001
+        ],
         "offset": 0,
-        "temperature": [-0.155, -0.15],
-        "weirdness": [0.4, 1]
+        "temperature": [
+          -0.155,
+          -0.15
+        ],
+        "weirdness": [
+          0.4,
+          0.58
+        ]
+      }
+    },
+    {
+      "biome": "minecraft-redux:pale_garden",
+      "parameters": {
+        "continentalness": [
+          0.62,
+          1
+        ],
+        "depth": [
+          -0.005,
+          0
+        ],
+        "erosion": [
+          -0.375,
+          -0.2225
+        ],
+        "humidity": [
+          0.3,
+          0.5650000000000001
+        ],
+        "offset": 0,
+        "temperature": [
+          -0.155,
+          -0.15
+        ],
+        "weirdness": [
+          0.58,
+          1
+        ]
       }
     },
     {
       "biome": "minecraft:forest",
       "parameters": {
-        "continentalness": [0.62, 1],
-        "depth": [-0.005, 0],
-        "erosion": [-0.375, -0.2225],
-        "humidity": [0.3, 0.5650000000000001],
+        "continentalness": [
+          0.62,
+          1
+        ],
+        "depth": [
+          -0.005,
+          0
+        ],
+        "erosion": [
+          -0.375,
+          -0.2225
+        ],
+        "humidity": [
+          0.3,
+          0.5650000000000001
+        ],
         "offset": 0,
-        "temperature": [-0.15, 0.2],
-        "weirdness": [0.4, 1]
+        "temperature": [
+          -0.15,
+          0.2
+        ],
+        "weirdness": [
+          0.4,
+          0.58
+        ]
+      }
+    },
+    {
+      "biome": "minecraft-redux:pale_garden",
+      "parameters": {
+        "continentalness": [
+          0.62,
+          1
+        ],
+        "depth": [
+          -0.005,
+          0
+        ],
+        "erosion": [
+          -0.375,
+          -0.2225
+        ],
+        "humidity": [
+          0.3,
+          0.5650000000000001
+        ],
+        "offset": 0,
+        "temperature": [
+          -0.15,
+          0.2
+        ],
+        "weirdness": [
+          0.58,
+          1
+        ]
       }
     },
     {

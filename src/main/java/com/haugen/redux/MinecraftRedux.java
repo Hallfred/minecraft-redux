@@ -1,6 +1,8 @@
 package com.haugen.redux;
 
 import com.haugen.redux.content.mobs.MobsContent;
+import com.haugen.redux.content.drop.DropBlocks;
+import com.haugen.redux.content.drop.DropMobs;
 import com.haugen.redux.content.ocean.AlligatorSpawning;
 import com.haugen.redux.content.ocean.NautilusContent;
 import com.haugen.redux.content.plant.ReduxPlants;
@@ -60,6 +62,8 @@ public class MinecraftRedux implements ModInitializer {
         com.haugen.redux.content.biome.ThemedBlocks.register();
         com.haugen.redux.content.biome.BiomeEnvironment.register();
         com.haugen.redux.content.plant.BiomePlants.register();
+        DropBlocks.register();
+        DropMobs.register();
         ReduxWorldGeneration.register();
         com.haugen.redux.worldgen.StructureLocateSearch.register();
         com.haugen.redux.worldgen.ExplorationMaps.register();

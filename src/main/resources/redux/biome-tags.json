@@ -1,4 +1,16 @@
 {
+  "pale_garden": {
+    "vanilla_source": "minecraft:dark_forest",
+    "tags": ["minecraft-redux:mystical"]
+  },
+  "dappled_forest": {
+    "vanilla_source": "minecraft:birch_forest",
+    "tags": []
+  },
+  "sulfur_caves": {
+    "vanilla_source": "minecraft:dripstone_caves",
+    "tags": ["minecraft-redux:is_cave"]
+  },
   "alpine_massif": {
     "vanilla_source": "minecraft:jagged_peaks",
     "tags": [

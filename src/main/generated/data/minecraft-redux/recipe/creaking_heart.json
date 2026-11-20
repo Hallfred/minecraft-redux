@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "L": {
+      "item": "minecraft-redux:pale_oak_log"
+    },
+    "R": {
+      "item": "minecraft-redux:resin_block"
+    }
+  },
+  "pattern": [
+    "L",
+    "R",
+    "L"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft-redux:creaking_heart"
+  }
+}

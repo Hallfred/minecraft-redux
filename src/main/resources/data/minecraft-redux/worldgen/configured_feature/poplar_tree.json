@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "features": [
+      {
+        "feature": {
+          "feature": "minecraft-redux:drops/poplar_red",
+          "placement": []
+        },
+        "chance": 0.3333333333333333
+      },
+      {
+        "feature": {
+          "feature": "minecraft-redux:drops/poplar_orange",
+          "placement": []
+        },
+        "chance": 0.5
+      }
+    ],
+    "default": {
+      "feature": "minecraft-redux:drops/poplar_yellow",
+      "placement": []
+    }
+  }
+}

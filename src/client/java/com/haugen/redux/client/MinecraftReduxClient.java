@@ -13,6 +13,8 @@ import com.haugen.redux.client.particle.FreezingTotemParticle;
 import com.haugen.redux.client.particle.IllusionTotemParticle;
 import com.haugen.redux.client.util.TotemEffects;
 import com.haugen.redux.content.plant.ReduxPlants;
+import com.haugen.redux.content.drop.DropBlocks;
+import com.haugen.redux.content.drop.DropMobs;
 import com.haugen.redux.content.wood.TreeContent;
 import com.haugen.redux.content.wood.WoodContent;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationLoader;
@@ -58,12 +60,25 @@ public class MinecraftReduxClient implements ClientModInitializer {
             if (pot != null) BlockRenderLayerMap.INSTANCE.putBlock(pot, RenderType.cutout());
         }
         BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.haugen.redux.content.plant.BiomePlants.CATTAIL, com.haugen.redux.content.plant.BiomePlants.GOLDEN_GRASS, com.haugen.redux.content.plant.BiomePlants.LAVENDER);
+        DropBlocks.CROSS_MODELS.forEach(block -> BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout()));
+        BlockRenderLayerMap.INSTANCE.putBlock(DropBlocks.WILDFLOWERS, RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(DropBlocks.RESIN_CLUMP, RenderType.cutout());
+        DropBlocks.POPLAR_FOLIAGE.forEach((leaf, color) -> {
+            BlockRenderLayerMap.INSTANCE.putBlock(leaf, RenderType.cutoutMipped());
+            ColorProviderRegistry.BLOCK.register((state, level, pos, tint) -> color, leaf);
+            ColorProviderRegistry.ITEM.register((stack, tint) -> color, leaf.asItem());
+        });
+        ColorProviderRegistry.ITEM.register((stack, tint) -> 0xA2C9DC, DropMobs.BLUE_EGG);
+        ColorProviderRegistry.ITEM.register((stack, tint) -> 0xB17C52, DropMobs.BROWN_EGG);
+        ColorProviderRegistry.BLOCK.register((state, level, pos, tint) -> level == null || pos == null
+                ? GrassColor.getDefaultColor() : BiomeColors.getAverageGrassColor(level, pos), DropBlocks.WILDFLOWERS);
         net.minecraft.core.registries.BuiltInRegistries.BLOCK.stream().filter(block -> net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals("minecraft-redux") && block instanceof net.minecraft.world.level.block.FlowerPotBlock).forEach(block -> BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout()));
         ColorProviderRegistry.BLOCK.register((state, level, pos, tint) -> level != null && pos != null
                 ? BiomeColors.getAverageGrassColor(level, pos) : GrassColor.getDefaultColor(), com.haugen.redux.content.plant.BiomePlants.CATTAIL);
         ColorProviderRegistry.ITEM.register((stack, tint) -> tint == 0 ? GrassColor.getDefaultColor() : -1, com.haugen.redux.content.plant.BiomePlants.CATTAIL.asItem());
 
         MobsRendering.register();
+        com.haugen.redux.client.entity.DropMobRendering.register();
         EntityRendererRegistry.register(ReduxEntities.BASS, com.haugen.redux.client.entity.renderer.BassRenderer::new);
         EntityRendererRegistry.register(ReduxEntities.CATFISH, com.haugen.redux.client.entity.renderer.CatfishRenderer::new);
         EntityRendererRegistry.register(ReduxEntities.LIZARD, com.haugen.redux.client.entity.renderer.LizardRenderer::new);

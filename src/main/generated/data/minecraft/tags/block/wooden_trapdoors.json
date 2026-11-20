@@ -1,6 +1,8 @@
 {
   "values": [
     "minecraft-redux:palm_trapdoor",
-    "minecraft-redux:cypress_trapdoor"
+    "minecraft-redux:cypress_trapdoor",
+    "minecraft-redux:pale_oak_trapdoor",
+    "minecraft-redux:poplar_trapdoor"
   ]
 }
