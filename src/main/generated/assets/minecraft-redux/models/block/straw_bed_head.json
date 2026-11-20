@@ -1,24 +1,44 @@
 {
+  "parent": "minecraft:block/block",
   "elements": [
     {
       "faces": {
         "down": {
-          "texture": "minecraft-redux:block/straw_bed"
+          "cullface": "down",
+          "texture": "#surface",
+          "uv": [
+            10,
+            3.25,
+            6,
+            5.25
+          ]
         },
         "east": {
-          "texture": "minecraft-redux:block/straw_bed"
-        },
-        "north": {
-          "texture": "minecraft-redux:block/straw_bed"
-        },
-        "south": {
-          "texture": "minecraft-redux:block/straw_bed"
+          "texture": "#surface",
+          "uv": [
+            0,
+            5.25,
+            2,
+            6.25
+          ]
         },
         "up": {
-          "texture": "minecraft-redux:block/straw_bed"
+          "texture": "#surface",
+          "uv": [
+            6,
+            5.25,
+            2,
+            3.25
+          ]
         },
         "west": {
-          "texture": "minecraft-redux:block/straw_bed"
+          "texture": "#surface",
+          "uv": [
+            6,
+            5.25,
+            8,
+            6.25
+          ]
         }
       },
       "from": [
@@ -29,39 +49,76 @@
       "to": [
         16,
         4,
-        16
+        8
       ]
     },
     {
       "faces": {
         "down": {
-          "texture": "minecraft-redux:block/straw_bed"
+          "cullface": "down",
+          "texture": "#surface",
+          "uv": [
+            10,
+            0,
+            6,
+            2
+          ]
         },
         "east": {
-          "texture": "minecraft-redux:block/straw_bed"
+          "texture": "#surface",
+          "uv": [
+            0,
+            2,
+            2,
+            3.25
+          ]
         },
         "north": {
-          "texture": "minecraft-redux:block/straw_bed"
+          "texture": "#surface",
+          "uv": [
+            2,
+            2,
+            6,
+            3.25
+          ]
         },
         "south": {
-          "texture": "minecraft-redux:block/straw_bed"
+          "texture": "#surface",
+          "uv": [
+            8,
+            2,
+            12,
+            3.25
+          ]
         },
         "up": {
-          "texture": "minecraft-redux:block/straw_bed"
+          "texture": "#surface",
+          "uv": [
+            6,
+            2,
+            2,
+            0
+          ]
         },
         "west": {
-          "texture": "minecraft-redux:block/straw_bed"
+          "texture": "#surface",
+          "uv": [
+            6,
+            2,
+            8,
+            3.25
+          ]
         }
       },
       "from": [
-        1,
-        4,
-        1
+        0,
+        0,
+        8
       ],
       "to": [
-        15,
+        16,
         5,
-        7
+        16
       ]
     }
   ],

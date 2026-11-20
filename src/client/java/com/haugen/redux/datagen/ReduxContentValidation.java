@@ -5,6 +5,7 @@ import com.haugen.redux.content.biome.BiomeCatalog;
 import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.registry.ReduxBiomes;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -39,18 +40,39 @@ final class ReduxContentValidation {
                         if (!relative.startsWith("models/")) continue;
                         JsonObject model;
                         try (var reader = Files.newBufferedReader(file)) { model = JsonParser.parseReader(reader).getAsJsonObject(); }
-                        if (relative.startsWith("models/block/glow_lichen"))
-                            net.minecraft.client.renderer.block.model.BlockModel.fromString(model.toString());
+                        BlockModel.fromString(model.toString());
                         if (model.has("parent")) requireAsset(roots, "models/", model.get("parent").getAsString(), ".json", file);
                         if (model.has("textures")) for (var entry : model.getAsJsonObject("textures").entrySet()) {
                             requireAsset(roots, "textures/", entry.getValue().getAsString(), ".png", file);
                         }
+                        verifyFaceTextures(roots, model, file);
                         checked++;
                     }
                 }
             }
         } catch (IOException exception) { throw new UncheckedIOException(exception); }
         MinecraftRedux.LOGGER.info("Validated parent models and texture references for {} Redux models", checked);
+    }
+
+    private static void verifyFaceTextures(java.util.List<Path> roots, JsonObject model, Path file) {
+        if (!model.has("elements")) return;
+        for (var element : model.getAsJsonArray("elements")) {
+            for (var face : element.getAsJsonObject().getAsJsonObject("faces").entrySet()) {
+                String texture = face.getValue().getAsJsonObject().get("texture").getAsString();
+                if (texture.startsWith("#") && !model.has("parent")) {
+                    var textures = model.getAsJsonObject("textures");
+                    var visited = new java.util.HashSet<String>();
+                    while (texture.startsWith("#")) {
+                        String key = texture.substring(1);
+                        if (textures == null || !textures.has(key) || !visited.add(key)) {
+                            throw new IllegalStateException("Unresolved face texture " + texture + " in " + file);
+                        }
+                        texture = textures.get(key).getAsString();
+                    }
+                }
+                requireAsset(roots, "textures/", texture, ".png", file);
+            }
+        }
     }
 
     private static void requireAsset(java.util.List<Path> roots, String folder, String id, String extension, Path source) {

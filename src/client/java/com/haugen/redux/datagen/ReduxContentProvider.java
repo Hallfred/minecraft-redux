@@ -37,7 +37,7 @@ final class ReduxContentProvider {
         for (String size : List.of("small", "tall")) {
             int height = size.equals("small") ? 10 : 16;
             asset("models/block/pale_moss_carpet_side_" + size, """
-                    {"textures":{"side":"minecraft-redux:block/pale_moss_carpet_side_%s"},
+                    {"textures":{"side":"minecraft-redux:block/pale_moss_carpet_side_%s","particle":"#side"},
                     "elements":[{"from":[0,0,0],"to":[16,%d,1],"faces":{
                     "north":{"texture":"#side","uv":[0,%d,16,16]},
                     "south":{"texture":"#side","uv":[0,%d,16,16]}}}]}
@@ -196,7 +196,6 @@ final class ReduxContentProvider {
 
     private void dropBlocks() throws IOException {
         var textures = Map.of(
-                "pale_hanging_moss", "minecraft-redux:block/pale_hanging_moss",
                 "open_eyeblossom", "minecraft-redux:block/open_eyeblossom",
                 "closed_eyeblossom", "minecraft-redux:block/closed_eyeblossom",
                 "bush", "minecraft-redux:block/bush",
@@ -207,6 +206,7 @@ final class ReduxContentProvider {
                 "red_shrub", "minecraft-redux:block/red_shrub");
         for (var block : DropBlocks.CROSS_MODELS) {
             String name = BuiltInRegistries.BLOCK.getKey(block).getPath();
+            if (name.equals("pale_hanging_moss")) continue;
             asset("blockstates/" + name, """
                     {"variants":{"":{"model":"minecraft-redux:block/%s"}}}
                     """.formatted(name));
@@ -214,17 +214,15 @@ final class ReduxContentProvider {
                 emissiveCross(name, "minecraft-redux:block/open_eyeblossom", "minecraft-redux:block/open_eyeblossom_emissive");
             } else if (name.equals("firefly_bush")) {
                 emissiveCross(name, "minecraft-redux:block/firefly_bush", "minecraft-redux:block/firefly_bush_emissive");
-            } else if (!name.equals("pale_hanging_moss")) {
+            } else {
                 String parent = name.equals("bush") ? "tinted_cross" : "cross";
                 asset("models/block/" + name, """
                         {"parent":"minecraft:block/%s","textures":{"cross":"%s"}}
                         """.formatted(parent, textures.get(name)));
             }
-            if (!name.equals("pale_hanging_moss")) {
-                asset("models/item/" + name, """
-                        {"parent":"minecraft:item/generated","textures":{"layer0":"%s"}}
-                        """.formatted(name.equals("firefly_bush") ? "minecraft-redux:item/firefly_bush" : textures.get(name)));
-            }
+            asset("models/item/" + name, """
+                    {"parent":"minecraft:item/generated","textures":{"layer0":"%s"}}
+                    """.formatted(name.equals("firefly_bush") ? "minecraft-redux:item/firefly_bush" : textures.get(name)));
         }
         hangingMoss();
         dropBlockModel("pale_moss_block", "cube_all", "all", "minecraft-redux:block/pale_moss_block");
@@ -351,7 +349,7 @@ final class ReduxContentProvider {
             }
             model.add("elements", elements);
             save("assets/minecraft-redux/models/block/shelf_mushroom_stage" + stage + ".json", model);
-            addHorizontalVariants(variants, "age=" + stage, "shelf_mushroom_stage" + stage);
+            addHorizontalVariants(variants, "age=" + stage, "shelf_mushroom_stage" + stage, 0);
         }
         var state = new JsonObject();
         state.add("variants", variants);
@@ -390,26 +388,18 @@ final class ReduxContentProvider {
         return array;
     }
 
-    private void hangingMoss() throws IOException {
-        var model = resource("/assets/minecraft/models/block/cross.json");
-        var overlay = model.getAsJsonArray("elements");
-        var tip = new JsonArray();
-        overlay.forEach(element -> {
-            var copy = element.deepCopy().getAsJsonObject();
-            offsetOverlayPlane(copy);
-            for (var face : copy.getAsJsonObject("faces").entrySet()) {
-                face.getValue().getAsJsonObject().addProperty("texture", "#tip");
-            }
-            tip.add(copy);
-        });
-        overlay.addAll(tip);
-        model.add("textures", json("""
-                {"cross":"minecraft-redux:block/pale_hanging_moss","tip":"minecraft-redux:block/pale_hanging_moss_tip"}
-                """).getAsJsonObject("textures"));
-        save("assets/minecraft-redux/models/block/pale_hanging_moss.json", model);
+    private void hangingMoss() {
+        asset("blockstates/pale_hanging_moss", """
+                {"variants":{"tip=false":{"model":"minecraft-redux:block/pale_hanging_moss"},
+                "tip=true":{"model":"minecraft-redux:block/pale_hanging_moss_tip"}}}
+                """);
+        for (String name : List.of("pale_hanging_moss", "pale_hanging_moss_tip")) {
+            asset("models/block/" + name, """
+                    {"parent":"minecraft:block/cross","textures":{"cross":"minecraft-redux:block/%s"}}
+                    """.formatted(name));
+        }
         asset("models/item/pale_hanging_moss", """
-                {"parent":"minecraft:item/generated","textures":{"layer0":"minecraft-redux:block/pale_hanging_moss",
-                "layer1":"minecraft-redux:block/pale_hanging_moss_tip"}}
+                {"parent":"minecraft:item/generated","textures":{"layer0":"minecraft-redux:block/pale_hanging_moss"}}
                 """);
     }
 
@@ -498,39 +488,67 @@ final class ReduxContentProvider {
     private void strawBed() {
         var variants = new JsonObject();
         for (String part : List.of("head", "foot")) {
-            addHorizontalVariants(variants, "part=" + part, "straw_bed_" + part);
-            String base = cuboid(0, 0, 0, 16, 4, 16).replace("#surface", "minecraft-redux:block/straw_bed");
-            String elements = part.equals("head") ? base + "," + cuboid(1, 4, 1, 15, 5, 7)
-                    .replace("#surface", "minecraft-redux:block/straw_bed") : base;
-            asset("models/block/straw_bed_" + part, """
-                    {"textures":{"particle":"minecraft-redux:block/straw_bed_particle","surface":"minecraft-redux:block/straw_bed"},
-                    "elements":[%s]}
-                    """.formatted(elements));
+            addHorizontalVariants(variants, "part=" + part, "straw_bed_" + part, 180);
+            asset("models/block/straw_bed_" + part,
+                    strawBedModel(part.equals("head") ? strawBedHead(0) : strawBedFoot(0)));
         }
         var state = new JsonObject();
         state.add("variants", variants);
         save("assets/minecraft-redux/blockstates/straw_bed.json", state);
-        asset("models/item/straw_bed", """
-                {"parent":"minecraft-redux:block/straw_bed_head"}
-                """);
+        var item = json(strawBedModel(strawBedFoot(-8) + "," + strawBedHead(8)));
+        item.add("display", json("""
+                {"gui":{"rotation":[30,225,0],"translation":[0,3,0],"scale":[0.42,0.42,0.42]}}
+                """));
+        save("assets/minecraft-redux/models/item/straw_bed.json", item);
     }
 
-    private static void addHorizontalVariants(JsonObject variants, String condition, String model) {
-        int rotation = 0;
+    private static void addHorizontalVariants(JsonObject variants, String condition, String model, int rotation) {
         for (String facing : List.of("north", "east", "south", "west")) {
             var variant = new JsonObject();
             variant.addProperty("model", "minecraft-redux:block/" + model);
             if (rotation != 0) variant.addProperty("y", rotation);
             variants.add("facing=" + facing + "," + condition, variant);
-            rotation += 90;
+            rotation = (rotation + 90) % 360;
         }
     }
 
-    private static String cuboid(int x, int y, int z, int right, int top, int back) {
+    private static String strawBedModel(String elements) {
         return """
-                {"from":[%d,%d,%d],"to":[%d,%d,%d],"faces":{"down":{"texture":"#surface"},"up":{"texture":"#surface"},
-                "north":{"texture":"#surface"},"south":{"texture":"#surface"},"west":{"texture":"#surface"},"east":{"texture":"#surface"}}}
-                """.formatted(x, y, z, right, top, back);
+                {"parent":"minecraft:block/block",
+                "textures":{"particle":"minecraft-redux:block/straw_bed_particle","surface":"minecraft-redux:block/straw_bed"},
+                "elements":[%s]}
+                """.formatted(elements);
+    }
+
+    private static String strawBedHead(int z) {
+        return """
+                {"from":[0,0,%d],"to":[16,4,%d],"faces":{
+                "up":{"texture":"#surface","uv":[6,5.25,2,3.25]},
+                "down":{"texture":"#surface","uv":[10,3.25,6,5.25],"cullface":"down"},
+                "east":{"texture":"#surface","uv":[0,5.25,2,6.25]},
+                "west":{"texture":"#surface","uv":[6,5.25,8,6.25]}}},
+                {"from":[0,0,%d],"to":[16,5,%d],"faces":{
+                "up":{"texture":"#surface","uv":[6,2,2,0]},
+                "down":{"texture":"#surface","uv":[10,0,6,2],"cullface":"down"},
+                "north":{"texture":"#surface","uv":[2,2,6,3.25]},
+                "south":{"texture":"#surface","uv":[8,2,12,3.25]},
+                "east":{"texture":"#surface","uv":[0,2,2,3.25]},
+                "west":{"texture":"#surface","uv":[6,2,8,3.25]}}}
+                """.formatted(z, z + 8, z + 8, z + 16);
+    }
+
+    private static String strawBedFoot(int z) {
+        return """
+                {"from":[0,0,%d],"to":[16,4,%d],"faces":{
+                "up":{"texture":"#surface","uv":[8,10.25,4,6.25]},
+                "down":{"texture":"#surface","uv":[12,6.25,8,10.25],"cullface":"down"},
+                "north":{"texture":"#surface","uv":[4,10.25,8,11.25]},
+                "east":{"texture":"#surface","uv":[0,10.25,4,11.25]},
+                "west":{"texture":"#surface","uv":[8,10.25,12,11.25]}}},
+                {"from":[0,0.125,%d],"to":[16,0.125,%d],"faces":{
+                "up":{"texture":"#surface","uv":[0,11.25,4,12],"rotation":180,"cullface":"north"},
+                "down":{"texture":"#surface","uv":[0,12.75,4,12],"rotation":180,"cullface":"north"}}}
+                """.formatted(z, z + 16, z - 3, z);
     }
 
     private void dropBlockModel(String name, String parent, String key, String texture) {

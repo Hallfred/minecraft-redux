@@ -34,6 +34,7 @@
     }
   ],
   "textures": {
+    "particle": "#side",
     "side": "minecraft-redux:block/pale_moss_carpet_side_small"
   }
 }

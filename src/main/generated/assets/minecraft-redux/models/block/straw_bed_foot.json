@@ -1,24 +1,53 @@
 {
+  "parent": "minecraft:block/block",
   "elements": [
     {
       "faces": {
         "down": {
-          "texture": "minecraft-redux:block/straw_bed"
+          "cullface": "down",
+          "texture": "#surface",
+          "uv": [
+            12,
+            6.25,
+            8,
+            10.25
+          ]
         },
         "east": {
-          "texture": "minecraft-redux:block/straw_bed"
+          "texture": "#surface",
+          "uv": [
+            0,
+            10.25,
+            4,
+            11.25
+          ]
         },
         "north": {
-          "texture": "minecraft-redux:block/straw_bed"
-        },
-        "south": {
-          "texture": "minecraft-redux:block/straw_bed"
+          "texture": "#surface",
+          "uv": [
+            4,
+            10.25,
+            8,
+            11.25
+          ]
         },
         "up": {
-          "texture": "minecraft-redux:block/straw_bed"
+          "texture": "#surface",
+          "uv": [
+            8,
+            10.25,
+            4,
+            6.25
+          ]
         },
         "west": {
-          "texture": "minecraft-redux:block/straw_bed"
+          "texture": "#surface",
+          "uv": [
+            8,
+            10.25,
+            12,
+            11.25
+          ]
         }
       },
       "from": [
@@ -30,6 +59,42 @@
         16,
         4,
         16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "north",
+          "rotation": 180,
+          "texture": "#surface",
+          "uv": [
+            0,
+            12.75,
+            4,
+            12
+          ]
+        },
+        "up": {
+          "cullface": "north",
+          "rotation": 180,
+          "texture": "#surface",
+          "uv": [
+            0,
+            11.25,
+            4,
+            12
+          ]
+        }
+      },
+      "from": [
+        0,
+        0.125,
+        -3
+      ],
+      "to": [
+        16,
+        0.125,
+        0
       ]
     }
   ],

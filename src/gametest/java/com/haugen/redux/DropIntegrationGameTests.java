@@ -1,6 +1,7 @@
 package com.haugen.redux;
 
 import com.haugen.redux.block.CreakingHeartBlock;
+import com.haugen.redux.block.PaleMossCarpetBlock;
 import com.haugen.redux.block.ShelfMushroomBlock;
 import com.haugen.redux.block.SulfurSpikeBlock;
 import com.haugen.redux.content.biome.ThemedBlocks;
@@ -26,7 +27,10 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BonemealableBlock;
+import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.DripstoneThickness;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -34,6 +38,74 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 
 public class DropIntegrationGameTests implements FabricGameTest {
+    @GameTest(template = EMPTY_STRUCTURE)
+    @SuppressWarnings("removal")
+    public void strawBedSleepsOnceWithoutChangingRespawn(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var foot = helper.absolutePos(new BlockPos(3, 2, 2));
+        var head = foot.south();
+        var respawn = foot.west();
+        var bed = DropBlocks.STRAW_BED;
+        level.setBlockAndUpdate(foot.below(), Blocks.STONE.defaultBlockState());
+        level.setBlockAndUpdate(head.below(), Blocks.STONE.defaultBlockState());
+        var player = helper.makeMockServerPlayerInLevel();
+        long originalTime = level.getDayTime();
+        try {
+            player.setPos(foot.getX() + 0.5, foot.getY(), foot.getZ() - 0.5);
+            player.setYRot(0);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(bed));
+            var hit = new BlockHitResult(Vec3.atCenterOf(foot.below()), Direction.UP, foot.below(), false);
+            helper.assertTrue(player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit))
+                    .consumesAction(), "The straw bed item must place both halves");
+            var headState = level.getBlockState(head);
+            helper.assertTrue(headState.is(bed) && headState.getValue(BedBlock.PART) == BedPart.HEAD
+                            && level.getBlockState(foot).getValue(BedBlock.PART) == BedPart.FOOT,
+                    "Straw bed halves must face south and connect");
+            helper.assertTrue(headState.getShape(level, head).max(Direction.Axis.Y) == 5.0 / 16.0,
+                    "The head half must include the raised pillow");
+            player.setRespawnPosition(level.dimension(), respawn, 0, true, false);
+            level.setDayTime(18000);
+            level.updateSkyBrightness();
+            var sleep = player.startSleepInBed(head);
+            helper.assertTrue(sleep.right().isPresent(), "Straw beds must allow sleep: " + sleep);
+            helper.assertTrue(respawn.equals(player.getRespawnPosition()), "Sleeping must preserve the old respawn point");
+            player.stopSleepInBed(true, true);
+            helper.assertTrue(level.isEmptyBlock(head) && level.isEmptyBlock(foot), "Waking must consume both halves");
+            helper.succeed();
+        } finally {
+            level.setDayTime(originalTime);
+            level.updateSkyBrightness();
+            level.getServer().getPlayerList().remove(player);
+        }
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void paleMossGrowthUpdatesTipAndCarpetDrops(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var start = helper.absolutePos(new BlockPos(2, 4, 2));
+        var moss = DropBlocks.PALE_HANGING_MOSS;
+        level.setBlockAndUpdate(start.above(), Blocks.STONE.defaultBlockState());
+        level.setBlockAndUpdate(start, moss.defaultBlockState());
+        var growth = (BonemealableBlock) moss;
+        growth.performBonemeal(level, level.random, start, level.getBlockState(start));
+        var tip = level.getBlockState(start.below());
+        helper.assertTrue(tip.is(moss) && tip.getValue(DropBlocks.HANGING_MOSS_TIP)
+                        && !level.getBlockState(start).getValue(DropBlocks.HANGING_MOSS_TIP),
+                "Bonemeal must move the tip to the new lowest segment");
+        level.removeBlock(start.below(), false);
+        helper.assertTrue(level.getBlockState(start).getValue(DropBlocks.HANGING_MOSS_TIP),
+                "Removing the tip must update the segment above");
+        level.removeBlock(start.above(), false);
+        helper.assertTrue(level.isEmptyBlock(start), "Hanging moss must break without ceiling support");
+
+        var carpet = DropBlocks.PALE_MOSS_CARPET.defaultBlockState();
+        helper.assertTrue(Block.getDrops(carpet, level, start, null, null, ItemStack.EMPTY).size() == 1
+                        && Block.getDrops(carpet.setValue(PaleMossCarpetBlock.BASE, false),
+                        level, start, null, null, ItemStack.EMPTY).isEmpty(),
+                "Only the carpet base must drop an item");
+        helper.succeed();
+    }
+
     @GameTest(template = EMPTY_STRUCTURE)
     public void heartPowersOnlyBetweenAlignedPaleOakLogs(GameTestHelper helper) {
         var level = helper.getLevel();

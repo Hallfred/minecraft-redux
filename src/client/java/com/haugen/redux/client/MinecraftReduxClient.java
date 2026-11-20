@@ -64,6 +64,8 @@ public class MinecraftReduxClient implements ClientModInitializer {
         BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.haugen.redux.content.plant.BiomePlants.CATTAIL, com.haugen.redux.content.plant.BiomePlants.GOLDEN_GRASS);
         DropBlocks.CROSS_MODELS.forEach(block -> BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout()));
         BlockRenderLayerMap.INSTANCE.putBlock(DropBlocks.SULFUR_SPIKE, RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(DropBlocks.PALE_MOSS_CARPET, RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(DropBlocks.STRAW_BED, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(DropBlocks.WILDFLOWERS, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(DropBlocks.RESIN_CLUMP, RenderType.cutout());
         DropBlocks.POPLAR_FOLIAGE.keySet().forEach(leaf ->

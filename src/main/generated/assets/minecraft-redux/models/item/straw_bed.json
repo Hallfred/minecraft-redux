@@ -1,3 +1,244 @@
 {
-  "parent": "minecraft-redux:block/straw_bed_head"
+  "parent": "minecraft:block/block",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "scale": [
+        0.42,
+        0.42,
+        0.42
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ]
+    }
+  },
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#surface",
+          "uv": [
+            12,
+            6.25,
+            8,
+            10.25
+          ]
+        },
+        "east": {
+          "texture": "#surface",
+          "uv": [
+            0,
+            10.25,
+            4,
+            11.25
+          ]
+        },
+        "north": {
+          "texture": "#surface",
+          "uv": [
+            4,
+            10.25,
+            8,
+            11.25
+          ]
+        },
+        "up": {
+          "texture": "#surface",
+          "uv": [
+            8,
+            10.25,
+            4,
+            6.25
+          ]
+        },
+        "west": {
+          "texture": "#surface",
+          "uv": [
+            8,
+            10.25,
+            12,
+            11.25
+          ]
+        }
+      },
+      "from": [
+        0,
+        0,
+        -8
+      ],
+      "to": [
+        16,
+        4,
+        8
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "north",
+          "rotation": 180,
+          "texture": "#surface",
+          "uv": [
+            0,
+            12.75,
+            4,
+            12
+          ]
+        },
+        "up": {
+          "cullface": "north",
+          "rotation": 180,
+          "texture": "#surface",
+          "uv": [
+            0,
+            11.25,
+            4,
+            12
+          ]
+        }
+      },
+      "from": [
+        0,
+        0.125,
+        -11
+      ],
+      "to": [
+        16,
+        0.125,
+        -8
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#surface",
+          "uv": [
+            10,
+            3.25,
+            6,
+            5.25
+          ]
+        },
+        "east": {
+          "texture": "#surface",
+          "uv": [
+            0,
+            5.25,
+            2,
+            6.25
+          ]
+        },
+        "up": {
+          "texture": "#surface",
+          "uv": [
+            6,
+            5.25,
+            2,
+            3.25
+          ]
+        },
+        "west": {
+          "texture": "#surface",
+          "uv": [
+            6,
+            5.25,
+            8,
+            6.25
+          ]
+        }
+      },
+      "from": [
+        0,
+        0,
+        8
+      ],
+      "to": [
+        16,
+        4,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#surface",
+          "uv": [
+            10,
+            0,
+            6,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#surface",
+          "uv": [
+            0,
+            2,
+            2,
+            3.25
+          ]
+        },
+        "north": {
+          "texture": "#surface",
+          "uv": [
+            2,
+            2,
+            6,
+            3.25
+          ]
+        },
+        "south": {
+          "texture": "#surface",
+          "uv": [
+            8,
+            2,
+            12,
+            3.25
+          ]
+        },
+        "up": {
+          "texture": "#surface",
+          "uv": [
+            6,
+            2,
+            2,
+            0
+          ]
+        },
+        "west": {
+          "texture": "#surface",
+          "uv": [
+            6,
+            2,
+            8,
+            3.25
+          ]
+        }
+      },
+      "from": [
+        0,
+        0,
+        16
+      ],
+      "to": [
+        16,
+        5,
+        24
+      ]
+    }
+  ],
+  "textures": {
+    "particle": "minecraft-redux:block/straw_bed_particle",
+    "surface": "minecraft-redux:block/straw_bed"
+  }
 }

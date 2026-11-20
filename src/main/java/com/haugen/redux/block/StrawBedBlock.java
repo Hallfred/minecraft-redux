@@ -10,8 +10,10 @@ import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.level.BlockGetter;
 
@@ -39,7 +41,15 @@ public final class StrawBedBlock extends BedBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return MATTRESS;
+        if (state.getValue(PART) == BedPart.FOOT) return MATTRESS;
+        VoxelShape pillow = switch (state.getValue(FACING)) {
+            case NORTH -> box(0, 4, 0, 16, 5, 8);
+            case SOUTH -> box(0, 4, 8, 16, 5, 16);
+            case EAST -> box(8, 4, 0, 16, 5, 16);
+            case WEST -> box(0, 4, 0, 8, 5, 16);
+            default -> Shapes.empty();
+        };
+        return Shapes.or(MATTRESS, pillow);
     }
 
     @Override

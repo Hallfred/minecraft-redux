@@ -1,5 +1,6 @@
 package com.haugen.redux.datagen;
 
+import com.haugen.redux.block.PaleMossCarpetBlock;
 import com.haugen.redux.content.drop.DropBlocks;
 import com.haugen.redux.content.stone.StoneContent;
 import com.haugen.redux.content.wood.TreeContent;
@@ -9,6 +10,9 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 
 public class ReduxLootTableProvider extends FabricBlockLootTableProvider {
@@ -18,8 +22,14 @@ public class ReduxLootTableProvider extends FabricBlockLootTableProvider {
 
     @Override
     public void generate() {
-        DropBlocks.NATURAL_BLOCKS.stream().filter(block -> block != DropBlocks.WILDFLOWERS && block != DropBlocks.SHELF_MUSHROOM)
+        DropBlocks.NATURAL_BLOCKS.stream().filter(block -> block != DropBlocks.WILDFLOWERS
+                        && block != DropBlocks.SHELF_MUSHROOM && block != DropBlocks.PALE_MOSS_CARPET)
                 .forEach(this::dropSelf);
+        add(DropBlocks.PALE_MOSS_CARPET, block -> LootTable.lootTable().withPool(LootPool.lootPool()
+                .add(applyExplosionDecay(block, LootItem.lootTableItem(block)
+                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                                .setProperties(StatePropertiesPredicate.Builder.properties()
+                                        .hasProperty(PaleMossCarpetBlock.BASE, true)))))));
         DropBlocks.POPLAR_FOLIAGE.keySet().forEach(leaf -> add(leaf,
                 block -> createLeavesDrops(block, WoodContent.POPLAR.tree().sapling, NORMAL_LEAVES_SAPLING_CHANCES)));
         add(DropBlocks.STRAW_BED, block -> createSinglePropConditionTable(block,

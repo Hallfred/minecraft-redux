@@ -20,6 +20,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -32,6 +33,8 @@ import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.PinkPetalsBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
@@ -41,12 +44,13 @@ import java.util.List;
 import java.util.Map;
 
 public final class DropBlocks {
+    public static final BooleanProperty HANGING_MOSS_TIP = BooleanProperty.create("tip");
     public static final Block PALE_MOSS = BlockRegistration.withItem("pale_moss_block",
             new PaleMoss(copy(Blocks.MOSS_BLOCK)));
     public static final Block PALE_MOSS_CARPET = BlockRegistration.withItem("pale_moss_carpet",
             new PaleMossCarpetBlock(copy(Blocks.MOSS_CARPET)));
     public static final Block PALE_HANGING_MOSS = BlockRegistration.withItem("pale_hanging_moss",
-            new HangingMoss(copy(Blocks.HANGING_ROOTS)));
+            new HangingMoss(copy(Blocks.HANGING_ROOTS).randomTicks()));
     public static final Block CLOSED_EYEBLOSSOM = BlockRegistration.withItem("closed_eyeblossom",
             new Eyeblossom(copy(Blocks.OXEYE_DAISY).randomTicks()));
     public static final Block OPEN_EYEBLOSSOM = BlockRegistration.withItem("open_eyeblossom",
@@ -238,14 +242,26 @@ public final class DropBlocks {
         }
     }
 
-    private static final class HangingMoss extends GroundPlant {
+    private static final class HangingMoss extends GroundPlant implements BonemealableBlock {
         HangingMoss(Properties properties) {
             super(properties);
+            registerDefaultState(defaultBlockState().setValue(HANGING_MOSS_TIP, true));
         }
 
         @Override
         protected MapCodec<HangingMoss> codec() {
             return simpleCodec(HangingMoss::new);
+        }
+
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+            super.createBlockStateDefinition(builder);
+            builder.add(HANGING_MOSS_TIP);
+        }
+
+        @Override
+        public BlockState getStateForPlacement(BlockPlaceContext context) {
+            return updateTip(defaultBlockState(), context.getLevel(), context.getClickedPos());
         }
 
         @Override
@@ -259,7 +275,43 @@ public final class DropBlocks {
         @Override
         protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
                                          LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-            return direction == Direction.UP && !state.canSurvive(level, pos) ? Blocks.AIR.defaultBlockState() : state;
+            if (direction == Direction.UP && !state.canSurvive(level, pos)) return Blocks.AIR.defaultBlockState();
+            return direction == Direction.DOWN ? updateTip(state, level, pos) : state;
+        }
+
+        private BlockState updateTip(BlockState state, BlockGetter level, BlockPos pos) {
+            return state.setValue(HANGING_MOSS_TIP, !level.getBlockState(pos.below()).is(this));
+        }
+
+        @Override
+        protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+            BlockState updated = updateTip(state, level, pos);
+            if (updated != state) level.setBlock(pos, updated, Block.UPDATE_CLIENTS);
+        }
+
+        private BlockPos growthPosition(BlockGetter level, BlockPos pos) {
+            BlockPos tip = pos.below();
+            while (level.getBlockState(tip).is(this)) tip = tip.below();
+            return tip;
+        }
+
+        @Override
+        public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+            BlockPos target = growthPosition(level, pos);
+            return !level.isOutsideBuildHeight(target) && level.isEmptyBlock(target);
+        }
+
+        @Override
+        public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
+            return true;
+        }
+
+        @Override
+        public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
+            BlockPos target = growthPosition(level, pos);
+            if (!level.isOutsideBuildHeight(target) && level.isEmptyBlock(target)) {
+                level.setBlockAndUpdate(target, defaultBlockState());
+            }
         }
     }
 
