@@ -4,6 +4,15 @@ package com.haugen.redux.client.atmosphere;
 public final class FogDistanceCurve {
     private FogDistanceCurve() { }
 
+    public static float waterlineBlend(float eyeDepth) {
+        float t = Math.clamp(eyeDepth / 3.5F, 0.0F, 1.0F);
+        return t * t * (3.0F - 2.0F * t);
+    }
+
+    public static float surfaceEnd(float renderDistance, float cap) {
+        return Math.min(cap, renderDistance - Math.min(8.0F, renderDistance * 0.08F));
+    }
+
     public static float surfaceDistance(float timeOfDay, float rain, float dayDistance,
                                         float nightDistance, float rainDistance) {
         // Use the sun directly so weather does not also count as nighttime.

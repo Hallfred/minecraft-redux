@@ -34,21 +34,24 @@ import org.lwjgl.opengl.GL30;
 /** World-only presentation; never replaces spectator post effects or processes the HUD/hand. */
 public final class AtmosphereRendering {
     private static final WaterSurfaceFog WATER = new WaterSurfaceFog();
+    private static final HeatHaze HEAT = new HeatHaze();
     private static final List<PostPass> PASSES = new ArrayList<>(4);
     private static final Matrix4f INVERSE_PROJECTION = new Matrix4f();
-    private static RenderTarget bloom, blur, compositeOutput, sceneTarget;
-    private static PostPass extract, composite;
+    private static RenderTarget bloom, blur, compositeOutput, heatOutput, sceneTarget;
+    private static PostPass extract, composite, heatComposite;
     private static int width, height, sceneTexture;
     private static boolean failed;
 
     public static void register() {
+        SkyHorizon.register();
         var config = AtmosphereConfig.INSTANCE;
         WorldRenderEvents.LAST.register(context -> {
             if (!config.enabled) return;
             WATER.render(context);
             boolean glow = config.bloom && config.bloomStrength > 0;
             boolean grade = config.colorGrading && (config.contrast != 1 || config.vibrance != 0);
-            if (glow || grade) renderPresentation(context, glow, grade);
+            float heat = HEAT.update(context);
+            if (glow || grade || heat > 0 || SkyHorizon.blendsTerrain()) renderPresentation(context, glow, grade, heat);
         });
         ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(new SimpleSynchronousResourceReloadListener() {
             @Override public ResourceLocation getFabricId() { return MinecraftRedux.id("atmosphere"); }
@@ -66,7 +69,7 @@ public final class AtmosphereRendering {
         WATER.invalidateChunk(level, x, z);
     }
 
-    private static void renderPresentation(WorldRenderContext context, boolean glow, boolean grade) {
+    private static void renderPresentation(WorldRenderContext context, boolean glow, boolean grade, float heat) {
         if (failed) return;
         var client = Minecraft.getInstance();
         var main = client.getMainRenderTarget();
@@ -80,9 +83,7 @@ public final class AtmosphereRendering {
                 width = main.viewWidth;
                 height = main.viewHeight;
                 // 1.21.1's effect loader assumes minecraft: for program paths; keep our assets owned by Redux.
-                ResourceProvider programs = id -> client.getResourceManager().getResource(
-                        id.getNamespace().equals("minecraft") && id.getPath().startsWith("shaders/program/redux/")
-                                ? MinecraftRedux.id(id.getPath()) : id);
+                ResourceProvider programs = programs(client);
                 bloom = new TextureTarget(Math.max(1, width / 4), Math.max(1, height / 4), false, Minecraft.ON_OSX);
                 blur = new TextureTarget(Math.max(1, width / 4), Math.max(1, height / 4), false, Minecraft.ON_OSX);
                 bloom.setFilterMode(GL11.GL_LINEAR);
@@ -92,10 +93,18 @@ public final class AtmosphereRendering {
                 pass(programs, "bloom_blur", bloom, blur).getEffect().safeGetUniform("Direction").set(1F, 0F);
                 pass(programs, "bloom_blur", blur, bloom).getEffect().safeGetUniform("Direction").set(0F, 1F);
                 compositeOutput = compositeTarget(main, client);
-                composite = pass(programs, "color_grade", main, compositeOutput);
-                composite.addAuxAsset("BloomSampler", bloom::getColorTextureId, bloom.width, bloom.height);
-                composite.addAuxAsset("DepthSampler", main::getDepthTextureId, width, height);
-                composite.getEffect().safeGetUniform("InPlace").set(compositeOutput instanceof SceneColorAttachment ? 1 : 0);
+                composite = colorPass(programs, main, compositeOutput);
+            }
+            var output = compositeOutput;
+            var presentation = composite;
+            if (heat > 0 && output instanceof SceneColorAttachment) {
+                // Refraction reads neighboring pixels, so it needs a separate draw target.
+                if (heatComposite == null) {
+                    heatOutput = new TextureTarget(width, height, false, Minecraft.ON_OSX);
+                    heatComposite = colorPass(programs(client), main, heatOutput);
+                }
+                output = heatOutput;
+                presentation = heatComposite;
             }
             var config = AtmosphereConfig.INSTANCE;
             INVERSE_PROJECTION.set(context.projectionMatrix()).invert();
@@ -106,11 +115,18 @@ public final class AtmosphereRendering {
             extract.getEffect().safeGetUniform("InverseProjection").set(INVERSE_PROJECTION);
             extract.getEffect().safeGetUniform("BloomRange").set(bloomEnd * 0.4F, bloomEnd);
             extract.getEffect().safeGetUniform("Threshold").set(config.bloomThreshold);
-            composite.getEffect().safeGetUniform("InverseProjection").set(INVERSE_PROJECTION);
-            composite.getEffect().safeGetUniform("FogRange").set(fogStart, fogEnd);
-            composite.getEffect().safeGetUniform("BloomStrength").set(glow ? config.bloomStrength : 0);
-            composite.getEffect().safeGetUniform("Contrast").set(grade ? config.contrast : 1);
-            composite.getEffect().safeGetUniform("Vibrance").set(grade ? config.vibrance : 0);
+            var effect = presentation.getEffect();
+            SkyHorizon.applyTerrainBlend(effect);
+            effect.safeGetUniform("InverseProjection").set(INVERSE_PROJECTION);
+            effect.safeGetUniform("FogRange").set(fogStart, fogEnd);
+            effect.safeGetUniform("BloomStrength").set(glow ? config.bloomStrength : 0);
+            effect.safeGetUniform("Contrast").set(grade ? config.contrast : 1);
+            effect.safeGetUniform("Vibrance").set(grade ? config.vibrance : 0);
+            effect.safeGetUniform("HeatStrength").set(heat);
+            if (heat > 0) {
+                float tick = context.world().getGameTime() % 480 + context.tickCounter().getGameTimeDeltaPartialTick(false);
+                effect.safeGetUniform("HeatPhase").set(tick * ((float) (Math.PI * 2) / 480));
+            }
             RenderSystem.disableBlend();
             RenderSystem.disableDepthTest();
             RenderSystem.depthMask(false);
@@ -119,19 +135,20 @@ public final class AtmosphereRendering {
                 for (int i = 0; i < 3; i++) PASSES.get(i).process(0);
                 main.setFilterMode(GL11.GL_NEAREST);
             }
-            if (compositeOutput instanceof SceneColorAttachment) {
+            if (output instanceof SceneColorAttachment) {
                 // One fetch from the same pixel per fragment. Depth is absent from the draw FBO.
                 ARBTextureBarrier.glTextureBarrier();
                 RenderSystem.colorMask(true, true, true, false);
                 try {
-                    composite.process(0);
+                    presentation.process(0);
                 } finally {
                     RenderSystem.colorMask(true, true, true, true);
                 }
             } else {
-                composite.process(0);
+                if (heat > 0) main.setFilterMode(GL11.GL_LINEAR);
+                presentation.process(0);
                 main.bindWrite(true);
-                compositeOutput.blitToScreen(width, height);
+                output.blitToScreen(width, height);
             }
         } catch (IOException | RuntimeException exception) {
             close();
@@ -145,6 +162,20 @@ public final class AtmosphereRendering {
             RenderSystem.depthMask(true);
             RenderSystem.enableDepthTest();
         }
+    }
+
+    private static ResourceProvider programs(Minecraft client) {
+        return id -> client.getResourceManager().getResource(
+                id.getNamespace().equals("minecraft") && id.getPath().startsWith("shaders/program/redux/")
+                        ? MinecraftRedux.id(id.getPath()) : id);
+    }
+
+    private static PostPass colorPass(ResourceProvider programs, RenderTarget scene, RenderTarget output) throws IOException {
+        var pass = pass(programs, "color_grade", scene, output);
+        pass.addAuxAsset("BloomSampler", bloom::getColorTextureId, bloom.width, bloom.height);
+        pass.addAuxAsset("DepthSampler", scene::getDepthTextureId, width, height);
+        pass.getEffect().safeGetUniform("InPlace").set(output instanceof SceneColorAttachment ? 1 : 0);
+        return pass;
     }
 
     private static RenderTarget compositeTarget(RenderTarget main, Minecraft client) {
@@ -227,6 +258,8 @@ public final class AtmosphereRendering {
         if (!RenderSystem.isOnRenderThread()) { RenderSystem.recordRenderCall(AtmosphereRendering::resetOnRenderThread); return; }
         close();
         WATER.clear();
+        HEAT.clear();
+        WaterClarity.clear();
         failed = false;
     }
 
@@ -236,11 +269,12 @@ public final class AtmosphereRendering {
         if (bloom != null) bloom.destroyBuffers();
         if (blur != null) blur.destroyBuffers();
         if (compositeOutput != null) compositeOutput.destroyBuffers();
+        if (heatOutput != null) heatOutput.destroyBuffers();
         bloom = null;
         blur = null;
-        compositeOutput = sceneTarget = null;
+        compositeOutput = heatOutput = sceneTarget = null;
         sceneTexture = 0;
-        extract = composite = null;
+        extract = composite = heatComposite = null;
         width = height = 0;
     }
 

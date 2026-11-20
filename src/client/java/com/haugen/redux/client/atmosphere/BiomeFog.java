@@ -1,6 +1,5 @@
 package com.haugen.redux.client.atmosphere;
 
-import com.haugen.redux.content.biome.BiomeEnvironment;
 import com.haugen.redux.client.ThemedBiomeEffects;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Camera;
@@ -13,22 +12,20 @@ import net.minecraft.util.Mth;
 public final class BiomeFog {
     private BiomeFog() {}
 
-    public static void apply(Camera camera, FogRenderer.FogMode mode, float distance, float partialTick) {
+    public static float mist(Camera camera, float partialTick) {
         var client = Minecraft.getInstance();
         if (client.level == null || client.player == null || camera.getFluidInCamera() != FogType.NONE
                 || client.player.isSpectator() || client.player.hasEffect(net.minecraft.world.effect.MobEffects.BLINDNESS)
-                || client.player.hasEffect(net.minecraft.world.effect.MobEffects.DARKNESS)) return;
-        var biome = client.level.getBiome(camera.getBlockPosition());
-        float mist = ThemedBiomeEffects.tropicalMist(partialTick);
+                || client.player.hasEffect(net.minecraft.world.effect.MobEffects.DARKNESS)) return 0;
+        return ThemedBiomeEffects.tropicalMist(partialTick);
+    }
+
+    public static void apply(Camera camera, FogRenderer.FogMode mode, float distance, float partialTick) {
+        float mist = mist(camera, partialTick);
         if (mist > 0 && mode == FogRenderer.FogMode.FOG_TERRAIN) {
             float end = Math.min(RenderSystem.getShaderFogEnd(), 70);
             RenderSystem.setShaderFogStart(Mth.lerp(mist, RenderSystem.getShaderFogStart(), Math.min(RenderSystem.getShaderFogStart(), end * 0.15F)));
             RenderSystem.setShaderFogEnd(Mth.lerp(mist, RenderSystem.getShaderFogEnd(), end));
         }
-        if (mist > 0) {
-            float[] color = RenderSystem.getShaderFogColor();
-            RenderSystem.setShaderFogColor(Mth.lerp(mist, color[0], 0.58F), Mth.lerp(mist, color[1], 0.72F), Mth.lerp(mist, color[2], 0.68F));
-        }
-
     }
 }

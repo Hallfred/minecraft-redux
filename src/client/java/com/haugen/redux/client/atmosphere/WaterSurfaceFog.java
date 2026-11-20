@@ -7,6 +7,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -24,22 +25,27 @@ import net.minecraft.world.phys.Vec3;
 
 /** A thin, depth-tested tint on visible water. Camera motion changes opacity, never chunk meshes. */
 final class WaterSurfaceFog {
-    private static final int RADIUS = 48;
+    private static final int SURFACE_RADIUS = 48;
+    private static final int RADIUS = 64;
     private static final int CELL = 8;
     private static final int SIDE = RADIUS * 2 + CELL;
     private static final int BIOME_MARGIN = 2;
-    private static final int CHUNK_GRID = 8; // The footprint plus the biome margin fits in 64 chunk bits.
-    private record Strip(int x, int z, int length, float y, int waterColor) {}
+    private static final int CHUNK_GRID = (SIDE + 2 * BIOME_MARGIN + 30) / 16;
+    private record Strip(int x, int z, int length, float y, int waterColor, byte depth) {}
     private final List<Strip> strips = new ArrayList<>();
     private final float[] heights = new float[SIDE * SIDE];
+    private final float[] absorptionByDepth = new float[5];
     private final int[] colors = new int[SIDE * SIDE];
+    private final byte[] depths = new byte[SIDE * SIDE];
     private final boolean[] valid = new boolean[SIDE * SIDE];
     private final BlockPos.MutableBlockPos samplePos = new BlockPos.MutableBlockPos();
     private ClientLevel level;
     private int centerX, centerZ;
     private long sampledAt;
     private long refreshedAt;
-    private long loadedChunks;
+    private int[] loadedChunks = new int[CHUNK_GRID];
+    private int[] nextLoadedChunks = new int[CHUNK_GRID];
+    private final int[] checkedChunks = new int[CHUNK_GRID];
 
     void render(WorldRenderContext context) {
         if (level != null && level != context.world()) clear();
@@ -69,6 +75,12 @@ final class WaterSurfaceFog {
         float partialTick = context.tickCounter().getGameTimeDeltaPartialTick(true);
         Vec3 sky = level.getSkyColor(eye, partialTick);
         float daylight = Math.max(0.12F, level.getSkyDarken(partialTick));
+        float transmissionStep = (float) Math.exp(-config.waterSurfaceStrength * 2.75F);
+        float transmission = 1;
+        for (int depth = 1; depth < absorptionByDepth.length; depth++) {
+            transmission *= transmissionStep;
+            absorptionByDepth[depth] = 1 - transmission;
+        }
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
         RenderSystem.setShaderColor(1, 1, 1, 1);
         RenderSystem.enableBlend();
@@ -81,13 +93,17 @@ final class WaterSurfaceFog {
             for (int index = first; index < strips.size(); index++) {
                 var strip = strips.get(index);
                 if (eye.y <= strip.y) continue;
-                float red = (float)sky.x * 0.65F + ((strip.waterColor >> 16 & 255) / 255.0F) * daylight * 0.35F;
-                float green = (float)sky.y * 0.65F + ((strip.waterColor >> 8 & 255) / 255.0F) * daylight * 0.35F;
-                float blue = (float)sky.z * 0.65F + ((strip.waterColor & 255) / 255.0F) * daylight * 0.35F;
-                vertex(buffer, eye, strip.x, strip.y, strip.z, red, green, blue, config.waterSurfaceStrength);
-                vertex(buffer, eye, strip.x + strip.length, strip.y, strip.z, red, green, blue, config.waterSurfaceStrength);
-                vertex(buffer, eye, strip.x + strip.length, strip.y, strip.z + 1, red, green, blue, config.waterSurfaceStrength);
-                vertex(buffer, eye, strip.x, strip.y, strip.z + 1, red, green, blue, config.waterSurfaceStrength);
+                float depth = strip.depth / 4.0F;
+                float absorption = absorptionByDepth[strip.depth];
+                float skyWeight = 0.65F - 0.22F * depth;
+                float waterWeight = daylight * (1 - skyWeight) / 255.0F;
+                float red = (float) sky.x * skyWeight + (strip.waterColor >> 16 & 255) * waterWeight;
+                float green = (float) sky.y * skyWeight + (strip.waterColor >> 8 & 255) * waterWeight;
+                float blue = (float) sky.z * skyWeight + (strip.waterColor & 255) * waterWeight;
+                vertex(buffer, eye, strip.x, strip.y, strip.z, red, green, blue, config.waterSurfaceStrength, absorption);
+                vertex(buffer, eye, strip.x + strip.length, strip.y, strip.z, red, green, blue, config.waterSurfaceStrength, absorption);
+                vertex(buffer, eye, strip.x + strip.length, strip.y, strip.z + 1, red, green, blue, config.waterSurfaceStrength, absorption);
+                vertex(buffer, eye, strip.x, strip.y, strip.z + 1, red, green, blue, config.waterSurfaceStrength, absorption);
             }
             var mesh = buffer.build();
             if (mesh != null) BufferUploader.drawWithShader(mesh);
@@ -99,14 +115,24 @@ final class WaterSurfaceFog {
     }
 
     private static void vertex(BufferBuilder buffer, Vec3 eye, double x, double y, double z,
-                               float red, float green, float blue, float strength) {
+                               float red, float green, float blue, float strength, float absorption) {
         float dx = (float)(x - eye.x), dy = (float)(y - eye.y), dz = (float)(z - eye.z);
         float distance = Mth.sqrt(dx * dx + dy * dy + dz * dz);
         float grazing = 1 - Math.abs(dy) / Math.max(0.001F, distance);
         float fresnel = 0.02F + 0.98F * grazing * grazing * grazing * grazing * grazing;
-        float fade = Mth.clamp((RADIUS - distance) / 12, 0, 1);
-        fade = fade * fade * (3 - 2 * fade);
-        buffer.addVertex(dx, dy, dz).setColor(red, green, blue, strength * fresnel * fade);
+        float surface = strength * fresnel * fade(SURFACE_RADIUS, distance, 12);
+        float opacity = surface;
+        if (absorption > 0) {
+            // Deep-water opacity follows horizontal distance so an elevated camera still sees attenuation.
+            float horizontal = Mth.sqrt(dx * dx + dz * dz);
+            opacity += (1.0F - surface) * absorption * fade(RADIUS, horizontal, 18);
+        }
+        buffer.addVertex(dx, dy, dz).setColor(red, green, blue, opacity);
+    }
+
+    private static float fade(float radius, float distance, float width) {
+        float t = Mth.clamp((radius - distance) / width, 0, 1);
+        return t * t * (3 - 2 * t);
     }
 
     private void sample(int centerX, int centerZ, boolean reuse) {
@@ -115,61 +141,68 @@ final class WaterSurfaceFog {
         int minZ = centerZ - RADIUS;
         int previousMinX = this.centerX - RADIUS;
         int previousMinZ = this.centerZ - RADIUS;
-        long nextLoadedChunks = loadedChunks(minX, minZ);
+        readLoadedChunks(minX, minZ, nextLoadedChunks);
         int firstChunkX = (minX - BIOME_MARGIN) >> 4;
         int firstChunkZ = (minZ - BIOME_MARGIN) >> 4;
         if (reuse) {
-            long changed = loadedChunks ^ loadedChunks(previousMinX, previousMinZ);
+            readLoadedChunks(previousMinX, previousMinZ, checkedChunks);
             int chunkX = (previousMinX - BIOME_MARGIN) >> 4;
             int chunkZ = (previousMinZ - BIOME_MARGIN) >> 4;
-            while (changed != 0) {
-                int bit = Long.numberOfTrailingZeros(changed);
-                invalidateChunk(level, chunkX + bit % CHUNK_GRID, chunkZ + bit / CHUNK_GRID);
-                changed &= changed - 1;
+            for (int row = 0; row < CHUNK_GRID; row++) {
+                int changed = loadedChunks[row] ^ checkedChunks[row];
+                while (changed != 0) {
+                    int bit = Integer.numberOfTrailingZeros(changed);
+                    invalidateChunk(level, chunkX + bit, chunkZ + row);
+                    changed &= changed - 1;
+                }
             }
         }
         // Cover the whole eight-block camera cell so the circular fade finishes before the cache edge.
         for (int z = minZ; z < minZ + SIDE; z++) {
             boolean reuseRow = reuse && z >= previousMinZ && z < previousMinZ + SIDE;
             int row = Math.floorMod(z, SIDE) * SIDE;
-            long loadedRow = nextLoadedChunks >>> (((z >> 4) - firstChunkZ) * CHUNK_GRID);
+            int loadedRow = nextLoadedChunks[(z >> 4) - firstChunkZ];
             int length = 0;
             float runHeight = 0;
             int runColor = 0;
+            byte runDepth = 0;
             for (int x = minX; x < minX + SIDE; x++) {
                 int index = row + Math.floorMod(x, SIDE);
                 if (!reuseRow || x < previousMinX || x >= previousMinX + SIDE || !valid[index]) {
-                    boolean loaded = (loadedRow & (1L << ((x >> 4) - firstChunkX))) != 0;
+                    boolean loaded = (loadedRow & (1 << ((x >> 4) - firstChunkX))) != 0;
                     sampleColumn(x, z, index, loaded);
                 }
                 float height = heights[index];
                 int color = colors[index];
-                if (length > 0 && (length == CELL || height != runHeight || color != runColor)) {
-                    strips.add(new Strip(x - length, z, length, runHeight, runColor));
+                byte depth = depths[index];
+                if (length > 0 && (length == CELL || height != runHeight || color != runColor || depth != runDepth)) {
+                    strips.add(new Strip(x - length, z, length, runHeight, runColor, runDepth));
                     length = 0;
                 }
                 if (Float.isNaN(height)) continue;
                 runHeight = height;
                 runColor = color;
+                runDepth = depth;
                 length++;
             }
-            if (length > 0) strips.add(new Strip(minX + SIDE - length, z, length, runHeight, runColor));
+            if (length > 0) strips.add(new Strip(minX + SIDE - length, z, length, runHeight, runColor, runDepth));
         }
+        int[] previousChunks = loadedChunks;
         loadedChunks = nextLoadedChunks;
+        nextLoadedChunks = previousChunks;
     }
 
-    private long loadedChunks(int minX, int minZ) {
+    private void readLoadedChunks(int minX, int minZ, int[] rows) {
         int firstX = (minX - BIOME_MARGIN) >> 4;
         int firstZ = (minZ - BIOME_MARGIN) >> 4;
         int lastX = (minX + SIDE - 1 + BIOME_MARGIN) >> 4;
         int lastZ = (minZ + SIDE - 1 + BIOME_MARGIN) >> 4;
-        long loaded = 0;
+        Arrays.fill(rows, 0);
         for (int z = firstZ; z <= lastZ; z++) {
             for (int x = firstX; x <= lastX; x++) {
-                if (level.hasChunk(x, z)) loaded |= 1L << ((z - firstZ) * CHUNK_GRID + x - firstX);
+                if (level.hasChunk(x, z)) rows[z - firstZ] |= 1 << (x - firstX);
             }
         }
-        return loaded;
     }
 
     private void sampleColumn(int x, int z, int index, boolean loaded) {
@@ -184,6 +217,7 @@ final class WaterSurfaceFog {
         if (!fluid.is(FluidTags.WATER) || !fluid.isSource()) return;
         heights[index] = pos.getY() + fluid.getHeight(level, pos) + 0.002F;
         colors[index] = level.getBiome(pos).value().getWaterColor();
+        depths[index] = WaterClarity.surfaceDepth(level, x, pos.getY(), z);
     }
 
     void invalidateColumn(ClientLevel world, int x, int z) {

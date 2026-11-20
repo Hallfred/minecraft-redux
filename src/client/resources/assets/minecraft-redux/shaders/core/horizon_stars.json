@@ -1,0 +1,13 @@
+{
+  "vertex": "minecraft-redux:horizon_stars",
+  "fragment": "minecraft-redux:horizon_stars",
+  "attributes": ["Position"],
+  "samplers": [],
+  "uniforms": [
+    {"name": "ModelViewMat", "type": "matrix4x4", "count": 16, "values": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]},
+    {"name": "ProjMat", "type": "matrix4x4", "count": 16, "values": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]},
+    {"name": "ColorModulator", "type": "float", "count": 4, "values": [1, 1, 1, 1]},
+    {"name": "HorizonPlane", "type": "float", "count": 4, "values": [0, 1, 0, 0]},
+    {"name": "SkyTransmission", "type": "float", "count": 1, "values": [1]}
+  ]
+}

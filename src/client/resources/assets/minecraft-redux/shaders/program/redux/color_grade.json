@@ -11,6 +11,12 @@
     { "name": "BloomStrength", "type": "float", "count": 1, "values": [0.08] },
     { "name": "Contrast", "type": "float", "count": 1, "values": [1.12] },
     { "name": "Vibrance", "type": "float", "count": 1, "values": [0.22] },
-    { "name": "InPlace", "type": "int", "count": 1, "values": [0] }
+    { "name": "InPlace", "type": "int", "count": 1, "values": [0] },
+    { "name": "HeatStrength", "type": "float", "count": 1, "values": [0.0] },
+    { "name": "HeatPhase", "type": "float", "count": 1, "values": [0.0] },
+    { "name": "HorizonEnd", "type": "float", "count": 1, "values": [0.0] },
+    { "name": "HorizonUp", "type": "float", "count": 3, "values": [0.0, 1.0, 0.0] },
+    { "name": "HorizonSky", "type": "float", "count": 3, "values": [0.0, 0.0, 0.0] },
+    { "name": "HorizonFog", "type": "float", "count": 3, "values": [0.0, 0.0, 0.0] }
   ]
 }

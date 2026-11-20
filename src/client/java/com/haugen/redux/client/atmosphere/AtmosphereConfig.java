@@ -24,12 +24,13 @@ public final class AtmosphereConfig {
     public float contrast = 1.12F;
     public float vibrance = 0.22F;
     public boolean waterSurfaceFog = true;
-    public float waterSurfaceStrength = 0.22F;
+    public boolean heatHaze = true;
+    public float waterSurfaceStrength = 0.28F;
     public float fogStartFraction = 0.35F;
     public float fogDistance = 128.0F;
     public float nightFogDistance = 112.0F;
     public float rainFogDistance = 96.0F;
-    public float underwaterFogDistance = 32.0F;
+    public float underwaterFogDistance = 82.0F;
     public float minimumBrightness = 0.035F;
     public float gammaInfluence = 0.25F;
 
@@ -83,6 +84,7 @@ public final class AtmosphereConfig {
         config.contrast = number(values, "contrast", config.contrast, 0.8F, 1.35F);
         config.vibrance = number(values, "vibrance", config.vibrance, 0, 0.5F);
         config.waterSurfaceFog = flag(values, "waterSurfaceFog", config.waterSurfaceFog);
+        config.heatHaze = flag(values, "heatHaze", config.heatHaze);
         config.waterSurfaceStrength = number(values, "waterSurfaceStrength", config.waterSurfaceStrength, 0, 0.5F);
         config.fogStartFraction = number(values, "fogStartFraction", config.fogStartFraction, 0, 0.95F);
         config.fogDistance = number(values, "fogDistance", config.fogDistance, 16, 1024);
@@ -127,6 +129,7 @@ public final class AtmosphereConfig {
         values.setProperty("contrast", Float.toString(contrast));
         values.setProperty("vibrance", Float.toString(vibrance));
         values.setProperty("waterSurfaceFog", Boolean.toString(waterSurfaceFog));
+        values.setProperty("heatHaze", Boolean.toString(heatHaze));
         values.setProperty("waterSurfaceStrength", Float.toString(waterSurfaceStrength));
         values.setProperty("fogStartFraction", Float.toString(fogStartFraction));
         values.setProperty("fogDistance", Float.toString(fogDistance));
