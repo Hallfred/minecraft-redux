@@ -72,7 +72,8 @@
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane",
       "minecraft:patch_pumpkin",
-      "minecraft:seagrass_river"
+      "minecraft:seagrass_river",
+      "minecraft-redux:glow_lichen_cave_river"
     ],
     [
       "minecraft:freeze_top_layer"

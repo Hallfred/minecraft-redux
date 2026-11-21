@@ -4,6 +4,7 @@ import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.worldgen.feature.LeveledRandomPatch;
 import com.haugen.redux.worldgen.feature.LeveledRandomPatchConfig;
 import com.haugen.redux.worldgen.feature.ReduxDeltaFeature;
+import com.haugen.redux.worldgen.feature.FeatureSequence;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.levelgen.feature.configurations.DeltaFeatureConfiguration;
@@ -21,5 +22,7 @@ public final class ReduxFeatures {
         Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("stone_pillars"), new StonePillarFeature());
         Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("fallen_log"), new com.haugen.redux.worldgen.feature.FallenLogFeature());
         Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("sulfur_pool"), new com.haugen.redux.worldgen.feature.SulfurPoolFeature());
+        Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("feature_sequence"), new FeatureSequence());
+        Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("sulfur_spire"), new SulfurSpireFeature());
 	}
 }

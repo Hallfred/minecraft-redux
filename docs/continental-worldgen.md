@@ -140,8 +140,10 @@ biomes receive their own decoration, and crystal/ice/sandstone cave foundations 
 their exposed ground. Genuine high-altitude cave walls are no longer excluded by a Y128 cap.
 
 Badlands fills the former Calanchi climate cells, Marble Cliffs fills the former Wooded
-Marble Cliffs cells, and Taiga fills the former Rocky Shrubland cells. The retired Shrubland,
-Golden Wilds, Petrified Badlands and Charred Forest biome definitions have been removed.
+Marble Cliffs cells, and Taiga fills the former Rocky Shrubland cells. The dry Shrubland
+uses grassy scrub over sandstone bluffs. Sulfur Crags has terracotta terraces, banded
+sulfur pinnacles and broad mineral pools fed by magma-heated potent sulfur geysers. Ordinary
+and Mushroom Caves use terrain-relative depth and add exposed strata and underground vegetation.
 
 ## Compatibility and 1.21.1 constraints
 
@@ -152,9 +154,7 @@ changing its noise-setting key is not seamless: generated chunks cannot be resha
 there may be sharp terrain transitions. Minecraft's ordinary blending still operates where
 Minecraft supplies blending data; it does not migrate arbitrary same-version terrain changes.
 Saves referencing removed Redux noise-setting keys still need those resources to load.
-The depth correction and biome retirement affect newly generated chunks. Existing chunk biome
-arrays and placed blocks are not rewritten. The four retired biome IDs remain decodable but
-are excluded from new selection, biome tags, command discovery and exploration requirements.
+Terrain, climate and decoration updates take effect in newly generated chunks.
 
 Vanilla density functions have no continent identity or world seed interface. The custom
 density codec and the narrow RandomState binding hook provide those capabilities. The biome

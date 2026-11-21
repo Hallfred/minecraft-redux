@@ -1,0 +1,17 @@
+{
+  "feature": "minecraft-redux:sulfur_terracotta",
+  "placement": [
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:constant",
+        "value": {
+          "absolute": 252
+        }
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

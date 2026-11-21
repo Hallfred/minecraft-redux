@@ -1,7 +1,6 @@
 package com.haugen.redux.content.biome;
 
 import com.haugen.redux.MinecraftRedux;
-import com.haugen.redux.block.GeyserBlock;
 import com.haugen.redux.registry.BlockRegistration;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.BlockPos;
@@ -53,8 +52,6 @@ public final class ThemedBlocks {
         }
     });
     public static final Block FULGURITE = add("fulgurite", new TransparentBlock(copy(Blocks.GLASS).strength(1.5F).lightLevel(state -> 3)));
-    public static final Block STEAM_VENT = add("steam_vent",
-            new GeyserBlock(copy(Blocks.MAGMA_BLOCK).lightLevel(state -> 6).randomTicks(), false));
 
     private static BlockBehaviour.Properties copy(Block block) { return BlockBehaviour.Properties.ofFullCopy(block); }
     private static Block material(String name, Block block) { ALL.put(name, block); return block; }

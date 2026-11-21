@@ -12,7 +12,7 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 public final class SulfurPoolFeature extends Feature<NoneFeatureConfiguration> {
-    private static final net.minecraft.resources.ResourceLocation CAVE_VARIANT = com.haugen.redux.MinecraftRedux.id("cave/sulfur_caves");
+    private static final net.minecraft.resources.ResourceLocation CRAGS = com.haugen.redux.MinecraftRedux.id("sulfur_crags");
     public SulfurPoolFeature() {
         super(NoneFeatureConfiguration.CODEC);
     }
@@ -23,7 +23,8 @@ public final class SulfurPoolFeature extends Feature<NoneFeatureConfiguration> {
         var origin = context.origin();
         if (!level.isEmptyBlock(origin)) return false;
         var biome = level.getBiome(origin);
-        boolean cave = biome.is(ReduxBiomes.SULFUR_CAVES) || biome.is(CAVE_VARIANT);
+        if (biome.is(CRAGS)) return false;
+        boolean cave = biome.is(ReduxBiomes.SULFUR_CAVES);
         if (!cave && !aboveSulfurCaves(level, origin)) return false;
         var center = origin.below();
         int radius = 1 + context.random().nextInt(2);
@@ -61,12 +62,13 @@ public final class SulfurPoolFeature extends Feature<NoneFeatureConfiguration> {
     private static boolean aboveSulfurCaves(net.minecraft.world.level.WorldGenLevel level, BlockPos surface) {
         for (int depth = 40; depth <= 88 && surface.getY() - depth > level.getMinBuildHeight(); depth += 12) {
             var biome = level.getBiome(surface.below(depth));
-            if (biome.is(ReduxBiomes.SULFUR_CAVES) || biome.is(CAVE_VARIANT)) return true;
+            if (biome.is(ReduxBiomes.SULFUR_CAVES)) return true;
         }
         return false;
     }
 
     private static boolean suitableFloor(net.minecraft.world.level.block.state.BlockState state, boolean cave) {
-        return state.is(BlockTags.BASE_STONE_OVERWORLD) || !cave && (state.is(BlockTags.DIRT) || state.is(BlockTags.SAND));
+        return state.is(BlockTags.BASE_STONE_OVERWORLD) || !cave && (state.is(BlockTags.DIRT) || state.is(BlockTags.SAND))
+                || cave && (state.is(StoneContent.SULFUR.base()) || state.is(StoneContent.CINNABAR.base()));
     }
 }

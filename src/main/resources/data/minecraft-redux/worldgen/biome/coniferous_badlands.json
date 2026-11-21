@@ -88,10 +88,10 @@
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane_badlands",
       "minecraft:patch_pumpkin",
-      "minecraft-redux:patch_cactus_wooded_badlands"
+      "minecraft-redux:patch_cactus_wooded_badlands",
+      "minecraft-redux:patch_bush_badlands"
     ],
     [
-      
       "minecraft:freeze_top_layer"
     ]
   ],

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft-redux:landscape_component",
+  "config": {
+    "component": "sulfur_shelf_pool",
+    "chance": 0.65
+  }
+}

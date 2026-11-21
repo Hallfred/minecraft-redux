@@ -18,7 +18,9 @@
     [],
     [
       "minecraft:lake_lava_underground",
-      "minecraft-redux:lake_lava_underground_deepslate"
+      "minecraft-redux:lake_lava_underground_deepslate",
+      "minecraft-redux:sulfur_pool_crags",
+      "minecraft-redux:sulfur_shelf_pool"
     ],
     [
       "minecraft:amethyst_geode"
@@ -30,7 +32,9 @@
       "minecraft:monster_room_deep"
     ],
     [],
-    [],
+    [
+      "minecraft-redux:terrain/sulfur_crags"
+    ],
     [
       "minecraft:ore_dirt",
       "minecraft:ore_gravel",
@@ -60,17 +64,20 @@
       "minecraft:underwater_magma",
       "minecraft-redux:tuff_noise",
       "minecraft-redux:tuff_noise_ceiling",
-      "minecraft-redux:ore_gravel_deep"
+      "minecraft-redux:ore_gravel_deep",
+      "minecraft-redux:sulfur_crags/redstone"
     ],
-    [],
+    [
+      "minecraft-redux:sulfur_crags/spires",
+      "minecraft-redux:sulfur_crags/spires_large"
+    ],
     [
       "minecraft:spring_water",
       "minecraft:spring_lava"
     ],
     [
       "minecraft:glow_lichen",
-      "minecraft-redux:drops/sulfur_pool",
-      "minecraft-redux:drops/sulfur_spike",
+      "minecraft-redux:sulfur_crags/spikes",
       "minecraft-redux:patch_dead_bush"
     ],
     [

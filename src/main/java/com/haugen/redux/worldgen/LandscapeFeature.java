@@ -3,6 +3,7 @@ package com.haugen.redux.worldgen;
 import com.haugen.redux.content.stone.StoneContent;
 
 import com.haugen.redux.content.biome.ThemedBlocks;
+import com.haugen.redux.content.drop.DropBlocks;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.function.Predicate;
@@ -32,6 +33,7 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         SNOW_DRIFTS(Stage.TERRAIN),
         ROLLING_LOWLANDS(Stage.TERRAIN),
         DESERT_SPIRES(Stage.TERRAIN),
+        SULFUR_CRAGS(Stage.TERRAIN),
         STONE_SPIRES(Stage.TERRAIN),
         DUNES(Stage.TERRAIN),
         LOWLAND_SOIL(Stage.TERRAIN),
@@ -53,6 +55,8 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         LIMESTONE_SPRING(Stage.POOLS),
         GEOTHERMAL_SPRING(Stage.POOLS),
         GEYSER_SPRING(Stage.POOLS),
+        SULFUR_POOL(Stage.POOLS),
+        SULFUR_SHELF_POOL(Stage.POOLS),
         CANOPY_VINES(Stage.VEGETATION),
         FLOODED_BAMBOO(Stage.VEGETATION),
         TALL_SPRUCE(Stage.VEGETATION),
@@ -100,7 +104,13 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
                 case LIMESTONE_SPRING, GEOTHERMAL_SPRING -> spring(level, center, component == Component.GEOTHERMAL_SPRING, noise, allowed);
                 case GEYSER_SPRING -> {
                     if (center.getY() >= 64 && center.getY() <= 140 && natural(level.getBlockState(center.below())))
-                        pool(level, center, Blocks.CALCITE, true, noise, allowed);
+                        pool(level, center, Blocks.CALCITE, true, PoolShape.SPRING, noise, allowed);
+                }
+                case SULFUR_POOL, SULFUR_SHELF_POOL -> {
+                    if (center.getY() > level.getSeaLevel() && center.getY() < level.getMaxBuildHeight() - 12)
+                        pool(level, center, StoneContent.SULFUR.base(), true,
+                                component == Component.SULFUR_SHELF_POOL ? PoolShape.RAISED_SHELF : PoolShape.CRAGS_BASIN,
+                                noise, allowed);
                 }
                 case ANCIENT_OAK -> { if (!StructureClearance.blocksTreeOrigin(level, center)) AncientOakTree.place(level, center, random); }
                 default -> throw new IllegalStateException("Unexpected landmark: " + component);
@@ -134,6 +144,7 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
                 || state.is(Blocks.SNOW_BLOCK) || state.is(Blocks.PACKED_ICE) || state.is(Blocks.CALCITE)
                 || state.is(Blocks.SANDSTONE) || state.is(Blocks.RED_SANDSTONE)
                 || state.is(ThemedBlocks.MARBLE) || state.is(StoneContent.LIMESTONE.base())
+                || state.is(StoneContent.SULFUR.base()) || state.is(StoneContent.CINNABAR.base())
                 || state.is(Blocks.SMOOTH_QUARTZ);
     }
     private static void set(WorldGenLevel level, BlockPos pos, Block block) { level.setBlock(pos, block.defaultBlockState(), 2); }
@@ -151,6 +162,29 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
                 boolean desert = component == Component.DESERT_SPIRES;
                 Block top = desert ? uplift > 30 ? Blocks.CALCITE : Blocks.SANDSTONE : Blocks.STONE;
                 column(level, pos, target, top, desert ? Blocks.SANDSTONE : Blocks.STONE, 1, 3);
+            }
+            case SULFUR_CRAGS -> {
+                if (height <= level.getSeaLevel()) return;
+                double deposit = noise.field(x, z, 42, 153) + 0.32 * noise.field(x, z, 15, 155);
+                double mineral = smooth(-0.06, 0.37, deposit) * 0.76 + noise.unit(x, z, 7, 156) * 0.24;
+                Block cap = mineralCover(mineral);
+                column(level, pos, shaped, cap, Blocks.TERRACOTTA, 1, 5);
+                int offset = (int) Math.round(noise.field(x, z, 77, 154) * 3);
+                for (int y = Math.max(level.getMinBuildHeight(), Math.min(height, shaped) - 5); y < shaped - 1; y++) {
+                    var at = pos.atY(y);
+                    if (!level.isOutsideBuildHeight(at) && natural(level.getBlockState(at))) {
+                        int band = Math.floorMod(y + offset, 13);
+                        Block material = switch (band) {
+                            case 0, 1 -> Blocks.YELLOW_TERRACOTTA;
+                            case 2, 3 -> Blocks.ORANGE_TERRACOTTA;
+                            case 8, 9 -> Blocks.BROWN_TERRACOTTA;
+                            default -> Blocks.TERRACOTTA;
+                        };
+                        int belowCap = shaped - y - 1;
+                        double exposure = mineral - 0.085 * belowCap;
+                        set(level, at, belowCap <= 4 && exposure > 0.46 ? mineralCover(exposure) : material);
+                    }
+                }
             }
             case DUNES -> {
                 int target = shaped;
@@ -362,35 +396,55 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
     }
     private static void spring(WorldGenLevel level, BlockPos pos, boolean geothermal, LandscapeNoise noise, Predicate<BlockPos> allowed) {
         if (pos.getY() < 64 || pos.getY() > 110 || !natural(level.getBlockState(pos.below()))) return;
-        pool(level, pos, geothermal ? Blocks.SMOOTH_BASALT : ThemedBlocks.SPRING_LIMESTONE, geothermal, noise, allowed);
+        pool(level, pos, geothermal ? Blocks.SMOOTH_BASALT : ThemedBlocks.SPRING_LIMESTONE, geothermal, PoolShape.SPRING, noise, allowed);
     }
+
+    private static Block mineralCover(double exposure) {
+        if (exposure > 0.67) return StoneContent.SULFUR.base();
+        if (exposure > 0.46) return Blocks.YELLOW_TERRACOTTA;
+        return exposure > 0.32 ? Blocks.ORANGE_TERRACOTTA : Blocks.TERRACOTTA;
+    }
+
+    private enum PoolShape { SPRING, CRAGS_BASIN, RAISED_SHELF }
     private record PoolColumn(BlockPos ground, double radius) {}
-    private static void pool(WorldGenLevel level, BlockPos center, Block lining, boolean vent, LandscapeNoise noise,
+    private static void pool(WorldGenLevel level, BlockPos center, Block lining, boolean vent, PoolShape shape, LandscapeNoise noise,
                              Predicate<BlockPos> allowed) {
-        double radiusX = 3.5 + noise.unit(center.getX(), center.getZ(), 31, 24) * 2;
-        double radiusZ = 3 + noise.unit(center.getX(), center.getZ(), 29, 25) * 2;
-        double waterEdge = 0.68;
+        boolean raised = shape == PoolShape.RAISED_SHELF;
+        boolean crags = shape != PoolShape.SPRING;
+        double width = noise.unit(center.getX(), center.getZ(), 31, 24);
+        double length = noise.unit(center.getX(), center.getZ(), 29, 25);
+        double radiusX = raised ? 5.6 + 2.4 * width : crags ? 8.5 + 5 * width : 3.5 + 2 * width;
+        double radiusZ = raised ? 5.0 + 2.0 * length : crags ? 7 + 5 * length : 3 + 2 * length;
+        double waterEdge = raised ? 0.62 : crags ? 0.76 : 0.68;
+        double roughness = raised ? 0.14 : 0.20;
         var columns = new java.util.ArrayList<PoolColumn>();
         int lowest = Integer.MAX_VALUE, highest = Integer.MIN_VALUE;
         // Validate the entire basin before writing: skipped columns can leave leaking
         // water shelves, holes in the lining, or pools cut through existing structures.
-        int reach = 9;
+        int reach = raised ? 11 : crags ? 19 : 9;
+        int relief = crags ? 10 : 3;
         for (int dx = -reach; dx <= reach; dx++) for (int dz = -reach; dz <= reach; dz++) {
             int x = center.getX() + dx, z = center.getZ() + dz;
-            double radius = Math.sqrt(dx * dx / (radiusX * radiusX) + dz * dz / (radiusZ * radiusZ));
-            radius += noise.field(x, z, 8, 26) * 0.20;
+            double radius = poolRadius(x, z, center, radiusX, radiusZ, roughness, noise);
             if (radius > 1.15) continue;
             BlockPos ground = groundSurface(level, x, z);
-            if (!allowed.test(ground) || StructureClearance.blocksOrigin(level, ground) || Math.abs(ground.getY() - center.getY()) > 3 || !level.getFluidState(ground).isEmpty()
+            if (!level.ensureCanWrite(ground) || !allowed.test(ground) || StructureClearance.blocksOrigin(level, ground)
+                    || Math.abs(ground.getY() - center.getY()) > relief || !level.getFluidState(ground).isEmpty()
                     || !level.getBlockState(ground).canBeReplaced()) return;
             lowest = Math.min(lowest, ground.getY());
             highest = Math.max(highest, ground.getY());
             columns.add(new PoolColumn(ground, radius));
         }
-        if (columns.isEmpty() || highest - lowest > 3) return;
-        int waterY = lowest - 1;
-        for (var column : columns) for (int y = column.ground().getY() - 1; y >= lowest - 5; y--)
-            if (!natural(level.getBlockState(column.ground().atY(y)))) return;
+        if (columns.isEmpty() || highest - lowest > relief || lowest < level.getMinBuildHeight() + 6) return;
+        int waterY = raised ? highest + 4 + (int)(width * 4) : lowest - 1;
+        if (waterY >= level.getMaxBuildHeight() - 2) return;
+        for (var column : columns) {
+            BlockPos ground = column.ground();
+            for (int y = ground.getY() - 1; y >= lowest - 5; y--)
+                if (!natural(level.getBlockState(ground.atY(y)))) return;
+            if (raised) for (int y = ground.getY(); y <= waterY + 1; y++)
+                if (!level.isEmptyBlock(ground.atY(y))) return;
+        }
         for (var column : columns) {
             BlockPos ground = column.ground();
             int x = ground.getX(), z = ground.getZ();
@@ -398,7 +452,8 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
             if (radius < waterEdge) {
                 int depth = 1 + (int)Math.round((1 - radius / waterEdge) * 2);
                 int floorY = waterY - depth;
-                for (int y = floorY - 1; y <= ground.getY(); y++) {
+                if (raised) raisePoolShelf(level, ground, floorY + 1, lining, noise);
+                for (int y = floorY - 1; y <= Math.max(ground.getY(), waterY); y++) {
                     BlockPos at = new BlockPos(x, y, z);
                     if (y <= floorY) set(level, at, lining);
                     else if (y <= waterY) set(level, at, Blocks.WATER);
@@ -406,16 +461,48 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
                 }
                 if (vent && x == center.getX() && z == center.getZ()) {
                     BlockPos ventPos = new BlockPos(x, floorY, z);
-                    set(level, ventPos, ThemedBlocks.STEAM_VENT);
-                    level.scheduleTick(ventPos, ThemedBlocks.STEAM_VENT, 1);
+                    set(level, ventPos.below(), Blocks.MAGMA_BLOCK);
+                    set(level, ventPos, DropBlocks.POTENT_SULFUR);
+                    level.scheduleTick(ventPos, DropBlocks.POTENT_SULFUR, 1);
                 }
             } else {
                 // Low banks gradually rejoin the original slope instead of forming a flat circular rim.
-                int top = (int)Math.round(mix(waterY + 1, ground.getY(), smooth(waterEdge, 1.15, radius)));
-                Block bank = vent && lining == Blocks.CALCITE
+                int top = (int)Math.round(mix(waterY + 1, ground.getY(), smooth(raised ? 0.77 : waterEdge, 1.15, radius)));
+                if (raised) {
+                    for (Direction side : Direction.Plane.HORIZONTAL) {
+                        var neighbor = ground.relative(side);
+                        if (poolRadius(neighbor.getX(), neighbor.getZ(), center, radiusX, radiusZ, roughness, noise) < waterEdge) {
+                            top = waterY + 1;
+                            break;
+                        }
+                    }
+                    if (top > ground.getY()) raisePoolShelf(level, ground, top, radius < 0.92 ? lining
+                            : mineralCover(noise.unit(x, z, 9, 156)), noise);
+                    continue;
+                }
+                Block bank = crags
+                        ? radius < 0.94 ? lining : radius < 1.04 ? Blocks.YELLOW_TERRACOTTA : Blocks.ORANGE_TERRACOTTA
+                        : vent && lining == Blocks.CALCITE
                         ? radius < 0.85 ? Blocks.YELLOW_TERRACOTTA : radius < 1.0 ? Blocks.ORANGE_TERRACOTTA : Blocks.CALCITE : lining;
-                column(level, ground, top, bank, Blocks.DIRT, 1 + noise.depth(x, z, 28) / 2, 2);
+                column(level, ground, top, bank, crags ? Blocks.TERRACOTTA : Blocks.DIRT, 1 + noise.depth(x, z, 28) / 2, 2);
             }
+        }
+    }
+
+    private static double poolRadius(int x, int z, BlockPos center, double radiusX, double radiusZ, double roughness,
+                                     LandscapeNoise noise) {
+        return Math.hypot((x - center.getX()) / radiusX, (z - center.getZ()) / radiusZ)
+                + roughness * noise.field(x, z, 8, 26);
+    }
+
+    private static void raisePoolShelf(WorldGenLevel level, BlockPos ground, int top, Block cap, LandscapeNoise noise) {
+        column(level, ground, top, cap, Blocks.TERRACOTTA, 1, 2);
+        int offset = (int)Math.round(noise.field(ground.getX(), ground.getZ(), 20, 157) * 2);
+        for (int y = ground.getY(); y < top - 1; y++) {
+            int stripe = Math.floorMod(y + offset, 9);
+            Block rock = stripe < 2 ? Blocks.ORANGE_TERRACOTTA : stripe < 4 ? Blocks.YELLOW_TERRACOTTA
+                    : StoneContent.SULFUR.base();
+            set(level, ground.atY(y), rock);
         }
     }
 }

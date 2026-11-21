@@ -27,16 +27,13 @@ import net.minecraft.world.phys.Vec3;
 
 public final class GeyserBlock extends Block {
     private static final int MAX_WATER_DEPTH = 4;
-    private final boolean sulfur;
-
-    public GeyserBlock(Properties properties, boolean sulfur) {
+    public GeyserBlock(Properties properties) {
         super(properties);
-        this.sulfur = sulfur;
     }
 
     @Override
     protected MapCodec<GeyserBlock> codec() {
-        return simpleCodec(properties -> new GeyserBlock(properties, sulfur));
+        return simpleCodec(GeyserBlock::new);
     }
 
     @Override
@@ -53,7 +50,7 @@ public final class GeyserBlock extends Block {
 
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        // Restart submerged vents from saves written before they had scheduled ticks.
+        // A source-water column can form without a direct block update at its base.
         if (hasSourceWater(level, pos.above())) level.scheduleTick(pos, this, 1);
     }
 
@@ -70,7 +67,7 @@ public final class GeyserBlock extends Block {
         BlockPos surface = pos.above(depth + 1);
         BlockPos support = pos.below();
         int delay = 10;
-        if (!sulfur || level.getFluidState(support).isSourceOfType(Fluids.LAVA)) {
+        if (level.getFluidState(support).isSourceOfType(Fluids.LAVA)) {
             erupt(level, pos, surface, depth, level.getGameTime() % 8 == 0);
             delay = 1;
         } else if (level.getBlockState(support).is(Blocks.MAGMA_BLOCK)) {
@@ -150,17 +147,10 @@ public final class GeyserBlock extends Block {
     }
 
     @Override
-    public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
-        if (!sulfur && !level.isClientSide && level.getFluidState(pos.above()).isEmpty()) launch(entity);
-    }
-
-    @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         if (hasSourceWater(level, pos.above())) {
             level.addParticle(ParticleTypes.BUBBLE_COLUMN_UP, pos.getX() + random.nextDouble(),
                     pos.getY() + 1.05, pos.getZ() + random.nextDouble(), 0, 0.1, 0);
-        } else if (!sulfur && level.isEmptyBlock(pos.above())) {
-            level.addParticle(ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 0, 0.12, 0);
         }
     }
 }

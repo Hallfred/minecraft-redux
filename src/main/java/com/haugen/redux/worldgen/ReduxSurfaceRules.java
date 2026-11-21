@@ -26,6 +26,18 @@ public final class ReduxSurfaceRules {
                         sequence(ifTrue(noiseCondition(Noises.SURFACE, 0.3, 1.0), state(Blocks.SMOOTH_SANDSTONE)), state(Blocks.SANDSTONE))))),
             soil(isBiome(ReduxBiomes.TUNDRA), Blocks.DEEPSLATE, Blocks.DEEPSLATE),
             soil(theme("mud_beach"), Blocks.MUD, Blocks.CLAY),
+            ifTrue(theme("bog"), sequence(
+                ifTrue(ON_FLOOR, sequence(
+                    ifTrue(not(waterBlockCheck(0, 0)), state(Blocks.MUD)),
+                    ifTrue(noiseCondition(Noises.SURFACE, -0.35, 0.15), state(Blocks.PODZOL)),
+                    state(Blocks.GRASS_BLOCK))),
+                ifTrue(UNDER_FLOOR, state(Blocks.DIRT)))),
+            ifTrue(theme("shrubland"), sequence(
+                ifTrue(ON_FLOOR, sequence(
+                    ifTrue(steep(), state(Blocks.SANDSTONE)),
+                    ifTrue(noiseCondition(Noises.SURFACE, 0.1, 0.6), state(Blocks.COARSE_DIRT)),
+                    state(Blocks.GRASS_BLOCK))),
+                ifTrue(UNDER_FLOOR, sequence(ifTrue(steep(), state(Blocks.SANDSTONE)), state(Blocks.DIRT))))),
             ifTrue(wet, sequence(
                 ifTrue(ON_FLOOR, sequence(ifTrue(noiseCondition(Noises.SURFACE, -0.4, 0.4), state(Blocks.MUD)),
                         ifTrue(isBiome(ReduxBiomes.BAMBOO_WETLANDS), sequence(
@@ -51,4 +63,5 @@ public final class ReduxSurfaceRules {
     private static RuleSource soil(ConditionSource biome, Block top, Block under) {
         return ifTrue(biome, sequence(ifTrue(ON_FLOOR, state(top)), ifTrue(UNDER_FLOOR, state(under))));
     }
+
 }

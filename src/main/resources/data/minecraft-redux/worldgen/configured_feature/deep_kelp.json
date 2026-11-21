@@ -77,18 +77,6 @@
             ],
             "tag": "minecraft-redux:ocean_floor"
           }
-        },
-        {
-          "type": "minecraft:block_predicate_filter",
-          "predicate": {
-            "type": "minecraft:matching_block_tag",
-            "offset": [
-              0,
-              -2,
-              0
-            ],
-            "tag": "minecraft:base_stone_overworld"
-          }
         }
       ]
     }

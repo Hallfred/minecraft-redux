@@ -383,5 +383,17 @@
   "cave/inferno": {
     "vanilla_source": "minecraft:dripstone_caves",
     "tags": ["minecraft-redux:is_cave", "minecraft-redux:is_hot"]
+  },
+  "cave/caves": {
+    "vanilla_source": "minecraft:dripstone_caves",
+    "tags": [
+      "minecraft-redux:is_cave"
+    ]
+  },
+  "cave/mushroom_caves": {
+    "vanilla_source": "minecraft:dripstone_caves",
+    "tags": [
+      "minecraft-redux:is_cave"
+    ]
   }
 }

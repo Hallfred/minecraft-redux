@@ -2,8 +2,10 @@
   "feature": "minecraft:kelp",
   "placement": [
     {
-      "type": "minecraft:count",
-      "count": 20
+      "type": "minecraft:noise_threshold_count",
+      "noise_level": -0.25,
+      "above_noise": 13,
+      "below_noise": 36
     },
     {
       "type": "minecraft:in_square"

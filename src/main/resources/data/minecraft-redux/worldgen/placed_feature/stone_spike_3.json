@@ -2,7 +2,7 @@
   "feature": {
     "type": "minecraft:random_patch",
     "config": {
-      "tries": 128,
+      "tries": 32,
       "xz_spread": 2,
       "y_spread": 3,
       "feature": {
@@ -13,8 +13,7 @@
             "allowed_placement": {
               "type": "minecraft:matching_blocks",
               "blocks": [
-                "minecraft:water",
-                "minecraft:air"
+                "minecraft:water"
               ]
             },
             "prioritize_tip": true,
@@ -22,8 +21,8 @@
               {
                 "height": {
                   "type": "minecraft:biased_to_bottom",
-                    "min_inclusive": 4,
-                    "max_inclusive": 8
+                  "min_inclusive": 4,
+                  "max_inclusive": 8
                 },
                 "provider": {
                   "type": "minecraft:simple_state_provider",
@@ -45,7 +44,11 @@
                 -1,
                 0
               ],
-              "blocks": "minecraft:stone"
+              "blocks": [
+                "minecraft:stone",
+                "minecraft:deepslate",
+                "minecraft:gravel"
+              ]
             }
           }
         ]
@@ -54,8 +57,8 @@
   },
   "placement": [
     {
-      "type": "count",
-      "count": 50
+      "type": "minecraft:count",
+      "count": 5
     },
     {
       "type": "minecraft:in_square"
@@ -65,22 +68,15 @@
       "heightmap": "OCEAN_FLOOR"
     },
     {
-      "type": "height_range",
-      "height": {
-        "type": "minecraft:uniform",
-        "max_inclusive": {
-          "below_top": 0
-        },
-        "min_inclusive": {
-          "absolute": 53
-        }
-      }
-    },
-    {
       "type": "minecraft:block_predicate_filter",
       "predicate": {
         "type": "minecraft:matching_fluids",
-        "fluids": "minecraft:water"
+        "fluids": "minecraft:water",
+        "offset": [
+          0,
+          4,
+          0
+        ]
       }
     },
     {

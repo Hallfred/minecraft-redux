@@ -28,7 +28,7 @@ final class ReduxThemedDataProvider implements DataProvider {
     @Override public CompletableFuture<?> run(CachedOutput cache) {
         this.cache = cache;
         tag("block", "minecraft", "mineable/shovel", "scree", "peat_mud", "peat_farmland");
-        tag("block", "minecraft", "mineable/pickaxe", "marble", "marble_bricks", "marble_pillar", "spring_limestone", "steam_vent",
+        tag("block", "minecraft", "mineable/pickaxe", "marble", "marble_bricks", "marble_pillar", "spring_limestone",
                 "fulgurite", "smooth_basalt_iron_ore");
         tag("block", "minecraft", "needs_diamond_tool");
         tag("block", "minecraft", "dirt", "luminous_moss", "peat_mud", "yellow_moss", "orange_moss", "red_moss");

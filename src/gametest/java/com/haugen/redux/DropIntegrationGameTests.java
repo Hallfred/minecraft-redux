@@ -223,18 +223,15 @@ public class DropIntegrationGameTests implements FabricGameTest {
         var lava = geyserColumn(helper, new BlockPos(2, 2, 2), DropBlocks.POTENT_SULFUR, Blocks.LAVA);
         var magma = geyserColumn(helper, new BlockPos(5, 2, 2), DropBlocks.POTENT_SULFUR, Blocks.MAGMA_BLOCK);
         var wet = geyserColumn(helper, new BlockPos(2, 2, 5), DropBlocks.POTENT_SULFUR, Blocks.STONE);
-        var steam = geyserColumn(helper, new BlockPos(5, 2, 5), ThemedBlocks.STEAM_VENT, Blocks.STONE);
         var gasWitness = helper.spawn(EntityType.PIG, Vec3.atBottomCenterOf(wet.above()).add(0, 0.5, 0));
         gasWitness.setNoAi(true);
         gasWitness.setNoGravity(true);
         var continuousWitness = geyserWitness(helper, lava);
         var periodicWitness = geyserWitness(helper, magma);
-        var steamWitness = geyserWitness(helper, steam);
         double launchY = continuousWitness.getY() + 1.0;
         helper.runAfterDelay(12, () -> {
             helper.assertTrue(gasWitness.hasEffect(MobEffects.CONFUSION), "Wet sulfur must emit noxious gas");
             helper.assertTrue(continuousWitness.getY() > launchY, "Lava must sustain a sulfur geyser");
-            helper.assertTrue(steamWitness.getY() > launchY, "A submerged steam vent must lift entities without a nearby player");
         });
         helper.succeedWhen(() -> {
             helper.assertTrue(helper.getTick() > 12, "Wait for the continuous vents and gas checks");

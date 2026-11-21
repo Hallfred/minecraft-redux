@@ -74,7 +74,7 @@ public final class DropBlocks {
             new SpringDryGrass(copy(Blocks.SHORT_GRASS)));
 
     public static final Block POTENT_SULFUR = BlockRegistration.withItem("potent_sulfur",
-            new GeyserBlock(copy(Blocks.MAGMA_BLOCK).randomTicks(), true));
+            new GeyserBlock(copy(Blocks.MAGMA_BLOCK).randomTicks()));
     public static final Block SULFUR_SPIKE = BlockRegistration.withItem("sulfur_spike",
             new SulfurSpikeBlock(copy(Blocks.POINTED_DRIPSTONE).randomTicks().offsetType(BlockBehaviour.OffsetType.XZ)));
     public static final Block RED_SHRUB = BlockRegistration.withItem("red_shrub", new GroundPlant(copy(Blocks.FERN)));

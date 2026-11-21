@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "side": "minecraft-redux:block/steam_vent",
-    "top": "minecraft-redux:block/steam_vent_top",
-    "bottom": "minecraft-redux:block/steam_vent"
-  }
-}

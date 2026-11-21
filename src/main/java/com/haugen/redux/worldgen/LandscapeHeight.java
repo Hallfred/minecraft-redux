@@ -8,6 +8,7 @@ final class LandscapeHeight {
         return switch (component) {
             case WETLAND_CHANNELS -> 48;
             case DESERT_SPIRES, STONE_SPIRES, DUNES -> 32;
+            case SULFUR_CRAGS -> 36;
             case TERRACES, ROLLING_LOWLANDS, MARBLE_CLIFFS, BASIN -> 12;
             default -> 0;
         };
@@ -27,6 +28,14 @@ final class LandscapeHeight {
                 double terrace = (Math.floor(band) + smooth(0.12, 0.90, band - Math.floor(band))) * spacing - phase;
                 double weight = smooth(65, 76, height) * (1 - smooth(135, 170, height)) * edge;
                 yield mix(height, terrace + noise.field(x, z, 26, 5), weight * 0.75);
+            }
+            case SULFUR_CRAGS -> {
+                double ridge = smooth(-0.12, 0.62, noise.field(x, z, 85, 150));
+                double relief = 30 * ridge * ridge + noise.field(x, z, 30, 151) * 5;
+                double offset = noise.field(x, z, 125, 152) * 2.5;
+                double band = (height + relief + offset) / 4.5;
+                double shelf = (Math.floor(band) + smooth(0.44, 0.83, band - Math.floor(band))) * 4.5 - offset;
+                yield mix(height, shelf, edge * smooth(sea + 1, sea + 16, height));
             }
             case ROLLING_LOWLANDS -> {
                 double weight = smooth(65, 79, height) * (1 - smooth(92, 125, height)) * edge;

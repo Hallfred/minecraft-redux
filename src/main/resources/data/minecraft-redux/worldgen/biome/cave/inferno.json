@@ -35,15 +35,15 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft-redux:lake_lava_underground_deepslate",
-      "minecraft-redux:inferno_caves_delta"
+      "minecraft-redux:inferno_cinnabar"
     ],
     [
       "minecraft:amethyst_geode",
-      "minecraft-redux:ore_diamond_tuff"
+      "minecraft-redux:ore_diamond_tuff",
+      "minecraft-redux:inferno_caves_delta",
+      "minecraft-redux:inferno_column"
     ],
-    [ 
+    [
       "minecraft:fossil_upper",
       "minecraft:fossil_lower",
       "minecraft:monster_room",
@@ -81,7 +81,8 @@
       "minecraft-redux:ore_inferno_iron",
       "minecraft-redux:tuff_noise",
       "minecraft-redux:tuff_noise_ceiling",
-      "minecraft-redux:ore_gravel_deep"
+      "minecraft-redux:ore_gravel_deep",
+      "minecraft-redux:ore_inferno_iron_superdeep"
     ],
     [
       "minecraft-redux:ore_infested",
@@ -91,8 +92,7 @@
       "minecraft-redux:inferno_caves_lava_spring",
       "minecraft:spring_lava"
     ],
-    [
-    ],
+    [],
     [
       "minecraft:freeze_top_layer"
     ]

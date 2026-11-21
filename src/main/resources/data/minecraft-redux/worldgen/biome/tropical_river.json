@@ -8,7 +8,7 @@
     },
     "sky_color": 7128017,
     "fog_color": 10018544,
-    "water_color": 33161,
+    "water_color": 4826507,
     "water_fog_color": 270369,
     "grass_color": 6210881,
     "foliage_color": 4955671
@@ -60,7 +60,8 @@
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
       "minecraft:underwater_magma",
-      "minecraft:disk_clay"
+      "minecraft:disk_clay",
+      "minecraft-redux:disk_mud"
     ],
     [],
     [
@@ -79,7 +80,8 @@
       "minecraft:vines",
       "minecraft:seagrass_river",
       "minecraft:patch_melon_sparse",
-      "minecraft:seagrass_deep_warm"
+      "minecraft:seagrass_deep_warm",
+      "minecraft-redux:glow_lichen_cave_river"
     ],
     [
       "minecraft:freeze_top_layer"

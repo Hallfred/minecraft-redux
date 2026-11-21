@@ -2,7 +2,7 @@
   "feature": {
     "type": "minecraft:random_patch",
     "config": {
-      "tries": 128,
+      "tries": 40,
       "xz_spread": 2,
       "y_spread": 3,
       "feature": {
@@ -13,8 +13,7 @@
             "allowed_placement": {
               "type": "minecraft:matching_blocks",
               "blocks": [
-                "minecraft:water",
-                "minecraft:air"
+                "minecraft:water"
               ]
             },
             "prioritize_tip": true,
@@ -22,8 +21,8 @@
               {
                 "height": {
                   "type": "minecraft:biased_to_bottom",
-                    "min_inclusive": 4,
-                    "max_inclusive": 8
+                  "min_inclusive": 4,
+                  "max_inclusive": 8
                 },
                 "provider": {
                   "type": "minecraft:simple_state_provider",
@@ -45,7 +44,11 @@
                 -1,
                 0
               ],
-              "blocks": "minecraft:stone"
+              "blocks": [
+                "minecraft:stone",
+                "minecraft:deepslate",
+                "minecraft:tuff"
+              ]
             }
           }
         ]

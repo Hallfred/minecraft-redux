@@ -2,14 +2,10 @@
   "feature": "minecraft-redux:deep_kelp",
   "placement": [
     {
-      "type": "minecraft:noise_based_count",
-      "noise_factor": 80,
-      "noise_offset": 0.5,
-      "noise_to_count_ratio": 80
-    },
-    {
-      "type": "minecraft:count",
-      "count": 20
+      "type": "minecraft:noise_threshold_count",
+      "noise_level": -0.25,
+      "above_noise": 62,
+      "below_noise": 17
     },
     {
       "type": "minecraft:in_square"

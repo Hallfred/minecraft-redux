@@ -3,11 +3,7 @@
   "placement": [
     {
       "type": "minecraft:count",
-      "count": {
-        "type": "minecraft:uniform",
-        "max_inclusive": 30,
-        "min_inclusive": 20
-      }
+      "count": 12
     },
     {
       "type": "minecraft:in_square"
@@ -25,8 +21,14 @@
           -1,
           0
         ],
-        "blocks": "minecraft:deepslate"
+        "blocks": [
+          "minecraft:deepslate",
+          "minecraft:tuff"
+        ]
       }
+    },
+    {
+      "type": "minecraft:biome"
     }
   ]
 }

@@ -2,8 +2,10 @@
   "replace": true,
   "values": [
     "minecraft-redux:brushland",
+    "minecraft-redux:cave/caves",
     "minecraft-redux:cave/ice_caves",
     "minecraft-redux:cave/inferno",
+    "minecraft-redux:cave/mushroom_caves",
     "minecraft-redux:cave/sulfur_caves",
     "minecraft-redux:cave/thermal_caves",
     "minecraft-redux:tundra",

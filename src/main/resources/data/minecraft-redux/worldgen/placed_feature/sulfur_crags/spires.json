@@ -1,0 +1,79 @@
+{
+  "feature": {
+    "type": "minecraft-redux:feature_sequence",
+    "config": {
+      "features": [
+        {
+          "feature": {
+            "type": "minecraft-redux:sulfur_spire",
+            "config": {
+              "height": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 6,
+                "max_inclusive": 12
+              },
+              "radius": 3
+            }
+          },
+          "placement": []
+        },
+        {
+          "feature": "minecraft-redux:sulfur_crags/surface_spike",
+          "placement": [
+            {
+              "type": "minecraft:count",
+              "count": 8
+            },
+            {
+              "type": "minecraft:random_offset",
+              "xz_spread": {
+                "type": "minecraft:uniform",
+                "min_inclusive": -3,
+                "max_inclusive": 3
+              },
+              "y_spread": 0
+            },
+            {
+              "type": "minecraft:heightmap",
+              "heightmap": "WORLD_SURFACE_WG"
+            },
+            {
+              "type": "minecraft:block_predicate_filter",
+              "predicate": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft-redux:sulfur",
+                "offset": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "placement": [
+    {
+      "type": "minecraft:noise_threshold_count",
+      "above_noise": 8,
+      "below_noise": 3,
+      "noise_level": 0.28
+    },
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 3
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

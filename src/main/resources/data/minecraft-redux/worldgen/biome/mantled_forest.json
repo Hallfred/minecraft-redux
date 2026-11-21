@@ -77,7 +77,8 @@
       "minecraft:brown_mushroom_normal",
       "minecraft-redux:drops/red_shrub",
       "minecraft-redux:forest_fern",
-      "minecraft-redux:snow_patches"
+      "minecraft-redux:snow_patches",
+      "minecraft-redux:vegetation/sparse_short_grass"
     ],
     [
       "minecraft:freeze_top_layer"

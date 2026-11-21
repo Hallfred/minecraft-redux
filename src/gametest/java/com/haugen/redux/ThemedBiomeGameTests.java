@@ -363,6 +363,129 @@ public class ThemedBiomeGameTests implements FabricGameTest {
     }
 
     @GameTest(template = EMPTY_STRUCTURE)
+    public void infernalColumnsGrowFromCaveFloor(GameTestHelper helper) {
+        var server = helper.getLevel();
+        var generator = server.getChunkSource().getGenerator();
+        var placement = server.registryAccess().registryOrThrow(Registries.PLACED_FEATURE)
+                .get(MinecraftRedux.id("inferno_column"));
+        var terrain = new Terrain(server, "cave/inferno", -10, Blocks.DEEPSLATE);
+        helper.assertTrue(placement.feature().value().place(terrain.level, generator, RandomSource.create(101),
+                new BlockPos(8, -10, 8)), "Infernal basalt column failed to place on exposed deepslate");
+        helper.assertTrue(terrain.blocks.entrySet().stream().filter(entry -> entry.getValue().is(Blocks.BASALT))
+                        .allMatch(entry -> !terrain.get(entry.getKey().below()).isAir())
+                        && terrain.count(Blocks.BASALT) >= 3,
+                "Infernal basalt column is missing or has no continuous floor support");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void kelpForestGrowsTallKelpOverGravel(GameTestHelper helper) {
+        var server = helper.getLevel();
+        var feature = server.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE).get(MinecraftRedux.id("deep_kelp"));
+        var terrain = new Terrain(server, "kelp_forest", 70, Blocks.GRAVEL);
+        for (int y = 70; y < 106; y++) terrain.blocks.put(new BlockPos(8, y, 8), Blocks.WATER.defaultBlockState());
+        helper.assertTrue(feature.place(terrain.level, server.getChunkSource().getGenerator(), RandomSource.create(52), new BlockPos(8, 70, 8)),
+                "Deep kelp could not take root on gravel");
+        helper.assertTrue(terrain.count(Blocks.KELP_PLANT) >= 3 && terrain.count(Blocks.KELP) == 1,
+                "Deep kelp failed to build a stem and a growing tip");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void bogSpruceRootsIntoShallowWater(GameTestHelper helper) {
+        var server = helper.getLevel();
+        var feature = server.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE)
+                .get(MinecraftRedux.id("bog_shallow_spruce"));
+        for (int x = 2; x <= 14; x++) for (int z = 2; z <= 14; z++) {
+            helper.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+            helper.setBlock(new BlockPos(x, 1, z), Blocks.MUD);
+            helper.setBlock(new BlockPos(x, 2, z), Blocks.WATER);
+            helper.setBlock(new BlockPos(x, 3, z), Blocks.WATER);
+            for (int y = 4; y <= 14; y++) helper.setBlock(new BlockPos(x, y, z), Blocks.AIR);
+        }
+        helper.assertTrue(feature.place(server, server.getChunkSource().getGenerator(), RandomSource.create(77),
+                helper.absolutePos(new BlockPos(8, 2, 8))), "Bog spruce failed to grow out of shallow water");
+        helper.assertTrue(server.getBlockState(helper.absolutePos(new BlockPos(8, 5, 8))).is(Blocks.SPRUCE_LOG),
+                "Bog spruce failed to raise its trunk above the water");
+        helper.assertTrue(BlockPos.betweenClosedStream(new BlockPos(4, 2, 4), new BlockPos(12, 3, 12))
+                        .map(helper::absolutePos)
+                        .map(server::getBlockState)
+                        .anyMatch(state -> state.is(Blocks.MANGROVE_ROOTS) && !state.getFluidState().isEmpty()),
+                "Bog spruce did not grow roots down into the pool");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void sulfurCragsFeaturesBuildSpikesAndEnclosedPools(GameTestHelper helper) {
+        var server = helper.getLevel();
+        var generator = server.getChunkSource().getGenerator();
+        var registry = server.registryAccess().registryOrThrow(Registries.PLACED_FEATURE);
+        var spires = registry.get(MinecraftRedux.id("sulfur_crags/spires"));
+        var pools = registry.get(MinecraftRedux.id("sulfur_pool_crags"));
+        var origin = new BlockPos(0, 85, 0);
+        long spireBlocks = 0, spikes = 0, bands = 0, largestPool = 0, geysers = 0;
+        for (int seed = 0; seed < 24; seed++) {
+            var crags = new Terrain(server, "sulfur_crags", 85, Blocks.TERRACOTTA);
+            spires.placeWithBiomeCheck(crags.level, generator, RandomSource.create(seed * 341873128712L), origin);
+            spireBlocks += crags.blocks.entrySet().stream().filter(entry -> entry.getKey().getY() > 85
+                    && entry.getValue().is(com.haugen.redux.content.stone.StoneContent.SULFUR.base())).count();
+            spikes += crags.count(com.haugen.redux.content.drop.DropBlocks.SULFUR_SPIKE);
+            bands += crags.blocks.entrySet().stream().filter(entry -> entry.getKey().getY() >= 85
+                    && (entry.getValue().is(Blocks.ORANGE_TERRACOTTA) || entry.getValue().is(Blocks.YELLOW_TERRACOTTA))).count();
+            crags.blocks.forEach((pos, state) -> {
+                if (pos.getY() >= 85) helper.assertTrue(!crags.get(pos.below()).isAir(), "Sulfur spire block or spike is floating");
+            });
+
+            var basin = new Terrain(server, "sulfur_crags", 85, Blocks.TERRACOTTA);
+            pools.placeWithBiomeCheck(basin.level, generator, RandomSource.create(seed * 341873128712L), origin);
+            long surfaceWater = basin.blocks.entrySet().stream().filter(entry -> entry.getValue().is(Blocks.WATER)
+                    && !basin.get(entry.getKey().above()).is(Blocks.WATER)).count();
+            largestPool = Math.max(largestPool, surfaceWater);
+            geysers += basin.count(com.haugen.redux.content.drop.DropBlocks.POTENT_SULFUR);
+            basin.blocks.forEach((pos, state) -> {
+                if (state.is(com.haugen.redux.content.drop.DropBlocks.POTENT_SULFUR)) {
+                    helper.assertTrue(basin.get(pos.below()).is(Blocks.MAGMA_BLOCK) && basin.get(pos.above()).is(Blocks.WATER),
+                            "A Crags geyser needs a heat source and water column");
+                }
+                if (!state.is(Blocks.WATER)) return;
+                helper.assertTrue(!basin.get(pos.below()).isAir(), "Sulfur pool lacks a floor");
+                for (var side : Direction.Plane.HORIZONTAL)
+                    helper.assertTrue(!basin.get(pos.relative(side)).isAir(), "Sulfur pool lacks a bank");
+            });
+        }
+        helper.assertTrue(spireBlocks > 0 && bands > 0 && spikes > 0, "Sulfur Crags failed to generate banded spires and spikes");
+        helper.assertTrue(largestPool >= 80 && geysers > 0, "Sulfur Crags failed to generate broad pools with geysers");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void sulfurShelvesHoldWaterAboveTheOriginalSlope(GameTestHelper helper) {
+        var server = helper.getLevel();
+        var feature = server.registryAccess().registryOrThrow(Registries.PLACED_FEATURE)
+                .get(MinecraftRedux.id("sulfur_shelf_pool"));
+        boolean raisedWater = false;
+        for (int seed = 0; seed < 12; seed++) {
+            var terrain = new Terrain(server, "sulfur_crags", 85, Blocks.TERRACOTTA, seed, 9);
+            feature.placeWithBiomeCheck(terrain.level, server.getChunkSource().getGenerator(), RandomSource.create(seed * 341873128712L),
+                    new BlockPos(0, 85, 0));
+            if (terrain.count(Blocks.WATER) == 0) continue;
+            raisedWater = true;
+            terrain.blocks.forEach((pos, state) -> {
+                if (!state.is(Blocks.WATER)) return;
+                int originalGround = 85 + Math.floorDiv(pos.getX(), 9);
+                helper.assertTrue(pos.getY() > originalGround && !terrain.get(pos.below()).isAir(),
+                        "Shelf water needs a raised, supported floor");
+                for (var side : Direction.Plane.HORIZONTAL)
+                    helper.assertTrue(!terrain.get(pos.relative(side)).isAir(), "Raised pool needs a continuous rim");
+            });
+            helper.assertTrue(terrain.count(com.haugen.redux.content.drop.DropBlocks.POTENT_SULFUR) > 0,
+                    "The raised pool should contain a sulfur geyser");
+        }
+        helper.assertTrue(raisedWater, "No raised pool formed on a gentle Crags slope");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
     public void basaltIronVeinsReplaceOnlyBasaltAndHaveNormalIronDrops(GameTestHelper helper) {
         var level = helper.getLevel();
         for (int x = 2; x <= 14; x++) for (int y = 2; y <= 14; y++) for (int z = 2; z <= 14; z++)
@@ -442,25 +565,33 @@ public class ThemedBiomeGameTests implements FabricGameTest {
         int biomeBoundaryX = Integer.MAX_VALUE;
         final Map<BlockPos, BlockState> blocks = new HashMap<>();
         final WorldGenLevel level;
+        private net.minecraft.world.level.chunk.ProtoChunk postprocessing;
         Terrain(ServerLevel server, String theme, int height, Block ground) {
             this(server, theme, height, ground, 1234, 0);
         }
         Terrain(ServerLevel server, String theme, int height, Block ground, long seed, int slope) {
             this.server = server; this.theme = theme; this.height = height; this.ground = ground;
             this.seed = seed; this.slope = slope;
+            var themeKey = net.minecraft.resources.ResourceKey.create(Registries.BIOME, MinecraftRedux.id(theme));
             var manager = new net.minecraft.world.level.biome.BiomeManager((x, y, z) ->
-                    server.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(ReduxBiomes.byName(theme)), seed) {
+                    server.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(themeKey), seed) {
                 @Override public net.minecraft.world.level.biome.BiomeManager withDifferentSource(NoiseBiomeSource source) {
                     // This bounded world supplies its own biome field instead of the server's flat-world source.
                     return this;
                 }
                 @Override public net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> getBiome(BlockPos pos) {
                     return server.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(
-                            pos.getX() >= biomeBoundaryX ? Biomes.PLAINS : ReduxBiomes.byName(theme));
+                            pos.getX() >= biomeBoundaryX ? Biomes.PLAINS : themeKey);
                 }
             };
             level = (WorldGenLevel)Proxy.newProxyInstance(WorldGenLevel.class.getClassLoader(), new Class[]{WorldGenLevel.class}, (proxy, method, args) -> switch (method.getName()) {
                 case "getBiomeManager" -> manager;
+                case "getChunk" -> {
+                    if (postprocessing == null) postprocessing = new net.minecraft.world.level.chunk.ProtoChunk(
+                            new net.minecraft.world.level.ChunkPos(0, 0), net.minecraft.world.level.chunk.UpgradeData.EMPTY,
+                            server, server.registryAccess().registryOrThrow(Registries.BIOME), null);
+                    yield postprocessing;
+                }
                 case "getBlockState" -> get((BlockPos)args[0]);
                 case "getFluidState" -> get((BlockPos)args[0]).getFluidState();
                 case "getBlockEntity" -> args.length == 2 ? java.util.Optional.empty() : null;
