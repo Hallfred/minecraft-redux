@@ -57,8 +57,6 @@ public class ReduxModelProvider extends FabricModelProvider {
         materials.createAxisAlignedPillarBlock(StoneContent.MARBLE_PILLAR, column);
         materials.createAxisAlignedPillarBlock(StoneContent.MARBLE_CAPSTONE, column);
         materials.createTrivialCube(StoneContent.CARVED_LIMESTONE);
-        materials.createTrivialCube(StoneContent.CHISELED_CINNABAR);
-        materials.createTrivialCube(StoneContent.CHISELED_SULFUR);
         for (var set : WoodContent.sets()) {
             if (set.tree().assets != TreeContent.Assets.SIMPLE) continue;
             materials.createTrivialCube(set.tree().leaves);

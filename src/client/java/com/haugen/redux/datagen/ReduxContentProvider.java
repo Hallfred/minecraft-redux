@@ -200,7 +200,6 @@ final class ReduxContentProvider {
                 "open_eyeblossom", "minecraft-redux:block/open_eyeblossom",
                 "closed_eyeblossom", "minecraft-redux:block/closed_eyeblossom",
                 "bush", "minecraft-redux:block/bush",
-                "firefly_bush", "minecraft-redux:block/firefly_bush",
                 "cactus_flower", "minecraft-redux:block/cactus_flower",
                 "short_dry_grass", "minecraft-redux:block/short_golden_grass",
                 "red_shrub", "minecraft-redux:block/red_shrub");
@@ -212,8 +211,6 @@ final class ReduxContentProvider {
                     """.formatted(name));
             if (name.equals("open_eyeblossom")) {
                 emissiveCross(name, "minecraft-redux:block/open_eyeblossom", "minecraft-redux:block/open_eyeblossom_emissive");
-            } else if (name.equals("firefly_bush")) {
-                emissiveCross(name, "minecraft-redux:block/firefly_bush", "minecraft-redux:block/firefly_bush_emissive");
             } else {
                 String parent = name.equals("bush") ? "tinted_cross" : "cross";
                 asset("models/block/" + name, """
@@ -222,7 +219,7 @@ final class ReduxContentProvider {
             }
             asset("models/item/" + name, """
                     {"parent":"minecraft:item/generated","textures":{"layer0":"%s"}}
-                    """.formatted(name.equals("firefly_bush") ? "minecraft-redux:item/firefly_bush" : textures.get(name)));
+                    """.formatted(textures.get(name)));
         }
         hangingMoss();
         dropBlockModel("pale_moss_block", "cube_all", "all", "minecraft-redux:block/pale_moss_block");
@@ -408,12 +405,14 @@ final class ReduxContentProvider {
         var elements = model.getAsJsonArray("elements");
         var overlays = new JsonArray();
         elements.forEach(element -> {
-            var copy = element.deepCopy().getAsJsonObject();
-            offsetOverlayPlane(copy);
-            for (var face : copy.getAsJsonObject("faces").entrySet()) {
-                face.getValue().getAsJsonObject().addProperty("texture", "#emissive");
+            for (float direction : List.of(-1.0F, 1.0F)) {
+                var copy = element.deepCopy().getAsJsonObject();
+                offsetOverlayPlane(copy, direction);
+                for (var face : copy.getAsJsonObject("faces").entrySet()) {
+                    face.getValue().getAsJsonObject().addProperty("texture", "#emissive");
+                }
+                overlays.add(copy);
             }
-            overlays.add(copy);
         });
         elements.addAll(overlays);
         model.add("textures", json("""
@@ -422,15 +421,15 @@ final class ReduxContentProvider {
         save("assets/minecraft-redux/models/block/" + name + ".json", model);
     }
 
-    private static void offsetOverlayPlane(JsonObject element) {
+    private static void offsetOverlayPlane(JsonObject element, float direction) {
         var from = element.getAsJsonArray("from");
         var to = element.getAsJsonArray("to");
         if (from.get(2).getAsFloat() == to.get(2).getAsFloat()) {
-            from.set(2, new JsonPrimitive(from.get(2).getAsFloat() + 0.01F));
-            to.set(2, new JsonPrimitive(to.get(2).getAsFloat() + 0.01F));
+            from.set(2, new JsonPrimitive(from.get(2).getAsFloat() + direction * 0.01F));
+            to.set(2, new JsonPrimitive(to.get(2).getAsFloat() + direction * 0.01F));
         } else if (from.get(0).getAsFloat() == to.get(0).getAsFloat()) {
-            from.set(0, new JsonPrimitive(from.get(0).getAsFloat() + 0.01F));
-            to.set(0, new JsonPrimitive(to.get(0).getAsFloat() + 0.01F));
+            from.set(0, new JsonPrimitive(from.get(0).getAsFloat() + direction * 0.01F));
+            to.set(0, new JsonPrimitive(to.get(0).getAsFloat() + direction * 0.01F));
         }
     }
 

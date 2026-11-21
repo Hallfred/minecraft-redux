@@ -62,7 +62,6 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         TALL_SPRUCE(Stage.VEGETATION),
         LUMINOUS_MOSS(Stage.VEGETATION),
         LICHEN_CARPET(Stage.VEGETATION),
-        GROTTO_FLOWERS(Stage.VEGETATION),
 
         ANCIENT_OAK(Stage.VEGETATION);
         public final Stage stage;
@@ -323,13 +322,6 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
 
     private static void decorate(WorldGenLevel level, BlockPos pos, Component component, RandomSource random, LandscapeNoise noise, net.minecraft.world.level.chunk.ChunkGenerator generator) {
         BlockState ground = level.getBlockState(pos.below());
-        if (component == Component.GROTTO_FLOWERS) {
-            int x = pos.getX(), z = pos.getZ();
-            if (noise.chance(x, z, 17) < 0.10 && noise.chance(x, z, 32) >= 0.65
-                    && level.getBlockState(pos.atY(62)).is(ThemedBlocks.MARBLE))
-                plant(level, pos.atY(63), ThemedBlocks.BLUE_GROTTO_FLOWER);
-            return;
-        }
         if (component == Component.CANOPY_VINES) { canopyVines(level, pos, random); return; }
         if (component == Component.LICHEN_CARPET) {
             if (noise.field(pos.getX(), pos.getZ(), 42, 63) + noise.field(pos.getX(), pos.getZ(), 12, 64) * 0.2 > -0.12) {
@@ -357,7 +349,6 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
             case LUMINOUS_MOSS -> {
                 if (noise.field(pos.getX(), pos.getZ(), 24, 21) > -0.22) {
                     set(level, pos.below(), ThemedBlocks.LUMINOUS_MOSS);
-                    com.haugen.redux.content.biome.NocturnalPlants.startWorldgenTicks(level, pos.below());
                 }
             }
             default -> throw new IllegalStateException("Not vegetation: " + component);
@@ -396,7 +387,7 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
     }
     private static void spring(WorldGenLevel level, BlockPos pos, boolean geothermal, LandscapeNoise noise, Predicate<BlockPos> allowed) {
         if (pos.getY() < 64 || pos.getY() > 110 || !natural(level.getBlockState(pos.below()))) return;
-        pool(level, pos, geothermal ? Blocks.SMOOTH_BASALT : ThemedBlocks.SPRING_LIMESTONE, geothermal, PoolShape.SPRING, noise, allowed);
+        pool(level, pos, geothermal ? Blocks.SMOOTH_BASALT : Blocks.CALCITE, geothermal, PoolShape.SPRING, noise, allowed);
     }
 
     private static Block mineralCover(double exposure) {

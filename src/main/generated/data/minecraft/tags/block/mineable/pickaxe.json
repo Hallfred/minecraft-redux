@@ -39,12 +39,8 @@
     "minecraft-redux:marble_pillar",
     "minecraft-redux:marble_capstone",
     "minecraft-redux:carved_limestone",
-    "minecraft-redux:chiseled_cinnabar",
-    "minecraft-redux:chiseled_sulfur",
     "minecraft-redux:potent_sulfur",
     "minecraft-redux:sulfur_spike",
-    "minecraft-redux:spring_limestone",
-    "minecraft-redux:fulgurite",
     "minecraft-redux:smooth_basalt_iron_ore",
     "#minecraft-redux:copper_buttons"
   ]

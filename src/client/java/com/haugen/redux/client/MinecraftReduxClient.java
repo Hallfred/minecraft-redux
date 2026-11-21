@@ -11,7 +11,6 @@ import com.haugen.redux.client.event.RegisterParticlesEvent;
 import com.haugen.redux.client.event.RegisterEntityLayersEvent;
 import com.haugen.redux.client.event.RegisterEntityRenderersEvent;
 import com.haugen.redux.client.particle.FreezingTotemParticle;
-import com.haugen.redux.client.particle.FireflyParticle;
 import com.haugen.redux.client.particle.IllusionTotemParticle;
 import com.haugen.redux.client.particle.GeyserParticles;
 import com.haugen.redux.client.util.TotemEffects;
@@ -44,7 +43,6 @@ public class MinecraftReduxClient implements ClientModInitializer {
         RegisterParticlesEvent.EVENT.addListener(event -> {
             event.register(ReduxParticleTypes.TOTEM_OF_FREEZING.get(), FreezingTotemParticle.Factory::new);
             event.register(ReduxParticleTypes.TOTEM_OF_ILLUSION.get(), IllusionTotemParticle.Factory::new);
-            event.register(ReduxParticleTypes.FIREFLY.get(), FireflyParticle.Factory::new);
             event.register(ReduxParticleTypes.GEYSER.get(), sprites -> new GeyserParticles.EruptionProvider());
             event.register(ReduxParticleTypes.GEYSER_PLUME.get(), GeyserParticles.PlumeProvider::new);
             event.register(ReduxParticleTypes.GEYSER_BASE.get(), GeyserParticles.BaseProvider::new);
@@ -55,6 +53,7 @@ public class MinecraftReduxClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        EmissiveBlockModels.register();
         init();
         net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             AnimationLoader.CLIENT.clear();

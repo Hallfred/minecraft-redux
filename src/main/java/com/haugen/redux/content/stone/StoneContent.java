@@ -24,8 +24,6 @@ public final class StoneContent {
     public static final StoneSet CINNABAR_BRICKS = add(StoneSet.register("cinnabar_bricks", "Cinnabar Bricks", "cinnabar_brick"));
     public static final StoneSet SULFUR = add(StoneSet.register("sulfur", "Sulfur"));
     public static final StoneSet SULFUR_BRICKS = add(StoneSet.register("sulfur_bricks", "Sulfur Bricks", "sulfur_brick"));
-    public static final Block CHISELED_CINNABAR = BlockRegistration.withItem("chiseled_cinnabar", new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.CHISELED_STONE_BRICKS)));
-    public static final Block CHISELED_SULFUR = BlockRegistration.withItem("chiseled_sulfur", new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.CHISELED_STONE_BRICKS)));
     public static final Block MARBLE_PILLAR = BlockRegistration.withItem("marble_pillar",
             new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_PILLAR)));
     public static final Block MARBLE_CAPSTONE = BlockRegistration.withItem("marble_capstone",
@@ -46,7 +44,7 @@ public final class StoneContent {
     }
 
     public static List<Block> decorations() {
-        return List.of(MARBLE_PILLAR, MARBLE_CAPSTONE, CARVED_LIMESTONE, CHISELED_CINNABAR, CHISELED_SULFUR);
+        return List.of(MARBLE_PILLAR, MARBLE_CAPSTONE, CARVED_LIMESTONE);
     }
 
     public static void register() {

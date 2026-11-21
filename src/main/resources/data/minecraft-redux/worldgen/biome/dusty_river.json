@@ -68,8 +68,7 @@
       "minecraft:patch_sugar_cane_desert",
       "minecraft:seagrass_river",
       "minecraft-redux:patch_dry_grass_beach",
-      "minecraft-redux:glow_lichen_cave_river",
-      "minecraft-redux:drops/firefly_bush"
+      "minecraft-redux:glow_lichen_cave_river"
     ],
     [
       "minecraft:freeze_top_layer"

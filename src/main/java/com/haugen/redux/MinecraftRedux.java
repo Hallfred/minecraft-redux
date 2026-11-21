@@ -59,7 +59,6 @@ public class MinecraftRedux implements ModInitializer {
         ReduxItemGroups.register();
         com.haugen.redux.content.plant.ReduxPlants.register();
         com.haugen.redux.content.biome.ThemedBlocks.register();
-        com.haugen.redux.content.biome.BiomeEnvironment.register();
         DropBlocks.register();
         DropMobs.register();
         ReduxWorldGeneration.register();

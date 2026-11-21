@@ -20,10 +20,8 @@ final class MaterialTextures {
         path("carved_limestone", "limestone/carved_limestone");
         path("cinnabar", "cinnabar");
         path("cinnabar_bricks", "cinnabar_bricks");
-        path("chiseled_cinnabar", "chiseled_cinnabar");
         path("sulfur", "sulfur");
         path("sulfur_bricks", "sulfur_bricks");
-        path("chiseled_sulfur", "chiseled_sulfur");
     }
 
     private static void path(String name, String asset) {

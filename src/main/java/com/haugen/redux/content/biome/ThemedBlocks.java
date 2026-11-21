@@ -1,15 +1,9 @@
 package com.haugen.redux.content.biome;
 
-import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.registry.BlockRegistration;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -29,29 +23,11 @@ public final class ThemedBlocks {
     public static final Block ORANGE_SHRUB = add("orange_shrub", new TundraShrub(copy(Blocks.DEAD_BUSH), 9));
     public static final Block STUNTED_RED_SHRUB = add("stunted_red_shrub", new TundraShrub(copy(Blocks.DEAD_BUSH), 4));
     public static final Block SMOOTH_BASALT_IRON_ORE = add("smooth_basalt_iron_ore", new Block(copy(Blocks.DEEPSLATE_IRON_ORE)));
-    public static final Block LUMINOUS_MOSS = add("luminous_moss", new NocturnalPlants.Moss(copy(Blocks.MOSS_BLOCK).randomTicks()
-            .lightLevel(state -> state.getValue(NocturnalPlants.LIT) ? 4 : 0)));
+    public static final Block LUMINOUS_MOSS = add("luminous_moss", new Block(copy(Blocks.MOSS_BLOCK)));
     public static final Block MARBLE = material("marble", com.haugen.redux.content.stone.StoneContent.MARBLE.base());
-    public static final Block SPRING_LIMESTONE = add("spring_limestone", new Block(copy(Blocks.CALCITE)));
-    public static final Block BLUE_GROTTO_FLOWER = add("blue_grotto_flower", new GrottoFlower(copy(Blocks.BLUE_ORCHID).lightLevel(state -> 4)));
     public static final Block PEAT_MUD = add("peat_mud", new Block(copy(Blocks.MUD).speedFactor(0.45F)));
     public static final Block MARBLE_BRICKS = material("marble_bricks", com.haugen.redux.content.stone.StoneContent.MARBLE_BRICKS.base());
     public static final Block MARBLE_PILLAR = material("marble_pillar", com.haugen.redux.content.stone.StoneContent.MARBLE_PILLAR);
-    public static final Block PEAT_FARMLAND = add("peat_farmland", new FarmBlock(copy(Blocks.FARMLAND).randomTicks()) {
-        @Override protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-            super.randomTick(state, level, pos, random);
-            if (level.getBlockState(pos).is(this) && state.getValue(FarmBlock.MOISTURE) > 0) {
-                BlockPos cropPos = pos.above();
-                BlockState crop = level.getBlockState(cropPos);
-                if (crop.getBlock() instanceof CropBlock && crop.isRandomlyTicking()) {
-                    crop.randomTick(level, cropPos, random);
-                    // Two extra growth opportunities, still respecting crop light and moisture rules.
-                    level.getBlockState(cropPos).randomTick(level, cropPos, random);
-                }
-            }
-        }
-    });
-    public static final Block FULGURITE = add("fulgurite", new TransparentBlock(copy(Blocks.GLASS).strength(1.5F).lightLevel(state -> 3)));
 
     private static BlockBehaviour.Properties copy(Block block) { return BlockBehaviour.Properties.ofFullCopy(block); }
     private static Block material(String name, Block block) { ALL.put(name, block); return block; }
@@ -63,13 +39,6 @@ public final class ThemedBlocks {
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(entries -> ALL.values().forEach(entries::accept));
     }
 
-    private static class GrottoFlower extends BushBlock {
-        GrottoFlower(Properties properties) { super(properties); }
-        @Override protected com.mojang.serialization.MapCodec<? extends BushBlock> codec() { return simpleCodec(GrottoFlower::new); }
-        @Override protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
-            return state.is(MARBLE) || state.is(Blocks.CALCITE) || super.mayPlaceOn(state, level, pos);
-        }
-    }
     private static class TundraShrub extends BushBlock {
         private final net.minecraft.world.phys.shapes.VoxelShape shape;
         TundraShrub(Properties properties, int height) {

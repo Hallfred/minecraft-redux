@@ -1,6 +1,0 @@
-{
-  "feature": "minecraft-redux:vegetation/grotto_flowers",
-  "placement": [
-    { "type": "minecraft:biome" }
-  ]
-}

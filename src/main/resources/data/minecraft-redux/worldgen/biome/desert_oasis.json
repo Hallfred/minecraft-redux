@@ -85,8 +85,7 @@
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane_desert",
       "minecraft:patch_pumpkin",
-      "minecraft-redux:patch_cactus_oasis",
-      "minecraft-redux:patch_firefly_bush_skylight_near_water"
+      "minecraft-redux:patch_cactus_oasis"
     ],
     [
       "minecraft:freeze_top_layer"

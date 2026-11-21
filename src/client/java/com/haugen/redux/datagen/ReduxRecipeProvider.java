@@ -155,14 +155,10 @@ public class ReduxRecipeProvider extends FabricRecipeProvider {
             stonecutting(output, RecipeCategory.DECORATIONS, pair[1].wall(), pair[0].base(), 1);
         }
         // Spring limestone already occurs naturally; cutting it exposes the ordinary building stone.
-        stonecutting(output, RecipeCategory.BUILDING_BLOCKS, StoneContent.LIMESTONE.base(),
-                com.haugen.redux.content.biome.ThemedBlocks.SPRING_LIMESTONE, 1);
         stonecutting(output, RecipeCategory.BUILDING_BLOCKS, StoneContent.COBBLED_LIMESTONE.base(), StoneContent.LIMESTONE.base(), 1);
         for (var decoration : List.of(StoneContent.MARBLE_PILLAR, StoneContent.MARBLE_CAPSTONE))
             stonecutting(output, RecipeCategory.BUILDING_BLOCKS, decoration, StoneContent.MARBLE.base(), 1);
         stonecutting(output, RecipeCategory.BUILDING_BLOCKS, StoneContent.CARVED_LIMESTONE, StoneContent.LIMESTONE.base(), 1);
-        stonecutting(output, RecipeCategory.BUILDING_BLOCKS, StoneContent.CHISELED_CINNABAR, StoneContent.CINNABAR.base(), 1);
-        stonecutting(output, RecipeCategory.BUILDING_BLOCKS, StoneContent.CHISELED_SULFUR, StoneContent.SULFUR.base(), 1);
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, StoneContent.MARBLE_PILLAR, 2)
                 .pattern("#").pattern("#").define('#', StoneContent.MARBLE.base())
                 .unlockedBy("has_marble", has(StoneContent.MARBLE.base())).save(output, MinecraftRedux.id("marble_pillar"));

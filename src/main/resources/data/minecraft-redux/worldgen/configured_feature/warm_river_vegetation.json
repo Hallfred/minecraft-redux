@@ -6,12 +6,6 @@
       "entries": [
         {
           "data": {
-            "Name": "minecraft-redux:firefly_bush"
-          },
-          "weight": 10
-        },
-        {
-          "data": {
             "Name": "minecraft-redux:bush"
           },
           "weight": 10

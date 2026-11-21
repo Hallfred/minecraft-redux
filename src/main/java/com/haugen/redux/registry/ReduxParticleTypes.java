@@ -25,7 +25,6 @@ public final class ReduxParticleTypes {
 
     public static final RegistryEntry<SimpleParticleType> TOTEM_OF_FREEZING = PARTICLE_TYPES.register("totem_of_freezing", () -> new SimpleParticleType(false));
     public static final RegistryEntry<SimpleParticleType> TOTEM_OF_ILLUSION = PARTICLE_TYPES.register("totem_of_illusion", () -> new SimpleParticleType(false));
-    public static final RegistryEntry<SimpleParticleType> FIREFLY = PARTICLE_TYPES.register("firefly", () -> new SimpleParticleType(false));
     public static final RegistryEntry<ParticleType<GeyserParticleOptions>> GEYSER =
             register("geyser", GeyserParticleOptions::codec, GeyserParticleOptions::streamCodec);
     public static final RegistryEntry<ParticleType<GeyserParticleOptions>> GEYSER_PLUME =

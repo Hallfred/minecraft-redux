@@ -1,6 +1,5 @@
 package com.haugen.redux.client;
 
-import com.haugen.redux.content.biome.BiomeEnvironment;
 import com.haugen.redux.content.biome.ThemedBlocks;
 import com.haugen.redux.registry.ReduxBiomes;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
@@ -61,10 +60,8 @@ public final class ThemedBiomeEffects {
         if (paleMist < 0.0001F) paleMist = 0;
     }
     public static void register() {
-        BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), ThemedBlocks.BLUE_GROTTO_FLOWER);
         BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), ThemedBlocks.YELLOW_SHRUB,
                 ThemedBlocks.ORANGE_SHRUB, ThemedBlocks.STUNTED_RED_SHRUB);
-        BlockRenderLayerMap.INSTANCE.putBlock(ThemedBlocks.FULGURITE, RenderType.translucent());
         ClientTickEvents.END_CLIENT_TICK.register(ThemedBiomeEffects::tick);
     }
     private static void tick(Minecraft client) {

@@ -26,7 +26,6 @@ public final class ReduxWorldGeneration {
         ReduxPlacementModifiers.register();
         com.haugen.redux.worldgen.plant.ReduxPlantFeatures.registerBiomes();
         addVegetation("bush", Biomes.PLAINS, Biomes.FOREST, Biomes.BIRCH_FOREST);
-        addVegetation("firefly_bush", Biomes.SWAMP, Biomes.RIVER, ReduxBiomes.MARSH);
         addVegetation("wildflowers", Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.MEADOW,
                 ReduxBiomes.ALPINE_MEADOWS, ReduxBiomes.DAPPLED_FOREST);
         addVegetation("dry_grass", Biomes.DESERT, Biomes.BADLANDS, Biomes.ERODED_BADLANDS);

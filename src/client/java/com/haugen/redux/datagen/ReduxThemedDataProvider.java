@@ -27,9 +27,9 @@ final class ReduxThemedDataProvider implements DataProvider {
     }
     @Override public CompletableFuture<?> run(CachedOutput cache) {
         this.cache = cache;
-        tag("block", "minecraft", "mineable/shovel", "scree", "peat_mud", "peat_farmland");
-        tag("block", "minecraft", "mineable/pickaxe", "marble", "marble_bricks", "marble_pillar", "spring_limestone",
-                "fulgurite", "smooth_basalt_iron_ore");
+        tag("block", "minecraft", "mineable/shovel", "scree", "peat_mud");
+        tag("block", "minecraft", "mineable/pickaxe", "marble", "marble_bricks", "marble_pillar",
+                "smooth_basalt_iron_ore");
         tag("block", "minecraft", "needs_diamond_tool");
         tag("block", "minecraft", "dirt", "luminous_moss", "peat_mud", "yellow_moss", "orange_moss", "red_moss");
         tag("block", "minecraft", "mushroom_grow_block", "luminous_moss");
@@ -46,7 +46,6 @@ final class ReduxThemedDataProvider implements DataProvider {
         for (String biome : List.of("blackwater_river", "dark_swamp", "dark_taiga", "frozen_shore", "mud_beach", "tropical_beach")) {
             lang.addProperty("biome.minecraft-redux." + biome, title(biome));
         }
-        lang.addProperty("effect.minecraft-redux.restoration", "Restoration");
         save("assets/minecraft-redux/lang/en_us.json", lang);
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
     }

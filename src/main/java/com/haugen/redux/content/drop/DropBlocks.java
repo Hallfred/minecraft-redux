@@ -66,8 +66,6 @@ public final class DropBlocks {
     public static final Block RESIN_BLOCK = BlockRegistration.withItem("resin_block", new Block(copy(Blocks.HONEYCOMB_BLOCK)));
 
     public static final Block BUSH = BlockRegistration.withItem("bush", new Bush(copy(Blocks.FERN)));
-    public static final Block FIREFLY_BUSH = BlockRegistration.withItem("firefly_bush",
-            new FireflyBush(copy(Blocks.FERN).lightLevel(state -> 2)));
     public static final Block WILDFLOWERS = BlockRegistration.withItem("wildflowers",
             new PinkPetalsBlock(copy(Blocks.PINK_PETALS)));
     public static final Block CACTUS_FLOWER = BlockRegistration.withItem("cactus_flower",
@@ -93,9 +91,9 @@ public final class DropBlocks {
             .strength(0.2F).sound(net.minecraft.world.level.block.SoundType.GRASS)));
 
     public static final List<Block> CROSS_MODELS = List.of(PALE_HANGING_MOSS, CLOSED_EYEBLOSSOM, OPEN_EYEBLOSSOM,
-            BUSH, FIREFLY_BUSH, CACTUS_FLOWER, SHORT_DRY_GRASS, RED_SHRUB);
+            BUSH, CACTUS_FLOWER, SHORT_DRY_GRASS, RED_SHRUB);
     public static final List<Block> NATURAL_BLOCKS = List.of(PALE_MOSS, PALE_MOSS_CARPET, PALE_HANGING_MOSS,
-            CLOSED_EYEBLOSSOM, OPEN_EYEBLOSSOM, BUSH, FIREFLY_BUSH, WILDFLOWERS, CACTUS_FLOWER,
+            CLOSED_EYEBLOSSOM, OPEN_EYEBLOSSOM, BUSH, WILDFLOWERS, CACTUS_FLOWER,
             SHORT_DRY_GRASS, POTENT_SULFUR, RED_SHRUB, CREAKING_HEART, RESIN_CLUMP, RESIN_BLOCK,
             SHELF_MUSHROOM, SULFUR_SPIKE);
 
@@ -337,27 +335,6 @@ public final class DropBlocks {
             BlockPos target = growthPosition(level, pos);
             if (!level.isOutsideBuildHeight(target) && level.isEmptyBlock(target)) {
                 level.setBlockAndUpdate(target, defaultBlockState());
-            }
-        }
-    }
-
-    private static final class FireflyBush extends Bush {
-        FireflyBush(Properties properties) {
-            super(properties);
-        }
-
-        @Override
-        protected MapCodec<FireflyBush> codec() {
-            return simpleCodec(FireflyBush::new);
-        }
-
-        @Override
-        public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-            boolean dark = level.getSkyDarken() >= 10 || level.getMaxLocalRawBrightness(pos) <= 13;
-            if (dark && random.nextFloat() < 0.7F) {
-                level.addParticle(ReduxParticleTypes.FIREFLY.get(), pos.getX() - 4.5 + random.nextDouble() * 10,
-                        pos.getY() + random.nextDouble() * 5, pos.getZ() - 4.5 + random.nextDouble() * 10,
-                        0, 0, 0);
             }
         }
     }
