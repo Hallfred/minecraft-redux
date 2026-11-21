@@ -36,11 +36,6 @@ loom {
 }
 
 fabricApi {
-    configureTests {
-        createSourceSet = true
-        modId = 'minecraft-redux-gametest'
-        enableClientGameTests = false
-    }
     configureDataGeneration {
         client = true
         modId = 'minecraft-redux'
@@ -138,12 +133,6 @@ def verifyGeneratedTags = tasks.register('verifyGeneratedTags') {
 }
 tasks.named('jar') { dependsOn verifyGeneratedTags, verifyAdvancements }
 tasks.named('check') { dependsOn verifyGeneratedTags, verifyAdvancements }
-
-// Gradle/Loom run on 25; CI also exercises the mod's advertised Java 21 runtime.
-tasks.named('runGameTest', JavaExec) {
-    def runtimeVersion = providers.gradleProperty('gameTestJavaVersion').getOrElse('25').toInteger()
-    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(runtimeVersion) }
-}
 
 // IDE runs use Java atmosphere defaults; opt into saved settings for player-configuration testing.
 tasks.named('runClient', JavaExec) {

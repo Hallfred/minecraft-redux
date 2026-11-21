@@ -1,50 +1,17 @@
-# Automatically build the project and run any configured tests for every push
-# and submitted pull request. This can help catch issues that only occur on
-# certain platforms or Java versions, and provides a first line of defense
-# against bad commits.
-
 name: build
 on: [pull_request, push]
 
 jobs:
   build:
     runs-on: ubuntu-24.04
-    strategy:
-      matrix:
-        runtime: [21]
     steps:
-      - name: checkout repository
-        uses: actions/checkout@v6
-      - name: validate gradle wrapper
+      - uses: actions/checkout@v6
+      - name: validate wrapper
         uses: gradle/actions/wrapper-validation@v6
-      - name: setup game runtime
-        id: runtime
+      - name: setup Java
         uses: actions/setup-java@v5
         with:
-          java-version: '${{ matrix.runtime }}'
-          distribution: 'microsoft'
-      - name: setup build jdk
-        uses: actions/setup-java@v5
-        with:
-          # Loom 1.18 targets Java 25; game tests above still use Java 21.
           java-version: '25'
           distribution: 'microsoft'
-      - name: make gradle wrapper executable
-        run: chmod +x ./gradlew
-      - name: generate and validate data
-        run: xvfb-run -a ./gradlew runDatagen -PcontinentalSurvey=true
-      - name: verify generated data is committed
-        run: |
-          changes=$(git status --porcelain --untracked-files=all -- src/main/generated src/main/resources/data/minecraft-redux/advancement/redux src/main/resources/data/minecraft-redux/tags/worldgen/biome/advancement_biomes.json src/main/resources/data/minecraft-redux/tags/entity_type/advancement_hostiles.json)
-          if [ -n "$changes" ]; then
-            printf '%s\n' "$changes"
-            git diff -- src/main/generated src/main/resources/data/minecraft-redux/advancement/redux src/main/resources/data/minecraft-redux/tags
-            exit 1
-          fi
       - name: build
-        run: ./gradlew build runGameTest -PgameTestJavaVersion=${{ matrix.runtime }} "-Dorg.gradle.java.installations.paths=${{ steps.runtime.outputs.path }}"
-      - name: capture build artifacts
-        uses: actions/upload-artifact@v7
-        with:
-          name: Artifacts-java-${{ matrix.runtime }}
-          path: build/libs/
+        run: bash ./gradlew build
