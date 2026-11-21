@@ -11,10 +11,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.*;
 
 public final class ReduxItems {
@@ -103,5 +105,12 @@ public final class ReduxItems {
         for (var entry : ReduxItems.SPAWN_EGGS) {
             spawnEggMap.put(entry.getFirst().get(), entry.getSecond());
         }
+    }
+
+    public static void registerAlligatorSpawnEgg() {
+        var egg = Registry.register(BuiltInRegistries.ITEM, MinecraftRedux.id("alligator_spawn_egg"),
+                new SpawnEggItem(ReduxEntities.ALLIGATOR, 0x52613D, 0xB3A07A, new Item.Properties()));
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS)
+                .register(entries -> entries.accept(egg));
     }
 }

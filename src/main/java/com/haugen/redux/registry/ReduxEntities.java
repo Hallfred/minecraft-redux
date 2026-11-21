@@ -7,9 +7,8 @@ import com.haugen.redux.entity.*;
 import com.haugen.redux.entity.nautilus.AbstractNautilus;
 import com.haugen.redux.entity.nautilus.Nautilus;
 import com.haugen.redux.entity.nautilus.ZombieNautilus;
-import com.haugen.redux.event.lifecycle.AddSpawnBiomeModificationsEvent;
-import com.haugen.redux.event.lifecycle.RegisterEntityAttributesEvent;
-import com.haugen.redux.event.lifecycle.RegisterEntitySpawnRestrictionsEvent;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
 import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistries;
 import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistry;
@@ -21,6 +20,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 public final class ReduxEntities {
@@ -86,51 +87,58 @@ public final class ReduxEntities {
 
     }
 
-    public static void registerEntityAttributes(RegisterEntityAttributesEvent event) {
-        event.register(ReduxEntities.BARNACLE.get(), BarnacleEntity.createBarnacleAttributes());
-        event.register(ReduxEntities.PENGUIN.get(), PenguinEntity.createPenguinAttributes());
+    public static void registerEntityAttributes() {
+        FabricDefaultAttributeRegistry.register(BARNACLE.get(), BarnacleEntity.createBarnacleAttributes());
+        FabricDefaultAttributeRegistry.register(PENGUIN.get(), PenguinEntity.createPenguinAttributes());
 
-        event.register(ReduxEntities.COPPER_GOLEM.get(), CopperGolemEntity.createCopperGolemAttributes());
+        FabricDefaultAttributeRegistry.register(COPPER_GOLEM.get(), CopperGolemEntity.createCopperGolemAttributes());
 
-        event.register(ReduxEntities.CRAB.get(), CrabEntity.createCrabAttributes());
-        event.register(ReduxEntities.GLARE.get(), GlareEntity.createGlareAttributes());
-        event.register(ReduxEntities.ICEOLOGER.get(), IceologerEntity.createIceologerAttributes());
-        event.register(ReduxEntities.ILLUSIONER.get(), IllusionerEntity.createAttributes());
-        event.register(ReduxEntities.MAULER.get(), MaulerEntity.createMaulerAttributes());
-        event.register(ReduxEntities.RASCAL.get(), RascalEntity.createRascalAttributes());
-        event.register(ReduxEntities.TUFF_GOLEM.get(), TuffGolemEntity.createTuffGolemAttributes());
-        event.register(ReduxEntities.WILDFIRE.get(), WildfireEntity.createWildfireAttributes());
+        FabricDefaultAttributeRegistry.register(CRAB.get(), CrabEntity.createCrabAttributes());
+        FabricDefaultAttributeRegistry.register(GLARE.get(), GlareEntity.createGlareAttributes());
+        FabricDefaultAttributeRegistry.register(ICEOLOGER.get(), IceologerEntity.createIceologerAttributes());
+        FabricDefaultAttributeRegistry.register(ILLUSIONER.get(), IllusionerEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(MAULER.get(), MaulerEntity.createMaulerAttributes());
+        FabricDefaultAttributeRegistry.register(RASCAL.get(), RascalEntity.createRascalAttributes());
+        FabricDefaultAttributeRegistry.register(TUFF_GOLEM.get(), TuffGolemEntity.createTuffGolemAttributes());
+        FabricDefaultAttributeRegistry.register(WILDFIRE.get(), WildfireEntity.createWildfireAttributes());
 
-        event.register(ReduxEntities.PLAYER_ILLUSION.get(), PlayerIllusionEntity.createPlayerIllusionAttributes());
+        FabricDefaultAttributeRegistry.register(PLAYER_ILLUSION.get(), PlayerIllusionEntity.createPlayerIllusionAttributes());
 
     }
 
-    public static void registerEntitySpawnRestrictions(RegisterEntitySpawnRestrictionsEvent event) {
-        event.register(BARNACLE.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, BarnacleEntity::canSpawn);
-        event.register(PENGUIN.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PenguinEntity::canSpawn);
-        event.register(CRAB.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CrabEntity::canSpawn);
-        event.register(GLARE.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, GlareEntity::canSpawn);
-        event.register(ICEOLOGER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, IceologerEntity::checkPatrollingMonsterSpawnRules);
-        event.register(ILLUSIONER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, IllusionerEntity::checkPatrollingMonsterSpawnRules);
-        event.register(MAULER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, MaulerEntity::canSpawn);
-        event.register(RASCAL.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, RascalEntity::canSpawn);
+    public static void registerEntitySpawnRestrictions() {
+        SpawnPlacements.register(BARNACLE.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, BarnacleEntity::canSpawn);
+        SpawnPlacements.register(PENGUIN.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PenguinEntity::canSpawn);
+        SpawnPlacements.register(CRAB.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CrabEntity::canSpawn);
+        SpawnPlacements.register(GLARE.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, GlareEntity::canSpawn);
+        SpawnPlacements.register(ICEOLOGER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, IceologerEntity::checkPatrollingMonsterSpawnRules);
+        SpawnPlacements.register(ILLUSIONER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, IllusionerEntity::checkPatrollingMonsterSpawnRules);
+        SpawnPlacements.register(MAULER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, MaulerEntity::canSpawn);
+        SpawnPlacements.register(RASCAL.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, RascalEntity::canSpawn);
     }
 
-    public static void addSpawnBiomeModifications(AddSpawnBiomeModificationsEvent event) {
-        event.add(ReduxTags.Biomes.HAS_PENGUIN, MobCategory.CREATURE, PENGUIN.get(), 4, 4, 8);
-        event.add(ReduxTags.Biomes.HAS_BARNACLE, MobCategory.MONSTER, BARNACLE.get(), 4, 1, 1);
+    public static void addSpawnBiomeModifications() {
+        addSpawn(ReduxTags.Biomes.HAS_PENGUIN, MobCategory.CREATURE, PENGUIN.get(), 4, 4, 8);
+        addSpawn(ReduxTags.Biomes.HAS_BARNACLE, MobCategory.MONSTER, BARNACLE.get(), 4, 1, 1);
 
-        event.add(ReduxTags.Biomes.HAS_CRAB, MobCategory.CREATURE, CRAB.get(), 14, 2, 4);
+        addSpawn(ReduxTags.Biomes.HAS_CRAB, MobCategory.CREATURE, CRAB.get(), 14, 2, 4);
 
-        event.add(ReduxTags.Biomes.HAS_GLARE, CustomSpawnGroup.getGlaresCategory(), GLARE.get(), 4, 1, 1);
+        addSpawn(ReduxTags.Biomes.HAS_GLARE, CustomSpawnGroup.getGlaresCategory(), GLARE.get(), 4, 1, 1);
 
-        event.add(ReduxTags.Biomes.HAS_BADLANDS_MAULER, MobCategory.CREATURE, MAULER.get(), 3, 1, 1);
+        addSpawn(ReduxTags.Biomes.HAS_BADLANDS_MAULER, MobCategory.CREATURE, MAULER.get(), 3, 1, 1);
 
-        event.add(ReduxTags.Biomes.HAS_DESERT_MAULER, MobCategory.CREATURE, MAULER.get(), 2, 1, 1);
+        addSpawn(ReduxTags.Biomes.HAS_DESERT_MAULER, MobCategory.CREATURE, MAULER.get(), 2, 1, 1);
 
-        event.add(ReduxTags.Biomes.HAS_SAVANNA_MAULER, MobCategory.CREATURE, MAULER.get(), 2, 1, 1);
+        addSpawn(ReduxTags.Biomes.HAS_SAVANNA_MAULER, MobCategory.CREATURE, MAULER.get(), 2, 1, 1);
 
-        event.add(ReduxTags.Biomes.HAS_RASCAL, CustomSpawnGroup.getRascalsCategory(), RASCAL.get(), 1, 1, 1);
+        addSpawn(ReduxTags.Biomes.HAS_RASCAL, CustomSpawnGroup.getRascalsCategory(), RASCAL.get(), 1, 1, 1);
+    }
+
+    private static void addSpawn(net.minecraft.tags.TagKey<net.minecraft.world.level.biome.Biome> tag,
+                                 MobCategory category, EntityType<?> type, int weight, int min, int max) {
+        BiomeModifications.addSpawn(
+                selector -> selector.hasTag(tag) && selector.hasTag(BiomeTags.IS_OVERWORLD),
+                category, type, weight, min, max);
     }
 
     private ReduxEntities() {

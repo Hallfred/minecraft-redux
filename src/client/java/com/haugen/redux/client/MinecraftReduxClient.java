@@ -1,7 +1,6 @@
 package com.haugen.redux.client;
 
 import com.haugen.redux.MinecraftRedux;
-import com.haugen.redux.client.content.mobs.MobsRendering;
 import com.haugen.redux.client.content.spear.SpearRendering;
 import com.haugen.redux.client.entity.base.BaseEndermanEntityRenderer;
 import com.haugen.redux.client.entity.nautilus.NautilusRendering;
@@ -9,6 +8,8 @@ import com.haugen.redux.client.entity.renderer.HerobrineRenderer;
 import com.haugen.redux.client.entity.renderer.ReduxEndermanRenderer;
 import com.haugen.redux.client.entity.renderer.ReduxSquidRenderer;
 import com.haugen.redux.client.event.RegisterParticlesEvent;
+import com.haugen.redux.client.event.RegisterEntityLayersEvent;
+import com.haugen.redux.client.event.RegisterEntityRenderersEvent;
 import com.haugen.redux.client.particle.FreezingTotemParticle;
 import com.haugen.redux.client.particle.FireflyParticle;
 import com.haugen.redux.client.particle.IllusionTotemParticle;
@@ -28,6 +29,7 @@ import java.util.List;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.RenderType;
@@ -53,6 +55,7 @@ public class MinecraftReduxClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        init();
         net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             AnimationLoader.CLIENT.clear();
             com.haugen.redux.client.entity.animation.animator.KeyframeAnimator.clearBindings();
@@ -66,7 +69,7 @@ public class MinecraftReduxClient implements ClientModInitializer {
             var pot = set.tree().parts.get(TreeContent.Part.POTTED_SAPLING);
             if (pot != null) BlockRenderLayerMap.INSTANCE.putBlock(pot, RenderType.cutout());
         }
-        BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.haugen.redux.content.plant.BiomePlants.CATTAIL, com.haugen.redux.content.plant.BiomePlants.GOLDEN_GRASS);
+        BlockRenderLayerMap.INSTANCE.putBlock(ReduxPlants.CATTAIL, RenderType.cutout());
         DropBlocks.CROSS_MODELS.forEach(block -> BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout()));
         BlockRenderLayerMap.INSTANCE.putBlock(DropBlocks.SULFUR_SPIKE, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(DropBlocks.PALE_MOSS_CARPET, RenderType.cutout());
@@ -84,10 +87,14 @@ public class MinecraftReduxClient implements ClientModInitializer {
                 DropBlocks.BUSH.asItem());
         net.minecraft.core.registries.BuiltInRegistries.BLOCK.stream().filter(block -> net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals("minecraft-redux") && block instanceof net.minecraft.world.level.block.FlowerPotBlock).forEach(block -> BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout()));
         ColorProviderRegistry.BLOCK.register((state, level, pos, tint) -> level != null && pos != null
-                ? BiomeColors.getAverageGrassColor(level, pos) : GrassColor.getDefaultColor(), com.haugen.redux.content.plant.BiomePlants.CATTAIL);
-        ColorProviderRegistry.ITEM.register((stack, tint) -> tint == 0 ? GrassColor.getDefaultColor() : -1, com.haugen.redux.content.plant.BiomePlants.CATTAIL.asItem());
+                ? BiomeColors.getAverageGrassColor(level, pos) : GrassColor.getDefaultColor(), ReduxPlants.CATTAIL);
+        ColorProviderRegistry.ITEM.register((stack, tint) -> tint == 0 ? GrassColor.getDefaultColor() : -1, ReduxPlants.CATTAIL.asItem());
 
-        MobsRendering.register();
+        com.haugen.redux.client.registry.ReduxEntityRenderers.registerEntityRenderers(
+                new RegisterEntityRenderersEvent(EntityRendererRegistry::register));
+        com.haugen.redux.client.registry.ReduxEntityModelLayers.registerEntityLayers(
+                new RegisterEntityLayersEvent((type, supplier) ->
+                        EntityModelLayerRegistry.registerModelLayer(type, supplier::get)));
         com.haugen.redux.client.entity.DropMobRendering.register();
         EntityRendererRegistry.register(ReduxEntities.BASS, com.haugen.redux.client.entity.renderer.BassRenderer::new);
         EntityRendererRegistry.register(ReduxEntities.CATFISH, com.haugen.redux.client.entity.renderer.CatfishRenderer::new);

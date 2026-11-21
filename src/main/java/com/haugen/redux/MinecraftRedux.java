@@ -5,15 +5,14 @@ import com.haugen.redux.content.drop.DropBlocks;
 import com.haugen.redux.content.drop.DropMobs;
 import com.haugen.redux.content.ocean.AlligatorSpawning;
 import com.haugen.redux.content.ocean.NautilusContent;
-import com.haugen.redux.content.plant.ReduxPlants;
 import com.haugen.redux.content.sightings.HerobrineSightings;
 import com.haugen.redux.content.spear.SpearContent;
 import com.haugen.redux.content.stone.StoneContent;
 import com.haugen.redux.content.wood.WoodContent;
 import com.haugen.redux.item.ReduxItemGroups;
-import com.haugen.redux.registry.AlligatorItems;
 import com.haugen.redux.registry.ReduxBlocks;
 import com.haugen.redux.registry.ReduxEntities;
+import com.haugen.redux.registry.ReduxItems;
 import com.haugen.redux.worldgen.ReduxWorldGeneration;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.ResourceLocation;
@@ -46,11 +45,11 @@ public class MinecraftRedux implements ModInitializer {
         MobsContent.register();
         // Entity types and attributes must exist before feature content uses them.
         ReduxEntities.registerAdditionalAttributes();
-        com.haugen.redux.content.mobs.WildlifeContent.register();
+        MobsContent.registerWildlife();
         HerobrineSightings.register();
         NautilusContent.register();
         AlligatorSpawning.registerBiomeSpawns();
-        AlligatorItems.register();
+        ReduxItems.registerAlligatorSpawnEgg();
     }
 
     private static void registerWorldContent() {
@@ -58,10 +57,9 @@ public class MinecraftRedux implements ModInitializer {
         WoodContent.register();
         StoneContent.register();
         ReduxItemGroups.register();
-        ReduxPlants.register();
+        com.haugen.redux.content.plant.ReduxPlants.register();
         com.haugen.redux.content.biome.ThemedBlocks.register();
         com.haugen.redux.content.biome.BiomeEnvironment.register();
-        com.haugen.redux.content.plant.BiomePlants.register();
         DropBlocks.register();
         DropMobs.register();
         ReduxWorldGeneration.register();
