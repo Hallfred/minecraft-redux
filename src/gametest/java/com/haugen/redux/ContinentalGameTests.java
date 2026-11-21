@@ -53,32 +53,56 @@ public class ContinentalGameTests implements FabricGameTest {
     }
 
     @GameTest(template = EMPTY_STRUCTURE)
+    public void surfaceRegionsAreIndependentOfQueryOrder(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        var generator = (NoiseBasedChunkGenerator) registries.registryOrThrow(Registries.WORLD_PRESET)
+                .getOrThrow(WorldPresets.NORMAL).createWorldDimensions().overworld();
+        var state = RandomState.create(generator.generatorSettings().value(), registries.lookupOrThrow(Registries.NOISE), 8675309);
+        var surface = ContinentalClimate.seed(state.sampler()).surface((MultiNoiseBiomeSource) generator.getBiomeSource());
+        var points = new ArrayList<Long>();
+        for (int z = -640; z <= 640; z += 160) for (int x = -480; x <= 480; x += 160) {
+            points.add(net.minecraft.world.level.ChunkPos.asLong(x, z));
+        }
+        var expected = points.stream().map(point -> surface.surfaceBiome(net.minecraft.world.level.ChunkPos.getX(point),
+                net.minecraft.world.level.ChunkPos.getZ(point))).toList();
+        helper.assertTrue(expected.stream().distinct().count() > 5, "Sampling missed regional biome boundaries");
+        java.util.concurrent.CompletableFuture.runAsync(() -> {
+            for (int i = points.size() - 1; i >= 0; i--) {
+                long point = points.get(i);
+                var biome = surface.surfaceBiome(net.minecraft.world.level.ChunkPos.getX(point),
+                        net.minecraft.world.level.ChunkPos.getZ(point));
+                if (!biome.equals(expected.get(i))) throw new AssertionError("Query order changed a surface biome at " + point);
+            }
+        }).join();
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
     public void savingNoiseSettingsPreservesTerrainAndBiomes(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
         var ops = registries.createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE);
         var source = registries.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.NORMAL)
                 .createWorldDimensions().overworld().getBiomeSource();
-        for (String prefix : new String[]{"minecraft:", "minecraft-redux:continents_"})
-            for (String preset : new String[]{"overworld", "large_biomes", "amplified"}) {
-                var key = ResourceKey.create(Registries.NOISE_SETTINGS, ResourceLocation.parse(prefix + preset));
-                var original = registries.registryOrThrow(Registries.NOISE_SETTINGS).getOrThrow(key);
-                var saved = NoiseGeneratorSettings.DIRECT_CODEC.encodeStart(ops, original).getOrThrow();
-                var restored = NoiseGeneratorSettings.DIRECT_CODEC.parse(ops, saved).getOrThrow();
-                var before = RandomState.create(original, registries.lookupOrThrow(Registries.NOISE), 1234);
-                var after = RandomState.create(restored, registries.lookupOrThrow(Registries.NOISE), 1234);
-                var originalGenerator = new NoiseBasedChunkGenerator(source, Holder.direct(original));
-                var restoredGenerator = new NoiseBasedChunkGenerator(source, Holder.direct(restored));
-                for (int[] point : new int[][]{{0, 0}, {-17, 16}, {1600, 3200}, {29999996, -29999996}}) {
-                    int x = point[0], z = point[1];
-                    helper.assertTrue(originalGenerator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, helper.getLevel(), before)
-                                    == restoredGenerator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, helper.getLevel(), after),
-                            "Saving noise settings changed terrain for " + key.location());
-                    for (int y : new int[]{-48, 64, 256}) helper.assertTrue(
-                            source.getNoiseBiome(x >> 2, y >> 2, z >> 2, before.sampler())
-                                    .equals(source.getNoiseBiome(x >> 2, y >> 2, z >> 2, after.sampler())),
-                            "Saving noise settings changed a surface or cave biome for " + key.location());
-                }
+        for (String prefix : new String[]{"minecraft:", "minecraft-redux:continents_"}) {
+            var key = ResourceKey.create(Registries.NOISE_SETTINGS, ResourceLocation.parse(prefix + "overworld"));
+            var original = registries.registryOrThrow(Registries.NOISE_SETTINGS).getOrThrow(key);
+            var saved = NoiseGeneratorSettings.DIRECT_CODEC.encodeStart(ops, original).getOrThrow();
+            var restored = NoiseGeneratorSettings.DIRECT_CODEC.parse(ops, saved).getOrThrow();
+            var before = RandomState.create(original, registries.lookupOrThrow(Registries.NOISE), 1234);
+            var after = RandomState.create(restored, registries.lookupOrThrow(Registries.NOISE), 1234);
+            var originalGenerator = new NoiseBasedChunkGenerator(source, Holder.direct(original));
+            var restoredGenerator = new NoiseBasedChunkGenerator(source, Holder.direct(restored));
+            for (int[] point : new int[][]{{0, 0}, {-17, 16}, {1600, 3200}, {29999996, -29999996}}) {
+                int x = point[0], z = point[1];
+                helper.assertTrue(originalGenerator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, helper.getLevel(), before)
+                                == restoredGenerator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, helper.getLevel(), after),
+                        "Saving noise settings changed terrain for " + key.location());
+                for (int y : new int[]{-48, 64, 256}) helper.assertTrue(
+                        source.getNoiseBiome(x >> 2, y >> 2, z >> 2, before.sampler())
+                                .equals(source.getNoiseBiome(x >> 2, y >> 2, z >> 2, after.sampler())),
+                        "Saving noise settings changed a surface or cave biome for " + key.location());
             }
+        }
         helper.succeed();
     }
 

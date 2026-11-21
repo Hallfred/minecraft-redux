@@ -2,6 +2,8 @@ package com.haugen.redux.datagen;
 
 import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.registry.ReduxBiomes;
+import com.haugen.redux.worldgen.SurfaceClimate;
+import com.haugen.redux.worldgen.continent.ContinentalClimate;
 import com.haugen.redux.worldgen.continent.ContinentalDensity;
 import com.haugen.redux.worldgen.continent.ContinentalModel;
 import com.haugen.redux.worldgen.continent.ContinentalStrongholds;
@@ -10,6 +12,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
@@ -22,6 +25,8 @@ import java.awt.image.BufferedImage;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashSet;
+import java.util.Map;
+import java.util.TreeMap;
 
 /** Continental geography checks with optional high-resolution survey maps. */
 final class ContinentalValidation {
@@ -38,6 +43,7 @@ final class ContinentalValidation {
             var fresh = new ContinentalModel(seed, model.settings());
             verifyMountainHeights(model, generator, state, seed);
             verifyRiverWater(model, generator, state);
+            var normalSurface = surface(generator, state);
             for (int z = -16000; z <= 16000; z += 256)
                 require(model.sample(model.settings().spacingX() / 2, z).mainlandDistance() < -model.settings().oceanGap() * 0.3,
                         "Neighboring major continents merged across their ocean corridor");
@@ -98,8 +104,7 @@ final class ContinentalValidation {
                     }
                 }
                 if (!fullSurvey) continue;
-                var biome = com.haugen.redux.worldgen.continent.ContinentalClimate.seed(state.sampler())
-                        .surface((net.minecraft.world.level.biome.MultiNoiseBiomeSource) generator.getBiomeSource()).surfaceBiome(x >> 2, z >> 2);
+                var biome = normalSurface.surfaceBiome(x >> 2, z >> 2);
                 var id = biome.unwrapKey().orElseThrow().location();
                 allSeen.add(id); seen.add(id.toString());
                 int color;
@@ -124,6 +129,7 @@ final class ContinentalValidation {
                 } catch (java.io.IOException exception) { throw new java.io.UncheckedIOException(exception); }
                 MinecraftRedux.LOGGER.info("Continental survey seed={} sampled {} biomes; maps {} ({} ms)",
                         seed, seen.size(), reports, (System.nanoTime() - start) / 1_000_000);
+                surveyRegions(reports, normalSurface, model, seed, inlandRunLength(normalSurface, model));
             }
             MinecraftRedux.LOGGER.info("Validated continents seed={}: {} ocean/{} land columns, 9 strongholds",
                     seed, oceanColumns, landColumns);
@@ -136,8 +142,123 @@ final class ContinentalValidation {
                     allSeen.size(), ReduxBiomes.keys().stream().filter(key -> !allSeen.contains(key.location())).map(ResourceKey::location).toList());
         }
     }
+
+    private static SurfaceClimate surface(NoiseBasedChunkGenerator generator, RandomState state) {
+        return ContinentalClimate.seed(state.sampler()).surface((MultiNoiseBiomeSource) generator.getBiomeSource());
+    }
+
+    private static double inlandRunLength(SurfaceClimate surface, ContinentalModel model) {
+        var continent = model.continent(0, 0);
+        int inlandSamples = 0, inlandRuns = 0;
+        for (int direction = 0; direction < 2; direction++) {
+            for (int line = -8; line <= 8; line++) {
+                String previous = "";
+                for (int offset = -320; offset <= 320; offset++) {
+                    int x = (int) continent.centerX() + (direction == 0 ? offset * 32 : line * 256);
+                    int z = (int) continent.centerZ() + (direction == 1 ? offset * 32 : line * 256);
+                    var sample = model.sample(x, z);
+                    if (sample.continentalness() < 0.08 || sample.riverDistance() < 60) {
+                        previous = "";
+                        continue;
+                    }
+                    var id = surface.surfaceBiome(x >> 2, z >> 2).getRegisteredName();
+                    inlandSamples++;
+                    if (!id.equals(previous)) inlandRuns++;
+                    previous = id;
+                }
+            }
+        }
+        return inlandSamples * 32.0 / inlandRuns;
+    }
+
+    private static void surveyRegions(Path reports, SurfaceClimate surface, ContinentalModel model,
+                                      long seed, double runLength) {
+        var continent = model.continent(0, 0);
+        var small = new TreeMap<String, Integer>();
+        var contacts = new TreeMap<String, Integer>();
+        int covered = 0;
+        for (double latitude : new double[]{-0.65, -0.30, 0, 0.30, 0.65}) {
+            for (double longitude : new double[]{-0.50, 0, 0.50}) {
+                int x = ((int) (continent.centerX() + continent.radiusX() * longitude) >> 2) - 64;
+                int z = ((int) (continent.centerZ() + continent.radiusZ() * latitude) >> 2) - 64;
+                covered += surveyWindow(surface, model, x, z, small, contacts);
+            }
+        }
+        String report = "Mean sampled inland run (blocks): " + runLength
+                + "\nFine inland samples (4-block grid): " + covered
+                + "\nIsolated inland components smaller than 400 square blocks (by biome): " + small
+                + "\nSelected climate and transition contacts (4-block cell edges): " + contacts;
+        try {
+            Files.writeString(reports.resolve("regions-normal-" + seed + ".txt"), report + "\n");
+        } catch (java.io.IOException exception) { throw new java.io.UncheckedIOException(exception); }
+        MinecraftRedux.LOGGER.info("Continental regions seed={}: {}", seed, report);
+    }
+
+    private static int surveyWindow(SurfaceClimate surface, ContinentalModel model, int x0, int z0,
+                                    Map<String, Integer> small, Map<String, Integer> contacts) {
+        int width = 128;
+        String[] biomes = new String[width * width];
+        int covered = 0;
+        for (int z = 0; z < width; z++) for (int x = 0; x < width; x++) {
+            var sample = model.sample((x0 + x) * 4, (z0 + z) * 4);
+            if (sample.continentalness() < 0.08 || sample.riverDistance() < 60) continue;
+            int cell = z * width + x;
+            String biome = surface.surfaceBiome(x0 + x, z0 + z).getRegisteredName();
+            biomes[cell] = biome;
+            if (x > 0) countContact(biome, biomes[cell - 1], contacts);
+            if (z > 0) countContact(biome, biomes[cell - width], contacts);
+            covered++;
+        }
+        int[] queue = new int[biomes.length];
+        boolean[] seen = new boolean[biomes.length];
+        int[] steps = {-1, 1, -width, width};
+        for (int i = 0; i < biomes.length; i++) {
+            if (seen[i] || biomes[i] == null) continue;
+            queue[0] = i;
+            seen[i] = true;
+            int end = 1;
+            boolean clipped = false;
+            for (int start = 0; start < end; start++) {
+                int cell = queue[start];
+                if (cell % width == 0 || cell % width == width - 1 || cell < width || cell >= biomes.length - width) {
+                    clipped = true;
+                }
+                for (int step : steps) {
+                    int neighbor = cell + step;
+                    if (neighbor < 0 || neighbor >= biomes.length || (Math.abs(step) == 1 && neighbor / width != cell / width)) continue;
+                    if (biomes[neighbor] == null) clipped = true;
+                    if (seen[neighbor] || !biomes[i].equals(biomes[neighbor])) continue;
+                    seen[neighbor] = true;
+                    queue[end++] = neighbor;
+                }
+            }
+            if (!clipped && end < 25) small.merge(biomes[i], 1, Integer::sum);
+        }
+        return covered;
+    }
+
+    private static void countContact(String first, String second, Map<String, Integer> contacts) {
+        if (second == null || first.equals(second)) return;
+        String a = transitionFamily(first);
+        String b = transitionFamily(second);
+        if (a.isEmpty() || b.isEmpty() || a.equals(b)) return;
+        contacts.merge(a.compareTo(b) < 0 ? a + "/" + b : b + "/" + a, 1, Integer::sum);
+    }
+
+    private static String transitionFamily(String biome) {
+        return switch (biome) {
+            case "minecraft:desert", "minecraft:badlands", "minecraft-redux:sandstone_valley" -> "dry";
+            case "minecraft:snowy_plains", "minecraft-redux:mantled_forest", "minecraft-redux:snowy_old_growth_taiga" -> "snow";
+            case "minecraft:plains", "minecraft:forest", "minecraft:birch_forest",
+                 "minecraft:sparse_jungle", "minecraft-redux:temperate_highlands" -> "green";
+            case "minecraft-redux:brushland" -> "brushland";
+            case "minecraft:grove" -> "grove";
+            default -> "";
+        };
+    }
     private static void verifyRiverWater(ContinentalModel model, NoiseBasedChunkGenerator generator, RandomState state) {
         var continent = model.continent(0, 0);
+        int riverChannels = 0;
         for (int branch : new int[]{-1, 1}) for (double longitude : new double[]{-0.55, 0, 0.55}) {
             int x = (int) (continent.centerX() + continent.radiusX() * longitude);
             int center = (int) (continent.centerZ() + branch * continent.radiusZ() * 0.36), bestZ = center;
@@ -152,14 +273,16 @@ final class ContinentalValidation {
             var column = generator.getBaseColumn(x, bestZ, LevelHeightAccessor.create(-64, 384), state);
             require(column.getBlock(62).is(net.minecraft.world.level.block.Blocks.WATER) && column.getBlock(67).isAir(),
                     "River channel is dry or roofed at " + x + "," + bestZ);
+            // A drainage corridor can pass through a modeled inland lake. The lake keeps its own biome.
+            if (model.sample(x & ~3, bestZ & ~3).continentalness() < 0) continue;
+            riverChannels++;
             var biome = generator.getBiomeSource().getNoiseBiome(x >> 2, 62 >> 2, bestZ >> 2, state.sampler());
             require(biome.is(BiomeTags.IS_RIVER), "Water channel lost its river biome at " + x + "," + bestZ);
             int bankZ = bestZ + 96;
-            var surface = com.haugen.redux.worldgen.continent.ContinentalClimate.seed(state.sampler())
-                    .surface((net.minecraft.world.level.biome.MultiNoiseBiomeSource) generator.getBiomeSource());
-            require(!surface.surfaceBiome(x >> 2, bankZ >> 2).is(BiomeTags.IS_RIVER),
+            require(!surface(generator, state).surfaceBiome(x >> 2, bankZ >> 2).is(BiomeTags.IS_RIVER),
                     "River biome extends past the channel at " + x + "," + bankZ);
         }
+        require(riverChannels >= 4, "Too few inland river channels outside lakes");
     }
     private static void verifyMountainHeights(ContinentalModel model, NoiseBasedChunkGenerator generator, RandomState state, long seed) {
         var continent = model.continent(0, 0);

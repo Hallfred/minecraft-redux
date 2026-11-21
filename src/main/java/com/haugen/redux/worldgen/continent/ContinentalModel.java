@@ -11,19 +11,31 @@ public final class ContinentalModel {
                          double temperature, double humidity, double erosion, double weirdness,
                          double mountains, double riverDistance) {}
     private static final int CACHE_SIZE = 2048;
+    private static final int CONTINENT_CACHE_SIZE = 32;
     private static final class Cache {
         final long[] keys = new long[CACHE_SIZE];
         final Sample[] samples = new Sample[CACHE_SIZE];
+        final Continent[] continents = new Continent[CONTINENT_CACHE_SIZE];
     }
     private final long seed;
     private final ContinentSettings settings;
+    private final int spacingX, spacingZ;
+    private final double corridorX, corridorZ;
     private final ThreadLocal<Cache> cache = ThreadLocal.withInitial(Cache::new);
 
-    public ContinentalModel(long seed, ContinentSettings settings) { this.seed = seed; this.settings = settings; }
+    public ContinentalModel(long seed, ContinentSettings settings) {
+        this.seed = seed;
+        this.settings = settings;
+        spacingX = settings.spacingX();
+        spacingZ = settings.spacingZ();
+        corridorX = spacingX * 0.5 - settings.oceanGap() * 0.35;
+        corridorZ = spacingZ * 0.5 - settings.oceanGap() * 0.35;
+    }
     public ContinentSettings settings() { return settings; }
 
     /** Sparse, seeded discovery patches; independent of chunk order and ordinary cave depth. */
     public double exposedCaveStrength(int x, int z) {
+        if (settings.exposedCaveChance() == 0) return 0;
         int spacing = settings.exposedCaveSpacing();
         int cellX = Math.floorDiv(x, spacing), cellZ = Math.floorDiv(z, spacing);
         double strength = 0;
@@ -38,16 +50,22 @@ public final class ContinentalModel {
         }
         return strength;
     }
-    public int cellX(double x) { return (int) Math.floor(x / settings.spacingX() + 0.5); }
-    public int cellZ(double z) { return (int) Math.floor(z / settings.spacingZ() + 0.5); }
+    public int cellX(double x) { return (int) Math.floor(x / spacingX + 0.5); }
+    public int cellZ(double z) { return (int) Math.floor(z / spacingZ + 0.5); }
 
     public Continent continent(int x, int z) {
+        var continents = cache.get().continents;
         long id = hash(seed ^ (long) x * 341873128712L ^ (long) z * 132897987541L);
-        // The origin continent is centered near spawn, as are all other continents near their cell centers.
-        return new Continent(x, z, (double) x * settings.spacingX() + signed(id, 1) * 320,
-                (double) z * settings.spacingZ() + signed(id, 2) * 320,
+        int slot = (int) id & (CONTINENT_CACHE_SIZE - 1);
+        var continent = continents[slot];
+        if (continent != null && continent.x() == x && continent.z() == z) return continent;
+        // Each continent is centered near its lattice cell, including the one near spawn.
+        continent = new Continent(x, z, (double) x * spacingX + signed(id, 1) * 320,
+                (double) z * spacingZ + signed(id, 2) * 320,
                 settings.width() * (0.44 + unit(id, 3) * 0.12),
                 settings.length() * (0.44 + unit(id, 4) * 0.12), id);
+        continents[slot] = continent;
+        return continent;
     }
 
     public Sample sample(int x, int z) {
@@ -66,23 +84,19 @@ public final class ContinentalModel {
         double warpX = noise(x, z, 1900, 10) * 440;
         double warpZ = noise(x, z, 1900, 11) * 440;
         double coast = noise(x, z, 1400, 12) * 0.18 + noise(x, z, 420, 13) * 0.06;
-        Continent owner = null;
-        double distance = -Double.MAX_VALUE;
+        Continent owner = continent(cellX, cellZ);
+        double distance = Math.min(corridorBound(x, z, cellX, cellZ), coastEdge(x + warpX, z + warpZ, coast, owner));
         // Nine cells suffice even at maximum shape distortion; owner changes only offshore.
         for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
+            if (dx == 0 && dz == 0) continue;
+            // The ocean corridor caps the edge regardless of the warped coastline. Start with the
+            // local continent so most neighbors can be ruled out without evaluating their shape.
+            double bound = corridorBound(x, z, cellX + dx, cellZ + dz);
+            boolean earlier = dx < owner.x() - cellX || (dx == owner.x() - cellX && dz < owner.z() - cellZ);
+            if (bound < distance || (bound == distance && !earlier)) continue;
             Continent candidate = continent(cellX + dx, cellZ + dz);
-            double u = (x + warpX - candidate.centerX()) / candidate.radiusX();
-            double v = (z + warpZ - candidate.centerZ()) / candidate.radiusZ();
-            // Continent-specific shear gives peninsulas and different orientations without rotating latitude.
-            u += signed(candidate.identity(), 5) * 0.26 * v;
-            double angle = Math.atan2(v, u);
-            double lobes = 0.12 * Math.sin(angle * 3 + unit(candidate.identity(), 40) * 6.28)
-                    + 0.08 * Math.cos(angle * 2 + unit(candidate.identity(), 41) * 6.28);
-            double edge = (1 + coast + lobes - Math.sqrt(u * u + v * v)) * Math.min(candidate.radiusX(), candidate.radiusZ());
-            // Reserve a connected ocean corridor even when neighboring peninsulas point at each other.
-            edge = Math.min(edge, settings.spacingX() * 0.5 - settings.oceanGap() * 0.35 - Math.abs(x - (double) candidate.x() * settings.spacingX()));
-            edge = Math.min(edge, settings.spacingZ() * 0.5 - settings.oceanGap() * 0.35 - Math.abs(z - (double) candidate.z() * settings.spacingZ()));
-            if (edge > distance) { distance = edge; owner = candidate; }
+            double edge = Math.min(bound, coastEdge(x + warpX, z + warpZ, coast, candidate));
+            if (edge > distance || (edge == distance && earlier)) { distance = edge; owner = candidate; }
         }
         double landDistance = distance;
         // Small, low islands and archipelagos. Keep their height separate from the major mainland mask.
@@ -133,6 +147,22 @@ public final class ContinentalModel {
         // A local lapse rate follows the terrain-producing mountain belt, including southern alpine regions.
         temperature = clamp(temperature - mountains * 0.65, -1, 1);
         return new Sample(owner, distance, continents, temperature, humidity, erosion, weirdness, mountains, river);
+    }
+
+    private double corridorBound(int x, int z, int cellX, int cellZ) {
+        return Math.min(corridorX - Math.abs(x - (double) cellX * spacingX),
+                corridorZ - Math.abs(z - (double) cellZ * spacingZ));
+    }
+
+    private static double coastEdge(double x, double z, double coast, Continent continent) {
+        double u = (x - continent.centerX()) / continent.radiusX();
+        double v = (z - continent.centerZ()) / continent.radiusZ();
+        // Shear changes the orientation of peninsulas without rotating latitude.
+        u += signed(continent.identity(), 5) * 0.26 * v;
+        double angle = Math.atan2(v, u);
+        double lobes = 0.12 * Math.sin(angle * 3 + unit(continent.identity(), 40) * 6.28)
+                + 0.08 * Math.cos(angle * 2 + unit(continent.identity(), 41) * 6.28);
+        return (1 + coast + lobes - Math.sqrt(u * u + v * v)) * Math.min(continent.radiusX(), continent.radiusZ());
     }
 
     public double noise(double x, double z, double scale, int channel) {

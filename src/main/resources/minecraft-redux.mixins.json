@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "AuthoredBiomePaletteMixin",
+    "DisabledWorldPresetsMixin",
     "ContinentalRandomStateMixin",
     "ContinentalBiomeDepthMixin",
     "MultiNoiseBiomeSourceAccessor",

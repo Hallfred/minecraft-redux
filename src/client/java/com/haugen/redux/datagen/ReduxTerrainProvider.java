@@ -114,51 +114,44 @@ public final class ReduxTerrainProvider implements DataProvider {
 			JsonObject lavaTube = unary("interpolated", tube(PREFIX + "lava/path", -60, -44));
 			save(saves, cache, "minecraft-redux", "density_function/lava/tunnel", lavaTube);
 
-			for (String preset : new String[]{"overworld", "large_biomes", "amplified"}) {
-				String terrain = switch (preset) {
-					case "large_biomes" -> "overworld_large_biomes";
-					case "amplified" -> "overworld_amplified";
-					default -> "overworld";
-				};
-				String continents = "minecraft:" + (preset.equals("large_biomes") ? terrain : "overworld") + "/continents";
-				String offset = "minecraft:" + terrain + "/offset";
-				JsonObject oceanOffset = read(vanilla, "density_function/" + terrain + "/offset");
-				if (deepenOceans(oceanOffset, continents) != 1) {
-					throw new IllegalStateException("Expected one continental offset spline for " + preset);
-				}
-				save(saves, cache, "minecraft", "density_function/" + terrain + "/offset", oceanOffset);
-
-				// Only inland terrain with enough cover. Vanilla surface height is approximately 128*(1+offset).
-				JsonObject inland = choice(continents, -0.11, 2, 1, 0);
-				JsonObject covered = choice(offset, -0.35, 2, inland, 0);
-				JsonObject river = unary("interpolated", choice(covered, 0.5, 1.5, riverTube, 1));
-				String riverId = PREFIX + "river/" + preset;
-				save(saves, cache, "minecraft-redux", "density_function/river/" + preset, river);
-
-				// Aquifer centers are up to a cell away from a tunnel. Widen the wet mask to include them.
-				JsonObject wet = choice(unary("abs", PREFIX + "river/path"), 0, 0.2,
-						choice("minecraft:y", 24, 104, covered, 0), 0);
-				String wetId = PREFIX + "river/wet_" + preset;
-				save(saves, cache, "minecraft-redux", "density_function/river/wet_" + preset, wet);
-
-				JsonObject settings = read(vanilla, "noise_settings/" + preset);
-				var surfaceRules = new com.google.gson.JsonArray();
-				surfaceRules.add(net.minecraft.world.level.levelgen.SurfaceRules.RuleSource.CODEC.encodeStart(com.mojang.serialization.JsonOps.INSTANCE,
-						com.haugen.redux.worldgen.ReduxSurfaceRules.makeRules()).getOrThrow());
-				JsonElement inheritedSurfaces = settings.get("surface_rule").deepCopy();
-				inheritBiomeSurfaces(inheritedSurfaces);
-				surfaceRules.add(inheritedSurfaces);
-				var surfaces = new JsonObject(); surfaces.addProperty("type", "minecraft:sequence"); surfaces.add("sequence", surfaceRules);
-				settings.add("surface_rule", surfaces);
-				JsonObject router = settings.getAsJsonObject("noise_router");
-				router.add("final_density", binary("min", router.get("final_density"),
-						binary("min", riverId, PREFIX + "lava/tunnel")));
-				// Full floodedness selects the global water level (Y=63), leaving air above it.
-				router.add("fluid_level_floodedness", choice(wetId, 0.5, 1.5, 1, router.get("fluid_level_floodedness")));
-				router.add("barrier", choice(wetId, 0.5, 1.5, -1, router.get("barrier")));
-				save(saves, cache, "minecraft", "noise_settings/" + preset, settings);
-				ContinentalTerrainData.generate(output, cache, saves, preset, settings, generatedDensities, continentalCopies);
+			String continents = "minecraft:overworld/continents";
+			String offset = "minecraft:overworld/offset";
+			JsonObject oceanOffset = read(vanilla, "density_function/overworld/offset");
+			if (deepenOceans(oceanOffset, continents) != 1) {
+				throw new IllegalStateException("Expected one continental offset spline for the Overworld");
 			}
+			save(saves, cache, "minecraft", "density_function/overworld/offset", oceanOffset);
+
+			// Only inland terrain with enough cover. Vanilla surface height is approximately 128*(1+offset).
+			JsonObject inland = choice(continents, -0.11, 2, 1, 0);
+			JsonObject covered = choice(offset, -0.35, 2, inland, 0);
+			JsonObject river = unary("interpolated", choice(covered, 0.5, 1.5, riverTube, 1));
+			String riverId = PREFIX + "river/overworld";
+			save(saves, cache, "minecraft-redux", "density_function/river/overworld", river);
+
+			// Aquifer centers are up to a cell away from a tunnel. Widen the wet mask to include them.
+			JsonObject wet = choice(unary("abs", PREFIX + "river/path"), 0, 0.2,
+					choice("minecraft:y", 24, 104, covered, 0), 0);
+			String wetId = PREFIX + "river/wet_overworld";
+			save(saves, cache, "minecraft-redux", "density_function/river/wet_overworld", wet);
+
+			JsonObject settings = read(vanilla, "noise_settings/overworld");
+			var surfaceRules = new com.google.gson.JsonArray();
+			surfaceRules.add(net.minecraft.world.level.levelgen.SurfaceRules.RuleSource.CODEC.encodeStart(com.mojang.serialization.JsonOps.INSTANCE,
+					com.haugen.redux.worldgen.ReduxSurfaceRules.makeRules()).getOrThrow());
+			JsonElement inheritedSurfaces = settings.get("surface_rule").deepCopy();
+			inheritBiomeSurfaces(inheritedSurfaces);
+			surfaceRules.add(inheritedSurfaces);
+			var surfaces = new JsonObject(); surfaces.addProperty("type", "minecraft:sequence"); surfaces.add("sequence", surfaceRules);
+			settings.add("surface_rule", surfaces);
+			JsonObject router = settings.getAsJsonObject("noise_router");
+			router.add("final_density", binary("min", router.get("final_density"),
+					binary("min", riverId, PREFIX + "lava/tunnel")));
+			// Full floodedness selects the global water level (Y=63), leaving air above it.
+			router.add("fluid_level_floodedness", choice(wetId, 0.5, 1.5, 1, router.get("fluid_level_floodedness")));
+			router.add("barrier", choice(wetId, 0.5, 1.5, -1, router.get("barrier")));
+			save(saves, cache, "minecraft", "noise_settings/overworld", settings);
+			ContinentalTerrainData.generate(output, cache, saves, settings, generatedDensities, continentalCopies);
 		} catch (IOException e) {
 			throw new UncheckedIOException(e);
 		} catch (URISyntaxException e) {

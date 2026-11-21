@@ -5,6 +5,8 @@ accessible class net/minecraft/world/level/biome/Climate$RTree
 accessible class net/minecraft/world/level/biome/Climate$DistanceMetric
 accessible class net/minecraft/world/level/biome/Climate$RTree$Node
 accessible class net/minecraft/world/level/biome/Climate$RTree$Leaf
+accessible class net/minecraft/world/level/biome/Climate$RTree$SubTree
+accessible field net/minecraft/world/level/biome/Climate$RTree$SubTree children [Lnet/minecraft/world/level/biome/Climate$RTree$Node;
 accessible field net/minecraft/world/level/biome/Climate$RTree$Leaf value Ljava/lang/Object;
 accessible field net/minecraft/world/level/biome/Climate$RTree root Lnet/minecraft/world/level/biome/Climate$RTree$Node;
 accessible method net/minecraft/world/level/biome/Climate$RTree$Node search ([JLnet/minecraft/world/level/biome/Climate$RTree$Leaf;Lnet/minecraft/world/level/biome/Climate$DistanceMetric;)Lnet/minecraft/world/level/biome/Climate$RTree$Leaf;

@@ -64,8 +64,8 @@ public final class ReduxWorldgenValidation {
 			verifyStructureRarity(registries);
 			verifyStrongholds(registries);
 			verifyOceanSlopes(resources, registries);
-			for (var preset : List.of(NoiseGeneratorSettings.OVERWORLD, NoiseGeneratorSettings.LARGE_BIOMES, NoiseGeneratorSettings.AMPLIFIED)) {
-				for (long seed : new long[]{1, 8675309, -2026}) verifyColumns(registries, preset, seed);
+			for (long seed : new long[]{1, 8675309, -2026}) {
+				verifyColumns(registries, NoiseGeneratorSettings.OVERWORLD, seed);
 			}
 		}
 	}
@@ -94,27 +94,25 @@ public final class ReduxWorldgenValidation {
 	}
 
 	private static void verifyOceanSlopes(ResourceManager resources, RegistryAccess registries) {
-		for (String terrain : List.of("overworld", "overworld_large_biomes", "overworld_amplified")) {
-			String continents = "minecraft:" + (terrain.equals("overworld_large_biomes") ? terrain : "overworld") + "/continents";
-			var id = ResourceLocation.withDefaultNamespace("worldgen/density_function/" + terrain + "/offset.json");
-			try (var reader = resources.getResourceOrThrow(id).openAsReader()) {
-				JsonElement offset = JsonParser.parseReader(reader);
-				double previous = sampleOffset(offset, continents, -0.65, registries);
-				double deepest = previous;
-				for (int step = 1; step <= 470; step++) {
-					double current = sampleOffset(offset, continents, -0.65 + step * 0.001, registries);
-					// Bound the entire offshore slope, including between spline anchors.
-					if (current < previous - 0.00001 || current - previous > 0.003) {
-						throw new IllegalStateException("Abrupt or reversed ocean slope in " + terrain + " at step " + step);
-					}
-					previous = current;
+		String continents = "minecraft:overworld/continents";
+		var id = ResourceLocation.withDefaultNamespace("worldgen/density_function/overworld/offset.json");
+		try (var reader = resources.getResourceOrThrow(id).openAsReader()) {
+			JsonElement offset = JsonParser.parseReader(reader);
+			double previous = sampleOffset(offset, continents, -0.65, registries);
+			double deepest = previous;
+			for (int step = 1; step <= 470; step++) {
+				double current = sampleOffset(offset, continents, -0.65 + step * 0.001, registries);
+				// Bound the entire offshore slope, including between spline anchors.
+				if (current < previous - 0.00001 || current - previous > 0.003) {
+					throw new IllegalStateException("Abrupt or reversed ocean slope at step " + step);
 				}
-				if ((previous - deepest) * 128 < 40) throw new IllegalStateException("Ocean depth was lost in " + terrain);
-			} catch (IOException e) {
-				throw new UncheckedIOException(e);
+				previous = current;
 			}
+			if ((previous - deepest) * 128 < 40) throw new IllegalStateException("Overworld ocean depth was lost");
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
 		}
-		MinecraftRedux.LOGGER.info("Validated smooth offshore slopes and retained deep basins for all three terrain presets");
+		MinecraftRedux.LOGGER.info("Validated smooth offshore slopes and retained deep basins in the Overworld");
 	}
 
 	private static double sampleOffset(JsonElement offset, String continents, double value, RegistryAccess registries) {

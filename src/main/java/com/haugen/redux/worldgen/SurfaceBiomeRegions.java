@@ -5,6 +5,8 @@ import com.haugen.redux.worldgen.continent.ContinentalModel;
 import com.mojang.datafixers.util.Pair;
 import it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2BooleanLinkedOpenHashMap;
+import it.unimi.dsi.fastutil.longs.LongArrayList;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.Registries;
@@ -16,8 +18,10 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.biome.Climate;
 
-import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.EnumSet;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -30,6 +34,7 @@ final class SurfaceBiomeRegions {
     private static final float ISLAND_PROVINCE = -1.05F;
     private static final TagKey<Biome> PRESERVE_SHAPE = TagKey.create(Registries.BIOME, MinecraftRedux.id("preserve_surface_biome_shape"));
     private static final int[][] RING = {{1, 0}, {1, 1}, {0, 1}, {-1, 1}, {-1, 0}, {-1, -1}, {0, -1}, {1, -1}};
+    private static final int[][] SIDES = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
     private static final Set<String> PROTECTED_REDUX = Set.of("mirage_isles", "desert_cliff", "glacier_valley",
             "frozen_shore", "mud_beach", "tropical_beach",
             "frozen_cliffs", "basalt_cliffs", "marble_cliffs",
@@ -52,16 +57,19 @@ final class SurfaceBiomeRegions {
     private final Climate.Sampler sampler;
     private final ContinentalModel geography;
     private final Climate.RTree<Sample> index;
-    private final Climate.RTree<Sample> oceans;
-    private final Climate.RTree<Sample> rivers;
+    private final StableClimateSearch<Sample> landSearch;
+    private final StableClimateSearch<Sample> oceans;
+    private final StableClimateSearch<Sample> rivers;
     private final boolean limitOldBasin;
     private final int radius;
     private final int coreRadius;
     private final int coreDiagonal;
     private final int coreGrid;
+    private final int minimumArea;
+    private final List<List<GridPoint>> coreSearch;
     private final Holder<Biome> brushland;
     private final Holder<Biome> woodland;
-    private final Set<Holder<Biome>> surfaceBiomes;
+    private final Map<Holder<Biome>, Integer> paletteOrder;
     private final ThreadLocal<Cache> caches = ThreadLocal.withInitial(Cache::new);
 
     SurfaceBiomeRegions(Climate.Sampler sampler, ContinentalModel geography,
@@ -72,26 +80,93 @@ final class SurfaceBiomeRegions {
         coreRadius = Math.max(1, radius / 2);
         coreDiagonal = Math.max(1, (int) Math.round(coreRadius / Math.sqrt(2)));
         coreGrid = Math.max(1, radius / 3);
+        minimumArea = Math.max(2, coreRadius * coreRadius);
+        coreSearch = coreSearch();
         Map<Holder<Biome>, Sample> entries = new HashMap<>();
         var cells = palette.stream().map(entry -> Pair.of(entry.getFirst(),
                 entries.computeIfAbsent(entry.getSecond(), biome -> new Sample(biome, kind(biome), Niche.of(biome), true)))).toList();
         var riverCells = cells.stream().filter(cell -> cell.getSecond().kind() == Kind.RIVER).toList();
         var otherCells = cells.stream().filter(cell -> cell.getSecond().kind() != Kind.RIVER).toList();
-        rivers = riverCells.isEmpty() || otherCells.isEmpty() ? null : Climate.RTree.create(riverCells);
+        rivers = riverCells.isEmpty() || otherCells.isEmpty() ? null : new StableClimateSearch<>(Climate.RTree.create(riverCells));
         index = Climate.RTree.create(rivers == null ? cells : otherCells);
+        landSearch = new StableClimateSearch<>(index);
         var oceanCells = cells.stream().filter(cell -> cell.getSecond().kind() == Kind.OCEAN).toList();
-        oceans = oceanCells.isEmpty() ? null : Climate.RTree.create(oceanCells);
+        oceans = oceanCells.isEmpty() ? null : new StableClimateSearch<>(Climate.RTree.create(oceanCells));
         limitOldBasin = radius > 0 && cells.stream().anyMatch(cell -> cell.getSecond().niche() == Niche.TROPICAL_BASIN
                 && cell.getFirst().temperature().min() < 0);
-        surfaceBiomes = Set.copyOf(entries.keySet());
+        Map<Holder<Biome>, Integer> order = new HashMap<>();
+        for (var cell : cells) order.putIfAbsent(cell.getSecond().biome(), order.size());
+        paletteOrder = Map.copyOf(order);
         brushland = entries.keySet().stream().filter(biome -> biome.is(MinecraftRedux.id("brushland"))).findFirst().orElse(null);
         woodland = entries.keySet().stream().filter(biome -> biome.is(Biomes.GROVE)).findFirst().orElse(null);
     }
 
-    boolean isSurface(Holder<Biome> biome) { return surfaceBiomes.contains(biome); }
+    boolean isSurface(Holder<Biome> biome) { return paletteOrder.containsKey(biome); }
 
     Holder<Biome> biome(int x, int z) {
         var cache = caches.get();
+        long key = ChunkPos.asLong(x, z);
+        var cached = cache.resolved.getAndMoveToFirst(key);
+        if (cached != null) return cached;
+        var center = shape(x, z, cache);
+        if (radius == 0 || !sample(x, z, cache).inland() || substantial(x, z, center, cache)) {
+            remember(cache.resolved, key, center);
+            return center;
+        }
+
+        // Reassign the whole pocket to a touching, established region. This joins the replacement
+        // to that region and prevents simultaneous queries from swapping two little pockets.
+        long[] pocket = cache.component.toLongArray();
+        Map<Holder<Biome>, Integer> border = new HashMap<>();
+        for (long cell : pocket) for (var side : SIDES) {
+            int nx = ChunkPos.getX(cell) + side[0], nz = ChunkPos.getZ(cell) + side[1];
+            var neighbor = shape(nx, nz, cache);
+            if (!center.equals(neighbor) && sample(nx, nz, cache).inland() && substantial(nx, nz, neighbor, cache))
+                border.merge(neighbor, 1, Integer::sum);
+        }
+        var winner = center;
+        int contacts = 0;
+        for (var entry : border.entrySet()) {
+            int count = entry.getValue();
+            var biome = entry.getKey();
+            if (count > contacts || (count == contacts && paletteOrder.get(biome) < paletteOrder.get(winner))) {
+                winner = biome;
+                contacts = count;
+            }
+        }
+        for (long cell : pocket) remember(cache.resolved, cell, winner);
+        return winner;
+    }
+
+    private boolean substantial(int x, int z, Holder<Biome> biome, Cache cache) {
+        long first = ChunkPos.asLong(x, z);
+        if (cache.substantial.getAndMoveToFirst(first)) return true;
+        var component = cache.component;
+        var visited = cache.visited;
+        component.clear();
+        visited.clear();
+        component.add(first);
+        visited.add(first);
+        for (int i = 0; i < component.size(); i++) {
+            long cell = component.getLong(i);
+            int cx = ChunkPos.getX(cell), cz = ChunkPos.getZ(cell);
+            if (component.size() >= minimumArea || cache.substantial.getAndMoveToFirst(cell) || !sample(cx, cz, cache).inland()) {
+                for (int j = 0; j < component.size(); j++) {
+                    cache.substantial.putAndMoveToFirst(component.getLong(j), true);
+                    if (cache.substantial.size() > CACHE_SIZE) cache.substantial.removeLastBoolean();
+                }
+                return true;
+            }
+            for (var side : SIDES) {
+                int nx = cx + side[0], nz = cz + side[1];
+                long neighbor = ChunkPos.asLong(nx, nz);
+                if (visited.add(neighbor) && biome.equals(shape(nx, nz, cache))) component.add(neighbor);
+            }
+        }
+        return false;
+    }
+
+    private Holder<Biome> shape(int x, int z, Cache cache) {
         var center = region(x, z, cache);
         if (radius == 0 || !center.edge()) return center.biome();
         long key = ChunkPos.asLong(x, z);
@@ -123,37 +198,48 @@ final class SurfaceBiomeRegions {
         // interior queries cheap. Border queries below use a shared lattice of cores.
         if (hasCore(x, z, center, cache)) return new Region(center.biome(), false);
 
-        int reach = radius + coreRadius;
-        int limit = reach * reach + 1;
-        int nearest = limit, dry = limit, green = limit, snow = limit;
-        var winner = center;
-        for (int cx = Math.floorDiv(x - reach, coreGrid) * coreGrid; cx <= x + reach; cx += coreGrid) {
-            for (int cz = Math.floorDiv(z - reach, coreGrid) * coreGrid; cz <= z + reach; cz += coreGrid) {
-                int dx = cx - x, dz = cz - z;
-                int distance = dx * dx + dz * dz;
-                if (distance >= limit) continue;
-                var candidate = sample(cx, cz, cache);
-                if (!candidate.inland() || !latticeCore(cx, cz, candidate, cache)) continue;
-                if (distance < nearest) {
-                    nearest = distance;
-                    winner = candidate;
-                }
-                switch (candidate.kind()) {
-                    case DRY -> dry = Math.min(dry, distance);
-                    case GREEN -> green = Math.min(green, distance);
-                    case SNOW -> snow = Math.min(snow, distance);
-                    default -> {}
-                }
+        Sample winner = null;
+        double nearest = 0;
+        boolean grove = false;
+        int phase = Math.floorMod(x, coreGrid) * coreGrid + Math.floorMod(z, coreGrid);
+        for (var offset : coreSearch.get(phase)) {
+            if (winner != null && offset.distance() - nearest > radius) break;
+            int cx = x + offset.x(), cz = z + offset.z();
+            var candidate = sample(cx, cz, cache);
+            if (!candidate.inland() || !latticeCore(cx, cz, candidate, cache)) continue;
+            if (winner == null) {
+                winner = candidate;
+                nearest = offset.distance();
+                // Only these kinds can supply transition bands. All others just need the nearest core.
+                if (winner.kind() != Kind.DRY && winner.kind() != Kind.GREEN && winner.kind() != Kind.SNOW) break;
+                continue;
+            }
+            if (brushland != null && facing(winner, candidate, Kind.DRY)) return new Region(brushland, true);
+            if (woodland != null && facing(winner, candidate, Kind.SNOW)) {
+                if (winner.kind() == Kind.SNOW || brushland == null) return new Region(woodland, true);
+                grove = true;
             }
         }
-        // Extend the closest substantial region into ground with no interior of its own.
-        if (winner.kind() == Kind.DRY || winner.kind() == Kind.GREEN) {
-            if (brushland != null && facingBoundary(dry, green, limit)) return new Region(brushland, true);
+        return new Region(grove ? woodland : (winner == null ? center : winner).biome(), true);
+    }
+
+    private record GridPoint(int x, int z, double distance) {}
+
+    private List<List<GridPoint>> coreSearch() {
+        int reach = radius + coreRadius;
+        var phases = new ArrayList<List<GridPoint>>();
+        for (int xPhase = 0; xPhase < coreGrid; xPhase++) for (int zPhase = 0; zPhase < coreGrid; zPhase++) {
+            var points = new ArrayList<GridPoint>();
+            for (int x = -reach; x <= reach; x++) for (int z = -reach; z <= reach; z++) {
+                if (Math.floorMod(x + xPhase, coreGrid) != 0 || Math.floorMod(z + zPhase, coreGrid) != 0) continue;
+                int distance = x * x + z * z;
+                if (distance <= reach * reach) points.add(new GridPoint(x, z, Math.sqrt(distance)));
+            }
+            // Stable sorting keeps the X/Z tie break of the original lattice walk.
+            points.sort(Comparator.comparingDouble(GridPoint::distance));
+            phases.add(points);
         }
-        if (winner.kind() == Kind.SNOW || winner.kind() == Kind.GREEN) {
-            if (woodland != null && facingBoundary(snow, green, limit)) return new Region(woodland, true);
-        }
-        return new Region(winner.biome(), true);
+        return phases;
     }
 
     private Holder<Biome> closeGap(int x, int z, Holder<Biome> center, Cache cache) {
@@ -169,8 +255,9 @@ final class SurfaceBiomeRegions {
         return center;
     }
 
-    private boolean facingBoundary(int first, int second, int limit) {
-        return first < limit && second < limit && Math.abs(Math.sqrt(first) - Math.sqrt(second)) <= radius;
+    private static boolean facing(Sample first, Sample second, Kind type) {
+        return (first.kind() == type && second.kind() == Kind.GREEN)
+                || (first.kind() == Kind.GREEN && second.kind() == type);
     }
 
     private boolean latticeCore(int x, int z, Sample center, Cache cache) {
@@ -199,12 +286,12 @@ final class SurfaceBiomeRegions {
         long[] coordinates = point.toParameterArray();
         if (rivers != null && point.continentalness() >= Climate.quantizeCoord(-0.16F)
                 && geography.sample(QuartPos.toBlock(x), QuartPos.toBlock(z)).riverDistance() < ContinentalModel.RIVER_CHANNEL_RADIUS) {
-            var river = nearest(rivers, coordinates).value;
+            var river = cache.rivers.nearest(rivers, coordinates).value;
             var result = new Sample(river.biome(), river.kind(), river.niche(), false);
             remember(cache.raw, key, result);
             return result;
         }
-        var original = nearest(index, coordinates);
+        var original = cache.land.nearest(landSearch, coordinates);
         var entry = original.value;
         if (entry.niche() != Niche.ANY && entry.niche().rejects(point, limitOldBasin)) {
             var rejected = EnumSet.noneOf(Niche.class);
@@ -215,7 +302,7 @@ final class SurfaceBiomeRegions {
                     node instanceof Climate.RTree.Leaf<Sample> leaf && rejected.contains(leaf.value.niche())
                             ? Long.MAX_VALUE : node.distance(target)).value;
         }
-        if (entry.kind() == Kind.OCEAN) entry = offshoreBiome(x, z, point, entry);
+        if (entry.kind() == Kind.OCEAN) entry = offshoreBiome(x, z, point, entry, cache);
         var result = entry.kind() != Kind.PROTECTED && entry.kind() != Kind.OCEAN && entry.kind() != Kind.RIVER
                 && point.continentalness() > Climate.quantizeCoord(-0.06F)
                 ? entry : new Sample(entry.biome(), entry.kind(), entry.niche(), false);
@@ -223,7 +310,7 @@ final class SurfaceBiomeRegions {
         return result;
     }
 
-    private Sample offshoreBiome(int quartX, int quartZ, Climate.TargetPoint point, Sample coastal) {
+    private Sample offshoreBiome(int quartX, int quartZ, Climate.TargetPoint point, Sample coastal, Cache cache) {
         float continentalness = Climate.unquantizeCoord(point.continentalness());
         if (continentalness >= SHELF_EDGE || continentalness <= ISLAND_PROVINCE) return coastal;
         // Continental latitude still colors the shelf. Offshore waters use broad, seeded
@@ -235,12 +322,7 @@ final class SurfaceBiomeRegions {
         double temperature = LandscapeNoise.mix(Climate.unquantizeCoord(point.temperature()), offshore, blend);
         var marinePoint = new Climate.TargetPoint(Climate.quantizeCoord((float) temperature), point.humidity(),
                 point.continentalness(), point.erosion(), point.depth(), point.weirdness());
-        return nearest(oceans, marinePoint.toParameterArray()).value;
-    }
-
-    private static Climate.RTree.Leaf<Sample> nearest(Climate.RTree<Sample> index, long[] coordinates) {
-        // Vanilla's last-hit shortcut can settle exact ties differently by thread and traversal order.
-        return index.root.search(coordinates, null, Climate.RTree.Node::distance);
+        return cache.oceans.nearest(oceans, marinePoint.toParameterArray()).value;
     }
 
     private enum Niche {
@@ -305,5 +387,12 @@ final class SurfaceBiomeRegions {
         final Long2ObjectLinkedOpenHashMap<Region> filtered = new Long2ObjectLinkedOpenHashMap<>();
         final Long2ObjectLinkedOpenHashMap<Holder<Biome>> cleaned = new Long2ObjectLinkedOpenHashMap<>();
         final Long2BooleanLinkedOpenHashMap cores = new Long2BooleanLinkedOpenHashMap();
+        final Long2BooleanLinkedOpenHashMap substantial = new Long2BooleanLinkedOpenHashMap();
+        final Long2ObjectLinkedOpenHashMap<Holder<Biome>> resolved = new Long2ObjectLinkedOpenHashMap<>();
+        final LongOpenHashSet visited = new LongOpenHashSet();
+        final LongArrayList component = new LongArrayList();
+        final StableClimateSearch.Cursor<Sample> land = new StableClimateSearch.Cursor<>();
+        final StableClimateSearch.Cursor<Sample> oceans = new StableClimateSearch.Cursor<>();
+        final StableClimateSearch.Cursor<Sample> rivers = new StableClimateSearch.Cursor<>();
     }
 }

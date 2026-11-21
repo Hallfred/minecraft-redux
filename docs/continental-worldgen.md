@@ -1,8 +1,7 @@
 # Continental world generation
 
-New Normal, Large Biomes and Amplified worlds use `minecraft-redux:continents_overworld`,
-`continents_large_biomes` and `continents_amplified` noise settings. The generator remains
-Minecraft's `NoiseBasedChunkGenerator`; no terrain mod is required.
+New Normal worlds use `minecraft-redux:continents_overworld` noise settings. The generator
+remains Minecraft's `NoiseBasedChunkGenerator` and requires no terrain mod.
 
 ## Architecture
 
@@ -22,10 +21,10 @@ aquifers, ore generation, surface rules and biome-dependent landscape features r
 The climate points in Redux's existing multi-noise biome source select the surface and cave
 biomes, including Redux's custom biomes and their intermediate vanilla neighbors.
 
-Normal, Large Biomes and Amplified share the `minecraft-redux:continental` climate palette.
-Edit `data/minecraft-redux/worldgen/multi_noise_biome_source_parameter_list/continental.json`
-to tune biome placement across these presets. Each preset selects its own terrain settings.
-Worlds created with these presets save a reference to the palette, so edits affect their
+Normal uses the `minecraft-redux:continental` climate palette. Edit
+`data/minecraft-redux/worldgen/multi_noise_biome_source_parameter_list/continental.json`
+to tune biome placement.
+New Normal worlds save a reference to the palette, so edits affect their
 future chunks. Earlier saves that store their climate cells inline continue to use them.
 
 `SurfaceClimate` corrects coordinate-based multi-noise queries to use depth below the shaped
@@ -39,7 +38,9 @@ rule prevents broad cave climate boxes from winning nearest-match selection even
 It measures cover below the modeled terrain, so high-altitude caves remain possible.
 
 Surface biome selection checks nearby coverage before accepting a narrow inland patch. A
-neighbor with broader coverage can absorb a thin strip. Rivers, oceans, beaches and coastal
+neighbor with broader coverage can absorb a thin strip. After smoothing, an inland patch
+smaller than 400 square blocks at default settings joins the established neighboring biome
+with the most shared edges when one is available. Rivers, oceans, beaches and coastal
 cliffs keep their own boundaries. The same protection applies to rare islands and selected
 landmarks and narrow biome belts, including Valley Clearing, Birch Taiga and Lichen Woodlands.
 A datapack can protect its own biomes with `#minecraft-redux:preserve_surface_biome_shape`.
@@ -74,6 +75,9 @@ and Sandstone Valley supplies deep sandstone faces with occasional wet accents.
 Minecraft wires its seeded noise graph. The climate sampler, height queries, chunk filling,
 structure checks and spawn search consequently use the same geography. Small thread-local
 coordinate caches accelerate repeated height/climate queries without sharing mutable RNGs.
+The continent ownership search uses the reserved ocean corridors to rule out neighboring
+coastlines before evaluating their shape. Boundary queries visit nearby biome cores in distance
+order, which bounds the work needed to find an eligible region or transition.
 
 ## Structures
 
@@ -116,10 +120,11 @@ This one settings object controls every field and structure placement in that ge
 Widths/lengths describe nominal major mainland dimensions. Seeded size variation, distorted
 coasts and diagonal crossings change measured coast-to-coast distances; `ocean_gap` is a layout
 parameter rather than a strict water-width guarantee. Mainland masks reserve connected ocean
-corridors, with smaller islands allowed offshore. Humidity/climate scales are measured in blocks. Smaller scales
-increase regional variation. The surface biome smoothing radius is measured in blocks and
-defaults to 40. A value of zero disables absorption, transition placement and the adjustment
-to older Tropical Basin palettes. These rules apply when generating new chunks.
+corridors, with smaller islands allowed offshore. Humidity and climate scales are measured in
+blocks. The surface biome smoothing radius is measured in
+blocks, defaults to 40 and also governs the minimum inland patch area. A value of zero disables
+absorption, transition placement and the adjustment to older Tropical Basin palettes.
+These rules apply when generating new chunks.
 
 Exposed cave discoveries use a seeded cell layout: by default one potential site per 1,536-block
 cell, with a 12.5% chance of a site and a nominal 96-block radius. These are not a 12.5% surface
@@ -141,11 +146,12 @@ Golden Wilds, Petrified Badlands and Charred Forest biome definitions have been 
 ## Compatibility and 1.21.1 constraints
 
 Saved worlds retain their serialized biome source and noise-setting key. The legacy
-`minecraft:overworld`, `large_biomes` and `amplified` settings are retained. Nether, End,
+`minecraft:overworld` settings are retained. Nether, End,
 Superflat, Single Biome and Debug generators are unaffected. Converting an existing world by
 changing its noise-setting key is not seamless: generated chunks cannot be reshaped and
 there may be sharp terrain transitions. Minecraft's ordinary blending still operates where
 Minecraft supplies blending data; it does not migrate arbitrary same-version terrain changes.
+Saves referencing removed Redux noise-setting keys still need those resources to load.
 The depth correction and biome retirement affect newly generated chunks. Existing chunk biome
 arrays and placed blocks are not rewritten. The four retired biome IDs remain decodable but
 are excluded from new selection, biome tags, command discovery and exploration requirements.
@@ -162,7 +168,6 @@ are future refinements. Inland lakes currently use existing shallow ocean/shore 
 cells. Cooling follows modeled mountain elevation, rather than a costly exact surface scan.
 Rare biomes and optional structures need not exist on every continent. Custom datapacks
 that remove eligible biomes or change stronghold rules can invalidate its candidate.
-Amplified retains its terrain character and is inherently less traversable.
 Climate depth follows the noise surface and shared landform targets; it is not recomputed for
 player construction, tree canopies, structure foundations or every later small feature write.
 The height field and biome grid have quart resolution. Very narrow depressions between height
@@ -187,6 +192,10 @@ survey that CI runs. It writes maps and biome inventories to `build/reports/cont
   orange/red hot land. Darker land marks mountain belts. Bright blue lines mark river corridors.
 * `biomes-SEED.png`: stable colors distinguish biome registry IDs.
 * `biomes-SEED.txt`: biome inventory for the mapped region.
+* `regions-normal-SEED.txt`: mean inland biome run length at 32-block spacing, small
+  four-connected biome components sampled at 4-block resolution, and selected climate and
+  transition contacts. Components touching a sampling-window boundary, lake, coast or river
+  margin are excluded from the small-patch counts.
 
 Each 512-pixel map covers 32,768 blocks per side, centered on the origin, at 64 blocks per
 pixel. These are sampled geography/biome maps, not screenshots or exact surface-height maps.

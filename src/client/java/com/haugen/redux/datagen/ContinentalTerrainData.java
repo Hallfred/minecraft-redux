@@ -30,7 +30,7 @@ final class ContinentalTerrainData {
     }
 
     static void generate(FabricDataOutput output, CachedOutput cache, List<CompletableFuture<?>> saves,
-                         String preset, JsonObject legacySettings, Map<String, JsonElement> overrides,
+                         JsonObject legacySettings, Map<String, JsonElement> overrides,
                          Map<String, String> copies) throws IOException {
         var generator = new ContinentalTerrainData(output, cache, saves, overrides, copies);
         var settings = legacySettings.deepCopy();
@@ -51,7 +51,7 @@ final class ContinentalTerrainData {
                 [{"temperature":[-0.15,0.2],"humidity":[-0.25,0.5],"continentalness":[0.1,0.7],
                   "erosion":[0.0,0.7],"depth":0.0,"weirdness":[-0.5,0.5],"offset":0.0}]
                 """));
-        generator.save("noise_settings/continents_" + preset, settings);
+        generator.save("noise_settings/continents_overworld", settings);
     }
 
     private JsonElement rewrite(JsonElement element) throws IOException {

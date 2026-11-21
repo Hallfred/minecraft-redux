@@ -11,6 +11,8 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.dedicated.DedicatedServerProperties;
+import net.minecraft.tags.WorldPresetTags;
 import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.levelgen.FlatLevelSource;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
@@ -26,6 +28,33 @@ import net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList;
 import net.minecraft.world.level.block.Blocks;
 
 public class WorldPresetGameTests implements FabricGameTest {
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void disabledPresetsAreHiddenAndServersUseNormal(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        var presets = registries.registryOrThrow(Registries.WORLD_PRESET);
+        for (var tag : java.util.List.of(WorldPresetTags.NORMAL, WorldPresetTags.EXTENDED)) {
+            var choices = presets.getTag(tag).orElseThrow();
+            helper.assertTrue(choices.contains(presets.getHolderOrThrow(WorldPresets.NORMAL)), "World creation lost Normal");
+            for (var key : java.util.List.of(WorldPresets.LARGE_BIOMES, WorldPresets.AMPLIFIED)) {
+                helper.assertTrue(!choices.contains(presets.getHolderOrThrow(key)), "World creation exposes " + key.location());
+            }
+        }
+        var normal = presets.getOrThrow(WorldPresets.NORMAL).createWorldDimensions().overworld();
+        var expected = ((NoiseBasedChunkGenerator) normal).generatorSettings();
+        for (String type : java.util.List.of("minecraft:large_biomes", "large_biomes", "minecraft:amplified", "amplified", "largebiomes")) {
+            var properties = new java.util.Properties();
+            properties.setProperty("level-type", type);
+            var generator = new DedicatedServerProperties(properties).createDimensions(registries).overworld();
+            helper.assertTrue(generator instanceof NoiseBasedChunkGenerator noise && noise.generatorSettings().equals(expected),
+                    "Dedicated server did not use Normal for " + type);
+        }
+        var flat = new java.util.Properties();
+        flat.setProperty("level-type", "minecraft:flat");
+        helper.assertTrue(new DedicatedServerProperties(flat).createDimensions(registries).overworld() instanceof FlatLevelSource,
+                "Dedicated server lost Superflat");
+        helper.succeed();
+    }
+
     @GameTest(template = EMPTY_STRUCTURE)
     public void sharedClimatePaletteRoundTripsWithoutMovingBiomeBoundaries(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
@@ -43,12 +72,10 @@ public class WorldPresetGameTests implements FabricGameTest {
     public void noiseWorldsOrderFeaturesAfterFabricBiomeModifications(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
         var presets = registries.registryOrThrow(Registries.WORLD_PRESET);
-        for (var key : java.util.List.of(WorldPresets.NORMAL, WorldPresets.LARGE_BIOMES, WorldPresets.AMPLIFIED)) {
-            var generator = presets.getHolderOrThrow(key).value().createWorldDimensions().overworld();
-            net.minecraft.world.level.biome.FeatureSorter.buildFeaturesPerStep(
-                    generator.getBiomeSource().possibleBiomes().stream().toList(),
-                    biome -> generator.getBiomeGenerationSettings(biome).features(), true);
-        }
+        var generator = presets.getHolderOrThrow(WorldPresets.NORMAL).value().createWorldDimensions().overworld();
+        net.minecraft.world.level.biome.FeatureSorter.buildFeaturesPerStep(
+                generator.getBiomeSource().possibleBiomes().stream().toList(),
+                biome -> generator.getBiomeGenerationSettings(biome).features(), true);
         // Older saves can retain the vanilla parameter-list source rather than authored preset cells.
         var savedSource = net.minecraft.world.level.biome.BiomeSource.CODEC.parse(
                 registries.createSerializationContext(JsonOps.INSTANCE), JsonParser.parseString(
@@ -96,7 +123,7 @@ public class WorldPresetGameTests implements FabricGameTest {
         checkFlatLayers(helper, customGenerator, 7, Blocks.SANDSTONE, Blocks.SAND);
         helper.assertTrue(customGenerator.getBiomeSource().getNoiseBiome(0, 0, 0, helper.getLevel().getChunkSource().randomState().sampler())
                 .is(Biomes.DESERT), "Customized Superflat must keep its selected biome");
-        for (var key : java.util.List.of(WorldPresets.NORMAL, WorldPresets.LARGE_BIOMES, WorldPresets.AMPLIFIED,
+        for (var key : java.util.List.of(WorldPresets.NORMAL,
                 WorldPresets.SINGLE_BIOME_SURFACE, WorldPresets.DEBUG)) {
             var selected = presets.getHolderOrThrow(key).value().createWorldDimensions();
             var effective = selected.bake(loaded).dimensions().getOrThrow(LevelStem.OVERWORLD).generator();
