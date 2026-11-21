@@ -14,6 +14,7 @@ import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.fabricmc.fabric.api.registry.CompostingChanceRegistry;
+import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -70,7 +71,7 @@ public final class DropBlocks {
             new CactusFlower(copy(Blocks.ALLIUM)));
     public static final Block SHORT_DRY_GRASS = BlockRegistration.withItem("short_dry_grass",
             new SpringDryGrass(copy(Blocks.SHORT_GRASS)));
-    public static final Block TALL_DRY_GRASS = BlockRegistration.withItem("tall_dry_grass",
+    public static final Block GOLDEN_GRASS = BlockRegistration.withItem("golden_grass",
             new SpringDryGrass(copy(Blocks.SHORT_GRASS)));
 
     public static final Block POTENT_SULFUR = BlockRegistration.withItem("potent_sulfur",
@@ -89,10 +90,10 @@ public final class DropBlocks {
             .strength(0.2F).sound(net.minecraft.world.level.block.SoundType.GRASS)));
 
     public static final List<Block> CROSS_MODELS = List.of(PALE_HANGING_MOSS, CLOSED_EYEBLOSSOM, OPEN_EYEBLOSSOM,
-            BUSH, FIREFLY_BUSH, CACTUS_FLOWER, SHORT_DRY_GRASS, TALL_DRY_GRASS, RED_SHRUB);
+            BUSH, FIREFLY_BUSH, CACTUS_FLOWER, SHORT_DRY_GRASS, RED_SHRUB);
     public static final List<Block> NATURAL_BLOCKS = List.of(PALE_MOSS, PALE_MOSS_CARPET, PALE_HANGING_MOSS,
             CLOSED_EYEBLOSSOM, OPEN_EYEBLOSSOM, BUSH, FIREFLY_BUSH, WILDFLOWERS, CACTUS_FLOWER,
-            SHORT_DRY_GRASS, TALL_DRY_GRASS, POTENT_SULFUR, RED_SHRUB, CREAKING_HEART, RESIN_CLUMP, RESIN_BLOCK,
+            SHORT_DRY_GRASS, POTENT_SULFUR, RED_SHRUB, CREAKING_HEART, RESIN_CLUMP, RESIN_BLOCK,
             SHELF_MUSHROOM, SULFUR_SPIKE);
 
     private DropBlocks() {
@@ -104,8 +105,12 @@ public final class DropBlocks {
                     NATURAL_BLOCKS.forEach(entries::accept);
                     List.of(RED_POPLAR_LEAVES, ORANGE_POPLAR_LEAVES, YELLOW_POPLAR_LEAVES).forEach(entries::accept);
                 });
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS)
+                .register(entries -> entries.addAfter(Blocks.TALL_GRASS, GOLDEN_GRASS));
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(entries -> entries.accept(STRAW_BED));
         CROSS_MODELS.forEach(plant -> CompostingChanceRegistry.INSTANCE.add(plant, 0.65F));
+        FlammableBlockRegistry.getDefaultInstance().add(GOLDEN_GRASS, 60, 100);
+        CompostingChanceRegistry.INSTANCE.add(GOLDEN_GRASS, 0.5F);
         CompostingChanceRegistry.INSTANCE.add(WILDFLOWERS, 0.65F);
         CompostingChanceRegistry.INSTANCE.add(SHELF_MUSHROOM, 0.65F);
         POPLAR_FOLIAGE.keySet().forEach(leaf -> {
@@ -175,9 +180,6 @@ public final class DropBlocks {
     }
 
     private static class Bush extends GroundPlant implements BonemealableBlock {
-        private static final net.minecraft.world.phys.shapes.VoxelShape SHAPE =
-                Block.box(0, 0, 0, 16, 13, 16);
-
         Bush(Properties properties) {
             super(properties);
         }
@@ -185,13 +187,6 @@ public final class DropBlocks {
         @Override
         protected MapCodec<? extends BushBlock> codec() {
             return simpleCodec(Bush::new);
-        }
-
-        @Override
-        protected net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state, BlockGetter level,
-                                                                       BlockPos pos,
-                                                                       net.minecraft.world.phys.shapes.CollisionContext context) {
-            return SHAPE;
         }
 
         @Override
@@ -375,7 +370,7 @@ public final class DropBlocks {
         @Override
         public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
             if (state.is(SHORT_DRY_GRASS)) {
-                level.setBlockAndUpdate(pos, TALL_DRY_GRASS.defaultBlockState());
+                level.setBlockAndUpdate(pos, GOLDEN_GRASS.defaultBlockState());
                 return;
             }
             BlockState grass = SHORT_DRY_GRASS.defaultBlockState();

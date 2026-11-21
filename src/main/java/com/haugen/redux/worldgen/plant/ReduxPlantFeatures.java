@@ -1,7 +1,7 @@
 package com.haugen.redux.worldgen.plant;
 
 import com.haugen.redux.MinecraftRedux;
-import com.haugen.redux.content.plant.ReduxPlants;
+import com.haugen.redux.content.drop.DropBlocks;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.minecraft.core.Holder;
@@ -45,7 +45,7 @@ public final class ReduxPlantFeatures {
     }
 
     public static void bootstrapConfigured(BootstrapContext<ConfiguredFeature<?, ?>> context) {
-        patch(context, GOLDEN, BlockStateProvider.simple(ReduxPlants.GOLDEN_GRASS.defaultBlockState()), 32);
+        patch(context, GOLDEN, BlockStateProvider.simple(DropBlocks.GOLDEN_GRASS.defaultBlockState()), 32);
     }
 
     public static void bootstrapPlaced(BootstrapContext<PlacedFeature> context) {

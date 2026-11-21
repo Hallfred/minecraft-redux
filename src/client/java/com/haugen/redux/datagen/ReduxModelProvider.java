@@ -1,7 +1,7 @@
 package com.haugen.redux.datagen;
 
 import com.haugen.redux.MinecraftRedux;
-import com.haugen.redux.content.plant.ReduxPlants;
+import com.haugen.redux.content.drop.DropBlocks;
 import com.haugen.redux.content.stone.StoneContent;
 import com.haugen.redux.content.wood.TreeContent;
 import com.haugen.redux.content.wood.WoodContent;
@@ -64,8 +64,8 @@ public class ReduxModelProvider extends FabricModelProvider {
             materials.createTrivialCube(set.tree().leaves);
             materials.createCrossBlock(set.tree().sapling, BlockModelGenerators.TintState.NOT_TINTED);
         }
-        gen.createCrossBlock(ReduxPlants.GOLDEN_GRASS, BlockModelGenerators.TintState.NOT_TINTED);
-        gen.skipAutoItemBlock(ReduxPlants.GOLDEN_GRASS);
+        gen.createCrossBlock(DropBlocks.GOLDEN_GRASS, BlockModelGenerators.TintState.NOT_TINTED);
+        gen.skipAutoItemBlock(DropBlocks.GOLDEN_GRASS);
     }
 
     @Override
@@ -81,7 +81,7 @@ public class ReduxModelProvider extends FabricModelProvider {
             ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(item),
                     TextureMapping.layer0(MinecraftRedux.id("item/steel/" + name)), gen.output);
         }
-        ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(ReduxPlants.GOLDEN_GRASS.asItem()),
+        ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(DropBlocks.GOLDEN_GRASS.asItem()),
                 TextureMapping.layer0(MinecraftRedux.id("block/golden_grass")), gen.output);
     }
 

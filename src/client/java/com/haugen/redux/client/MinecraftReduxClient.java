@@ -15,8 +15,8 @@ import com.haugen.redux.client.particle.FireflyParticle;
 import com.haugen.redux.client.particle.IllusionTotemParticle;
 import com.haugen.redux.client.particle.GeyserParticles;
 import com.haugen.redux.client.util.TotemEffects;
-import com.haugen.redux.content.plant.ReduxPlants;
 import com.haugen.redux.content.drop.DropBlocks;
+import com.haugen.redux.content.plant.ReduxPlants;
 import com.haugen.redux.content.drop.DropMobs;
 import com.haugen.redux.content.wood.TreeContent;
 import com.haugen.redux.content.wood.WoodContent;
@@ -109,7 +109,7 @@ public class MinecraftReduxClient implements ClientModInitializer {
             });
         }
         ReduxSquidRenderer.register();
-        BlockRenderLayerMap.INSTANCE.putBlock(ReduxPlants.GOLDEN_GRASS, RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(DropBlocks.GOLDEN_GRASS, RenderType.cutout());
         SpearRendering.register();
         com.haugen.redux.client.content.steel.SteelRendering.register();
         BlockRenderLayerMap.INSTANCE.putBlock(ReduxBlocks.DRIED_GHAST, RenderType.cutout());

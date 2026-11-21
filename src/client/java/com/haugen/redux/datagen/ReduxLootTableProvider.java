@@ -65,7 +65,7 @@ public class ReduxLootTableProvider extends FabricBlockLootTableProvider {
             dropSelf(set.tree().sapling);
             add(set.tree().leaves, block -> createLeavesDrops(block, set.tree().sapling, NORMAL_LEAVES_SAPLING_CHANCES));
         }
-        add(com.haugen.redux.content.plant.ReduxPlants.GOLDEN_GRASS,
+        add(DropBlocks.GOLDEN_GRASS,
                 this::createGrassDrops);
     }
 }

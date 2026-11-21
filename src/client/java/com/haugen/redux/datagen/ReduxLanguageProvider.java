@@ -89,7 +89,7 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("subtitles.minecraft-redux.item.spear_wood.hit", "Spear hits");
         translationBuilder.add("subtitles.minecraft-redux.item.spear_wood.use", "Charges with Spear");
         translationBuilder.add("tag.item.minecraft-redux.spears", "Spears");
-        translationBuilder.add(com.haugen.redux.content.plant.ReduxPlants.GOLDEN_GRASS, "Golden Grass");
+        translationBuilder.add(com.haugen.redux.content.drop.DropBlocks.GOLDEN_GRASS, "Golden Grass");
         for (var set : WoodContent.sets()) {
             translationBuilder.add(set.planks(), set.displayName() + " Planks");
             translationBuilder.add(set.log(), set.displayName() + " Log");

@@ -202,7 +202,6 @@ final class ReduxContentProvider {
                 "firefly_bush", "minecraft-redux:block/firefly_bush",
                 "cactus_flower", "minecraft-redux:block/cactus_flower",
                 "short_dry_grass", "minecraft-redux:block/short_golden_grass",
-                "tall_dry_grass", "minecraft-redux:block/golden_grass",
                 "red_shrub", "minecraft-redux:block/red_shrub");
         for (var block : DropBlocks.CROSS_MODELS) {
             String name = BuiltInRegistries.BLOCK.getKey(block).getPath();
