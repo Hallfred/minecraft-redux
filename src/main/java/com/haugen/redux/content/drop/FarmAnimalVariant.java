@@ -3,8 +3,6 @@ package com.haugen.redux.content.drop;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.biome.Biome;
 
 public enum FarmAnimalVariant {
@@ -33,14 +31,6 @@ public enum FarmAnimalVariant {
         if (temperature >= 1) return WARM;
         if (temperature < 0.3F) return COLD;
         return TEMPERATE;
-    }
-
-    public Item egg() {
-        return switch (this) {
-            case TEMPERATE -> Items.EGG;
-            case WARM -> DropMobs.BROWN_EGG;
-            case COLD -> DropMobs.BLUE_EGG;
-        };
     }
 
     public interface Carrier {

@@ -110,8 +110,6 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(com.haugen.redux.content.drop.DropMobs.CREAKING_SPAWN_EGG, "Creaking Spawn Egg");
         translationBuilder.add(com.haugen.redux.content.drop.DropMobs.SULFUR_CUBE_SPAWN_EGG, "Sulfur Cube Spawn Egg");
         translationBuilder.add(com.haugen.redux.content.drop.DropMobs.SULFUR_CUBE_BUCKET, "Bucket of Sulfur Cube");
-        translationBuilder.add(com.haugen.redux.content.drop.DropMobs.BLUE_EGG, "Blue Egg");
-        translationBuilder.add(com.haugen.redux.content.drop.DropMobs.BROWN_EGG, "Brown Egg");
         for (var block : com.haugen.redux.content.drop.DropBlocks.NATURAL_BLOCKS) {
             String path = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block).getPath();
             String name = java.util.Arrays.stream(path.split("_"))

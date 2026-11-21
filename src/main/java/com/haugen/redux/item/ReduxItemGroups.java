@@ -62,7 +62,6 @@ public final class ReduxItemGroups {
             ).map(item -> item.get().getDefaultInstance()).forEach(event::add);
         } else if (event.type() == AddItemGroupEntriesEvent.Type.INGREDIENTS) {
             Stream.of(
-                    ReduxItems.WILDFIRE_CROWN_FRAGMENT,
                     ReduxItems.BARNACLE_TOOTH,
                     ReduxItems.PENGUIN_FEATHER,
                     ReduxItems.CRAB_CLAW

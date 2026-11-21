@@ -20,7 +20,6 @@ import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.EggItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.ItemStack;
@@ -42,10 +41,6 @@ public final class DropMobs {
     public static final Item SULFUR_CUBE_SPAWN_EGG = registerEgg("sulfur_cube", SULFUR_CUBE, 0x8B5C17, 0xF3D453);
     public static final SulfurCubeBucketItem SULFUR_CUBE_BUCKET = Registry.register(BuiltInRegistries.ITEM,
             MinecraftRedux.id("sulfur_cube_bucket"), new SulfurCubeBucketItem(new Item.Properties().stacksTo(1)));
-    public static final Item BLUE_EGG = Registry.register(BuiltInRegistries.ITEM, MinecraftRedux.id("blue_egg"),
-            new EggItem(new Item.Properties().stacksTo(16)));
-    public static final Item BROWN_EGG = Registry.register(BuiltInRegistries.ITEM, MinecraftRedux.id("brown_egg"),
-            new EggItem(new Item.Properties().stacksTo(16)));
 
     private DropMobs() {
         FabricDefaultAttributeRegistry.register(CREAKING, CreakingEntity.attributes());
@@ -60,12 +55,6 @@ public final class DropMobs {
             entries.accept(SULFUR_CUBE_SPAWN_EGG);
         });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries -> entries.accept(SULFUR_CUBE_BUCKET));
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
-            entries.accept(BLUE_EGG);
-            entries.accept(BROWN_EGG);
-        });
-        DispenserBlock.registerProjectileBehavior(BLUE_EGG);
-        DispenserBlock.registerProjectileBehavior(BROWN_EGG);
         DispenserBlock.registerBehavior(SULFUR_CUBE_BUCKET, new DefaultDispenseItemBehavior() {
             @Override
             protected ItemStack execute(net.minecraft.core.dispenser.BlockSource source, ItemStack stack) {
@@ -100,12 +89,6 @@ public final class DropMobs {
             entries.accept(SULFUR_CUBE_SPAWN_EGG);
         });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries -> entries.accept(SULFUR_CUBE_BUCKET));
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
-            entries.accept(BLUE_EGG);
-            entries.accept(BROWN_EGG);
-        });
-        DispenserBlock.registerProjectileBehavior(BLUE_EGG);
-        DispenserBlock.registerProjectileBehavior(BROWN_EGG);
         DispenserBlock.registerBehavior(SULFUR_CUBE_BUCKET, new DefaultDispenseItemBehavior() {
             @Override
             protected ItemStack execute(net.minecraft.core.dispenser.BlockSource source, ItemStack stack) {

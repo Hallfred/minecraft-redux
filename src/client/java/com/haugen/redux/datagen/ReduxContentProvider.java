@@ -254,18 +254,6 @@ final class ReduxContentProvider {
                     {"parent":"minecraft:item/template_spawn_egg"}
                     """);
         }
-        for (String egg : List.of("blue_egg", "brown_egg")) {
-            asset("models/item/" + egg, """
-                    {"parent":"minecraft:item/generated","textures":{"layer0":"minecraft-redux:item/%s"}}
-                    """.formatted(egg));
-        }
-        tag("item", "minecraft-redux:chicken_eggs", List.of("minecraft:egg", "minecraft-redux:blue_egg", "minecraft-redux:brown_egg"));
-        language.addProperty("tag.item.minecraft-redux.chicken_eggs", "Chicken Eggs");
-        for (String recipe : List.of("cake", "pumpkin_pie")) {
-            var base = resource("/data/minecraft/recipe/" + recipe + ".json");
-            save("data/minecraft/recipe/" + recipe + ".json",
-                    json(base.toString().replace("\"item\":\"minecraft:egg\"", "\"tag\":\"minecraft-redux:chicken_eggs\"")));
-        }
         asset("models/item/sulfur_cube_bucket", """
                 {"parent":"minecraft:item/generated","textures":{"layer0":"minecraft-redux:item/sulfur_cube_bucket"}}
                 """);

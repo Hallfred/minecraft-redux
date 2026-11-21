@@ -77,8 +77,6 @@ public class MinecraftReduxClient implements ClientModInitializer {
         BlockRenderLayerMap.INSTANCE.putBlock(DropBlocks.RESIN_CLUMP, RenderType.cutout());
         DropBlocks.POPLAR_FOLIAGE.keySet().forEach(leaf ->
                 BlockRenderLayerMap.INSTANCE.putBlock(leaf, RenderType.cutoutMipped()));
-        ColorProviderRegistry.ITEM.register((stack, tint) -> 0xA2C9DC, DropMobs.BLUE_EGG);
-        ColorProviderRegistry.ITEM.register((stack, tint) -> 0xB17C52, DropMobs.BROWN_EGG);
         ColorProviderRegistry.BLOCK.register((state, level, pos, tint) -> level == null || pos == null
                 ? GrassColor.getDefaultColor() : BiomeColors.getAverageGrassColor(level, pos),
                 DropBlocks.WILDFLOWERS, DropBlocks.BUSH);

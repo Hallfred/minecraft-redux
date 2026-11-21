@@ -5,11 +5,6 @@
       "bonus_rolls": 0,
       "entries": [
         {
-          "type": "minecraft:loot_table",
-          "value": "minecraft-redux:fishing/fish/echo_fish",
-          "weight": 7
-        },
-        {
           "type": "minecraft:item",
           "name": "minecraft:sculk_vein",
           "weight": 20

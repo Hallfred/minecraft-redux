@@ -178,38 +178,6 @@
       "assets": "generated"
     },
     {
-      "id": "minecraft-redux:bokguk",
-      "name": "Bokguk",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 144,
-              "show_particles": false,
-              "show_icon": false
-            },
-            {
-              "id": "minecraft:conduit_power",
-              "amplifier": 0,
-              "duration": 9600,
-              "show_particles": false,
-              "show_icon": true
-            }
-          ]
-        }
-      ],
-      "remainder": "minecraft:bowl",
-      "source_name": "bokguk",
-      "texture": "minecraft-redux:item/bokguk",
-      "assets": "generated"
-    },
-    {
       "id": "minecraft-redux:braised_crimson_fungus",
       "name": "Braised Crimson Fungus",
       "seconds": 0.8,
@@ -649,31 +617,6 @@
       "assets": "generated"
     },
     {
-      "id": "minecraft-redux:echo_fish",
-      "name": "Echo Eel",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 24,
-              "show_particles": false,
-              "show_icon": false
-            }
-          ]
-        }
-      ],
-      "texture": "minecraft-redux:item/echo_fish",
-      "fish": 4,
-      "large": true,
-      "assets": "generated"
-    },
-    {
       "id": "minecraft-redux:freshwater_eel",
       "name": "Freshwater Eel",
       "seconds": 1.6,
@@ -933,44 +876,6 @@
       "assets": "generated"
     },
     {
-      "id": "minecraft-redux:golden_apple_empanada",
-      "name": "Gilded Empanada",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 96,
-              "show_particles": false,
-              "show_icon": false
-            },
-            {
-              "id": "minecraft:absorption",
-              "amplifier": 1,
-              "duration": 4800,
-              "show_particles": false,
-              "show_icon": true
-            },
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 1,
-              "duration": 900,
-              "show_particles": false,
-              "show_icon": true
-            }
-          ]
-        }
-      ],
-      "source_name": "golden_apple_empanada",
-      "texture": "minecraft-redux:item/golden_apple_empanada",
-      "assets": "generated"
-    },
-    {
       "id": "minecraft-redux:golden_carrot_cupcake",
       "name": "Golden Carrot Cupcake",
       "seconds": 1.6,
@@ -1136,42 +1041,6 @@
       "texture": "minecraft-redux:item/herring",
       "fish": 2,
       "large": false,
-      "assets": "generated"
-    },
-    {
-      "id": "minecraft-redux:honey_ginger_tea",
-      "name": "Honey Ginger Tea",
-      "seconds": 0.8,
-      "edible": true,
-      "drink": true,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 24,
-              "show_particles": false,
-              "show_icon": false
-            },
-            {
-              "id": "minecraft:speed",
-              "amplifier": 0,
-              "duration": 600,
-              "show_particles": false,
-              "show_icon": true
-            }
-          ]
-        },
-        {
-          "type": "minecraft:remove_effects",
-          "effects": "#matcha:harmful"
-        }
-      ],
-      "remainder": "minecraft:glass_bottle",
-      "source_name": "honey_ginger_tea",
-      "texture": "minecraft-redux:item/honey_ginger_tea",
       "assets": "generated"
     },
     {
@@ -1612,38 +1481,6 @@
       "assets": "generated"
     },
     {
-      "id": "minecraft-redux:pad_thai",
-      "name": "Pad Thai",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 120,
-              "show_particles": false,
-              "show_icon": false
-            },
-            {
-              "id": "minecraft:night_vision",
-              "amplifier": 0,
-              "duration": 12000,
-              "show_particles": false,
-              "show_icon": true
-            }
-          ]
-        }
-      ],
-      "remainder": "minecraft:bowl",
-      "source_name": "pad_thai",
-      "texture": "minecraft-redux:item/pad_thai",
-      "assets": "generated"
-    },
-    {
       "id": "minecraft-redux:painted_moray",
       "name": "Painted Moray",
       "seconds": 1.6,
@@ -1748,30 +1585,6 @@
       "texture": "minecraft-redux:item/piranha",
       "fish": 2,
       "large": false,
-      "assets": "generated"
-    },
-    {
-      "id": "minecraft-redux:pupusa",
-      "name": "Pupusa",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 36,
-              "show_particles": false,
-              "show_icon": false
-            }
-          ]
-        }
-      ],
-      "source_name": "pupusa",
-      "texture": "minecraft-redux:item/pupusa",
       "assets": "generated"
     },
     {
@@ -3027,20 +2840,6 @@
         }
       ]
     },
-    "data/minecraft-redux/loot_table/fishing/fish/echo_fish.json": {
-      "type": "minecraft:fishing",
-      "pools": [
-        {
-          "rolls": 1,
-          "entries": [
-            {
-              "type": "minecraft:item",
-              "name": "minecraft-redux:echo_fish"
-            }
-          ]
-        }
-      ]
-    },
     "data/minecraft-redux/loot_table/fishing/fish/freshwater_eel.json": {
       "type": "minecraft:fishing",
       "pools": [
@@ -3800,7 +3599,6 @@
         "minecraft-redux:black_seabass",
         "minecraft-redux:carp",
         "minecraft-redux:catfish",
-        "minecraft-redux:echo_fish",
         "minecraft-redux:freshwater_eel",
         "minecraft-redux:flounder",
         "minecraft-redux:gar",
@@ -3878,7 +3676,6 @@
       "values": [
         "minecraft-redux:paiche",
         "minecraft-redux:bass",
-        "minecraft-redux:echo_fish",
         "minecraft-redux:freshwater_eel",
         "minecraft-redux:muskellunge",
         "minecraft-redux:oarfish",
@@ -3903,7 +3700,6 @@
         "minecraft-redux:catfish",
         "minecraft:cod",
         "minecraft-redux:crappie",
-        "minecraft-redux:echo_fish",
         "minecraft-redux:freshwater_eel",
         "minecraft-redux:flounder",
         "minecraft-redux:flying_fish",
@@ -4024,12 +3820,6 @@
       "name": "crappie",
       "rarity": 1,
       "large": false
-    },
-    {
-      "id": "minecraft-redux:echo_fish",
-      "name": "echo_fish",
-      "rarity": 4,
-      "large": true
     },
     {
       "id": "minecraft-redux:freshwater_eel",
@@ -4595,11 +4385,6 @@
       "random_sequence": "minecraft:gameplay/fishing/freshwater_temperate",
       "catches": [
         {
-          "item": "minecraft-redux:echo_fish",
-          "table": "minecraft-redux:fishing/fish/echo_fish",
-          "weight": 7
-        },
-        {
           "item": "minecraft:sculk_vein",
           "weight": 20
         },
@@ -4884,23 +4669,6 @@
       }
     },
     {
-      "id": "minecraft-redux:food/campfire/honey_ginger_tea",
-      "unlock": "minecraft:honey_bottle",
-      "data": {
-        "type": "minecraft:campfire_cooking",
-        "category": "food",
-        "cookingtime": 100,
-        "experience": 0.35,
-        "ingredient": {
-          "item": "minecraft:honey_bottle"
-        },
-        "result": {
-          "id": "minecraft-redux:honey_ginger_tea",
-          "count": 1
-        }
-      }
-    },
-    {
       "id": "minecraft-redux:food/campfire/popped_chorus_fruit",
       "unlock": "minecraft:chorus_fruit",
       "data": {
@@ -4913,43 +4681,6 @@
         },
         "result": {
           "id": "minecraft:popped_chorus_fruit",
-          "count": 1
-        }
-      }
-    },
-    {
-      "id": "minecraft-redux:food/crafting/bokguk",
-      "unlock": "minecraft:dried_kelp",
-      "data": {
-        "type": "minecraft:crafting_shapeless",
-        "category": "misc",
-        "ingredients": [
-          {
-            "item": "minecraft:dried_kelp"
-          },
-          {
-            "item": "minecraft:carrot"
-          },
-          {
-            "item": "minecraft:pufferfish"
-          },
-          [
-            {
-              "item": "minecraft-redux:cooked_fish"
-            },
-            {
-              "item": "minecraft-redux:cooked_large_fish"
-            }
-          ],
-          {
-            "item": "minecraft:brown_mushroom"
-          },
-          {
-            "item": "minecraft:bowl"
-          }
-        ],
-        "result": {
-          "id": "minecraft-redux:bokguk",
           "count": 1
         }
       }
@@ -5438,32 +5169,6 @@
       }
     },
     {
-      "id": "minecraft-redux:food/crafting/golden_apple_empanada",
-      "unlock": "minecraft:golden_apple",
-      "data": {
-        "type": "minecraft:crafting_shapeless",
-        "category": "misc",
-        "ingredients": [
-          {
-            "item": "minecraft:golden_apple"
-          },
-          {
-            "item": "minecraft:sugar"
-          },
-          {
-            "item": "minecraft:glowstone_dust"
-          },
-          {
-            "item": "minecraft-redux:dough"
-          }
-        ],
-        "result": {
-          "id": "minecraft-redux:golden_apple_empanada",
-          "count": 1
-        }
-      }
-    },
-    {
       "id": "minecraft-redux:food/crafting/golden_carrot",
       "unlock": "minecraft:gold_nugget",
       "data": {
@@ -5780,43 +5485,6 @@
       }
     },
     {
-      "id": "minecraft-redux:food/crafting/pad_thai",
-      "unlock": "minecraft-redux:dough",
-      "data": {
-        "type": "minecraft:crafting_shapeless",
-        "category": "misc",
-        "ingredients": [
-          {
-            "item": "minecraft-redux:dough"
-          },
-          [
-            {
-              "item": "minecraft-redux:cooked_fish"
-            },
-            {
-              "item": "minecraft-redux:cooked_large_fish"
-            }
-          ],
-          {
-            "item": "minecraft:sugar"
-          },
-          {
-            "item": "minecraft:carrot"
-          },
-          {
-            "tag": "minecraft-redux:eggs"
-          },
-          {
-            "item": "minecraft:bowl"
-          }
-        ],
-        "result": {
-          "id": "minecraft-redux:pad_thai",
-          "count": 1
-        }
-      }
-    },
-    {
       "id": "minecraft-redux:food/crafting/pickled_mushrooms",
       "unlock": "minecraft:brown_mushroom",
       "data": {
@@ -5859,37 +5527,6 @@
         "result": {
           "id": "minecraft-redux:pickled_tomatoes",
           "count": 1
-        }
-      }
-    },
-    {
-      "id": "minecraft-redux:food/crafting/pupusa",
-      "unlock": "minecraft-redux:dough",
-      "data": {
-        "type": "minecraft:crafting_shapeless",
-        "category": "misc",
-        "ingredients": [
-          {
-            "item": "minecraft-redux:dough"
-          },
-          {
-            "item": "minecraft-redux:cheese"
-          },
-          {
-            "item": "minecraft-redux:oil"
-          },
-          [
-            {
-              "item": "minecraft:cooked_porkchop"
-            },
-            {
-              "item": "minecraft:cooked_chicken"
-            }
-          ]
-        ],
-        "result": {
-          "id": "minecraft-redux:pupusa",
-          "count": 4
         }
       }
     },
@@ -6352,23 +5989,6 @@
         },
         "result": {
           "id": "minecraft-redux:grilled_tomatoes",
-          "count": 1
-        }
-      }
-    },
-    {
-      "id": "minecraft-redux:food/oven/honey_ginger_tea",
-      "unlock": "minecraft:honey_bottle",
-      "data": {
-        "type": "minecraft:smelting",
-        "category": "food",
-        "cookingtime": 100,
-        "experience": 0.35,
-        "ingredient": {
-          "item": "minecraft:honey_bottle"
-        },
-        "result": {
-          "id": "minecraft-redux:honey_ginger_tea",
           "count": 1
         }
       }

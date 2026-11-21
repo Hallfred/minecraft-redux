@@ -172,19 +172,6 @@
         }
       }
     },
-    "minecraft-redux:echo_fish": {
-      "trigger": "minecraft:fishing_rod_hooked",
-      "conditions": {
-        "item": {
-          "items": [
-            "minecraft-redux:echo_fish"
-          ]
-        },
-        "entity": {
-          "type": "minecraft:fishing_bobber"
-        }
-      }
-    },
     "minecraft-redux:freshwater_eel": {
       "trigger": "minecraft:fishing_rod_hooked",
       "conditions": {
@@ -651,9 +638,6 @@
     ],
     [
       "minecraft-redux:crappie"
-    ],
-    [
-      "minecraft-redux:echo_fish"
     ],
     [
       "minecraft-redux:freshwater_eel"

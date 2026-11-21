@@ -46,7 +46,6 @@ final class ReduxMobTranslations {
         builder.add("item.minecraft-redux.totem_of_illusion", "Totem of Illusion");
         builder.add("minecraft-redux.totem_trigger_tooltip", "Triggers when taking damage and health falls below half of your max health.");
         builder.add("item.minecraft-redux.wildfire_crown", "Wildfire Crown");
-        builder.add("item.minecraft-redux.wildfire_crown_fragment", "Wildfire Crown Fragment");
         builder.add("item.minecraft.potion.effect.reaching", "Potion of Reaching");
         builder.add("item.minecraft.splash_potion.effect.reaching", "Splash Potion of Reaching");
         builder.add("item.minecraft.lingering_potion.effect.reaching", "Lingering Potion of Reaching");

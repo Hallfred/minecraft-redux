@@ -42,8 +42,6 @@
     "CactusFlowerMixin",
     "FarmAnimalVariantMixin",
     "FarmAnimalBreedingMixin",
-    "ChickenEggVariantMixin",
-    "HatchlingVariantMixin",
     "StrawBedSleepMixin",
     "CreeperMixin",
     "DrownedNautilusMixin",
