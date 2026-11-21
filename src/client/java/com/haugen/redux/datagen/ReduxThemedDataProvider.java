@@ -47,7 +47,6 @@ final class ReduxThemedDataProvider implements DataProvider {
             lang.addProperty("biome.minecraft-redux." + biome, title(biome));
         }
         lang.addProperty("effect.minecraft-redux.restoration", "Restoration");
-        lang.addProperty("entity.minecraft-redux.tumbleweed", "Tumbleweed");
         save("assets/minecraft-redux/lang/en_us.json", lang);
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
     }

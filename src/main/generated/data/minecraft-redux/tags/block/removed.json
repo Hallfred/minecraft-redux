@@ -86,10 +86,6 @@
       "required": false
     },
     {
-      "id": "minecraft-redux:ash",
-      "required": false
-    },
-    {
       "id": "minecraft:birch_wood",
       "required": false
     },
@@ -115,10 +111,6 @@
     },
     {
       "id": "minecraft:brown_concrete_powder",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:charred_wood",
       "required": false
     },
     {

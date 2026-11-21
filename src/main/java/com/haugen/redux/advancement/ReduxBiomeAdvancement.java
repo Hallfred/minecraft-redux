@@ -2,7 +2,6 @@ package com.haugen.redux.advancement;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import com.haugen.redux.content.removal.ReduxWorldgenRemovalPolicy;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.biome.Biomes;
 
@@ -16,8 +15,6 @@ public final class ReduxBiomeAdvancement {
         var criteria = new JsonObject();
         var requirements = new JsonArray();
         biomes.filter(id -> !id.equals(Biomes.THE_VOID.location()))
-                // Retired entries remain registered for old saves but no longer generate.
-                .filter(id -> !ReduxWorldgenRemovalPolicy.INSTANCE.biomes().containsKey(id))
                 .sorted().forEach(id -> {
                     var location = new JsonObject();
                     location.addProperty("biomes", id.toString());

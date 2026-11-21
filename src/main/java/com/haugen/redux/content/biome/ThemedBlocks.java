@@ -60,7 +60,6 @@ public final class ThemedBlocks {
         return BlockRegistration.withItem(name, block);
     }
     public static void register() {
-        com.haugen.redux.content.removal.RetiredBiomeContent.register();
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(entries -> ALL.values().forEach(entries::accept));
     }
 

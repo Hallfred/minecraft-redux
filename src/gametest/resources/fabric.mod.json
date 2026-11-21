@@ -9,7 +9,6 @@
       "com.haugen.redux.BlocksetGameTests",
       "com.haugen.redux.DropIntegrationGameTests",
       "com.haugen.redux.ArchitectureGameTests",
-      "com.haugen.redux.BiomeRemovalGameTests",
       "com.haugen.redux.ContentRemovalGameTests",
       "com.haugen.redux.CommandVisibilityGameTests",
       "com.haugen.redux.AdvancementGameTests",

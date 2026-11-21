@@ -14,13 +14,8 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.FarmBlock;
@@ -36,12 +31,6 @@ public final class BiomeEnvironment {
                     return true;
                 }
             });
-    // Registry compatibility for existing entities; Golden Wilds no longer spawns tumbleweeds.
-    public static final EntityType<Tumbleweed> TUMBLEWEED = Registry.register(BuiltInRegistries.ENTITY_TYPE,
-            MinecraftRedux.id("tumbleweed"), com.haugen.redux.registry.EntityTypeRegistration.build(
-                    EntityType.Builder.of(Tumbleweed::new, MobCategory.MISC)
-                            .sized(0.5F, 0.5F).clientTrackingRange(8).updateInterval(3), "minecraft-redux:tumbleweed"));
-
     public static void register() {
         UseBlockCallback.EVENT.register((player, world, hand, hit) -> {
             BlockPos pos = hit.getBlockPos();
@@ -83,23 +72,5 @@ public final class BiomeEnvironment {
         }
     }
 
-    /** Item rendering supplies a temporary dead-bush appearance; this is a bounded, moving entity. */
-    public static class Tumbleweed extends ItemEntity {
-        public Tumbleweed(EntityType<? extends ItemEntity> type, Level level) {
-            super(type, level);
-            setItem(new ItemStack(Items.DEAD_BUSH));
-            getItem().set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.translatable("entity.minecraft-redux.tumbleweed"));
-            setNeverPickUp();
-        }
-        @Override public void tick() {
-            super.tick();
-            if (!level().isClientSide) {
-                if (tickCount > 1200 || isInWater()) { discard(); return; }
-                double wind = 0.10 + 0.04 * Math.sin((level().getGameTime() + getId()) * 0.02);
-                setDeltaMovement(wind, onGround() ? 0.19 : getDeltaMovement().y, wind * 0.55);
-                hasImpulse = true;
-            }
-        }
-    }
     private BiomeEnvironment() {}
 }

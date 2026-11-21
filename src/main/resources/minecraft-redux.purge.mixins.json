@@ -6,7 +6,6 @@
     "defaultRequire": 1
   },
   "mixins": [
-    "RemovedBiomesMixin",
     "RemovedCommandBuildContextMixin",
     "RemovedConcreteHardeningMixin",
     "RemovedEntityMixin",

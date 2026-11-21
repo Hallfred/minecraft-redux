@@ -108,7 +108,6 @@ final class ReduxContentValidation {
         var registry = registries.registryOrThrow(Registries.BIOME);
         var loaded = registry.keySet().stream().filter(id -> id.getNamespace().equals(MinecraftRedux.MOD_ID))
                 .collect(java.util.stream.Collectors.toSet());
-        loaded.removeAll(com.haugen.redux.content.removal.ReduxWorldgenRemovalPolicy.INSTANCE.biomes().keySet());
         if (!loaded.equals(catalog.keySet())) throw new IllegalStateException("Biome tag catalog must cover exactly the authored biomes");
         catalog.forEach((id, entry) -> {
             if (!registry.containsKey(entry.vanillaSource())) throw new IllegalStateException("Unknown tag-inheritance biome " + entry.vanillaSource());

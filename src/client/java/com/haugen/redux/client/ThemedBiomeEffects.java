@@ -5,10 +5,8 @@ import com.haugen.redux.content.biome.ThemedBlocks;
 import com.haugen.redux.registry.ReduxBiomes;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.entity.ItemEntityRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -49,7 +47,6 @@ public final class ThemedBiomeEffects {
         if (mist < 0.0001F) mist = 0;
     }
     public static void register() {
-        EntityRendererRegistry.register(BiomeEnvironment.TUMBLEWEED, ItemEntityRenderer::new);
         BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), ThemedBlocks.BLUE_GROTTO_FLOWER);
         BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), ThemedBlocks.YELLOW_SHRUB,
                 ThemedBlocks.ORANGE_SHRUB, ThemedBlocks.STUNTED_RED_SHRUB);

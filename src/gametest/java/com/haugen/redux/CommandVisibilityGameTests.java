@@ -57,7 +57,6 @@ public class CommandVisibilityGameTests implements FabricGameTest {
         var context = CommandBuildContext.simple(world.registryAccess(), world.enabledFeatures());
         reject(helper, ResourceOrTagKeyArgument.resourceOrTagKey(Registries.STRUCTURE), "minecraft:bastion_remnant");
         reject(helper, ResourceKeyArgument.key(Registries.STRUCTURE), "minecraft:mansion");
-        reject(helper, ResourceKeyArgument.key(Registries.CONFIGURED_FEATURE), "minecraft:ore_andesite");
         reject(helper, ItemArgument.item(context), "minecraft:acacia_boat");
         reject(helper, ItemArgument.item(context), "minecraft:phantom_spawn_egg");
         reject(helper, BlockStateArgument.block(context), "minecraft:acacia_log[axis=x]");

@@ -30,13 +30,6 @@ public final class ReduxContentPurgeProvider implements DataProvider {
         this.output = output;
     }
 
-    private static JsonObject noOpFeature() {
-        JsonObject result = new JsonObject();
-        result.addProperty("type", "minecraft:no_op");
-        result.add("config", new JsonObject());
-        return result;
-    }
-
     private static JsonObject readRequiredJson(ResourceLocation id, String directory) {
         String path = "/data/" + id.getNamespace() + "/" + directory + "/" + id.getPath() + ".json";
         try (InputStream stream = ReduxContentPurgeProvider.class.getResourceAsStream(path)) {
@@ -56,27 +49,10 @@ public final class ReduxContentPurgeProvider implements DataProvider {
         writes.add(writeTag(cache, "item", policy.effectiveItems()));
         writes.add(writeTag(cache, "block", policy.blocks()));
         ReduxWorldgenRemovalPolicy worldgen = ReduxWorldgenRemovalPolicy.INSTANCE;
-        worldgen.biomes().forEach((id, replacement) -> {
-            if (!id.getNamespace().equals(MinecraftRedux.MOD_ID)) return;
-            // Existing chunks and inline biome palettes still decode these IDs.
-            JsonObject biome = readRequiredJson(replacement, "worldgen/biome");
-            biome.add("carvers", new JsonObject());
-            biome.add("features", new JsonArray());
-            writes.add(DataProvider.saveStable(cache, biome, dataPath(id, "worldgen/biome")));
-        });
         for (ResourceLocation id : worldgen.structures()) {
             JsonObject structure = readRequiredJson(id, "worldgen/structure");
             structure.add("biomes", new JsonArray());
             writes.add(DataProvider.saveStable(cache, structure, dataPath(id, "worldgen/structure")));
-        }
-        for (ResourceLocation id : worldgen.configuredFeatures()) {
-            writes.add(DataProvider.saveStable(cache, noOpFeature(), dataPath(id, "worldgen/configured_feature")));
-        }
-        for (ResourceLocation id : worldgen.placedFeatures()) {
-            JsonObject placed = new JsonObject();
-            placed.add("feature", noOpFeature());
-            placed.add("placement", new JsonArray());
-            writes.add(DataProvider.saveStable(cache, placed, dataPath(id, "worldgen/placed_feature")));
         }
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
     }

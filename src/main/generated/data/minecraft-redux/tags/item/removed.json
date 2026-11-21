@@ -86,10 +86,6 @@
       "required": false
     },
     {
-      "id": "minecraft-redux:ash",
-      "required": false
-    },
-    {
       "id": "minecraft:birch_wood",
       "required": false
     },
@@ -131,10 +127,6 @@
     },
     {
       "id": "minecraft:buried_trial_chambers_map",
-      "required": false
-    },
-    {
-      "id": "minecraft-redux:charred_wood",
       "required": false
     },
     {
@@ -417,10 +409,7 @@
       "id": "minecraft:panda_spawn_egg",
       "required": false
     },
-    {
-      "id": "minecraft-redux:petrified_shard",
-      "required": false
-    },
+,
     {
       "id": "minecraft:phantom_membrane",
       "required": false

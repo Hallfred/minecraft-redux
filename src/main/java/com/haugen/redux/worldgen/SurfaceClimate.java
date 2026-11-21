@@ -47,8 +47,7 @@ public final class SurfaceClimate {
         this.state = state;
         this.settings = settings;
         this.seed = seed;
-        var parameters = com.haugen.redux.content.removal.ReduxWorldgenRemovalPolicy.INSTANCE.replaceBiomes(
-                ((com.haugen.redux.mixin.MultiNoiseBiomeSourceAccessor) source).redux$parameters());
+        var parameters = ((com.haugen.redux.mixin.MultiNoiseBiomeSourceAccessor) source).redux$parameters();
         var surface = parameters.values().stream().filter(entry -> entry.getFirst().depth().min() <= 0).toList();
         hasSurfacePalette = !surface.isEmpty();
         // Explicit cave-only datapacks retain their chosen palette.

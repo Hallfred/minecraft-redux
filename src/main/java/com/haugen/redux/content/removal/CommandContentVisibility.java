@@ -24,22 +24,18 @@ import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Stream;
 
-/** Filters command lookups only; saved data, codecs and world registries keep their compatibility entries. */
+/** Filters command lookups for removed content. */
 public final class CommandContentVisibility {
     public static boolean filters(ResourceKey<?> registry) {
         return !registry.equals(Registries.BIOME) && !registry.equals(Registries.STRUCTURE)
                 && !registry.equals(Registries.ITEM) && !registry.equals(Registries.BLOCK)
-                && !registry.equals(Registries.ENTITY_TYPE) && !registry.equals(Registries.CONFIGURED_FEATURE)
-                && !registry.equals(Registries.PLACED_FEATURE);
+                && !registry.equals(Registries.ENTITY_TYPE);
     }
 
     public static boolean hidden(ResourceKey<?> registry, ResourceLocation id, Object value) {
         var worldgen = ReduxWorldgenRemovalPolicy.INSTANCE;
-        if (registry.equals(Registries.BIOME)) return worldgen.biomes().containsKey(id);
         if (registry.equals(Registries.STRUCTURE)) return worldgen.structures().contains(id)
                 || value instanceof Structure structure && structure.biomes().size() == 0;
-        if (registry.equals(Registries.CONFIGURED_FEATURE)) return worldgen.configuredFeatures().contains(id);
-        if (registry.equals(Registries.PLACED_FEATURE)) return worldgen.placedFeatures().contains(id);
         var content = ReduxContentRemovalPolicy.INSTANCE;
         if (registry.equals(Registries.ITEM)) return content.effectiveItems().contains(id);
         if (registry.equals(Registries.BLOCK)) return content.blocks().contains(id);

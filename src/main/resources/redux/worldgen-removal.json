@@ -39,34 +39,6 @@
     "minecraft:village/plains/town_centers/plains_meeting_point_2": "minecraft-redux:village/plains/town_centers/meeting_point_1",
     "minecraft:village/plains/town_centers/plains_meeting_point_3": "minecraft-redux:village/plains/town_centers/meeting_point_2"
   },
-  "biomes": {
-    "minecraft:savanna": "minecraft:forest",
-    "minecraft:savanna_plateau": "minecraft:plains",
-    "minecraft:windswept_savanna": "minecraft:forest",
-    "minecraft:snowy_beach": "minecraft:stony_shore",
-    "minecraft-redux:cypress_fields": "minecraft:forest",
-    "minecraft-redux:grapevine_fields": "minecraft-redux:brushland",
-    "minecraft-redux:lavender_forest": "minecraft:flower_forest",
-    "minecraft-redux:lavender_valley": "minecraft:meadow",
-    "minecraft-redux:moonlight_grove": "minecraft:dark_forest",
-    "minecraft-redux:moonlight_valley": "minecraft:meadow",
-    "minecraft-redux:scorched_dunes": "minecraft:desert",
-    "minecraft-redux:warped_mesa": "minecraft-redux:mirage_isles",
-    "minecraft-redux:windswept_spires": "minecraft:windswept_hills",
-    "minecraft-redux:cave/crystal_caves": "minecraft:lush_caves",
-    "minecraft-redux:cave/deep_caves": "minecraft:deep_dark",
-    "minecraft-redux:cave/desert_caves": "minecraft:dripstone_caves",
-    "minecraft-redux:cave/frostfire_caves": "minecraft-redux:cave/ice_caves",
-    "minecraft-redux:cave/fungal_caves": "minecraft:lush_caves",
-    "minecraft-redux:cave/tuff_caves": "minecraft:dripstone_caves",
-    "minecraft-redux:cave/underground_jungle": "minecraft:lush_caves"
-  },
-  "configured_features": [
-    "minecraft:ore_diorite",
-    "minecraft:ore_andesite",
-    "minecraft:ore_granite"
-  ],
-  "placed_features": [],
   "block_replacements": {
     "minecraft:acacia_log": "minecraft:oak_log",
     "minecraft:acacia_wood": "minecraft:oak_log",
@@ -186,8 +158,6 @@
     "minecraft:acacia_leaves": "minecraft:oak_leaves",
     "minecraft:acacia_sapling": "minecraft:oak_sapling",
     "minecraft:potted_acacia_sapling": "minecraft:potted_oak_sapling",
-    "minecraft:deepslate_copper_ore": "minecraft:deepslate",
-    "minecraft-redux:ash": "minecraft:gravel",
-    "minecraft-redux:charred_wood": "minecraft:basalt"
+    "minecraft:deepslate_copper_ore": "minecraft:deepslate"
   }
 }
