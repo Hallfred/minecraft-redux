@@ -104,7 +104,7 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
                 case LIMESTONE_SPRING, GEOTHERMAL_SPRING -> spring(level, center, component == Component.GEOTHERMAL_SPRING, noise, allowed);
                 case GEYSER_SPRING -> {
                     if (center.getY() >= 64 && center.getY() <= 140 && natural(level.getBlockState(center.below())))
-                        pool(level, center, Blocks.CALCITE, true, PoolShape.SPRING, noise, allowed);
+                        pool(level, center, Blocks.SMOOTH_BASALT, true, PoolShape.SPRING, noise, allowed);
                 }
                 case SULFUR_POOL, SULFUR_SHELF_POOL -> {
                     if (center.getY() > level.getSeaLevel() && center.getY() < level.getMaxBuildHeight() - 12)

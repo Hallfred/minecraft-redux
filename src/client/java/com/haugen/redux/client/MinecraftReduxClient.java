@@ -12,6 +12,7 @@ import com.haugen.redux.client.event.RegisterParticlesEvent;
 import com.haugen.redux.client.particle.FreezingTotemParticle;
 import com.haugen.redux.client.particle.FireflyParticle;
 import com.haugen.redux.client.particle.IllusionTotemParticle;
+import com.haugen.redux.client.particle.GeyserParticles;
 import com.haugen.redux.client.util.TotemEffects;
 import com.haugen.redux.content.plant.ReduxPlants;
 import com.haugen.redux.content.drop.DropBlocks;
@@ -42,6 +43,10 @@ public class MinecraftReduxClient implements ClientModInitializer {
             event.register(ReduxParticleTypes.TOTEM_OF_FREEZING.get(), FreezingTotemParticle.Factory::new);
             event.register(ReduxParticleTypes.TOTEM_OF_ILLUSION.get(), IllusionTotemParticle.Factory::new);
             event.register(ReduxParticleTypes.FIREFLY.get(), FireflyParticle.Factory::new);
+            event.register(ReduxParticleTypes.GEYSER.get(), sprites -> new GeyserParticles.EruptionProvider());
+            event.register(ReduxParticleTypes.GEYSER_PLUME.get(), GeyserParticles.PlumeProvider::new);
+            event.register(ReduxParticleTypes.GEYSER_BASE.get(), GeyserParticles.BaseProvider::new);
+            event.register(ReduxParticleTypes.GEYSER_POOF.get(), GeyserParticles.BaseProvider::new);
         });
 
     }

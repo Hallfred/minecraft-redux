@@ -1,13 +1,1 @@
-{
-  "feature": "minecraft-redux:taiga/siberian/tall_tree",
-  "placement": [
-    {
-      "type": "minecraft:count",
-      "count": {
-        "type": "minecraft:uniform",
-        "min_inclusive": 1,
-        "max_inclusive": 4
-      }
-    }
-  ]
-}
+{  "feature": "minecraft-redux:taiga/siberian/tall_tree",  "placement": [    {      "type": "minecraft:count",      "count": {        "type": "minecraft:uniform",        "min_inclusive": 1,        "max_inclusive": 4      }    }  ]}

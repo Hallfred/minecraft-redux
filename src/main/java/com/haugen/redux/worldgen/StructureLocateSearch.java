@@ -56,7 +56,7 @@ public final class StructureLocateSearch {
         ServerWorldEvents.UNLOAD.register((server, level) -> cancel(level));
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
             var searches = SEARCHES.remove(server);
-            if (searches != null) searches.forEach(search -> search.cancel());
+            if (searches != null) searches.forEach(Search::cancel);
         });
     }
 

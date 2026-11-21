@@ -3229,7 +3229,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:yellowstone",
+      "biome": "minecraft-redux:taiga_basin",
       "parameters": {
         "continentalness": [0.03, 0.62],
         "depth": [-0.005, 0],
@@ -4813,7 +4813,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:yellowstone",
+      "biome": "minecraft-redux:taiga_basin",
       "parameters": {
         "continentalness": [0.62, 1],
         "depth": [-0.005, 0],
@@ -8353,7 +8353,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:yellowstone",
+      "biome": "minecraft-redux:taiga_basin",
       "parameters": {
         "continentalness": [-0.11, 0.03],
         "depth": [-0.005, 0],
@@ -8941,7 +8941,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:yellowstone",
+      "biome": "minecraft-redux:taiga_basin",
       "parameters": {
         "continentalness": [0.03, 0.3],
         "depth": [-0.005, 0],
@@ -10249,7 +10249,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:yellowstone",
+      "biome": "minecraft-redux:taiga_basin",
       "parameters": {
         "continentalness": [0.03, 0.62],
         "depth": [-0.005, 0],
@@ -11221,7 +11221,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:yellowstone",
+      "biome": "minecraft-redux:taiga_basin",
       "parameters": {
         "continentalness": [0.62, 1],
         "depth": [-0.005, 0],

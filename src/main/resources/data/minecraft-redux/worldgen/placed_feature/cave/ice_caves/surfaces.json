@@ -1,4 +1,6 @@
 {
   "feature": "minecraft-redux:cave/ice_caves/surfaces",
-  "placement": []
+  "placement": [
+    { "type": "minecraft:biome" }
+  ]
 }

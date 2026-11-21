@@ -1,9 +1,1 @@
-{
-  "feature": "minecraft-redux:swamp/ice/small/swamp_special_small",
-  "placement": [
-    {
-      "type": "minecraft:count",
-      "count": 8
-    }
-  ]
-}
+{  "feature": "minecraft-redux:swamp/ice/small/swamp_special_small",  "placement": [    {      "type": "minecraft:count",      "count": 8    }  ]}

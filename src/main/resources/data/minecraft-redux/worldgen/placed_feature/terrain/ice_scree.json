@@ -1,4 +1,6 @@
 {
   "feature": "minecraft-redux:terrain/ice_scree",
-  "placement": []
+  "placement": [
+    { "type": "minecraft:biome" }
+  ]
 }

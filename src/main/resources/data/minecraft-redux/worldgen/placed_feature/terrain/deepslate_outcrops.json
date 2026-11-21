@@ -1,4 +1,6 @@
 {
   "feature": "minecraft-redux:terrain/deepslate_outcrops",
-  "placement": []
+  "placement": [
+    { "type": "minecraft:biome" }
+  ]
 }

@@ -1,4 +1,6 @@
 {
   "feature": "minecraft-redux:terrain/marble_grottos",
-  "placement": []
+  "placement": [
+    { "type": "minecraft:biome" }
+  ]
 }

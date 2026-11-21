@@ -1,4 +1,6 @@
 {
   "feature": "minecraft-redux:terrain/snow_drifts",
-  "placement": []
+  "placement": [
+    { "type": "minecraft:biome" }
+  ]
 }

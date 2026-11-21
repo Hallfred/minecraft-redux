@@ -1,4 +1,6 @@
 {
   "feature": "minecraft-redux:terrain/cliff_soil",
-  "placement": []
+  "placement": [
+    { "type": "minecraft:biome" }
+  ]
 }

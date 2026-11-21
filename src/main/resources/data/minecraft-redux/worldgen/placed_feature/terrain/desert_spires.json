@@ -1,4 +1,6 @@
 {
   "feature": "minecraft-redux:terrain/desert_spires",
-  "placement": []
+  "placement": [
+    { "type": "minecraft:biome" }
+  ]
 }

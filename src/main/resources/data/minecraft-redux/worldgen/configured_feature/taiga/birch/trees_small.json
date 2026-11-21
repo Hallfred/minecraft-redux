@@ -5,7 +5,7 @@
     "features": [
       {
         "chance": 0.01,
-        "feature": "minecraft-redux:yellowstone/birch"
+        "feature": "minecraft-redux:taiga_basin/birch"
       },
       {
         "chance": 0.11,
@@ -17,7 +17,7 @@
       },
       {
         "chance": 0.2,
-        "feature": "minecraft-redux:yellowstone/birch_alt"
+        "feature": "minecraft-redux:taiga_basin/birch_alt"
       },
       {
         "chance": 0.25,

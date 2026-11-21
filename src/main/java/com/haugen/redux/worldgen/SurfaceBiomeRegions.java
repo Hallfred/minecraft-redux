@@ -39,7 +39,7 @@ final class SurfaceBiomeRegions {
             "frozen_shore", "mud_beach", "tropical_beach",
             "frozen_cliffs", "basalt_cliffs", "marble_cliffs",
             "valley_clearing", "birch_taiga", "lichen_woodlands", "bamboo_wetlands",
-            "emerald_peaks", "yellowstone", "desert_oasis");
+            "emerald_peaks", "taiga_basin", "desert_oasis");
     private static final Set<String> CUSTOM_DRY = Set.of("ancient_sands", "desert_spires",
             "desert_oasis", "sandstone_valley", "canyon", "sulfur_crags", "coniferous_badlands");
     private static final Set<ResourceKey<Biome>> DRY = Set.of(Biomes.DESERT, Biomes.BADLANDS,

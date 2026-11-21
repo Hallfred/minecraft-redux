@@ -37,8 +37,8 @@ public final class ReduxBiomePlacement {
                     Climate.quantizeCoord(0.4F), weirdness.max()}) {
                 if (end <= start || end > weirdness.max()) continue;
                 var selected = select(original, t, h, Climate.unquantizeCoord((start + end) / 2));
-                for (float depth : new float[]{0, 1}) output.accept(Pair.of(Climate.parameters(temperature,
-                        humidity, continents, erosion, Climate.Parameter.point(depth), new Climate.Parameter(start, end), offset), selected));
+                output.accept(Pair.of(Climate.parameters(temperature, humidity, continents, erosion,
+                        Climate.Parameter.point(0), new Climate.Parameter(start, end), offset), selected));
                 start = end;
             }
             return true;
@@ -66,10 +66,12 @@ public final class ReduxBiomePlacement {
         if (taiga(original) && w > 0.15F && w < 0.65F)
             return w >= 0.25F && w <= 0.55F ? ReduxBiomes.TUNDRA : ReduxBiomes.LICHEN_WOODLANDS;
         if (original.equals(Biomes.SWAMP)) {
+            if (t < -0.15F) return t < -0.45F ? Biomes.SNOWY_TAIGA : Biomes.TAIGA;
             if (w < -0.15F) return ReduxBiomes.MARSH;
             if (t >= 0.2F && w > 0.15F) return ReduxBiomes.BAMBOO_WETLANDS;
         }
         if (original.equals(Biomes.MANGROVE_SWAMP)) {
+            if (t < 0.15F) return t < -0.15F ? Biomes.SNOWY_TAIGA : Biomes.PLAINS;
             if (w < -0.15F) return ReduxBiomes.TROPICAL_BASIN;
             if (w > 0.15F) return ReduxBiomes.BAMBOO_WETLANDS;
         }

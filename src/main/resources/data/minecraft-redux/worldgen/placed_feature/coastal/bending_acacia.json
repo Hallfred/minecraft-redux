@@ -1,13 +1,1 @@
-{
-  "feature": "minecraft-redux:coastal/bending_acacia",
-  "placement": [
-    {
-      "type": "minecraft:count",
-      "count": {
-        "type": "minecraft:uniform",
-        "min_inclusive": 1,
-        "max_inclusive": 1
-      }
-    }
-  ]
-}
+{  "feature": "minecraft-redux:coastal/bending_acacia",  "placement": [    {      "type": "minecraft:count",      "count": {        "type": "minecraft:uniform",        "min_inclusive": 1,        "max_inclusive": 1      }    }  ]}

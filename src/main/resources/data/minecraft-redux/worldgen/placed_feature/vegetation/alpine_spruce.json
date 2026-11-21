@@ -1,4 +1,6 @@
 {
   "feature": "minecraft-redux:vegetation/alpine_spruce",
-  "placement": []
+  "placement": [
+    { "type": "minecraft:biome" }
+  ]
 }

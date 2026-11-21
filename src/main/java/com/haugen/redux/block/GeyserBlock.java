@@ -1,6 +1,8 @@
 package com.haugen.redux.block;
 
 import com.mojang.serialization.MapCodec;
+import com.haugen.redux.particle.GeyserParticleOptions;
+import com.haugen.redux.registry.ReduxParticleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -68,7 +70,7 @@ public final class GeyserBlock extends Block {
         BlockPos support = pos.below();
         int delay = 10;
         if (level.getFluidState(support).isSourceOfType(Fluids.LAVA)) {
-            erupt(level, pos, surface, depth, level.getGameTime() % 8 == 0);
+            erupt(level, pos, surface, depth, level.getGameTime() % 20 == 0);
             delay = 1;
         } else if (level.getBlockState(support).is(Blocks.MAGMA_BLOCK)) {
             int eruptionTicks = 20 * depth;
@@ -76,7 +78,7 @@ public final class GeyserBlock extends Block {
             // Offset nearby vents and keep their cycles consistent across chunk reloads.
             long phase = Math.floorMod(level.getGameTime() + Mth.getSeed(pos), dormantTicks + eruptionTicks);
             if (phase < eruptionTicks) {
-                erupt(level, pos, surface, depth, phase % 8 == 0);
+                erupt(level, pos, surface, depth, phase % 20 == 0);
                 delay = 1;
             } else {
                 ventGas(level, surface);
@@ -128,8 +130,8 @@ public final class GeyserBlock extends Block {
             launch(entity);
         }
         if (showPlume) {
-            level.sendParticles(ParticleTypes.CLOUD, surface.getX() + 0.5, surface.getY() + 0.15,
-                    surface.getZ() + 0.5, 10, 0.2, 0.15, 0.2, 0.13);
+            level.sendParticles(new GeyserParticleOptions(ReduxParticleTypes.GEYSER.get(), depth),
+                    surface.getX() + 0.5, surface.getY(), surface.getZ() + 0.5, 1, 0, 0, 0, 0);
             if (level.getGameTime() % 40 < 8) {
                 level.playSound(null, surface, SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.BLOCKS, 1, 0.8F);
             }

@@ -1,6 +1,7 @@
 {
   "feature": "minecraft-redux:alternate_terracotta",
   "placement": [
+    { "type": "minecraft:biome" },
     {
       "type": "minecraft:height_range",
       "height": {

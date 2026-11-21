@@ -315,7 +315,7 @@
       "minecraft-redux:collections/snowy_plains"
     ]
   },
-  "yellowstone": {
+  "taiga_basin": {
     "vanilla_source": "minecraft:taiga",
     "tags": [
       "minecraft-redux:volcanic",

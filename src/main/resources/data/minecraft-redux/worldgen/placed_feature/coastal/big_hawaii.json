@@ -1,13 +1,1 @@
-{
-  "feature": "minecraft-redux:coastal/big_hawaii",
-  "placement": [
-    {
-      "type": "minecraft:count",
-      "count": {
-        "type": "minecraft:uniform",
-        "min_inclusive": 2,
-        "max_inclusive": 6
-      }
-    }
-  ]
-}
+{  "feature": "minecraft-redux:coastal/big_hawaii",  "placement": [    {      "type": "minecraft:count",      "count": {        "type": "minecraft:uniform",        "min_inclusive": 2,        "max_inclusive": 6      }    }  ]}

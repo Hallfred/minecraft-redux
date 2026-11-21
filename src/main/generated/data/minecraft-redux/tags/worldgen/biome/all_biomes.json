@@ -50,6 +50,7 @@
     "minecraft-redux:stone_ocean",
     "minecraft-redux:stony_spires",
     "minecraft-redux:sulfur_crags",
+    "minecraft-redux:taiga_basin",
     "minecraft-redux:temperate_highlands",
     "minecraft-redux:tropical_basin",
     "minecraft-redux:tropical_beach",
@@ -58,7 +59,6 @@
     "minecraft-redux:valley_clearing",
     "minecraft-redux:warm_river",
     "minecraft-redux:wintry_forest",
-    "minecraft-redux:wintry_lowlands",
-    "minecraft-redux:yellowstone"
+    "minecraft-redux:wintry_lowlands"
   ]
 }
