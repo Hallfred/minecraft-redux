@@ -2,6 +2,7 @@ package com.haugen.redux.datagen;
 
 import com.haugen.redux.content.biome.BiomeCatalog;
 import com.haugen.redux.content.drop.DropBlocks;
+import com.haugen.redux.block.CreakingHeartBlock.HeartState;
 
 import com.google.gson.*;
 import com.haugen.redux.MinecraftRedux;
@@ -458,26 +459,30 @@ final class ReduxContentProvider {
 
     private void creakingHeart() {
         var variants = new JsonObject();
-        for (boolean active : List.of(false, true)) {
-            String name = "creaking_heart" + (active ? "_active" : "");
+        for (HeartState heartState : HeartState.values()) {
+            String suffix = switch (heartState) {
+                case DISABLED -> "";
+                case DORMANT -> "_dormant";
+                case AWAKE -> "_awake";
+            };
+            String name = "creaking_heart" + (heartState == HeartState.AWAKE ? "_active" : suffix);
             asset("models/block/" + name, """
-                    {"parent":"minecraft:block/cube_column","textures":{"end":"minecraft-redux:block/creaking_heart_top_%s",
-                    "side":"minecraft-redux:block/creaking_heart_%s"}}
-                    """.formatted(active ? "awake" : "dormant", active ? "awake" : "dormant"));
+                    {"parent":"minecraft:block/cube_column","textures":{"end":"minecraft-redux:block/creaking_heart_top%s",
+                    "side":"minecraft-redux:block/%s"}}
+                    """.formatted(suffix, "creaking_heart" + suffix));
             for (String axis : List.of("x", "y", "z")) {
                 var variant = new JsonObject();
                 variant.addProperty("model", "minecraft-redux:block/" + name);
                 if (!axis.equals("y")) variant.addProperty("x", 90);
                 if (axis.equals("x")) variant.addProperty("y", 90);
-                variants.add("active=" + active + ",axis=" + axis, variant);
+                variants.add("axis=" + axis + ",state=" + heartState.getSerializedName(), variant);
             }
         }
         var state = new JsonObject();
         state.add("variants", variants);
         save("assets/minecraft-redux/blockstates/creaking_heart.json", state);
         asset("models/block/creaking_heart_item", """
-                {"parent":"minecraft:block/cube_column","textures":{"end":"minecraft-redux:block/creaking_heart_top",
-                "side":"minecraft-redux:block/creaking_heart"}}
+                {"parent":"minecraft-redux:block/creaking_heart"}
                 """);
         asset("models/item/creaking_heart", """
                 {"parent":"minecraft-redux:block/creaking_heart_item"}

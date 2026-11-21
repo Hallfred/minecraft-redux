@@ -17,6 +17,7 @@ import net.fabricmc.fabric.api.registry.CompostingChanceRegistry;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -57,7 +58,9 @@ public final class DropBlocks {
     public static final Block OPEN_EYEBLOSSOM = BlockRegistration.withItem("open_eyeblossom",
             new Eyeblossom(copy(Blocks.OXEYE_DAISY).randomTicks().lightLevel(state -> 2)));
     public static final Block CREAKING_HEART = BlockRegistration.withItem("creaking_heart",
-            new CreakingHeartBlock(copy(Blocks.OAK_LOG).lightLevel(state -> state.getValue(CreakingHeartBlock.ACTIVE) ? 4 : 0)));
+            new CreakingHeartBlock(copy(Blocks.OAK_LOG)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
+                    .lightLevel(state -> state.getValue(CreakingHeartBlock.STATE) == CreakingHeartBlock.HeartState.AWAKE ? 4 : 0)));
     public static final ResinClumpBlock RESIN_CLUMP = BlockRegistration.withItem("resin_clump",
             new ResinClumpBlock(copy(Blocks.GLOW_LICHEN).lightLevel(state -> 0)));
     public static final Block RESIN_BLOCK = BlockRegistration.withItem("resin_block", new Block(copy(Blocks.HONEYCOMB_BLOCK)));
@@ -219,6 +222,11 @@ public final class DropBlocks {
     }
 
     private static final class Eyeblossom extends GroundPlant {
+        private static final DustParticleOptions OPENING = new DustParticleOptions(
+                new org.joml.Vector3f(1.0F, 0.49F, 0.12F), 0.8F);
+        private static final DustParticleOptions CLOSING = new DustParticleOptions(
+                new org.joml.Vector3f(0.42F, 0.45F, 0.48F), 0.8F);
+
         Eyeblossom(Properties properties) {
             super(properties);
         }
@@ -230,9 +238,32 @@ public final class DropBlocks {
 
         @Override
         protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-            if (!level.dimensionType().hasFixedTime()) {
-                Block form = level.isNight() ? OPEN_EYEBLOSSOM : CLOSED_EYEBLOSSOM;
-                if (!state.is(form)) level.setBlockAndUpdate(pos, form.defaultBlockState());
+            updateForm(state, level, pos, random);
+        }
+
+        @Override
+        protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState previous, boolean moving) {
+            super.onPlace(state, level, pos, previous, moving);
+            if (level instanceof ServerLevel server && !state.is(previous.getBlock())
+                    && !server.dimensionType().hasFixedTime()) {
+                server.scheduleTick(pos, this, 10 + server.random.nextInt(30));
+            }
+        }
+
+        @Override
+        protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+            updateForm(state, level, pos, random);
+        }
+
+        private void updateForm(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+            if (level.dimensionType().hasFixedTime()) return;
+            boolean night = PaleGardenDaylight.isNight(level);
+            Block form = night ? OPEN_EYEBLOSSOM : CLOSED_EYEBLOSSOM;
+            if (state.is(form)) {
+                level.scheduleTick(pos, this, 60 + random.nextInt(60));
+            } else if (level.setBlockAndUpdate(pos, form.defaultBlockState())) {
+                level.sendParticles(night ? OPENING : CLOSING, pos.getX() + 0.5, pos.getY() + 0.45,
+                        pos.getZ() + 0.5, 5, 0.15, 0.18, 0.15, 0);
             }
         }
     }

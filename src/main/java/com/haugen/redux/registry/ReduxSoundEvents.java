@@ -18,6 +18,11 @@ public class ReduxSoundEvents {
     public static final RegistryEntry<SoundEvent> VULTURE_HURT = registerSoundEvent("entity.vulture.hurt");
     public static final RegistryEntry<SoundEvent> VULTURE_DEATH = registerSoundEvent("entity.vulture.death");
 
+    public static final RegistryEntry<SoundEvent> CREAKING_SPAWN = registerSoundEvent("entity.creaking.spawn");
+    public static final RegistryEntry<SoundEvent> CREAKING_FREEZE = registerSoundEvent("entity.creaking.freeze");
+    public static final RegistryEntry<SoundEvent> CREAKING_UNFREEZE = registerSoundEvent("entity.creaking.unfreeze");
+    public static final RegistryEntry<SoundEvent> CREAKING_TWITCH = registerSoundEvent("entity.creaking.twitch");
+
     public static final RegistryEntry<SoundEvent> GATOR_EGG_BREAK = registerSoundEvent("entity.alligator.egg_break");
     public static final RegistryEntry<SoundEvent> GATOR_EGG_CRACK = registerSoundEvent("entity.alligator.egg_crack");
     public static final RegistryEntry<SoundEvent> GATOR_EGG_HATCH = registerSoundEvent("entity.alligator.egg_hatch");

@@ -1186,6 +1186,27 @@
     ],
     "subtitle": "subtitles.minecraft-redux.entity.lizard.death"
   },
+  "entity.creaking.spawn": {
+    "sounds": ["minecraft-redux:mob/creaking/creaking_spawn"]
+  },
+  "entity.creaking.freeze": {
+    "sounds": [
+      "minecraft-redux:mob/creaking/creaking_freeze1",
+      "minecraft-redux:mob/creaking/creaking_freeze2",
+      "minecraft-redux:mob/creaking/creaking_freeze3",
+      "minecraft-redux:mob/creaking/creaking_freeze4"
+    ]
+  },
+  "entity.creaking.unfreeze": {
+    "sounds": [
+      "minecraft-redux:mob/creaking/creaking_unfreeze1",
+      "minecraft-redux:mob/creaking/creaking_unfreeze2",
+      "minecraft-redux:mob/creaking/creaking_unfreeze3"
+    ]
+  },
+  "entity.creaking.twitch": {
+    "sounds": ["minecraft-redux:mob/creaking/creaking_twitch"]
+  },
   "fishing.1_star": {
     "sounds": [
       "minecraft-redux:fishing/1_star"

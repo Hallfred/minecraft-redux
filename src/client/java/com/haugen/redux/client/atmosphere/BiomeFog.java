@@ -5,6 +5,8 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.FogRenderer;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.material.FogType;
 import net.minecraft.util.Mth;
 
@@ -12,20 +14,34 @@ import net.minecraft.util.Mth;
 public final class BiomeFog {
     private BiomeFog() {}
 
-    public static float mist(Camera camera, float partialTick) {
+    private static boolean applies(Camera camera) {
         var client = Minecraft.getInstance();
-        if (client.level == null || client.player == null || camera.getFluidInCamera() != FogType.NONE
-                || client.player.isSpectator() || client.player.hasEffect(net.minecraft.world.effect.MobEffects.BLINDNESS)
-                || client.player.hasEffect(net.minecraft.world.effect.MobEffects.DARKNESS)) return 0;
-        return ThemedBiomeEffects.tropicalMist(partialTick);
+        return client.level != null && client.player != null && camera.getFluidInCamera() == FogType.NONE
+                && !client.player.isSpectator() && !(camera.getEntity() instanceof LivingEntity living
+                && (living.hasEffect(MobEffects.BLINDNESS) || living.hasEffect(MobEffects.DARKNESS)));
     }
 
-    public static void apply(Camera camera, FogRenderer.FogMode mode, float distance, float partialTick) {
-        float mist = mist(camera, partialTick);
-        if (mist > 0 && mode == FogRenderer.FogMode.FOG_TERRAIN) {
-            float end = Math.min(RenderSystem.getShaderFogEnd(), 70);
-            RenderSystem.setShaderFogStart(Mth.lerp(mist, RenderSystem.getShaderFogStart(), Math.min(RenderSystem.getShaderFogStart(), end * 0.15F)));
-            RenderSystem.setShaderFogEnd(Mth.lerp(mist, RenderSystem.getShaderFogEnd(), end));
-        }
+    public static float tropicalMist(Camera camera, float partialTick) {
+        return applies(camera) ? ThemedBiomeEffects.tropicalMist(partialTick) : 0;
+    }
+
+    public static float paleMist(Camera camera, float partialTick) {
+        var config = AtmosphereConfig.INSTANCE;
+        return config.enabled && config.fog && applies(camera) ? ThemedBiomeEffects.paleGardenMist(partialTick) : 0;
+    }
+
+    public static void apply(Camera camera, FogRenderer.FogMode mode, float partialTick) {
+        if (mode != FogRenderer.FogMode.FOG_TERRAIN) return;
+        limitDistance(tropicalMist(camera, partialTick), 70, 0.15F);
+        limitDistance(paleMist(camera, partialTick), 24, 0.08F);
+    }
+
+    private static void limitDistance(float mist, float maxEnd, float startFraction) {
+        if (mist <= 0) return;
+        float start = RenderSystem.getShaderFogStart();
+        float end = RenderSystem.getShaderFogEnd();
+        float cappedEnd = Math.min(end, maxEnd);
+        RenderSystem.setShaderFogStart(Mth.lerp(mist, start, Math.min(start, cappedEnd * startFraction)));
+        RenderSystem.setShaderFogEnd(Mth.lerp(mist, end, cappedEnd));
     }
 }

@@ -10,10 +10,15 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
+import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
+import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 public class ReduxLootTableProvider extends FabricBlockLootTableProvider {
     public ReduxLootTableProvider(FabricDataOutput dataOutput, CompletableFuture<HolderLookup.Provider> registryLookup) {
@@ -23,8 +28,14 @@ public class ReduxLootTableProvider extends FabricBlockLootTableProvider {
     @Override
     public void generate() {
         DropBlocks.NATURAL_BLOCKS.stream().filter(block -> block != DropBlocks.WILDFLOWERS
-                        && block != DropBlocks.SHELF_MUSHROOM && block != DropBlocks.PALE_MOSS_CARPET)
+                        && block != DropBlocks.SHELF_MUSHROOM && block != DropBlocks.PALE_MOSS_CARPET
+                        && block != DropBlocks.CREAKING_HEART)
                 .forEach(this::dropSelf);
+        var fortune = registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
+        add(DropBlocks.CREAKING_HEART, block -> createSilkTouchDispatchTable(block,
+                applyExplosionDecay(block, LootItem.lootTableItem(DropBlocks.RESIN_CLUMP)
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 3)))
+                        .apply(ApplyBonusCount.addUniformBonusCount(fortune)))));
         add(DropBlocks.PALE_MOSS_CARPET, block -> LootTable.lootTable().withPool(LootPool.lootPool()
                 .add(applyExplosionDecay(block, LootItem.lootTableItem(block)
                         .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)

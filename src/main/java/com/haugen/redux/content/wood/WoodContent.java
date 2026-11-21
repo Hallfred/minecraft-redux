@@ -16,7 +16,7 @@ public final class WoodContent {
             TreeContent.register("palm", TreeContent.Profile.PALM, TreeContent.Assets.SIMPLE, "palm", net.minecraft.world.item.CreativeModeTabs.BUILDING_BLOCKS),
             WoodSet.Assets.uploaded("palm", Map.of()), WoodSet.Fallbacks.OAK));
     public static final WoodSet PALE_OAK = add(WoodSet.register("Pale Oak",
-            TreeContent.register("pale_oak", TreeContent.Profile.DECIDUOUS, TreeContent.Assets.OAK_TEMPLATE,
+            TreeContent.register("pale_oak", TreeContent.Profile.DARK_OAK, TreeContent.Assets.OAK_TEMPLATE,
                     "pale_oak_tree", CreativeModeTabs.NATURAL_BLOCKS),
             WoodSet.Assets.uploadedRoot("pale_oak", Map.of()), WoodSet.Fallbacks.OAK));
     public static final WoodSet POPLAR = add(WoodSet.register("Poplar",

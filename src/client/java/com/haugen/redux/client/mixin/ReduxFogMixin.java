@@ -34,10 +34,15 @@ public abstract class ReduxFogMixin {
         SkyHorizon.beginFrame();
         var fluid = camera.getFluidInCamera();
         if (fluid == FogType.NONE) {
-            float mist = BiomeFog.mist(camera, partialTick);
+            float mist = BiomeFog.tropicalMist(camera, partialTick);
             fogRed += (0.58F - fogRed) * mist;
             fogGreen += (0.72F - fogGreen) * mist;
             fogBlue += (0.68F - fogBlue) * mist;
+            float paleMist = BiomeFog.paleMist(camera, partialTick);
+            float gray = fogRed * 0.2126F + fogGreen * 0.7152F + fogBlue * 0.0722F;
+            fogRed = Mth.lerp(paleMist, fogRed, gray);
+            fogGreen = Mth.lerp(paleMist, fogGreen, gray);
+            fogBlue = Mth.lerp(paleMist, fogBlue, gray);
         } else if (fluid == FogType.WATER && redux$enabled(camera, level)) {
             float eyeDepth = WaterClarity.eyeDepth(level, camera);
             float depth = WaterClarity.deepFactor(eyeDepth);
@@ -52,7 +57,7 @@ public abstract class ReduxFogMixin {
     private static void redux$distanceFog(Camera camera, FogRenderer.FogMode mode, float renderDistance,
                                          boolean thickFog, float partialTick, CallbackInfo ci) {
         redux$applyDistanceFog(camera, mode, renderDistance, thickFog, partialTick);
-        BiomeFog.apply(camera, mode, renderDistance, partialTick);
+        BiomeFog.apply(camera, mode, partialTick);
         if (mode == FogRenderer.FogMode.FOG_TERRAIN) SkyHorizon.captureTerrainFog();
     }
 

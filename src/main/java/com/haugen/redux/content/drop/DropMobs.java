@@ -32,7 +32,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 
 public final class DropMobs {
     public static final EntityType<CreakingEntity> CREAKING = register("creaking",
-            EntityType.Builder.of(CreakingEntity::new, MobCategory.MONSTER).sized(0.72F, 2.65F).clientTrackingRange(8));
+            EntityType.Builder.of(CreakingEntity::new, MobCategory.MONSTER).sized(0.72F, 2.65F).fireImmune().clientTrackingRange(8));
     public static final EntityType<SulfurCubeEntity> SULFUR_CUBE = register("sulfur_cube",
             EntityType.Builder.of(SulfurCubeEntity::new, MobCategory.MONSTER).sized(0.65F, 0.65F).clientTrackingRange(8));
     public static final BlockEntityType<CreakingHeartBlock.Heart> HEART = Registry.register(

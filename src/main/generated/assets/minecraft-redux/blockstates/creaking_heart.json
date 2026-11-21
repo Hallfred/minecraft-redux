@@ -1,27 +1,39 @@
 {
   "variants": {
-    "active=false,axis=x": {
+    "axis=x,state=awake": {
+      "model": "minecraft-redux:block/creaking_heart_active",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=disabled": {
       "model": "minecraft-redux:block/creaking_heart",
       "x": 90,
       "y": 90
     },
-    "active=false,axis=y": {
+    "axis=x,state=dormant": {
+      "model": "minecraft-redux:block/creaking_heart_dormant",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,state=awake": {
+      "model": "minecraft-redux:block/creaking_heart_active"
+    },
+    "axis=y,state=disabled": {
       "model": "minecraft-redux:block/creaking_heart"
     },
-    "active=false,axis=z": {
+    "axis=y,state=dormant": {
+      "model": "minecraft-redux:block/creaking_heart_dormant"
+    },
+    "axis=z,state=awake": {
+      "model": "minecraft-redux:block/creaking_heart_active",
+      "x": 90
+    },
+    "axis=z,state=disabled": {
       "model": "minecraft-redux:block/creaking_heart",
       "x": 90
     },
-    "active=true,axis=x": {
-      "model": "minecraft-redux:block/creaking_heart_active",
-      "x": 90,
-      "y": 90
-    },
-    "active=true,axis=y": {
-      "model": "minecraft-redux:block/creaking_heart_active"
-    },
-    "active=true,axis=z": {
-      "model": "minecraft-redux:block/creaking_heart_active",
+    "axis=z,state=dormant": {
+      "model": "minecraft-redux:block/creaking_heart_dormant",
       "x": 90
     }
   }

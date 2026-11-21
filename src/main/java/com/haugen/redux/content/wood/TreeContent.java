@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 /** Tree members and their asset ownership belong to the same declaration as the building family. */
 public final class TreeContent {
     public enum Assets { SIMPLE, OAK_TEMPLATE }
-    public enum Profile { PALM, DECIDUOUS }
+    public enum Profile { PALM, DECIDUOUS, DARK_OAK }
     public enum Part {
         LOG("log", "oak_log"), WOOD("wood", "oak_wood"), LEAVES("leaves", "oak_leaves"),
         SAPLING("sapling", "oak_sapling"), POTTED_SAPLING("sapling", "potted_oak_sapling");
@@ -44,8 +44,10 @@ public final class TreeContent {
         var entries = new EnumMap<Part, Block>(Part.class);
         log = add(entries, Part.LOG, new RotatedPillarBlock(copy(Blocks.OAK_LOG)));
         leaves = add(entries, Part.LEAVES, new LeavesBlock(palm ? copy(Blocks.OAK_LEAVES).noOcclusion() : copy(Blocks.OAK_LEAVES)));
-        var grower = new TreeGrower(MinecraftRedux.id(name).toString(), Optional.empty(),
-                Optional.of(ResourceKey.create(Registries.CONFIGURED_FEATURE, MinecraftRedux.id(feature))), Optional.empty());
+        var tree = Optional.of(ResourceKey.create(Registries.CONFIGURED_FEATURE, MinecraftRedux.id(feature)));
+        var grower = profile == Profile.DARK_OAK
+                ? new TreeGrower(MinecraftRedux.id(name).toString(), tree, Optional.empty(), Optional.empty())
+                : new TreeGrower(MinecraftRedux.id(name).toString(), Optional.empty(), tree, Optional.empty());
         sapling = add(entries, Part.SAPLING, palm ? new PalmSaplingBlock(grower, copy(Blocks.OAK_SAPLING))
                 : new SaplingBlock(grower, copy(Blocks.OAK_SAPLING)));
         if (!palm) {
