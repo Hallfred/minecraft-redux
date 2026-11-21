@@ -64,12 +64,6 @@ public final class MobsContent {
             entries.accept(ReduxItems.BASS_BUCKET);
             entries.accept(ReduxItems.CATFISH_BUCKET);
         });
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(entries -> {
-            for (Item item : List.of(ReduxItems.BASS, ReduxItems.CATFISH,
-                    ReduxItems.LIZARD_TAIL, ReduxItems.COOKED_LIZARD_TAIL,
-                    ReduxItems.COOKED_EGG))
-                entries.accept(item);
-        });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(entries -> entries.accept(ReduxBlocks.ALLIGATOR_EGG));
 
         SpawnPlacements.register(ReduxEntities.BASS, SpawnPlacementTypes.IN_WATER,

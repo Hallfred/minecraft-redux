@@ -59,14 +59,7 @@ final class ReduxFoodProvider implements DataProvider {
             writes.add(DataProvider.saveStable(cache, model, output.getOutputFolder().resolve("assets/minecraft-redux/models/item/" + name + ".json")));
         }
         language.addProperty("hud.minecraft-redux.hunger", "Healing blocked: %ss");
-        language.addProperty("item.minecraft-redux.anglers_almanac", "Angler's Almanac");
         for (int stars = 1; stars <= 4; stars++) language.addProperty("subtitles.minecraft-redux.fishing." + stars + "_star", stars + " star catch");
-        JsonObject bookModel = new JsonObject();
-        bookModel.addProperty("parent", "minecraft:item/generated");
-        JsonObject bookTextures = new JsonObject();
-        bookTextures.addProperty("layer0", "minecraft:item/book");
-        bookModel.add("textures", bookTextures);
-        writes.add(DataProvider.saveStable(cache, bookModel, output.getOutputFolder().resolve("assets/minecraft-redux/models/item/anglers_almanac.json")));
         writes.add(DataProvider.saveStable(cache, language, output.getOutputFolder().resolve("assets/minecraft-redux/lang/en_us.json")));
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
     }

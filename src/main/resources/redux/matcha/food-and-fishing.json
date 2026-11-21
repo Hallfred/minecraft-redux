@@ -6439,24 +6439,6 @@
       }
     },
     {
-      "id": "minecraft-redux:anglers_almanac",
-      "unlock": "minecraft:book",
-      "data": {
-        "type": "minecraft:crafting_shapeless",
-        "ingredients": [
-          {
-            "item": "minecraft:book"
-          },
-          {
-            "item": "minecraft:cod"
-          }
-        ],
-        "result": {
-          "id": "minecraft-redux:anglers_almanac"
-        }
-      }
-    },
-    {
       "id": "minecraft-redux:food/smoker/cooked_fish",
       "unlock": "#minecraft-redux:fish_small",
       "data": {
