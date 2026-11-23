@@ -91,6 +91,8 @@ public class ReduxTags {
         public static final TagKey<Biome> HAS_BARNACLE = tag("has_barnacle");
         public static final TagKey<Biome> HAS_PENGUIN = tag("has_penguin");
         public static final TagKey<Biome> HAS_BROWN_BEAR = tag("has_brown_bear");
+        public static final TagKey<Biome> HAS_MUSKOX = tag("has_muskox");
+        public static final TagKey<Biome> HAS_DRENCHED = tag("has_drenched");
 
         private static @NotNull TagKey<Biome> tag(String name) {
             return TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(MinecraftRedux.MOD_ID, name));

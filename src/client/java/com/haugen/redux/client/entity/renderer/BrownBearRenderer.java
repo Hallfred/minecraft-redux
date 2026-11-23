@@ -11,6 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public final class BrownBearRenderer extends MobRenderer<BrownBear, QuadrupedModel<BrownBear>> {
     private static final ResourceLocation TEXTURE = MinecraftRedux.id("textures/entity/bear/brown_bear.png");
+    private static final ResourceLocation HONEYED = MinecraftRedux.id("textures/entity/bear/brown_bear_honey.png");
 
     public BrownBearRenderer(EntityRendererProvider.Context context) {
         super(context, new BrownBearModel(context.bakeLayer(ModelLayers.PANDA)), 0.9F);
@@ -18,7 +19,7 @@ public final class BrownBearRenderer extends MobRenderer<BrownBear, QuadrupedMod
 
     @Override
     public ResourceLocation getTextureLocation(BrownBear bear) {
-        return TEXTURE;
+        return bear.isHoneyed() ? HONEYED : TEXTURE;
     }
 
     private static final class BrownBearModel extends QuadrupedModel<BrownBear> {

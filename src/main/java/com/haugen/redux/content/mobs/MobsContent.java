@@ -57,6 +57,8 @@ public final class MobsContent {
         List<Item> eggs = List.of(
                 egg("bass", ReduxEntities.BASS, 0x667344, 0xB4C395),
                 egg("brown_bear", ReduxEntities.BROWN_BEAR, 0x654633, 0xAD8465),
+                egg("drenched", ReduxEntities.DRENCHED, 0x7B8060, 0xAD7186),
+                egg("muskox", ReduxEntities.MUSKOX, 0x533C30, 0xB8A38B),
                 egg("catfish", ReduxEntities.CATFISH, 0x4D5548, 0xADA78A),
                 egg("lizard", ReduxEntities.LIZARD, 0x688245, 0xC5B276),
                 egg("vulture", ReduxEntities.VULTURE, 0x473D36, 0xCDA7A0));

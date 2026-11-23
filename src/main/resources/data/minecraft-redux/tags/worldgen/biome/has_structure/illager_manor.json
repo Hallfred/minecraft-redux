@@ -2,7 +2,7 @@
   "replace": false,
   "values": [
     "minecraft:dark_forest",
-    "minecraft-redux:ancient_forest",
-    "minecraft-redux:mirage_isles"
+    "minecraft-redux:dark_taiga",
+    "minecraft-redux:dark_swamp"
   ]
 }
