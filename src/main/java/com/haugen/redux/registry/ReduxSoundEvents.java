@@ -17,6 +17,11 @@ public class ReduxSoundEvents {
     public static final RegistryEntry<SoundEvent> VULTURE_AMBIENT = registerSoundEvent("entity.vulture.ambient");
     public static final RegistryEntry<SoundEvent> VULTURE_HURT = registerSoundEvent("entity.vulture.hurt");
     public static final RegistryEntry<SoundEvent> VULTURE_DEATH = registerSoundEvent("entity.vulture.death");
+    public static final RegistryEntry<SoundEvent> BROWN_BEAR_AMBIENT = registerSoundEvent("entity.brown_bear.ambient");
+    public static final RegistryEntry<SoundEvent> BROWN_BEAR_AMBIENT_BABY = registerSoundEvent("entity.brown_bear.ambient_baby");
+    public static final RegistryEntry<SoundEvent> BROWN_BEAR_HURT = registerSoundEvent("entity.brown_bear.hurt");
+    public static final RegistryEntry<SoundEvent> BROWN_BEAR_DEATH = registerSoundEvent("entity.brown_bear.death");
+    public static final RegistryEntry<SoundEvent> BROWN_BEAR_STEP = registerSoundEvent("entity.brown_bear.step");
 
     public static final RegistryEntry<SoundEvent> CREAKING_SPAWN = registerSoundEvent("entity.creaking.spawn");
     public static final RegistryEntry<SoundEvent> CREAKING_FREEZE = registerSoundEvent("entity.creaking.freeze");

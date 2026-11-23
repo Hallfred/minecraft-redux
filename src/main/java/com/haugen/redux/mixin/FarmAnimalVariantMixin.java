@@ -2,6 +2,7 @@ package com.haugen.redux.mixin;
 
 import com.haugen.redux.content.drop.FarmAnimalVariant;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -20,6 +21,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(AgeableMob.class)
 abstract class FarmAnimalVariantMixin implements FarmAnimalVariant.Carrier {
     @Unique
+    private static final String REDUX_VARIANT_TAG = "ReduxFarmVariant";
+    @Unique
     private static final EntityDataAccessor<Byte> REDUX_FARM_VARIANT =
             SynchedEntityData.defineId(AgeableMob.class, EntityDataSerializers.BYTE);
 
@@ -29,23 +32,29 @@ abstract class FarmAnimalVariantMixin implements FarmAnimalVariant.Carrier {
     }
 
     @Inject(method = "finalizeSpawn", at = @At("TAIL"))
-    private void redux$chooseClimateVariant(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason,
-                                            SpawnGroupData group, CallbackInfoReturnable<SpawnGroupData> cir) {
+    private void redux$chooseVariant(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason,
+                                     SpawnGroupData group, CallbackInfoReturnable<SpawnGroupData> cir) {
         AgeableMob animal = redux$animal();
         if (FarmAnimalVariant.supports(animal.getType()) && reason != MobSpawnType.BREEDING) {
-            redux$setFarmVariant(FarmAnimalVariant.forBiome(level.getBiome(animal.blockPosition()).value()));
+            redux$setFarmVariant(FarmAnimalVariant.forSpawn(animal, level));
         }
     }
 
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void redux$writeVariant(CompoundTag tag, CallbackInfo ci) {
-        if (FarmAnimalVariant.supports(redux$animal().getType())) tag.putByte("ReduxFarmVariant", (byte) redux$farmVariant().ordinal());
+        if (FarmAnimalVariant.supports(redux$animal().getType())) {
+            tag.putString(REDUX_VARIANT_TAG, redux$farmVariant().serializedName());
+        }
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
     private void redux$readVariant(CompoundTag tag, CallbackInfo ci) {
-        if (FarmAnimalVariant.supports(redux$animal().getType())) {
-            redux$setFarmVariant(FarmAnimalVariant.fromId(tag.getByte("ReduxFarmVariant")));
+        AgeableMob animal = redux$animal();
+        if (FarmAnimalVariant.supports(animal.getType())) {
+            FarmAnimalVariant variant = tag.contains(REDUX_VARIANT_TAG, Tag.TAG_STRING)
+                    ? FarmAnimalVariant.fromName(tag.getString(REDUX_VARIANT_TAG))
+                    : FarmAnimalVariant.fromId(tag.getByte(REDUX_VARIANT_TAG));
+            FarmAnimalVariant.set(animal, variant);
         }
     }
 

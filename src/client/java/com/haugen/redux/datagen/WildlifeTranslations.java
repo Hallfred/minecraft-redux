@@ -9,6 +9,11 @@ final class WildlifeTranslations {
     static void addTranslations(TranslationBuilder builder) {
         builder.add("entity.minecraft-redux.bass", "Bass");
         builder.add("item.minecraft-redux.bass_spawn_egg", "Bass Spawn Egg");
+        builder.add("entity.minecraft-redux.brown_bear", "Brown Bear");
+        builder.add("item.minecraft-redux.brown_bear_spawn_egg", "Brown Bear Spawn Egg");
+        builder.add("subtitles.minecraft-redux.entity.brown_bear.ambient", "Brown Bear groans");
+        builder.add("subtitles.minecraft-redux.entity.brown_bear.hurt", "Brown Bear hurts");
+        builder.add("subtitles.minecraft-redux.entity.brown_bear.death", "Brown Bear dies");
         builder.add("entity.minecraft-redux.catfish", "Catfish");
         builder.add("item.minecraft-redux.catfish_spawn_egg", "Catfish Spawn Egg");
         builder.add("entity.minecraft-redux.lizard", "Lizard");

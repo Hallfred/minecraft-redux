@@ -21,6 +21,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.levelgen.Heightmap;
 
@@ -51,6 +52,11 @@ public final class ReduxEntities {
     public static final EntityType<Catfish> CATFISH = register("catfish", EntityType.Builder.of(Catfish::new, MobCategory.WATER_AMBIENT).sized(0.7F, 0.4F).clientTrackingRange(4));
     public static final EntityType<Lizard> LIZARD = register("lizard", EntityType.Builder.of(Lizard::new, MobCategory.CREATURE).sized(0.8F, 0.5F).clientTrackingRange(10));
     public static final EntityType<Vulture> VULTURE = register("vulture", EntityType.Builder.of(Vulture::new, MobCategory.CREATURE).sized(0.9F, 0.5F).clientTrackingRange(10));
+    public static final EntityType<BrownBear> BROWN_BEAR = register("brown_bear",
+            FabricEntityType.Builder.createMob(BrownBear::new, MobCategory.CREATURE,
+                            builder -> builder.spawnRestriction(SpawnPlacementTypes.ON_GROUND,
+                                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules))
+                    .sized(1.3F, 1.25F).clientTrackingRange(10));
 
     public static final ResourcefulRegistry<EntityType<?>> ENTITY_TYPES = ResourcefulRegistries.create(BuiltInRegistries.ENTITY_TYPE, MinecraftRedux.MOD_ID);
     public static final RegistryEntry<EntityType<BarnacleEntity>> BARNACLE;
@@ -119,6 +125,7 @@ public final class ReduxEntities {
 
     public static void addSpawnBiomeModifications() {
         addSpawn(ReduxTags.Biomes.HAS_PENGUIN, MobCategory.CREATURE, PENGUIN.get(), 4, 4, 8);
+        addSpawn(ReduxTags.Biomes.HAS_BROWN_BEAR, MobCategory.CREATURE, BROWN_BEAR, 2, 1, 1);
         addSpawn(ReduxTags.Biomes.HAS_BARNACLE, MobCategory.MONSTER, BARNACLE.get(), 4, 1, 1);
 
         addSpawn(ReduxTags.Biomes.HAS_CRAB, MobCategory.CREATURE, CRAB.get(), 14, 2, 4);
@@ -159,5 +166,6 @@ public final class ReduxEntities {
         FabricDefaultAttributeRegistry.register(CATFISH, Catfish.createAttributes());
         FabricDefaultAttributeRegistry.register(LIZARD, Lizard.createAttributes());
         FabricDefaultAttributeRegistry.register(VULTURE, Vulture.createAttributes());
+        FabricDefaultAttributeRegistry.register(BROWN_BEAR, BrownBear.createAttributes());
     }
 }

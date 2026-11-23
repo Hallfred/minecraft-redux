@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Animal.class)
 abstract class FarmAnimalBreedingMixin {
     @Inject(method = "finalizeSpawnChildFromBreeding", at = @At("HEAD"))
-    private void redux$inheritClimateVariant(ServerLevel level, Animal partner, AgeableMob child, CallbackInfo ci) {
+    private void redux$inheritVariant(ServerLevel level, Animal partner, AgeableMob child, CallbackInfo ci) {
         if (child == null || !FarmAnimalVariant.supports(child.getType())) return;
         var parent = level.random.nextBoolean() ? partner : (Animal) (Object) this;
         FarmAnimalVariant.set(child, FarmAnimalVariant.of(parent));

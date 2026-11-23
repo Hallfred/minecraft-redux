@@ -1,4 +1,24 @@
 {
+  "entity.brown_bear.ambient": {
+    "sounds": [{"name": "minecraft:entity.polar_bear.ambient", "type": "event"}],
+    "subtitle": "subtitles.minecraft-redux.entity.brown_bear.ambient"
+  },
+  "entity.brown_bear.ambient_baby": {
+    "sounds": [{"name": "minecraft:entity.polar_bear.ambient_baby", "type": "event"}],
+    "subtitle": "subtitles.minecraft-redux.entity.brown_bear.ambient"
+  },
+  "entity.brown_bear.hurt": {
+    "sounds": [{"name": "minecraft:entity.polar_bear.hurt", "type": "event"}],
+    "subtitle": "subtitles.minecraft-redux.entity.brown_bear.hurt"
+  },
+  "entity.brown_bear.death": {
+    "sounds": [{"name": "minecraft:entity.polar_bear.death", "type": "event"}],
+    "subtitle": "subtitles.minecraft-redux.entity.brown_bear.death"
+  },
+  "entity.brown_bear.step": {
+    "sounds": [{"name": "minecraft:entity.polar_bear.step", "type": "event"}],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
   "entity.nautilus.ambient": {
     "sounds": [
       "minecraft-redux:mob/nautilus/ambient1",

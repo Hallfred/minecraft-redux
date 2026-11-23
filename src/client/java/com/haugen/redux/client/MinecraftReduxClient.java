@@ -4,9 +4,11 @@ import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.client.content.spear.SpearRendering;
 import com.haugen.redux.client.entity.base.BaseEndermanEntityRenderer;
 import com.haugen.redux.client.entity.nautilus.NautilusRendering;
+import com.haugen.redux.client.entity.renderer.BrownBearRenderer;
 import com.haugen.redux.client.entity.renderer.HerobrineRenderer;
 import com.haugen.redux.client.entity.renderer.ReduxEndermanRenderer;
 import com.haugen.redux.client.entity.renderer.ReduxSquidRenderer;
+import com.haugen.redux.client.entity.variant.FarmAnimalRendering;
 import com.haugen.redux.client.event.RegisterParticlesEvent;
 import com.haugen.redux.client.event.RegisterEntityLayersEvent;
 import com.haugen.redux.client.event.RegisterEntityRenderersEvent;
@@ -93,7 +95,9 @@ public class MinecraftReduxClient implements ClientModInitializer {
                 new RegisterEntityLayersEvent((type, supplier) ->
                         EntityModelLayerRegistry.registerModelLayer(type, supplier::get)));
         com.haugen.redux.client.entity.DropMobRendering.register();
+        FarmAnimalRendering.register();
         EntityRendererRegistry.register(ReduxEntities.BASS, com.haugen.redux.client.entity.renderer.BassRenderer::new);
+        EntityRendererRegistry.register(ReduxEntities.BROWN_BEAR, BrownBearRenderer::new);
         EntityRendererRegistry.register(ReduxEntities.CATFISH, com.haugen.redux.client.entity.renderer.CatfishRenderer::new);
         EntityRendererRegistry.register(ReduxEntities.LIZARD, com.haugen.redux.client.entity.renderer.LizardRenderer::new);
         EntityRendererRegistry.register(ReduxEntities.VULTURE, com.haugen.redux.client.entity.renderer.VultureRenderer::new);
