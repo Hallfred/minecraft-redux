@@ -36,7 +36,7 @@ add('getting_an_upgrade','Getting an Upgrade','time_to_mine','Craft a Stone Pick
 add('hot_topic','Hot Topic','getting_an_upgrade','Craft a Furnace','furnace',-8,2,craft('furnace'));
 const litCampfire = block => trigger('item_used_on_block', {location:[{condition:'minecraft:block_state_property',block:'minecraft:'+block,properties:{lit:'true'}},{condition:'minecraft:match_tool',predicate:{items:['minecraft:flint_and_steel','minecraft:fire_charge']}}]});
 const placeCampfire = block => trigger('placed_block', {location:[{condition:'minecraft:block_state_property',block:'minecraft:'+block,properties:{lit:'true'}}]});
-add('light_in_the_darkness','Light in the Darkness','benchmarking','Light or place a lit Campfire','campfire',-6,-2,{campfire:litCampfire('campfire'),soul_campfire:litCampfire('soul_campfire'),place_campfire:placeCampfire('campfire'),place_soul_campfire:placeCampfire('soul_campfire')});
+add('light_in_the_darkness','Light in the Darkness','benchmarking','Light or place lit Kindling','campfire',-6,-2,{campfire:litCampfire('campfire'),soul_campfire:litCampfire('soul_campfire'),place_campfire:placeCampfire('campfire'),place_soul_campfire:placeCampfire('soul_campfire')});
 add('sweet_dreams','Sweet Dreams','benchmarking','Sleep in a Bed','red_bed',-4,-2,trigger('slept_in_bed'));
 const hoes = ['wooden','stone','iron','golden','diamond','netherite'];
 add('time_to_farm','Time to Farm!','benchmarking','Craft a Hoe','wooden_hoe',-4,-4,Object.fromEntries(hoes.map(m=>[m,craft(m+'_hoe')])));
@@ -79,7 +79,7 @@ add('civilization','Civilization!','a_wider_world','Trade with a Villager','emer
 add('forgotten_knowledge','Forgotten Knowledge','a_wider_world','Discover a rare equipment schematic in a structure','paper',6,2,impossible(),'task',false,true);
 add('cold_reception','Cold Reception','a_wider_world','Defeat an Iceologer',ns+'totem_of_freezing',4,4,kill(ns+'iceologer'),'goal');
 add('smoke_and_mirrors','Smoke and Mirrors','a_wider_world','Defeat an Illusioner',ns+'totem_of_illusion',6,4,kill(ns+'illusioner'),'goal');
-add('something_in_the_water','Something in the Water','a_wider_world','Defeat a Barnacle',ns+'barnacle_tooth',8,4,{barnacle:kill(ns+'barnacle')});
+add('something_in_the_water','Something in the Water','a_wider_world','Defeat a Barnacle',ns+'barnacle_spawn_egg',8,4,{barnacle:kill(ns+'barnacle')});
 add('into_the_deep_dark','Into the Deep Dark','digging_deeper','Discover the Deep Dark','sculk',-4,8,location({biomes:'minecraft:deep_dark'}));
 add('ancient_history','Ancient History','into_the_deep_dark','Enter an Ancient City','sculk_catalyst',-2,8,location({structures:'minecraft:ancient_city'}));
 add('the_warden','The Warden','ancient_history','Defeat a Warden','sculk_shrieker',0,8,kill('warden'),'challenge');

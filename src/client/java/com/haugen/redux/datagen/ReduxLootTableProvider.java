@@ -41,8 +41,10 @@ public class ReduxLootTableProvider extends FabricBlockLootTableProvider {
                         .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
                                 .setProperties(StatePropertiesPredicate.Builder.properties()
                                         .hasProperty(PaleMossCarpetBlock.BASE, true)))))));
-        DropBlocks.POPLAR_FOLIAGE.keySet().forEach(leaf -> add(leaf,
-                block -> createLeavesDrops(block, WoodContent.POPLAR.tree().sapling, NORMAL_LEAVES_SAPLING_CHANCES)));
+        DropBlocks.POPLAR_FOLIAGE.keySet().stream()
+                .filter(leaf -> leaf != DropBlocks.POPLAR_LEAVES)
+                .forEach(leaf -> add(leaf,
+                        block -> createLeavesDrops(block, WoodContent.POPLAR.tree().sapling, NORMAL_LEAVES_SAPLING_CHANCES)));
         add(DropBlocks.STRAW_BED, block -> createSinglePropConditionTable(block,
                 net.minecraft.world.level.block.BedBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.HEAD));
         for (var block : java.util.List.of(com.haugen.redux.content.biome.ThemedBlocks.YELLOW_MOSS,

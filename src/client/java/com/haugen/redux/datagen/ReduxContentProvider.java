@@ -284,12 +284,13 @@ final class ReduxContentProvider {
                 "conditions":[{"condition":"minecraft:block_state_property","block":"minecraft-redux:shelf_mushroom",
                 "properties":{"age":"1"}}]},{"function":"minecraft:explosion_decay"}]}]}]}
                 """));
-        var poplarLeaves = List.of("red_poplar_leaves", "orange_poplar_leaves", "yellow_poplar_leaves");
+        var poplarLeaves = List.of("red_poplar_leaves", "yellow_poplar_leaves");
         for (String leaves : poplarLeaves) {
             dropBlockModel(leaves, "leaves", "all", "minecraft-redux:block/" + leaves);
             language.addProperty("block.minecraft-redux." + leaves, title(leaves));
         }
-        var leafIds = poplarLeaves.stream().map(name -> "minecraft-redux:" + name).toList();
+        var leafIds = List.of("minecraft-redux:red_poplar_leaves", "minecraft-redux:poplar_leaves",
+                "minecraft-redux:yellow_poplar_leaves");
         tag("block", "leaves", leafIds);
         tag("item", "leaves", leafIds);
         tag("block", "mineable/hoe", leafIds);

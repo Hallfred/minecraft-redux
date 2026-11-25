@@ -133,7 +133,6 @@ final class ReduxMobTranslations {
         builder.add("effect.minecraft-redux.penguins_glide.description", "Increases the speed of boats.");
         builder.add("item.minecraft-redux.barnacle_spawn_egg", "Barnacle Spawn Egg");
         builder.add("item.minecraft-redux.penguin_spawn_egg", "Penguin Spawn Egg");
-        builder.add("item.minecraft-redux.barnacle_tooth", "Barnacle Tooth");
         builder.add("item.minecraft-redux.penguin_egg", "Penguin Egg");
         builder.add("item.minecraft-redux.penguin_feather", "Penguin Feather");
         builder.add("item.minecraft.potion.effect.gliding", "Potion of Gliding");

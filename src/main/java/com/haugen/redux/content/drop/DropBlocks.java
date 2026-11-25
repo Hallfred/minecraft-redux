@@ -8,6 +8,7 @@ import com.haugen.redux.block.ResinClumpBlock;
 import com.haugen.redux.block.ShelfMushroomBlock;
 import com.haugen.redux.block.SulfurSpikeBlock;
 import com.haugen.redux.block.StrawBedBlock;
+import com.haugen.redux.content.wood.WoodContent;
 import com.haugen.redux.registry.BlockRegistration;
 import com.haugen.redux.registry.ReduxParticleTypes;
 import com.mojang.serialization.MapCodec;
@@ -81,10 +82,10 @@ public final class DropBlocks {
             new SulfurSpikeBlock(copy(Blocks.POINTED_DRIPSTONE).randomTicks().offsetType(BlockBehaviour.OffsetType.XZ)));
     public static final Block RED_SHRUB = BlockRegistration.withItem("red_shrub", new GroundPlant(copy(Blocks.FERN)));
     public static final Block RED_POPLAR_LEAVES = poplarLeaves("red");
-    public static final Block ORANGE_POPLAR_LEAVES = poplarLeaves("orange");
     public static final Block YELLOW_POPLAR_LEAVES = poplarLeaves("yellow");
+    public static final Block POPLAR_LEAVES = WoodContent.POPLAR.tree().leaves;
     public static final Map<Block, Integer> POPLAR_FOLIAGE = Map.of(
-            RED_POPLAR_LEAVES, 0xAB523A, ORANGE_POPLAR_LEAVES, 0xCD7735, YELLOW_POPLAR_LEAVES, 0xD5AC49);
+            RED_POPLAR_LEAVES, 0xAB523A, POPLAR_LEAVES, 0xCD7735, YELLOW_POPLAR_LEAVES, 0xD5AC49);
     public static final Block SHELF_MUSHROOM = BlockRegistration.withItem("shelf_mushroom",
             new ShelfMushroomBlock(copy(Blocks.BROWN_MUSHROOM).noCollission()));
     public static final Block STRAW_BED = BlockRegistration.withItem("straw_bed", new StrawBedBlock(copy(Blocks.YELLOW_BED)
@@ -104,7 +105,7 @@ public final class DropBlocks {
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS)
                 .register(entries -> {
                     NATURAL_BLOCKS.forEach(entries::accept);
-                    List.of(RED_POPLAR_LEAVES, ORANGE_POPLAR_LEAVES, YELLOW_POPLAR_LEAVES).forEach(entries::accept);
+                    List.of(RED_POPLAR_LEAVES, YELLOW_POPLAR_LEAVES).forEach(entries::accept);
                 });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS)
                 .register(entries -> entries.addAfter(Blocks.TALL_GRASS, GOLDEN_GRASS));

@@ -53,7 +53,6 @@ public final class TreeContent {
         if (!palm) {
             new WoodTypeBuilder().register(MinecraftRedux.id(name),
                     new BlockSetTypeBuilder().register(MinecraftRedux.id(name)));
-            add(entries, Part.WOOD, new RotatedPillarBlock(copy(Blocks.OAK_WOOD)));
             add(entries, Part.POTTED_SAPLING, new FlowerPotBlock(sapling, copy(Blocks.POTTED_OAK_SAPLING)));
         }
         parts = Collections.unmodifiableMap(entries);

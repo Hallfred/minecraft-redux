@@ -39,6 +39,9 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("item.minecraft-redux.steel_mattock", "Steel Mattock");
         translationBuilder.add("item.minecraft-redux.compound_bow", "Compound Bow");
         translationBuilder.add("item.minecraft.shears", "Steel Shears");
+        translationBuilder.add("item.minecraft.rabbit_hide", "Tattered Leather");
+        translationBuilder.add("item.minecraft.leather", "Sturdy Leather");
+        translationBuilder.add("block.minecraft.campfire", "Kindling");
         translationBuilder.add("entity.minecraft-redux.end_enderman", "End Enderman");
         translationBuilder.add("item.minecraft-redux.end_enderman_spawn_egg", "End Enderman Spawn Egg");
         ReduxMobTranslations.addTranslations(translationBuilder);

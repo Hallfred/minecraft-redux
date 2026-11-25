@@ -178,68 +178,6 @@
       "assets": "generated"
     },
     {
-      "id": "minecraft-redux:braised_crimson_fungus",
-      "name": "Braised Crimson Fungus",
-      "seconds": 0.8,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 24,
-              "show_particles": false,
-              "show_icon": false
-            },
-            {
-              "id": "minecraft:weakness",
-              "amplifier": 0,
-              "duration": 600,
-              "show_particles": false,
-              "show_icon": true
-            }
-          ]
-        }
-      ],
-      "source_name": "braised_crimson_fungus",
-      "texture": "minecraft-redux:item/braised_crimson_fungus",
-      "assets": "generated"
-    },
-    {
-      "id": "minecraft-redux:braised_warped_fungus",
-      "name": "Braised Warped Fungus",
-      "seconds": 0.8,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 24,
-              "show_particles": false,
-              "show_icon": false
-            },
-            {
-              "id": "minecraft:invisibility",
-              "amplifier": 0,
-              "duration": 600,
-              "show_particles": false,
-              "show_icon": true
-            }
-          ]
-        }
-      ],
-      "source_name": "braised_warped_fungus",
-      "texture": "minecraft-redux:item/braised_warped_fungus",
-      "assets": "generated"
-    },
-    {
       "id": "minecraft-redux:brownie",
       "name": "Brownie",
       "seconds": 1.6,
@@ -571,38 +509,6 @@
       "texture": "minecraft-redux:item/crappie",
       "fish": 1,
       "large": false,
-      "assets": "generated"
-    },
-    {
-      "id": "minecraft-redux:crimson_stroganoff",
-      "name": "Crimson Stroganoff",
-      "seconds": 1.8,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 144,
-              "show_particles": false,
-              "show_icon": false
-            },
-            {
-              "id": "minecraft:weakness",
-              "amplifier": 0,
-              "duration": 6000,
-              "show_particles": false,
-              "show_icon": true
-            }
-          ]
-        }
-      ],
-      "remainder": "minecraft:bowl",
-      "source_name": "crimson_stroganoff",
-      "texture": "minecraft-redux:item/crimson_stroganoff",
       "assets": "generated"
     },
     {
@@ -1506,31 +1412,6 @@
       "assets": "generated"
     },
     {
-      "id": "minecraft-redux:pickled_mushrooms",
-      "name": "Pickled Mushrooms",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 72,
-              "show_particles": false,
-              "show_icon": false
-            }
-          ]
-        }
-      ],
-      "remainder": "minecraft:glass_bottle",
-      "source_name": "pickled_mushrooms",
-      "texture": "minecraft-redux:item/pickled_mushrooms",
-      "assets": "generated"
-    },
-    {
       "id": "minecraft-redux:pickled_tomatoes",
       "name": "Sun-dried Tomatoes",
       "seconds": 1.6,
@@ -1890,37 +1771,6 @@
       "assets": "generated"
     },
     {
-      "id": "minecraft-redux:sweet_berry_toast",
-      "name": "Sweet Berry Toast",
-      "seconds": 1.8,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 120,
-              "show_particles": false,
-              "show_icon": false
-            },
-            {
-              "id": "minecraft:health_boost",
-              "amplifier": 1,
-              "duration": 9600,
-              "show_particles": false,
-              "show_icon": true
-            }
-          ]
-        }
-      ],
-      "source_name": "sweet_berry_toast",
-      "texture": "minecraft-redux:item/sweet_berry_toast",
-      "assets": "generated"
-    },
-    {
       "id": "minecraft-redux:swordfish",
       "name": "Blue Marlin",
       "seconds": 1.6,
@@ -2028,44 +1878,6 @@
       "texture": "minecraft-redux:item/walleye",
       "fish": 2,
       "large": true,
-      "assets": "generated"
-    },
-    {
-      "id": "minecraft-redux:warped_pizza",
-      "name": "Warped Pizza",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 96,
-              "show_particles": false,
-              "show_icon": false
-            },
-            {
-              "id": "minecraft:invisibility",
-              "amplifier": 0,
-              "duration": 6000,
-              "show_particles": false,
-              "show_icon": true
-            },
-            {
-              "id": "minecraft:strength",
-              "amplifier": 0,
-              "duration": 3600,
-              "show_particles": false,
-              "show_icon": true
-            }
-          ]
-        }
-      ],
-      "source_name": "warped_pizza",
-      "texture": "minecraft-redux:item/warped_pizza",
       "assets": "generated"
     },
     {
@@ -4414,40 +4226,6 @@
       }
     },
     {
-      "id": "minecraft-redux:food/campfire/braised_crimson_fungus",
-      "unlock": "minecraft:crimson_fungus",
-      "data": {
-        "type": "minecraft:campfire_cooking",
-        "category": "food",
-        "cookingtime": 100,
-        "experience": 0.35,
-        "ingredient": {
-          "item": "minecraft:crimson_fungus"
-        },
-        "result": {
-          "id": "minecraft-redux:braised_crimson_fungus",
-          "count": 1
-        }
-      }
-    },
-    {
-      "id": "minecraft-redux:food/campfire/brasied_warped_fungus",
-      "unlock": "minecraft:warped_fungus",
-      "data": {
-        "type": "minecraft:campfire_cooking",
-        "category": "food",
-        "cookingtime": 100,
-        "experience": 0.35,
-        "ingredient": {
-          "item": "minecraft:warped_fungus"
-        },
-        "result": {
-          "id": "minecraft-redux:braised_warped_fungus",
-          "count": 1
-        }
-      }
-    },
-    {
       "id": "minecraft-redux:food/campfire/bread",
       "unlock": "minecraft-redux:dough",
       "data": {
@@ -4873,35 +4651,6 @@
         "result": {
           "id": "minecraft-redux:chorus_mochi",
           "count": 4
-        }
-      }
-    },
-    {
-      "id": "minecraft-redux:food/crafting/crimson_stroganoff",
-      "unlock": "minecraft:crimson_fungus",
-      "data": {
-        "type": "minecraft:crafting_shapeless",
-        "category": "misc",
-        "ingredients": [
-          {
-            "item": "minecraft:crimson_fungus"
-          },
-          {
-            "item": "minecraft:cooked_beef"
-          },
-          {
-            "item": "minecraft-redux:dough"
-          },
-          {
-            "item": "minecraft:milk_bucket"
-          },
-          {
-            "item": "minecraft:bowl"
-          }
-        ],
-        "result": {
-          "id": "minecraft-redux:crimson_stroganoff",
-          "count": 1
         }
       }
     },
@@ -5485,29 +5234,6 @@
       }
     },
     {
-      "id": "minecraft-redux:food/crafting/pickled_mushrooms",
-      "unlock": "minecraft:brown_mushroom",
-      "data": {
-        "type": "minecraft:crafting_shapeless",
-        "category": "misc",
-        "ingredients": [
-          {
-            "item": "minecraft:brown_mushroom"
-          },
-          {
-            "item": "minecraft:brown_mushroom"
-          },
-          {
-            "item": "minecraft:glass_bottle"
-          }
-        ],
-        "result": {
-          "id": "minecraft-redux:pickled_mushrooms",
-          "count": 1
-        }
-      }
-    },
-    {
       "id": "minecraft-redux:food/crafting/pickled_tomatoes",
       "unlock": "minecraft-redux:tomato",
       "data": {
@@ -5621,35 +5347,6 @@
       }
     },
     {
-      "id": "minecraft-redux:food/crafting/sweet_berry_toast",
-      "unlock": "minecraft:sweet_berries",
-      "data": {
-        "type": "minecraft:crafting_shapeless",
-        "category": "misc",
-        "ingredients": [
-          {
-            "item": "minecraft:sweet_berries"
-          },
-          {
-            "tag": "minecraft-redux:eggs"
-          },
-          {
-            "item": "minecraft:sugar"
-          },
-          {
-            "item": "minecraft:glowstone_dust"
-          },
-          {
-            "item": "minecraft:bread"
-          }
-        ],
-        "result": {
-          "id": "minecraft-redux:sweet_berry_toast",
-          "count": 1
-        }
-      }
-    },
-    {
       "id": "minecraft-redux:food/crafting/uncooked_ramen",
       "unlock": "minecraft:brown_mushroom",
       "data": {
@@ -5690,38 +5387,6 @@
       }
     },
     {
-      "id": "minecraft-redux:food/crafting/warped_pizza",
-      "unlock": "minecraft-redux:dough",
-      "data": {
-        "type": "minecraft:crafting_shaped",
-        "group": "pizza",
-        "category": "misc",
-        "pattern": [
-          "MCM",
-          "TTT",
-          "DDD"
-        ],
-        "key": {
-          "D": {
-            "item": "minecraft-redux:dough"
-          },
-          "T": {
-            "item": "minecraft-redux:tomato"
-          },
-          "M": {
-            "item": "minecraft:warped_fungus"
-          },
-          "C": {
-            "item": "minecraft-redux:cheese"
-          }
-        },
-        "result": {
-          "id": "minecraft-redux:warped_pizza",
-          "count": 4
-        }
-      }
-    },
-    {
       "id": "minecraft-redux:food/oven/baked_potato",
       "unlock": "minecraft:potato",
       "data": {
@@ -5734,40 +5399,6 @@
         },
         "result": {
           "id": "minecraft:baked_potato",
-          "count": 1
-        }
-      }
-    },
-    {
-      "id": "minecraft-redux:food/oven/braised_crimson_fungus",
-      "unlock": "minecraft:crimson_fungus",
-      "data": {
-        "type": "minecraft:smelting",
-        "category": "food",
-        "cookingtime": 100,
-        "experience": 0.35,
-        "ingredient": {
-          "item": "minecraft:crimson_fungus"
-        },
-        "result": {
-          "id": "minecraft-redux:braised_crimson_fungus",
-          "count": 1
-        }
-      }
-    },
-    {
-      "id": "minecraft-redux:food/oven/brasied_warped_fungus",
-      "unlock": "minecraft:warped_fungus",
-      "data": {
-        "type": "minecraft:smelting",
-        "category": "food",
-        "cookingtime": 100,
-        "experience": 0.35,
-        "ingredient": {
-          "item": "minecraft:warped_fungus"
-        },
-        "result": {
-          "id": "minecraft-redux:braised_warped_fungus",
           "count": 1
         }
       }

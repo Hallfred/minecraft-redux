@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/leaves",
-  "textures": {
-    "all": "minecraft-redux:block/orange_poplar_leaves"
-  }
-}

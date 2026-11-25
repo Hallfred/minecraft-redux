@@ -32,7 +32,6 @@ public final class ReduxItems {
 
     public final static RegistryEntry<Item> BARNACLE_SPAWN_EGG = registerSpawnEgg("barnacle_spawn_egg", ReduxEntities.BARNACLE, 0xFF56847E, 0xFF27514B);
     public final static RegistryEntry<Item> PENGUIN_SPAWN_EGG = registerSpawnEgg("penguin_spawn_egg", ReduxEntities.PENGUIN, 0xFF28272E, 0xFFDDB244);
-    public final static RegistryEntry<Item> BARNACLE_TOOTH = registerItem("barnacle_tooth", Item::new, Item.Properties::new);
     public final static RegistryEntry<Item> PENGUIN_EGG = registerItem("penguin_egg", (properties) -> new BlockItem(ReduxBlocks.PENGUIN_EGG.get(), properties), () -> new Item.Properties().stacksTo(64));
     public final static RegistryEntry<Item> PENGUIN_FEATHER = registerItem("penguin_feather", Item::new, Item.Properties::new);
     public final static RegistryEntry<Item> COPPER_GOLEM_SPAWN_EGG = registerSpawnEgg("copper_golem_spawn_egg", ReduxEntities.COPPER_GOLEM, 0xFF9A5038, 0xFFFC998);

@@ -22,7 +22,6 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.monster.Drowned;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -59,11 +58,6 @@ public final class ReduxEntities {
                             builder -> builder.spawnRestriction(SpawnPlacementTypes.ON_GROUND,
                                     Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules))
                     .sized(1.3F, 1.25F).clientTrackingRange(10));
-    public static final EntityType<Muskox> MUSKOX = register("muskox",
-            FabricEntityType.Builder.createMob(Muskox::new, MobCategory.CREATURE,
-                            builder -> builder.spawnRestriction(SpawnPlacementTypes.ON_GROUND,
-                                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules))
-                    .sized(0.9F, 1.4F).clientTrackingRange(10));
     public static final EntityType<Drenched> DRENCHED = register("drenched",
             FabricEntityType.Builder.createMob(Drenched::new, MobCategory.MONSTER,
                             builder -> builder.spawnRestriction(SpawnPlacementTypes.IN_WATER,
@@ -138,7 +132,6 @@ public final class ReduxEntities {
     public static void addSpawnBiomeModifications() {
         addSpawn(ReduxTags.Biomes.HAS_PENGUIN, MobCategory.CREATURE, PENGUIN.get(), 4, 4, 8);
         addSpawn(ReduxTags.Biomes.HAS_BROWN_BEAR, MobCategory.CREATURE, BROWN_BEAR, 2, 1, 1);
-        addSpawn(ReduxTags.Biomes.HAS_MUSKOX, MobCategory.CREATURE, MUSKOX, 5, 2, 4);
         addSpawn(ReduxTags.Biomes.HAS_DRENCHED, MobCategory.MONSTER, DRENCHED, 8, 1, 2);
         addSpawn(ReduxTags.Biomes.HAS_BARNACLE, MobCategory.MONSTER, BARNACLE.get(), 4, 1, 1);
 
@@ -181,7 +174,6 @@ public final class ReduxEntities {
         FabricDefaultAttributeRegistry.register(LIZARD, Lizard.createAttributes());
         FabricDefaultAttributeRegistry.register(VULTURE, Vulture.createAttributes());
         FabricDefaultAttributeRegistry.register(BROWN_BEAR, BrownBear.createAttributes());
-        FabricDefaultAttributeRegistry.register(MUSKOX, Cow.createAttributes());
         FabricDefaultAttributeRegistry.register(DRENCHED, Drowned.createAttributes());
     }
 }

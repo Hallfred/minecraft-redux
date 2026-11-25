@@ -8,7 +8,7 @@
       "text": "Light in the Darkness"
     },
     "description": {
-      "text": "Light or place a lit Campfire"
+      "text": "Light or place lit Kindling"
     },
     "frame": "task",
     "show_toast": true,

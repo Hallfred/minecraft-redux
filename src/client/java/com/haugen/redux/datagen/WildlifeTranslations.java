@@ -11,8 +11,6 @@ final class WildlifeTranslations {
         builder.add("item.minecraft-redux.bass_spawn_egg", "Bass Spawn Egg");
         builder.add("entity.minecraft-redux.brown_bear", "Brown Bear");
         builder.add("item.minecraft-redux.brown_bear_spawn_egg", "Brown Bear Spawn Egg");
-        builder.add("entity.minecraft-redux.muskox", "Muskox");
-        builder.add("item.minecraft-redux.muskox_spawn_egg", "Muskox Spawn Egg");
         builder.add("entity.minecraft-redux.drenched", "Drenched");
         builder.add("item.minecraft-redux.drenched_spawn_egg", "Drenched Spawn Egg");
         builder.add("subtitles.minecraft-redux.entity.brown_bear.ambient", "Brown Bear groans");

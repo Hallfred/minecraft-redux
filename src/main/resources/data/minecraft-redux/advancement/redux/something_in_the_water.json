@@ -2,7 +2,7 @@
   "parent": "minecraft-redux:redux/a_wider_world",
   "display": {
     "icon": {
-      "id": "minecraft-redux:barnacle_tooth"
+      "id": "minecraft-redux:barnacle_spawn_egg"
     },
     "title": {
       "text": "Something in the Water"
