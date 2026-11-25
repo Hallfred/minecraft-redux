@@ -2,6 +2,7 @@ package com.haugen.redux.client;
 
 import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.client.content.spear.SpearRendering;
+import com.haugen.redux.client.content.DyeRendering;
 import com.haugen.redux.client.entity.base.BaseEndermanEntityRenderer;
 import com.haugen.redux.client.entity.nautilus.NautilusRendering;
 import com.haugen.redux.client.entity.renderer.BrownBearRenderer;
@@ -58,6 +59,7 @@ public class MinecraftReduxClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         EmissiveBlockModels.register();
+        DyeRendering.register();
         init();
         net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             AnimationLoader.CLIENT.clear();

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "stained_glass_pane",
+  "pattern": [
+    "###",
+    "#D#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:glass_pane"
+    },
+    "D": {
+      "item": "minecraft-redux:indigo_dye"
+    }
+  },
+  "result": {
+    "id": "minecraft-redux:indigo_stained_glass_pane",
+    "count": 8
+  }
+}

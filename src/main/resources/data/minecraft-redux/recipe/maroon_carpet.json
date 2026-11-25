@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "carpet",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft-redux:maroon_wool"
+    }
+  },
+  "result": {
+    "id": "minecraft-redux:maroon_carpet",
+    "count": 3
+  }
+}

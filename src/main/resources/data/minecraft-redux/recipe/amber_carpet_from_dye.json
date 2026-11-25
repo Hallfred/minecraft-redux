@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "minecraft:white_carpet"
+    },
+    {
+      "item": "minecraft-redux:amber_dye"
+    }
+  ],
+  "result": {
+    "id": "minecraft-redux:amber_carpet",
+    "count": 1
+  },
+  "group": "carpet"
+}

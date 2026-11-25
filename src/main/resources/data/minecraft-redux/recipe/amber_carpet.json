@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "carpet",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft-redux:amber_wool"
+    }
+  },
+  "result": {
+    "id": "minecraft-redux:amber_carpet",
+    "count": 3
+  }
+}

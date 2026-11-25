@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft-redux:indigo_shulker_box",
+    "minecraft-redux:maroon_shulker_box",
+    "minecraft-redux:amber_shulker_box",
+    "minecraft-redux:aqua_shulker_box"
+  ]
+}

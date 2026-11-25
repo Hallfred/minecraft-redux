@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "minecraft:candle"
+    },
+    {
+      "item": "minecraft-redux:aqua_dye"
+    }
+  ],
+  "result": {
+    "id": "minecraft-redux:aqua_candle",
+    "count": 1
+  },
+  "group": "candle"
+}

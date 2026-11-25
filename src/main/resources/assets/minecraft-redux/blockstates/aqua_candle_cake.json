@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "minecraft-redux:block/aqua_candle_cake"
+    },
+    "lit=true": {
+      "model": "minecraft-redux:block/aqua_candle_cake_lit"
+    }
+  }
+}

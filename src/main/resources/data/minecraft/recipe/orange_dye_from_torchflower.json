@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:torchflower"
+    }
+  ],
+  "result": {
+    "id": "minecraft-redux:maroon_dye",
+    "count": 1
+  },
+  "group": "maroon_dye"
+}

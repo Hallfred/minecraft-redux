@@ -1,9 +1,11 @@
 package com.haugen.redux.datagen;
 
 import com.haugen.redux.content.stone.StoneContent;
+import com.haugen.redux.content.dye.DyeContent;
 import com.haugen.redux.content.wood.TreeContent;
 import com.haugen.redux.content.wood.WoodContent;
 import java.util.concurrent.CompletableFuture;
+import java.util.Locale;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;
@@ -16,6 +18,20 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
 
     @Override
     public void generateTranslations(HolderLookup.Provider registryLookup, TranslationBuilder translationBuilder) {
+        for (var set : DyeContent.sets()) {
+            String color = set.name().substring(0, 1).toUpperCase(Locale.ROOT) + set.name().substring(1);
+            translationBuilder.add(set.dye(), color + " Dye");
+            translationBuilder.add(set.wool(), color + " Wool");
+            translationBuilder.add(set.carpet(), color + " Carpet");
+            translationBuilder.add(set.terracotta(), color + " Terracotta");
+            translationBuilder.add(set.glazedTerracotta(), color + " Glazed Terracotta");
+            translationBuilder.add(set.glass(), color + " Stained Glass");
+            translationBuilder.add(set.pane(), color + " Stained Glass Pane");
+            translationBuilder.add(set.candle(), color + " Candle");
+            translationBuilder.add(set.candleCake(), "Cake with " + color + " Candle");
+            translationBuilder.add(set.box(), color + " Shulker Box");
+            translationBuilder.add(set.bed(), color + " Bed");
+        }
         translationBuilder.add("commands.minecraft-redux.locate.searching", "Searching for %s...");
         translationBuilder.add("commands.minecraft-redux.locate.stopped", "Search for %s stopped. Try searching from a different location.");
         translationBuilder.add("item.minecraft-redux.steel_ingot", "Steel Ingot");

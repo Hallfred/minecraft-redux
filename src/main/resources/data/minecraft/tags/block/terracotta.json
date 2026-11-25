@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft-redux:indigo_terracotta",
+    "minecraft-redux:maroon_terracotta",
+    "minecraft-redux:amber_terracotta",
+    "minecraft-redux:aqua_terracotta"
+  ]
+}

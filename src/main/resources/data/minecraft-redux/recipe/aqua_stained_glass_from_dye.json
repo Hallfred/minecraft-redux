@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "stained_glass",
+  "pattern": [
+    "###",
+    "#D#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:glass"
+    },
+    "D": {
+      "item": "minecraft-redux:aqua_dye"
+    }
+  },
+  "result": {
+    "id": "minecraft-redux:aqua_stained_glass",
+    "count": 8
+  }
+}

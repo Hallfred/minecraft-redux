@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "minecraft:white_wool"
+    },
+    {
+      "item": "minecraft-redux:aqua_dye"
+    }
+  ],
+  "result": {
+    "id": "minecraft-redux:aqua_wool",
+    "count": 1
+  },
+  "group": "wool"
+}

@@ -2,6 +2,7 @@ package com.haugen.redux.client.entity.variant;
 
 import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.content.drop.FarmAnimalVariant;
+import com.haugen.redux.content.dye.SheepWoolDye;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.Map;
 import net.minecraft.client.model.SheepModel;
@@ -55,11 +56,14 @@ public final class VariantSheepRenderer extends SheepRenderer {
         @Override
         public void render(PoseStack pose, MultiBufferSource buffers, int light, Sheep sheep,
                            float limbSwing, float limbAmount, float tickDelta, float age, float yaw, float pitch) {
-            if (!sheep.isSheared() || sheep.isInvisible() || sheep.getColor() == DyeColor.WHITE) return;
+            if (!sheep.isSheared() || sheep.isInvisible()) return;
+            var dye = SheepWoolDye.get(sheep);
+            if (dye == null && sheep.getColor() == DyeColor.WHITE) return;
+            int tint = dye == null ? Sheep.getColor(sheep.getColor()) : dye.woolTint();
             Coat coat = COATS.get(FarmAnimalVariant.of(sheep));
             ResourceLocation texture = coat == null ? DEFAULT_SHEARED : coat.sheared();
             getParentModel().renderToBuffer(pose, buffers.getBuffer(RenderType.entityCutoutNoCullZOffset(texture)),
-                    light, LivingEntityRenderer.getOverlayCoords(sheep, 0), Sheep.getColor(sheep.getColor()));
+                    light, LivingEntityRenderer.getOverlayCoords(sheep, 0), tint);
         }
     }
 }

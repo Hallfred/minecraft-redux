@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "stained_glass_pane",
+  "pattern": [
+    "###",
+    "#D#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:glass_pane"
+    },
+    "D": {
+      "item": "minecraft-redux:amber_dye"
+    }
+  },
+  "result": {
+    "id": "minecraft-redux:amber_stained_glass_pane",
+    "count": 8
+  }
+}

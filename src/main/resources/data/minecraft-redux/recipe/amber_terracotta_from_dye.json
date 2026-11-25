@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "terracotta",
+  "pattern": [
+    "###",
+    "#D#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:terracotta"
+    },
+    "D": {
+      "item": "minecraft-redux:amber_dye"
+    }
+  },
+  "result": {
+    "id": "minecraft-redux:amber_terracotta",
+    "count": 8
+  }
+}

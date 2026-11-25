@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "terracotta",
+  "pattern": [
+    "###",
+    "#D#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:terracotta"
+    },
+    "D": {
+      "item": "minecraft-redux:maroon_dye"
+    }
+  },
+  "result": {
+    "id": "minecraft-redux:maroon_terracotta",
+    "count": 8
+  }
+}

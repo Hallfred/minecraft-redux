@@ -3,6 +3,7 @@ package com.haugen.redux;
 import com.haugen.redux.content.mobs.MobsContent;
 import com.haugen.redux.content.drop.DropBlocks;
 import com.haugen.redux.content.drop.DropMobs;
+import com.haugen.redux.content.dye.DyeContent;
 import com.haugen.redux.content.ocean.AlligatorSpawning;
 import com.haugen.redux.content.ocean.NautilusContent;
 import com.haugen.redux.content.sightings.HerobrineSightings;
@@ -56,6 +57,7 @@ public class MinecraftRedux implements ModInitializer {
         ReduxBlocks.register();
         WoodContent.register();
         StoneContent.register();
+        DyeContent.register();
         ReduxItemGroups.register();
         com.haugen.redux.content.plant.ReduxPlants.register();
         com.haugen.redux.content.biome.ThemedBlocks.register();

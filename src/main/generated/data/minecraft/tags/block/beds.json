@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:straw_bed"
+    "minecraft-redux:straw_bed",
+    "minecraft-redux:amber_bed",
+    "minecraft-redux:aqua_bed",
+    "minecraft-redux:indigo_bed",
+    "minecraft-redux:maroon_bed"
   ]
 }

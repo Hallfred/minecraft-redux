@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft-redux:indigo_dye",
+    "minecraft-redux:maroon_dye",
+    "minecraft-redux:amber_dye",
+    "minecraft-redux:aqua_dye"
+  ]
+}

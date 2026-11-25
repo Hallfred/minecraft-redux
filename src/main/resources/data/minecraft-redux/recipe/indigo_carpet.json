@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "carpet",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft-redux:indigo_wool"
+    }
+  },
+  "result": {
+    "id": "minecraft-redux:indigo_carpet",
+    "count": 3
+  }
+}

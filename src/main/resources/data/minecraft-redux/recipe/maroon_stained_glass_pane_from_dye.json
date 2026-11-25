@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "stained_glass_pane",
+  "pattern": [
+    "###",
+    "#D#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:glass_pane"
+    },
+    "D": {
+      "item": "minecraft-redux:maroon_dye"
+    }
+  },
+  "result": {
+    "id": "minecraft-redux:maroon_stained_glass_pane",
+    "count": 8
+  }
+}

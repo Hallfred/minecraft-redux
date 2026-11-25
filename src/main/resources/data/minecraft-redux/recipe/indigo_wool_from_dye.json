@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "minecraft:white_wool"
+    },
+    {
+      "item": "minecraft-redux:indigo_dye"
+    }
+  ],
+  "result": {
+    "id": "minecraft-redux:indigo_wool",
+    "count": 1
+  },
+  "group": "wool"
+}

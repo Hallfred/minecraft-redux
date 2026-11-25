@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "carpet",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft-redux:aqua_wool"
+    }
+  },
+  "result": {
+    "id": "minecraft-redux:aqua_carpet",
+    "count": 3
+  }
+}

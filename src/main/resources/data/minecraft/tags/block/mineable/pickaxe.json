@@ -4,6 +4,18 @@
     "#minecraft-redux:copper_buttons",
     "minecraft-redux:marble",
     "minecraft-redux:marble_bricks",
-    "minecraft-redux:marble_pillar"
+    "minecraft-redux:marble_pillar",
+    "minecraft-redux:indigo_terracotta",
+    "minecraft-redux:indigo_glazed_terracotta",
+    "minecraft-redux:indigo_shulker_box",
+    "minecraft-redux:maroon_terracotta",
+    "minecraft-redux:maroon_glazed_terracotta",
+    "minecraft-redux:maroon_shulker_box",
+    "minecraft-redux:amber_terracotta",
+    "minecraft-redux:amber_glazed_terracotta",
+    "minecraft-redux:amber_shulker_box",
+    "minecraft-redux:aqua_terracotta",
+    "minecraft-redux:aqua_glazed_terracotta",
+    "minecraft-redux:aqua_shulker_box"
   ]
 }

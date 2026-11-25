@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "minecraft:candle"
+    },
+    {
+      "item": "minecraft-redux:maroon_dye"
+    }
+  ],
+  "result": {
+    "id": "minecraft-redux:maroon_candle",
+    "count": 1
+  },
+  "group": "candle"
+}

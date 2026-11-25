@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft-redux:indigo_carpet",
+    "minecraft-redux:maroon_carpet",
+    "minecraft-redux:amber_carpet",
+    "minecraft-redux:aqua_carpet"
+  ]
+}
