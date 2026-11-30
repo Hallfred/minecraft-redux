@@ -5,6 +5,7 @@ import com.haugen.redux.content.drop.DropBlocks;
 import com.haugen.redux.content.stone.StoneContent;
 import com.haugen.redux.content.wood.TreeContent;
 import com.haugen.redux.content.wood.WoodContent;
+import com.haugen.redux.registry.ReduxItems;
 import java.util.List;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
@@ -68,6 +69,8 @@ public class ReduxModelProvider extends FabricModelProvider {
 
     @Override
     public void generateItemModels(ItemModelGenerators gen) {
+        ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(ReduxItems.CLOTH.get()),
+                TextureMapping.layer0(ResourceLocation.withDefaultNamespace("block/white_wool")), gen.output);
         ModelTemplates.FLAT_HANDHELD_ITEM.create(ModelLocationUtils.getModelLocation(com.haugen.redux.content.steel.SteelContent.MATTOCK),
                 TextureMapping.layer0(MinecraftRedux.id("item/steel/steel_mattock")), gen.output);
         compoundBowModels(gen);

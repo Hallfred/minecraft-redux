@@ -3,6 +3,7 @@ package com.haugen.redux.datagen;
 import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.content.stone.StoneContent;
 import com.haugen.redux.content.wood.WoodContent;
+import com.haugen.redux.registry.ReduxItems;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -12,6 +13,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -68,6 +70,29 @@ public class ReduxRecipeProvider extends FabricRecipeProvider {
                 .define('F', Items.FLINT).define('C', stoneToolMaterial).define('S', Items.STICK)
                 .unlockedBy("has_flint", has(Items.FLINT))
                 .save(output, ResourceLocation.withDefaultNamespace("stone_hoe"));
+
+        var cloth = ReduxItems.CLOTH.get();
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, cloth)
+                .requires(Items.STRING).requires(Items.STRING).requires(Items.STRING).requires(Items.STRING)
+                .unlockedBy("has_string", has(Items.STRING))
+                .save(output, MinecraftRedux.id("cloth"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.WHITE_BED)
+                .pattern("## ").pattern("PPP")
+                .define('#', cloth).define('P', Ingredient.of(ItemTags.PLANKS))
+                .group("bed")
+                .unlockedBy("has_cloth", has(cloth))
+                .save(output, ResourceLocation.withDefaultNamespace("white_bed"));
+        for (var color : DyeColor.values()) {
+            if (color == DyeColor.WHITE) continue;
+            String name = color.getName();
+            var bed = BuiltInRegistries.ITEM.get(ResourceLocation.withDefaultNamespace(name + "_bed"));
+            var dye = BuiltInRegistries.ITEM.get(ResourceLocation.withDefaultNamespace(name + "_dye"));
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, bed)
+                    .requires(Items.WHITE_BED).requires(dye)
+                    .group("bed")
+                    .unlockedBy("has_white_bed", has(Items.WHITE_BED))
+                    .save(output, ResourceLocation.withDefaultNamespace(name + "_bed"));
+        }
 
         var basaltIron = com.haugen.redux.content.biome.ThemedBlocks.SMOOTH_BASALT_IRON_ORE;
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(basaltIron), RecipeCategory.MISC, Items.IRON_INGOT, 0.7F, 200)

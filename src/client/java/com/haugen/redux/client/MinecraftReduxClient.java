@@ -64,7 +64,6 @@ public class MinecraftReduxClient implements ClientModInitializer {
             AnimationLoader.CLIENT.clear();
             com.haugen.redux.client.entity.animation.animator.KeyframeAnimator.clearBindings();
         });
-        FoodHud.register();
         com.haugen.redux.client.atmosphere.AtmosphereRendering.register();
         ThemedBiomeEffects.register();
         for (var set : WoodContent.sets()) {

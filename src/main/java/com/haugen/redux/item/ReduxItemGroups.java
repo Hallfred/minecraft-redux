@@ -63,7 +63,8 @@ public final class ReduxItemGroups {
         } else if (event.type() == AddItemGroupEntriesEvent.Type.INGREDIENTS) {
             Stream.of(
                     ReduxItems.PENGUIN_FEATHER,
-                    ReduxItems.CRAB_CLAW
+                    ReduxItems.CRAB_CLAW,
+                    ReduxItems.CLOTH
             ).map(item -> item.get().getDefaultInstance()).forEach(event::add);
         } else if (event.type() == AddItemGroupEntriesEvent.Type.COMBAT) {
             Stream.of(

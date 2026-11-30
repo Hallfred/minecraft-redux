@@ -4,6 +4,7 @@ import com.haugen.redux.content.stone.StoneContent;
 import com.haugen.redux.content.dye.DyeContent;
 import com.haugen.redux.content.wood.TreeContent;
 import com.haugen.redux.content.wood.WoodContent;
+import com.haugen.redux.registry.ReduxItems;
 import java.util.concurrent.CompletableFuture;
 import java.util.Locale;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -35,6 +36,7 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("commands.minecraft-redux.locate.searching", "Searching for %s...");
         translationBuilder.add("commands.minecraft-redux.locate.stopped", "Search for %s stopped. Try searching from a different location.");
         translationBuilder.add("item.minecraft-redux.steel_ingot", "Steel Ingot");
+        translationBuilder.add(ReduxItems.CLOTH.get(), "Cloth");
         translationBuilder.add("item.minecraft-redux.steel_nugget", "Steel Nugget");
         translationBuilder.add("item.minecraft-redux.steel_mattock", "Steel Mattock");
         translationBuilder.add("item.minecraft-redux.compound_bow", "Compound Bow");

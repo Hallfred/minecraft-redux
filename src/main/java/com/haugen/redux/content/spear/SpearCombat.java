@@ -54,7 +54,7 @@ public final class SpearCombat {
 
     public static boolean applyLunge(Player player, ItemStack stack) {
         if (!(player.level() instanceof ServerLevel) || !(stack.getItem() instanceof SpearItem) || player.isPassenger()
-                || player.isFallFlying() || player.getAbilities().flying || (!player.isCreative() && player.getFoodData().getFoodLevel() < 7))
+                || player.isFallFlying() || player.getAbilities().flying)
             return false;
         var enchantment = player.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolder(SpearContent.LUNGE);
         int level = enchantment.map(holder -> EnchantmentHelper.getItemEnchantmentLevel(holder, stack)).orElse(0);
@@ -66,7 +66,6 @@ public final class SpearCombat {
         player.hurtMarked = true;
         if (player instanceof ServerPlayer serverPlayer)
             serverPlayer.connection.send(new ClientboundSetEntityMotionPacket(player));
-        if (!player.isCreative()) player.causeFoodExhaustion(4.0F * level);
         stack.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
         player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SpearContent.lungeSound(level), player.getSoundSource(), 1, 1);
         return true;
@@ -163,7 +162,6 @@ public final class SpearCombat {
             EnchantmentHelper.doPostAttackEffectsWithItemSource(level, target, source, stack);
             if (target instanceof LivingEntity living) attacker.setLastHurtMob(living);
             stack.hurtAndBreak(1, attacker, hand);
-            if (attacker instanceof Player player) player.causeFoodExhaustion(0.1F);
         }
         return hurt || moved;
     }

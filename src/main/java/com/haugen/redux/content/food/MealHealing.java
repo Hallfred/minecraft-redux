@@ -1,11 +1,12 @@
 package com.haugen.redux.content.food;
 
 import net.minecraft.world.entity.LivingEntity;
-import java.util.ArrayList;
+import java.util.ArrayDeque;
+import java.util.Deque;
 
-/** Each meal retains its own twelve-tick healing cadence, including repeated meals. */
+/** Queues finite food and potion healing without allowing meals to burst. */
 public final class MealHealing {
-    private final ArrayList<Meal> remaining = new ArrayList<>();
+    private final Deque<Meal> remaining = new ArrayDeque<>();
 
     public void add(int health) {
         add(health, 12);
@@ -18,13 +19,11 @@ public final class MealHealing {
     public void clear() { remaining.clear(); }
 
     public void tick(LivingEntity entity) {
-        for (int i = remaining.size() - 1; i >= 0; i--) {
-            Meal meal = remaining.get(i);
-            if (++meal.ticks < meal.interval) continue;
-            meal.ticks = 0;
-            entity.heal(1);
-            if (--meal.health == 0) remaining.remove(i);
-        }
+        Meal meal = remaining.peekFirst();
+        if (meal == null || ++meal.ticks < meal.interval) return;
+        meal.ticks = 0;
+        entity.heal(1);
+        if (--meal.health == 0) remaining.removeFirst();
     }
 
     private static final class Meal {

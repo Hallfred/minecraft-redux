@@ -70,6 +70,11 @@ public abstract class PlayerEntityMixin extends LivingEntity {
     @Shadow
     public abstract @NotNull ItemStack getItemBySlot(EquipmentSlot slot);
 
+    @Inject(at = @At("HEAD"), method = "canEat(Z)Z", cancellable = true)
+    private void redux$onlyEatWhileHurt(boolean canAlwaysEat, CallbackInfoReturnable<Boolean> cir) {
+        if (!canAlwaysEat) cir.setReturnValue(this.getHealth() < this.getMaxHealth());
+    }
+
     @Inject(
             at = @At("TAIL"),
             method = "tick"

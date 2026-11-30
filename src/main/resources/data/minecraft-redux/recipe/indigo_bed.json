@@ -1,19 +1,15 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
   "group": "bed",
-  "pattern": [
-    "###",
-    "XXX"
-  ],
-  "key": {
-    "#": {
-      "item": "minecraft-redux:indigo_wool"
+  "ingredients": [
+    {
+      "item": "minecraft:white_bed"
     },
-    "X": {
-      "tag": "minecraft:planks"
+    {
+      "item": "minecraft-redux:indigo_dye"
     }
-  },
+  ],
   "result": {
     "id": "minecraft-redux:indigo_bed",
     "count": 1
