@@ -16,6 +16,7 @@
     "AdvancementCampfireMixin",
     "HearthCampfireMixin",
     "SilverSwordDamageMixin",
+    "ShieldDamageMixin",
     "SteelBlastingMixin",
     "SinglePoolElementAccessor",
     "StructureChorusCompatibilityMixin",

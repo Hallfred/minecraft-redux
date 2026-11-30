@@ -170,6 +170,19 @@ public class ReduxRecipeProvider extends FabricRecipeProvider {
                 .unlockedBy("has_silver_ingot", has(silverIngot))
                 .save(output, MinecraftRedux.id("silver_sword"));
 
+        var alligatorScute = ReduxItems.ALLIGATOR_SCUTE.get();
+        var paddedShieldTemplate = ReduxItems.PADDED_SHIELD_TEMPLATE.get();
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, paddedShieldTemplate)
+                .pattern("S").pattern("L")
+                .define('S', alligatorScute).define('L', Items.LEATHER)
+                .unlockedBy("has_alligator_scute", has(alligatorScute))
+                .save(output, MinecraftRedux.id("padded_shield_template"));
+        SmithingTransformRecipeBuilder.smithing(Ingredient.of(paddedShieldTemplate), Ingredient.of(Items.SHIELD),
+                        Ingredient.of(com.haugen.redux.content.steel.SteelContent.INGOT), RecipeCategory.COMBAT,
+                        ReduxItems.PADDED_SHIELD.get())
+                .unlocks("has_padded_shield_template", has(paddedShieldTemplate))
+                .save(output, MinecraftRedux.id("padded_shield"));
+
         var cloth = ReduxItems.CLOTH.get();
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, cloth)
                 .requires(Items.STRING).requires(Items.STRING).requires(Items.STRING).requires(Items.STRING)

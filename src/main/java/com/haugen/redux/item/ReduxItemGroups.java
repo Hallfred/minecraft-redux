@@ -73,6 +73,8 @@ public final class ReduxItemGroups {
                     ReduxItems.PENGUIN_FEATHER,
                     ReduxItems.CRAB_CLAW,
                     ReduxItems.CLOTH,
+                    ReduxItems.ALLIGATOR_SCUTE,
+                    ReduxItems.PADDED_SHIELD_TEMPLATE,
                     ReduxItems.RAW_SILVER,
                     ReduxItems.SILVER_INGOT
             ).map(item -> item.get().getDefaultInstance()).forEach(event::add);
@@ -81,6 +83,7 @@ public final class ReduxItemGroups {
                     ReduxItems.WILDFIRE_CROWN,
                     ReduxItems.TOTEM_OF_FREEZING,
                     ReduxItems.TOTEM_OF_ILLUSION,
+                    ReduxItems.PADDED_SHIELD,
                     ReduxItems.SILVER_SWORD
             ).map(item -> item.get().getDefaultInstance()).forEach(event::add);
         }

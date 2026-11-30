@@ -114,6 +114,13 @@ public class ReduxModelProvider extends FabricModelProvider {
             ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(item),
                     TextureMapping.layer0(MinecraftRedux.id("item/" + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).getPath())), gen.output);
         }
+        ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(ReduxItems.ALLIGATOR_SCUTE.get()),
+                TextureMapping.layer0(ResourceLocation.withDefaultNamespace("item/turtle_scute")), gen.output);
+        ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(ReduxItems.PADDED_SHIELD_TEMPLATE.get()),
+                TextureMapping.layer0(ResourceLocation.withDefaultNamespace("item/netherite_upgrade_smithing_template")), gen.output);
+        var paddedShieldModel = new com.google.gson.JsonObject();
+        paddedShieldModel.addProperty("parent", "minecraft:item/shield");
+        gen.output.accept(MinecraftRedux.id("item/padded_shield"), () -> paddedShieldModel);
         ModelTemplates.FLAT_HANDHELD_ITEM.create(ModelLocationUtils.getModelLocation(com.haugen.redux.content.steel.SteelContent.MATTOCK),
                 TextureMapping.layer0(MinecraftRedux.id("item/steel/steel_mattock")), gen.output);
         compoundBowModels(gen);

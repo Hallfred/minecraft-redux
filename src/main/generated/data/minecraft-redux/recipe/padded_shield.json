@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "minecraft-redux:steel_ingot"
+  },
+  "base": {
+    "item": "minecraft:shield"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft-redux:padded_shield"
+  },
+  "template": {
+    "item": "minecraft-redux:padded_shield_template"
+  }
+}

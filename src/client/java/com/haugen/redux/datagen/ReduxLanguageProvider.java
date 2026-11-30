@@ -63,6 +63,9 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("item.minecraft-redux.steel_nugget", "Steel Nugget");
         translationBuilder.add("item.minecraft-redux.steel_mattock", "Steel Mattock");
         translationBuilder.add("item.minecraft-redux.compound_bow", "Compound Bow");
+        translationBuilder.add(ReduxItems.ALLIGATOR_SCUTE.get(), "Alligator Scute");
+        translationBuilder.add(ReduxItems.PADDED_SHIELD_TEMPLATE.get(), "Padded Shield Template");
+        translationBuilder.add(ReduxItems.PADDED_SHIELD.get(), "Padded Shield");
         translationBuilder.add("item.minecraft.shears", "Steel Shears");
         translationBuilder.add("item.minecraft.rabbit_hide", "Tattered Leather");
         translationBuilder.add("item.minecraft.leather", "Sturdy Leather");
