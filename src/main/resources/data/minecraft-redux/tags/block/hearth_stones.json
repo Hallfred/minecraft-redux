@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:base_stone_overworld",
+    "minecraft:cobblestone",
+    "minecraft:mossy_cobblestone",
+    "minecraft:blackstone",
+    "minecraft:cobbled_deepslate",
+    "minecraft:stone_bricks",
+    "minecraft:mossy_stone_bricks",
+    "minecraft:cracked_stone_bricks",
+    "minecraft:chiseled_stone_bricks",
+    "minecraft:calcite",
+    "minecraft:dripstone_block",
+    "minecraft-redux:marble",
+    "minecraft-redux:marble_bricks",
+    "minecraft-redux:limestone",
+    "minecraft-redux:cobbled_limestone",
+    "minecraft-redux:limestone_bricks",
+    "minecraft-redux:cinnabar",
+    "minecraft-redux:cinnabar_bricks",
+    "minecraft-redux:sulfur",
+    "minecraft-redux:sulfur_bricks"
+  ]
+}

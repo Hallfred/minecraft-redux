@@ -1,7 +1,9 @@
 package com.haugen.redux.content.mobs;
 
 import com.haugen.redux.entity.*;
+import com.haugen.redux.entity.ai.goal.CampfireAvoidanceGoal;
 import com.haugen.redux.registry.ReduxTags;
+import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.GoalSelector;
@@ -45,6 +47,7 @@ public final class MobInteractions {
 
     public static void addGoals(Mob mob, GoalSelector goals, GoalSelector targets) {
         if (mob.level().isClientSide()) return;
+        if (mob.getType().is(EntityTypeTags.UNDEAD)) goals.addGoal(1, new CampfireAvoidanceGoal(mob));
         if (mob instanceof IronGolem golem) {
             targets.addGoal(3, new NearestAttackableTargetGoal<>(golem, LivingEntity.class, 10, true, false,
                     MobInteractions::threatensVillage));

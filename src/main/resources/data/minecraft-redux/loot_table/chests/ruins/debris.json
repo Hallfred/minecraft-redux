@@ -40,7 +40,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:brick",
+          "name": "minecraft:clay_ball",
           "weight": 9,
           "functions": [
             {

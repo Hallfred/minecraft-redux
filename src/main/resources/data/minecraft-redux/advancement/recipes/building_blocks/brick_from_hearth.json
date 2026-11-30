@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "has_clay_ball": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:clay_ball"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "minecraft-redux:brick_from_hearth"
+    ]
+  },
+  "requirements": [
+    [
+      "has_clay_ball"
+    ]
+  ]
+}

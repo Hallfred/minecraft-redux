@@ -3,7 +3,10 @@
   "category": "misc",
   "key": {
     "#": {
-      "tag": "minecraft:stone_crafting_materials"
+      "item": "minecraft:cobblestone"
+    },
+    "B": {
+      "item": "minecraft:brick"
     },
     "C": {
       "item": "minecraft:campfire"
@@ -12,7 +15,7 @@
   "pattern": [
     "###",
     "# #",
-    "#C#"
+    "BCB"
   ],
   "result": {
     "id": "minecraft:furnace",

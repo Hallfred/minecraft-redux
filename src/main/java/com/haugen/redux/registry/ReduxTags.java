@@ -23,6 +23,7 @@ public class ReduxTags {
         public static final TagKey<Block> COPPER_BUTTONS = tag("copper_buttons");
         public static final TagKey<Block> PENGUINS_SPAWNABLE_ON = tag("penguins_spawnable_on");
         public static final TagKey<Block> BARNACLE_HIDING_SPOT_BLOCKS = tag("barnacle_hiding_spot_blocks");
+        public static final TagKey<Block> HEARTH_STONES = tag("hearth_stones");
 
         private static TagKey<Block> tag(@NotNull String name) {
             return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(MinecraftRedux.MOD_ID, name));
