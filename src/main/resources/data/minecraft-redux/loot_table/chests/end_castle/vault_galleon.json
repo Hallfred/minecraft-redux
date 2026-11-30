@@ -84,7 +84,7 @@
               ]
             }
           ],
-          "name": "minecraft:diamond_helmet"
+          "name": "minecraft:iron_helmet"
         },
         {
           "type": "minecraft:item",
@@ -100,7 +100,7 @@
               ]
             }
           ],
-          "name": "minecraft:diamond_chestplate"
+          "name": "minecraft:iron_chestplate"
         },
         {
           "type": "minecraft:item",
@@ -116,7 +116,7 @@
               ]
             }
           ],
-          "name": "minecraft:diamond_leggings"
+          "name": "minecraft:iron_leggings"
         },
         {
           "type": "minecraft:item",
@@ -132,10 +132,11 @@
               ]
             }
           ],
-          "name": "minecraft:diamond_boots"
+          "name": "minecraft:iron_boots"
         },
         {
-          "type": "minecraft:item",
+          "type": "minecraft:loot_table",
+          "value": "minecraft-redux:equipment/iron_or_black_bronze_sword",
           "functions": [
             {
               "function": "enchant_with_levels",
@@ -147,11 +148,11 @@
                 "minecraft:feather_falling"
               ]
             }
-          ],
-          "name": "minecraft:diamond_sword"
+          ]
         },
         {
-          "type": "minecraft:item",
+          "type": "minecraft:loot_table",
+          "value": "minecraft-redux:equipment/iron_or_black_bronze_axe",
           "functions": [
             {
               "function": "enchant_with_levels",
@@ -163,8 +164,7 @@
                 "minecraft:feather_falling"
               ]
             }
-          ],
-          "name": "minecraft:diamond_axe"
+          ]
         },
         {
           "type": "minecraft:item",

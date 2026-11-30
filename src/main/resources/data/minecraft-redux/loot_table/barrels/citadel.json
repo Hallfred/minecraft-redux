@@ -119,8 +119,8 @@
           ]
         },
         {
-          "name": "minecraft:diamond_sword",
-          "type": "minecraft:item",
+          "type": "minecraft:loot_table",
+          "value": "minecraft-redux:equipment/iron_or_black_bronze_sword",
           "weight": 1,
           "functions": [
             {
@@ -185,8 +185,8 @@
           ]
         },
         {
-          "name": "minecraft:diamond_pickaxe",
-          "type": "minecraft:item",
+          "type": "minecraft:loot_table",
+          "value": "minecraft-redux:equipment/iron_or_black_bronze_pickaxe",
           "weight": 1,
           "functions": [
             {
@@ -251,8 +251,8 @@
           ]
         },
         {
-          "name": "minecraft:diamond_pickaxe",
-          "type": "minecraft:item",
+          "type": "minecraft:loot_table",
+          "value": "minecraft-redux:equipment/iron_or_black_bronze_pickaxe",
           "weight": 1,
           "functions": [
             {
@@ -317,7 +317,7 @@
           ]
         },
         {
-          "name": "minecraft:diamond_helmet",
+          "name": "minecraft:iron_helmet",
           "type": "minecraft:item",
           "weight": 1,
           "functions": [
@@ -383,7 +383,7 @@
           ]
         },
         {
-          "name": "minecraft:diamond_chestplate",
+          "name": "minecraft:iron_chestplate",
           "type": "minecraft:item",
           "weight": 1,
           "functions": [
@@ -449,7 +449,7 @@
           ]
         },
         {
-          "name": "minecraft:diamond_leggings",
+          "name": "minecraft:iron_leggings",
           "type": "minecraft:item",
           "weight": 1,
           "functions": [
@@ -515,7 +515,7 @@
           ]
         },
         {
-          "name": "minecraft:diamond_boots",
+          "name": "minecraft:iron_boots",
           "type": "minecraft:item",
           "weight": 1,
           "functions": [

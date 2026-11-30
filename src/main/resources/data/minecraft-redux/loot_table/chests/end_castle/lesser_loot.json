@@ -293,7 +293,8 @@
           "name": "minecraft:iron_axe"
         },
         {
-          "type": "minecraft:item",
+          "type": "minecraft:loot_table",
+          "value": "minecraft-redux:equipment/iron_or_black_bronze_sword",
           "functions": [
             {
               "function": "enchant_with_levels",
@@ -305,8 +306,7 @@
                 "minecraft:feather_falling"
               ]
             }
-          ],
-          "name": "minecraft:diamond_sword"
+          ]
         },
         {
           "type": "minecraft:item",

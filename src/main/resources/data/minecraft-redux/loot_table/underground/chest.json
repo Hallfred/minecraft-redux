@@ -253,7 +253,7 @@
               "function": "minecraft:set_damage"
             }
           ],
-          "name": "minecraft:diamond_helmet",
+          "name": "minecraft:iron_helmet",
           "weight": 10
         }
       ],
@@ -405,7 +405,8 @@
           "weight": 10
         },
         {
-          "type": "minecraft:item",
+          "type": "minecraft:loot_table",
+          "value": "minecraft-redux:equipment/iron_or_black_bronze_pickaxe",
           "functions": [
             {
               "conditions": [
@@ -428,7 +429,6 @@
               "function": "minecraft:set_damage"
             }
           ],
-          "name": "minecraft:diamond_pickaxe",
           "weight": 2
         }
       ],

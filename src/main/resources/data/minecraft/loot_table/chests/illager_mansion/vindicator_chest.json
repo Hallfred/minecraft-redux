@@ -27,8 +27,8 @@
           "weight": 2
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:diamond_axe",
+          "type": "minecraft:loot_table",
+          "value": "minecraft-redux:equipment/iron_or_black_bronze_axe",
           "functions": [
             {
               "add": false,

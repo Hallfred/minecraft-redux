@@ -99,7 +99,8 @@
           "weight": 1
         },
         {
-          "type": "minecraft:item",
+          "type": "minecraft:loot_table",
+          "value": "minecraft-redux:equipment/iron_or_black_bronze_pickaxe",
           "functions": [
             {
               "conditions": [
@@ -123,7 +124,90 @@
               "function": "minecraft:set_damage"
             }
           ],
-          "name": "minecraft:diamond_pickaxe",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "minecraft-redux:equipment/iron_or_black_bronze_shovel",
+          "functions": [
+            {
+              "conditions": [
+                {
+                  "chance": 1,
+                  "condition": "minecraft:random_chance"
+                }
+              ],
+              "function": "minecraft:enchant_with_levels",
+              "levels": {
+                "max": 27,
+                "min": 10
+              },
+              "treasure": true
+            },
+            {
+              "damage": {
+                "max": 1,
+                "min": 0.5
+              },
+              "function": "minecraft:set_damage"
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "minecraft-redux:equipment/iron_or_black_bronze_axe",
+          "functions": [
+            {
+              "conditions": [
+                {
+                  "chance": 1,
+                  "condition": "minecraft:random_chance"
+                }
+              ],
+              "function": "minecraft:enchant_with_levels",
+              "levels": {
+                "max": 27,
+                "min": 10
+              },
+              "treasure": true
+            },
+            {
+              "damage": {
+                "max": 1,
+                "min": 0.5
+              },
+              "function": "minecraft:set_damage"
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "minecraft-redux:equipment/iron_or_black_bronze_sword",
+          "functions": [
+            {
+              "conditions": [
+                {
+                  "chance": 1,
+                  "condition": "minecraft:random_chance"
+                }
+              ],
+              "function": "minecraft:enchant_with_levels",
+              "levels": {
+                "max": 27,
+                "min": 10
+              },
+              "treasure": true
+            },
+            {
+              "damage": {
+                "max": 1,
+                "min": 0.5
+              },
+              "function": "minecraft:set_damage"
+            }
+          ],
           "weight": 1
         },
         {
@@ -151,7 +235,7 @@
               "function": "minecraft:set_damage"
             }
           ],
-          "name": "minecraft:diamond_shovel",
+          "name": "minecraft:iron_chestplate",
           "weight": 1
         },
         {
@@ -179,7 +263,7 @@
               "function": "minecraft:set_damage"
             }
           ],
-          "name": "minecraft:diamond_axe",
+          "name": "minecraft:iron_leggings",
           "weight": 1
         },
         {
@@ -207,91 +291,7 @@
               "function": "minecraft:set_damage"
             }
           ],
-          "name": "minecraft:diamond_sword",
-          "weight": 1
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "conditions": [
-                {
-                  "chance": 1,
-                  "condition": "minecraft:random_chance"
-                }
-              ],
-              "function": "minecraft:enchant_with_levels",
-              "levels": {
-                "max": 27,
-                "min": 10
-              },
-              "treasure": true
-            },
-            {
-              "damage": {
-                "max": 1,
-                "min": 0.5
-              },
-              "function": "minecraft:set_damage"
-            }
-          ],
-          "name": "minecraft:diamond_chestplate",
-          "weight": 1
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "conditions": [
-                {
-                  "chance": 1,
-                  "condition": "minecraft:random_chance"
-                }
-              ],
-              "function": "minecraft:enchant_with_levels",
-              "levels": {
-                "max": 27,
-                "min": 10
-              },
-              "treasure": true
-            },
-            {
-              "damage": {
-                "max": 1,
-                "min": 0.5
-              },
-              "function": "minecraft:set_damage"
-            }
-          ],
-          "name": "minecraft:diamond_leggings",
-          "weight": 1
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "conditions": [
-                {
-                  "chance": 1,
-                  "condition": "minecraft:random_chance"
-                }
-              ],
-              "function": "minecraft:enchant_with_levels",
-              "levels": {
-                "max": 27,
-                "min": 10
-              },
-              "treasure": true
-            },
-            {
-              "damage": {
-                "max": 1,
-                "min": 0.5
-              },
-              "function": "minecraft:set_damage"
-            }
-          ],
-          "name": "minecraft:diamond_boots",
+          "name": "minecraft:iron_boots",
           "weight": 1
         }
       ],
