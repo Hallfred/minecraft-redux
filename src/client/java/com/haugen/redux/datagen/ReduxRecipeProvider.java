@@ -11,6 +11,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.*;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -46,6 +47,28 @@ public class ReduxRecipeProvider extends FabricRecipeProvider {
 
     @Override
     public void buildRecipes(RecipeOutput output) {
+        var stoneToolMaterial = Ingredient.of(ItemTags.STONE_TOOL_MATERIALS);
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, Items.STONE_SWORD)
+                .pattern("F").pattern("C").pattern("S")
+                .define('F', Items.FLINT).define('C', stoneToolMaterial).define('S', Items.STICK)
+                .unlockedBy("has_flint", has(Items.FLINT))
+                .save(output, ResourceLocation.withDefaultNamespace("stone_sword"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, Items.STONE_PICKAXE)
+                .pattern("CFC").pattern(" S ").pattern(" S ")
+                .define('F', Items.FLINT).define('C', stoneToolMaterial).define('S', Items.STICK)
+                .unlockedBy("has_flint", has(Items.FLINT))
+                .save(output, ResourceLocation.withDefaultNamespace("stone_pickaxe"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, Items.STONE_AXE)
+                .pattern("FC").pattern("CS").pattern(" S")
+                .define('F', Items.FLINT).define('C', stoneToolMaterial).define('S', Items.STICK)
+                .unlockedBy("has_flint", has(Items.FLINT))
+                .save(output, ResourceLocation.withDefaultNamespace("stone_axe"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, Items.STONE_HOE)
+                .pattern("FC").pattern(" S").pattern(" S")
+                .define('F', Items.FLINT).define('C', stoneToolMaterial).define('S', Items.STICK)
+                .unlockedBy("has_flint", has(Items.FLINT))
+                .save(output, ResourceLocation.withDefaultNamespace("stone_hoe"));
+
         var basaltIron = com.haugen.redux.content.biome.ThemedBlocks.SMOOTH_BASALT_IRON_ORE;
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(basaltIron), RecipeCategory.MISC, Items.IRON_INGOT, 0.7F, 200)
                 .unlockedBy("has_basalt_iron_ore", has(basaltIron))
