@@ -69,6 +69,8 @@ public class MinecraftRedux implements ModInitializer {
     }
 
     private static void registerGameplay() {
+        com.haugen.redux.content.titanium.TitaniumContent.register();
+        com.haugen.redux.content.blackbronze.BlackBronzeContent.register();
         com.haugen.redux.content.steel.SteelContent.register();
         SpearContent.register();
         com.haugen.redux.content.food.FoodContent.register();

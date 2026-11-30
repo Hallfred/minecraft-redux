@@ -37,6 +37,8 @@ public final class ReduxWorldGeneration {
                 ResourceKey.create(Registries.PLACED_FEATURE, MinecraftRedux.id("drops/sulfur_spring")));
         BiomeModifications.addFeature(BiomeSelectors.tag(BiomeTags.IS_MOUNTAIN), GenerationStep.Decoration.UNDERGROUND_ORES,
                 ResourceKey.create(Registries.PLACED_FEATURE, MinecraftRedux.id("silver_ore")));
+        BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_ORES,
+                ResourceKey.create(Registries.PLACED_FEATURE, MinecraftRedux.id("titanium_ore")));
         BiomeModifications.addFeature(
                 BiomeSelectors.includeByKey(Biomes.DESERT),
                 GenerationStep.Decoration.VEGETAL_DECORATION,

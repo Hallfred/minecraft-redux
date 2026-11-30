@@ -1,5 +1,7 @@
 package com.haugen.redux.datagen;
 
+import com.haugen.redux.content.blackbronze.BlackBronzeContent;
+import com.haugen.redux.content.titanium.TitaniumContent;
 import com.haugen.redux.content.stone.StoneContent;
 import com.haugen.redux.content.dye.DyeContent;
 import com.haugen.redux.content.wood.TreeContent;
@@ -37,6 +39,23 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("commands.minecraft-redux.locate.searching", "Searching for %s...");
         translationBuilder.add("commands.minecraft-redux.locate.stopped", "Search for %s stopped. Try searching from a different location.");
         translationBuilder.add("item.minecraft-redux.steel_ingot", "Steel Ingot");
+        translationBuilder.add(BlackBronzeContent.INGOT, "Black Bronze Ingot");
+        translationBuilder.add(BlackBronzeContent.SWORD, "Black Bronze Sword");
+        translationBuilder.add(BlackBronzeContent.PICKAXE, "Black Bronze Pickaxe");
+        translationBuilder.add(BlackBronzeContent.AXE, "Black Bronze Axe");
+        translationBuilder.add(BlackBronzeContent.SHOVEL, "Black Bronze Shovel");
+        translationBuilder.add(BlackBronzeContent.HOE, "Black Bronze Hoe");
+        translationBuilder.add(TitaniumContent.RAW, "Raw Titanium");
+        translationBuilder.add(TitaniumContent.INGOT, "Titanium Ingot");
+        translationBuilder.add(TitaniumContent.SWORD, "Titanium Sword");
+        translationBuilder.add(TitaniumContent.PICKAXE, "Titanium Pickaxe");
+        translationBuilder.add(TitaniumContent.AXE, "Titanium Axe");
+        translationBuilder.add(TitaniumContent.SHOVEL, "Titanium Shovel");
+        translationBuilder.add(TitaniumContent.HOE, "Titanium Hoe");
+        translationBuilder.add(TitaniumContent.HELMET, "Titanium Helmet");
+        translationBuilder.add(TitaniumContent.CHESTPLATE, "Titanium Chestplate");
+        translationBuilder.add(TitaniumContent.LEGGINGS, "Titanium Leggings");
+        translationBuilder.add(TitaniumContent.BOOTS, "Titanium Boots");
         translationBuilder.add(ReduxItems.CLOTH.get(), "Cloth");
         translationBuilder.add(ReduxItems.RAW_SILVER.get(), "Raw Silver");
         translationBuilder.add(ReduxItems.SILVER_INGOT.get(), "Silver Ingot");
@@ -50,6 +69,7 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("block.minecraft.campfire", "Kindling");
         translationBuilder.add(ReduxBlocks.SILVER_ORE, "Silver Ore");
         translationBuilder.add(ReduxBlocks.DEEPSLATE_SILVER_ORE, "Deepslate Silver Ore");
+        translationBuilder.add(ReduxBlocks.DEEPSLATE_TITANIUM_ORE, "Deepslate Titanium Ore");
         translationBuilder.add("entity.minecraft-redux.end_enderman", "End Enderman");
         translationBuilder.add("item.minecraft-redux.end_enderman_spawn_egg", "End Enderman Spawn Egg");
         ReduxMobTranslations.addTranslations(translationBuilder);

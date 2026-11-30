@@ -1,6 +1,8 @@
 package com.haugen.redux.datagen;
 
 import com.haugen.redux.MinecraftRedux;
+import com.haugen.redux.content.blackbronze.BlackBronzeContent;
+import com.haugen.redux.content.titanium.TitaniumContent;
 import com.haugen.redux.content.stone.StoneContent;
 import com.haugen.redux.content.wood.WoodContent;
 import com.haugen.redux.registry.ReduxItems;
@@ -70,6 +72,89 @@ public class ReduxRecipeProvider extends FabricRecipeProvider {
                 .define('F', Items.FLINT).define('C', stoneToolMaterial).define('S', Items.STICK)
                 .unlockedBy("has_flint", has(Items.FLINT))
                 .save(output, ResourceLocation.withDefaultNamespace("stone_hoe"));
+
+        var blackBronze = BlackBronzeContent.INGOT;
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, blackBronze, 4)
+                .requires(Items.COPPER_INGOT, 3).requires(Items.GOLD_INGOT)
+                .unlockedBy("has_copper_ingot", has(Items.COPPER_INGOT))
+                .save(output, MinecraftRedux.id("black_bronze_ingot"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, BlackBronzeContent.SWORD)
+                .pattern("#").pattern("#").pattern("S")
+                .define('#', blackBronze).define('S', Items.STICK)
+                .unlockedBy("has_black_bronze_ingot", has(blackBronze))
+                .save(output, MinecraftRedux.id("black_bronze_sword"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, BlackBronzeContent.PICKAXE)
+                .pattern("###").pattern(" S ").pattern(" S ")
+                .define('#', blackBronze).define('S', Items.STICK)
+                .unlockedBy("has_black_bronze_ingot", has(blackBronze))
+                .save(output, MinecraftRedux.id("black_bronze_pickaxe"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, BlackBronzeContent.AXE)
+                .pattern("##").pattern("#S").pattern(" S")
+                .define('#', blackBronze).define('S', Items.STICK)
+                .unlockedBy("has_black_bronze_ingot", has(blackBronze))
+                .save(output, MinecraftRedux.id("black_bronze_axe"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, BlackBronzeContent.SHOVEL)
+                .pattern("#").pattern("S").pattern("S")
+                .define('#', blackBronze).define('S', Items.STICK)
+                .unlockedBy("has_black_bronze_ingot", has(blackBronze))
+                .save(output, MinecraftRedux.id("black_bronze_shovel"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, BlackBronzeContent.HOE)
+                .pattern("##").pattern(" S").pattern(" S")
+                .define('#', blackBronze).define('S', Items.STICK)
+                .unlockedBy("has_black_bronze_ingot", has(blackBronze))
+                .save(output, MinecraftRedux.id("black_bronze_hoe"));
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(TitaniumContent.RAW), RecipeCategory.MISC, TitaniumContent.INGOT, 0.7F, 200)
+                .unlockedBy("has_raw_titanium", has(TitaniumContent.RAW))
+                .save(output, MinecraftRedux.id("titanium_ingot_from_smelting_raw_titanium"));
+        SimpleCookingRecipeBuilder.blasting(Ingredient.of(TitaniumContent.RAW), RecipeCategory.MISC, TitaniumContent.INGOT, 0.7F, 100)
+                .unlockedBy("has_raw_titanium", has(TitaniumContent.RAW))
+                .save(output, MinecraftRedux.id("titanium_ingot_from_blasting_raw_titanium"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, TitaniumContent.SWORD)
+                .pattern("I").pattern("I").pattern("S")
+                .define('I', TitaniumContent.INGOT).define('S', Items.STICK)
+                .unlockedBy("has_titanium_ingot", has(TitaniumContent.INGOT))
+                .save(output, MinecraftRedux.id("titanium_sword"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, TitaniumContent.PICKAXE)
+                .pattern("III").pattern(" S ").pattern(" S ")
+                .define('I', TitaniumContent.INGOT).define('S', Items.STICK)
+                .unlockedBy("has_titanium_ingot", has(TitaniumContent.INGOT))
+                .save(output, MinecraftRedux.id("titanium_pickaxe"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, TitaniumContent.AXE)
+                .pattern("II").pattern("IS").pattern(" S")
+                .define('I', TitaniumContent.INGOT).define('S', Items.STICK)
+                .unlockedBy("has_titanium_ingot", has(TitaniumContent.INGOT))
+                .save(output, MinecraftRedux.id("titanium_axe"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, TitaniumContent.SHOVEL)
+                .pattern("I").pattern("S").pattern("S")
+                .define('I', TitaniumContent.INGOT).define('S', Items.STICK)
+                .unlockedBy("has_titanium_ingot", has(TitaniumContent.INGOT))
+                .save(output, MinecraftRedux.id("titanium_shovel"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, TitaniumContent.HOE)
+                .pattern("II").pattern(" S").pattern(" S")
+                .define('I', TitaniumContent.INGOT).define('S', Items.STICK)
+                .unlockedBy("has_titanium_ingot", has(TitaniumContent.INGOT))
+                .save(output, MinecraftRedux.id("titanium_hoe"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, TitaniumContent.HELMET)
+                .pattern("III").pattern("I I")
+                .define('I', TitaniumContent.INGOT)
+                .unlockedBy("has_titanium_ingot", has(TitaniumContent.INGOT))
+                .save(output, MinecraftRedux.id("titanium_helmet"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, TitaniumContent.CHESTPLATE)
+                .pattern("I I").pattern("III").pattern("III")
+                .define('I', TitaniumContent.INGOT)
+                .unlockedBy("has_titanium_ingot", has(TitaniumContent.INGOT))
+                .save(output, MinecraftRedux.id("titanium_chestplate"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, TitaniumContent.LEGGINGS)
+                .pattern("III").pattern("I I").pattern("I I")
+                .define('I', TitaniumContent.INGOT)
+                .unlockedBy("has_titanium_ingot", has(TitaniumContent.INGOT))
+                .save(output, MinecraftRedux.id("titanium_leggings"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, TitaniumContent.BOOTS)
+                .pattern("I I").pattern("I I")
+                .define('I', TitaniumContent.INGOT)
+                .unlockedBy("has_titanium_ingot", has(TitaniumContent.INGOT))
+                .save(output, MinecraftRedux.id("titanium_boots"));
 
         var rawSilver = ReduxItems.RAW_SILVER.get();
         var silverIngot = ReduxItems.SILVER_INGOT.get();

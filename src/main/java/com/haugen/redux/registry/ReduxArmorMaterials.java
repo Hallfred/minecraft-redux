@@ -7,7 +7,9 @@ import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistry;
 import net.minecraft.Util;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -30,6 +32,17 @@ public final class ReduxArmorMaterials {
             ReduxSoundEvents.ITEM_EQUIP_WILDFIRE_CROWN.holder(),
             () -> Ingredient.of(ReduxTags.ItemTags.REPAIRS_WILDFIRE_CROWN))
     );
+
+    public static final HolderRegistryEntry<ArmorMaterial> TITANIUM = ARMOR_MATERIALS.registerHolder("titanium", () ->
+            new ArmorMaterial(Util.make(new EnumMap<>(ArmorItem.Type.class), enumMap -> {
+                enumMap.put(ArmorItem.Type.BOOTS, 3);
+                enumMap.put(ArmorItem.Type.LEGGINGS, 6);
+                enumMap.put(ArmorItem.Type.CHESTPLATE, 8);
+                enumMap.put(ArmorItem.Type.HELMET, 3);
+                enumMap.put(ArmorItem.Type.BODY, 0);
+            }), 15, SoundEvents.ARMOR_EQUIP_DIAMOND,
+                    () -> Ingredient.of(com.haugen.redux.content.titanium.TitaniumContent.INGOT),
+                    List.of(new ArmorMaterial.Layer(ResourceLocation.withDefaultNamespace("diamond"))), 2.0F, 0.0F));
 
     private ReduxArmorMaterials() {
     }

@@ -1,4 +1,5 @@
 {
-  "replace": false,
-  "values": []
+  "values": [
+    "minecraft-redux:deepslate_titanium_ore"
+  ]
 }

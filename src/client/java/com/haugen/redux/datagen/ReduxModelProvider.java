@@ -2,6 +2,8 @@ package com.haugen.redux.datagen;
 
 import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.content.drop.DropBlocks;
+import com.haugen.redux.content.blackbronze.BlackBronzeContent;
+import com.haugen.redux.content.titanium.TitaniumContent;
 import com.haugen.redux.content.stone.StoneContent;
 import com.haugen.redux.content.wood.TreeContent;
 import com.haugen.redux.content.wood.WoodContent;
@@ -43,7 +45,8 @@ public class ReduxModelProvider extends FabricModelProvider {
                 com.haugen.redux.content.biome.ThemedBlocks.RED_MOSS,
                 com.haugen.redux.content.biome.ThemedBlocks.SMOOTH_BASALT_IRON_ORE,
                 ReduxBlocks.SILVER_ORE,
-                ReduxBlocks.DEEPSLATE_SILVER_ORE)) gen.createTrivialCube(block);
+                ReduxBlocks.DEEPSLATE_SILVER_ORE,
+                ReduxBlocks.DEEPSLATE_TITANIUM_ORE)) gen.createTrivialCube(block);
         for (var block : List.of(com.haugen.redux.content.biome.ThemedBlocks.YELLOW_SHRUB,
                 com.haugen.redux.content.biome.ThemedBlocks.ORANGE_SHRUB,
                 com.haugen.redux.content.biome.ThemedBlocks.STUNTED_RED_SHRUB))
@@ -72,6 +75,39 @@ public class ReduxModelProvider extends FabricModelProvider {
 
     @Override
     public void generateItemModels(ItemModelGenerators gen) {
+        ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(BlackBronzeContent.INGOT),
+                TextureMapping.layer0(MinecraftRedux.id("item/steel/steel_ingot")), gen.output);
+        ModelTemplates.FLAT_HANDHELD_ITEM.create(ModelLocationUtils.getModelLocation(BlackBronzeContent.SWORD),
+                TextureMapping.layer0(ResourceLocation.withDefaultNamespace("item/iron_sword")), gen.output);
+        ModelTemplates.FLAT_HANDHELD_ITEM.create(ModelLocationUtils.getModelLocation(BlackBronzeContent.PICKAXE),
+                TextureMapping.layer0(ResourceLocation.withDefaultNamespace("item/iron_pickaxe")), gen.output);
+        ModelTemplates.FLAT_HANDHELD_ITEM.create(ModelLocationUtils.getModelLocation(BlackBronzeContent.AXE),
+                TextureMapping.layer0(ResourceLocation.withDefaultNamespace("item/iron_axe")), gen.output);
+        ModelTemplates.FLAT_HANDHELD_ITEM.create(ModelLocationUtils.getModelLocation(BlackBronzeContent.SHOVEL),
+                TextureMapping.layer0(ResourceLocation.withDefaultNamespace("item/iron_shovel")), gen.output);
+        ModelTemplates.FLAT_HANDHELD_ITEM.create(ModelLocationUtils.getModelLocation(BlackBronzeContent.HOE),
+                TextureMapping.layer0(ResourceLocation.withDefaultNamespace("item/iron_hoe")), gen.output);
+        ModelTemplates.FLAT_HANDHELD_ITEM.create(ModelLocationUtils.getModelLocation(TitaniumContent.SWORD),
+                TextureMapping.layer0(MinecraftRedux.id("item/titanium/titanium_sword")), gen.output);
+        ModelTemplates.FLAT_HANDHELD_ITEM.create(ModelLocationUtils.getModelLocation(TitaniumContent.PICKAXE),
+                TextureMapping.layer0(MinecraftRedux.id("item/titanium/titanium_pickaxe")), gen.output);
+        ModelTemplates.FLAT_HANDHELD_ITEM.create(ModelLocationUtils.getModelLocation(TitaniumContent.AXE),
+                TextureMapping.layer0(MinecraftRedux.id("item/titanium/titanium_axe")), gen.output);
+        ModelTemplates.FLAT_HANDHELD_ITEM.create(ModelLocationUtils.getModelLocation(TitaniumContent.SHOVEL),
+                TextureMapping.layer0(MinecraftRedux.id("item/titanium/titanium_shovel")), gen.output);
+        ModelTemplates.FLAT_HANDHELD_ITEM.create(ModelLocationUtils.getModelLocation(TitaniumContent.HOE),
+                TextureMapping.layer0(ResourceLocation.withDefaultNamespace("item/diamond_hoe")), gen.output);
+        for (var item : List.of(TitaniumContent.RAW, TitaniumContent.INGOT)) {
+            String texture = item == TitaniumContent.RAW ? "raw_titanium" : "titanium";
+            ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(item),
+                    TextureMapping.layer0(MinecraftRedux.id("item/titanium/" + texture)), gen.output);
+        }
+        for (var item : List.of(TitaniumContent.HELMET, TitaniumContent.CHESTPLATE,
+                TitaniumContent.LEGGINGS, TitaniumContent.BOOTS)) {
+            String name = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).getPath();
+            ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(item),
+                    TextureMapping.layer0(MinecraftRedux.id("item/titanium/" + name)), gen.output);
+        }
         ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(ReduxItems.CLOTH.get()),
                 TextureMapping.layer0(ResourceLocation.withDefaultNamespace("block/white_wool")), gen.output);
         for (var item : List.of(ReduxItems.RAW_SILVER.get(), ReduxItems.SILVER_INGOT.get())) {

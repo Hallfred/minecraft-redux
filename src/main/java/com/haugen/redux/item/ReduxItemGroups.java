@@ -19,6 +19,7 @@ public final class ReduxItemGroups {
                     entries.accept(ReduxBlocks.DRIED_GHAST_ITEM);
                     entries.accept(ReduxBlocks.SILVER_ORE);
                     entries.accept(ReduxBlocks.DEEPSLATE_SILVER_ORE);
+                    entries.accept(ReduxBlocks.DEEPSLATE_TITANIUM_ORE);
                 });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(entries -> {
             for (var set : WoodContent.sets()) {
@@ -55,6 +56,7 @@ public final class ReduxItemGroups {
             ).map(item -> item.get().getDefaultInstance()).forEach(event::add);
             event.add(ReduxBlocks.SILVER_ORE.asItem().getDefaultInstance());
             event.add(ReduxBlocks.DEEPSLATE_SILVER_ORE.asItem().getDefaultInstance());
+            event.add(ReduxBlocks.DEEPSLATE_TITANIUM_ORE.asItem().getDefaultInstance());
         } else if (event.type() == AddItemGroupEntriesEvent.Type.REDSTONE) {
             Stream.of(
                     ReduxItems.COPPER_BUTTON,

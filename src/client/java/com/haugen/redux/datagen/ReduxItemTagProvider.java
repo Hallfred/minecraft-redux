@@ -1,5 +1,7 @@
 package com.haugen.redux.datagen;
 
+import com.haugen.redux.content.blackbronze.BlackBronzeContent;
+import com.haugen.redux.content.titanium.TitaniumContent;
 import com.haugen.redux.content.stone.StoneContent;
 import com.haugen.redux.content.wood.WoodContent;
 import java.util.concurrent.CompletableFuture;
@@ -18,6 +20,22 @@ public class ReduxItemTagProvider extends FabricTagProvider.ItemTagProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider registryLookup) {
+        getOrCreateTagBuilder(ItemTags.SWORDS).add(BlackBronzeContent.SWORD);
+        getOrCreateTagBuilder(ItemTags.PICKAXES).add(BlackBronzeContent.PICKAXE);
+        getOrCreateTagBuilder(ItemTags.AXES).add(BlackBronzeContent.AXE);
+        getOrCreateTagBuilder(ItemTags.SHOVELS).add(BlackBronzeContent.SHOVEL);
+        getOrCreateTagBuilder(ItemTags.HOES).add(BlackBronzeContent.HOE);
+        getOrCreateTagBuilder(ItemTags.SWORDS).add(TitaniumContent.SWORD);
+        getOrCreateTagBuilder(ItemTags.PICKAXES).add(TitaniumContent.PICKAXE);
+        getOrCreateTagBuilder(ItemTags.AXES).add(TitaniumContent.AXE);
+        getOrCreateTagBuilder(ItemTags.SHOVELS).add(TitaniumContent.SHOVEL);
+        getOrCreateTagBuilder(ItemTags.HOES).add(TitaniumContent.HOE);
+        getOrCreateTagBuilder(ItemTags.HEAD_ARMOR).add(TitaniumContent.HELMET);
+        getOrCreateTagBuilder(ItemTags.CHEST_ARMOR).add(TitaniumContent.CHESTPLATE);
+        getOrCreateTagBuilder(ItemTags.LEG_ARMOR).add(TitaniumContent.LEGGINGS);
+        getOrCreateTagBuilder(ItemTags.FOOT_ARMOR).add(TitaniumContent.BOOTS);
+        getOrCreateTagBuilder(ItemTags.TRIMMABLE_ARMOR).add(TitaniumContent.HELMET, TitaniumContent.CHESTPLATE,
+                TitaniumContent.LEGGINGS, TitaniumContent.BOOTS);
         var mattock = com.haugen.redux.content.steel.SteelContent.MATTOCK;
         getOrCreateTagBuilder(ItemTags.AXES).add(mattock);
         getOrCreateTagBuilder(ItemTags.PICKAXES).add(mattock);

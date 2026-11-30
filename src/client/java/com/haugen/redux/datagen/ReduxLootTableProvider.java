@@ -59,6 +59,8 @@ public class ReduxLootTableProvider extends FabricBlockLootTableProvider {
                 block -> createOreDrop(block, net.minecraft.world.item.Items.RAW_IRON));
         for (var ore : java.util.List.of(ReduxBlocks.SILVER_ORE, ReduxBlocks.DEEPSLATE_SILVER_ORE))
             add(ore, block -> createOreDrop(block, ReduxItems.RAW_SILVER.get()));
+        add(ReduxBlocks.DEEPSLATE_TITANIUM_ORE,
+                block -> createOreDrop(block, com.haugen.redux.content.titanium.TitaniumContent.RAW));
         for (var set : WoodContent.sets()) {
             dropSelf(set.planks());
             dropSelf(set.log());

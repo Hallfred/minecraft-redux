@@ -20,6 +20,8 @@ public class ReduxBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                 .forceAddTag(BlockTags.MINEABLE_WITH_AXE).forceAddTag(BlockTags.MINEABLE_WITH_PICKAXE);
         getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_PICKAXE).add(ReduxBlocks.SILVER_ORE, ReduxBlocks.DEEPSLATE_SILVER_ORE);
         getOrCreateTagBuilder(BlockTags.NEEDS_IRON_TOOL).add(ReduxBlocks.SILVER_ORE, ReduxBlocks.DEEPSLATE_SILVER_ORE);
+        getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_PICKAXE).add(ReduxBlocks.DEEPSLATE_TITANIUM_ORE);
+        getOrCreateTagBuilder(BlockTags.NEEDS_DIAMOND_TOOL).add(ReduxBlocks.DEEPSLATE_TITANIUM_ORE);
         for (var set : WoodContent.sets()) {
             getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_AXE).add(set.log(), set.planks());
             getOrCreateTagBuilder(BlockTags.LOGS).add(set.log());

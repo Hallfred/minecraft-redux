@@ -1,5 +1,8 @@
 {
   "values": [
+    "minecraft-redux:silver_ore",
+    "minecraft-redux:deepslate_silver_ore",
+    "minecraft-redux:deepslate_titanium_ore",
     "minecraft-redux:marble",
     "minecraft-redux:marble_stairs",
     "minecraft-redux:marble_slab",
@@ -42,8 +45,6 @@
     "minecraft-redux:potent_sulfur",
     "minecraft-redux:sulfur_spike",
     "minecraft-redux:smooth_basalt_iron_ore",
-    "minecraft-redux:silver_ore",
-    "minecraft-redux:deepslate_silver_ore",
     "#minecraft-redux:copper_buttons",
     "minecraft-redux:indigo_terracotta",
     "minecraft-redux:indigo_glazed_terracotta",
