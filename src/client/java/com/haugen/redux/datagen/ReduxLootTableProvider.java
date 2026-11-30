@@ -5,6 +5,8 @@ import com.haugen.redux.content.drop.DropBlocks;
 import com.haugen.redux.content.stone.StoneContent;
 import com.haugen.redux.content.wood.TreeContent;
 import com.haugen.redux.content.wood.WoodContent;
+import com.haugen.redux.registry.ReduxBlocks;
+import com.haugen.redux.registry.ReduxItems;
 import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
@@ -55,6 +57,8 @@ public class ReduxLootTableProvider extends FabricBlockLootTableProvider {
                 com.haugen.redux.content.biome.ThemedBlocks.STUNTED_RED_SHRUB)) dropSelf(block);
         add(com.haugen.redux.content.biome.ThemedBlocks.SMOOTH_BASALT_IRON_ORE,
                 block -> createOreDrop(block, net.minecraft.world.item.Items.RAW_IRON));
+        for (var ore : java.util.List.of(ReduxBlocks.SILVER_ORE, ReduxBlocks.DEEPSLATE_SILVER_ORE))
+            add(ore, block -> createOreDrop(block, ReduxItems.RAW_SILVER.get()));
         for (var set : WoodContent.sets()) {
             dropSelf(set.planks());
             dropSelf(set.log());

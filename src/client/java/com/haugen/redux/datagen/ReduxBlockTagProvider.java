@@ -2,6 +2,7 @@ package com.haugen.redux.datagen;
 
 import com.haugen.redux.content.stone.StoneContent;
 import com.haugen.redux.content.wood.WoodContent;
+import com.haugen.redux.registry.ReduxBlocks;
 import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
@@ -17,6 +18,8 @@ public class ReduxBlockTagProvider extends FabricTagProvider.BlockTagProvider {
     protected void addTags(HolderLookup.Provider wrapperLookup) {
         getOrCreateTagBuilder(com.haugen.redux.item.SteelMattockItem.MINEABLE)
                 .forceAddTag(BlockTags.MINEABLE_WITH_AXE).forceAddTag(BlockTags.MINEABLE_WITH_PICKAXE);
+        getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_PICKAXE).add(ReduxBlocks.SILVER_ORE, ReduxBlocks.DEEPSLATE_SILVER_ORE);
+        getOrCreateTagBuilder(BlockTags.NEEDS_IRON_TOOL).add(ReduxBlocks.SILVER_ORE, ReduxBlocks.DEEPSLATE_SILVER_ORE);
         for (var set : WoodContent.sets()) {
             getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_AXE).add(set.log(), set.planks());
             getOrCreateTagBuilder(BlockTags.LOGS).add(set.log());

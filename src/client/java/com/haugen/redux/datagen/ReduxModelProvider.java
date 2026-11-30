@@ -5,6 +5,7 @@ import com.haugen.redux.content.drop.DropBlocks;
 import com.haugen.redux.content.stone.StoneContent;
 import com.haugen.redux.content.wood.TreeContent;
 import com.haugen.redux.content.wood.WoodContent;
+import com.haugen.redux.registry.ReduxBlocks;
 import com.haugen.redux.registry.ReduxItems;
 import java.util.List;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -40,7 +41,9 @@ public class ReduxModelProvider extends FabricModelProvider {
         for (var block : List.of(com.haugen.redux.content.biome.ThemedBlocks.YELLOW_MOSS,
                 com.haugen.redux.content.biome.ThemedBlocks.ORANGE_MOSS,
                 com.haugen.redux.content.biome.ThemedBlocks.RED_MOSS,
-                com.haugen.redux.content.biome.ThemedBlocks.SMOOTH_BASALT_IRON_ORE)) gen.createTrivialCube(block);
+                com.haugen.redux.content.biome.ThemedBlocks.SMOOTH_BASALT_IRON_ORE,
+                ReduxBlocks.SILVER_ORE,
+                ReduxBlocks.DEEPSLATE_SILVER_ORE)) gen.createTrivialCube(block);
         for (var block : List.of(com.haugen.redux.content.biome.ThemedBlocks.YELLOW_SHRUB,
                 com.haugen.redux.content.biome.ThemedBlocks.ORANGE_SHRUB,
                 com.haugen.redux.content.biome.ThemedBlocks.STUNTED_RED_SHRUB))
@@ -71,6 +74,10 @@ public class ReduxModelProvider extends FabricModelProvider {
     public void generateItemModels(ItemModelGenerators gen) {
         ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(ReduxItems.CLOTH.get()),
                 TextureMapping.layer0(ResourceLocation.withDefaultNamespace("block/white_wool")), gen.output);
+        for (var item : List.of(ReduxItems.RAW_SILVER.get(), ReduxItems.SILVER_INGOT.get())) {
+            ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(item),
+                    TextureMapping.layer0(MinecraftRedux.id("item/" + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).getPath())), gen.output);
+        }
         ModelTemplates.FLAT_HANDHELD_ITEM.create(ModelLocationUtils.getModelLocation(com.haugen.redux.content.steel.SteelContent.MATTOCK),
                 TextureMapping.layer0(MinecraftRedux.id("item/steel/steel_mattock")), gen.output);
         compoundBowModels(gen);

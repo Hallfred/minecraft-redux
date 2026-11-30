@@ -15,7 +15,11 @@ public final class ReduxItemGroups {
 
     public static void register() {
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS)
-                .register(entries -> entries.accept(ReduxBlocks.DRIED_GHAST_ITEM));
+                .register(entries -> {
+                    entries.accept(ReduxBlocks.DRIED_GHAST_ITEM);
+                    entries.accept(ReduxBlocks.SILVER_ORE);
+                    entries.accept(ReduxBlocks.DEEPSLATE_SILVER_ORE);
+                });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(entries -> {
             for (var set : WoodContent.sets()) {
                 entries.accept(set.planks());
@@ -49,6 +53,8 @@ public final class ReduxItemGroups {
                     ReduxItems.PENGUIN_EGG,
                     ReduxItems.CRAB_EGG
             ).map(item -> item.get().getDefaultInstance()).forEach(event::add);
+            event.add(ReduxBlocks.SILVER_ORE.asItem().getDefaultInstance());
+            event.add(ReduxBlocks.DEEPSLATE_SILVER_ORE.asItem().getDefaultInstance());
         } else if (event.type() == AddItemGroupEntriesEvent.Type.REDSTONE) {
             Stream.of(
                     ReduxItems.COPPER_BUTTON,
@@ -64,7 +70,9 @@ public final class ReduxItemGroups {
             Stream.of(
                     ReduxItems.PENGUIN_FEATHER,
                     ReduxItems.CRAB_CLAW,
-                    ReduxItems.CLOTH
+                    ReduxItems.CLOTH,
+                    ReduxItems.RAW_SILVER,
+                    ReduxItems.SILVER_INGOT
             ).map(item -> item.get().getDefaultInstance()).forEach(event::add);
         } else if (event.type() == AddItemGroupEntriesEvent.Type.COMBAT) {
             Stream.of(

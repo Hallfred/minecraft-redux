@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "combat",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_sword"
+    },
+    "S": {
+      "item": "minecraft-redux:silver_ingot"
+    }
+  },
+  "pattern": [
+    "S",
+    "I"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft-redux:silver_sword"
+  }
+}

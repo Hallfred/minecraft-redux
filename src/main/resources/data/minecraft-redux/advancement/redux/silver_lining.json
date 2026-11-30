@@ -2,13 +2,13 @@
   "parent": "minecraft-redux:redux/hot_topic",
   "display": {
     "icon": {
-      "id": "minecraft:iron_ingot"
+      "id": "minecraft-redux:silver_ingot"
     },
     "title": {
       "text": "Silver Lining"
     },
     "description": {
-      "text": "Obtain a Silver Ingot (Coming soon)"
+      "text": "Obtain a Silver Ingot"
     },
     "frame": "task",
     "show_toast": true,
@@ -17,8 +17,16 @@
   },
   "criteria": {
     "completed": {
-      "trigger": "minecraft:impossible",
-      "conditions": {}
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft-redux:silver_ingot"
+            ]
+          }
+        ]
+      }
     }
   },
   "requirements": [

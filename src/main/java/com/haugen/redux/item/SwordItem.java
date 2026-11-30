@@ -1,9 +1,9 @@
 package com.haugen.redux.item;
 
-import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Tiers;
 
-public class SwordItem extends Item {
+public class SwordItem extends net.minecraft.world.item.SwordItem {
     public SwordItem(Properties properties) {
-        super(properties);
+        super(Tiers.IRON, properties);
     }
 }

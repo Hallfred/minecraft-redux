@@ -54,7 +54,7 @@ add('suit_up','Suit Up','acquire_hardware','Equip a piece of Iron Armor','iron_c
 add('getting_serious','Getting Serious','acquire_hardware','Craft an Iron Pickaxe','iron_pickaxe',-8,6,craft('iron_pickaxe'));
 add('under_pressure','Under Pressure','hot_topic','Smelt Copper','copper_ingot',-10,2,impossible());
 add('light_the_way','Light the Way','under_pressure','Craft a Copper Lantern','lantern',-12,2,impossible(),'task',false,true);
-add('silver_lining','Silver Lining','hot_topic','Obtain a Silver Ingot','iron_ingot',-10,0,impossible(),'task',false,true);
+add('silver_lining','Silver Lining','hot_topic','Obtain a Silver Ingot',ns+'silver_ingot',-10,0,inventory(ns+'silver_ingot'));
 add('monsters_bane',"Monster's Bane",'silver_lining','Kill an undead creature with a Silver Sword',ns+'silver_sword',-12,0,kill('#minecraft:undead',{player:{equipment:{mainhand:{items:[ns+'silver_sword']}}},killing_blow:{is_direct:true}}));
 add('steel_yourself','Steel Yourself','acquire_hardware','Produce a Steel Ingot',ns+'steel_ingot',-12,4,impossible());
 add('tools_of_the_trade','Tools of the Trade','steel_yourself','Craft any specialized Steel tool',ns+'steel_mattock',-14,4,{mattock:craft(ns+'steel_mattock'),bow:craft(ns+'compound_bow'),shears:craft('shears')});

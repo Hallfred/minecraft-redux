@@ -9,6 +9,7 @@
     "#minecraft:iron_ores",
     "#minecraft:lapis_ores",
     "#minecraft:redstone_ores",
+    "#c:ores/silver",
     "minecraft:nether_gold_ore",
     "minecraft:nether_quartz_ore",
     "minecraft-redux:smooth_basalt_iron_ore"

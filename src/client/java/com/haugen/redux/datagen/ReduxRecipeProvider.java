@@ -71,6 +71,20 @@ public class ReduxRecipeProvider extends FabricRecipeProvider {
                 .unlockedBy("has_flint", has(Items.FLINT))
                 .save(output, ResourceLocation.withDefaultNamespace("stone_hoe"));
 
+        var rawSilver = ReduxItems.RAW_SILVER.get();
+        var silverIngot = ReduxItems.SILVER_INGOT.get();
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(rawSilver), RecipeCategory.MISC, silverIngot, 0.7F, 200)
+                .unlockedBy("has_raw_silver", has(rawSilver))
+                .save(output, MinecraftRedux.id("silver_ingot_from_smelting_raw_silver"));
+        SimpleCookingRecipeBuilder.blasting(Ingredient.of(rawSilver), RecipeCategory.MISC, silverIngot, 0.7F, 100)
+                .unlockedBy("has_raw_silver", has(rawSilver))
+                .save(output, MinecraftRedux.id("silver_ingot_from_blasting_raw_silver"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ReduxItems.SILVER_SWORD.get())
+                .pattern("S").pattern("I")
+                .define('S', silverIngot).define('I', Items.IRON_SWORD)
+                .unlockedBy("has_silver_ingot", has(silverIngot))
+                .save(output, MinecraftRedux.id("silver_sword"));
+
         var cloth = ReduxItems.CLOTH.get();
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, cloth)
                 .requires(Items.STRING).requires(Items.STRING).requires(Items.STRING).requires(Items.STRING)

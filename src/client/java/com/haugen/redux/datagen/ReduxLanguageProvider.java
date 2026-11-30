@@ -4,6 +4,7 @@ import com.haugen.redux.content.stone.StoneContent;
 import com.haugen.redux.content.dye.DyeContent;
 import com.haugen.redux.content.wood.TreeContent;
 import com.haugen.redux.content.wood.WoodContent;
+import com.haugen.redux.registry.ReduxBlocks;
 import com.haugen.redux.registry.ReduxItems;
 import java.util.concurrent.CompletableFuture;
 import java.util.Locale;
@@ -37,6 +38,9 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("commands.minecraft-redux.locate.stopped", "Search for %s stopped. Try searching from a different location.");
         translationBuilder.add("item.minecraft-redux.steel_ingot", "Steel Ingot");
         translationBuilder.add(ReduxItems.CLOTH.get(), "Cloth");
+        translationBuilder.add(ReduxItems.RAW_SILVER.get(), "Raw Silver");
+        translationBuilder.add(ReduxItems.SILVER_INGOT.get(), "Silver Ingot");
+        translationBuilder.add(ReduxItems.SILVER_SWORD.get(), "Silver Sword");
         translationBuilder.add("item.minecraft-redux.steel_nugget", "Steel Nugget");
         translationBuilder.add("item.minecraft-redux.steel_mattock", "Steel Mattock");
         translationBuilder.add("item.minecraft-redux.compound_bow", "Compound Bow");
@@ -44,6 +48,8 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("item.minecraft.rabbit_hide", "Tattered Leather");
         translationBuilder.add("item.minecraft.leather", "Sturdy Leather");
         translationBuilder.add("block.minecraft.campfire", "Kindling");
+        translationBuilder.add(ReduxBlocks.SILVER_ORE, "Silver Ore");
+        translationBuilder.add(ReduxBlocks.DEEPSLATE_SILVER_ORE, "Deepslate Silver Ore");
         translationBuilder.add("entity.minecraft-redux.end_enderman", "End Enderman");
         translationBuilder.add("item.minecraft-redux.end_enderman_spawn_egg", "End Enderman Spawn Egg");
         ReduxMobTranslations.addTranslations(translationBuilder);

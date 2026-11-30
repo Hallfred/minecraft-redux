@@ -15,6 +15,7 @@
     "AdvancementPlayerTravelMixin",
     "AdvancementCampfireMixin",
     "HearthCampfireMixin",
+    "SilverSwordDamageMixin",
     "SteelBlastingMixin",
     "SinglePoolElementAccessor",
     "StructureChorusCompatibilityMixin",
