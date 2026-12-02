@@ -46,7 +46,6 @@ public final class ReduxItemGroups {
                     ReduxItems.GLARE_SPAWN_EGG,
                     ReduxItems.ICEOLOGER_SPAWN_EGG,
                     ReduxItems.ILLUSIONER_SPAWN_EGG,
-                    ReduxItems.MAULER_SPAWN_EGG,
                     ReduxItems.TUFF_GOLEM_SPAWN_EGG,
                     ReduxItems.RASCAL_SPAWN_EGG,
                     ReduxItems.WILDFIRE_SPAWN_EGG

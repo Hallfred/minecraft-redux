@@ -1,7 +1,6 @@
 package com.haugen.redux.content.wood;
 
 import com.haugen.redux.MinecraftRedux;
-import com.haugen.redux.block.PalmSaplingBlock;
 import com.haugen.redux.registry.BlockRegistration;
 import java.util.Collections;
 import java.util.EnumMap;
@@ -21,8 +20,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Tree members and their asset ownership belong to the same declaration as the building family. */
 public final class TreeContent {
-    public enum Assets { SIMPLE, OAK_TEMPLATE }
-    public enum Profile { PALM, DECIDUOUS, DARK_OAK }
+    public enum Assets { OAK_TEMPLATE }
+    public enum Profile { DECIDUOUS, DARK_OAK }
     public enum Part {
         LOG("log", "oak_log"), WOOD("wood", "oak_wood"), LEAVES("leaves", "oak_leaves"),
         SAPLING("sapling", "oak_sapling"), POTTED_SAPLING("sapling", "potted_oak_sapling");
@@ -37,24 +36,20 @@ public final class TreeContent {
     public final ResourceKey<CreativeModeTab> creativeTab;
 
     private TreeContent(String name, Assets assets, String feature, Profile profile, ResourceKey<CreativeModeTab> creativeTab) {
-        boolean palm = profile == Profile.PALM;
         this.name = name;
         this.assets = assets;
         this.creativeTab = creativeTab;
         var entries = new EnumMap<Part, Block>(Part.class);
         log = add(entries, Part.LOG, new RotatedPillarBlock(copy(Blocks.OAK_LOG)));
-        leaves = add(entries, Part.LEAVES, new LeavesBlock(palm ? copy(Blocks.OAK_LEAVES).noOcclusion() : copy(Blocks.OAK_LEAVES)));
+        leaves = add(entries, Part.LEAVES, new LeavesBlock(copy(Blocks.OAK_LEAVES)));
         var tree = Optional.of(ResourceKey.create(Registries.CONFIGURED_FEATURE, MinecraftRedux.id(feature)));
         var grower = profile == Profile.DARK_OAK
                 ? new TreeGrower(MinecraftRedux.id(name).toString(), tree, Optional.empty(), Optional.empty())
                 : new TreeGrower(MinecraftRedux.id(name).toString(), Optional.empty(), tree, Optional.empty());
-        sapling = add(entries, Part.SAPLING, palm ? new PalmSaplingBlock(grower, copy(Blocks.OAK_SAPLING))
-                : new SaplingBlock(grower, copy(Blocks.OAK_SAPLING)));
-        if (!palm) {
-            new WoodTypeBuilder().register(MinecraftRedux.id(name),
-                    new BlockSetTypeBuilder().register(MinecraftRedux.id(name)));
-            add(entries, Part.POTTED_SAPLING, new FlowerPotBlock(sapling, copy(Blocks.POTTED_OAK_SAPLING)));
-        }
+        sapling = add(entries, Part.SAPLING, new SaplingBlock(grower, copy(Blocks.OAK_SAPLING)));
+        new WoodTypeBuilder().register(MinecraftRedux.id(name),
+                new BlockSetTypeBuilder().register(MinecraftRedux.id(name)));
+        add(entries, Part.POTTED_SAPLING, new FlowerPotBlock(sapling, copy(Blocks.POTTED_OAK_SAPLING)));
         parts = Collections.unmodifiableMap(entries);
     }
 

@@ -4,7 +4,6 @@ import com.haugen.redux.content.blackbronze.BlackBronzeContent;
 import com.haugen.redux.content.titanium.TitaniumContent;
 import com.haugen.redux.content.stone.StoneContent;
 import com.haugen.redux.content.dye.DyeContent;
-import com.haugen.redux.content.wood.TreeContent;
 import com.haugen.redux.content.wood.WoodContent;
 import com.haugen.redux.registry.ReduxBlocks;
 import com.haugen.redux.registry.ReduxItems;
@@ -167,11 +166,6 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
                     .map(word -> Character.toUpperCase(word.charAt(0)) + word.substring(1))
                     .collect(java.util.stream.Collectors.joining(" "));
             translationBuilder.add(block, name);
-        }
-        for (var set : WoodContent.sets()) {
-            if (set.tree().assets != TreeContent.Assets.SIMPLE) continue;
-            translationBuilder.add(set.tree().leaves, set.displayName() + " Leaves");
-            translationBuilder.add(set.tree().sapling, set.displayName() + " Sapling");
         }
     }
 }

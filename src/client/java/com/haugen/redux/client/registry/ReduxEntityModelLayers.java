@@ -26,7 +26,6 @@ public final class ReduxEntityModelLayers {
     public static final ModelLayerLocation ICEOLOGER_LAYER = new ModelLayerLocation(MinecraftRedux.id("iceologer"), "main");
     public static final ModelLayerLocation ICEOLOGER_ICE_CHUNK_LAYER = new ModelLayerLocation(MinecraftRedux.id("iceologer_ice_chunk"), "main");
     public static final ModelLayerLocation ILLUSIONER_LAYER = new ModelLayerLocation(MinecraftRedux.id("illusioner"), "main");
-    public static final ModelLayerLocation MAULER_LAYER = new ModelLayerLocation(MinecraftRedux.id("mauler"), "main");
     public static final ModelLayerLocation RASCAL_LAYER = new ModelLayerLocation(MinecraftRedux.id("rascal"), "main");
     public static final ModelLayerLocation TUFF_GOLEM_LAYER = new ModelLayerLocation(MinecraftRedux.id("tuff_golem"), "main");
     public static final ModelLayerLocation WILDFIRE_CROWN_LAYER = new ModelLayerLocation(MinecraftRedux.id("wildfire_crown"), "main");
@@ -52,7 +51,6 @@ public final class ReduxEntityModelLayers {
         event.register(ICEOLOGER_LAYER, IllagerModel::createBodyLayer);
         event.register(ICEOLOGER_ICE_CHUNK_LAYER, IceologerIceChunkModel::getTexturedModelData);
         event.register(ILLUSIONER_LAYER, IllagerModel::createBodyLayer);
-        event.register(MAULER_LAYER, MaulerEntityModel::getTexturedModelData);
         event.register(RASCAL_LAYER, RascalEntityModel::getTexturedModelData);
         event.register(TUFF_GOLEM_LAYER, TuffGolemEntityModel::getTexturedModelData);
         event.register(WILDFIRE_CROWN_LAYER, WildfireEntityModel::getTexturedModelData);

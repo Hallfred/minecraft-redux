@@ -52,7 +52,6 @@ public final class ReduxEntities {
     public static final EntityType<Bass> BASS = register("bass", EntityType.Builder.of(Bass::new, MobCategory.WATER_AMBIENT).sized(0.7F, 0.4F).clientTrackingRange(4));
     public static final EntityType<Catfish> CATFISH = register("catfish", EntityType.Builder.of(Catfish::new, MobCategory.WATER_AMBIENT).sized(0.7F, 0.4F).clientTrackingRange(4));
     public static final EntityType<Lizard> LIZARD = register("lizard", EntityType.Builder.of(Lizard::new, MobCategory.CREATURE).sized(0.8F, 0.5F).clientTrackingRange(10));
-    public static final EntityType<Vulture> VULTURE = register("vulture", EntityType.Builder.of(Vulture::new, MobCategory.CREATURE).sized(0.9F, 0.5F).clientTrackingRange(10));
     public static final EntityType<BrownBear> BROWN_BEAR = register("brown_bear",
             FabricEntityType.Builder.createMob(BrownBear::new, MobCategory.CREATURE,
                             builder -> builder.spawnRestriction(SpawnPlacementTypes.ON_GROUND,
@@ -73,7 +72,6 @@ public final class ReduxEntities {
     public static final RegistryEntry<EntityType<IceologerEntity>> ICEOLOGER;
     public static final RegistryEntry<EntityType<IllusionerEntity>> ILLUSIONER;
     public static final RegistryEntry<EntityType<IceologerIceChunkEntity>> ICE_CHUNK;
-    public static final RegistryEntry<EntityType<MaulerEntity>> MAULER;
     public static final RegistryEntry<EntityType<RascalEntity>> RASCAL;
     public static final RegistryEntry<EntityType<TuffGolemEntity>> TUFF_GOLEM;
     public static final RegistryEntry<EntityType<WildfireEntity>> WILDFIRE;
@@ -90,7 +88,6 @@ public final class ReduxEntities {
         ICEOLOGER = ENTITY_TYPES.register("iceologer", () -> EntityTypeRegistration.build(EntityType.Builder.of(IceologerEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F).passengerAttachments(2.0F).ridingOffset(-0.6F).clientTrackingRange(10), "iceologer"));
         ILLUSIONER = ENTITY_TYPES.register("illusioner", () -> EntityTypeRegistration.build(EntityType.Builder.of(IllusionerEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F).passengerAttachments(2.0F).ridingOffset(-0.6F).clientTrackingRange(8), "illusioner"));
         ICE_CHUNK = ENTITY_TYPES.register("ice_chunk", () -> EntityTypeRegistration.build(EntityType.Builder.of(IceologerIceChunkEntity::new, MobCategory.MISC).fireImmune().sized(2.5F, 1.0F).clientTrackingRange(6), "ice_chunk"));
-        MAULER = ENTITY_TYPES.register("mauler", () -> EntityTypeRegistration.build(EntityType.Builder.of(MaulerEntity::new, MobCategory.CREATURE).sized(0.5625F, 0.5625F).clientTrackingRange(10), "mauler"));
         RASCAL = ENTITY_TYPES.register("rascal", () -> EntityTypeRegistration.build(EntityType.Builder.of(RascalEntity::new, CustomSpawnGroup.getRascalsCategory()).sized(0.9F, 1.25F).clientTrackingRange(10).canSpawnFarFromPlayer(), "rascal"));
         TUFF_GOLEM = ENTITY_TYPES.register("tuff_golem", () -> EntityTypeRegistration.build(EntityType.Builder.of(TuffGolemEntity::new, MobCategory.MISC).sized(0.75F, 1.0625F).eyeHeight(0.8F).clientTrackingRange(10), "tuff_golem"));
         WILDFIRE = ENTITY_TYPES.register("wildfire", () -> EntityTypeRegistration.build(EntityType.Builder.of(WildfireEntity::new, MobCategory.MONSTER).sized(0.7F * WildfireEntity.SCALE, 1.875F * WildfireEntity.SCALE).clientTrackingRange(10).fireImmune(), "wildfire"));
@@ -109,7 +106,6 @@ public final class ReduxEntities {
         FabricDefaultAttributeRegistry.register(GLARE.get(), GlareEntity.createGlareAttributes());
         FabricDefaultAttributeRegistry.register(ICEOLOGER.get(), IceologerEntity.createIceologerAttributes());
         FabricDefaultAttributeRegistry.register(ILLUSIONER.get(), IllusionerEntity.createAttributes());
-        FabricDefaultAttributeRegistry.register(MAULER.get(), MaulerEntity.createMaulerAttributes());
         FabricDefaultAttributeRegistry.register(RASCAL.get(), RascalEntity.createRascalAttributes());
         FabricDefaultAttributeRegistry.register(TUFF_GOLEM.get(), TuffGolemEntity.createTuffGolemAttributes());
         FabricDefaultAttributeRegistry.register(WILDFIRE.get(), WildfireEntity.createWildfireAttributes());
@@ -125,7 +121,6 @@ public final class ReduxEntities {
         SpawnPlacements.register(GLARE.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, GlareEntity::canSpawn);
         SpawnPlacements.register(ICEOLOGER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, IceologerEntity::checkPatrollingMonsterSpawnRules);
         SpawnPlacements.register(ILLUSIONER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, IllusionerEntity::checkPatrollingMonsterSpawnRules);
-        SpawnPlacements.register(MAULER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, MaulerEntity::canSpawn);
         SpawnPlacements.register(RASCAL.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, RascalEntity::canSpawn);
     }
 
@@ -139,11 +134,6 @@ public final class ReduxEntities {
 
         addSpawn(ReduxTags.Biomes.HAS_GLARE, CustomSpawnGroup.getGlaresCategory(), GLARE.get(), 4, 1, 1);
 
-        addSpawn(ReduxTags.Biomes.HAS_BADLANDS_MAULER, MobCategory.CREATURE, MAULER.get(), 3, 1, 1);
-
-        addSpawn(ReduxTags.Biomes.HAS_DESERT_MAULER, MobCategory.CREATURE, MAULER.get(), 2, 1, 1);
-
-        addSpawn(ReduxTags.Biomes.HAS_SAVANNA_MAULER, MobCategory.CREATURE, MAULER.get(), 2, 1, 1);
 
         addSpawn(ReduxTags.Biomes.HAS_RASCAL, CustomSpawnGroup.getRascalsCategory(), RASCAL.get(), 1, 1, 1);
     }
@@ -172,7 +162,6 @@ public final class ReduxEntities {
         FabricDefaultAttributeRegistry.register(BASS, Bass.createAttributes());
         FabricDefaultAttributeRegistry.register(CATFISH, Catfish.createAttributes());
         FabricDefaultAttributeRegistry.register(LIZARD, Lizard.createAttributes());
-        FabricDefaultAttributeRegistry.register(VULTURE, Vulture.createAttributes());
         FabricDefaultAttributeRegistry.register(BROWN_BEAR, BrownBear.createAttributes());
         FabricDefaultAttributeRegistry.register(DRENCHED, Drowned.createAttributes());
     }

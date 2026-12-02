@@ -14,9 +14,6 @@ public class ReduxSoundEvents {
 
     public static final ResourcefulRegistry<SoundEvent> SOUND_EVENTS = ResourcefulRegistries.create(BuiltInRegistries.SOUND_EVENT, MinecraftRedux.MOD_ID);
 
-    public static final RegistryEntry<SoundEvent> VULTURE_AMBIENT = registerSoundEvent("entity.vulture.ambient");
-    public static final RegistryEntry<SoundEvent> VULTURE_HURT = registerSoundEvent("entity.vulture.hurt");
-    public static final RegistryEntry<SoundEvent> VULTURE_DEATH = registerSoundEvent("entity.vulture.death");
     public static final RegistryEntry<SoundEvent> BROWN_BEAR_AMBIENT = registerSoundEvent("entity.brown_bear.ambient");
     public static final RegistryEntry<SoundEvent> BROWN_BEAR_AMBIENT_BABY = registerSoundEvent("entity.brown_bear.ambient_baby");
     public static final RegistryEntry<SoundEvent> BROWN_BEAR_HURT = registerSoundEvent("entity.brown_bear.hurt");
@@ -98,10 +95,6 @@ public class ReduxSoundEvents {
     public static final RegistryEntry<SoundEvent> ENTITY_ICEOLOGER_HURT = registerSoundEvent("entity.iceologer.hurt");
     public static final RegistryEntry<SoundEvent> ENTITY_ICEOLOGER_PREPARE_SLOWNESS = registerSoundEvent("entity.iceologer.prepare_slowness");
     public static final RegistryEntry<SoundEvent> ENTITY_ICEOLOGER_PREPARE_SUMMON = registerSoundEvent("entity.iceologer.prepare_summon");
-    public static final RegistryEntry<SoundEvent> ENTITY_MAULER_BITE = registerSoundEvent("entity.mauler.bite");
-    public static final RegistryEntry<SoundEvent> ENTITY_MAULER_DEATH = registerSoundEvent("entity.mauler.death");
-    public static final RegistryEntry<SoundEvent> ENTITY_MAULER_GROWL = registerSoundEvent("entity.mauler.growl");
-    public static final RegistryEntry<SoundEvent> ENTITY_MAULER_HURT = registerSoundEvent("entity.mauler.hurt");
     public static final RegistryEntry<SoundEvent> ENTITY_PLAYER_MIRROR_MOVE = registerSoundEvent("entity.player.mirror_move");
     public static final RegistryEntry<SoundEvent> ENTITY_RASCAL_AMBIENT = registerSoundEvent("entity.rascal.ambient");
     public static final RegistryEntry<SoundEvent> ENTITY_RASCAL_DISAPPEAR = registerSoundEvent("entity.rascal.disappear");

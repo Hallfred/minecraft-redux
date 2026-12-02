@@ -3,7 +3,6 @@ package com.haugen.redux.datagen;
 import com.haugen.redux.block.PaleMossCarpetBlock;
 import com.haugen.redux.content.drop.DropBlocks;
 import com.haugen.redux.content.stone.StoneContent;
-import com.haugen.redux.content.wood.TreeContent;
 import com.haugen.redux.content.wood.WoodContent;
 import com.haugen.redux.registry.ReduxBlocks;
 import com.haugen.redux.registry.ReduxItems;
@@ -79,11 +78,6 @@ public class ReduxLootTableProvider extends FabricBlockLootTableProvider {
             dropSelf(set.wall());
         }
         StoneContent.decorations().forEach(this::dropSelf);
-        for (var set : WoodContent.sets()) {
-            if (set.tree().assets != TreeContent.Assets.SIMPLE) continue;
-            dropSelf(set.tree().sapling);
-            add(set.tree().leaves, block -> createLeavesDrops(block, set.tree().sapling, NORMAL_LEAVES_SAPLING_CHANCES));
-        }
         add(DropBlocks.GOLDEN_GRASS,
                 this::createGrassDrops);
     }

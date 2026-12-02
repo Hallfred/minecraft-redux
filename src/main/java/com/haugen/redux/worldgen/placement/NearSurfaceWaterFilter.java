@@ -25,7 +25,7 @@ public final class NearSurfaceWaterFilter extends PlacementFilter {
 
     public NearSurfaceWaterFilter(int radius, int maxBankHeight) {
         if (radius < 1 || radius > 12 || maxBankHeight < 1 || maxBankHeight > 8) {
-            throw new IllegalArgumentException("Invalid palm water-filter dimensions");
+            throw new IllegalArgumentException("Invalid water-filter dimensions");
         }
         this.radius = radius;
         this.maxBankHeight = maxBankHeight;

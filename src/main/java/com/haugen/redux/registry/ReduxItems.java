@@ -40,7 +40,6 @@ public final class ReduxItems {
     public final static RegistryEntry<Item> GLARE_SPAWN_EGG = registerSpawnEgg("glare_spawn_egg", ReduxEntities.GLARE, 0xFF70922D, 0xFF6A5227);
     public final static RegistryEntry<Item> ICEOLOGER_SPAWN_EGG = registerSpawnEgg("iceologer_spawn_egg", ReduxEntities.ICEOLOGER, 0xFF173873, 0xFF949B9B);
     public final static RegistryEntry<Item> ILLUSIONER_SPAWN_EGG = registerSpawnEgg("illusioner_spawn_egg", ReduxEntities.ILLUSIONER, 0xFF603E5C, 0xFF888E8E);
-    public final static RegistryEntry<Item> MAULER_SPAWN_EGG = registerSpawnEgg("mauler_spawn_egg", ReduxEntities.MAULER, 0xFF534F25, 0xFF817B39);
     public final static RegistryEntry<Item> RASCAL_SPAWN_EGG = registerSpawnEgg("rascal_spawn_egg", ReduxEntities.RASCAL, 0xFF05736A, 0xFF8A521C);
     public final static RegistryEntry<Item> TUFF_GOLEM_SPAWN_EGG = registerSpawnEgg("tuff_golem_spawn_egg", ReduxEntities.TUFF_GOLEM, 0xFFA0A297, 0xFF5D5D52);
     public final static RegistryEntry<Item> WILDFIRE_SPAWN_EGG = registerSpawnEgg("wildfire_spawn_egg", ReduxEntities.WILDFIRE, 0xFF6C3100, 0xFFFFD528);

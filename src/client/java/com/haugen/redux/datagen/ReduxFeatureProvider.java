@@ -21,8 +21,8 @@ public final class ReduxFeatureProvider extends FabricDynamicRegistryProvider {
         var placed = registries.lookupOrThrow(Registries.PLACED_FEATURE);
         for (var key : com.haugen.redux.worldgen.plant.ReduxPlantFeatures.ALL_PLACED)
             entries.add(key, placed.getOrThrow(key).value());
-        entries.add(ReduxPlacedFeatures.PALM_NEAR_WATER,
-                placed.getOrThrow(ReduxPlacedFeatures.PALM_NEAR_WATER).value());
+        entries.add(ReduxPlacedFeatures.JUNGLE_NEAR_WATER,
+                placed.getOrThrow(ReduxPlacedFeatures.JUNGLE_NEAR_WATER).value());
     }
 
     @Override

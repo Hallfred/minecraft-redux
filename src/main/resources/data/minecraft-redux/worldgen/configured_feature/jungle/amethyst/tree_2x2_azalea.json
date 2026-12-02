@@ -52,7 +52,7 @@
     "sapling_provider": {
       "type": "minecraft:simple_state_provider",
       "state": {
-        "Name": "minecraft-redux:palm_sapling",
+        "Name": "minecraft:jungle_sapling",
         "Properties": {
           "stage": "0"
         }

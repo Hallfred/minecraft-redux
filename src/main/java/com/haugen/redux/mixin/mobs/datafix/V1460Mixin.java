@@ -30,7 +30,6 @@ public abstract class V1460Mixin {
         registerMob(schema, registeredEntities, "minecraft-redux:iceologer");
         registerMob(schema, registeredEntities, "minecraft-redux:illusioner");
         registerMob(schema, registeredEntities, "minecraft-redux:ice_chunk");
-        registerMob(schema, registeredEntities, "minecraft-redux:mauler");
         registerMob(schema, registeredEntities, "minecraft-redux:rascal");
         registerMob(schema, registeredEntities, "minecraft-redux:tuff_golem");
         registerMob(schema, registeredEntities, "minecraft-redux:wildfire");

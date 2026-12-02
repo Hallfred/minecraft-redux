@@ -25,7 +25,6 @@ final class ReduxMobTranslations {
         builder.add("entity.minecraft-redux.iceologer", "Iceologer");
         builder.add("entity.minecraft-redux.illusioner", "Illusioner");
         builder.add("entity.minecraft-redux.rascal", "Rascal");
-        builder.add("entity.minecraft-redux.mauler", "Mauler");
         builder.add("entity.minecraft-redux.tuff_golem", "Tuff Golem");
         builder.add("entity.minecraft-redux.wildfire", "Wildfire");
         builder.add("entity.minecraft-redux.player_illusion", "Player Illusion");
@@ -36,7 +35,6 @@ final class ReduxMobTranslations {
         builder.add("item.minecraft-redux.crab_spawn_egg", "Crab Spawn Egg");
         builder.add("item.minecraft-redux.iceologer_spawn_egg", "Iceologer Spawn Egg");
         builder.add("item.minecraft-redux.illusioner_spawn_egg", "Illusioner Spawn Egg");
-        builder.add("item.minecraft-redux.mauler_spawn_egg", "Mauler Spawn Egg");
         builder.add("item.minecraft-redux.rascal_spawn_egg", "Rascal Spawn Egg");
         builder.add("item.minecraft-redux.tuff_golem_spawn_egg", "Tuff Golem Spawn Egg");
         builder.add("item.minecraft-redux.wildfire_spawn_egg", "Wildfire Spawn Egg");
@@ -92,10 +90,6 @@ final class ReduxMobTranslations {
         builder.add("subtitle.entity.minecraft-redux.ice_chunk.ambient", "Ice chunk cracks");
         builder.add("subtitle.entity.minecraft-redux.ice_chunk.hit", "Ice chunk falls");
         builder.add("subtitle.entity.minecraft-redux.ice_chunk.summon", "Ice chunk cracks");
-        builder.add("subtitle.entity.minecraft-redux.mauler.bite", "Mauler bites");
-        builder.add("subtitle.entity.minecraft-redux.mauler.death", "Mauler dies");
-        builder.add("subtitle.entity.minecraft-redux.mauler.growl", "Mauler growls");
-        builder.add("subtitle.entity.minecraft-redux.mauler.hurt", "Mauler hurts");
         builder.add("subtitle.entity.minecraft-redux.player.mirror_move", "Player displaces");
         builder.add("subtitle.entity.minecraft-redux.rascal.ambient", "Rascal taunts");
         builder.add("subtitle.entity.minecraft-redux.rascal.disappear", "Rascal disappears");

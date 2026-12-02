@@ -20,8 +20,6 @@ final class WildlifeTranslations {
         builder.add("item.minecraft-redux.catfish_spawn_egg", "Catfish Spawn Egg");
         builder.add("entity.minecraft-redux.lizard", "Lizard");
         builder.add("item.minecraft-redux.lizard_spawn_egg", "Lizard Spawn Egg");
-        builder.add("entity.minecraft-redux.vulture", "Vulture");
-        builder.add("item.minecraft-redux.vulture_spawn_egg", "Vulture Spawn Egg");
         builder.add("item.minecraft-redux.bass", "Bass");
         builder.add("item.minecraft-redux.catfish", "Catfish");
         builder.add("item.minecraft-redux.lizard_tail", "Lizard Tail");
@@ -34,9 +32,6 @@ final class WildlifeTranslations {
         builder.add("subtitles.minecraft-redux.entity.lizard.ambient", "Lizard calls");
         builder.add("subtitles.minecraft-redux.entity.lizard.hurt", "Lizard hurts");
         builder.add("subtitles.minecraft-redux.entity.lizard.death", "Lizard dies");
-        builder.add("subtitles.minecraft-redux.entity.vulture.ambient", "Vulture calls");
-        builder.add("subtitles.minecraft-redux.entity.vulture.hurt", "Vulture hurts");
-        builder.add("subtitles.minecraft-redux.entity.vulture.death", "Vulture dies");
         builder.add("subtitles.minecraft-redux.entity.alligator.ambient", "Alligator calls");
         builder.add("subtitles.minecraft-redux.entity.alligator.hurt", "Alligator hurts");
         builder.add("subtitles.minecraft-redux.entity.alligator.death", "Alligator dies");

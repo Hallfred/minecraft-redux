@@ -48,7 +48,6 @@
     "SuspiciousStewMixin",
     "FishingCatchMixin",
     "CakeFoodMixin",
-    "CocoaBlockMixin",
     "CactusFlowerMixin",
     "FarmAnimalVariantMixin",
     "FarmAnimalBreedingMixin",

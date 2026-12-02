@@ -32,7 +32,7 @@ public class MinecraftReduxDataGenerator implements DataGeneratorEntrypoint {
             ReduxPlacedFeatures.bootstrap(context);
             var generated = new java.util.HashSet<net.minecraft.resources.ResourceLocation>();
             com.haugen.redux.worldgen.plant.ReduxPlantFeatures.ALL_PLACED.forEach(key -> generated.add(key.location()));
-            generated.add(ReduxPlacedFeatures.PALM_NEAR_WATER.location());
+            generated.add(ReduxPlacedFeatures.JUNGLE_NEAR_WATER.location());
             AuthoredWorldgenBootstrap.load(context, Registries.PLACED_FEATURE,
                     net.minecraft.world.level.levelgen.placement.PlacedFeature.DIRECT_CODEC, "placed_feature", generated);
         });

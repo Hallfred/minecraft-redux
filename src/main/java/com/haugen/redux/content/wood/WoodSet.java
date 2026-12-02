@@ -65,14 +65,6 @@ public record WoodSet(String name, String displayName, TreeContent tree, Block p
         private static final List<String> PARTS = List.of("log", "log_top", "planks", "leaves", "sapling",
                 "door_bottom", "door_top", "trapdoor");
         public Assets { textures = Map.copyOf(textures); }
-        public static Assets uploaded(String name, Map<String, String> overrides) {
-            var paths = new LinkedHashMap<String, String>();
-            for (String part : PARTS) {
-                paths.put("minecraft-redux:block/" + name + "_" + part,
-                        "minecraft-redux:block/" + name + "/" + overrides.getOrDefault(part, name + "_" + part));
-            }
-            return new Assets(paths);
-        }
         public static Assets uploadedRoot(String name, Map<String, String> overrides) {
             var paths = new LinkedHashMap<String, String>();
             for (String part : PARTS) {

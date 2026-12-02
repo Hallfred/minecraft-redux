@@ -1,5 +1,5 @@
 {
-  "feature": "minecraft-redux:palm",
+  "feature": "minecraft-redux:jungle_trees",
   "placement": [
     {
       "type": "minecraft:count",
@@ -20,7 +20,7 @@
       "predicate": {
         "type": "minecraft:would_survive",
         "state": {
-          "Name": "minecraft-redux:palm_sapling",
+          "Name": "minecraft:jungle_sapling",
           "Properties": {
             "stage": "0"
           }

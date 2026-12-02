@@ -10,8 +10,6 @@ import net.minecraft.world.entity.ai.goal.GoalSelector;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.animal.*;
 import net.minecraft.world.entity.animal.frog.Frog;
-import net.minecraft.world.entity.monster.Slime;
-import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 
@@ -19,17 +17,9 @@ import net.minecraft.world.entity.player.Player;
 public final class MobInteractions {
     private MobInteractions() { }
 
-    public static boolean isMaulerPrey(LivingEntity prey) {
-        return prey.getType().is(ReduxTags.EntityTypes.MAULER_PREY)
-                && (!(prey instanceof Slime slime) || slime.getSize() == Slime.MIN_SIZE)
-                && (!(prey instanceof Zombie zombie) || zombie.isBaby());
-    }
-
     public static boolean isPredatorOf(LivingEntity predator, LivingEntity prey) {
         if (predator instanceof AlligatorEntity alligator)
             return !alligator.isBaby() && prey.getType().is(ReduxTags.EntityTypes.ALLIGATOR_HOSTILES);
-        if (predator instanceof MaulerEntity mauler)
-            return !mauler.isBaby() && !mauler.isBurrowedDown() && isMaulerPrey(prey);
         if (predator instanceof Catfish catfish)
             return !catfish.isBaby() && prey.isInWater() && prey.getType().is(ReduxTags.EntityTypes.CATFISH_HOSTILES);
         if (predator instanceof BarnacleEntity)
@@ -38,7 +28,7 @@ public final class MobInteractions {
     }
 
     public static boolean threatensVillage(LivingEntity entity) {
-        if (!(entity instanceof AlligatorEntity || entity instanceof MaulerEntity || entity instanceof Vulture)) return false;
+        if (!(entity instanceof AlligatorEntity)) return false;
         Mob mob = (Mob) entity;
         if (mob.isBaby()) return false;
         var target = mob.getTarget();
@@ -62,7 +52,6 @@ public final class MobInteractions {
                 @Override public boolean canUse() {
                     var type = animal.getType();
                     return (type.is(ReduxTags.EntityTypes.ALLIGATOR_HOSTILES)
-                            || type.is(ReduxTags.EntityTypes.MAULER_PREY)
                             || type.is(ReduxTags.EntityTypes.CATFISH_HOSTILES)
                             || type.is(ReduxTags.EntityTypes.BARNACLE_PREY)) && super.canUse();
                 }

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "minecraft-redux:block/palm/palm_planks",
-    "side": "minecraft-redux:block/palm/palm_planks",
-    "top": "minecraft-redux:block/palm/palm_planks"
-  }
-}

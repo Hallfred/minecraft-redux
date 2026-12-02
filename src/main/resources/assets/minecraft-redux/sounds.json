@@ -714,32 +714,6 @@
     ],
     "subtitle": "subtitle.entity.minecraft-redux.iceologer.prepare_summon"
   },
-  "entity.mauler.bite": {
-    "sounds": [
-      "minecraft-redux:entity/mauler/bite"
-    ],
-    "subtitle": "subtitle.entity.minecraft-redux.mauler.bite"
-  },
-  "entity.mauler.death": {
-    "sounds": [
-      "minecraft-redux:entity/mauler/death"
-    ],
-    "subtitle": "subtitle.entity.minecraft-redux.mauler.death"
-  },
-  "entity.mauler.growl": {
-    "sounds": [
-      "minecraft-redux:entity/mauler/growl1",
-      "minecraft-redux:entity/mauler/growl2",
-      "minecraft-redux:entity/mauler/growl3"
-    ],
-    "subtitle": "subtitle.entity.minecraft-redux.mauler.growl"
-  },
-  "entity.mauler.hurt": {
-    "sounds": [
-      "minecraft-redux:entity/mauler/hurt"
-    ],
-    "subtitle": "subtitle.entity.minecraft-redux.mauler.hurt"
-  },
   "entity.player.mirror_move": {
     "sounds": [
       "minecraft-redux:entity/player/mirror_move1",
@@ -1090,33 +1064,6 @@
       }
     ],
     "subtitle": "subtitles.minecraft-redux.entity.alligator.egg_hatch"
-  },
-  "entity.vulture.ambient": {
-    "sounds": [
-      "minecraft-redux:mob/vulture/idle",
-      "minecraft-redux:mob/vulture/idle1",
-      "minecraft-redux:mob/vulture/idle2",
-      "minecraft-redux:mob/vulture/idle3"
-    ],
-    "subtitle": "subtitles.minecraft-redux.entity.vulture.ambient"
-  },
-  "entity.vulture.hurt": {
-    "sounds": [
-      "minecraft-redux:mob/vulture/hurt",
-      "minecraft-redux:mob/vulture/hurt1",
-      "minecraft-redux:mob/vulture/hurt2",
-      "minecraft-redux:mob/vulture/hurt3"
-    ],
-    "subtitle": "subtitles.minecraft-redux.entity.vulture.hurt"
-  },
-  "entity.vulture.death": {
-    "sounds": [
-      "minecraft-redux:mob/vulture/death",
-      "minecraft-redux:mob/vulture/death1",
-      "minecraft-redux:mob/vulture/death2",
-      "minecraft-redux:mob/vulture/death3"
-    ],
-    "subtitle": "subtitles.minecraft-redux.entity.vulture.death"
   },
   "entity.alligator.hurt": {
     "sounds": [

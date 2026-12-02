@@ -6,7 +6,6 @@ import com.haugen.redux.block.CrabEggBlock;
 import com.haugen.redux.block.DriedGhastBlock;
 import com.haugen.redux.block.OxidizableButtonBlock;
 import com.haugen.redux.block.PenguinEggBlock;
-import com.haugen.redux.content.wood.WoodContent;
 import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
 import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistries;
 import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistry;
@@ -26,11 +25,6 @@ import net.minecraft.world.level.material.PushReaction;
 public final class ReduxBlocks {
     public static final Block ALLIGATOR_EGG = BlockRegistration.withItem("alligator_egg",
             new com.haugen.redux.block.AlligatorEggBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TURTLE_EGG)));
-    // Stable handles retained for existing worldgen, behaviors, and feature code.
-    public static final Block PALM_PLANKS = WoodContent.PALM.planks();
-    public static final Block PALM_LOG = WoodContent.PALM.log();
-    public static final Block PALM_LEAVES = WoodContent.PALM.tree().leaves;
-    public static final Block PALM_SAPLING = WoodContent.PALM.tree().sapling;
     private static final SoundType DRIED_GHAST_SOUNDS = new SoundType(1, 1,
             sound("break"), sound("step"), sound("place"), SoundEvents.EMPTY, sound("fall"));
     public static final DriedGhastBlock DRIED_GHAST = BlockRegistration.withItem("dried_ghast",

@@ -16,12 +16,6 @@ public final class ReduxTreePlacers {
     public static final TreeDecoratorType<ShelfMushroomDecorator> SHELF_MUSHROOM = Registry.register(
             BuiltInRegistries.TREE_DECORATOR_TYPE, MinecraftRedux.id("shelf_mushroom"),
             new TreeDecoratorType<>(ShelfMushroomDecorator.CODEC));
-    public static final TrunkPlacerType<PalmTrunkPlacer> PALM_TRUNK = Registry.register(
-            BuiltInRegistries.TRUNK_PLACER_TYPE, MinecraftRedux.id("palm_trunk"),
-            TrunkPlacerTypeInvoker.redux$create(PalmTrunkPlacer.CODEC));
-    public static final FoliagePlacerType<PalmFoliagePlacer> PALM_FOLIAGE = Registry.register(
-            BuiltInRegistries.FOLIAGE_PLACER_TYPE, MinecraftRedux.id("palm_foliage"),
-            FoliagePlacerTypeInvoker.redux$create(PalmFoliagePlacer.CODEC));
     public static final FoliagePlacerType<BirchFoliagePlacer> BIRCH_FOLIAGE = Registry.register(
             BuiltInRegistries.FOLIAGE_PLACER_TYPE, MinecraftRedux.id("birch_foliage_placer"),
             FoliagePlacerTypeInvoker.redux$create(BirchFoliagePlacer.CODEC));

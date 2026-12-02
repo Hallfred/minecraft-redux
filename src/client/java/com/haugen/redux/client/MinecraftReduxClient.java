@@ -103,7 +103,6 @@ public class MinecraftReduxClient implements ClientModInitializer {
         EntityRendererRegistry.register(ReduxEntities.DRENCHED, DrenchedRenderer::new);
         EntityRendererRegistry.register(ReduxEntities.CATFISH, com.haugen.redux.client.entity.renderer.CatfishRenderer::new);
         EntityRendererRegistry.register(ReduxEntities.LIZARD, com.haugen.redux.client.entity.renderer.LizardRenderer::new);
-        EntityRendererRegistry.register(ReduxEntities.VULTURE, com.haugen.redux.client.entity.renderer.VultureRenderer::new);
         EntityRendererRegistry.register(ReduxEntities.HEROBRINE, HerobrineRenderer::new);
         for (var set : WoodContent.sets()) {
             set.shapes().forEach((shape, block) -> {

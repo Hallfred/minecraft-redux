@@ -1,7 +1,6 @@
 package com.haugen.redux.content.mobs;
 
 import com.haugen.redux.MinecraftRedux;
-import com.haugen.redux.entity.Vulture;
 import com.haugen.redux.entity.animation.animator.loader.json.AnimationLoader;
 import com.haugen.redux.entity.event.IllusionerOnEntitySpawn;
 import com.haugen.redux.event.AddItemGroupEntriesEvent;
@@ -59,8 +58,7 @@ public final class MobsContent {
                 egg("brown_bear", ReduxEntities.BROWN_BEAR, 0x654633, 0xAD8465),
                 egg("drenched", ReduxEntities.DRENCHED, 0x7B8060, 0xAD7186),
                 egg("catfish", ReduxEntities.CATFISH, 0x4D5548, 0xADA78A),
-                egg("lizard", ReduxEntities.LIZARD, 0x688245, 0xC5B276),
-                egg("vulture", ReduxEntities.VULTURE, 0x473D36, 0xCDA7A0));
+                egg("lizard", ReduxEntities.LIZARD, 0x688245, 0xC5B276));
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register(entries -> eggs.forEach(entries::accept));
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries -> {
             entries.accept(ReduxItems.BASS_BUCKET);
@@ -74,13 +72,10 @@ public final class MobsContent {
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, MobsContent::checkFishSpawnRules);
         SpawnPlacements.register(ReduxEntities.LIZARD, SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, MobsContent::checkReptileSpawnRules);
-        SpawnPlacements.register(ReduxEntities.VULTURE, SpawnPlacementTypes.ON_GROUND,
-                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Vulture::checkVultureSpawnRules);
 
         addSpawn(ReduxTags.Biomes.HAS_BASS, ReduxTags.Biomes.BLACKLIST_BASS, MobCategory.WATER_AMBIENT, ReduxEntities.BASS, 10, 2, 5);
         addSpawn(ReduxTags.Biomes.HAS_CATFISH, ReduxTags.Biomes.BLACKLIST_CATFISH, MobCategory.WATER_AMBIENT, ReduxEntities.CATFISH, 5, 1, 2);
         addSpawn(ReduxTags.Biomes.HAS_LIZARD, ReduxTags.Biomes.BLACKLIST_LIZARD, MobCategory.CREATURE, ReduxEntities.LIZARD, 5, 1, 2);
-        addSpawn(ReduxTags.Biomes.HAS_VULTURE, ReduxTags.Biomes.BLACKLIST_VULTURE, MobCategory.CREATURE, ReduxEntities.VULTURE, 2, 1, 2);
     }
 
     private static Item egg(String name, EntityType<? extends Mob> type, int background, int spots) {

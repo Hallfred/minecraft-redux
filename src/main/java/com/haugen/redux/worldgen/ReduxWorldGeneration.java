@@ -42,7 +42,7 @@ public final class ReduxWorldGeneration {
         BiomeModifications.addFeature(
                 BiomeSelectors.includeByKey(Biomes.DESERT),
                 GenerationStep.Decoration.VEGETAL_DECORATION,
-                ReduxPlacedFeatures.PALM_NEAR_WATER);
+                ReduxPlacedFeatures.JUNGLE_NEAR_WATER);
     }
 
     @SafeVarargs

@@ -1,8 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "#minecraft:is_badlands",
-    "minecraft:desert",
-    "minecraft-redux:marble_cliffs"
-  ]
-}

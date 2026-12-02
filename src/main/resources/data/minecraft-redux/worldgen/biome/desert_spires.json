@@ -80,8 +80,7 @@
     ],
     [
       "minecraft-redux:canyon/sandstone/moss_carpet",
-      "minecraft-redux:canyon/sandstone/scattered_palms",
-      "minecraft-redux:canyon/sandstone/lake_palms",
+      "minecraft-redux:jungle_near_water",
       "minecraft-redux:canyon/sandstone/lilypad",
       "minecraft-redux:canyon/sandstone/dripleaf",
       "minecraft:glow_lichen",

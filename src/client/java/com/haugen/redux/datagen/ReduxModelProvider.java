@@ -64,11 +64,6 @@ public class ReduxModelProvider extends FabricModelProvider {
         materials.createAxisAlignedPillarBlock(StoneContent.MARBLE_PILLAR, column);
         materials.createAxisAlignedPillarBlock(StoneContent.MARBLE_CAPSTONE, column);
         materials.createTrivialCube(StoneContent.CARVED_LIMESTONE);
-        for (var set : WoodContent.sets()) {
-            if (set.tree().assets != TreeContent.Assets.SIMPLE) continue;
-            materials.createTrivialCube(set.tree().leaves);
-            materials.createCrossBlock(set.tree().sapling, BlockModelGenerators.TintState.NOT_TINTED);
-        }
         gen.createCrossBlock(DropBlocks.GOLDEN_GRASS, BlockModelGenerators.TintState.NOT_TINTED);
         gen.skipAutoItemBlock(DropBlocks.GOLDEN_GRASS);
     }

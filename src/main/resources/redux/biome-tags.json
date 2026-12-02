@@ -41,9 +41,7 @@
     "tags": [
       "minecraft-redux:is_desert",
       "minecraft-redux:is_hot",
-      "minecraft-redux:has_lizard",
-      "minecraft-redux:has_vulture",
-      "minecraft-redux:has_desert_mauler"
+      "minecraft-redux:has_lizard"
     ]
   },
   "bamboo_wetlands": {
@@ -97,8 +95,7 @@
       "minecraft-redux:is_hot",
       "minecraft-redux:shrublands",
       "minecraft-redux:is_frontier",
-      "minecraft-redux:has_lizard",
-      "minecraft-redux:has_vulture"
+      "minecraft-redux:has_lizard"
     ]
   },
   "cave/ice_caves": {
@@ -132,9 +129,7 @@
     "tags": [
       "minecraft-redux:is_desert",
       "minecraft-redux:is_hot",
-      "minecraft-redux:has_lizard",
-      "minecraft-redux:has_vulture",
-      "minecraft-redux:has_desert_mauler"
+      "minecraft-redux:has_lizard"
     ]
   },
   "desert_spires": {
@@ -142,9 +137,7 @@
     "tags": [
       "minecraft-redux:is_desert",
       "minecraft-redux:is_hot",
-      "minecraft-redux:has_lizard",
-      "minecraft-redux:has_vulture",
-      "minecraft-redux:has_desert_mauler"
+      "minecraft-redux:has_lizard"
     ]
   },
   "emerald_peaks": {
@@ -202,8 +195,7 @@
       "minecraft-redux:is_coast",
       "minecraft-redux:cliffs",
       "minecraft-redux:has_crab",
-      "minecraft-redux:spawns_warm_goats",
-      "minecraft-redux:has_vulture"
+      "minecraft-redux:spawns_warm_goats"
     ]
   },
   "marsh": {
@@ -237,7 +229,6 @@
       "minecraft-redux:is_hot",
       "minecraft-redux:mystical",
       "minecraft-redux:has_lizard",
-      "minecraft-redux:has_vulture",
       "minecraft-redux:spawns_warm_goats"
     ]
   },
@@ -253,9 +244,7 @@
     "tags": [
       "minecraft-redux:is_desert",
       "minecraft-redux:is_hot",
-      "minecraft-redux:has_lizard",
-      "minecraft-redux:has_vulture",
-      "minecraft-redux:has_desert_mauler"
+      "minecraft-redux:has_lizard"
     ]
   },
   "stony_spires": {

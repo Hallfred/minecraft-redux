@@ -39,7 +39,6 @@ public final class ReduxEntityRenderers {
         event.register(ReduxEntities.ICEOLOGER.get(), IceologerEntityRenderer::new);
         event.register(ReduxEntities.ICE_CHUNK.get(), IceologerIceChunkRenderer::new);
         event.register(ReduxEntities.ILLUSIONER.get(), IllusionerEntityRenderer::new);
-        event.register(ReduxEntities.MAULER.get(), MaulerEntityRenderer::new);
         event.register(ReduxEntities.RASCAL.get(), RascalEntityRenderer::new);
         event.register(ReduxEntities.TUFF_GOLEM.get(), TuffGolemEntityRenderer::new);
         event.register(ReduxEntities.WILDFIRE.get(), WildfireEntityRenderer::new);

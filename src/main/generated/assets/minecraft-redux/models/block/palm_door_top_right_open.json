@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/door_top_right_open",
-  "textures": {
-    "bottom": "minecraft-redux:block/palm/palm_door_bottom",
-    "top": "minecraft-redux:block/palm/palm_door_top"
-  }
-}

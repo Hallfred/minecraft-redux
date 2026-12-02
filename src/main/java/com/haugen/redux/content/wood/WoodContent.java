@@ -12,9 +12,6 @@ import net.minecraft.world.item.CreativeModeTabs;
 public final class WoodContent {
     private static final List<WoodSet> SETS = new ArrayList<>();
 
-    public static final WoodSet PALM = add(WoodSet.register("Palm",
-            TreeContent.register("palm", TreeContent.Profile.PALM, TreeContent.Assets.SIMPLE, "palm", net.minecraft.world.item.CreativeModeTabs.BUILDING_BLOCKS),
-            WoodSet.Assets.uploaded("palm", Map.of()), WoodSet.Fallbacks.OAK));
     public static final WoodSet PALE_OAK = add(WoodSet.register("Pale Oak",
             TreeContent.register("pale_oak", TreeContent.Profile.DARK_OAK, TreeContent.Assets.OAK_TEMPLATE,
                     "pale_oak_tree", CreativeModeTabs.NATURAL_BLOCKS),
