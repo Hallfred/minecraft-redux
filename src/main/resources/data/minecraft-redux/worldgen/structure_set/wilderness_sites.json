@@ -1,10 +1,6 @@
 {
   "structures": [
     {
-      "structure": "minecraft-redux:nature/wild_stone",
-      "weight": 1
-    },
-    {
       "structure": "minecraft-redux:other/abandoned_camp_1",
       "weight": 1
     },
@@ -21,19 +17,11 @@
       "weight": 1
     },
     {
-      "structure": "minecraft-redux:other/forgotten_garden",
-      "weight": 1
-    },
-    {
       "structure": "minecraft-redux:other/smoldering_altar",
       "weight": 1
     },
     {
       "structure": "minecraft-redux:other/stonehedge",
-      "weight": 1
-    },
-    {
-      "structure": "minecraft-redux:other/taiga_stone_fountain",
       "weight": 1
     }
   ],

@@ -9,10 +9,6 @@
       "weight": 1
     },
     {
-      "structure": "minecraft-redux:ruins/destroyed_house",
-      "weight": 1
-    },
-    {
       "structure": "minecraft-redux:ruins/field_stone_ruins1",
       "weight": 1
     },
@@ -29,10 +25,6 @@
       "weight": 1
     },
     {
-      "structure": "minecraft-redux:ruins/field_stone_ruins5",
-      "weight": 1
-    },
-    {
       "structure": "minecraft-redux:ruins/ruin1",
       "weight": 1
     },
@@ -41,31 +33,11 @@
       "weight": 1
     },
     {
-      "structure": "minecraft-redux:ruins/ruin3",
-      "weight": 1
-    },
-    {
-      "structure": "minecraft-redux:ruins/ruin4",
-      "weight": 1
-    },
-    {
-      "structure": "minecraft-redux:ruins/ruin_tower_1",
-      "weight": 1
-    },
-    {
       "structure": "minecraft-redux:ruins/ruin_tower_2",
       "weight": 1
     },
     {
-      "structure": "minecraft-redux:ruins/ruin_tower_3",
-      "weight": 1
-    },
-    {
       "structure": "minecraft-redux:ruins/small_desert_ruins",
-      "weight": 1
-    },
-    {
-      "structure": "minecraft-redux:ruins/small_ruin",
       "weight": 1
     },
     {
@@ -74,10 +46,6 @@
     },
     {
       "structure": "minecraft-redux:ruins/stone_pillars",
-      "weight": 1
-    },
-    {
-      "structure": "minecraft-redux:ruins/tree_monument",
       "weight": 1
     }
   ],

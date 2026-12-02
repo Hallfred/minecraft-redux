@@ -1,19 +1,7 @@
 {
   "structures": [
     {
-      "structure": "minecraft-redux:remnant_bee_keeper",
-      "weight": 1
-    },
-    {
-      "structure": "minecraft-redux:remnant_bunny_base",
-      "weight": 1
-    },
-    {
       "structure": "minecraft-redux:remnant_classic_village",
-      "weight": 1
-    },
-    {
-      "structure": "minecraft-redux:remnant_taiga_castle",
       "weight": 1
     }
   ],

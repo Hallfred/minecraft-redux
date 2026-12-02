@@ -1,9 +1,6 @@
 {
   "replace": false,
   "values": [
-    "minecraft-redux:remnant_bee_keeper",
-    "minecraft-redux:remnant_bunny_base",
-    "minecraft-redux:remnant_classic_village",
-    "minecraft-redux:remnant_taiga_castle"
+    "minecraft-redux:remnant_classic_village"
   ]
 }
