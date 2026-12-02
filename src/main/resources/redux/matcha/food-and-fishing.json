@@ -2315,30 +2315,6 @@
       "assets": "generated"
     },
     {
-      "id": "minecraft-redux:grapes",
-      "name": "Grapes",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 24,
-              "show_particles": false,
-              "show_icon": false
-            }
-          ]
-        }
-      ],
-      "source_name": "grapes",
-      "texture": "minecraft-redux:item/grapes",
-      "assets": "authored"
-    },
-    {
       "id": "minecraft-redux:lizard_tail",
       "name": "Lizard Tail",
       "seconds": 1.6,

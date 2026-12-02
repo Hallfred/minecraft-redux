@@ -117,17 +117,16 @@ public final class ReduxContentRemovalPolicy {
         if (disableRecipesUsingRemovedItems) {
             for (Ingredient ingredient : recipe.getIngredients()) {
                 ItemStack[] choices = ingredient.getItems();
-                // Keep tag/alternative ingredients if at least one usable option survives.
-                if (choices.length > 0) {
-                    boolean allRemoved = true;
-                    for (ItemStack choice : choices) {
-                        if (!removesItem(choice)) {
-                            allRemoved = false;
-                            break;
-                        }
+                // Keep tag/alternative ingredients only if a usable option survives.
+                if (choices.length == 0) return false;
+                boolean allRemoved = true;
+                for (ItemStack choice : choices) {
+                    if (!removesItem(choice)) {
+                        allRemoved = false;
+                        break;
                     }
-                    if (allRemoved) return false;
                 }
+                if (allRemoved) return false;
             }
         }
         return true;

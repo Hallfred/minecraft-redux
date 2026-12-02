@@ -1,6 +1,7 @@
 {
   "placement": {
     "type": "minecraft:random_spread",
+    "frequency": 0.6,
     "salt": 10387312,
     "separation": 16,
     "spacing": 68
@@ -8,14 +9,6 @@
   "structures": [
     {
       "structure": "minecraft:village_plains",
-      "weight": 1
-    },
-    {
-      "structure": "minecraft:village_desert",
-      "weight": 1
-    },
-    {
-      "structure": "minecraft:village_savanna",
       "weight": 1
     },
     {

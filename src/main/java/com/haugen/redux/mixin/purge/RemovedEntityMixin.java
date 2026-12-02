@@ -12,11 +12,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(PersistentEntitySectionManager.class)
 public abstract class RemovedEntityMixin {
     @Inject(method = "addEntity(Lnet/minecraft/world/level/entity/EntityAccess;Z)Z", at = @At("HEAD"), cancellable = true)
-    private void redux$rejectNewRemovedEntity(EntityAccess access, boolean existing,
-                                              CallbackInfoReturnable<Boolean> callback) {
-        // Covers fresh spawns, spawners, summons and worldgen additions.
-        // Existing saved entities remain loadable; this is not a world-deletion tool.
-        if (!existing && access instanceof Entity entity && ReduxContentRemovalPolicy.INSTANCE.removesEntity(entity.getType())) {
+    private void redux$rejectRemovedEntity(EntityAccess access, boolean ignored,
+                                           CallbackInfoReturnable<Boolean> callback) {
+        if (access instanceof Entity entity && ReduxContentRemovalPolicy.INSTANCE.removesEntity(entity.getType())) {
             callback.setReturnValue(false);
         }
     }

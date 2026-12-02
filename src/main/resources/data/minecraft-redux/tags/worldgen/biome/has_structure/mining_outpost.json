@@ -1,4 +1,10 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    "#minecraft-redux:all_caves",
+    "#minecraft-redux:deep_caves",
+    "minecraft-redux:cave/caves",
+    "minecraft-redux:cave/mushroom_caves",
+    "minecraft-redux:cave/thermal_caves"
+  ]
 }

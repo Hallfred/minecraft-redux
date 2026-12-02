@@ -3,10 +3,12 @@ package com.haugen.redux.datagen;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.haugen.redux.content.removal.ReduxWorldgenRemovalPolicy;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.SharedConstants;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
+import net.minecraft.resources.ResourceLocation;
 
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -36,6 +38,7 @@ public final class ReduxTerrainProvider implements DataProvider {
 		try (var vanilla = new ZipFile(Path.of(SharedConstants.class.getProtectionDomain()
 				.getCodeSource().getLocation().toURI()).toFile())) {
 			ReduxContentProvider.generate(output, cache, saves, vanilla);
+			var removedStructures = ReduxWorldgenRemovalPolicy.INSTANCE.structures();
 			for (var entry : vanilla.stream().filter(entry -> entry.getName().startsWith("data/minecraft/worldgen/structure_set/")
 					&& entry.getName().endsWith(".json")).toList()) {
 				String path = entry.getName().substring("data/minecraft/worldgen/".length(), entry.getName().length() - 5);
@@ -63,6 +66,25 @@ public final class ReduxTerrainProvider implements DataProvider {
 					// Removing the bastion's three shares must not turn every candidate into a fortress.
 					double frequency = placement.has("frequency") ? placement.get("frequency").getAsDouble() : 1;
 					placement.addProperty("frequency", frequency * remainingWeight / totalWeight);
+				}
+				var retainedStructures = new com.google.gson.JsonArray();
+				int totalWeight = 0;
+				int retainedWeight = 0;
+				for (var candidate : structureSet.getAsJsonArray("structures")) {
+					var selection = candidate.getAsJsonObject();
+					int weight = selection.get("weight").getAsInt();
+					totalWeight += weight;
+					ResourceLocation id = ResourceLocation.parse(selection.get("structure").getAsString());
+					if (!removedStructures.contains(id)) {
+						retainedStructures.add(candidate);
+						retainedWeight += weight;
+					}
+				}
+				// Empty biome lists disable sets whose every structure has been removed without making the set empty.
+				if (!retainedStructures.isEmpty() && retainedStructures.size() < structureSet.getAsJsonArray("structures").size()) {
+					structureSet.add("structures", retainedStructures);
+					double frequency = placement.has("frequency") ? placement.get("frequency").getAsDouble() : 1;
+					placement.addProperty("frequency", frequency * retainedWeight / totalWeight);
 				}
 				switch (placement.get("type").getAsString()) {
 					case "minecraft:random_spread" -> {

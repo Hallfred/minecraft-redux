@@ -1,19 +1,18 @@
 # Building sets
 
-Palm and Cypress each provide logs, planks, stairs, slabs, fences, fence gates,
-doors, trapdoors, buttons and pressure plates. Existing tree logs, leaves and
-saplings keep their registry IDs. Cypress logs now craft into Cypress planks.
+Palm provides logs, planks, stairs, slabs, fences, fence gates, doors, trapdoors,
+buttons and pressure plates. Existing tree logs, leaves and saplings keep their
+registry IDs.
 
-Both woods use their uploaded textures in `textures/block/palm/` and
-`textures/block/cypress/`. Shapes reuse the corresponding plank texture; doors
-and trapdoors use their dedicated textures. Door item icons use the uploaded
-`textures/item/palm_door.png` and `textures/item/cypress_door.png` sprites.
+Palm uses its uploaded textures in `textures/block/palm/`. Shapes reuse the
+plank texture; doors and trapdoors use their dedicated textures. Door item icons
+use the uploaded `textures/item/palm_door.png` sprite.
 
-There are no material-specific boat or sign textures. Five Palm or Cypress
-planks in the boat pattern produce an Oak Boat. Six planks and a stick produce
-three Oak Signs; six logs and two chains produce six Oak Hanging Signs. The Oak
-Boat combines with a chest to make an Oak Boat with Chest. Generic plank-tag
-recipes also accept both woods for sticks, chests, crafting tables and tools.
+There are no material-specific boat or sign textures. Five Palm planks in the
+boat pattern produce an Oak Boat. Six planks and a stick produce three Oak
+Signs; six logs and two chains produce six Oak Hanging Signs. The Oak Boat
+combines with a chest to make an Oak Boat with Chest. Generic plank-tag recipes
+also accept Palm for sticks, chests, crafting tables and tools.
 
 Marble and Marble Bricks have stairs, slabs and walls. The uploaded decorative
 textures supply Marble Pillars and Marble Capstones. Pillars and
