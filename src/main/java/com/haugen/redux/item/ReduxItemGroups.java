@@ -14,6 +14,8 @@ public final class ReduxItemGroups {
     }
 
     public static void register() {
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
+                .register(entries -> entries.accept(ReduxItems.DOGWHISTLE.get()));
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS)
                 .register(entries -> {
                     entries.accept(ReduxBlocks.DRIED_GHAST_ITEM);

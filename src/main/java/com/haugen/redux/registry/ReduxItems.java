@@ -1,6 +1,7 @@
 package com.haugen.redux.registry;
 
 import com.haugen.redux.MinecraftRedux;
+import com.haugen.redux.item.DogwhistleItem;
 import com.haugen.redux.item.SwordItem;
 import com.haugen.redux.item.TotemItem;
 import com.haugen.redux.mixin.mobs.SpawnEggItemAccessor;
@@ -47,6 +48,8 @@ public final class ReduxItems {
     public final static RegistryEntry<Item> CRAB_CLAW = registerItem("crab_claw", Item::new, Item.Properties::new);
     public final static RegistryEntry<Item> CLOTH = registerItem("cloth", Item::new, Item.Properties::new);
     public final static RegistryEntry<Item> ALLIGATOR_SCUTE = registerItem("alligator_scute", Item::new, Item.Properties::new);
+    public final static RegistryEntry<Item> DOGWHISTLE = registerItem("dogwhistle", DogwhistleItem::new,
+            () -> new Item.Properties().stacksTo(1));
     public final static RegistryEntry<Item> PADDED_SHIELD_TEMPLATE = registerItem("padded_shield_template", Item::new,
             () -> new Item.Properties().stacksTo(1));
     public final static RegistryEntry<Item> PADDED_SHIELD = registerItem("padded_shield", ShieldItem::new,

@@ -10,8 +10,10 @@ import com.haugen.redux.content.sightings.HerobrineSightings;
 import com.haugen.redux.content.spear.SpearContent;
 import com.haugen.redux.content.stone.StoneContent;
 import com.haugen.redux.content.wood.WoodContent;
+import com.haugen.redux.content.enchantment.MendingRepair;
 import com.haugen.redux.item.ReduxItemGroups;
 import com.haugen.redux.registry.ReduxBlocks;
+import com.haugen.redux.registry.ReduxDataComponents;
 import com.haugen.redux.registry.ReduxEntities;
 import com.haugen.redux.registry.ReduxItems;
 import com.haugen.redux.worldgen.ReduxWorldGeneration;
@@ -35,6 +37,7 @@ public class MinecraftRedux implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        ReduxDataComponents.register();
         registerMobContent();
         registerWorldContent();
         registerGameplay();
@@ -75,5 +78,6 @@ public class MinecraftRedux implements ModInitializer {
         SpearContent.register();
         com.haugen.redux.content.food.FoodContent.register();
         com.haugen.redux.content.food.FishingContent.register();
+        MendingRepair.register();
     }
 }

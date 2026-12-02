@@ -183,6 +183,15 @@ public class ReduxRecipeProvider extends FabricRecipeProvider {
                 .unlocks("has_padded_shield_template", has(paddedShieldTemplate))
                 .save(output, MinecraftRedux.id("padded_shield"));
 
+        var dogwhistle = ReduxItems.DOGWHISTLE.get();
+        var steelIngot = com.haugen.redux.content.steel.SteelContent.INGOT;
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, dogwhistle)
+                .pattern("CS")
+                .define('C', Items.COPPER_INGOT).define('S', steelIngot)
+                .unlockedBy("has_copper_ingot", has(Items.COPPER_INGOT))
+                .unlockedBy("has_steel_ingot", has(steelIngot))
+                .save(output, MinecraftRedux.id("dogwhistle"));
+
         var cloth = ReduxItems.CLOTH.get();
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, cloth)
                 .requires(Items.STRING).requires(Items.STRING).requires(Items.STRING).requires(Items.STRING)

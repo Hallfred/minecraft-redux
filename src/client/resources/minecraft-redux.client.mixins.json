@@ -12,6 +12,7 @@
     "SpearHandAnimationMixin",
     "SpearHumanoidPoseMixin",
     "SpearInputMixin",
+    "DeterministicEnchantingScreenMixin",
     "SpearItemModelMixin",
     "SpearMovementMixin",
     "GoatRendererMixin",
