@@ -1004,45 +1004,6 @@
       "assets": "generated"
     },
     {
-      "id": "minecraft-redux:kontomire_stew",
-      "name": "Kontomire-Dandelion Stew",
-      "seconds": 1.6,
-      "edible": true,
-      "drink": false,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 144,
-              "show_particles": false,
-              "show_icon": false
-            },
-            {
-              "id": "minecraft:strength",
-              "amplifier": 0,
-              "duration": 6000,
-              "show_particles": false,
-              "show_icon": true
-            },
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 0,
-              "duration": 1200,
-              "show_particles": false,
-              "show_icon": true
-            }
-          ]
-        }
-      ],
-      "remainder": "minecraft:bowl",
-      "source_name": "kontomire_stew",
-      "texture": "minecraft-redux:item/kontomire_stew",
-      "assets": "generated"
-    },
-    {
       "id": "minecraft-redux:lamprey",
       "name": "Lamprey",
       "seconds": 1.6,
@@ -1494,38 +1455,6 @@
       "assets": "generated"
     },
     {
-      "id": "minecraft-redux:ramen",
-      "name": "Tonkotsu Ramen",
-      "seconds": 3,
-      "edible": true,
-      "drink": true,
-      "effects": [
-        {
-          "type": "minecraft:apply_effects",
-          "effects": [
-            {
-              "id": "minecraft:regeneration",
-              "amplifier": 2,
-              "duration": 240,
-              "show_particles": false,
-              "show_icon": false
-            },
-            {
-              "id": "minecraft:haste",
-              "amplifier": 1,
-              "duration": 36000,
-              "show_particles": false,
-              "show_icon": true
-            }
-          ]
-        }
-      ],
-      "remainder": "minecraft:bowl",
-      "source_name": "ramen",
-      "texture": "minecraft-redux:item/ramen",
-      "assets": "generated"
-    },
-    {
       "id": "minecraft-redux:rind_jam",
       "name": "Rind Jam",
       "seconds": 1.6,
@@ -1842,17 +1771,6 @@
       "texture": "minecraft-redux:item/barb",
       "fish": 3,
       "large": true,
-      "assets": "generated"
-    },
-    {
-      "id": "minecraft-redux:uncooked_ramen",
-      "name": "Ramen Stock",
-      "seconds": 1.6,
-      "edible": false,
-      "drink": false,
-      "effects": [],
-      "source_name": "uncooked_ramen",
-      "texture": "minecraft-redux:item/uncooked_ramen",
       "assets": "generated"
     },
     {
@@ -4999,45 +4917,8 @@
         }
       }
     },
-    {
-      "id": "minecraft-redux:food/crafting/kontomire_stew",
-      "unlock": "minecraft-redux:tomato",
-      "data": {
-        "type": "minecraft:crafting_shapeless",
-        "category": "misc",
-        "ingredients": [
-          {
-            "item": "minecraft-redux:tomato"
-          },
-          {
-            "item": "minecraft:dandelion"
-          },
-          {
-            "item": "minecraft:fern"
-          },
-          [
-            {
-              "item": "minecraft-redux:cooked_fish"
-            },
-            {
-              "item": "minecraft-redux:cooked_large_fish"
-            }
-          ],
-          {
-            "tag": "minecraft-redux:eggs"
-          },
-          {
-            "item": "minecraft:bowl"
-          }
-        ],
-        "result": {
-          "id": "minecraft-redux:kontomire_stew",
-          "count": 1
-        }
-      }
-    },
-    {
-      "id": "minecraft-redux:food/crafting/lumpia",
+      {
+        "id": "minecraft-redux:food/crafting/lumpia",
       "unlock": "minecraft:cooked_porkchop",
       "data": {
         "type": "minecraft:crafting_shapeless",
@@ -5347,46 +5228,6 @@
       }
     },
     {
-      "id": "minecraft-redux:food/crafting/uncooked_ramen",
-      "unlock": "minecraft:brown_mushroom",
-      "data": {
-        "type": "minecraft:crafting_shapeless",
-        "category": "misc",
-        "ingredients": [
-          {
-            "item": "minecraft:brown_mushroom"
-          },
-          {
-            "item": "minecraft:dried_kelp"
-          },
-          {
-            "tag": "minecraft-redux:eggs"
-          },
-          {
-            "item": "minecraft-redux:oil"
-          },
-          {
-            "item": "minecraft-redux:dough"
-          },
-          [
-            {
-              "item": "minecraft:porkchop"
-            },
-            {
-              "item": "minecraft:chicken"
-            }
-          ],
-          {
-            "item": "minecraft:bowl"
-          }
-        ],
-        "result": {
-          "id": "minecraft-redux:uncooked_ramen",
-          "count": 1
-        }
-      }
-    },
-    {
       "id": "minecraft-redux:food/oven/baked_potato",
       "unlock": "minecraft:potato",
       "data": {
@@ -5637,23 +5478,6 @@
         },
         "result": {
           "id": "minecraft:popped_chorus_fruit",
-          "count": 1
-        }
-      }
-    },
-    {
-      "id": "minecraft-redux:food/oven/ramen",
-      "unlock": "minecraft-redux:uncooked_ramen",
-      "data": {
-        "type": "minecraft:smelting",
-        "category": "food",
-        "cookingtime": 300,
-        "experience": 0.35,
-        "ingredient": {
-          "item": "minecraft-redux:uncooked_ramen"
-        },
-        "result": {
-          "id": "minecraft-redux:ramen",
           "count": 1
         }
       }

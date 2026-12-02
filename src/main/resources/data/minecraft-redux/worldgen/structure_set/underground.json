@@ -1,10 +1,6 @@
 {
   "structures": [
     {
-      "structure": "minecraft-redux:underground/oak_cabin",
-      "weight": 11
-    },
-    {
       "structure": "minecraft-redux:underground/giant_bee_hive",
       "weight": 2
     },

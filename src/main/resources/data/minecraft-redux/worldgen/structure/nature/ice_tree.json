@@ -10,7 +10,6 @@
   ],
   "step": "surface_structures",
   "spawn_overrides": {},
-  "terrain_adaptation": "beard_thin",
   "start_pool": "minecraft-redux:nature/ice_tree",
   "size": 1,
   "start_height": {

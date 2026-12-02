@@ -2,7 +2,6 @@
   "replace": false,
   "values": [
     "minecraft-redux:piglin_donjon",
-    "minecraft-redux:piglin_camp",
     "minecraft-redux:hamlet"
   ]
 }

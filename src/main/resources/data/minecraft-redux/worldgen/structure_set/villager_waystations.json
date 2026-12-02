@@ -1,10 +1,6 @@
 {
   "structures": [
     {
-      "structure": "minecraft-redux:villager/dirt_hut",
-      "weight": 1
-    },
-    {
       "structure": "minecraft-redux:villager/plains_villager_camp",
       "weight": 1
     },

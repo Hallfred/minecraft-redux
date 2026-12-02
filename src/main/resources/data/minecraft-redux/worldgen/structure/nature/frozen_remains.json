@@ -11,7 +11,6 @@
   ],
   "step": "surface_structures",
   "spawn_overrides": {},
-  "terrain_adaptation": "beard_thin",
   "start_pool": "minecraft-redux:nature/frozen_remains",
   "size": 1,
   "start_height": {
