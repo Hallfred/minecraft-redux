@@ -16,6 +16,8 @@
     "AdvancementCampfireMixin",
     "HearthCampfireMixin",
     "AbstractContainerMenuInvoker",
+    "AnvilRepairMixin",
+    "ItemCombinerMenuFeeMixin",
     "DeterministicEnchantingMixin",
     "SilverSwordDamageMixin",
     "ZombieArmorPiercingMixin",
