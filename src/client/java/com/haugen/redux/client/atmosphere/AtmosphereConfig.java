@@ -9,22 +9,19 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
 
-/** Development uses Java defaults; packaged clients load saved settings. Read once at startup. */
+/** Development uses Java defaults; packaged clients load saved settings. Reloaded with client resources. */
 public final class AtmosphereConfig {
-    public static final AtmosphereConfig INSTANCE = load();
+    public static AtmosphereConfig INSTANCE = new AtmosphereConfig();
+
+    static void reload() {
+        INSTANCE = load();
+    }
     public boolean enabled = true;
     public boolean lighting = true;
     public boolean fog = true;
     public boolean coloredLighting = true;
     public float coloredLightStrength = 0.30F;
-    public boolean bloom = true;
-    public float bloomStrength = 0.12F;
-    public float bloomThreshold = 0.85F;
-    public boolean colorGrading = true;
-    public float contrast = 1.12F;
-    public float vibrance = 0.22F;
     public boolean waterSurfaceFog = true;
-    public boolean heatHaze = true;
     public float waterSurfaceStrength = 0.28F;
     public float fogStartFraction = 0.35F;
     public float fogDistance = 128.0F;
@@ -33,6 +30,29 @@ public final class AtmosphereConfig {
     public float underwaterFogDistance = 82.0F;
     public float minimumBrightness = 0.035F;
     public float gammaInfluence = 0.25F;
+
+    public boolean referenceMode = false;
+    public boolean toneMapping = true;
+    public boolean colorGrading = true;
+    public boolean splitToning = true;
+    public boolean filmGrain = true;
+    public boolean atmosphericPerspective = true;
+    public float highlightCompression = 0.12F;
+    public float saturation = 0.92F;
+    public float gradeContrast = 0.95F;
+    public float blackLift = 0.008F;
+    public float splitToneStrength = 0.035F;
+    public float grainStrength = 0.025F;
+    public float grainSize = 1.3F;
+    public float grainRefreshHz = 16F;
+    public float airDensity = 0.0025F;
+    public float groundFogScale = 30F;
+    public float rainDensityMultiplier = 2F;
+    public float distantDesaturation = 0.20F;
+
+    boolean imageTreatment() {
+        return toneMapping || colorGrading || splitToning || filmGrain;
+    }
 
     private static AtmosphereConfig load() {
         AtmosphereConfig config = new AtmosphereConfig();
@@ -58,12 +78,6 @@ public final class AtmosphereConfig {
                 values.setProperty("configVersion", "2");
                 save = true;
             }
-            if (values.getProperty("configVersion").equals("2")) {
-                migrateDefault(values, "bloomStrength", 0.12F, config.bloomStrength);
-                migrateDefault(values, "bloomThreshold", 0.78F, config.bloomThreshold);
-                values.setProperty("configVersion", "3");
-                save = true;
-            }
             Properties defaults = config.defaults();
             for (String key : defaults.stringPropertyNames()) {
                 if (!values.containsKey(key)) {
@@ -77,14 +91,7 @@ public final class AtmosphereConfig {
         config.fog = flag(values, "fog", config.fog);
         config.coloredLighting = flag(values, "coloredLighting", config.coloredLighting);
         config.coloredLightStrength = number(values, "coloredLightStrength", config.coloredLightStrength, 0, 1);
-        config.bloom = flag(values, "bloom", config.bloom);
-        config.bloomStrength = number(values, "bloomStrength", config.bloomStrength, 0, 0.4F);
-        config.bloomThreshold = number(values, "bloomThreshold", config.bloomThreshold, 0.5F, 1);
-        config.colorGrading = flag(values, "colorGrading", config.colorGrading);
-        config.contrast = number(values, "contrast", config.contrast, 0.8F, 1.35F);
-        config.vibrance = number(values, "vibrance", config.vibrance, 0, 0.5F);
         config.waterSurfaceFog = flag(values, "waterSurfaceFog", config.waterSurfaceFog);
-        config.heatHaze = flag(values, "heatHaze", config.heatHaze);
         config.waterSurfaceStrength = number(values, "waterSurfaceStrength", config.waterSurfaceStrength, 0, 0.5F);
         config.fogStartFraction = number(values, "fogStartFraction", config.fogStartFraction, 0, 0.95F);
         config.fogDistance = number(values, "fogDistance", config.fogDistance, 16, 1024);
@@ -93,25 +100,37 @@ public final class AtmosphereConfig {
         config.underwaterFogDistance = number(values, "underwaterFogDistance", config.underwaterFogDistance, 1, 1024);
         config.minimumBrightness = number(values, "minimumBrightness", config.minimumBrightness, 0, 0.2F);
         config.gammaInfluence = number(values, "gammaInfluence", config.gammaInfluence, 0, 1);
+        config.referenceMode = flag(values, "referenceMode", config.referenceMode);
+        config.toneMapping = flag(values, "toneMapping", config.toneMapping);
+        config.colorGrading = flag(values, "painterlyGrading", config.colorGrading);
+        config.splitToning = flag(values, "splitToning", config.splitToning);
+        config.filmGrain = flag(values, "filmGrain", config.filmGrain);
+        config.atmosphericPerspective = flag(values, "atmosphericPerspective", config.atmosphericPerspective);
+        config.highlightCompression = number(values, "highlightCompression", config.highlightCompression, 0, 0.5F);
+        config.saturation = number(values, "saturation", config.saturation, 0, 1.25F);
+        config.gradeContrast = number(values, "gradeContrast", config.gradeContrast, 0.75F, 1.25F);
+        config.blackLift = number(values, "blackLift", config.blackLift, 0, 0.03F);
+        config.splitToneStrength = number(values, "splitToneStrength", config.splitToneStrength, 0, 0.10F);
+        config.grainStrength = number(values, "grainStrength", config.grainStrength, 0, 0.08F);
+        config.grainSize = number(values, "grainSize", config.grainSize, 1, 4);
+        config.grainRefreshHz = number(values, "grainRefreshHz", config.grainRefreshHz, 0, 30);
+        config.airDensity = number(values, "airDensity", config.airDensity, 0, 0.02F);
+        config.groundFogScale = number(values, "groundFogScale", config.groundFogScale, 8, 96);
+        config.rainDensityMultiplier = number(values, "rainDensityMultiplier", config.rainDensityMultiplier, 1, 4);
+        config.distantDesaturation = number(values, "distantDesaturation", config.distantDesaturation, 0, 0.5F);
         if (save) {
             try {
                 Files.createDirectories(path.getParent());
                 try (Writer writer = Files.newBufferedWriter(path)) {
-                    values.store(writer, "Redux atmosphere: restart the client after editing. Distances are in blocks.");
+                    values.store(writer, "Redux atmosphere: reload resources after editing. Distances are in blocks.");
                 }
             } catch (IOException exception) {
                 MinecraftRedux.LOGGER.warn("Could not save Redux atmosphere settings", exception);
             }
         }
-        MinecraftRedux.LOGGER.info(
-                "Redux atmosphere [{}]: enabled={}, lighting={}, coloredLighting={} (strength={}), "
-                        + "bloom={} (strength={}, threshold={}), colorGrading={} (contrast={}, vibrance={}), "
-                        + "fog={} (start={}, day={}, night={}, rain={}), waterSurfaceFog={} (strength={})",
+        MinecraftRedux.LOGGER.info("Atmosphere settings from {} (referenceMode={}, atmosphericPerspective={})",
                 javaDefaults ? "Java defaults (development)" : path.toAbsolutePath(),
-                config.enabled, config.lighting, config.coloredLighting, config.coloredLightStrength,
-                config.bloom, config.bloomStrength, config.bloomThreshold, config.colorGrading, config.contrast, config.vibrance,
-                config.fog, config.fogStartFraction, config.fogDistance, config.nightFogDistance, config.rainFogDistance,
-                config.waterSurfaceFog, config.waterSurfaceStrength);
+                config.referenceMode, config.atmosphericPerspective);
         return config;
     }
 
@@ -122,14 +141,7 @@ public final class AtmosphereConfig {
         values.setProperty("fog", Boolean.toString(fog));
         values.setProperty("coloredLighting", Boolean.toString(coloredLighting));
         values.setProperty("coloredLightStrength", Float.toString(coloredLightStrength));
-        values.setProperty("bloom", Boolean.toString(bloom));
-        values.setProperty("bloomStrength", Float.toString(bloomStrength));
-        values.setProperty("bloomThreshold", Float.toString(bloomThreshold));
-        values.setProperty("colorGrading", Boolean.toString(colorGrading));
-        values.setProperty("contrast", Float.toString(contrast));
-        values.setProperty("vibrance", Float.toString(vibrance));
         values.setProperty("waterSurfaceFog", Boolean.toString(waterSurfaceFog));
-        values.setProperty("heatHaze", Boolean.toString(heatHaze));
         values.setProperty("waterSurfaceStrength", Float.toString(waterSurfaceStrength));
         values.setProperty("fogStartFraction", Float.toString(fogStartFraction));
         values.setProperty("fogDistance", Float.toString(fogDistance));
@@ -138,6 +150,24 @@ public final class AtmosphereConfig {
         values.setProperty("underwaterFogDistance", Float.toString(underwaterFogDistance));
         values.setProperty("minimumBrightness", Float.toString(minimumBrightness));
         values.setProperty("gammaInfluence", Float.toString(gammaInfluence));
+        values.setProperty("referenceMode", Boolean.toString(referenceMode));
+        values.setProperty("toneMapping", Boolean.toString(toneMapping));
+        values.setProperty("painterlyGrading", Boolean.toString(colorGrading));
+        values.setProperty("splitToning", Boolean.toString(splitToning));
+        values.setProperty("filmGrain", Boolean.toString(filmGrain));
+        values.setProperty("atmosphericPerspective", Boolean.toString(atmosphericPerspective));
+        values.setProperty("highlightCompression", Float.toString(highlightCompression));
+        values.setProperty("saturation", Float.toString(saturation));
+        values.setProperty("gradeContrast", Float.toString(gradeContrast));
+        values.setProperty("blackLift", Float.toString(blackLift));
+        values.setProperty("splitToneStrength", Float.toString(splitToneStrength));
+        values.setProperty("grainStrength", Float.toString(grainStrength));
+        values.setProperty("grainSize", Float.toString(grainSize));
+        values.setProperty("grainRefreshHz", Float.toString(grainRefreshHz));
+        values.setProperty("airDensity", Float.toString(airDensity));
+        values.setProperty("groundFogScale", Float.toString(groundFogScale));
+        values.setProperty("rainDensityMultiplier", Float.toString(rainDensityMultiplier));
+        values.setProperty("distantDesaturation", Float.toString(distantDesaturation));
         return values;
     }
 

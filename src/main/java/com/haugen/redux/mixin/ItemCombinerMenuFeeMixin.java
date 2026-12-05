@@ -1,5 +1,6 @@
 package com.haugen.redux.mixin;
 
+import com.haugen.redux.screen.AnvilRepairMenuAccess;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;

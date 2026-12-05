@@ -1,5 +1,6 @@
 package com.haugen.redux.mixin;
 
+import com.haugen.redux.screen.AnvilRepairMenuAccess;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.core.component.DataComponents;
@@ -10,7 +11,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.DataSlot;
-import net.minecraft.world.inventory.ResultContainer;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -24,8 +24,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(AnvilMenu.class)
 public abstract class AnvilRepairMixin implements AnvilRepairMenuAccess {
-    @Shadow @Final protected Container inputSlots;
-    @Shadow @Final protected ResultContainer resultSlots;
     @Shadow @Final private DataSlot cost;
     @Shadow private int repairItemCountCost;
 
@@ -70,8 +68,9 @@ public abstract class AnvilRepairMixin implements AnvilRepairMenuAccess {
         original.call();
         if (this.repairItemCountCost <= 0) return;
 
-        ItemStack firstInput = this.inputSlots.getItem(0);
-        ItemStack secondInput = this.inputSlots.getItem(1);
+        AnvilMenu menu = (AnvilMenu) (Object) this;
+        ItemStack firstInput = menu.getSlot(AnvilMenu.INPUT_SLOT).getItem();
+        ItemStack secondInput = menu.getSlot(AnvilMenu.ADDITIONAL_SLOT).getItem();
         int firstRepairCost = firstInput.getOrDefault(DataComponents.REPAIR_COST, 0);
         int secondRepairCost = secondInput.getOrDefault(DataComponents.REPAIR_COST, 0);
         if (firstRepairCost > 0 || secondRepairCost > 0) {
@@ -86,15 +85,16 @@ public abstract class AnvilRepairMixin implements AnvilRepairMenuAccess {
         }
 
         if (this.repairItemCountCost <= 0) return;
-        ItemStack result = this.resultSlots.getItem(0);
+        Slot resultSlot = menu.getSlot(AnvilMenu.RESULT_SLOT);
+        ItemStack result = resultSlot.getItem();
         if (!result.isEmpty()) {
             result.remove(DataComponents.REPAIR_COST);
             if (!this.redux$feeContainer.getItem(0).is(Items.IRON_INGOT)) {
-                this.resultSlots.setItem(0, ItemStack.EMPTY);
+                resultSlot.set(ItemStack.EMPTY);
             }
         }
         this.cost.set(0);
-        ((AnvilMenu) (Object) this).broadcastChanges();
+        menu.broadcastChanges();
     }
 
     @Inject(method = "onTake", at = @At("HEAD"))

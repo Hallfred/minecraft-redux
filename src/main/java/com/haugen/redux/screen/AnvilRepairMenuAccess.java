@@ -1,4 +1,4 @@
-package com.haugen.redux.mixin;
+package com.haugen.redux.screen;
 
 import net.minecraft.world.Container;
 

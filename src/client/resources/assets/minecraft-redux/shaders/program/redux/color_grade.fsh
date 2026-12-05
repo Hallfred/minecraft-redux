@@ -1,82 +1,130 @@
 #version 150
 
 uniform sampler2D DiffuseSampler;
-uniform sampler2D BloomSampler;
 uniform sampler2D DepthSampler;
 uniform mat4 InverseProjection;
-uniform vec2 FogRange;
-uniform float BloomStrength;
-uniform float Contrast;
-uniform float Vibrance;
-uniform int InPlace;
 uniform vec2 OutSize;
-uniform float HeatStrength;
-uniform float HeatPhase;
 uniform float HorizonEnd;
 uniform vec3 HorizonUp;
 uniform vec3 HorizonSky;
 uniform vec3 HorizonFog;
+uniform float AirDensity;
+uniform float GroundFogScale;
+uniform float EyeHeightAboveSea;
+uniform float DistantDesaturation;
+uniform float Shoulder;
+uniform float Saturation;
+uniform float Contrast;
+uniform float BlackLift;
+uniform float SplitTone;
+uniform float GrainStrength;
+uniform float GrainSize;
+uniform float GrainFrame;
+
 in vec2 texCoord;
 out vec4 fragColor;
 
-vec3 scenePosition(vec2 uv, float depth) {
-    vec4 view = InverseProjection * vec4(uv * 2.0 - 1.0, depth * 2.0 - 1.0, 1.0);
+const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
+
+vec3 toLinear(vec3 rgb) {
+    return mix(pow((rgb + 0.055) / 1.055, vec3(2.4)), rgb / 12.92, lessThanEqual(rgb, vec3(0.04045)));
+}
+
+vec3 toDisplay(vec3 rgb) {
+    return mix(1.055 * pow(rgb, vec3(1.0 / 2.4)) - 0.055, 12.92 * rgb, lessThanEqual(rgb, vec3(0.0031308)));
+}
+
+vec3 viewPosition(float depth) {
+    vec4 view = InverseProjection * vec4(texCoord * 2.0 - 1.0, depth * 2.0 - 1.0, 1.0);
     return view.xyz / view.w;
 }
 
-void main() {
-    bool grade = Contrast != 1.0 || Vibrance != 0.0;
-    bool heat = InPlace == 0 && HeatStrength > 0.0;
-    bool horizon = HorizonEnd > 0.0;
-    float depth = grade || heat || horizon ? texture(DepthSampler, texCoord).r : 1.0;
-    vec3 position = depth < 1.0 ? scenePosition(texCoord, depth) : vec3(0.0);
+vec3 atmosphere(vec3 scene, vec3 position) {
     float distance = length(position);
-    vec2 uv = texCoord;
-    if (heat && depth < 1.0) {
-        float band = smoothstep(8.0, 22.0, distance)
-            * (1.0 - smoothstep(45.0, min(104.0, max(FogRange.y, 46.0)), distance));
-        if (band > 0.0) {
-            vec2 ripple = vec2(sin(texCoord.y * 120.0 + texCoord.x * 17.0 - HeatPhase * 19.0),
-                               sin(texCoord.x * 87.0 + texCoord.y * 42.0 + HeatPhase * 13.0));
-            vec2 offset = ripple * vec2(1.35, 0.60) * (HeatStrength * band / 1080.0)
-                * vec2(OutSize.y / OutSize.x, 1.0);
-            vec2 shifted = clamp(texCoord + offset, vec2(0.0), vec2(1.0));
-            float shiftedDepth = texture(DepthSampler, shifted).r;
-            // Avoid pulling clear sky or nearby foreground edges into distant terrain.
-            if (shiftedDepth < 1.0 && abs(length(scenePosition(shifted, shiftedDepth)) - distance) < 2.0 + distance * 0.08) {
-                uv = shifted;
-            }
-        }
+    float vertical = dot(position, HorizonUp);
+    float horizontal = sqrt(max(0.0, distance * distance - vertical * vertical));
+    float fogDistance = max(horizontal, abs(vertical));
+    float fadeStart = HorizonEnd - min(20.0, HorizonEnd * 0.18);
+    float edge = smoothstep(fadeStart, HorizonEnd, fogDistance);
+    vec3 background = mix(HorizonFog, HorizonSky, smoothstep(0.055, 0.38, vertical / max(distance, 0.001)));
+    // Preserve the original cutoff and match the backdrop at full fog.
+    if (AirDensity == 0.0 || distance <= 12.0 || edge >= 1.0) {
+        return toLinear(mix(scene, background, edge));
     }
-    vec4 scene = InPlace != 0
-        ? texelFetch(DiffuseSampler, ivec2(gl_FragCoord.xy), 0)
-        : texture(DiffuseSampler, uv);
-    vec3 color = scene.rgb;
-    if (grade && depth < 1.0) {
-        float visibility = 1.0 - smoothstep(FogRange.x, FogRange.y, distance);
-        // A gentle S-curve retains black, white and middle gray; shadows keep their detail.
-        vec3 graded = color + (Contrast - 1.0) * 4.0 * color * (1.0 - color) * (color - 0.5);
-        float luminance = dot(graded, vec3(0.2126, 0.7152, 0.0722));
-        float peak = max(graded.r, max(graded.g, graded.b));
-        float low = min(graded.r, min(graded.g, graded.b));
-        float saturation = (peak - low) / max(peak, 0.0001);
-        // Lift muted greens and flowers more than already saturated colors.
-        float boost = Vibrance * (1.0 - saturation) * smoothstep(0.03, 0.2, luminance);
-        graded = mix(vec3(luminance), graded, 1.0 + boost);
-        color = mix(color, clamp(graded, 0.0, 1.0), visibility);
+
+    // Simpson integration of the near-ground density along the ray.
+    vec3 heights = EyeHeightAboveSea + vertical * vec3(0.0, 0.5, 1.0);
+    vec3 ground = exp(-max(heights, vec3(0.0)) / GroundFogScale);
+    float groundMean = dot(ground, vec3(1.0, 4.0, 1.0)) / 6.0;
+    float path = (distance - 12.0) * smoothstep(12.0, 32.0, distance);
+    float scatter = 1.0 - exp(-AirDensity * path * (1.0 + 1.6 * groundMean));
+    vec3 linear = toLinear(scene);
+    linear = mix(linear, vec3(dot(linear, LUMA)), scatter * DistantDesaturation);
+    return mix(linear, toLinear(background), mix(scatter, 1.0, edge));
+}
+
+vec3 toneMap(vec3 linear) {
+    // Scale RGB together so the smooth shoulder compresses highlights without changing their hue.
+    float peak = max(linear.r, max(linear.g, linear.b));
+    float highlight = max(0.0, (peak - 0.30) / 0.70);
+    return linear / (1.0 + Shoulder * highlight * highlight);
+}
+
+vec3 grade(vec3 rgb) {
+    float luminance = dot(rgb, LUMA);
+    float lit = smoothstep(0.015, 0.15, luminance);
+    rgb = mix(vec3(luminance), rgb, Saturation);
+    // Anchor zero and white, and protect the dark lightmap from the lifted toe.
+    rgb += (Contrast - 1.0) * 4.0 * rgb * (1.0 - rgb) * (rgb - 0.5) * lit;
+    rgb += BlackLift * lit * (1.0 - smoothstep(0.12, 0.45, luminance));
+    float shadows = lit * (1.0 - smoothstep(0.15, 0.48, luminance));
+    float highlights = smoothstep(0.52, 0.88, luminance);
+    rgb += SplitTone * (shadows * vec3(-0.30, 0.0, 0.55)
+                      + highlights * vec3(0.40, 0.12, -0.55));
+    return clamp(rgb, 0.0, 1.0);
+}
+
+float triangularNoise(ivec2 cell, uint frame) {
+    uint seed = uint(cell.x) * 1597334677u ^ uint(cell.y) * 3812015801u ^ frame * 2798796415u;
+    seed ^= seed >> 16u;
+    seed *= 2246822519u;
+    seed ^= seed >> 13u;
+    seed *= 3266489917u;
+    seed ^= seed >> 16u;
+    return float((seed & 65535u) + (seed >> 16u)) / 65535.0 - 1.0;
+}
+
+float grainSample(vec2 position, uint frame) {
+    ivec2 cell = ivec2(floor(position));
+    vec2 f = fract(position);
+    return mix(mix(triangularNoise(cell, frame), triangularNoise(cell + ivec2(1, 0), frame), f.x),
+               mix(triangularNoise(cell + ivec2(0, 1), frame), triangularNoise(cell + ivec2(1, 1), frame), f.x), f.y);
+}
+
+vec3 filmGrain(vec3 rgb) {
+    float luma = dot(rgb, LUMA);
+    float weight = 0.25 + 0.75 * pow(max(sin(luma * 3.14159265), 0.0), 0.8);
+    weight *= smoothstep(0.006, 0.06, luma);
+    vec2 position = gl_FragCoord.xy / GrainSize;
+    uint frame = uint(floor(GrainFrame));
+    float noise = mix(grainSample(position, frame), grainSample(position, (frame + 1u) % 256u), fract(GrainFrame));
+    // Limit the shared RGB offset before applying it to avoid channel clipping.
+    float low = min(rgb.r, min(rgb.g, rgb.b));
+    float high = max(rgb.r, max(rgb.g, rgb.b));
+    return rgb + clamp(noise * GrainStrength * weight, -low, 1.0 - high);
+}
+
+void main() {
+    vec4 scene = texelFetch(DiffuseSampler, ivec2(gl_FragCoord.xy), 0);
+    vec3 rgb = scene.rgb;
+    float depth = HorizonEnd > 0.0 ? texelFetch(DepthSampler, ivec2(gl_FragCoord.xy), 0).r : 1.0;
+    if (depth < 1.0) {
+        vec3 linear = atmosphere(rgb, viewPosition(depth));
+        rgb = toDisplay(Shoulder > 0.0 ? toneMap(linear) : linear);
+    } else if (Shoulder > 0.0) {
+        rgb = toDisplay(toneMap(toLinear(rgb)));
     }
-    if (BloomStrength > 0.0) {
-        color += texture(BloomSampler, texCoord).rgb * BloomStrength;
-    }
-    if (horizon && depth < 1.0 && distance > 0.0) {
-        float vertical = dot(position, HorizonUp);
-        float horizontal = sqrt(max(0.0, distance * distance - vertical * vertical));
-        float fogDistance = max(horizontal, abs(vertical));
-        float fadeStart = HorizonEnd - min(20.0, HorizonEnd * 0.18);
-        float fade = smoothstep(fadeStart, HorizonEnd, fogDistance);
-        // Match the same elevation gradient as horizon_sky.fsh at full fog.
-        vec3 background = mix(HorizonFog, HorizonSky, smoothstep(0.055, 0.38, vertical / distance));
-        color = mix(color, background, fade);
-    }
-    fragColor = vec4(clamp(color, 0.0, 1.0), scene.a);
+    if (Saturation != 1.0 || Contrast != 1.0 || BlackLift > 0.0 || SplitTone > 0.0) rgb = grade(rgb);
+    if (GrainStrength > 0.0) rgb = filmGrain(rgb);
+    fragColor = vec4(rgb, scene.a);
 }
