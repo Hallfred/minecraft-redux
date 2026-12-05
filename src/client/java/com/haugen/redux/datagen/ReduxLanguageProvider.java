@@ -37,6 +37,7 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
         }
         translationBuilder.add("commands.minecraft-redux.locate.searching", "Searching for %s...");
         translationBuilder.add("commands.minecraft-redux.locate.stopped", "Search for %s stopped. Try searching from a different location.");
+        translationBuilder.add("biome.minecraft-redux.ancient_dead_coral_reef", "Ancient Dead Coral Reef");
         translationBuilder.add("item.minecraft-redux.steel_ingot", "Steel Ingot");
         translationBuilder.add(BlackBronzeContent.INGOT, "Black Bronze Ingot");
         translationBuilder.add(BlackBronzeContent.SWORD, "Black Bronze Sword");

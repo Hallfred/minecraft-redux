@@ -67,7 +67,7 @@ public final class ReduxBiomePlacement {
             return w >= 0.25F && w <= 0.55F ? ReduxBiomes.TUNDRA : ReduxBiomes.LICHEN_WOODLANDS;
         if (original.equals(Biomes.SWAMP)) {
             if (t < -0.15F) return t < -0.45F ? Biomes.SNOWY_TAIGA : Biomes.TAIGA;
-            if (w < -0.15F) return ReduxBiomes.MARSH;
+            if (w < -0.15F) return ReduxBiomes.MARSHLANDS;
             if (t >= 0.2F && w > 0.15F) return ReduxBiomes.BAMBOO_WETLANDS;
         }
         if (original.equals(Biomes.MANGROVE_SWAMP)) {

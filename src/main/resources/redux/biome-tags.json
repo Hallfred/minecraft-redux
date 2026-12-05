@@ -182,7 +182,7 @@
       "minecraft-redux:spawns_warm_goats"
     ]
   },
-  "marsh": {
+  "marshlands": {
     "vanilla_source": "minecraft:swamp",
     "tags": [
       "minecraft-redux:is_wetland",
@@ -359,6 +359,12 @@
     "vanilla_source": "minecraft:dripstone_caves",
     "tags": [
       "minecraft-redux:is_cave"
+    ]
+  },
+  "ancient_dead_coral_reef": {
+    "vanilla_source": "minecraft:warm_ocean",
+    "tags": [
+      "minecraft-redux:is_coast"
     ]
   }
 }

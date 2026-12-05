@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "minecraft-redux:ancient_dead_coral_reef",
     "minecraft-redux:kelp_forest",
     "minecraft-redux:stone_ocean"
   ]

@@ -25,7 +25,6 @@
     [
       "minecraft-redux:terrain/deep_wetland_channels",
       "minecraft-redux:terrain/peat_soil",
-      "minecraft-redux:terrain/floodwater",
       "minecraft-redux:terracotta_cliff"
     ],
     [
@@ -66,7 +65,9 @@
       "minecraft:disk_clay"
     ],
     [],
-    [],
+    [
+      "minecraft-redux:marsh_water_placed"
+    ],
     [
       "minecraft:glow_lichen",
       "minecraft-redux:swamp/orchid/flowers",

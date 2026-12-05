@@ -3,6 +3,7 @@
   "values": [
     "minecraft-redux:alpine_massif",
     "minecraft-redux:alpine_meadows",
+    "minecraft-redux:ancient_dead_coral_reef",
     "minecraft-redux:ancient_forest",
     "minecraft-redux:ancient_sands",
     "minecraft-redux:bamboo_wetlands",
@@ -34,7 +35,7 @@
     "minecraft-redux:lichen_woodlands",
     "minecraft-redux:mantled_forest",
     "minecraft-redux:marble_cliffs",
-    "minecraft-redux:marsh",
+    "minecraft-redux:marshlands",
     "minecraft-redux:mirage_isles",
     "minecraft-redux:mud_beach",
     "minecraft-redux:painted_mountains",

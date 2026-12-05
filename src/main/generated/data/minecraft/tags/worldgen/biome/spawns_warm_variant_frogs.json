@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "minecraft-redux:ancient_dead_coral_reef",
     "minecraft-redux:ancient_sands",
     "minecraft-redux:bamboo_wetlands",
     "minecraft-redux:desert_oasis",

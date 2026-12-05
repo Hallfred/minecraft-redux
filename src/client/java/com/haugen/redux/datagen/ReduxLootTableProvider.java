@@ -56,6 +56,7 @@ public class ReduxLootTableProvider extends FabricBlockLootTableProvider {
                 com.haugen.redux.content.biome.ThemedBlocks.STUNTED_RED_SHRUB)) dropSelf(block);
         add(com.haugen.redux.content.biome.ThemedBlocks.SMOOTH_BASALT_IRON_ORE,
                 block -> createOreDrop(block, net.minecraft.world.item.Items.RAW_IRON));
+        add(com.haugen.redux.content.biome.ThemedBlocks.SCARLET_CORAL, this::createSilkTouchOnlyTable);
         for (var ore : java.util.List.of(ReduxBlocks.SILVER_ORE, ReduxBlocks.DEEPSLATE_SILVER_ORE))
             add(ore, block -> createOreDrop(block, ReduxItems.RAW_SILVER.get()));
         add(ReduxBlocks.DEEPSLATE_TITANIUM_ORE,

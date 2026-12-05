@@ -1,6 +1,7 @@
 package com.haugen.redux.worldgen;
 
 import com.haugen.redux.MinecraftRedux;
+import com.haugen.redux.registry.ReduxBiomes;
 import com.haugen.redux.worldgen.continent.ContinentalModel;
 import com.mojang.datafixers.util.Pair;
 import it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap;
@@ -348,7 +349,7 @@ final class SurfaceBiomeRegions {
             if (biome.is(MinecraftRedux.id("sandstone_valley"))) return SANDSTONE_VALLEY;
             if (biome.is(MinecraftRedux.id("desert_oasis"))) return DESERT_OASIS;
             if (biome.is(Biomes.MANGROVE_SWAMP) || biome.is(MinecraftRedux.id("bamboo_wetlands"))) return WARM_WETLAND;
-            if (biome.is(Biomes.SWAMP) || biome.is(MinecraftRedux.id("marsh"))
+            if (biome.is(Biomes.SWAMP) || biome.is(ReduxBiomes.MARSHLANDS)
                     || biome.is(MinecraftRedux.id("dark_swamp"))) return WETLAND;
             return ANY;
         }
@@ -386,7 +387,7 @@ final class SurfaceBiomeRegions {
                 && path.endsWith("river")) return Kind.RIVER;
         if (id.getNamespace().equals(MinecraftRedux.MOD_ID)) {
             if (path.equals("mantled_forest") || path.equals("snowy_old_growth_taiga")) return Kind.SNOW;
-            if (path.equals("kelp_forest") || path.equals("stone_ocean")) return Kind.OCEAN;
+            if (path.equals("kelp_forest") || path.equals("stone_ocean") || path.equals("ancient_dead_coral_reef")) return Kind.OCEAN;
             if (PROTECTED_REDUX.contains(path)) return Kind.PROTECTED;
             if (CUSTOM_DRY.contains(path)) return Kind.DRY;
             if (CUSTOM_GREEN.contains(path)) return Kind.GREEN;

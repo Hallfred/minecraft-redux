@@ -8,6 +8,7 @@
     "minecraft-redux:mud_beach",
     "minecraft-redux:tropical_beach",
     "minecraft-redux:kelp_forest",
+    "minecraft-redux:ancient_dead_coral_reef",
     {
       "id": "minecraft-redux:marble_cliffs",
       "required": false

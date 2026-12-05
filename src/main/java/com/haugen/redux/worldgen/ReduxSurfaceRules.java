@@ -2,6 +2,7 @@ package com.haugen.redux.worldgen;
 
 import com.haugen.redux.registry.ReduxBiomes;
 import com.haugen.redux.content.biome.ThemedBlocks;
+import com.haugen.redux.content.stone.StoneContent;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Noises;
@@ -12,7 +13,7 @@ import static net.minecraft.world.level.levelgen.SurfaceRules.*;
 public final class ReduxSurfaceRules {
     private static RuleSource state(Block block) { return SurfaceRules.state(block.defaultBlockState()); }
     public static RuleSource makeRules() {
-        var wet = theme("marsh", "tropical_basin", "bamboo_wetlands", "dark_swamp");
+        var wet = theme("marshlands", "tropical_basin", "bamboo_wetlands", "dark_swamp");
         var cliffs = isBiome(ReduxBiomes.MARBLE_CLIFFS);
         var alpine = isBiome(ReduxBiomes.ALPINE_MASSIF);
         return ifTrue(abovePreliminarySurface(), sequence(
@@ -26,6 +27,12 @@ public final class ReduxSurfaceRules {
                         sequence(ifTrue(noiseCondition(Noises.SURFACE, 0.3, 1.0), state(Blocks.SMOOTH_SANDSTONE)), state(Blocks.SANDSTONE))))),
             soil(isBiome(ReduxBiomes.TUNDRA), Blocks.DEEPSLATE, Blocks.DEEPSLATE),
             soil(theme("mud_beach"), Blocks.MUD, Blocks.CLAY),
+            soil(theme("dark_taiga"), Blocks.PODZOL, Blocks.DIRT),
+            ifTrue(theme("ancient_dead_coral_reef"), sequence(
+                ifTrue(ON_FLOOR, sequence(
+                    ifTrue(noiseCondition(Noises.SURFACE, -0.25, 0.2), state(StoneContent.LIMESTONE.base())),
+                    state(Blocks.SAND))),
+                ifTrue(UNDER_FLOOR, state(StoneContent.LIMESTONE.base())))),
             ifTrue(theme("bog"), sequence(
                 ifTrue(ON_FLOOR, sequence(
                     ifTrue(not(waterBlockCheck(0, 0)), state(Blocks.MUD)),

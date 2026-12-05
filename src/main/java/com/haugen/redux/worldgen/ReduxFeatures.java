@@ -24,5 +24,9 @@ public final class ReduxFeatures {
         Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("sulfur_pool"), new com.haugen.redux.worldgen.feature.SulfurPoolFeature());
         Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("feature_sequence"), new FeatureSequence());
         Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("sulfur_spire"), new SulfurSpireFeature());
+        Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("marsh_roots"), new com.haugen.redux.worldgen.feature.MarshRootsFeature());
+        com.haugen.redux.worldgen.feature.DeadCoralFeatures.register();
+        Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("reef_spire"), new com.haugen.redux.worldgen.feature.ReefFormationFeature(false));
+        Registry.register(BuiltInRegistries.FEATURE, MinecraftRedux.id("reef_arch"), new com.haugen.redux.worldgen.feature.ReefFormationFeature(true));
 	}
 }

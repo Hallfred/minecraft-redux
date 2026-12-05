@@ -14,7 +14,7 @@ import java.util.Map;
 public final class ReduxBiomes {
     private static final Map<String, Definition> BY_NAME = new LinkedHashMap<>();
 
-    public static final ResourceKey<Biome> MARSH = register("marsh");
+    public static final ResourceKey<Biome> MARSHLANDS = register("marshlands");
     public static final ResourceKey<Biome> BAMBOO_WETLANDS = register("bamboo_wetlands");
     public static final ResourceKey<Biome> MARBLE_CLIFFS = register("marble_cliffs");
     public static final ResourceKey<Biome> ALPINE_MASSIF = register("alpine_massif");

@@ -717,7 +717,31 @@
         "humidity": [-1, 1],
         "offset": 0,
         "temperature": [0.2, 0.55],
-        "weirdness": [-1, 1]
+        "weirdness": [-1, 0.3]
+      }
+    },
+    {
+      "biome": "minecraft-redux:ancient_dead_coral_reef",
+      "parameters": {
+        "continentalness": [-0.455, -0.2],
+        "depth": [-0.005, 0],
+        "erosion": [-1, 1],
+        "humidity": [-1, 1],
+        "offset": 0,
+        "temperature": [0.2, 0.55],
+        "weirdness": [0.3, 0.66]
+      }
+    },
+    {
+      "biome": "minecraft:lukewarm_ocean",
+      "parameters": {
+        "continentalness": [-0.455, -0.2],
+        "depth": [-0.005, 0],
+        "erosion": [-1, 1],
+        "humidity": [-1, 1],
+        "offset": 0,
+        "temperature": [0.2, 0.55],
+        "weirdness": [0.66, 1]
       }
     },
     {
@@ -2557,7 +2581,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:marsh",
+      "biome": "minecraft-redux:marshlands",
       "parameters": {
         "continentalness": [-0.11, 0.03],
         "depth": [-0.005, 0],
@@ -2569,7 +2593,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:marsh",
+      "biome": "minecraft-redux:marshlands",
       "parameters": {
         "continentalness": [-0.11, 0.03],
         "depth": [-0.005, 0],
@@ -2629,7 +2653,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:marsh",
+      "biome": "minecraft-redux:marshlands",
       "parameters": {
         "continentalness": [-0.11, 0.03],
         "depth": [-0.005, 0],
@@ -5017,7 +5041,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:marsh",
+      "biome": "minecraft-redux:marshlands",
       "parameters": {
         "continentalness": [0.62, 1],
         "depth": [-0.005, 0],
@@ -5029,7 +5053,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:marsh",
+      "biome": "minecraft-redux:marshlands",
       "parameters": {
         "continentalness": [0.62, 1],
         "depth": [-0.005, 0],
@@ -5053,7 +5077,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:marsh",
+      "biome": "minecraft-redux:marshlands",
       "parameters": {
         "continentalness": [0.62, 1],
         "depth": [-0.005, 0],
@@ -6609,7 +6633,31 @@
         "humidity": [0.5650000000000001, 1],
         "offset": 0,
         "temperature": [-0.45, -0.155],
-        "weirdness": [-0.93333334, -0.05]
+        "weirdness": [-0.933333, -0.73]
+      }
+    },
+    {
+      "biome": "minecraft-redux:dark_taiga",
+      "parameters": {
+        "continentalness": [0.03, 0.62],
+        "depth": [-0.005, 0],
+        "erosion": [-0.375, 0.05],
+        "humidity": [0.5650000000000001, 1],
+        "offset": 0,
+        "temperature": [-0.45, -0.155],
+        "weirdness": [-0.73, -0.46]
+      }
+    },
+    {
+      "biome": "minecraft:dark_forest",
+      "parameters": {
+        "continentalness": [0.03, 0.62],
+        "depth": [-0.005, 0],
+        "erosion": [-0.375, 0.05],
+        "humidity": [0.5650000000000001, 1],
+        "offset": 0,
+        "temperature": [-0.45, -0.155],
+        "weirdness": [-0.46, -0.05]
       }
     },
     {
@@ -7093,7 +7141,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:marsh",
+      "biome": "minecraft-redux:marshlands",
       "parameters": {
         "continentalness": [-0.2, 0.03],
         "depth": [-0.005, 0],
@@ -7105,7 +7153,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:marsh",
+      "biome": "minecraft-redux:marshlands",
       "parameters": {
         "continentalness": [-0.2, 0.03],
         "depth": [-0.005, 0],
@@ -7117,7 +7165,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:marsh",
+      "biome": "minecraft-redux:marshlands",
       "parameters": {
         "continentalness": [-0.2, 0.03],
         "depth": [-0.005, 0],
@@ -23941,7 +23989,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:marsh",
+      "biome": "minecraft-redux:marshlands",
       "parameters": {
         "continentalness": [-0.2, 0.03],
         "depth": [-0.005, 0],
@@ -24969,7 +25017,7 @@
         "humidity": [-0.35, -0.1],
         "offset": 0,
         "temperature": [0.4, 0.55],
-        "weirdness": [0.4, 0.56666666]
+        "weirdness": [0.4, 0.566667]
       }
     },
     {

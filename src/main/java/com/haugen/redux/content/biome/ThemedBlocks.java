@@ -26,6 +26,7 @@ public final class ThemedBlocks {
     public static final Block LUMINOUS_MOSS = add("luminous_moss", new Block(copy(Blocks.MOSS_BLOCK)));
     public static final Block MARBLE = material("marble", com.haugen.redux.content.stone.StoneContent.MARBLE.base());
     public static final Block PEAT_MUD = add("peat_mud", new Block(copy(Blocks.MUD).speedFactor(0.45F)));
+    public static final Block SCARLET_CORAL = add("scarlet_coral", new BaseCoralFanBlock(copy(Blocks.FIRE_CORAL_FAN)));
     public static final Block MARBLE_BRICKS = material("marble_bricks", com.haugen.redux.content.stone.StoneContent.MARBLE_BRICKS.base());
     public static final Block MARBLE_PILLAR = material("marble_pillar", com.haugen.redux.content.stone.StoneContent.MARBLE_PILLAR);
 

@@ -43,8 +43,10 @@ final class LandscapeHeight {
             case WETLAND_CHANNELS -> {
                 double plain = sea + 1.2 + noise.field(x, z, 128, 40) * 1.2 + noise.field(x, z, 35, 41) * 0.3;
                 double channels = smooth(-0.25, 0.22, 0.12 - noise.field(x, z, 72, 42));
-                double weight = smooth(sea - 12, sea - 5, height) * (1 - smooth(sea + 48, sea + 104, height)) * edge;
-                yield mix(height, plain - channels * config.depth(), weight);
+                // Keep cuts shallow and below upland aquifers, including in fixed-biome worlds.
+                double weight = smooth(sea - 12, sea - 5, height) * (1 - smooth(sea + 4, sea + 16, height)) * edge;
+                double channelFloor = clamp(plain - channels * config.depth(), height - 4, height + 3);
+                yield mix(height, channelFloor, weight);
             }
             case MARBLE_CLIFFS -> {
                 if (height < 60 || height >= 112) yield height;

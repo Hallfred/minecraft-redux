@@ -3,7 +3,7 @@
   "biomes": [
     "minecraft:swamp",
     "minecraft:mangrove_swamp",
-    "minecraft-redux:marsh",
+    "minecraft-redux:marshlands",
     "minecraft-redux:bamboo_wetlands"
   ],
   "step": "surface_structures",

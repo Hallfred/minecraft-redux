@@ -38,7 +38,6 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         WETLAND_CHANNELS(Stage.TERRAIN),
         WETLAND_MUD(Stage.TERRAIN),
         PEAT_SOIL(Stage.TERRAIN),
-        FLOODWATER(Stage.TERRAIN),
         MARBLE_CLIFFS(Stage.TERRAIN),
         MARBLE_GROTTOS(Stage.TERRAIN),
         CLIFF_SOIL(Stage.TERRAIN),
@@ -119,7 +118,6 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
             // heightmap. Their soil and flooding passes must follow the carved floor.
             BlockPos pos = component.stage == Stage.TERRAIN
                     && component != Component.PEAT_SOIL && component != Component.WETLAND_MUD
-                    && component != Component.FLOODWATER
                     ? level.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR_WG, new BlockPos(x, 0, z))
                     : groundSurface(level, x, z);
             if (!allowed.test(pos) || StructureClearance.blocksOrigin(level, pos)) continue;
@@ -221,9 +219,6 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
             case WETLAND_MUD -> {
                 boolean grassy = height > level.getSeaLevel() && noise.field(x, z, 28, 49) > 0.20;
                 column(level, pos, height, grassy ? Blocks.GRASS_BLOCK : Blocks.MUD, Blocks.DIRT, grassy ? 1 : depth + 1, 2);
-            }
-            case FLOODWATER -> {
-                for (int y = height; y < level.getSeaLevel(); y++) if (level.getBlockState(pos.atY(y)).canBeReplaced()) set(level, pos.atY(y), Blocks.WATER);
             }
             case MARBLE_CLIFFS -> {
                 int top = shaped;

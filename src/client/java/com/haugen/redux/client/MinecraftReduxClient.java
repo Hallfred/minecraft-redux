@@ -73,6 +73,7 @@ public class MinecraftReduxClient implements ClientModInitializer {
             if (pot != null) BlockRenderLayerMap.INSTANCE.putBlock(pot, RenderType.cutout());
         }
         BlockRenderLayerMap.INSTANCE.putBlock(ReduxPlants.CATTAIL, RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(com.haugen.redux.content.biome.ThemedBlocks.SCARLET_CORAL, RenderType.cutout());
         DropBlocks.CROSS_MODELS.forEach(block -> BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout()));
         BlockRenderLayerMap.INSTANCE.putBlock(DropBlocks.SULFUR_SPIKE, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(DropBlocks.PALE_MOSS_CARPET, RenderType.cutout());

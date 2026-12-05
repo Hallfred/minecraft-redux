@@ -50,7 +50,7 @@ public final class LandscapeTerrain {
                             || biome.is(com.haugen.redux.MinecraftRedux.id("desert_oasis"))
                             || biome.is(com.haugen.redux.MinecraftRedux.id("sandstone_valley")) ? Blocks.SANDSTONE
                         : biome.is(com.haugen.redux.MinecraftRedux.id("bamboo_wetlands"))
-                            || biome.is(com.haugen.redux.MinecraftRedux.id("marsh")) ? Blocks.MUD : Blocks.STONE;
+                            || biome.is(com.haugen.redux.registry.ReduxBiomes.MARSHLANDS) ? Blocks.MUD : Blocks.STONE;
                 chunk.setBlockState(pos, bank.defaultBlockState(), false);
             }
         }
@@ -71,7 +71,7 @@ public final class LandscapeTerrain {
             boolean needed = selected.stream().flatMap(biome -> biome.value().getGenerationSettings().features().stream())
                     .flatMap(net.minecraft.core.HolderSet::stream).anyMatch(placed -> terrain(placed.value().feature().value().config()));
             if (!needed) return;
-            // Preserve the same cross-biome feature order as decoration, including channels -> soil -> water.
+            // Preserve the same cross-biome feature order as decoration, including channels before soil.
             var steps = FeatureSorter.buildFeaturesPerStep(java.util.List.copyOf(selected),
                     biome -> generator.getBiomeGenerationSettings(biome).features(), true);
             ACTIVE.set(true);

@@ -8,10 +8,10 @@
   },
   "downfall": 0.8,
   "effects": {
-    "fog_color": 12639487,
-    "sky_color": 8431871,
-    "foliage_color": 6193239,
-    "grass_color": 7379304,
+    "fog_color": 8882055,
+    "sky_color": 8882055,
+    "foliage_color": 7312170,
+    "grass_color": 7312170,
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
@@ -24,8 +24,8 @@
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.forest"
     },
-    "water_color": 3899064,
-    "water_fog_color": 2386591
+    "water_color": 11452862,
+    "water_fog_color": 13229530
   },
   "features": [
     [],
@@ -75,12 +75,16 @@
     [
       "minecraft:glow_lichen",
       "minecraft:patch_large_fern",
-      "minecraft:trees_old_growth_spruce_taiga",
+      "minecraft-redux:dark_taiga/old_growth_spruces",
       "minecraft:patch_grass_taiga",
       "minecraft:brown_mushroom_taiga",
       "minecraft:red_mushroom_taiga",
       "minecraft:patch_sugar_cane",
-      "minecraft:patch_pumpkin"
+      "minecraft:patch_pumpkin",
+      "minecraft-redux:dark_taiga/trees",
+      "minecraft-redux:dark_taiga/understory",
+      "minecraft-redux:dark_taiga/moss",
+      "minecraft-redux:dark_taiga/cobweb"
     ],
     [
       "minecraft:freeze_top_layer"
