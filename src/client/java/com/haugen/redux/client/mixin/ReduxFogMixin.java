@@ -2,6 +2,7 @@ package com.haugen.redux.client.mixin;
 
 import com.haugen.redux.client.atmosphere.AtmosphereConfig;
 import com.haugen.redux.client.atmosphere.BiomeFog;
+import com.haugen.redux.client.atmosphere.BiomeAtmosphere;
 import com.haugen.redux.client.atmosphere.FogDistanceCurve;
 import com.haugen.redux.client.atmosphere.WaterClarity;
 import com.haugen.redux.client.atmosphere.SkyHorizon;
@@ -50,6 +51,12 @@ public abstract class ReduxFogMixin {
             fogGreen *= 1.0F - 0.27F * depth;
             fogBlue *= 1.0F - 0.19F * depth;
         }
+        boolean specialVision = camera.getEntity() instanceof LivingEntity living
+                && (living.hasEffect(MobEffects.BLINDNESS) || living.hasEffect(MobEffects.DARKNESS));
+        var tint = BiomeAtmosphere.update(level, camera, fluid == FogType.NONE && !specialVision);
+        fogRed = Math.min(1, fogRed * tint.x);
+        fogGreen = Math.min(1, fogGreen * tint.y);
+        fogBlue = Math.min(1, fogBlue * tint.z);
         RenderSystem.clearColor(fogRed, fogGreen, fogBlue, 0.0F);
     }
 
@@ -72,6 +79,7 @@ public abstract class ReduxFogMixin {
         float cap = FogDistanceCurve.surfaceDistance(client.level.getTimeOfDay(partialTick), rain,
                 config.fogDistance, config.nightFogDistance, config.rainFogDistance);
         // Finish the transition before the last rendered chunks give way to the fog-colored sky.
+        if (fluid == FogType.NONE) cap *= 1 + (1 - BiomeAtmosphere.density()) * 0.22F;
         float airEnd = FogDistanceCurve.surfaceEnd(renderDistance, cap);
         if (fluid == FogType.NONE) {
             float end = Math.min(RenderSystem.getShaderFogEnd(), airEnd);

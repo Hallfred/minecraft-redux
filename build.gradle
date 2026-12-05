@@ -1,4 +1,8 @@
 import com.haugen.redux.datagen.GenerationInputs
+import java.awt.image.BufferedImage
+import javax.imageio.ImageIO
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 
 plugins {
     id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
@@ -58,12 +62,64 @@ dependencies {
     include sodium
 }
 
+def celestialAssets = file('src/main/resources/assets/minecraft/textures/environment/celestial')
+def legacyCelestialResources = layout.buildDirectory.dir('generated/resources/legacy-celestial')
+sourceSets.main.resources.srcDir(legacyCelestialResources)
+
+def generateLegacyCelestialTextures = tasks.register('generateLegacyCelestialTextures') {
+    inputs.dir(celestialAssets)
+    outputs.dir(legacyCelestialResources)
+    doLast {
+        def environment = new File(legacyCelestialResources.get().asFile, 'assets/minecraft/textures/environment')
+        environment.mkdirs()
+
+        def sun = new File(celestialAssets, 'sun.png')
+        if (!sun.isFile()) throw new GradleException('Missing celestial sun texture.')
+        Files.copy(sun.toPath(), new File(environment, 'sun.png').toPath(), StandardCopyOption.REPLACE_EXISTING)
+
+        def moonDirectory = new File(celestialAssets, 'moon')
+        def phases = [
+            'full_moon', 'waning_gibbous', 'third_quarter', 'waning_crescent',
+            'new_moon', 'waxing_crescent', 'first_quarter', 'waxing_gibbous'
+        ]
+        def atlas = new BufferedImage(128, 64, BufferedImage.TYPE_INT_ARGB)
+        def graphics = atlas.createGraphics()
+        try {
+            phases.eachWithIndex { phase, index ->
+                def imageFile = new File(moonDirectory, "${phase}.png")
+                if (phase == 'waxing_gibbous' && !imageFile.isFile()) {
+                    imageFile = new File(moonDirectory, 'waning_gibbous.png')
+                }
+                def image = ImageIO.read(imageFile)
+                if (image == null || image.width != 32 || image.height != 32) {
+                    throw new GradleException("Invalid celestial moon texture: ${imageFile}")
+                }
+
+                int x = (index % 4) * 32
+                int y = index.intdiv(4) * 32
+                if (phase == 'waxing_gibbous' && imageFile.name == 'waning_gibbous.png') {
+                    graphics.drawImage(image, x + 32, y, x, y + 32, 0, 0, 32, 32, null)
+                } else {
+                    graphics.drawImage(image, x, y, null)
+                }
+            }
+        } finally {
+            graphics.dispose()
+        }
+
+        if (!ImageIO.write(atlas, 'png', new File(environment, 'moon_phases.png'))) {
+            throw new GradleException('Could not write legacy moon phase atlas.')
+        }
+    }
+}
+
 processResources {
     def modVersion = project.version
     inputs.property 'version', modVersion
     filesMatching('fabric.mod.json') {
         expand 'version': modVersion
     }
+    dependsOn generateLegacyCelestialTextures
 }
 
 // Datagen merges authored tag contributions into its single output for each tag.

@@ -1,0 +1,14 @@
+[
+  { "selector": "minecraft:the_nether", "fogTint": [1.14, 0.79, 0.75], "density": 1.0 },
+  { "selector": "minecraft:the_end", "fogTint": [0.91, 0.96, 1.22], "density": 1.0 },
+  { "selector": "minecraft-redux:ancient_forest", "fogTint": [0.90, 1.04, 0.87], "density": 1.22 },
+  { "selector": "#minecraft-redux:is_alpine", "fogTint": [0.92, 1.01, 1.13], "density": 0.65 },
+  { "selector": "#minecraft:is_mountain", "fogTint": [0.92, 1.01, 1.13], "density": 0.65 },
+  { "selector": "#minecraft-redux:is_wetland", "fogTint": [0.91, 1.06, 0.93], "density": 1.38 },
+  { "selector": "minecraft:swamp", "fogTint": [0.91, 1.06, 0.93], "density": 1.30 },
+  { "selector": "minecraft:mangrove_swamp", "fogTint": [0.91, 1.06, 0.93], "density": 1.30 },
+  { "selector": "minecraft-redux:coniferous_badlands", "fogTint": [1.19, 1.01, 0.82], "density": 1.14 },
+  { "selector": "#minecraft-redux:dry_badlands", "fogTint": [1.19, 1.01, 0.82], "density": 1.14 },
+  { "selector": "minecraft-redux:sandstone_valley", "fogTint": [1.19, 1.01, 0.82], "density": 1.14 },
+  { "selector": "#minecraft:is_savanna", "fogTint": [1.13, 1.02, 0.82], "density": 0.88 }
+]

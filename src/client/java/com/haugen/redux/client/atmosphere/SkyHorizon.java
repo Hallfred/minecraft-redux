@@ -5,9 +5,11 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import net.fabricmc.fabric.api.client.rendering.v1.CoreShaderRegistrationCallback;
 import net.minecraft.client.Camera;
+import net.minecraft.client.CloudStatus;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.client.renderer.EffectInstance;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.FogType;
 import org.joml.Matrix4f;
@@ -19,7 +21,7 @@ public final class SkyHorizon {
     private static final Vector3f SKY_COLOR = new Vector3f();
     private static final Vector3f FOG_COLOR = new Vector3f();
     private static ShaderInstance sky, celestial, stars;
-    private static boolean drewSky;
+    private static boolean drewSky, drewClouds;
     private static float terrainFogEnd;
 
     static void register() {
@@ -41,11 +43,30 @@ public final class SkyHorizon {
     public static ShaderInstance sky() { return sky; }
 
     public static void beginFrame() {
-        drewSky = false;
+        drewSky = drewClouds = false;
         terrainFogEnd = 0;
     }
 
-    public static void captureBackdrop(Matrix4f view) {
+    public static boolean drawsClouds() { return drewClouds; }
+
+    public static void captureBackdrop(Matrix4f view, Camera camera, float tick) {
+        var client = Minecraft.getInstance();
+        var world = client.level;
+        var config = AtmosphereConfig.INSTANCE;
+        var eye = camera.getPosition();
+        boolean painted = !config.referenceMode && config.painterlySky;
+        drewClouds = !config.referenceMode && config.painterlyClouds && client.options.getCloudsType() != CloudStatus.OFF;
+        float angle = world.getTimeOfDay(tick) * Mth.TWO_PI;
+        float sunHeight = Mth.cos(angle);
+        float rain = world.getRainLevel(tick);
+        float daylight = Mth.clamp((sunHeight + 0.13F) * 2.8F, 0, 1);
+        float dusk = (1 - Mth.clamp(Math.abs(sunHeight - 0.03F) * 3.8F, 0, 1)) * (1 - rain);
+        float drift = ((world.getGameTime() % 9830400L) + tick) * 0.02F;
+        sky.safeGetUniform("SunAndWeather").set(-Mth.sin(angle), sunHeight, daylight, rain);
+        sky.safeGetUniform("PaintedSky").set(painted ? dusk : -1);
+        sky.safeGetUniform("CloudPass").set(0);
+        sky.safeGetUniform("CloudOrigin").set((float) (eye.x % 98304), (float) (eye.z % 98304), (float) eye.y, drift);
+
         var inverse = INVERSE_SKY_VIEW.set(view).invert();
         VIEW_UP.set(inverse.m01(), inverse.m11(), inverse.m21()).normalize();
         float[] skyColor = RenderSystem.getShaderColor();
@@ -72,6 +93,17 @@ public final class SkyHorizon {
     }
 
     public static ShaderInstance celestial(Matrix4f view, Camera camera) {
+        if (celestial != null) {
+            var world = Minecraft.getInstance().level;
+            float dip = 0;
+            if (world != null && camera.getFluidInCamera() == FogType.NONE && world.canSeeSky(camera.getBlockPosition())) {
+                float height = (float) (camera.getPosition().y - world.getSeaLevel());
+                float t = Mth.clamp((height - 10F) / 95F, 0F, 1F);
+                // A modest angular drop exposes open sky below eye level from high ground.
+                dip = 0.20F * t * t * (3.0F - 2.0F * t);
+            }
+            celestial.safeGetUniform("HorizonDip").set(dip);
+        }
         return horizon(celestial, view, camera);
     }
 

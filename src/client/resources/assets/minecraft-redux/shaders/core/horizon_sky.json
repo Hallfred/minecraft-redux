@@ -1,4 +1,5 @@
 {
+  "blend": { "func": "add", "srcrgb": "srcalpha", "dstrgb": "1-srcalpha" },
   "vertex": "minecraft-redux:horizon_sky",
   "fragment": "minecraft-redux:horizon_sky",
   "attributes": ["Position"],
@@ -7,6 +8,10 @@
     {"name": "ModelViewMat", "type": "matrix4x4", "count": 16, "values": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]},
     {"name": "ProjMat", "type": "matrix4x4", "count": 16, "values": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]},
     {"name": "ColorModulator", "type": "float", "count": 4, "values": [1, 1, 1, 1]},
+    {"name": "SunAndWeather", "type": "float", "count": 4, "values": [0, 1, 1, 0]},
+    {"name": "CloudOrigin", "type": "float", "count": 4, "values": [0, 0, 64, 0]},
+    {"name": "PaintedSky", "type": "float", "count": 1, "values": [-1]},
+    {"name": "CloudPass", "type": "int", "count": 1, "values": [0]},
     {"name": "FogColor", "type": "float", "count": 4, "values": [0, 0, 0, 1]}
   ]
 }

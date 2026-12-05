@@ -1,0 +1,188 @@
+{
+  "tracks": {
+    "minecraft:visual/star_brightness": {
+      "keyframes": [
+        {
+          "ticks": 276,
+          "value": 0.037
+        },
+        {
+          "ticks": 1881,
+          "value": 0
+        },
+        {
+          "ticks": 34119,
+          "value": 0
+        },
+        {
+          "ticks": 35196,
+          "value": 0.016
+        },
+        {
+          "ticks": 35877,
+          "value": 0.044
+        },
+        {
+          "ticks": 37197,
+          "value": 0.143
+        },
+        {
+          "ticks": 38187,
+          "value": 0.258
+        },
+        {
+          "ticks": 39684,
+          "value": 0.5
+        },
+        {
+          "ticks": 68316,
+          "value": 0.5
+        },
+        {
+          "ticks": 69096,
+          "value": 0.364
+        },
+        {
+          "ticks": 70068,
+          "value": 0.225
+        },
+        {
+          "ticks": 71274,
+          "value": 0.101
+        }
+      ]
+    },
+    "minecraft:visual/sunrise_sunset_color": {
+      "keyframes": [
+        {
+          "ticks": 213,
+          "value": "#5fefa333"
+        },
+        {
+          "ticks": 930,
+          "value": "#29f5ba33"
+        },
+        {
+          "ticks": 1695,
+          "value": "#06fbd433"
+        },
+        {
+          "ticks": 2190,
+          "value": "#00ffe533"
+        },
+        {
+          "ticks": 33810,
+          "value": "#00ffe533"
+        },
+        {
+          "ticks": 34191,
+          "value": "#04fcd833"
+        },
+        {
+          "ticks": 34566,
+          "value": "#0ff9cb33"
+        },
+        {
+          "ticks": 35070,
+          "value": "#29f5ba33"
+        },
+        {
+          "ticks": 35787,
+          "value": "#5fefa333"
+        },
+        {
+          "ticks": 36729,
+          "value": "#b1e78733"
+        },
+        {
+          "ticks": 37074,
+          "value": "#cce47e33"
+        },
+        {
+          "ticks": 37536,
+          "value": "#e9e07233"
+        },
+        {
+          "ticks": 37839,
+          "value": "#f6dd6b33"
+        },
+        {
+          "ticks": 38196,
+          "value": "#feda6333"
+        },
+        {
+          "ticks": 38523,
+          "value": "#fed75c33"
+        },
+        {
+          "ticks": 39105,
+          "value": "#ecd25133"
+        },
+        {
+          "ticks": 39756,
+          "value": "#c1cc4733"
+        },
+        {
+          "ticks": 41325,
+          "value": "#36be3733"
+        },
+        {
+          "ticks": 41664,
+          "value": "#1fbb3533"
+        },
+        {
+          "ticks": 42117,
+          "value": "#09b73333"
+        },
+        {
+          "ticks": 42576,
+          "value": "#00b33333"
+        },
+        {
+          "ticks": 65421,
+          "value": "#00b23333"
+        },
+        {
+          "ticks": 65883,
+          "value": "#09b73333"
+        },
+        {
+          "ticks": 66336,
+          "value": "#1fbb3533"
+        },
+        {
+          "ticks": 66675,
+          "value": "#36be3733"
+        },
+        {
+          "ticks": 68244,
+          "value": "#c1cc4733"
+        },
+        {
+          "ticks": 68895,
+          "value": "#ecd25133"
+        },
+        {
+          "ticks": 69477,
+          "value": "#fed75c33"
+        },
+        {
+          "ticks": 69816,
+          "value": "#feda6333"
+        },
+        {
+          "ticks": 70464,
+          "value": "#e9e07233"
+        },
+        {
+          "ticks": 70926,
+          "value": "#cce47e33"
+        },
+        {
+          "ticks": 71271,
+          "value": "#b1e78733"
+        }
+      ]
+    }
+  }
+}

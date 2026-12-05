@@ -67,6 +67,10 @@ two-dimensional distance field, rather than sampling cave biomes at the changing
 height or blending along four rays. This prevents tall walls at narrow biome boundaries and
 vegetation suspended over later terrain cuts. Heightmaps are rebuilt before decoration.
 Decoration and pools use the actual corrected biome, including deliberate rare cave discoveries.
+Decoration features shared by biomes need a consistent order across the Continental
+palette. The oasis tree feature is appended through the same Fabric biome modification
+in Desert, Desert Spires, and Sandstone Valley. Mixing an early biome-file entry with a
+late runtime addition can create a cycle through other shared vegetation features.
 Vanilla surface predicates inherit Redux variants from the biome catalog; explicit Redux
 surfaces override those defaults. Glacial Chasm/Frozen Cliffs supply ice and snow foundations,
 and Sandstone Valley supplies deep sandstone faces with occasional wet accents.

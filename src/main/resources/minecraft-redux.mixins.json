@@ -71,7 +71,10 @@
     "GoatMixin",
     "OverworldBiomeBuilderMixin",
     "StrongholdStructureMixin",
-    "WaterloggedBambooMixin"
+    "WaterloggedBambooMixin",
+    "LongerDayMixin",
+    "InitialDayTimeMixin",
+    "VillageSiegeMixin"
   ],
   "injectors": {
     "defaultRequire": 1

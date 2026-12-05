@@ -4,8 +4,7 @@ in vec3 Position;
 uniform mat4 ModelViewMat;
 uniform mat4 ProjMat;
 
-uniform vec4 HorizonPlane;
-out float elevation;
+out vec3 skyPosition;
 
 in vec2 UV0;
 out vec2 uv;
@@ -13,6 +12,6 @@ out vec2 uv;
 void main() {
     vec4 view = ModelViewMat * vec4(Position, 1.0);
     gl_Position = ProjMat * view;
-    elevation = dot(HorizonPlane, vec4(Position, 1.0));
+    skyPosition = Position;
     uv = UV0;
 }

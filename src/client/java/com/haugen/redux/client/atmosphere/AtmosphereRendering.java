@@ -25,6 +25,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceProvider;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.material.FogType;
 import org.joml.Matrix4f;
@@ -36,22 +39,25 @@ import org.lwjgl.opengl.GL45;
 
 /** World-only presentation; never replaces spectator post effects or processes the HUD/hand. */
 public final class AtmosphereRendering {
+    private static final SunShadows SUN = new SunShadows();
     private static final WaterSurfaceFog WATER = new WaterSurfaceFog();
     private static final long GRAIN_EPOCH = System.nanoTime();
     private static final Matrix4f INVERSE_PROJECTION = new Matrix4f();
     private static RenderTarget compositeOutput, sceneTarget;
-    private static PostPass composite;
+    private static TextureTarget glowTarget;
+    private static PostPass composite, extractGlow;
     private static int width, height, sceneTexture;
     private static boolean failed;
     private static float skyExposure = Float.NaN;
 
     public static void register() {
         SkyHorizon.register();
+        WaterSurfaceFog.register();
         WorldRenderEvents.LAST.register(context -> {
             var config = AtmosphereConfig.INSTANCE;
             if (!config.enabled) return;
             WATER.render(context);
-            if (SkyHorizon.blendsTerrain() || (!config.referenceMode && config.imageTreatment())) {
+            if (SkyHorizon.blendsTerrain() || (!config.referenceMode && (config.imageTreatment() || (config.lighting && config.stylizedLighting)))) {
                 renderPresentation(context, config);
             }
         });
@@ -59,6 +65,7 @@ public final class AtmosphereRendering {
             @Override public ResourceLocation getFabricId() { return MinecraftRedux.id("atmosphere"); }
             @Override public void onResourceManagerReload(ResourceManager manager) {
                 AtmosphereConfig.reload();
+                BiomeAtmosphere.reload(manager);
                 resetOnRenderThread();
             }
         });
@@ -92,19 +99,39 @@ public final class AtmosphereRendering {
                 composite = new PostPass(programs(client), "redux/color_grade", main, compositeOutput, false);
                 composite.setOrthoMatrix(new Matrix4f());
                 composite.addAuxAsset("DepthSampler", main::getDepthTextureId, width, height);
+                composite.addAuxAsset("SunDepth", SUN::texture, SunShadows.SIZE, SunShadows.SIZE);
+                composite.addAuxAsset("GlowSampler", () -> glowTarget == null ? 0 : glowTarget.getColorTextureId(),
+                        Math.max(1, width / 4), Math.max(1, height / 4));
             }
 
             var effect = composite.getEffect();
             SkyHorizon.applyTerrainBlend(effect);
-            if (SkyHorizon.blendsTerrain()) {
-                effect.safeGetUniform("InverseProjection").set(INVERSE_PROJECTION.set(context.projectionMatrix()).invert());
-            }
-            boolean atmosphere = !config.referenceMode && config.atmosphericPerspective && SkyHorizon.blendsTerrain()
+            boolean horizon = SkyHorizon.blendsTerrain();
+            boolean atmosphere = !config.referenceMode && config.atmosphericPerspective && horizon
                     && context.camera().getFluidInCamera() == FogType.NONE;
             float tick = context.tickCounter().getGameTimeDeltaPartialTick(false);
+            boolean lighting = config.lighting && config.stylizedLighting && !config.referenceMode && naturalLighting(context, client, tick);
+            float exposure = atmosphere || lighting ? skyExposure(context) : 0;
+            float daylight = lighting ? SUN.daylight(context, tick) * exposure : 0;
+            float direct = config.coloredLighting ? daylight * config.sunlightStrength : 0;
+            float shadow = daylight * SUN.shadowVisibility() * config.sunShadowStrength;
+            float glow = lighting ? config.firelightBloom : 0;
+            if (horizon || direct > 0 || shadow > 0.001F) {
+                effect.safeGetUniform("InverseProjection").set(INVERSE_PROJECTION.set(context.projectionMatrix()).invert());
+            }
+            if (shadow > 0.001F) {
+                SUN.render(context);
+                effect.safeGetUniform("ViewToSun").set(SUN.viewToLight());
+            }
+            var sun = SUN.viewSun();
+            effect.safeGetUniform("SunDirection").set(sun.x, sun.y, sun.z);
+            effect.safeGetUniform("DirectStrength").set(direct);
+            effect.safeGetUniform("ShadowStrength").set(shadow > 0.001F ? shadow : 0);
+            effect.safeGetUniform("GlowStrength").set(glow);
             effect.safeGetUniform("AirDensity").set(atmosphere ? config.airDensity
                     * (1 + context.world().getRainLevel(tick) * (config.rainDensityMultiplier - 1))
-                    * skyExposure(context) : 0);
+                    * exposure * BiomeAtmosphere.density() : 0);
+            effect.safeGetUniform("HazeStart").set(config.hazeStart);
             effect.safeGetUniform("GroundFogScale").set(config.groundFogScale);
             effect.safeGetUniform("EyeHeightAboveSea").set((float) (context.camera().getPosition().y - context.world().getSeaLevel()));
             effect.safeGetUniform("DistantDesaturation").set(config.distantDesaturation);
@@ -123,6 +150,16 @@ public final class AtmosphereRendering {
             RenderSystem.disableBlend();
             RenderSystem.disableDepthTest();
             RenderSystem.depthMask(false);
+            if (glow > 0) {
+                if (extractGlow == null) {
+                    glowTarget = new TextureTarget(Math.max(1, width / 4), Math.max(1, height / 4), false, Minecraft.ON_OSX);
+                    glowTarget.setFilterMode(GL11.GL_LINEAR);
+                    extractGlow = new PostPass(programs(client), "redux/firelight", main, glowTarget, false);
+                    extractGlow.setOrthoMatrix(new Matrix4f());
+                    extractGlow.addAuxAsset("DepthSampler", main::getDepthTextureId, width, height);
+                }
+                extractGlow.process(0);
+            }
             if (compositeOutput instanceof SceneColorAttachment) {
                 // Each fragment reads only its own texel. Depth is detached from the draw FBO.
                 if (GL.getCapabilities().OpenGL45) GL45.glTextureBarrier();
@@ -149,6 +186,14 @@ public final class AtmosphereRendering {
             RenderSystem.depthMask(true);
             RenderSystem.enableDepthTest();
         }
+    }
+
+    private static boolean naturalLighting(WorldRenderContext context, Minecraft client, float tick) {
+        if (!context.world().dimension().equals(Level.OVERWORLD) || context.camera().getFluidInCamera() != FogType.NONE
+                || context.world().getSkyFlashTime() > 0 || client.gameRenderer.getDarkenWorldAmount(tick) > 0) return false;
+        return !(context.camera().getEntity() instanceof LivingEntity living
+                && (living.hasEffect(MobEffects.NIGHT_VISION) || living.hasEffect(MobEffects.DARKNESS)
+                    || living.hasEffect(MobEffects.BLINDNESS) || living.hasEffect(MobEffects.CONDUIT_POWER)));
     }
 
     private static float skyExposure(WorldRenderContext context) {
@@ -241,11 +286,17 @@ public final class AtmosphereRendering {
         close();
         WATER.clear();
         WaterClarity.clear();
+        BiomeAtmosphere.clear();
         skyExposure = Float.NaN;
         failed = false;
     }
 
     private static void close() {
+        SUN.close();
+        if (extractGlow != null) extractGlow.close();
+        if (glowTarget != null) glowTarget.destroyBuffers();
+        extractGlow = null;
+        glowTarget = null;
         if (composite != null) composite.close();
         if (compositeOutput != null) compositeOutput.destroyBuffers();
         composite = null;

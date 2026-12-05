@@ -27,22 +27,26 @@ public abstract class ReduxLightTextureMixin {
     private void redux$applyBetaLight(float partialTick, CallbackInfo ci) {
         AtmosphereConfig config = AtmosphereConfig.INSTANCE;
         if (!config.enabled || !config.lighting || minecraft.level == null
-            || !minecraft.level.dimension().equals(Level.OVERWORLD)) return;
+                || !minecraft.level.dimension().equals(Level.OVERWORLD)) return;
         // Let vanilla own special vision, lightning and boss darkening, including effect fades.
-        if (minecraft.gameRenderer.getMainCamera().getFluidInCamera() != FogType.NONE
+        boolean specialLighting = minecraft.gameRenderer.getMainCamera().getFluidInCamera() != FogType.NONE
             || minecraft.level.getSkyFlashTime() > 0
-            || minecraft.gameRenderer.getDarkenWorldAmount(partialTick) > 0.0F) return;
+            || minecraft.gameRenderer.getDarkenWorldAmount(partialTick) > 0.0F;
         if (minecraft.getCameraEntity() instanceof LivingEntity living
             && (living.hasEffect(MobEffects.NIGHT_VISION) || living.hasEffect(MobEffects.DARKNESS)
-                || living.hasEffect(MobEffects.BLINDNESS) || living.hasEffect(MobEffects.CONDUIT_POWER))) return;
-        // The inherited no-argument value is not the client's rendered daylight.
-        // ClientLevel's float overload tracks the actual time/weather brightness.
+                || living.hasEffect(MobEffects.BLINDNESS) || living.hasEffect(MobEffects.CONDUIT_POWER))) specialLighting = true;
+        if (specialLighting) return;
         float skyDarken = BetaLightCurve.skyDarken(minecraft.level.getSkyDarken(partialTick));
         float gamma = minecraft.options.gamma().get().floatValue() * config.gammaInfluence;
+        float strength = config.coloredLighting ? config.coloredLightStrength : 0;
+        boolean reference = config.referenceMode || !config.stylizedLighting;
         for (int sky = 0; sky < 16; sky++) {
             for (int block = 0; block < 16; block++) {
-                lightPixels.setPixelRGBA(block, sky, BetaLightCurve.lightmapColor(block, sky, skyDarken,
-                    config.minimumBrightness, gamma, config.coloredLighting ? config.coloredLightStrength : 0));
+                // Text and emissive draws sample the full-bright texel.
+                int color = block == 15 && sky == 15 ? 0xFFFFFFFF
+                        : BetaLightCurve.lightmapColor(block, sky, skyDarken, config.minimumBrightness,
+                                gamma, strength, reference);
+                lightPixels.setPixelRGBA(block, sky, color);
             }
         }
     }

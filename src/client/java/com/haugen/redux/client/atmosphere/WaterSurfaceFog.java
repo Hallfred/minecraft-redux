@@ -1,5 +1,6 @@
 package com.haugen.redux.client.atmosphere;
 
+import com.haugen.redux.MinecraftRedux;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
@@ -9,10 +10,13 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import net.fabricmc.fabric.api.client.rendering.v1.CoreShaderRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffects;
@@ -31,11 +35,19 @@ final class WaterSurfaceFog {
     private static final int SIDE = RADIUS * 2 + CELL;
     private static final int BIOME_MARGIN = 2;
     private static final int CHUNK_GRID = (SIDE + 2 * BIOME_MARGIN + 30) / 16;
-    private record Strip(int x, int z, int length, float y, int waterColor, byte depth) {}
+    private static final Direction[] SHORE_SIDES = {Direction.WEST, Direction.EAST, Direction.NORTH, Direction.SOUTH};
+    private static ShaderInstance stylizedShader;
+    private record Strip(int x, int z, int length, float y, int waterColor, byte depth, byte shore) {}
+
+    static void register() {
+        CoreShaderRegistrationCallback.EVENT.register(context -> context.register(
+                MinecraftRedux.id("water_surface"), DefaultVertexFormat.POSITION_TEX_COLOR, shader -> stylizedShader = shader));
+    }
     private final List<Strip> strips = new ArrayList<>();
     private final float[] heights = new float[SIDE * SIDE];
     private final float[] absorptionByDepth = new float[5];
     private final int[] colors = new int[SIDE * SIDE];
+    private final byte[] shores = new byte[SIDE * SIDE];
     private final byte[] depths = new byte[SIDE * SIDE];
     private final boolean[] valid = new boolean[SIDE * SIDE];
     private final BlockPos.MutableBlockPos samplePos = new BlockPos.MutableBlockPos();
@@ -81,7 +93,17 @@ final class WaterSurfaceFog {
             transmission *= transmissionStep;
             absorptionByDepth[depth] = 1 - transmission;
         }
-        RenderSystem.setShader(GameRenderer::getPositionColorShader);
+        boolean stylized = !config.referenceMode && config.stylizedWater && stylizedShader != null;
+        if (stylized) {
+            float angle = level.getTimeOfDay(partialTick) * Mth.TWO_PI;
+            float sunHeight = Mth.cos(angle);
+            float clock = (level.getGameTime() % 4096 + partialTick) * (Mth.TWO_PI / 4096);
+            stylizedShader.safeGetUniform("WaterOrigin").set((float) (eye.x % 4096), (float) (eye.z % 4096), clock);
+            stylizedShader.safeGetUniform("WaterSun").set(-Mth.sin(angle), sunHeight, daylight, level.getRainLevel(partialTick));
+            RenderSystem.setShader(() -> stylizedShader);
+        } else {
+            RenderSystem.setShader(GameRenderer::getPositionColorShader);
+        }
         RenderSystem.setShaderColor(1, 1, 1, 1);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
@@ -89,7 +111,8 @@ final class WaterSurfaceFog {
         RenderSystem.depthMask(false);
         RenderSystem.disableCull();
         try {
-            var buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+            var buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS,
+                    stylized ? DefaultVertexFormat.POSITION_TEX_COLOR : DefaultVertexFormat.POSITION_COLOR);
             for (int index = first; index < strips.size(); index++) {
                 var strip = strips.get(index);
                 if (eye.y <= strip.y) continue;
@@ -100,10 +123,10 @@ final class WaterSurfaceFog {
                 float red = (float) sky.x * skyWeight + (strip.waterColor >> 16 & 255) * waterWeight;
                 float green = (float) sky.y * skyWeight + (strip.waterColor >> 8 & 255) * waterWeight;
                 float blue = (float) sky.z * skyWeight + (strip.waterColor & 255) * waterWeight;
-                vertex(buffer, eye, strip.x, strip.y, strip.z, red, green, blue, config.waterSurfaceStrength, absorption);
-                vertex(buffer, eye, strip.x + strip.length, strip.y, strip.z, red, green, blue, config.waterSurfaceStrength, absorption);
-                vertex(buffer, eye, strip.x + strip.length, strip.y, strip.z + 1, red, green, blue, config.waterSurfaceStrength, absorption);
-                vertex(buffer, eye, strip.x, strip.y, strip.z + 1, red, green, blue, config.waterSurfaceStrength, absorption);
+                vertex(buffer, eye, strip.x, strip.y, strip.z, red, green, blue, config.waterSurfaceStrength, absorption, stylized, depth, strip.shore);
+                vertex(buffer, eye, strip.x + strip.length, strip.y, strip.z, red, green, blue, config.waterSurfaceStrength, absorption, stylized, depth, strip.shore);
+                vertex(buffer, eye, strip.x + strip.length, strip.y, strip.z + 1, red, green, blue, config.waterSurfaceStrength, absorption, stylized, depth, strip.shore);
+                vertex(buffer, eye, strip.x, strip.y, strip.z + 1, red, green, blue, config.waterSurfaceStrength, absorption, stylized, depth, strip.shore);
             }
             var mesh = buffer.build();
             if (mesh != null) BufferUploader.drawWithShader(mesh);
@@ -115,7 +138,7 @@ final class WaterSurfaceFog {
     }
 
     private static void vertex(BufferBuilder buffer, Vec3 eye, double x, double y, double z,
-                               float red, float green, float blue, float strength, float absorption) {
+                               float red, float green, float blue, float strength, float absorption, boolean stylized, float depth, byte shore) {
         float dx = (float)(x - eye.x), dy = (float)(y - eye.y), dz = (float)(z - eye.z);
         float distance = Mth.sqrt(dx * dx + dy * dy + dz * dz);
         float grazing = 1 - Math.abs(dy) / Math.max(0.001F, distance);
@@ -127,7 +150,9 @@ final class WaterSurfaceFog {
             float horizontal = Mth.sqrt(dx * dx + dz * dz);
             opacity += (1.0F - surface) * absorption * fade(RADIUS, horizontal, 18);
         }
-        buffer.addVertex(dx, dy, dz).setColor(red, green, blue, opacity);
+        buffer.addVertex(dx, dy, dz);
+        if (stylized) buffer.setUv(depth, shore);
+        buffer.setColor(red, green, blue, opacity);
     }
 
     private static float fade(float radius, float distance, float width) {
@@ -166,6 +191,7 @@ final class WaterSurfaceFog {
             float runHeight = 0;
             int runColor = 0;
             byte runDepth = 0;
+            byte runShore = 0;
             for (int x = minX; x < minX + SIDE; x++) {
                 int index = row + Math.floorMod(x, SIDE);
                 if (!reuseRow || x < previousMinX || x >= previousMinX + SIDE || !valid[index]) {
@@ -175,17 +201,20 @@ final class WaterSurfaceFog {
                 float height = heights[index];
                 int color = colors[index];
                 byte depth = depths[index];
-                if (length > 0 && (length == CELL || height != runHeight || color != runColor || depth != runDepth)) {
-                    strips.add(new Strip(x - length, z, length, runHeight, runColor, runDepth));
+                byte shore = shores[index];
+                if (length > 0 && (length == CELL || height != runHeight || color != runColor || depth != runDepth
+                        || shore != runShore || shore != 0)) {
+                    strips.add(new Strip(x - length, z, length, runHeight, runColor, runDepth, runShore));
                     length = 0;
                 }
                 if (Float.isNaN(height)) continue;
                 runHeight = height;
                 runColor = color;
                 runDepth = depth;
+                runShore = shore;
                 length++;
             }
-            if (length > 0) strips.add(new Strip(minX + SIDE - length, z, length, runHeight, runColor, runDepth));
+            if (length > 0) strips.add(new Strip(minX + SIDE - length, z, length, runHeight, runColor, runDepth, runShore));
         }
         int[] previousChunks = loadedChunks;
         loadedChunks = nextLoadedChunks;
@@ -208,6 +237,7 @@ final class WaterSurfaceFog {
     private void sampleColumn(int x, int z, int index, boolean loaded) {
         valid[index] = true;
         heights[index] = Float.NaN;
+        shores[index] = 0;
         if (!loaded) return;
         var pos = samplePos.set(x, 0, z);
         pos.setY(level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1);
@@ -217,10 +247,24 @@ final class WaterSurfaceFog {
         if (!fluid.is(FluidTags.WATER) || !fluid.isSource()) return;
         heights[index] = pos.getY() + fluid.getHeight(level, pos) + 0.002F;
         colors[index] = level.getBiome(pos).value().getWaterColor();
-        depths[index] = WaterClarity.surfaceDepth(level, x, pos.getY(), z);
+        int y = pos.getY();
+        depths[index] = WaterClarity.surfaceDepth(level, x, y, z);
+        if (depths[index] > 2) return;
+        for (int side = 0; side < SHORE_SIDES.length; side++) {
+            var direction = SHORE_SIDES[side];
+            pos.set(x + direction.getStepX(), y, z + direction.getStepZ());
+            if (level.hasChunkAt(pos) && level.getBlockState(pos).isFaceSturdy(level, pos, direction.getOpposite())) {
+                shores[index] |= (byte) (1 << side);
+            }
+        }
     }
 
     void invalidateColumn(ClientLevel world, int x, int z) {
+        invalidatePoint(world, x, z);
+        for (var direction : SHORE_SIDES) invalidatePoint(world, x + direction.getStepX(), z + direction.getStepZ());
+    }
+
+    private void invalidatePoint(ClientLevel world, int x, int z) {
         if (level != world || x < centerX - RADIUS || x >= centerX - RADIUS + SIDE
                 || z < centerZ - RADIUS || z >= centerZ - RADIUS + SIDE) return;
         valid[Math.floorMod(z, SIDE) * SIDE + Math.floorMod(x, SIDE)] = false;

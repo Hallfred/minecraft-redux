@@ -24,9 +24,9 @@ public final class AtmosphereConfig {
     public boolean waterSurfaceFog = true;
     public float waterSurfaceStrength = 0.28F;
     public float fogStartFraction = 0.35F;
-    public float fogDistance = 128.0F;
-    public float nightFogDistance = 112.0F;
-    public float rainFogDistance = 96.0F;
+    public float fogDistance = 160.0F;
+    public float nightFogDistance = 140.0F;
+    public float rainFogDistance = 120.0F;
     public float underwaterFogDistance = 82.0F;
     public float minimumBrightness = 0.035F;
     public float gammaInfluence = 0.25F;
@@ -45,10 +45,21 @@ public final class AtmosphereConfig {
     public float grainStrength = 0.025F;
     public float grainSize = 1.3F;
     public float grainRefreshHz = 16F;
-    public float airDensity = 0.0025F;
+    public float hazeStart = 28F;
+    public float airDensity = 0.00225F;
     public float groundFogScale = 30F;
     public float rainDensityMultiplier = 2F;
     public float distantDesaturation = 0.20F;
+
+    public boolean stylizedLighting = true;
+    public float sunlightStrength = 0.16F;
+    public float sunShadowStrength = 0.34F;
+    public float firelightBloom = 0.075F;
+
+    public boolean painterlySky = true;
+    public boolean painterlyClouds = true;
+    public boolean stylizedWater = true;
+    public boolean biomeAtmosphere = true;
 
     boolean imageTreatment() {
         return toneMapping || colorGrading || splitToning || filmGrain;
@@ -73,9 +84,23 @@ public final class AtmosphereConfig {
             // Upgrade only unchanged values from the first prototype. Keep custom settings.
             if (!values.containsKey("configVersion")) {
                 migrateDefault(values, "fogStartFraction", 0.25F, config.fogStartFraction);
-                migrateDefault(values, "fogDistance", 128F, config.fogDistance);
-                migrateDefault(values, "rainFogDistance", 80F, config.rainFogDistance);
+                migrateDefault(values, "rainFogDistance", 80F, 96F);
                 values.setProperty("configVersion", "2");
+                save = true;
+            }
+            if (!values.containsKey("phase4FogDefaults")) {
+                migrateDefault(values, "fogDistance", 128F, 136F);
+                migrateDefault(values, "nightFogDistance", 112F, 120F);
+                migrateDefault(values, "rainFogDistance", 96F, 104F);
+                migrateDefault(values, "airDensity", 0.0025F, config.airDensity);
+                values.setProperty("phase4FogDefaults", "true");
+                save = true;
+            }
+            if (!values.containsKey("openViewFogDefaults")) {
+                migrateDefault(values, "fogDistance", 136F, config.fogDistance);
+                migrateDefault(values, "nightFogDistance", 120F, config.nightFogDistance);
+                migrateDefault(values, "rainFogDistance", 104F, config.rainFogDistance);
+                values.setProperty("openViewFogDefaults", "true");
                 save = true;
             }
             Properties defaults = config.defaults();
@@ -114,10 +139,19 @@ public final class AtmosphereConfig {
         config.grainStrength = number(values, "grainStrength", config.grainStrength, 0, 0.08F);
         config.grainSize = number(values, "grainSize", config.grainSize, 1, 4);
         config.grainRefreshHz = number(values, "grainRefreshHz", config.grainRefreshHz, 0, 30);
+        config.hazeStart = number(values, "hazeStart", config.hazeStart, 0, 96);
         config.airDensity = number(values, "airDensity", config.airDensity, 0, 0.02F);
         config.groundFogScale = number(values, "groundFogScale", config.groundFogScale, 8, 96);
         config.rainDensityMultiplier = number(values, "rainDensityMultiplier", config.rainDensityMultiplier, 1, 4);
         config.distantDesaturation = number(values, "distantDesaturation", config.distantDesaturation, 0, 0.5F);
+        config.stylizedLighting = flag(values, "stylizedLighting", config.stylizedLighting);
+        config.sunlightStrength = number(values, "sunlightStrength", config.sunlightStrength, 0, 0.4F);
+        config.sunShadowStrength = number(values, "sunShadowStrength", config.sunShadowStrength, 0, 0.65F);
+        config.firelightBloom = number(values, "firelightBloom", config.firelightBloom, 0, 0.2F);
+        config.painterlySky = flag(values, "painterlySky", config.painterlySky);
+        config.painterlyClouds = flag(values, "painterlyClouds", config.painterlyClouds);
+        config.stylizedWater = flag(values, "stylizedWater", config.stylizedWater);
+        config.biomeAtmosphere = flag(values, "biomeAtmosphere", config.biomeAtmosphere);
         if (save) {
             try {
                 Files.createDirectories(path.getParent());
@@ -164,10 +198,19 @@ public final class AtmosphereConfig {
         values.setProperty("grainStrength", Float.toString(grainStrength));
         values.setProperty("grainSize", Float.toString(grainSize));
         values.setProperty("grainRefreshHz", Float.toString(grainRefreshHz));
+        values.setProperty("hazeStart", Float.toString(hazeStart));
         values.setProperty("airDensity", Float.toString(airDensity));
         values.setProperty("groundFogScale", Float.toString(groundFogScale));
         values.setProperty("rainDensityMultiplier", Float.toString(rainDensityMultiplier));
         values.setProperty("distantDesaturation", Float.toString(distantDesaturation));
+        values.setProperty("stylizedLighting", Boolean.toString(stylizedLighting));
+        values.setProperty("sunlightStrength", Float.toString(sunlightStrength));
+        values.setProperty("sunShadowStrength", Float.toString(sunShadowStrength));
+        values.setProperty("firelightBloom", Float.toString(firelightBloom));
+        values.setProperty("painterlySky", Boolean.toString(painterlySky));
+        values.setProperty("painterlyClouds", Boolean.toString(painterlyClouds));
+        values.setProperty("stylizedWater", Boolean.toString(stylizedWater));
+        values.setProperty("biomeAtmosphere", Boolean.toString(biomeAtmosphere));
         return values;
     }
 
