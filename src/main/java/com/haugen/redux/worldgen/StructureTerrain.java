@@ -77,6 +77,9 @@ public final class StructureTerrain {
             // A continent has one progression site. Retain its portal layout and seek a dry depth
             // before rejecting it because an aquifer intersects the default deep anchor.
             for (int dy = 0; dy <= 48; dy += 4) shifts.add(dy);
+        } else if (site == Site.LAND && structure instanceof net.minecraft.world.level.levelgen.structure.structures.JigsawStructure) {
+            // Let rigid surface templates settle into a shallow slope using their authored air.
+            for (int dy = 0; dy >= -3; dy--) shifts.add(dy);
         } else shifts.add(0);
 
         boolean deferredVanillaGrounding = structure.type() == StructureType.OCEAN_RUIN || structure.type() == StructureType.SHIPWRECK
@@ -134,6 +137,8 @@ public final class StructureTerrain {
             if (sample.supported && (site == Site.LAND || site == Site.VILLAGE || site == Site.WETLAND || site == Site.ISLAND || site == Site.SEABED)) {
                 if (!waterFits(column, site)) return false;
                 int floor = site == Site.WETLAND ? column.surface : column.floor;
+                if (!sample.terrainMatching && (site == Site.LAND || site == Site.VILLAGE || site == Site.WETLAND)
+                        && sample.minY + shift - floor > (site == Site.VILLAGE ? 4 : 2)) return false;
                 min = Math.min(min, floor); max = Math.max(max, floor);
                 int tolerance = site == Site.VILLAGE ? 12 : site == Site.SEABED ? 5 : 4;
                 if (!flatEnough(min, max, entrance, tolerance)) return false;

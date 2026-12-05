@@ -920,7 +920,7 @@
         "erosion": [-0.2225, 0.05],
         "humidity": [0.1, 1],
         "offset": 0,
-        "temperature": [-0.7273929370966008, -0.45],
+        "temperature": [0.2054, 0.2517],
         "weirdness": [-1, -0.26666668]
       }
     },
@@ -1268,7 +1268,7 @@
         "erosion": [-0.2225, 0.05],
         "humidity": [0.3, 1],
         "offset": 0,
-        "temperature": [0.2, 0.55],
+        "temperature": [0.32, 0.55],
         "weirdness": [-1, -0.05]
       }
     },
@@ -1297,7 +1297,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:desert_cliff",
+      "biome": "minecraft:stony_shore",
       "parameters": {
         "continentalness": [-0.2, -0.11],
         "depth": [-0.005, 0],
@@ -1321,7 +1321,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:desert_cliff",
+      "biome": "minecraft:stony_shore",
       "parameters": {
         "continentalness": [-0.2, -0.11],
         "depth": [-0.005, 0],
@@ -1988,7 +1988,7 @@
         "erosion": [-0.375, 0.05],
         "humidity": [0.1, 1],
         "offset": 0,
-        "temperature": [-0.7273929370966008, -0.45],
+        "temperature": [0.2054, 0.2517],
         "weirdness": [-1, -0.05]
       }
     },
@@ -2204,7 +2204,7 @@
         "erosion": [-0.375, 0.05],
         "humidity": [0.3, 1],
         "offset": 0,
-        "temperature": [0.2, 0.55],
+        "temperature": [0.32, 0.55],
         "weirdness": [-1, -0.05]
       }
     },
@@ -2552,7 +2552,7 @@
         "erosion": [0.5650000000000001, 1],
         "humidity": [-1, 1],
         "offset": 0,
-        "temperature": [-1.0047858741932016, -0.45],
+        "temperature": [0.16, 0.2517],
         "weirdness": [-1, 1]
       }
     },
@@ -2564,7 +2564,7 @@
         "erosion": [0.5650000000000001, 1],
         "humidity": [-1, -0.1],
         "offset": 0,
-        "temperature": [-0.45, 0.2],
+        "temperature": [0.2517, 0.36],
         "weirdness": [-1, 1]
       }
     },
@@ -2576,7 +2576,7 @@
         "erosion": [0.5650000000000001, 1],
         "humidity": [-0.1, 1],
         "offset": 0,
-        "temperature": [-0.45, -0.15],
+        "temperature": [0.2517, 0.3017],
         "weirdness": [-1, -0.15]
       }
     },
@@ -2588,7 +2588,7 @@
         "erosion": [0.5650000000000001, 1],
         "humidity": [-0.1, 0.35],
         "offset": 0,
-        "temperature": [-0.45, -0.3],
+        "temperature": [0.2517, 0.2767],
         "weirdness": [-0.15, 1]
       }
     },
@@ -2612,7 +2612,7 @@
         "erosion": [0.5650000000000001, 1],
         "humidity": [-0.1, 0.35],
         "offset": 0,
-        "temperature": [-0.3, -0.15],
+        "temperature": [0.2767, 0.3017],
         "weirdness": [-0.15, 1]
       }
     },
@@ -2624,7 +2624,7 @@
         "erosion": [0.5650000000000001, 1],
         "humidity": [0.35, 1],
         "offset": 0,
-        "temperature": [-0.3, -0.15],
+        "temperature": [0.2767, 0.3017],
         "weirdness": [-0.15, 1]
       }
     },
@@ -2636,7 +2636,7 @@
         "erosion": [0.5650000000000001, 1],
         "humidity": [-0.1, 1],
         "offset": 0,
-        "temperature": [-0.15, 0.2],
+        "temperature": [0.3017, 0.36],
         "weirdness": [-1, -0.15]
       }
     },
@@ -2648,7 +2648,7 @@
         "erosion": [0.5650000000000001, 1],
         "humidity": [-0.1, 0.35],
         "offset": 0,
-        "temperature": [-0.15, 0.2],
+        "temperature": [0.3017, 0.36],
         "weirdness": [-0.15, 1]
       }
     },
@@ -2660,7 +2660,7 @@
         "erosion": [0.5650000000000001, 1],
         "humidity": [0.35, 1],
         "offset": 0,
-        "temperature": [-0.15, 0.2],
+        "temperature": [0.3017, 0.36],
         "weirdness": [-0.15, 1]
       }
     },
@@ -2684,7 +2684,7 @@
         "erosion": [0.5650000000000001, 1],
         "humidity": [-1, 1],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [-0.15, 0.15]
       }
     },
@@ -2696,7 +2696,7 @@
         "erosion": [0.5650000000000001, 1],
         "humidity": [-1, 1],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [0.15, 1]
       }
     },
@@ -4273,7 +4273,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:stony_spires",
+      "biome": "minecraft:stony_peaks",
       "parameters": {
         "continentalness": [0.03, 0.3],
         "depth": [-0.005, 0],
@@ -4297,7 +4297,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:stony_spires",
+      "biome": "minecraft:stony_peaks",
       "parameters": {
         "continentalness": [0.03, 0.3],
         "depth": [-0.005, 0],
@@ -4333,7 +4333,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:desert_spires",
+      "biome": "minecraft:desert",
       "parameters": {
         "continentalness": [0.03, 0.3],
         "depth": [-0.005, 0],
@@ -5012,7 +5012,7 @@
         "erosion": [-0.2225, 0.05],
         "humidity": [-1, 1],
         "offset": 0,
-        "temperature": [-1.0047858741932016, -0.45],
+        "temperature": [0.16, 0.2517],
         "weirdness": [-1, 1]
       }
     },
@@ -5024,7 +5024,7 @@
         "erosion": [-0.2225, 0.05],
         "humidity": [-1, -0.1],
         "offset": 0,
-        "temperature": [-0.45, 0.2],
+        "temperature": [0.2517, 0.36],
         "weirdness": [-1, 1]
       }
     },
@@ -5036,7 +5036,7 @@
         "erosion": [-0.2225, 0.05],
         "humidity": [-0.1, 1],
         "offset": 0,
-        "temperature": [-0.45, -0.15],
+        "temperature": [0.2517, 0.3017],
         "weirdness": [-1, -0.15]
       }
     },
@@ -5048,7 +5048,7 @@
         "erosion": [-0.2225, 0.05],
         "humidity": [-0.1, 1],
         "offset": 0,
-        "temperature": [-0.45, -0.15],
+        "temperature": [0.2517, 0.3017],
         "weirdness": [-0.15, 1]
       }
     },
@@ -5060,7 +5060,7 @@
         "erosion": [-0.2225, 0.05],
         "humidity": [-0.1, 1],
         "offset": 0,
-        "temperature": [-0.15, 0.2],
+        "temperature": [0.3017, 0.36],
         "weirdness": [-1, -0.15]
       }
     },
@@ -5072,7 +5072,7 @@
         "erosion": [-0.2225, 0.05],
         "humidity": [-0.1, 1],
         "offset": 0,
-        "temperature": [-0.15, 0.2],
+        "temperature": [0.3017, 0.36],
         "weirdness": [-0.15, 1]
       }
     },
@@ -5096,7 +5096,7 @@
         "erosion": [-0.2225, 0.05],
         "humidity": [-1, 1],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [-0.15, 0.15]
       }
     },
@@ -5108,7 +5108,7 @@
         "erosion": [-0.2225, 0.05],
         "humidity": [-1, 1],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [0.15, 1]
       }
     },
@@ -5408,7 +5408,7 @@
         "erosion": [-0.375, 0.05],
         "humidity": [0.1, 1],
         "offset": 0,
-        "temperature": [-0.7273929370966008, -0.45],
+        "temperature": [0.2054, 0.2517],
         "weirdness": [-0.93333334, -0.4]
       }
     },
@@ -5708,7 +5708,7 @@
         "erosion": [-0.375, 0.05],
         "humidity": [0.3, 1],
         "offset": 0,
-        "temperature": [0.2, 0.55],
+        "temperature": [0.32, 0.55],
         "weirdness": [-0.93333334, -0.05]
       }
     },
@@ -5749,7 +5749,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:desert_cliff",
+      "biome": "minecraft:stony_shore",
       "parameters": {
         "continentalness": [-0.2, -0.11],
         "depth": [-0.005, 0],
@@ -5785,7 +5785,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:desert_cliff",
+      "biome": "minecraft:stony_shore",
       "parameters": {
         "continentalness": [-0.2, -0.11],
         "depth": [-0.005, 0],
@@ -5941,7 +5941,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:desert_cliff",
+      "biome": "minecraft:stony_shore",
       "parameters": {
         "continentalness": [-0.2, -0.11],
         "depth": [-0.005, 0],
@@ -7088,7 +7088,7 @@
         "erosion": [0.5650000000000001, 1],
         "humidity": [-1, 1],
         "offset": 0,
-        "temperature": [-1.0047858741932016, -0.45],
+        "temperature": [0.16, 0.2517],
         "weirdness": [-0.7666667, -0.4]
       }
     },
@@ -7100,7 +7100,7 @@
         "erosion": [0.5650000000000001, 1],
         "humidity": [-1, -0.1],
         "offset": 0,
-        "temperature": [-0.45, 0.2],
+        "temperature": [0.2517, 0.36],
         "weirdness": [-0.7666667, -0.4]
       }
     },
@@ -7112,7 +7112,7 @@
         "erosion": [0.5650000000000001, 1],
         "humidity": [-0.1, 1],
         "offset": 0,
-        "temperature": [-0.45, -0.15],
+        "temperature": [0.2517, 0.3017],
         "weirdness": [-0.7666667, -0.4]
       }
     },
@@ -7124,7 +7124,7 @@
         "erosion": [0.5650000000000001, 1],
         "humidity": [-0.1, 1],
         "offset": 0,
-        "temperature": [-0.15, 0.2],
+        "temperature": [0.3017, 0.36],
         "weirdness": [-0.7666667, -0.4]
       }
     },
@@ -8072,7 +8072,7 @@
         "erosion": [-1, -0.375],
         "humidity": [0.1, 0.3],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [-0.56666666, -0.4]
       }
     },
@@ -8408,7 +8408,7 @@
         "erosion": [-1, -0.78],
         "humidity": [0.1, 0.5650000000000001],
         "offset": 0,
-        "temperature": [0.2, 0.55],
+        "temperature": [0.32, 0.55],
         "weirdness": [-0.56666666, -0.26666668]
       }
     },
@@ -8576,7 +8576,7 @@
         "erosion": [-0.78, -0.375],
         "humidity": [0.1, 0.3],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [-0.56666666, -0.4]
       }
     },
@@ -10105,7 +10105,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:desert_cliff",
+      "biome": "minecraft:stony_shore",
       "parameters": {
         "continentalness": [-0.2, -0.11],
         "depth": [-0.005, 0],
@@ -13508,7 +13508,7 @@
         "erosion": [-1, -0.375],
         "humidity": [0.3, 0.5650000000000001],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [-0.05, 0.26666668]
       }
     },
@@ -14240,7 +14240,7 @@
         "erosion": [-1, -0.375],
         "humidity": [0.3, 0.5650000000000001],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [-0.05, 0.19]
       }
     },
@@ -14552,7 +14552,7 @@
         "erosion": [-1, -0.375],
         "humidity": [0.3, 0.5650000000000001],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [-0.05, 0.05]
       }
     },
@@ -15584,7 +15584,7 @@
         "erosion": [-0.78, -0.375],
         "humidity": [0.3, 0.5650000000000001],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [0.05, 0.4]
       }
     },
@@ -15596,7 +15596,7 @@
         "erosion": [-0.78, -0.375],
         "humidity": [0.3, 0.5650000000000001],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [0.4, 0.56666666]
       }
     },
@@ -15896,7 +15896,7 @@
         "erosion": [-0.375, 0.05],
         "humidity": [0.3, 1],
         "offset": 0,
-        "temperature": [0.2, 0.55],
+        "temperature": [0.32, 0.55],
         "weirdness": [0.05, 0.93333334]
       }
     },
@@ -15937,7 +15937,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:desert_cliff",
+      "biome": "minecraft:stony_shore",
       "parameters": {
         "continentalness": [-0.2, -0.11],
         "depth": [-0.005, 0],
@@ -15961,7 +15961,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:desert_cliff",
+      "biome": "minecraft:stony_shore",
       "parameters": {
         "continentalness": [-0.2, -0.11],
         "depth": [-0.005, 0],
@@ -16760,7 +16760,7 @@
         "erosion": [-1, -0.375],
         "humidity": [0.3, 0.5650000000000001],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [0.05, 0.26666668]
       }
     },
@@ -16916,7 +16916,7 @@
         "erosion": [-0.375, 0.05],
         "humidity": [0.1, 1],
         "offset": 0,
-        "temperature": [-0.7273929370966008, -0.45],
+        "temperature": [0.2054, 0.2517],
         "weirdness": [0.05, 1]
       }
     },
@@ -17324,7 +17324,7 @@
         "erosion": [0.05, 0.5650000000000001],
         "humidity": [0.3, 0.5650000000000001],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [0.05, 0.4]
       }
     },
@@ -17336,7 +17336,7 @@
         "erosion": [0.05, 0.5650000000000001],
         "humidity": [0.3, 0.5650000000000001],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [0.4, 1]
       }
     },
@@ -18044,7 +18044,7 @@
         "erosion": [-0.375, 0.05],
         "humidity": [0.3, 0.5650000000000001],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [0.05, 0.4]
       }
     },
@@ -18056,7 +18056,7 @@
         "erosion": [-0.375, 0.05],
         "humidity": [0.3, 0.5650000000000001],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [0.4, 0.56666666]
       }
     },
@@ -18637,7 +18637,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:stony_spires",
+      "biome": "minecraft:stony_peaks",
       "parameters": {
         "continentalness": [0.03, 0.3],
         "depth": [-0.005, 0],
@@ -18661,7 +18661,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:stony_spires",
+      "biome": "minecraft:stony_peaks",
       "parameters": {
         "continentalness": [0.03, 0.3],
         "depth": [-0.005, 0],
@@ -18685,7 +18685,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:desert_spires",
+      "biome": "minecraft:desert",
       "parameters": {
         "continentalness": [0.03, 0.3],
         "depth": [-0.005, 0],
@@ -19724,7 +19724,7 @@
         "erosion": [-0.2225, 0.05],
         "humidity": [0.3, 0.5650000000000001],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [0.05, 0.4]
       }
     },
@@ -20384,7 +20384,7 @@
         "erosion": [-0.78, -0.375],
         "humidity": [0.3, 0.5650000000000001],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [0.05, 0.26666668]
       }
     },
@@ -21176,7 +21176,7 @@
         "erosion": [-0.78, -0.375],
         "humidity": [0.3, 0.5650000000000001],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [0.19, 0.26666668]
       }
     },
@@ -21361,7 +21361,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:desert_cliff",
+      "biome": "minecraft:stony_shore",
       "parameters": {
         "continentalness": [-0.2, -0.11],
         "depth": [-0.005, 0],
@@ -21440,7 +21440,7 @@
         "erosion": [-0.2225, 0.05],
         "humidity": [0.1, 1],
         "offset": 0,
-        "temperature": [-0.7273929370966008, -0.45],
+        "temperature": [0.2054, 0.2517],
         "weirdness": [0.26666668, 1]
       }
     },
@@ -21836,7 +21836,7 @@
         "erosion": [0.05, 0.4],
         "humidity": [0.3, 0.5650000000000001],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [0.26666668, 0.4]
       }
     },
@@ -21860,7 +21860,7 @@
         "erosion": [0.05, 0.4],
         "humidity": [0.3, 0.43],
         "offset": 0,
-        "temperature": [0.2, 0.35],
+        "temperature": [0.32, 0.4186],
         "weirdness": [0.26666668, 0.4]
       }
     },
@@ -21884,7 +21884,7 @@
         "erosion": [0.05, 0.4],
         "humidity": [0.3, 0.5650000000000001],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [0.4, 1]
       }
     },
@@ -21949,7 +21949,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:desert_cliff",
+      "biome": "minecraft:stony_shore",
       "parameters": {
         "continentalness": [-0.2, -0.11],
         "depth": [-0.005, 0],
@@ -22232,7 +22232,7 @@
         "erosion": [0.5650000000000001, 1],
         "humidity": [0.3, 0.43],
         "offset": 0,
-        "temperature": [0.2, 0.35],
+        "temperature": [0.32, 0.4186],
         "weirdness": [0.26666668, 0.4]
       }
     },
@@ -22484,7 +22484,7 @@
         "erosion": [-1, -0.78],
         "humidity": [0.1, 0.5650000000000001],
         "offset": 0,
-        "temperature": [0.2, 0.55],
+        "temperature": [0.32, 0.55],
         "weirdness": [0.26666668, 0.56666666]
       }
     },
@@ -22952,7 +22952,7 @@
         "erosion": [-0.78, 0.05],
         "humidity": [0.3, 0.5650000000000001],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [0.26666668, 0.4]
       }
     },
@@ -23528,7 +23528,7 @@
         "erosion": [-0.375, 0.05],
         "humidity": [0.1, 1],
         "offset": 0,
-        "temperature": [-0.7273929370966008, -0.45],
+        "temperature": [0.2054, 0.2517],
         "weirdness": [0.4, 0.93333334]
       }
     },
@@ -23900,7 +23900,7 @@
         "erosion": [0.4, 0.5650000000000001],
         "humidity": [0.3, 0.5650000000000001],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [0.4, 0.93333334]
       }
     },
@@ -23936,7 +23936,7 @@
         "erosion": [0.5650000000000001, 1],
         "humidity": [-1, 1],
         "offset": 0,
-        "temperature": [-1.0047858741932016, -0.45],
+        "temperature": [0.16, 0.2517],
         "weirdness": [0.4, 0.7666667]
       }
     },
@@ -23948,7 +23948,7 @@
         "erosion": [0.5650000000000001, 1],
         "humidity": [-1, -0.1],
         "offset": 0,
-        "temperature": [-0.45, 0.2],
+        "temperature": [0.2517, 0.36],
         "weirdness": [0.4, 0.7666667]
       }
     },
@@ -23960,7 +23960,7 @@
         "erosion": [0.5650000000000001, 1],
         "humidity": [-0.1, 1],
         "offset": 0,
-        "temperature": [-0.45, -0.3],
+        "temperature": [0.2517, 0.2767],
         "weirdness": [0.4, 0.7666667]
       }
     },
@@ -23972,7 +23972,7 @@
         "erosion": [0.5650000000000001, 1],
         "humidity": [-0.1, 0.35],
         "offset": 0,
-        "temperature": [-0.3, -0.15],
+        "temperature": [0.2767, 0.3017],
         "weirdness": [0.4, 0.7666667]
       }
     },
@@ -23984,7 +23984,7 @@
         "erosion": [0.5650000000000001, 1],
         "humidity": [0.35, 1],
         "offset": 0,
-        "temperature": [-0.3, -0.15],
+        "temperature": [0.2767, 0.3017],
         "weirdness": [0.4, 0.7666667]
       }
     },
@@ -23996,7 +23996,7 @@
         "erosion": [0.5650000000000001, 1],
         "humidity": [-0.1, 1],
         "offset": 0,
-        "temperature": [-0.45, -0.28],
+        "temperature": [0.2517, 0.28],
         "weirdness": [0.4, 0.7666667]
       }
     },
@@ -24008,7 +24008,7 @@
         "erosion": [0.5650000000000001, 1],
         "humidity": [-0.1, 0.43],
         "offset": 0,
-        "temperature": [-0.28, -0.15],
+        "temperature": [0.28, 0.3017],
         "weirdness": [0.4, 0.7666667]
       }
     },
@@ -24032,7 +24032,7 @@
         "erosion": [0.5650000000000001, 1],
         "humidity": [-0.1, 0.35],
         "offset": 0,
-        "temperature": [-0.15, 0.2],
+        "temperature": [0.3017, 0.36],
         "weirdness": [0.4, 0.7666667]
       }
     },
@@ -24044,7 +24044,7 @@
         "erosion": [0.5650000000000001, 1],
         "humidity": [0.35, 1],
         "offset": 0,
-        "temperature": [-0.15, 0.2],
+        "temperature": [0.3017, 0.36],
         "weirdness": [0.4, 0.7666667]
       }
     },
@@ -24056,7 +24056,7 @@
         "erosion": [0.5650000000000001, 1],
         "humidity": [-0.1, 0.43],
         "offset": 0,
-        "temperature": [-0.15, 0.2],
+        "temperature": [0.3017, 0.36],
         "weirdness": [0.4, 0.7666667]
       }
     },
@@ -24080,7 +24080,7 @@
         "erosion": [0.5650000000000001, 1],
         "humidity": [-1, 1],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [0.4, 0.7666667]
       }
     },
@@ -24181,7 +24181,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:emerald_peaks",
+      "biome": "minecraft:jagged_peaks",
       "parameters": {
         "continentalness": [0.03, 1],
         "depth": [-0.005, 0],
@@ -24205,7 +24205,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:emerald_peaks",
+      "biome": "minecraft:jagged_peaks",
       "parameters": {
         "continentalness": [0.03, 1],
         "depth": [-0.005, 0],
@@ -25021,7 +25021,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:stony_spires",
+      "biome": "minecraft:stony_peaks",
       "parameters": {
         "continentalness": [0.3, 1],
         "depth": [-0.005, 0],
@@ -25117,7 +25117,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:emerald_peaks",
+      "biome": "minecraft:jagged_peaks",
       "parameters": {
         "continentalness": [0.3, 1],
         "depth": [-0.005, 0],
@@ -26209,7 +26209,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:emerald_peaks",
+      "biome": "minecraft:jagged_peaks",
       "parameters": {
         "continentalness": [-0.11, 1],
         "depth": [-0.005, 0],
@@ -26233,7 +26233,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:emerald_peaks",
+      "biome": "minecraft:jagged_peaks",
       "parameters": {
         "continentalness": [-0.11, 1],
         "depth": [-0.005, 0],
@@ -27020,7 +27020,7 @@
         "erosion": [-0.2225, 0.05],
         "humidity": [0.3, 0.5650000000000001],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [0.56666666, 1]
       }
     },
@@ -27493,7 +27493,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:stony_spires",
+      "biome": "minecraft:stony_peaks",
       "parameters": {
         "continentalness": [0.62, 1],
         "depth": [-0.005, 0],
@@ -27824,7 +27824,7 @@
         "erosion": [0.5650000000000001, 1],
         "humidity": [0.3, 0.5650000000000001],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [0.7666667, 1]
       }
     },
@@ -28088,7 +28088,7 @@
         "erosion": [-1, -0.78],
         "humidity": [0.1, 0.5650000000000001],
         "offset": 0,
-        "temperature": [0.2, 0.55],
+        "temperature": [0.32, 0.55],
         "weirdness": [0.7666667, 1]
       }
     },
@@ -28304,7 +28304,7 @@
         "erosion": [-0.78, -0.375],
         "humidity": [0.3, 0.5650000000000001],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [0.7666667, 1]
       }
     },
@@ -28892,7 +28892,7 @@
         "erosion": [-0.2225, 0.05],
         "humidity": [0.3, 1],
         "offset": 0,
-        "temperature": [0.2, 0.55],
+        "temperature": [0.32, 0.55],
         "weirdness": [0.93333334, 1]
       }
     },
@@ -28933,7 +28933,7 @@
       }
     },
     {
-      "biome": "minecraft-redux:desert_cliff",
+      "biome": "minecraft:stony_shore",
       "parameters": {
         "continentalness": [-0.2, -0.11],
         "depth": [-0.005, 0],
@@ -29000,7 +29000,7 @@
         "erosion": [-0.375, 0.05],
         "humidity": [0.3, 1],
         "offset": 0,
-        "temperature": [0.2, 0.55],
+        "temperature": [0.32, 0.55],
         "weirdness": [0.93333334, 1]
       }
     },
@@ -29576,7 +29576,7 @@
         "erosion": [-0.78, -0.375],
         "humidity": [0.3, 0.5650000000000001],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [0.93333334, 1]
       }
     },
@@ -29864,7 +29864,7 @@
         "erosion": [-0.2225, 0.05],
         "humidity": [0.3, 0.5650000000000001],
         "offset": 0,
-        "temperature": [0.2, 0.4],
+        "temperature": [0.32, 0.4514],
         "weirdness": [0.93333334, 1]
       }
     },

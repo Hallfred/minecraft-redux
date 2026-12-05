@@ -5,7 +5,7 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "minecraft-redux:pillager/snowy_plains_pillager_tower",
-        "processors": "minecraft:empty",
+        "processors": "minecraft-redux:surface_foundation",
         "projection": "rigid"
       },
       "weight": 1

@@ -3,7 +3,11 @@ package com.haugen.redux.worldgen.feature;
 import com.haugen.redux.content.drop.DropBlocks;
 import com.haugen.redux.content.stone.StoneContent;
 import com.haugen.redux.registry.ReduxBiomes;
+import com.haugen.redux.worldgen.StructureClearance;
+import java.util.ArrayList;
+import java.util.HashSet;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -27,32 +31,40 @@ public final class SulfurPoolFeature extends Feature<NoneFeatureConfiguration> {
         boolean cave = biome.is(ReduxBiomes.SULFUR_CAVES);
         if (!cave && !aboveSulfurCaves(level, origin)) return false;
         var center = origin.below();
-        int radius = 1 + context.random().nextInt(2);
+        double radius = 1.4 + context.random().nextDouble() * 1.3;
+        double angle = context.random().nextDouble() * Math.PI;
+        double sin = Math.sin(angle), cos = Math.cos(angle);
+        var basin = new ArrayList<BlockPos>();
+        var banks = new HashSet<BlockPos>();
+        for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) {
+            double u = x * cos + z * sin;
+            double v = z * cos - x * sin;
+            if (Math.hypot(u - 0.25, v * 1.45) >= radius) continue;
+            BlockPos pos = center.offset(x, 0, z);
+            basin.add(pos);
+            for (Direction side : Direction.Plane.HORIZONTAL) banks.add(pos.relative(side));
+        }
+        basin.forEach(banks::remove);
         // Validate the basin and its rim before carving or adding any water.
-        for (int x = -radius - 1; x <= radius + 1; x++) {
-            for (int z = -radius - 1; z <= radius + 1; z++) {
-                if (Math.abs(x) == radius + 1 && Math.abs(z) == radius + 1) continue;
-                BlockPos pos = center.offset(x, 0, z);
-                if (!level.ensureCanWrite(pos) || !level.isEmptyBlock(pos.above())
-                        || !level.getBlockState(pos).isSolidRender(level, pos)
-                        || !suitableFloor(level.getBlockState(pos.below()), cave)) return false;
-            }
+        for (BlockPos pos : basin) {
+            if (!level.ensureCanWrite(pos) || !level.isEmptyBlock(pos.above())
+                    || !level.getBlockState(pos).isSolidRender(level, pos)
+                    || !suitableFloor(level.getBlockState(pos.below()), cave)
+                    || StructureClearance.protects(level, pos) || StructureClearance.protects(level, pos.below())) return false;
+        }
+        for (BlockPos pos : banks) {
+            if (!level.ensureCanWrite(pos) || !level.getBlockState(pos).isSolidRender(level, pos)
+                    || !level.getFluidState(pos).isEmpty() || StructureClearance.protects(level, pos)) return false;
         }
         var sulfur = StoneContent.SULFUR.base().defaultBlockState();
-        for (int x = -radius - 1; x <= radius + 1; x++) {
-            for (int z = -radius - 1; z <= radius + 1; z++) {
-                if (Math.abs(x) == radius + 1 && Math.abs(z) == radius + 1) continue;
-                BlockPos pos = center.offset(x, 0, z);
-                if (Math.abs(x) > radius || Math.abs(z) > radius) {
-                    level.setBlock(pos, sulfur, Block.UPDATE_CLIENTS);
-                } else {
-                    var floor = x == 0 && z == 0 ? DropBlocks.POTENT_SULFUR.defaultBlockState() : sulfur;
-                    level.setBlock(pos.below(), floor, Block.UPDATE_CLIENTS);
-                    level.setBlock(pos, Blocks.WATER.defaultBlockState(), Block.UPDATE_CLIENTS);
-                }
-            }
+        for (BlockPos pos : banks) level.setBlock(pos, sulfur, Block.UPDATE_CLIENTS);
+        for (BlockPos pos : basin) {
+            var floor = pos.equals(center) ? DropBlocks.POTENT_SULFUR.defaultBlockState() : sulfur;
+            level.setBlock(pos.below(), floor, Block.UPDATE_CLIENTS);
+            level.setBlock(pos, Blocks.WATER.defaultBlockState(), Block.UPDATE_CLIENTS);
         }
-        if (level.ensureCanWrite(center.below(2)) && suitableFloor(level.getBlockState(center.below(2)), cave)) {
+        if (center.getY() - 2 >= level.getMinBuildHeight() && !StructureClearance.protects(level, center.below(2))
+                && suitableFloor(level.getBlockState(center.below(2)), cave)) {
             level.setBlock(center.below(2), Blocks.MAGMA_BLOCK.defaultBlockState(), Block.UPDATE_CLIENTS);
         }
         level.scheduleTick(center.below(), DropBlocks.POTENT_SULFUR, 20);

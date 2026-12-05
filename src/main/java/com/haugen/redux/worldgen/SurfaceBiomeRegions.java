@@ -25,6 +25,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.IntBinaryOperator;
 
 /** Bounded spatial filtering of the surface palette. Interior and boundary decisions use the same unfiltered field. */
 final class SurfaceBiomeRegions {
@@ -35,12 +36,11 @@ final class SurfaceBiomeRegions {
     private static final TagKey<Biome> PRESERVE_SHAPE = TagKey.create(Registries.BIOME, MinecraftRedux.id("preserve_surface_biome_shape"));
     private static final int[][] RING = {{1, 0}, {1, 1}, {0, 1}, {-1, 1}, {-1, 0}, {-1, -1}, {0, -1}, {1, -1}};
     private static final int[][] SIDES = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
-    private static final Set<String> PROTECTED_REDUX = Set.of("mirage_isles", "desert_cliff", "glacier_valley",
+    private static final Set<String> PROTECTED_REDUX = Set.of("mirage_isles", "glacier_valley",
             "frozen_shore", "mud_beach", "tropical_beach",
             "frozen_cliffs", "basalt_cliffs", "marble_cliffs",
-            "valley_clearing", "birch_taiga", "lichen_woodlands", "bamboo_wetlands",
-            "emerald_peaks", "taiga_basin", "desert_oasis");
-    private static final Set<String> CUSTOM_DRY = Set.of("ancient_sands", "desert_spires",
+            "valley_clearing", "birch_taiga", "lichen_woodlands", "taiga_basin", "desert_oasis");
+    private static final Set<String> CUSTOM_DRY = Set.of("ancient_sands",
             "desert_oasis", "sandstone_valley", "canyon", "sulfur_crags", "coniferous_badlands");
     private static final Set<ResourceKey<Biome>> DRY = Set.of(Biomes.DESERT, Biomes.BADLANDS,
             Biomes.ERODED_BADLANDS, Biomes.WOODED_BADLANDS);
@@ -56,6 +56,8 @@ final class SurfaceBiomeRegions {
     private record Sample(Holder<Biome> biome, Kind kind, Niche niche, boolean inland) {}
     private final Climate.Sampler sampler;
     private final ContinentalModel geography;
+    private final IntBinaryOperator noiseHeight;
+    private final int wetlandCeiling;
     private final Climate.RTree<Sample> index;
     private final StableClimateSearch<Sample> landSearch;
     private final StableClimateSearch<Sample> oceans;
@@ -73,9 +75,12 @@ final class SurfaceBiomeRegions {
     private final ThreadLocal<Cache> caches = ThreadLocal.withInitial(Cache::new);
 
     SurfaceBiomeRegions(Climate.Sampler sampler, ContinentalModel geography,
-            List<Pair<Climate.ParameterPoint, Holder<Biome>>> palette, int blocks) {
+            List<Pair<Climate.ParameterPoint, Holder<Biome>>> palette, int blocks,
+            IntBinaryOperator noiseHeight, int seaLevel) {
         this.sampler = sampler;
         this.geography = geography;
+        this.noiseHeight = noiseHeight;
+        wetlandCeiling = seaLevel + 16;
         radius = blocks == 0 ? 0 : Math.max(1, Math.round(blocks / 4F));
         coreRadius = Math.max(1, radius / 2);
         coreDiagonal = Math.max(1, (int) Math.round(coreRadius / Math.sqrt(2)));
@@ -293,9 +298,9 @@ final class SurfaceBiomeRegions {
         }
         var original = cache.land.nearest(landSearch, coordinates);
         var entry = original.value;
-        if (entry.niche() != Niche.ANY && entry.niche().rejects(point, limitOldBasin)) {
+        if (rejects(entry.niche(), point, x, z)) {
             var rejected = EnumSet.noneOf(Niche.class);
-            for (var niche : Niche.values()) if (niche.rejects(point, limitOldBasin)) rejected.add(niche);
+            for (var niche : Niche.values()) if (rejects(niche, point, x, z)) rejected.add(niche);
             // Begin with the rejected original at maximum distance. It keeps the search
             // nonnull through fully rejected subtrees and serves as the fallback.
             entry = index.root.search(coordinates, original, (node, target) ->
@@ -308,6 +313,15 @@ final class SurfaceBiomeRegions {
                 ? entry : new Sample(entry.biome(), entry.kind(), entry.niche(), false);
         remember(cache.raw, key, result);
         return result;
+    }
+
+    private boolean rejects(Niche niche, Climate.TargetPoint point, int x, int z) {
+        if (niche.wetland()) {
+            float temperature = Climate.unquantizeCoord(point.temperature());
+            float minimum = niche == Niche.WARM_WETLAND ? 0.32F : 0.16F;
+            return temperature < minimum || noiseHeight.applyAsInt(x, z) > wetlandCeiling;
+        }
+        return niche.rejects(point, limitOldBasin);
     }
 
     private Sample offshoreBiome(int quartX, int quartZ, Climate.TargetPoint point, Sample coastal, Cache cache) {
@@ -326,21 +340,26 @@ final class SurfaceBiomeRegions {
     }
 
     private enum Niche {
-        ANY, TROPICAL_BASIN, GLACIAL_CHASM, SANDSTONE_VALLEY, DESERT_OASIS;
+        ANY, TROPICAL_BASIN, GLACIAL_CHASM, SANDSTONE_VALLEY, DESERT_OASIS, WETLAND, WARM_WETLAND;
 
         static Niche of(Holder<Biome> biome) {
             if (biome.is(MinecraftRedux.id("tropical_basin"))) return TROPICAL_BASIN;
             if (biome.is(MinecraftRedux.id("glacial_chasm"))) return GLACIAL_CHASM;
             if (biome.is(MinecraftRedux.id("sandstone_valley"))) return SANDSTONE_VALLEY;
             if (biome.is(MinecraftRedux.id("desert_oasis"))) return DESERT_OASIS;
+            if (biome.is(Biomes.MANGROVE_SWAMP) || biome.is(MinecraftRedux.id("bamboo_wetlands"))) return WARM_WETLAND;
+            if (biome.is(Biomes.SWAMP) || biome.is(MinecraftRedux.id("marsh"))
+                    || biome.is(MinecraftRedux.id("dark_swamp"))) return WETLAND;
             return ANY;
         }
+
+        boolean wetland() { return this == WETLAND || this == WARM_WETLAND; }
 
         boolean rejects(Climate.TargetPoint point, boolean limitOldBasin) {
             float t = Climate.unquantizeCoord(point.temperature()), h = Climate.unquantizeCoord(point.humidity());
             float c = Climate.unquantizeCoord(point.continentalness()), e = Climate.unquantizeCoord(point.erosion());
             return switch (this) {
-                case ANY -> false;
+                case ANY, WETLAND, WARM_WETLAND -> false;
                 case TROPICAL_BASIN -> limitOldBasin && (t < 0.2F || t > 0.55F || h < 0.3F || c < 0.03F || e < 0.05F || e > 0.4F);
                 case GLACIAL_CHASM -> t > -0.55F || h < -0.3F || h > 0.5F || c < 0.06F || e < 0.4F || e > 0.82F;
                 case SANDSTONE_VALLEY -> t < 0.55F || h > 0.05F || c < 0.06F || e < 0.4F || e > 0.78F;
@@ -356,7 +375,8 @@ final class SurfaceBiomeRegions {
 
     private static Kind kind(Holder<Biome> biome) {
         if (biome.is(BiomeTags.IS_RIVER)) return Kind.RIVER;
-        if (biome.is(PRESERVE_SHAPE) || biome.is(BiomeTags.IS_BEACH)) return Kind.PROTECTED;
+        // Wetland borders follow eligible terrain columns, so smoothing cannot spread them uphill.
+        if (Niche.of(biome).wetland() || biome.is(PRESERVE_SHAPE) || biome.is(BiomeTags.IS_BEACH)) return Kind.PROTECTED;
         if (biome.is(BiomeTags.IS_OCEAN)) return Kind.OCEAN;
         var key = biome.unwrapKey().orElse(null);
         if (key == null) return Kind.OTHER;

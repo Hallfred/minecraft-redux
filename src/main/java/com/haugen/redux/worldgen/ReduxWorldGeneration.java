@@ -42,7 +42,6 @@ public final class ReduxWorldGeneration {
         // Append the oasis feature consistently across biomes in the Continental feature graph.
         BiomeModifications.addFeature(
                 BiomeSelectors.includeByKey(Biomes.DESERT,
-                        ResourceKey.create(Registries.BIOME, MinecraftRedux.id("desert_spires")),
                         ResourceKey.create(Registries.BIOME, MinecraftRedux.id("sandstone_valley"))),
                 GenerationStep.Decoration.VEGETAL_DECORATION,
                 ReduxPlacedFeatures.JUNGLE_NEAR_WATER);

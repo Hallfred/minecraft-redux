@@ -3,11 +3,9 @@
   "values": [
     "minecraft-redux:alpine_massif",
     "minecraft-redux:alpine_meadows",
-    "minecraft-redux:emerald_peaks",
     "minecraft-redux:glacial_chasm",
     "minecraft-redux:glacier_valley",
     "minecraft-redux:rocky_mountains",
-    "minecraft-redux:stony_spires",
     "minecraft-redux:valley_clearing",
     "minecraft:meadow",
     "minecraft:frozen_peaks",

@@ -32,9 +32,7 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         ICE_SCREE(Stage.TERRAIN),
         SNOW_DRIFTS(Stage.TERRAIN),
         ROLLING_LOWLANDS(Stage.TERRAIN),
-        DESERT_SPIRES(Stage.TERRAIN),
         SULFUR_CRAGS(Stage.TERRAIN),
-        STONE_SPIRES(Stage.TERRAIN),
         DUNES(Stage.TERRAIN),
         LOWLAND_SOIL(Stage.TERRAIN),
         WETLAND_CHANNELS(Stage.TERRAIN),
@@ -125,14 +123,16 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
                     ? level.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR_WG, new BlockPos(x, 0, z))
                     : groundSurface(level, x, z);
             if (!allowed.test(pos) || StructureClearance.blocksOrigin(level, pos)) continue;
-            if (component.stage == Stage.TERRAIN) terrain(level, pos, config, noise, edgeWeight.applyAsDouble(pos));
-            else if (pos.getY() < config.maxHeight() && random.nextFloat() < config.chance())
+            if (component.stage == Stage.TERRAIN) {
+                double supportWeight = StructureClearance.landformWeight(level, pos);
+                if (supportWeight > 0) terrain(level, pos, config, noise, edgeWeight.applyAsDouble(pos) * supportWeight);
+            } else if (pos.getY() < config.maxHeight() && random.nextFloat() < config.chance())
                 decorate(level, pos, component, random, noise, context.chunkGenerator());
         }
         return true;
     }
 
-    private static boolean natural(BlockState state) {
+    public static boolean natural(BlockState state) {
         return state.is(BlockTags.BASE_STONE_OVERWORLD) || state.is(BlockTags.DIRT) || state.is(BlockTags.SAND)
                 || state.is(Blocks.GRAVEL) || state.is(Blocks.CLAY) || state.is(BlockTags.TERRACOTTA)
                 || state.is(ThemedBlocks.PEAT_MUD) || state.is(ThemedBlocks.SCREE)
@@ -155,13 +155,6 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         Component component = config.component();
         int shaped = LandscapeHeight.target(config, x, z, height, level.getSeaLevel(), noise, edge);
         switch (component) {
-            case DESERT_SPIRES, STONE_SPIRES -> {
-                double uplift = LandscapeHeight.spireUplift(x, z, noise);
-                int target = shaped;
-                boolean desert = component == Component.DESERT_SPIRES;
-                Block top = desert ? uplift > 30 ? Blocks.CALCITE : Blocks.SANDSTONE : Blocks.STONE;
-                column(level, pos, target, top, desert ? Blocks.SANDSTONE : Blocks.STONE, 1, 3);
-            }
             case SULFUR_CRAGS -> {
                 if (height <= level.getSeaLevel()) return;
                 double deposit = noise.field(x, z, 42, 153) + 0.32 * noise.field(x, z, 15, 155);
@@ -431,10 +424,14 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         if (waterY >= level.getMaxBuildHeight() - 2) return;
         for (var column : columns) {
             BlockPos ground = column.ground();
-            for (int y = ground.getY() - 1; y >= lowest - 5; y--)
-                if (!natural(level.getBlockState(ground.atY(y)))) return;
-            if (raised) for (int y = ground.getY(); y <= waterY + 1; y++)
-                if (!level.isEmptyBlock(ground.atY(y))) return;
+            for (int y = ground.getY() - 1; y >= lowest - 5; y--) {
+                BlockPos at = ground.atY(y);
+                if (!natural(level.getBlockState(at)) || StructureClearance.protects(level, at)) return;
+            }
+            for (int y = ground.getY(); y <= Math.max(ground.getY(), waterY + 1); y++) {
+                BlockPos at = ground.atY(y);
+                if (StructureClearance.protects(level, at) || raised && !level.isEmptyBlock(at)) return;
+            }
         }
         for (var column : columns) {
             BlockPos ground = column.ground();

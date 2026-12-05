@@ -117,6 +117,19 @@ public final class StructureClearance {
         return blocksOrigin(world, pos);
     }
 
+    static double landformWeight(WorldGenLevel world, BlockPos pos) {
+        var reservation = CURRENT.get();
+        if (reservation == null || reservation.world != world) return 1;
+        double weight = 1;
+        for (var box : reservation.buildings) {
+            if (pos.getY() < box.minY() - 12 || pos.getY() > box.maxY() + 12) continue;
+            int dx = Math.max(box.minX() - pos.getX(), pos.getX() - box.maxX());
+            int dz = Math.max(box.minZ() - pos.getZ(), pos.getZ() - box.maxZ());
+            weight = Math.min(weight, LandscapeNoise.smooth(2, 12, Math.max(dx, dz)));
+        }
+        return weight;
+    }
+
     public static boolean protects(WorldGenLevel world, BlockPos pos, BlockState replacement) {
         var reservation = CURRENT.get();
         if (reservation != null && reservation.world == world

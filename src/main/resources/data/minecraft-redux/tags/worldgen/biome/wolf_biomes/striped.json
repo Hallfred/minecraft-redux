@@ -2,7 +2,6 @@
   "values": [
     "#minecraft:is_badlands",
     "#minecraft-redux:is_desert",
-    "minecraft-redux:desert_cliff",
     "minecraft-redux:warm_river"
   ]
 }

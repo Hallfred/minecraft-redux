@@ -16,6 +16,11 @@ public abstract class StructureDecorationMixin {
     private void redux$reserveStructures(WorldGenLevel world, ChunkAccess chunk, StructureManager manager, Operation<Void> original) {
         try (var biomes = LandscapeBiomes.begin(world, (ChunkGenerator) (Object) this);
              var ignored = StructureClearance.begin(world, chunk.getPos(), manager)) {
+            if (world instanceof net.minecraft.server.level.WorldGenRegion region
+                    && (Object) this instanceof net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator
+                    && world.getLevel().dimension() == net.minecraft.world.level.Level.OVERWORLD) {
+                com.haugen.redux.worldgen.LandscapeTerrain.sealWaterline(region, chunk);
+            }
             original.call(world, chunk, manager);
         }
     }

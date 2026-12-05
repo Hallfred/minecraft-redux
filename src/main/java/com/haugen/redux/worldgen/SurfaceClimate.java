@@ -52,7 +52,7 @@ public final class SurfaceClimate {
         hasSurfacePalette = !surface.isEmpty();
         // Explicit cave-only datapacks retain their chosen palette.
         regions = new SurfaceBiomeRegions(state.sampler(), seed.model, surface.isEmpty() ? parameters.values() : surface,
-                hasSurfacePalette ? seed.model.settings().surfaceBiomeSmoothing() : 0);
+                hasSurfacePalette ? seed.model.settings().surfaceBiomeSmoothing() : 0, this::noiseHeight, settings.seaLevel());
         long worldSeed = seed.seed;
         caches = ThreadLocal.withInitial(() -> new Cache(worldSeed));
         surfaceManager = new BiomeManager((x, y, z) -> surfaceBiome(x, z), BiomeManager.obfuscateSeed(worldSeed));
@@ -80,7 +80,7 @@ public final class SurfaceClimate {
                 (float) sampler.weirdness().compute(point));
     }
 
-    /** Pure depth-zero projection, restricted to surface climate cells. Does not calculate heights. */
+    /** Depth-zero surface projection with base terrain heights for elevation-limited biomes. */
     public Holder<Biome> surfaceBiome(int quartX, int quartZ) {
         return regions.biome(quartX, quartZ);
     }

@@ -2,7 +2,6 @@
   "replace": false,
   "values": [
     "minecraft-redux:alpine_massif",
-    "minecraft-redux:emerald_peaks",
     "minecraft-redux:frozen_cliffs",
     "minecraft-redux:glacial_chasm",
     "minecraft:snowy_slopes"

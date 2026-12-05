@@ -132,22 +132,6 @@
       "minecraft-redux:has_lizard"
     ]
   },
-  "desert_spires": {
-    "vanilla_source": "minecraft:desert",
-    "tags": [
-      "minecraft-redux:is_desert",
-      "minecraft-redux:is_hot",
-      "minecraft-redux:has_lizard"
-    ]
-  },
-  "emerald_peaks": {
-    "vanilla_source": "minecraft:jagged_peaks",
-    "tags": [
-      "minecraft-redux:is_alpine",
-      "minecraft-redux:collections/snowy",
-      "minecraft-redux:collections/snowy_mountains"
-    ]
-  },
   "forested_highlands": {
     "vanilla_source": "minecraft:taiga",
     "tags": [
@@ -247,10 +231,6 @@
       "minecraft-redux:has_lizard"
     ]
   },
-  "stony_spires": {
-    "vanilla_source": "minecraft:stony_peaks",
-    "tags": []
-  },
   "temperate_highlands": {
     "vanilla_source": "minecraft:forest",
     "tags": [
@@ -332,10 +312,6 @@
   "coniferous_badlands": {
     "vanilla_source": "minecraft:wooded_badlands",
     "tags": ["minecraft-redux:is_hot"]
-  },
-  "desert_cliff": {
-    "vanilla_source": "minecraft:stony_shore",
-    "tags": ["minecraft-redux:is_coast", "minecraft-redux:cliffs", "minecraft-redux:is_desert", "minecraft-redux:is_hot"]
   },
   "glacier_valley": {
     "vanilla_source": "minecraft:snowy_slopes",

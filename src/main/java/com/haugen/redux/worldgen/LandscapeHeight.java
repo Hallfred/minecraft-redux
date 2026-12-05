@@ -7,7 +7,7 @@ final class LandscapeHeight {
     static int blendRadius(LandscapeFeature.Component component) {
         return switch (component) {
             case WETLAND_CHANNELS -> 48;
-            case DESERT_SPIRES, STONE_SPIRES, DUNES -> 32;
+            case DUNES -> 32;
             case SULFUR_CRAGS -> 36;
             case TERRACES, ROLLING_LOWLANDS, MARBLE_CLIFFS, BASIN -> 12;
             default -> 0;
@@ -16,7 +16,6 @@ final class LandscapeHeight {
 
     static int target(LandscapeFeature.Config config, int x, int z, int height, int sea, LandscapeNoise noise, double edge) {
         double result = switch (config.component()) {
-            case DESERT_SPIRES, STONE_SPIRES -> height + spireUplift(x, z, noise) * edge * smooth(62, 78, height);
             case DUNES -> {
                 double wave = 0.5 + 0.5 * Math.sin((x + noise.field(x, z, 220, 86) * 24) / 34 + z / 190.0);
                 yield height + wave * wave * 12 * edge * smooth(62, 78, height);
@@ -60,20 +59,6 @@ final class LandscapeHeight {
             default -> height;
         };
         return (int) Math.round(result);
-    }
-
-    static double spireUplift(int x, int z, LandscapeNoise noise) {
-        double uplift = 0;
-        int cellX = Math.floorDiv(x, 48), cellZ = Math.floorDiv(z, 48);
-        for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
-            int cx = cellX + dx, cz = cellZ + dz;
-            double centerX = cx * 48.0 + 10 + noise.chance(cx, cz, 80) * 28;
-            double centerZ = cz * 48.0 + 10 + noise.chance(cx, cz, 81) * 28;
-            double radius = 17 + noise.chance(cx, cz, 82) * 8;
-            double profile = 1 - smooth(0, radius, Math.hypot(x - centerX, z - centerZ));
-            uplift = Math.max(uplift, profile * profile * (28 + noise.chance(cx, cz, 83) * 24));
-        }
-        return uplift;
     }
 
     private LandscapeHeight() {}

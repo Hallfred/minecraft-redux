@@ -12,8 +12,7 @@
     "minecraft-redux:cave/ice_caves",
     "minecraft-redux:cave/thermal_caves",
     "minecraft-redux:desert_oasis",
-    "minecraft-redux:desert_spires",
-    "minecraft-redux:emerald_peaks",
+
     "minecraft-redux:forested_highlands",
     "minecraft-redux:frozen_cliffs",
     "minecraft-redux:glacial_chasm",
@@ -24,7 +23,6 @@
     "minecraft-redux:painted_mountains",
     "minecraft-redux:rocky_mountains",
     "minecraft-redux:sandstone_valley",
-    "minecraft-redux:stony_spires",
     "minecraft-redux:temperate_highlands",
     "minecraft-redux:tropical_basin",
     "minecraft-redux:valley_clearing",

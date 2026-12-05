@@ -103,7 +103,7 @@ public final class ContinentalModel {
         double islandThreshold = 0.70 - Math.max(0, noise(x, z, 2600, 16)) * 0.45;
         double islands = (noise(x, z, 330, 14) - islandThreshold) * 2600;
         landDistance = Math.max(landDistance, islands);
-        // Rare broad inland lakes. This cannot remove the continent's central spine or spawn area.
+        // Rare broad inland lakes leave the near-spawn longitude clear.
         double lake = noise(x, z, 620, 15);
         double lakeMask = smooth(400, 800, distance)
                 * smooth(owner.radiusX() * 0.22, owner.radiusX() * 0.35, Math.abs(x - owner.centerX()));
@@ -122,12 +122,7 @@ public final class ContinentalModel {
         double temperature = latitude * 1.2 + bend + signed(owner.identity(), 6) * 0.04;
         double humidity = clamp(noise(x, z, settings.humidityScale(), 21) * 1.5
                 + noise(x, z, settings.humidityScale() * 2.8, 22) * 0.3 + signed(owner.identity(), 7) * 0.18, -1, 1);
-        // A long, wandering belt, with foothills. Height varies along it instead of independent peak blobs.
-        double axis = owner.radiusX() * (signed(owner.identity(), 8) * 0.30
-                + 0.20 * Math.sin(localZ / (owner.radiusZ() * 0.62) + unit(owner.identity(), 9) * 6.28));
-        axis += noise(x, z, 1300, 23) * 210;
-        double mountains = (1 - smooth(120, 900, Math.abs(localX - axis))) * smooth(80, 900, landDistance);
-        mountains *= 0.70 + noise(x, z, 950, 24) * 0.25;
+        double mountains = mountainBelt(owner, localX, localZ) * smooth(80, 1050, landDistance);
         // Two continuous drainage corridors traverse the mainland to both coasts.
         double river = Double.MAX_VALUE;
         for (int branch = -1; branch <= 1; branch += 2) {
@@ -135,18 +130,38 @@ public final class ContinentalModel {
                     + noise(x, (int) owner.centerZ(), 1300, 30 + branch) * 250;
             river = Math.min(river, Math.abs(localZ - riverZ));
         }
-        double valley = 1 - smooth(35, 180, river);
+        double valley = 1 - smooth(35, 330, river);
         mountains *= 1 - valley;
-        double erosion = clamp(0.42 + noise(x, z, 1000, 25) * 0.52 - mountains * 1.60 + valley * 0.25, -1, 1);
+        double erosion = mix(0.42 + noise(x, z, 1000, 25) * 0.48 + valley * 0.25,
+                -0.78 + noise(x, z, 560, 28) * 0.16, smooth(0, 0.95, mountains));
         double rockyCoast = (1 - smooth(0, 650, Math.abs(distance))) * smooth(0.05, 0.65, noise(x, z, 1200, 27));
         erosion = clamp(erosion - rockyCoast * 1.1, -1, 1);
         double regional = noise(x, z, 1000, 26);
         double weirdness = (regional < 0 ? -1 : 1) * (0.22 + Math.abs(regional) * 0.72);
-        weirdness = mix(weirdness, Math.copySign(0.666, weirdness), smooth(0.15, 0.6, mountains));
+        double crest = 0.66 + noise(x, z, 310, 29) * 0.14;
+        weirdness = mix(weirdness, Math.copySign(crest, weirdness), smooth(0.22, 0.84, mountains));
         weirdness *= 1 - valley;
         // A local lapse rate follows the terrain-producing mountain belt, including southern alpine regions.
         temperature = clamp(temperature - mountains * 0.65, -1, 1);
         return new Sample(owner, distance, continents, temperature, humidity, erosion, weirdness, mountains, river);
+    }
+
+    private double mountainBelt(Continent owner, double localX, double localZ) {
+        long id = owner.identity();
+        double angle = signed(id, 8) * 1.15;
+        double sin = Math.sin(angle), cos = Math.cos(angle);
+        double along = localZ * cos + localX * sin;
+        double across = localX * cos - localZ * sin;
+        double axis = owner.radiusX() * signed(id, 9) * 0.16
+                + noise(along, owner.centerZ(), 2300, 23) * 1250
+                + noise(along, owner.centerX(), 720, 52) * 310;
+        double width = 860 + noise(along, owner.centerZ(), 1250, 53) * 250;
+        // Vary both sides independently so some sections climb through foothills and others rise sharply.
+        width += Math.tanh((across - axis) / 240) * noise(along, owner.centerX(), 980, 54) * 300;
+        double ridge = 1 - smooth(15, width, Math.abs(across - axis));
+        double relief = 0.82 + noise(along, owner.centerX(), 1150, 24) * 0.16;
+        double saddle = smooth(0.18, 0.76, noise(along, owner.centerZ(), 420, 55));
+        return ridge * relief * (1 - 0.76 * saddle);
     }
 
     private double corridorBound(int x, int z, int cellX, int cellZ) {

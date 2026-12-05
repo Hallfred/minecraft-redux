@@ -1,0 +1,17 @@
+{
+  "type": "minecraft-redux:water_delta_feature",
+  "config": {
+    "contents": {
+      "Name": "minecraft:water"
+    },
+    "rim": {
+      "Name": "minecraft:clay"
+    },
+    "size": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 5
+    },
+    "rim_size": 1
+  }
+}

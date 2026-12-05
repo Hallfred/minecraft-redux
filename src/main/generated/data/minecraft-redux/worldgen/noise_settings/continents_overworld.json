@@ -1963,8 +1963,7 @@
                                 "type": "minecraft:biome",
                                 "biome_is": [
                                   "minecraft:jagged_peaks",
-                                  "minecraft-redux:alpine_massif",
-                                  "minecraft-redux:emerald_peaks"
+                                  "minecraft-redux:alpine_massif"
                                 ]
                               },
                               "then_run": {
@@ -2062,8 +2061,7 @@
                                     "type": "minecraft:biome",
                                     "biome_is": [
                                       "minecraft:stony_peaks",
-                                      "minecraft-redux:rocky_mountains",
-                                      "minecraft-redux:stony_spires"
+                                      "minecraft-redux:rocky_mountains"
                                     ]
                                   },
                                   "then_run": {
@@ -2102,8 +2100,7 @@
                                       "minecraft-redux:basalt_cliffs",
                                       "minecraft-redux:frozen_cliffs",
                                       "minecraft-redux:frozen_shore",
-                                      "minecraft-redux:marble_cliffs",
-                                      "minecraft-redux:desert_cliff"
+                                      "minecraft-redux:marble_cliffs"
                                     ]
                                   },
                                   "then_run": {
@@ -2227,7 +2224,6 @@
                                       "minecraft:desert",
                                       "minecraft-redux:ancient_sands",
                                       "minecraft-redux:desert_oasis",
-                                      "minecraft-redux:desert_spires",
                                       "minecraft-redux:sandstone_valley",
                                       "minecraft-redux:shrubland"
                                     ]
@@ -2801,8 +2797,7 @@
                                 "type": "minecraft:biome",
                                 "biome_is": [
                                   "minecraft:jagged_peaks",
-                                  "minecraft-redux:alpine_massif",
-                                  "minecraft-redux:emerald_peaks"
+                                  "minecraft-redux:alpine_massif"
                                 ]
                               },
                               "then_run": {
@@ -2865,8 +2860,7 @@
                                     "type": "minecraft:biome",
                                     "biome_is": [
                                       "minecraft:stony_peaks",
-                                      "minecraft-redux:rocky_mountains",
-                                      "minecraft-redux:stony_spires"
+                                      "minecraft-redux:rocky_mountains"
                                     ]
                                   },
                                   "then_run": {
@@ -2905,8 +2899,7 @@
                                       "minecraft-redux:basalt_cliffs",
                                       "minecraft-redux:frozen_cliffs",
                                       "minecraft-redux:frozen_shore",
-                                      "minecraft-redux:marble_cliffs",
-                                      "minecraft-redux:desert_cliff"
+                                      "minecraft-redux:marble_cliffs"
                                     ]
                                   },
                                   "then_run": {
@@ -3030,7 +3023,6 @@
                                       "minecraft:desert",
                                       "minecraft-redux:ancient_sands",
                                       "minecraft-redux:desert_oasis",
-                                      "minecraft-redux:desert_spires",
                                       "minecraft-redux:sandstone_valley",
                                       "minecraft-redux:shrubland"
                                     ]
@@ -3278,7 +3270,6 @@
                             "minecraft:desert",
                             "minecraft-redux:ancient_sands",
                             "minecraft-redux:desert_oasis",
-                            "minecraft-redux:desert_spires",
                             "minecraft-redux:sandstone_valley",
                             "minecraft-redux:shrubland"
                           ]
@@ -3322,8 +3313,7 @@
                           "biome_is": [
                             "minecraft:frozen_peaks",
                             "minecraft:jagged_peaks",
-                            "minecraft-redux:alpine_massif",
-                            "minecraft-redux:emerald_peaks"
+                            "minecraft-redux:alpine_massif"
                           ]
                         },
                         "then_run": {

@@ -3,7 +3,6 @@
   "biomes": [
     "minecraft:desert",
     "minecraft-redux:ancient_sands",
-    "minecraft-redux:desert_spires",
     "minecraft-redux:desert_oasis"
   ],
   "step": "surface_structures",

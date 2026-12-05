@@ -1,31 +1,17 @@
 {
-  "type": "minecraft:simple_block",
+  "type": "minecraft-redux:water_delta_feature",
   "config": {
-    "to_place": {
-      "type": "minecraft:noise_provider",
-      "noise": {
-        "amplitudes": [
-          1.25,
-          1,
-          2,
-          3,
-          1.5
-        ],
-        "firstOctave": -6
-      },
-      "scale": 1,
-      "seed": 0,
-      "states": [
-        {
-          "Name": "minecraft:water"
-        },
-        {
-          "Name": "minecraft:sand"
-        },
-        {
-          "Name": "minecraft:sand"
-        }
-      ]
-    }
+    "contents": {
+      "Name": "minecraft:water"
+    },
+    "rim": {
+      "Name": "minecraft:sandstone"
+    },
+    "size": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 3,
+      "max_inclusive": 6
+    },
+    "rim_size": 1
   }
 }

@@ -44,7 +44,7 @@ public abstract class ReduxSkyMixin {
         long tick = Math.floorMod(level.getDayTime() - 18_000L, cycle);
         float orbit = (180.0F + tick * (7 * 360.0F / cycle)) % 360.0F;
         return redux$moonTransform.set(view).rotateY((float) Math.toRadians(-83))
-                .rotateZ((float) Math.toRadians(8)).rotateX((float) Math.toRadians(orbit));
+                .rotateZ((float) Math.toRadians(16)).rotateX((float) Math.toRadians(orbit));
     }
 
     @Inject(method = "renderSky", at = @At("TAIL"))
