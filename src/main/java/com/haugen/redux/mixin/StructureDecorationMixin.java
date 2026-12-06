@@ -2,6 +2,7 @@ package com.haugen.redux.mixin;
 
 import com.haugen.redux.worldgen.StructureClearance;
 import com.haugen.redux.worldgen.LandscapeBiomes;
+import com.haugen.redux.worldgen.continent.ContinentalPlacementAccess;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.world.level.StructureManager;
@@ -20,6 +21,11 @@ public abstract class StructureDecorationMixin {
                     && (Object) this instanceof net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator
                     && world.getLevel().dimension() == net.minecraft.world.level.Level.OVERWORLD) {
                 com.haugen.redux.worldgen.LandscapeTerrain.sealWaterline(region, chunk);
+                if (manager.shouldGenerateStructures() && !chunk.isUpgrading()) {
+                    var placement = (ContinentalPlacementAccess) world.getLevel().getChunkSource().getGeneratorState();
+                    var routes = placement.redux$ancientRoutes();
+                    if (routes != null) routes.pave(region, chunk);
+                }
             }
             original.call(world, chunk, manager);
         }

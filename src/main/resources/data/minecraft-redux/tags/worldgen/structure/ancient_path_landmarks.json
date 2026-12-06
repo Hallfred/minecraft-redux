@@ -1,0 +1,17 @@
+{
+  "values": [
+    "minecraft-redux:hilltop_ruins",
+    "minecraft-redux:ruins/all_abandoned",
+    "minecraft-redux:ruins/castle_ruins",
+    "minecraft-redux:ruins/field_stone_ruins1",
+    "minecraft-redux:ruins/field_stone_ruins2",
+    "minecraft-redux:ruins/field_stone_ruins3",
+    "minecraft-redux:ruins/field_stone_ruins4",
+    "minecraft-redux:ruins/ruin1",
+    "minecraft-redux:ruins/ruin2",
+    "minecraft-redux:ruins/ruin_tower_2",
+    "minecraft-redux:ruins/stone_pillars",
+    "minecraft-redux:other/smoldering_altar",
+    "minecraft-redux:other/stonehedge"
+  ]
+}

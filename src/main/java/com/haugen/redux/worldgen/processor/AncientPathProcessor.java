@@ -8,6 +8,7 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -33,14 +34,15 @@ public final class AncientPathProcessor extends StructureProcessor {
             if (bounds != null && !bounds.isInside(pos)) continue;
             if (Math.abs(pos.getY() - origin.getY()) > MAX_RELIEF) continue;
             if (level instanceof WorldGenLevel world && StructureClearance.blocksVillageRoad(world, pos)) continue;
-            if (naturalGround(level.getBlockState(pos)) && level.isEmptyBlock(pos.above())) result.add(block);
+            if (canPave(level, pos)) result.add(block);
         }
         return result;
     }
 
-    private static boolean naturalGround(BlockState state) {
-        return state.is(BlockTags.DIRT) || state.is(BlockTags.SAND) || state.is(BlockTags.BASE_STONE_OVERWORLD)
-                || state.is(BlockTags.TERRACOTTA) || state.is(Blocks.GRAVEL);
+    public static boolean canPave(LevelReader level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        return (state.is(BlockTags.DIRT) || state.is(BlockTags.SAND) || state.is(BlockTags.BASE_STONE_OVERWORLD)
+                || state.is(BlockTags.TERRACOTTA) || state.is(Blocks.GRAVEL)) && level.isEmptyBlock(pos.above());
     }
 
     @Override

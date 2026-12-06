@@ -156,6 +156,13 @@ public final class StructureClearance {
         return false;
     }
 
+    static boolean blocksAncientRoute(WorldGenLevel world, BlockPos pos) {
+        var reservation = CURRENT.get();
+        if (reservation == null || reservation.world != world) return false;
+        for (var box : reservation.buildings) if (box.isInside(pos)) return true;
+        return villageColumn(reservation, pos, 0, 0);
+    }
+
     public static <T> T treeFeature(WorldGenLevel world, ConfiguredFeature<?,?> feature, Supplier<T> action) {
         var reservation = CURRENT.get();
         if (reservation == null || reservation.world != world || !treeFeature(feature)) return action.get();

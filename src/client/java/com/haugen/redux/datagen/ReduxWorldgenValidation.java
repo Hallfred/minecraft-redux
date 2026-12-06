@@ -58,6 +58,7 @@ public final class ReduxWorldgenValidation {
 			bindTags(resources, BuiltInRegistries.BLOCK, "tags/block");
 			bindTags(resources, registries.registryOrThrow(Registries.PLACED_FEATURE), "tags/worldgen/placed_feature");
 			bindTags(resources, registries.registryOrThrow(Registries.BIOME), "tags/worldgen/biome");
+			bindTags(resources, registries.registryOrThrow(Registries.STRUCTURE), "tags/worldgen/structure");
 			ReduxContentValidation.verify(resources, registries);
 			var storage = net.minecraft.world.level.storage.LevelStorageSource.createDefault(reports.resolve("template-validation"));
 			try (var access = storage.createAccess("structures")) {

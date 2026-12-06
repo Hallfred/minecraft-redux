@@ -2,6 +2,7 @@ package com.haugen.redux.datagen;
 
 import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.registry.ReduxBiomes;
+import com.haugen.redux.worldgen.AncientRoutes;
 import com.haugen.redux.worldgen.SurfaceClimate;
 import com.haugen.redux.worldgen.continent.ContinentalClimate;
 import com.haugen.redux.worldgen.continent.ContinentalDensity;
@@ -156,6 +157,8 @@ final class ContinentalValidation {
         var placementState = ChunkGeneratorStructureState.createForNormal(state, seed, generator.getBiomeSource(), sets);
         var heights = LevelHeightAccessor.create(-64, 384);
         ((ContinentalPlacementAccess) placementState).redux$configureContinentalStructures(generator, registries, templates, heights);
+        verifyAncientRoutes(((ContinentalPlacementAccess) placementState).redux$ancientRoutes(),
+                AncientRoutes.create(placementState, generator, registries, templates, heights), seed);
         var placement = placementState.possibleStructureSets().stream().map(holder -> holder.value().placement())
                 .filter(ContinentalManorPlacement.class::isInstance).map(ContinentalManorPlacement.class::cast)
                 .findFirst().orElseThrow();
@@ -202,6 +205,44 @@ final class ContinentalValidation {
                     seed, accepted.size(), validStarts);
             require(validStarts > 0, "No viable outposts for seed " + seed + " across " + candidateBiomes);
         }
+    }
+
+    private static void verifyAncientRoutes(AncientRoutes routes, AncientRoutes replay, long seed) {
+        require(routes != null && replay != null, "Ancient routes are unavailable on the continental preset");
+        int side = AncientRoutes.REGION_CHUNKS;
+        int found = 0;
+        for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) {
+            var route = routes.routeAt(new ChunkPos(x * side, z * side)).orElse(null);
+            if (route == null) continue;
+            found++;
+            require(!route.first().chunk().equals(route.second().chunk()), "A route linked a landmark to itself");
+            int count = 0;
+            for (var paving : route.paving().entrySet()) {
+                var chunk = new ChunkPos(paving.getKey());
+                require(Math.floorDiv(chunk.x, side) == x && Math.floorDiv(chunk.z, side) == z,
+                        "Ancient paving escaped its planning region");
+                require(routes.routeAt(chunk).orElseThrow() == route, "Chunks disagree about their ancient route");
+                require(paving.getValue().stream().allMatch(pos -> new ChunkPos(pos).equals(chunk)),
+                        "Ancient paving would write to a neighboring chunk");
+                count += paving.getValue().size();
+            }
+            require(count < side * side / 2, "Ancient paving covers too much of its region");
+            if (found == 1) {
+                var replanned = replay.routeAt(new ChunkPos(x * side + side - 1, z * side + side - 1)).orElseThrow();
+                require(replanned.paving().equals(route.paving())
+                                && replanned.first().chunk().equals(route.first().chunk())
+                                && replanned.second().chunk().equals(route.second().chunk()),
+                        "Ancient routing depended on the first requested chunk");
+                var probes = route.paving().entrySet().stream().sorted(Map.Entry.comparingByKey())
+                        .filter(entry -> new ChunkPos(entry.getKey()).getChessboardDistance(route.first().chunk()) > 4
+                                && new ChunkPos(entry.getKey()).getChessboardDistance(route.second().chunk()) > 4)
+                        .limit(8).map(entry -> entry.getValue().getFirst().toShortString()).toList();
+                MinecraftRedux.LOGGER.info("Ancient route seed={}: {} {} to {} {}, {} paving columns, probes {}",
+                        seed, route.first().structure().getRegisteredName(), route.first().chunk(),
+                        route.second().structure().getRegisteredName(), route.second().chunk(), count, probes);
+            }
+        }
+        require(found > 0, "No ancient routes on the sampled mainland for seed " + seed);
     }
 
     private static SurfaceClimate surface(NoiseBasedChunkGenerator generator, RandomState state) {
