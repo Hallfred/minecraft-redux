@@ -105,6 +105,8 @@ public class ReduxModelProvider extends FabricModelProvider {
         }
         ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(ReduxItems.CLOTH.get()),
                 TextureMapping.layer0(ResourceLocation.withDefaultNamespace("block/white_wool")), gen.output);
+        ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(ReduxItems.ASH.get()),
+                TextureMapping.layer0(MinecraftRedux.id("item/ash")), gen.output);
         for (var item : List.of(ReduxItems.RAW_SILVER.get(), ReduxItems.SILVER_INGOT.get())) {
             ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(item),
                     TextureMapping.layer0(MinecraftRedux.id("item/" + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).getPath())), gen.output);

@@ -1,6 +1,7 @@
 package com.haugen.redux.mixin;
 
 import com.haugen.redux.content.hearth.Hearth;
+import com.haugen.redux.registry.ReduxItems;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -9,6 +10,8 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.Containers;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -29,10 +32,10 @@ public abstract class HearthCampfireMixin {
     @Unique private long redux$hearthAgeTicks;
 
     @Inject(method = "placeFood", at = @At("HEAD"), cancellable = true)
-    private void redux$requireHearthForClay(LivingEntity entity, ItemStack stack, int time, CallbackInfoReturnable<Boolean> cir) {
+    private void redux$requireHearth(LivingEntity entity, ItemStack stack, int time, CallbackInfoReturnable<Boolean> cir) {
         CampfireBlockEntity campfire = (CampfireBlockEntity) (Object) this;
         var level = campfire.getLevel();
-        if (stack.is(Items.CLAY_BALL) && (level == null || !Hearth.isValid(level, campfire.getBlockPos())))
+        if (redux$requiresHearth(stack) && (level == null || !Hearth.isValid(level, campfire.getBlockPos())))
             cir.setReturnValue(false);
     }
 
@@ -40,13 +43,30 @@ public abstract class HearthCampfireMixin {
             method = "cookTick",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;isEmpty()Z")
     )
-    private static boolean redux$pauseClayCooking(
+    private static boolean redux$pauseHearthCooking(
             ItemStack stack,
             Operation<Boolean> original,
             @Local(argsOnly = true) Level level,
             @Local(argsOnly = true) BlockPos pos
     ) {
-        return (stack.is(Items.CLAY_BALL) && !Hearth.isValid(level, pos)) || original.call(stack);
+        return (redux$requiresHearth(stack) && !Hearth.isValid(level, pos)) || original.call(stack);
+    }
+
+    @Unique
+    private static boolean redux$requiresHearth(ItemStack stack) {
+        return stack.is(Items.CLAY_BALL) || stack.is(ItemTags.LOGS_THAT_BURN);
+    }
+
+    @WrapOperation(method = "cookTick", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/Containers;dropItemStack(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/item/ItemStack;)V"))
+    private static void redux$dropAsh(Level level, double x, double y, double z, ItemStack result,
+                                     Operation<Void> original, @Local(argsOnly = true) CampfireBlockEntity campfire,
+                                     @Local(ordinal = 0) int slot) {
+        original.call(level, x, y, z, result);
+        if (result.is(Items.CHARCOAL) && campfire.getItems().get(slot).is(ItemTags.LOGS_THAT_BURN)
+                && Hearth.isValid(level, campfire.getBlockPos())) {
+            Containers.dropItemStack(level, x, y, z, new ItemStack(ReduxItems.ASH.get()));
+        }
     }
 
     @Inject(method = "cookTick", at = @At("TAIL"))

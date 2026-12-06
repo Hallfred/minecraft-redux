@@ -46,6 +46,7 @@ public final class ReduxItems {
     public final static RegistryEntry<Item> END_ENDERMAN_SPAWN_EGG = registerSpawnEgg("end_enderman_spawn_egg", () -> ReduxEntities.END_ENDERMAN, 0xFF6C3100, 0xFFFFD528);
     public final static RegistryEntry<Item> CRAB_CLAW = registerItem("crab_claw", Item::new, Item.Properties::new);
     public final static RegistryEntry<Item> CLOTH = registerItem("cloth", Item::new, Item.Properties::new);
+    public final static RegistryEntry<Item> ASH = registerItem("ash", Item::new, Item.Properties::new);
     public final static RegistryEntry<Item> ALLIGATOR_SCUTE = registerItem("alligator_scute", Item::new, Item.Properties::new);
     public final static RegistryEntry<Item> DOGWHISTLE = registerItem("dogwhistle", DogwhistleItem::new,
             () -> new Item.Properties().stacksTo(1));
