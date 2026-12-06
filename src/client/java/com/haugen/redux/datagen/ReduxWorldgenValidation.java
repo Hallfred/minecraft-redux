@@ -59,7 +59,14 @@ public final class ReduxWorldgenValidation {
 			bindTags(resources, registries.registryOrThrow(Registries.PLACED_FEATURE), "tags/worldgen/placed_feature");
 			bindTags(resources, registries.registryOrThrow(Registries.BIOME), "tags/worldgen/biome");
 			ReduxContentValidation.verify(resources, registries);
-			ContinentalValidation.verify(reports, registries, Boolean.getBoolean("redux.datagen.continentalSurvey"));
+			var storage = net.minecraft.world.level.storage.LevelStorageSource.createDefault(reports.resolve("template-validation"));
+			try (var access = storage.createAccess("structures")) {
+				var templates = new net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager(resources,
+						access, net.minecraft.util.datafix.DataFixers.getDataFixer(), BuiltInRegistries.BLOCK.asLookup());
+				ContinentalValidation.verify(reports, registries, templates, Boolean.getBoolean("redux.datagen.continentalSurvey"));
+			} catch (IOException e) {
+				throw new UncheckedIOException(e);
+			}
 			verifyPlacementSpread(registries);
 			verifyStructureRarity(registries);
 			verifyStrongholds(registries);

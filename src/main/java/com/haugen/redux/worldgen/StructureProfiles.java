@@ -13,6 +13,7 @@ public final class StructureProfiles {
     private static Map<ResourceLocation, StructureTerrain.Site> profiles() {
         var entries = new HashMap<ResourceLocation, StructureTerrain.Site>();
         add(entries, StructureTerrain.Site.FLOATING, "minecraft-redux", "end_castle", "end_ship");
+        add(entries, StructureTerrain.Site.MANOR, "minecraft-redux", "illager_manor");
         add(entries, StructureTerrain.Site.NETHER_GROUND, "minecraft-redux", "hamlet");
         add(entries, StructureTerrain.Site.NETHER_GROUND, "minecraft-redux", "nether/crimson_enchanting_table",
                 "nether/nether_pillar", "nether/overworld_leak_1", "nether/overworld_leak_2");

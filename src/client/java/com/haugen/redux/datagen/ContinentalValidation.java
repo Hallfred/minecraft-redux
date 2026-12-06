@@ -6,18 +6,22 @@ import com.haugen.redux.worldgen.SurfaceClimate;
 import com.haugen.redux.worldgen.continent.ContinentalClimate;
 import com.haugen.redux.worldgen.continent.ContinentalDensity;
 import com.haugen.redux.worldgen.continent.ContinentalModel;
+import com.haugen.redux.worldgen.continent.ContinentalManorPlacement;
+import com.haugen.redux.worldgen.continent.ContinentalPlacementAccess;
 import com.haugen.redux.worldgen.continent.ContinentalStrongholds;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
 import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
 import javax.imageio.ImageIO;
 import java.awt.Color;
@@ -30,7 +34,7 @@ import java.util.TreeMap;
 
 /** Continental geography checks with optional high-resolution survey maps. */
 final class ContinentalValidation {
-    static void verify(Path reports, RegistryAccess registries, boolean fullSurvey) {
+    static void verify(Path reports, RegistryAccess registries, StructureTemplateManager templates, boolean fullSurvey) {
         var presets = registries.registryOrThrow(Registries.WORLD_PRESET);
         var allSeen = new HashSet<net.minecraft.resources.ResourceLocation>();
         for (long seed : new long[]{1, 8675309, -2026}) {
@@ -44,6 +48,7 @@ final class ContinentalValidation {
             verifyMountainHeights(model, generator, state, seed);
             verifyRiverWater(model, generator, state);
             var normalSurface = surface(generator, state);
+            verifyManor(registries, generator, state, templates, seed);
             for (int z = -16000; z <= 16000; z += 256)
                 require(model.sample(model.settings().spacingX() / 2, z).mainlandDistance() < -model.settings().oceanGap() * 0.3,
                         "Neighboring major continents merged across their ocean corridor");
@@ -141,6 +146,28 @@ final class ContinentalValidation {
             MinecraftRedux.LOGGER.info("Continental maps sampled {} distinct biomes; regional Redux biomes absent from these samples: {}",
                     allSeen.size(), ReduxBiomes.keys().stream().filter(key -> !allSeen.contains(key.location())).map(ResourceKey::location).toList());
         }
+    }
+
+    private static void verifyManor(RegistryAccess registries, NoiseBasedChunkGenerator generator, RandomState state,
+                                    StructureTemplateManager templates, long seed) {
+        var sets = registries.lookupOrThrow(Registries.STRUCTURE_SET);
+        var placementState = ChunkGeneratorStructureState.createForNormal(state, seed, generator.getBiomeSource(), sets);
+        ((ContinentalPlacementAccess) placementState).redux$configureContinentalStructures(generator, registries,
+                templates, LevelHeightAccessor.create(-64, 384));
+        var placement = placementState.possibleStructureSets().stream().map(holder -> holder.value().placement())
+                .filter(ContinentalManorPlacement.class::isInstance).map(ContinentalManorPlacement.class::cast)
+                .findFirst().orElseThrow();
+        var site = placement.siteAt(0, 0);
+        if (site.isPresent()) {
+            var pos = site.get();
+            var villages = sets.getOrThrow(ResourceKey.create(Registries.STRUCTURE_SET,
+                    net.minecraft.resources.ResourceLocation.withDefaultNamespace("villages")));
+            require(placement.siteAt(pos.x, pos.z).equals(site) && placement.isStructureChunk(placementState, pos.x, pos.z),
+                    "Manor site disagrees with continental placement");
+            require(!placementState.hasStructureChunkInRange(villages, pos.x, pos.z, ContinentalManorPlacement.VILLAGE_SEPARATION_CHUNKS),
+                    "Manor overlaps a village placement zone");
+        }
+        MinecraftRedux.LOGGER.info("Continental manor seed={}: {}", seed, site);
     }
 
     private static SurfaceClimate surface(NoiseBasedChunkGenerator generator, RandomState state) {

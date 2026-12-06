@@ -9,6 +9,7 @@
     "ContinentalBiomeDepthMixin",
     "MultiNoiseBiomeSourceAccessor",
     "ContinentalStructureStateMixin",
+    "ContinentalChunkMapMixin",
     "LandscapeSurfaceMixin",
     "ReduxAdvancementTreeMixin",
     "AdvancementFurnaceResultMixin",

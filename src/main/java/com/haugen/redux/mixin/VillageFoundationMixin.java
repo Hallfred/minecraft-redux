@@ -19,12 +19,15 @@ public abstract class VillageFoundationMixin {
     private void redux$extendBuildingFoundations(Rotation rotation, BoundingBox bounds, LiquidSettings liquids, boolean keepJigsaws,
                                                  CallbackInfoReturnable<StructurePlaceSettings> cir) {
         var element = (SinglePoolElement) (Object) this;
-        if (element.getProjection() == StructureTemplatePool.Projection.RIGID
-                && ((SinglePoolElementAccessor) this).redux$template().left().filter(VillageFoundationProcessor::appliesTo).isPresent()) {
-            cir.getReturnValue().addProcessor(VillageFoundationProcessor.INSTANCE);
-        }
-        if (((SinglePoolElementAccessor)this).redux$template().left().filter(VillageRoadProcessor::appliesTo).isPresent()) {
-            cir.getReturnValue().addProcessor(VillageRoadProcessor.INSTANCE);
-        }
+        ((SinglePoolElementAccessor) this).redux$template().left().ifPresent(id -> {
+            if (element.getProjection() == StructureTemplatePool.Projection.RIGID) {
+                if (VillageFoundationProcessor.appliesToManor(id)) {
+                    cir.getReturnValue().addProcessor(VillageFoundationProcessor.MANOR);
+                } else if (VillageFoundationProcessor.appliesTo(id)) {
+                    cir.getReturnValue().addProcessor(VillageFoundationProcessor.INSTANCE);
+                }
+            }
+            if (VillageRoadProcessor.appliesTo(id)) cir.getReturnValue().addProcessor(VillageRoadProcessor.INSTANCE);
+        });
     }
 }

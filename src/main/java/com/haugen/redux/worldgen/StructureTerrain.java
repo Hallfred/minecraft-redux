@@ -20,7 +20,7 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
 
 /** Reject unsuitable starts before they are saved, referenced by locate, or placed in any chunk. */
 public final class StructureTerrain {
-    public enum Site { LAND, VILLAGE, WETLAND, ISLAND, SEABED, NETHER_GROUND, CAVE, SPAN, FLOATING, BURIED }
+    public enum Site { LAND, VILLAGE, MANOR, WETLAND, ISLAND, SEABED, NETHER_GROUND, CAVE, SPAN, FLOATING, BURIED }
 
     /** First-free floor heights; a small foundation allowance is deliberate, cliffs are not. */
     public static boolean flatEnough(int minimum, int maximum, int entrance, int tolerance) {
@@ -44,7 +44,7 @@ public final class StructureTerrain {
         if (structure.type() == StructureType.RUINED_PORTAL && site == Site.LAND
                 && terrain.column(stub.position().getX(), stub.position().getZ()).floor - stub.position().getY() > 12) site = Site.BURIED;
         int entrance = stub.position().getY();
-        if ((site == Site.LAND || site == Site.VILLAGE || site == Site.WETLAND || site == Site.ISLAND || site == Site.SEABED)
+        if ((site == Site.LAND || site == Site.VILLAGE || site == Site.MANOR || site == Site.WETLAND || site == Site.ISLAND || site == Site.SEABED)
                 && !coreFits(terrain, stub.position(), site)) return Optional.empty();
 
         // Generation stubs can be lazy and consume the layout RNG. Materialize exactly once.
@@ -77,6 +77,8 @@ public final class StructureTerrain {
             // A continent has one progression site. Retain its portal layout and seek a dry depth
             // before rejecting it because an aquifer intersects the default deep anchor.
             for (int dy = 0; dy <= 48; dy += 4) shifts.add(dy);
+        } else if (site == Site.MANOR) {
+            shifts.addAll(List.of(0, 1, -1, 2, -2, 3, -3, 4));
         } else if (site == Site.LAND && structure instanceof net.minecraft.world.level.levelgen.structure.structures.JigsawStructure) {
             // Let rigid surface templates settle into a shallow slope using their authored air.
             for (int dy = 0; dy >= -3; dy--) shifts.add(dy);
@@ -117,13 +119,13 @@ public final class StructureTerrain {
             int height = site == Site.WETLAND ? column.surface : column.floor;
             min = Math.min(min, height); max = Math.max(max, height);
         }
-        return flatEnough(min, max, floor, site == Site.VILLAGE ? 8 : 4);
+        return flatEnough(min, max, floor, site == Site.VILLAGE || site == Site.MANOR ? 8 : 4);
     }
 
     private static boolean waterFits(Column column, Site site) {
         int depth = column.surface - column.floor;
         return switch (site) {
-            case LAND, VILLAGE, ISLAND -> depth == 0;
+            case LAND, VILLAGE, MANOR, ISLAND -> depth == 0;
             case WETLAND -> depth <= 4;
             case SEABED -> depth >= 3 && column.state(column.floor).getFluidState().is(net.minecraft.tags.FluidTags.WATER);
             default -> true;
@@ -134,13 +136,16 @@ public final class StructureTerrain {
         int min = Integer.MAX_VALUE, max = Integer.MIN_VALUE;
         for (var sample : samples) {
             var column = terrain.column(sample.x, sample.z);
-            if (sample.supported && (site == Site.LAND || site == Site.VILLAGE || site == Site.WETLAND || site == Site.ISLAND || site == Site.SEABED)) {
+            if (sample.supported && (site == Site.LAND || site == Site.VILLAGE || site == Site.MANOR || site == Site.WETLAND
+                    || site == Site.ISLAND || site == Site.SEABED)) {
                 if (!waterFits(column, site)) return false;
                 int floor = site == Site.WETLAND ? column.surface : column.floor;
+                if (site == Site.MANOR && sample.minY + shift - floor
+                        > com.haugen.redux.worldgen.processor.VillageFoundationProcessor.MANOR_DEPTH) return false;
                 if (!sample.terrainMatching && (site == Site.LAND || site == Site.VILLAGE || site == Site.WETLAND)
                         && sample.minY + shift - floor > (site == Site.VILLAGE ? 4 : 2)) return false;
                 min = Math.min(min, floor); max = Math.max(max, floor);
-                int tolerance = site == Site.VILLAGE ? 12 : site == Site.SEABED ? 5 : 4;
+                int tolerance = site == Site.VILLAGE || site == Site.MANOR ? 12 : site == Site.SEABED ? 5 : 4;
                 if (!flatEnough(min, max, entrance, tolerance)) return false;
             } else if (site == Site.NETHER_GROUND || site == Site.CAVE) {
                 int floor = column.nearbyFloor(entrance, 4);
@@ -162,6 +167,8 @@ public final class StructureTerrain {
             int bottom = switch (site) {
                 case SPAN -> sample.minY + shift + 2;
                 case FLOATING -> sample.minY + shift - 2;
+                // The rigid manor templates place authored air into shallow ground above the entrance.
+                case MANOR -> Math.max(sample.minY + shift + 2, entrance + 9);
                 default -> Math.max(sample.minY + shift + 2, entrance + 3);
             };
             int top = sample.maxY + shift + 2;
@@ -189,7 +196,7 @@ public final class StructureTerrain {
             if (piece instanceof net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece pool
                     && pool.getElement() instanceof net.minecraft.world.level.levelgen.structure.pools.FeaturePoolElement) continue;
             // Upper End City branches/ships need clearance, but may hang over the void.
-            boolean supported = site != Site.ISLAND || box.minY() <= entrance + 6;
+            boolean supported = (site != Site.ISLAND && site != Site.MANOR) || box.minY() <= entrance + 6;
             boolean terrainMatching = StructurePieceRoles.piece(piece, site == Site.VILLAGE) == StructurePieceRoles.Role.ROAD;
             for (int cx = Math.floorDiv(box.minX(), cell); cx <= Math.floorDiv(box.maxX(), cell); cx++) {
                 for (int cz = Math.floorDiv(box.minZ(), cell); cz <= Math.floorDiv(box.maxZ(), cell); cz++) {

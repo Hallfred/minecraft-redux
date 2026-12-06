@@ -3,6 +3,7 @@ package com.haugen.redux.worldgen;
 import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.mixin.StructureLocateChunkAccess;
 import com.haugen.redux.mixin.StructureLocateRingAccess;
+import com.haugen.redux.worldgen.continent.ContinentalManorPlacement;
 import com.mojang.datafixers.util.Pair;
 import java.time.Duration;
 import java.util.ArrayDeque;
@@ -14,11 +15,13 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.PriorityQueue;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionStage;
 import java.util.concurrent.TimeoutException;
+import net.minecraft.Util;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
@@ -151,6 +154,7 @@ public final class StructureLocateSearch {
         private record Pending(Group group, Iterator<Holder<Structure>> holders,
                                CompletableFuture<ChunkResult<ChunkAccess>> future, ChunkTicket lease) {}
         private Pending pending;
+        private CompletableFuture<Optional<ChunkPos>> manorCandidate;
         private Pair<BlockPos, Holder<Structure>> best;
         private StructureStart bestStart;
 
@@ -256,6 +260,13 @@ public final class StructureLocateSearch {
                 return true;
             }
             var group = spread.get(spreadGroup);
+            if (manorCandidate != null) {
+                if (!manorCandidate.isDone()) return false;
+                var position = manorCandidate.join();
+                manorCandidate = null;
+                position.ifPresent(pos -> request(group, pos));
+                return true;
+            }
             if (spreadCandidates == null) spreadCandidates = new SpreadCandidates(distance);
             if (spreadCandidates.exhausted()) {
                 spreadCandidates = null;
@@ -263,7 +274,13 @@ public final class StructureLocateSearch {
                 return true;
             }
             var placement = (RandomSpreadStructurePlacement) group.placement;
-            request(group, spreadCandidates.next(placement, state.getLevelSeed(), origin));
+            if (placement instanceof ContinentalManorPlacement manor) {
+                var query = spreadCandidates.nextQuery(manor.spacingX(), manor.spacingZ(), origin);
+                manorCandidate = CompletableFuture.supplyAsync(() -> manor.siteAt(query.x, query.z), Util.backgroundExecutor());
+            } else {
+                var query = spreadCandidates.nextQuery(placement.spacing(), placement.spacing(), origin);
+                request(group, placement.getPotentialStructureChunk(state.getLevelSeed(), query.x, query.z));
+            }
             return true;
         }
 
@@ -286,6 +303,10 @@ public final class StructureLocateSearch {
         }
 
         private void release() {
+            if (manorCandidate != null) {
+                manorCandidate.cancel(false);
+                manorCandidate = null;
+            }
             if (pending != null) pending.lease().close();
             pending = null;
         }
@@ -348,10 +369,8 @@ public final class StructureLocateSearch {
             return x > radius;
         }
 
-        ChunkPos next(RandomSpreadStructurePlacement placement, long seed, BlockPos origin) {
-            int spacing = placement.spacing();
-            var position = placement.getPotentialStructureChunk(seed, (origin.getX() >> 4) + spacing * x,
-                    (origin.getZ() >> 4) + spacing * z);
+        ChunkPos nextQuery(int spacingX, int spacingZ, BlockPos origin) {
+            var position = new ChunkPos((origin.getX() >> 4) + spacingX * x, (origin.getZ() >> 4) + spacingZ * z);
             if (z == radius) {
                 x++;
                 z = -radius;

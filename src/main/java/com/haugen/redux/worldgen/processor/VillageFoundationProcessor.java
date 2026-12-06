@@ -22,14 +22,23 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 
 /** Short supports beneath existing building bases, outside the authored template blocks. */
 public final class VillageFoundationProcessor extends StructureProcessor {
-    public static final VillageFoundationProcessor INSTANCE = new VillageFoundationProcessor();
-    public static final MapCodec<VillageFoundationProcessor> CODEC = MapCodec.unit(INSTANCE);
     public static final int DEPTH = 4;
+    public static final int MANOR_DEPTH = 8;
+    public static final VillageFoundationProcessor INSTANCE = new VillageFoundationProcessor(DEPTH);
+    public static final VillageFoundationProcessor MANOR = new VillageFoundationProcessor(MANOR_DEPTH);
+    public static final MapCodec<VillageFoundationProcessor> CODEC = MapCodec.unit(INSTANCE);
+    private final int depthLimit;
 
-    private VillageFoundationProcessor() {}
+    private VillageFoundationProcessor(int depthLimit) {
+        this.depthLimit = depthLimit;
+    }
 
     public static boolean appliesTo(ResourceLocation id) {
         return StructurePieceRoles.template(id) == StructurePieceRoles.Role.BUILDING;
+    }
+
+    public static boolean appliesToManor(ResourceLocation id) {
+        return id.getNamespace().equals("minecraft") && id.getPath().startsWith("illager_mansion/manor_fixed/");
     }
 
     @Override
@@ -54,7 +63,7 @@ public final class VillageFoundationProcessor extends StructureProcessor {
             if (bounds != null && !bounds.isInside(base.pos())) continue;
             var material = material(base.state());
             if (material == null || base.nbt() != null) continue;
-            for (int depth = 1; depth <= DEPTH; depth++) {
+            for (int depth = 1; depth <= depthLimit; depth++) {
                 var pos = base.pos().below(depth);
                 if (pos.getY() >= origin.getY() || level.isOutsideBuildHeight(pos)
                         || bounds != null && !bounds.isInside(pos) || authored.contains(pos.asLong())) break;
