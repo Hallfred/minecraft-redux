@@ -116,6 +116,7 @@ public final class ReduxContentRemovalPolicy {
         if (recipes.contains(id) || removesItem(recipe.getResultItem(registries))) return false;
         if (disableRecipesUsingRemovedItems) {
             for (Ingredient ingredient : recipe.getIngredients()) {
+                if (ingredient == Ingredient.EMPTY) continue;
                 ItemStack[] choices = ingredient.getItems();
                 // Keep tag/alternative ingredients only if a usable option survives.
                 if (choices.length == 0) return false;

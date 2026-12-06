@@ -2,16 +2,13 @@ package com.haugen.redux.mixin;
 
 import com.haugen.redux.content.food.FoodContent;
 import com.haugen.redux.content.food.MealHealing;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.AreaEffectCloud;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.ThrownPotion;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.PotionItem;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -22,6 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(LivingEntity.class)
 public abstract class FoodHealingMixin implements MealHealing.Access {
+    @Unique private static final String MEAL_HEALING_TAG = "reduxMealHealing";
     @Unique private MealHealing redux$meals;
 
     @Override public MealHealing redux$mealHealing() {
@@ -42,22 +40,28 @@ public abstract class FoodHealingMixin implements MealHealing.Access {
         }
     }
 
-    @Inject(method = "addEffect(Lnet/minecraft/world/effect/MobEffectInstance;Lnet/minecraft/world/entity/Entity;)Z", at = @At("HEAD"), cancellable = true)
-    private void redux$convertFoodAndPotionRegeneration(MobEffectInstance effect, Entity source, CallbackInfoReturnable<Boolean> cir) {
-        LivingEntity entity = (LivingEntity) (Object) this;
-        if (!(entity instanceof Player player) || !effect.is(MobEffects.REGENERATION)) return;
-        boolean usingFoodOrPotion = player.isUsingItem() && (player.getUseItem().has(net.minecraft.core.component.DataComponents.FOOD)
-                || player.getUseItem().getItem() instanceof PotionItem);
-        if (usingFoodOrPotion || source instanceof ThrownPotion || source instanceof AreaEffectCloud) {
-            FoodContent.applyHealingEffect(entity, effect);
-            cir.setReturnValue(false);
+    @Inject(method = "die", at = @At("HEAD"))
+    private void redux$clearMealsOnDeath(DamageSource source, CallbackInfo ci) {
+        if (redux$meals != null) redux$meals.clear();
+    }
+
+    @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
+    private void redux$saveMeals(CompoundTag tag, CallbackInfo ci) {
+        if ((Object) this instanceof ServerPlayer player && player.isAlive() && redux$meals != null) {
+            var meals = redux$meals.save();
+            if (!meals.isEmpty()) tag.put(MEAL_HEALING_TAG, meals);
         }
     }
 
-    @Inject(method = "heal(F)V", at = @At("HEAD"), cancellable = true)
-    private void redux$hungerBlocksHealing(float health, CallbackInfo ci) {
-        LivingEntity entity = (LivingEntity) (Object) this;
-        if (entity instanceof Player && entity.hasEffect(MobEffects.HUNGER)
-                && entity.level().getDifficulty().getId() >= net.minecraft.world.Difficulty.NORMAL.getId()) ci.cancel();
+    @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
+    private void redux$loadMeals(CompoundTag tag, CallbackInfo ci) {
+        if (!((Object) this instanceof ServerPlayer player)) return;
+
+        var meals = tag.getList(MEAL_HEALING_TAG, Tag.TAG_COMPOUND);
+        if (player.isAlive() && !meals.isEmpty()) {
+            redux$mealHealing().load(meals);
+        } else if (redux$meals != null) {
+            redux$meals.clear();
+        }
     }
 }
