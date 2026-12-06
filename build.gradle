@@ -143,6 +143,7 @@ java {
 
 // Datagen and sources packaging can be requested together; package its completed output.
 tasks.named('sourcesJar') {
+    dependsOn generateLegacyCelestialTextures
     mustRunAfter tasks.named('runDatagen')
 }
 
