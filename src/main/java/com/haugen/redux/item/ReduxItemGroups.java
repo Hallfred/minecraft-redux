@@ -8,12 +8,17 @@ import com.haugen.redux.registry.ReduxItems;
 import java.util.stream.Stream;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Items;
 
 public final class ReduxItemGroups {
     private ReduxItemGroups() {
     }
 
     public static void register() {
+        ItemGroupEvents.MODIFY_ENTRIES_ALL.register((group, entries) -> {
+            entries.getDisplayStacks().removeIf(stack -> stack.is(Items.SMOKER));
+            entries.getSearchTabStacks().removeIf(stack -> stack.is(Items.SMOKER));
+        });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
                 .register(entries -> entries.accept(ReduxItems.DOGWHISTLE.get()));
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS)

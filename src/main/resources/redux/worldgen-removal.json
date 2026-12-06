@@ -40,6 +40,7 @@
     "minecraft:village/plains/town_centers/plains_meeting_point_3": "minecraft-redux:village/plains/town_centers/meeting_point_2"
   },
   "block_replacements": {
+    "minecraft:smoker": "minecraft:furnace",
     "minecraft:acacia_log": "minecraft:oak_log",
     "minecraft:acacia_wood": "minecraft:oak_log",
     "minecraft:acacia_planks": "minecraft:oak_planks",
