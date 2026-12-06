@@ -86,7 +86,10 @@
     "VillagePropertyBreakMixin",
     "VillageTradeContainerMixin",
     "VillageTradeMenuMixin",
-    "VillageTradePacketMixin"
+    "VillageTradePacketMixin",
+    "NaturalRaidsMixin",
+    "BadOmenRaidMixin",
+    "RaidOmenMixin"
   ],
   "injectors": {
     "defaultRequire": 1

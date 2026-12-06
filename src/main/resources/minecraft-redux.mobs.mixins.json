@@ -12,6 +12,7 @@
   "mixins": [
     "WolfRecallMixin",
     "IronGolemReputationMixin",
+    "PatrolRaidMixin",
     "AbstractBoatMixin",
     "AddCustomRaidMemberMixin",
     "AddCustomSpawnGroupMixin",
