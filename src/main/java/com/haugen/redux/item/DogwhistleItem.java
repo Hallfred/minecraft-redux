@@ -1,7 +1,9 @@
 package com.haugen.redux.item;
 
+import com.haugen.redux.entity.WolfRecall;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.animal.Wolf;
@@ -23,14 +25,13 @@ public final class DogwhistleItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         if (!level.isClientSide()) {
             var wolves = level.getEntitiesOfClass(Wolf.class, player.getBoundingBox().inflate(RANGE),
-                    wolf -> wolf.isTame() && wolf.distanceToSqr(player) <= RANGE_SQUARED);
-            boolean shouldSit = wolves.stream().anyMatch(wolf -> !wolf.isOrderedToSit());
+                    wolf -> wolf.isAlive() && wolf.isOwnedBy(player) && !wolf.isLeashed() && !wolf.isPassenger()
+                            && wolf.distanceToSqr(player) <= RANGE_SQUARED);
             for (Wolf wolf : wolves) {
-                wolf.setOrderedToSit(shouldSit);
-                if (shouldSit) wolf.getNavigation().stop();
+                ((WolfRecall) wolf).redux$recallTo(player);
             }
-            player.playSound(BuiltInRegistries.SOUND_EVENT.get(
-                    ResourceLocation.withDefaultNamespace("item.goat_horn.sound.0")), 0.35F, 1.6F);
+            level.playSound(null, player, BuiltInRegistries.SOUND_EVENT.get(
+                    ResourceLocation.withDefaultNamespace("item.goat_horn.sound.0")), SoundSource.PLAYERS, 0.35F, 1.6F);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
     }
