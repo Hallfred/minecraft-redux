@@ -1,9 +1,7 @@
 package com.haugen.redux.mixin;
 
-import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.content.dye.DyeContent;
 import com.haugen.redux.content.dye.SheepWoolDye;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -82,11 +80,8 @@ abstract class SheepWoolDyeMixin implements SheepWoolDye {
     }
 
     @Inject(method = "getDefaultLootTable", at = @At("HEAD"), cancellable = true)
-    private void redux$dropDyedWool(CallbackInfoReturnable<ResourceKey<LootTable>> cir) {
+    private void redux$useBaseDeathLoot(CallbackInfoReturnable<ResourceKey<LootTable>> cir) {
         Sheep sheep = (Sheep) (Object) this;
-        var dye = SheepWoolDye.get(sheep);
-        if (dye != null && !sheep.isSheared()) {
-            cir.setReturnValue(ResourceKey.create(Registries.LOOT_TABLE, MinecraftRedux.id("entities/sheep/" + dye.name())));
-        }
+        cir.setReturnValue(sheep.getType().getDefaultLootTable());
     }
 }

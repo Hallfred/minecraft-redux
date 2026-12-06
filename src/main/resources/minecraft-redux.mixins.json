@@ -17,6 +17,7 @@
     "HearthCampfireMixin",
     "AbstractContainerMenuInvoker",
     "AnvilRepairMixin",
+    "ElytraRepairMixin",
     "ItemCombinerMenuFeeMixin",
     "DeterministicEnchantingMixin",
     "SilverSwordDamageMixin",
