@@ -76,7 +76,14 @@
     "WaterloggedBambooMixin",
     "LongerDayMixin",
     "InitialDayTimeMixin",
-    "VillageSiegeMixin"
+    "VillageSiegeMixin",
+    "CompoundContainerAccessor",
+    "VillagePropertyContainerMixin",
+    "VillagePropertySaveMixin",
+    "VillagePropertyLootMixin",
+    "VillagePropertyMenuMixin",
+    "VillagePropertyDropMixin",
+    "VillagePropertyBreakMixin"
   ],
   "injectors": {
     "defaultRequire": 1
