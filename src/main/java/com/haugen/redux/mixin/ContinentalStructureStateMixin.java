@@ -2,6 +2,7 @@ package com.haugen.redux.mixin;
 
 import com.haugen.redux.worldgen.continent.ContinentalDensity;
 import com.haugen.redux.worldgen.continent.ContinentalManorPlacement;
+import com.haugen.redux.worldgen.continent.ContinentalOutpostPlacement;
 import com.haugen.redux.worldgen.continent.ContinentalPlacementAccess;
 import com.haugen.redux.worldgen.continent.ContinentalStrongholds;
 import net.minecraft.core.Holder;
@@ -35,7 +36,8 @@ abstract class ContinentalStructureStateMixin implements ContinentalPlacementAcc
     @Override
     public void redux$configureContinentalStructures(ChunkGenerator generator, RegistryAccess registries,
                                                      StructureTemplateManager templates, LevelHeightAccessor heights) {
-        possibleStructureSets = ContinentalManorPlacement.replace(possibleStructureSets,
-                (ChunkGeneratorStructureState) (Object) this, generator, registries, templates, heights);
+        var state = (ChunkGeneratorStructureState) (Object) this;
+        possibleStructureSets = ContinentalManorPlacement.replace(possibleStructureSets, state, generator, registries, templates, heights);
+        possibleStructureSets = ContinentalOutpostPlacement.replace(possibleStructureSets, state);
     }
 }

@@ -4,6 +4,7 @@ import com.haugen.redux.MinecraftRedux;
 import com.haugen.redux.mixin.StructureLocateChunkAccess;
 import com.haugen.redux.mixin.StructureLocateRingAccess;
 import com.haugen.redux.worldgen.continent.ContinentalManorPlacement;
+import com.haugen.redux.worldgen.continent.ContinentalOutpostPlacement;
 import com.mojang.datafixers.util.Pair;
 import java.time.Duration;
 import java.util.ArrayDeque;
@@ -154,7 +155,7 @@ public final class StructureLocateSearch {
         private record Pending(Group group, Iterator<Holder<Structure>> holders,
                                CompletableFuture<ChunkResult<ChunkAccess>> future, ChunkTicket lease) {}
         private Pending pending;
-        private CompletableFuture<Optional<ChunkPos>> manorCandidate;
+        private CompletableFuture<Optional<ChunkPos>> regionalCandidate;
         private Pair<BlockPos, Holder<Structure>> best;
         private StructureStart bestStart;
 
@@ -260,10 +261,10 @@ public final class StructureLocateSearch {
                 return true;
             }
             var group = spread.get(spreadGroup);
-            if (manorCandidate != null) {
-                if (!manorCandidate.isDone()) return false;
-                var position = manorCandidate.join();
-                manorCandidate = null;
+            if (regionalCandidate != null) {
+                if (!regionalCandidate.isDone()) return false;
+                var position = regionalCandidate.join();
+                regionalCandidate = null;
                 position.ifPresent(pos -> request(group, pos));
                 return true;
             }
@@ -276,10 +277,16 @@ public final class StructureLocateSearch {
             var placement = (RandomSpreadStructurePlacement) group.placement;
             if (placement instanceof ContinentalManorPlacement manor) {
                 var query = spreadCandidates.nextQuery(manor.spacingX(), manor.spacingZ(), origin);
-                manorCandidate = CompletableFuture.supplyAsync(() -> manor.siteAt(query.x, query.z), Util.backgroundExecutor());
+                regionalCandidate = CompletableFuture.supplyAsync(() -> manor.siteAt(query.x, query.z), Util.backgroundExecutor());
             } else {
                 var query = spreadCandidates.nextQuery(placement.spacing(), placement.spacing(), origin);
-                request(group, placement.getPotentialStructureChunk(state.getLevelSeed(), query.x, query.z));
+                var candidate = placement.getPotentialStructureChunk(state.getLevelSeed(), query.x, query.z);
+                if (placement instanceof ContinentalOutpostPlacement) {
+                    regionalCandidate = CompletableFuture.supplyAsync(() -> placement.isStructureChunk(state, candidate.x, candidate.z)
+                            ? Optional.of(candidate) : Optional.empty(), Util.backgroundExecutor());
+                } else {
+                    request(group, candidate);
+                }
             }
             return true;
         }
@@ -303,9 +310,9 @@ public final class StructureLocateSearch {
         }
 
         private void release() {
-            if (manorCandidate != null) {
-                manorCandidate.cancel(false);
-                manorCandidate = null;
+            if (regionalCandidate != null) {
+                regionalCandidate.cancel(false);
+                regionalCandidate = null;
             }
             if (pending != null) pending.lease().close();
             pending = null;

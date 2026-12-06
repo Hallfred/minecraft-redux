@@ -5,7 +5,13 @@
     "minecraft:flower_forest",
     "minecraft:birch_forest",
     "minecraft:old_growth_birch_forest",
-    "minecraft-redux:forested_highlands"
+    "minecraft:taiga",
+    "minecraft:dark_forest",
+    "minecraft-redux:forested_highlands",
+    "minecraft-redux:birch_taiga",
+    "minecraft-redux:dark_taiga",
+    "minecraft-redux:lichen_woodlands",
+    "minecraft-redux:taiga_basin"
   ],
   "step": "surface_structures",
   "spawn_overrides": {},
