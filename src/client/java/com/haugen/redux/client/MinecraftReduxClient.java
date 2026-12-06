@@ -27,6 +27,7 @@ import com.haugen.redux.entity.animation.animator.loader.json.AnimationLoader;
 import com.haugen.redux.network.packet.TotemEffectPacket;
 import com.haugen.redux.registry.ReduxBlocks;
 import com.haugen.redux.registry.ReduxEntities;
+import com.haugen.redux.registry.ReduxItems;
 import com.haugen.redux.registry.ReduxParticleTypes;
 import java.util.List;
 import net.fabricmc.api.ClientModInitializer;
@@ -36,8 +37,10 @@ import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.GrassColor;
+import net.minecraft.world.level.Level;
 import software.bernie.geckolib.model.DefaultedEntityGeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
@@ -57,6 +60,16 @@ public class MinecraftReduxClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        ItemProperties.register(ReduxItems.DEPTHMETER.get(), MinecraftRedux.id("depth"),
+                (stack, level, holder, seed) -> {
+                    if (holder == null || holder.level().dimension() != Level.OVERWORLD) return 0.0F;
+                    int height = holder.getBlockY();
+                    if (height >= 112) return 0.2F;
+                    if (height >= 56) return 0.4F;
+                    if (height >= 0) return 0.6F;
+                    if (height >= -32) return 0.8F;
+                    return 1.0F;
+                });
         EmissiveBlockModels.register();
         DyeRendering.register();
         init();

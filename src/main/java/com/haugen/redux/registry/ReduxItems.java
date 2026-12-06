@@ -48,6 +48,7 @@ public final class ReduxItems {
     public final static RegistryEntry<Item> CRAB_CLAW = registerItem("crab_claw", Item::new, Item.Properties::new);
     public final static RegistryEntry<Item> CLOTH = registerItem("cloth", Item::new, Item.Properties::new);
     public final static RegistryEntry<Item> ASH = registerItem("ash", AshItem::new, Item.Properties::new);
+    public final static RegistryEntry<Item> DEPTHMETER = registerItem("depthmeter", Item::new, Item.Properties::new);
     public final static RegistryEntry<Item> ALLIGATOR_SCUTE = registerItem("alligator_scute", Item::new, Item.Properties::new);
     public final static RegistryEntry<Item> DOGWHISTLE = registerItem("dogwhistle", DogwhistleItem::new,
             () -> new Item.Properties().stacksTo(1));

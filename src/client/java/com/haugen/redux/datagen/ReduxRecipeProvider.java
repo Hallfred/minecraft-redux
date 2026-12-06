@@ -184,6 +184,10 @@ public class ReduxRecipeProvider extends FabricRecipeProvider {
                 .save(output, MinecraftRedux.id("padded_shield"));
 
         var dogwhistle = ReduxItems.DOGWHISTLE.get();
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ReduxItems.DEPTHMETER.get())
+                .pattern(" C ").pattern("CRC").pattern(" C ")
+                .define('C', Items.COPPER_INGOT).define('R', Items.REDSTONE)
+                .unlockedBy("has_redstone", has(Items.REDSTONE)).save(output, MinecraftRedux.id("depthmeter"));
         var steelIngot = com.haugen.redux.content.steel.SteelContent.INGOT;
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, dogwhistle)
                 .pattern("CS")

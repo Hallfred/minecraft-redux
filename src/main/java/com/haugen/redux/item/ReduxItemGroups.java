@@ -20,7 +20,10 @@ public final class ReduxItemGroups {
             entries.getSearchTabStacks().removeIf(stack -> stack.is(Items.SMOKER));
         });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
-                .register(entries -> entries.accept(ReduxItems.DOGWHISTLE.get()));
+                .register(entries -> {
+                    entries.accept(ReduxItems.DOGWHISTLE.get());
+                    entries.addAfter(Items.COMPASS, ReduxItems.DEPTHMETER.get());
+                });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS)
                 .register(entries -> {
                     entries.accept(ReduxBlocks.DRIED_GHAST_ITEM);

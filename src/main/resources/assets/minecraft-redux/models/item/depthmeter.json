@@ -1,0 +1,38 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft-redux:item/depthmeter"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "minecraft-redux:depth": 0.2
+      },
+      "model": "minecraft-redux:item/depthmeter_high"
+    },
+    {
+      "predicate": {
+        "minecraft-redux:depth": 0.4
+      },
+      "model": "minecraft-redux:item/depthmeter_surface"
+    },
+    {
+      "predicate": {
+        "minecraft-redux:depth": 0.6
+      },
+      "model": "minecraft-redux:item/depthmeter_shallow"
+    },
+    {
+      "predicate": {
+        "minecraft-redux:depth": 0.8
+      },
+      "model": "minecraft-redux:item/depthmeter_deep"
+    },
+    {
+      "predicate": {
+        "minecraft-redux:depth": 1.0
+      },
+      "model": "minecraft-redux:item/depthmeter_lowest"
+    }
+  ]
+}
