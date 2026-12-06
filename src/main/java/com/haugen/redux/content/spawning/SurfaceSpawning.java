@@ -2,6 +2,7 @@
 package com.haugen.redux.content.spawning;
 
 import com.haugen.redux.MinecraftRedux;
+import com.haugen.redux.registry.ReduxEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
@@ -25,6 +26,8 @@ public final class SurfaceSpawning {
                 && reason != MobSpawnType.PATROL && reason != MobSpawnType.REINFORCEMENT) return true;
         ServerLevel level = accessor.getLevel();
         if (level.dimension() != Level.OVERWORLD || type.getCategory() != MobCategory.MONSTER) return true;
+        // Hunters use their own forest surface checks, independent of the hostile progression gate.
+        if (type == ReduxEntities.ILLAGER_HUNTER.get()) return true;
         boolean safe = isSurfaceSafe(level);
         if (!safe && type.is(SURFACE_HOSTILES)) return true;
         // Sky exposure includes open ravines below sea level. Water must not shelter drowned.

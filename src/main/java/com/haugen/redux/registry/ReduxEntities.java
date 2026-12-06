@@ -71,6 +71,7 @@ public final class ReduxEntities {
     public static final RegistryEntry<EntityType<GlareEntity>> GLARE;
     public static final RegistryEntry<EntityType<IceologerEntity>> ICEOLOGER;
     public static final RegistryEntry<EntityType<IllusionerEntity>> ILLUSIONER;
+    public static final RegistryEntry<EntityType<IllagerHunter>> ILLAGER_HUNTER;
     public static final RegistryEntry<EntityType<IceologerIceChunkEntity>> ICE_CHUNK;
     public static final RegistryEntry<EntityType<RascalEntity>> RASCAL;
     public static final RegistryEntry<EntityType<TuffGolemEntity>> TUFF_GOLEM;
@@ -87,6 +88,9 @@ public final class ReduxEntities {
         GLARE = ENTITY_TYPES.register("glare", () -> EntityTypeRegistration.build(EntityType.Builder.of(GlareEntity::new, CustomSpawnGroup.getGlaresCategory()).sized(0.875F, 1.1875F).clientTrackingRange(8).updateInterval(2), "glare"));
         ICEOLOGER = ENTITY_TYPES.register("iceologer", () -> EntityTypeRegistration.build(EntityType.Builder.of(IceologerEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F).passengerAttachments(2.0F).ridingOffset(-0.6F).clientTrackingRange(10), "iceologer"));
         ILLUSIONER = ENTITY_TYPES.register("illusioner", () -> EntityTypeRegistration.build(EntityType.Builder.of(IllusionerEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F).passengerAttachments(2.0F).ridingOffset(-0.6F).clientTrackingRange(8), "illusioner"));
+        ILLAGER_HUNTER = ENTITY_TYPES.register("illager_hunter", () -> EntityTypeRegistration.build(
+                EntityType.Builder.of(IllagerHunter::new, MobCategory.MONSTER).sized(0.6F, 1.95F).clientTrackingRange(8),
+                "illager_hunter"));
         ICE_CHUNK = ENTITY_TYPES.register("ice_chunk", () -> EntityTypeRegistration.build(EntityType.Builder.of(IceologerIceChunkEntity::new, MobCategory.MISC).fireImmune().sized(2.5F, 1.0F).clientTrackingRange(6), "ice_chunk"));
         RASCAL = ENTITY_TYPES.register("rascal", () -> EntityTypeRegistration.build(EntityType.Builder.of(RascalEntity::new, CustomSpawnGroup.getRascalsCategory()).sized(0.9F, 1.25F).clientTrackingRange(10).canSpawnFarFromPlayer(), "rascal"));
         TUFF_GOLEM = ENTITY_TYPES.register("tuff_golem", () -> EntityTypeRegistration.build(EntityType.Builder.of(TuffGolemEntity::new, MobCategory.MISC).sized(0.75F, 1.0625F).eyeHeight(0.8F).clientTrackingRange(10), "tuff_golem"));
@@ -106,6 +110,7 @@ public final class ReduxEntities {
         FabricDefaultAttributeRegistry.register(GLARE.get(), GlareEntity.createGlareAttributes());
         FabricDefaultAttributeRegistry.register(ICEOLOGER.get(), IceologerEntity.createIceologerAttributes());
         FabricDefaultAttributeRegistry.register(ILLUSIONER.get(), IllusionerEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(ILLAGER_HUNTER.get(), IllagerHunter.createAttributes());
         FabricDefaultAttributeRegistry.register(RASCAL.get(), RascalEntity.createRascalAttributes());
         FabricDefaultAttributeRegistry.register(TUFF_GOLEM.get(), TuffGolemEntity.createTuffGolemAttributes());
         FabricDefaultAttributeRegistry.register(WILDFIRE.get(), WildfireEntity.createWildfireAttributes());
@@ -121,6 +126,8 @@ public final class ReduxEntities {
         SpawnPlacements.register(GLARE.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, GlareEntity::canSpawn);
         SpawnPlacements.register(ICEOLOGER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, IceologerEntity::checkPatrollingMonsterSpawnRules);
         SpawnPlacements.register(ILLUSIONER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, IllusionerEntity::checkPatrollingMonsterSpawnRules);
+        SpawnPlacements.register(ILLAGER_HUNTER.get(), SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, IllagerHunter::checkSpawnRules);
         SpawnPlacements.register(RASCAL.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, RascalEntity::canSpawn);
     }
 
@@ -129,6 +136,7 @@ public final class ReduxEntities {
         addSpawn(ReduxTags.Biomes.HAS_BROWN_BEAR, MobCategory.CREATURE, BROWN_BEAR, 2, 1, 1);
         addSpawn(ReduxTags.Biomes.HAS_DRENCHED, MobCategory.MONSTER, DRENCHED, 8, 1, 2);
         addSpawn(ReduxTags.Biomes.HAS_BARNACLE, MobCategory.MONSTER, BARNACLE.get(), 4, 1, 1);
+        addSpawn(ReduxTags.Biomes.HAS_ILLAGER_HUNTER, MobCategory.MONSTER, ILLAGER_HUNTER.get(), 4, 1, 1);
 
         addSpawn(ReduxTags.Biomes.HAS_CRAB, MobCategory.CREATURE, CRAB.get(), 14, 2, 4);
 

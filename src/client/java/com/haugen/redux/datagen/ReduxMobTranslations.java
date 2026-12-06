@@ -24,6 +24,7 @@ final class ReduxMobTranslations {
         builder.add("entity.minecraft-redux.glare", "Glare");
         builder.add("entity.minecraft-redux.iceologer", "Iceologer");
         builder.add("entity.minecraft-redux.illusioner", "Illusioner");
+        builder.add("entity.minecraft-redux.illager_hunter", "Illager Hunter");
         builder.add("entity.minecraft-redux.rascal", "Rascal");
         builder.add("entity.minecraft-redux.tuff_golem", "Tuff Golem");
         builder.add("entity.minecraft-redux.wildfire", "Wildfire");

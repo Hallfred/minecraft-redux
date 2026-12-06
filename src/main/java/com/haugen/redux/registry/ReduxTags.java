@@ -52,6 +52,7 @@ public class ReduxTags {
         public static final TagKey<EntityType<?>> WILDFIRE_ALLIES = tag("wildfire_allies");
         public static final TagKey<EntityType<?>> BARNACLE_AVOID_TARGETS = tag("barnacle_avoid_targets");
         public static final TagKey<EntityType<?>> BARNACLE_PREY = tag("barnacle_prey");
+        public static final TagKey<EntityType<?>> ILLAGER_HUNTER_PREY = tag("illager_hunter_prey");
 
         public static final TagKey<EntityType<?>> REDUX_ENTITIES = tag("naturalist_entities");
 
@@ -78,6 +79,7 @@ public class ReduxTags {
         public static final TagKey<Biome> HAS_GLARE = tag("has_glare");
         public static final TagKey<Biome> HAS_ICEOLOGER = tag("has_iceologer");
         public static final TagKey<Biome> HAS_ILLUSIONER = tag("has_illusioner");
+        public static final TagKey<Biome> HAS_ILLAGER_HUNTER = tag("has_illager_hunter");
         public static final TagKey<Biome> HAS_RASCAL = tag("has_rascal");
         public static final TagKey<Biome> HAS_BARNACLE = tag("has_barnacle");
         public static final TagKey<Biome> HAS_PENGUIN = tag("has_penguin");
