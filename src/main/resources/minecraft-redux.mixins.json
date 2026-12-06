@@ -83,7 +83,10 @@
     "VillagePropertyLootMixin",
     "VillagePropertyMenuMixin",
     "VillagePropertyDropMixin",
-    "VillagePropertyBreakMixin"
+    "VillagePropertyBreakMixin",
+    "VillageTradeContainerMixin",
+    "VillageTradeMenuMixin",
+    "VillageTradePacketMixin"
   ],
   "injectors": {
     "defaultRequire": 1
