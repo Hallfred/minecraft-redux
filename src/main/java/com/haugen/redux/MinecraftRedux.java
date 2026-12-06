@@ -11,6 +11,7 @@ import com.haugen.redux.content.spear.SpearContent;
 import com.haugen.redux.content.stone.StoneContent;
 import com.haugen.redux.content.wood.WoodContent;
 import com.haugen.redux.content.enchantment.MendingRepair;
+import com.haugen.redux.content.village.VillageDefense;
 import com.haugen.redux.item.ReduxItemGroups;
 import com.haugen.redux.registry.ReduxBlocks;
 import com.haugen.redux.registry.ReduxDataComponents;
@@ -79,5 +80,6 @@ public class MinecraftRedux implements ModInitializer {
         com.haugen.redux.content.food.FoodContent.register();
         com.haugen.redux.content.food.FishingContent.register();
         MendingRepair.register();
+        VillageDefense.register();
     }
 }
