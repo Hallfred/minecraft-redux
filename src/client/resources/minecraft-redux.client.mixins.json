@@ -9,6 +9,7 @@
     "WorldCreationWarningMixin",
     "WorldLoadingWarningMixin",
     "HungerHudMixin",
+    "NorthCompassMixin",
     "SpearHandAnimationMixin",
     "SpearHumanoidPoseMixin",
     "SpearInputMixin",
