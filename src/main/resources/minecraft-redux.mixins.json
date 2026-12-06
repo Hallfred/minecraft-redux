@@ -60,6 +60,7 @@
     "FarmAnimalSpawnEggMixin",
     "ThrownEggMixin",
     "StrawBedSleepMixin",
+    "StrawBedTimeMixin",
     "CreeperMixin",
     "DrownedNautilusMixin",
     "EnderManMixin",
