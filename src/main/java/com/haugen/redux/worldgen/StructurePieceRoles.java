@@ -12,7 +12,7 @@ import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 
 /** One compatibility adapter interprets imported village paths and projection metadata. */
 public final class StructurePieceRoles {
-    public enum Role { BUILDING, ROAD, PLOT, FEATURE, OTHER }
+    public enum Role { BUILDING, ROAD, APPROACH, PLOT, FEATURE, OTHER }
     private static final Map<ResourceLocation, Role> TEMPLATES = load();
 
     private static Map<ResourceLocation, Role> load() {
@@ -47,13 +47,15 @@ public final class StructurePieceRoles {
     public static Role piece(StructurePiece piece, boolean village) {
         if (!(piece instanceof PoolElementStructurePiece pool)) return Role.OTHER;
         if (pool.getElement() instanceof FeaturePoolElement) return Role.FEATURE;
-        if (!village) return Role.OTHER;
         if (pool.getElement() instanceof SinglePoolElementAccessor accessor) {
             var role = accessor.redux$template().left().map(StructurePieceRoles::template).orElse(Role.OTHER);
+            if (role == Role.APPROACH) return role;
+            if (!village) return Role.OTHER;
             if (role == Role.ROAD) return role;
             if (pool.getElement().getProjection() == StructureTemplatePool.Projection.TERRAIN_MATCHING) return Role.ROAD;
             if (role == Role.BUILDING) return role;
         }
+        if (!village) return Role.OTHER;
         return pool.getElement().getProjection() == StructureTemplatePool.Projection.TERRAIN_MATCHING ? Role.ROAD : Role.PLOT;
     }
 

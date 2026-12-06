@@ -1,4 +1,6 @@
 {
+  "minecraft-redux:ruins/approach/bend": "approach",
+  "minecraft-redux:ruins/approach/straight": "approach",
   "minecraft-redux:village/plains/decoration_bush": "plot",
   "minecraft-redux:village/plains/houses/armorer_house": "building",
   "minecraft-redux:village/plains/houses/big_temple": "building",

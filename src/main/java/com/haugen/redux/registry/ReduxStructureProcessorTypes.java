@@ -2,6 +2,7 @@ package com.haugen.redux.registry;
 
 import com.haugen.redux.compat.platform.PlatformHooks;
 import com.haugen.redux.MinecraftRedux;
+import com.haugen.redux.worldgen.processor.AncientPathProcessor;
 import com.haugen.redux.worldgen.processor.CitadelBottomProcessor;
 import com.haugen.redux.worldgen.processor.IllusionerShackBrewingStandProcessor;
 import com.haugen.redux.worldgen.processor.VillageFoundationProcessor;
@@ -19,6 +20,8 @@ public final class ReduxStructureProcessorTypes {
     public static final RegistryEntry<StructureProcessorType<IllusionerShackBrewingStandProcessor>> ILLUSIONER_SHACK_BREWING_STAND_PROCESSOR = STRUCTURE_PROCESSOR.register("illusioner_shack_brewing_stand_processor", () -> () -> IllusionerShackBrewingStandProcessor.CODEC);
     public static final RegistryEntry<StructureProcessorType<VillageFoundationProcessor>> VILLAGE_FOUNDATION_PROCESSOR = STRUCTURE_PROCESSOR.register("village_foundation", () -> () -> VillageFoundationProcessor.CODEC);
     public static final RegistryEntry<StructureProcessorType<VillageRoadProcessor>> VILLAGE_ROAD_PROCESSOR = STRUCTURE_PROCESSOR.register("village_road", () -> () -> VillageRoadProcessor.CODEC);
+    public static final RegistryEntry<StructureProcessorType<AncientPathProcessor>> ANCIENT_PATH_PROCESSOR =
+            STRUCTURE_PROCESSOR.register("ancient_path", () -> () -> AncientPathProcessor.CODEC);
 
     private ReduxStructureProcessorTypes() {
     }

@@ -197,7 +197,10 @@ public final class StructureTerrain {
                     && pool.getElement() instanceof net.minecraft.world.level.levelgen.structure.pools.FeaturePoolElement) continue;
             // Upper End City branches/ships need clearance, but may hang over the void.
             boolean supported = (site != Site.ISLAND && site != Site.MANOR) || box.minY() <= entrance + 6;
-            boolean terrainMatching = StructurePieceRoles.piece(piece, site == Site.VILLAGE) == StructurePieceRoles.Role.ROAD;
+            var role = StructurePieceRoles.piece(piece, site == Site.VILLAGE);
+            // The optional paving settles onto exposed ground and cannot invalidate the ruin.
+            if (role == StructurePieceRoles.Role.APPROACH) continue;
+            boolean terrainMatching = role == StructurePieceRoles.Role.ROAD;
             for (int cx = Math.floorDiv(box.minX(), cell); cx <= Math.floorDiv(box.maxX(), cell); cx++) {
                 for (int cz = Math.floorDiv(box.minZ(), cell); cz <= Math.floorDiv(box.maxZ(), cell); cz++) {
                     int x = Math.max(box.minX(), Math.min(box.maxX(), cx * cell + cell / 2));
