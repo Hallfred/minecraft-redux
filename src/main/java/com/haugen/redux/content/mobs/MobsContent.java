@@ -8,6 +8,7 @@ import com.haugen.redux.event.entity.EntitySpawnEvent;
 import com.haugen.redux.event.fabric.FabricReloadListener;
 import com.haugen.redux.event.item.RegisterBrewingRecipesEvent;
 import com.haugen.redux.item.ReduxItemGroups;
+import com.haugen.redux.mixin.mobs.ServerWorldAccessor;
 import com.haugen.redux.network.MessageHandler;
 import com.haugen.redux.network.packet.EntityAnimationsSyncPacket;
 import com.haugen.redux.registry.*;
@@ -34,6 +35,7 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.npc.WanderingTraderSpawner;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
@@ -140,6 +142,9 @@ public final class MobsContent {
                 EntityAnimationsSyncPacket.sendToClient(player));
 
         ServerWorldEvents.LOAD.register(((server, world) -> {
+            var spawners = (ServerWorldAccessor) world;
+            spawners.setSpawners(spawners.getSpawners().stream()
+                    .filter(spawner -> !(spawner instanceof WanderingTraderSpawner)).toList());
 
             if (
                     world.isClientSide()

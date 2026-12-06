@@ -41,6 +41,7 @@
     "SpawnEggItemAccessor",
     "TemptGoalMixin",
     "VillagerHostilesSensorMixin",
+    "WanderingTraderMixin",
     "datafix.V1460Mixin",
     "fabric.PatrolSpawnerMixin",
     "fabric.SpawnHelperMixin",
