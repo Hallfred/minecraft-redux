@@ -157,6 +157,7 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(StoneContent.MARBLE_CAPSTONE, "Marble Capstone");
         translationBuilder.add(StoneContent.CARVED_LIMESTONE, "Carved Limestone");
         translationBuilder.add(com.haugen.redux.content.drop.DropBlocks.STRAW_BED, "Straw Bed");
+        translationBuilder.add(com.haugen.redux.content.drop.DropBlocks.THATCH, "Thatch");
         translationBuilder.add(com.haugen.redux.content.drop.DropMobs.CREAKING, "Creaking");
         translationBuilder.add(com.haugen.redux.content.drop.DropMobs.SULFUR_CUBE, "Sulfur Cube");
         translationBuilder.add(com.haugen.redux.content.drop.DropMobs.CREAKING_SPAWN_EGG, "Creaking Spawn Egg");

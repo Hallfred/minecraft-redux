@@ -48,6 +48,7 @@ public class ReduxLootTableProvider extends FabricBlockLootTableProvider {
                         block -> createLeavesDrops(block, WoodContent.POPLAR.tree().sapling, NORMAL_LEAVES_SAPLING_CHANCES)));
         add(DropBlocks.STRAW_BED, block -> createSinglePropConditionTable(block,
                 net.minecraft.world.level.block.BedBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.HEAD));
+        dropSelf(DropBlocks.THATCH);
         for (var block : java.util.List.of(com.haugen.redux.content.biome.ThemedBlocks.YELLOW_MOSS,
                 com.haugen.redux.content.biome.ThemedBlocks.ORANGE_MOSS,
                 com.haugen.redux.content.biome.ThemedBlocks.RED_MOSS,

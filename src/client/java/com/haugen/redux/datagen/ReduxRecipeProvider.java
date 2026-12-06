@@ -289,6 +289,10 @@ public class ReduxRecipeProvider extends FabricRecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, com.haugen.redux.content.drop.DropBlocks.STRAW_BED, 4)
                 .pattern("###").define('#', Blocks.HAY_BLOCK).unlockedBy("has_hay", has(Blocks.HAY_BLOCK))
                 .save(output, MinecraftRedux.id("straw_bed"));
+        var dryGrass = com.haugen.redux.content.drop.DropBlocks.SHORT_DRY_GRASS;
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, com.haugen.redux.content.drop.DropBlocks.THATCH)
+                .pattern("##").pattern("##").define('#', dryGrass)
+                .unlockedBy("has_dry_grass", has(dryGrass)).save(output, MinecraftRedux.id("thatch"));
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, com.haugen.redux.content.drop.DropBlocks.PALE_MOSS_CARPET, 3)
                 .pattern("##").define('#', paleMoss).unlockedBy("has_pale_moss", has(paleMoss))
                 .save(output, MinecraftRedux.id("pale_moss_carpet"));

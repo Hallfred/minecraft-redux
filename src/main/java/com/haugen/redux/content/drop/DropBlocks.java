@@ -90,6 +90,7 @@ public final class DropBlocks {
             new ShelfMushroomBlock(copy(Blocks.BROWN_MUSHROOM).noCollission()));
     public static final Block STRAW_BED = BlockRegistration.withItem("straw_bed", new StrawBedBlock(copy(Blocks.YELLOW_BED)
             .strength(0.2F).sound(net.minecraft.world.level.block.SoundType.GRASS)));
+    public static final Block THATCH = BlockRegistration.withItem("thatch", new Block(copy(Blocks.HAY_BLOCK)));
 
     public static final List<Block> CROSS_MODELS = List.of(PALE_HANGING_MOSS, CLOSED_EYEBLOSSOM, OPEN_EYEBLOSSOM,
             BUSH, CACTUS_FLOWER, SHORT_DRY_GRASS, RED_SHRUB);
@@ -110,8 +111,10 @@ public final class DropBlocks {
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS)
                 .register(entries -> entries.addAfter(Blocks.TALL_GRASS, GOLDEN_GRASS));
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(entries -> entries.accept(STRAW_BED));
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(entries -> entries.accept(THATCH));
         CROSS_MODELS.forEach(plant -> CompostingChanceRegistry.INSTANCE.add(plant, 0.65F));
         FlammableBlockRegistry.getDefaultInstance().add(GOLDEN_GRASS, 60, 100);
+        FlammableBlockRegistry.getDefaultInstance().add(THATCH, 60, 20);
         CompostingChanceRegistry.INSTANCE.add(GOLDEN_GRASS, 0.5F);
         CompostingChanceRegistry.INSTANCE.add(WILDFLOWERS, 0.65F);
         CompostingChanceRegistry.INSTANCE.add(SHELF_MUSHROOM, 0.65F);

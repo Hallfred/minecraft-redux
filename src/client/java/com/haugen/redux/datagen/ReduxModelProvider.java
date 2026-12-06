@@ -40,6 +40,7 @@ public class ReduxModelProvider extends FabricModelProvider {
 
     @Override
     public void generateBlockStateModels(BlockModelGenerators gen) {
+        gen.createTrivialCube(DropBlocks.THATCH);
         for (var block : List.of(com.haugen.redux.content.biome.ThemedBlocks.YELLOW_MOSS,
                 com.haugen.redux.content.biome.ThemedBlocks.ORANGE_MOSS,
                 com.haugen.redux.content.biome.ThemedBlocks.RED_MOSS,
