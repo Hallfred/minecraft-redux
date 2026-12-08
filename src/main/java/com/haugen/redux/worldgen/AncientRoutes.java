@@ -239,16 +239,20 @@ public final class AncientRoutes {
             var start = structure.generate(registries, generator, generator.getBiomeSource(), state.randomState(),
                     templates, state.getLevelSeed(), pos, 0, heights, structure.biomes()::contains);
             if (!start.isValid()) continue;
-            return entry.structure().is(LANDMARKS)
-                    ? new Anchor(pos, entry.structure(), start.getPieces().getFirst().getBoundingBox()) : null;
+            if (!entry.structure().is(LANDMARKS)) return null;
+            var pieces = start.getPieces();
+            var bounds = pieces.getFirst().getBoundingBox();
+            var approach = pieces.stream().filter(piece -> StructurePieceRoles.piece(piece, false) == StructurePieceRoles.Role.APPROACH)
+                    .findFirst().map(piece -> piece.getBoundingBox().getCenter()).orElseGet(bounds::getCenter);
+            return new Anchor(pos, entry.structure(), bounds, approach);
         }
         return null;
     }
 
     @Nullable
     private Route connect(Anchor first, Anchor second) {
-        var from = first.bounds().getCenter();
-        var to = second.bounds().getCenter();
+        var from = first.approach();
+        var to = second.approach();
         double dx = to.getX() - from.getX(), dz = to.getZ() - from.getZ();
         double distance = Math.hypot(dx, dz);
         if (distance < MIN_LENGTH || distance > MAX_LENGTH) return null;
@@ -345,7 +349,7 @@ public final class AncientRoutes {
     }
 
     private record Candidate(StructureSet set, ChunkPos pos) {}
-    public record Anchor(ChunkPos chunk, Holder<Structure> structure, BoundingBox bounds) {}
+    public record Anchor(ChunkPos chunk, Holder<Structure> structure, BoundingBox bounds, BlockPos approach) {}
     public record Marker(BlockPos trail, Direction side, boolean cairn) {}
     public record Route(Anchor first, Anchor second, long seed, Map<Long, List<BlockPos>> paving,
                         Map<Long, List<Marker>> markers) {}
