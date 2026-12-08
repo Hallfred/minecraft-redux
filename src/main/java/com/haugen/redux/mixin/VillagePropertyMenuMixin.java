@@ -11,6 +11,7 @@ import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 
 import java.util.List;
 
@@ -24,8 +25,21 @@ abstract class VillagePropertyMenuMixin {
         }
 
         Container contents = menu.getContainer();
-        var sources = contents instanceof CompoundContainerAccessor doubleChest
-                ? List.of(doubleChest.redux$first(), doubleChest.redux$second()) : List.of(contents);
+        List<Container> sources;
+        if (contents instanceof CompoundContainerAccessor doubleChest) {
+            var first = doubleChest.redux$first();
+            var second = doubleChest.redux$second();
+            if (!redux$isVillageSource(first) && !redux$isVillageSource(second)) {
+                original.call(slot, button, type, player);
+                return;
+            }
+            sources = List.of(first, second);
+        } else if (redux$isVillageSource(contents)) {
+            sources = List.of(contents);
+        } else {
+            original.call(slot, button, type, player);
+            return;
+        }
         int[] protectedCounts = new int[sources.size()];
         for (int i = 0; i < sources.size(); i++) {
             if (sources.get(i) instanceof VillageProperty.Source source) {
@@ -49,5 +63,10 @@ abstract class VillagePropertyMenuMixin {
                 }
             }
         }
+    }
+
+    @Unique
+    private static boolean redux$isVillageSource(Container container) {
+        return container instanceof VillageProperty.Source source && source.redux$propertyId() != null;
     }
 }

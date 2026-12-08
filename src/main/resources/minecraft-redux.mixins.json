@@ -93,6 +93,7 @@
     "VillagePropertySaveMixin",
     "VillagePropertyLootMixin",
     "VillagePropertyMenuMixin",
+    "VillagePropertyHopperMixin",
     "VillagePropertyDropMixin",
     "VillagePropertyBreakMixin",
     "VillageTradeContainerMixin",
