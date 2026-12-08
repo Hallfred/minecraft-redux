@@ -8,17 +8,32 @@ import java.util.Deque;
 
 /** Processes one meal's healing at a time. */
 public final class MealHealing {
+    private static final int MAX_PENDING_HEALING = 20;
     private final Deque<Meal> remaining = new ArrayDeque<>();
+    private int pendingHealing;
 
     public void add(int health) {
         add(health, 12);
     }
 
     public void add(int health, int interval) {
-        if (health > 0) remaining.add(new Meal(health, interval));
+        enqueue(health, interval, 0);
     }
 
-    public void clear() { remaining.clear(); }
+    private void enqueue(int health, int interval, int ticks) {
+        int accepted = Math.min(health, MAX_PENDING_HEALING - pendingHealing);
+        if (accepted <= 0) return;
+
+        Meal meal = new Meal(accepted, interval);
+        meal.ticks = ticks;
+        remaining.addLast(meal);
+        pendingHealing += accepted;
+    }
+
+    public void clear() {
+        remaining.clear();
+        pendingHealing = 0;
+    }
 
     public ListTag save() {
         ListTag meals = new ListTag();
@@ -34,16 +49,14 @@ public final class MealHealing {
 
     public void load(ListTag meals) {
         clear();
-        for (int i = 0; i < meals.size(); i++) {
+        for (int i = 0; i < meals.size() && pendingHealing < MAX_PENDING_HEALING; i++) {
             CompoundTag entry = meals.getCompound(i);
             int health = entry.getInt("health");
             int interval = entry.getInt("interval");
             int ticks = entry.getInt("ticks");
             if (health <= 0 || interval <= 0 || ticks < 0 || ticks >= interval) continue;
 
-            Meal meal = new Meal(health, interval);
-            meal.ticks = ticks;
-            remaining.addLast(meal);
+            enqueue(health, interval, ticks);
         }
     }
 
@@ -52,6 +65,7 @@ public final class MealHealing {
         if (meal == null || ++meal.ticks < meal.interval) return;
         meal.ticks = 0;
         entity.heal(1);
+        pendingHealing--;
         if (--meal.health == 0) remaining.removeFirst();
     }
 
