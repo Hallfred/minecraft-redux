@@ -28,6 +28,7 @@
     "ExperienceCommandMixin",
     "ExperienceOrbRemovalMixin",
     "PlayerExperienceMixin",
+    "SiphoningMilkMixin",
     "SilverSwordDamageMixin",
     "ZombieArmorPiercingMixin",
     "ShieldDamageMixin",

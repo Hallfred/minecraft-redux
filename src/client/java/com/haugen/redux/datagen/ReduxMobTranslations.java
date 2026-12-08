@@ -123,6 +123,7 @@ final class ReduxMobTranslations {
         builder.add("entity.minecraft-redux.barnacle", "Barnacle");
         builder.add("entity.minecraft-redux.penguin", "Penguin");
         builder.add("effect.minecraft-redux.glide", "Glide");
+        builder.add("effect.minecraft-redux.siphoning", "Siphoning");
         builder.add("effect.minecraft-redux.glide.description", "Makes all blocks as slippery as ice.");
         builder.add("effect.minecraft-redux.penguins_glide", "Penguin's Glide");
         builder.add("effect.minecraft-redux.penguins_glide.description", "Increases the speed of boats.");
