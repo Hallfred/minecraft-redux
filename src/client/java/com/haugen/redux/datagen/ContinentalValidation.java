@@ -211,6 +211,7 @@ final class ContinentalValidation {
         require(routes != null && replay != null, "Ancient routes are unavailable on the continental preset");
         int side = AncientRoutes.REGION_CHUNKS;
         int found = 0;
+        int cairns = 0;
         for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) {
             var route = routes.routeAt(new ChunkPos(x * side, z * side)).orElse(null);
             if (route == null) continue;
@@ -227,9 +228,23 @@ final class ContinentalValidation {
                 count += paving.getValue().size();
             }
             require(count < side * side / 2, "Ancient paving covers too much of its region");
+            for (var entry : route.markers().entrySet()) {
+                var chunk = new ChunkPos(entry.getKey());
+                var paving = route.paving().getOrDefault(entry.getKey(), java.util.List.of());
+                for (var marker : entry.getValue()) {
+                    if (marker.cairn()) cairns++;
+                    var base = marker.trail().relative(marker.side(), 2);
+                    var along = marker.side().getClockWise();
+                    require(paving.contains(marker.trail())
+                                    && new ChunkPos(base.relative(along)).equals(chunk)
+                                    && new ChunkPos(base.relative(along.getOpposite())).equals(chunk),
+                            "Ancient route marker lacks paving or crosses a chunk edge");
+                }
+            }
             if (found == 1) {
                 var replanned = replay.routeAt(new ChunkPos(x * side + side - 1, z * side + side - 1)).orElseThrow();
                 require(replanned.paving().equals(route.paving())
+                                && replanned.markers().equals(route.markers())
                                 && replanned.first().chunk().equals(route.first().chunk())
                                 && replanned.second().chunk().equals(route.second().chunk()),
                         "Ancient routing depended on the first requested chunk");
@@ -243,6 +258,7 @@ final class ContinentalValidation {
             }
         }
         require(found > 0, "No ancient routes on the sampled mainland for seed " + seed);
+        require(cairns > 0, "No cairns on the sampled ancient routes for seed " + seed);
     }
 
     private static SurfaceClimate surface(NoiseBasedChunkGenerator generator, RandomState state) {

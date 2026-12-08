@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
@@ -27,6 +28,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
@@ -110,6 +112,62 @@ public final class AncientRoutes {
             };
             world.setBlock(pos, block.defaultBlockState(), 2);
         }
+        for (var marker : route.markers().getOrDefault(chunk.getPos().toLong(), List.of())) {
+            decorate(world, chunk, marker);
+        }
+    }
+
+    private static void decorate(WorldGenRegion world, ChunkAccess chunk, Marker marker) {
+        var trail = marker.trail();
+        int y = surfaceY(chunk, trail);
+        if (!isPaving(world.getBlockState(trail.atY(y)))) return;
+
+        var baseColumn = trail.relative(marker.side(), 2);
+        int baseY = surfaceY(chunk, baseColumn);
+        var base = baseColumn.atY(baseY);
+        if (baseY < world.getSeaLevel() || baseY + 2 >= world.getMaxBuildHeight()
+                || !AncientPathProcessor.canPave(world, base)) return;
+
+        if (marker.cairn()) {
+            if (Math.abs(baseY - y) > 1 || !clear(world, base.above(), 2)) return;
+            world.setBlock(base.above(), Blocks.MOSSY_COBBLESTONE.defaultBlockState(), 2);
+            world.setBlock(base.above(2), Blocks.COBBLESTONE_WALL.defaultBlockState(), 2);
+            return;
+        }
+
+        // The short wall faces the downhill side and rises only to the paved grade.
+        if (y - baseY < 1 || y - baseY > 2) return;
+        var along = marker.side().getClockWise();
+        for (int offset = -1; offset <= 1; offset++) {
+            var column = baseColumn.relative(along, offset);
+            var foot = column.atY(surfaceY(chunk, column));
+            int rise = y - foot.getY();
+            if (foot.getY() < world.getSeaLevel() || rise < 1 || rise > 2
+                    || !AncientPathProcessor.canPave(world, foot) || !clear(world, foot.above(), rise)) return;
+        }
+        for (int offset = -1; offset <= 1; offset++) {
+            var column = baseColumn.relative(along, offset);
+            for (int height = surfaceY(chunk, column) + 1; height <= y; height++) {
+                world.setBlock(column.atY(height), Blocks.MOSSY_STONE_BRICKS.defaultBlockState(), 2);
+            }
+        }
+    }
+
+    private static boolean clear(WorldGenRegion world, BlockPos bottom, int height) {
+        for (int i = 0; i < height; i++) {
+            var pos = bottom.above(i);
+            if (!world.isEmptyBlock(pos) || StructureClearance.blocksAncientRoute(world, pos)) return false;
+        }
+        return true;
+    }
+
+    private static int surfaceY(ChunkAccess chunk, BlockPos column) {
+        return chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, column.getX() & 15, column.getZ() & 15);
+    }
+
+    private static boolean isPaving(BlockState state) {
+        return state.is(Blocks.STONE_BRICKS) || state.is(Blocks.CRACKED_STONE_BRICKS)
+                || state.is(Blocks.MOSSY_STONE_BRICKS) || state.is(Blocks.MOSSY_COBBLESTONE);
     }
 
     private static boolean steep(ChunkAccess chunk, int x, int z, int y) {
@@ -209,7 +267,10 @@ public final class AncientRoutes {
         trace(course, from, middle);
         trace(course, middle, to);
         var paving = new HashMap<Long, LinkedHashSet<BlockPos>>();
+        var markers = new HashMap<Long, List<Marker>>();
         int stretch = 35 + random.nextInt(19);
+        int nextCairn = 24;
+        int nextWall = 68;
         boolean visible = true;
         for (int i = 0; i < course.size(); i++) {
             if (i == stretch) {
@@ -225,11 +286,31 @@ public final class AncientRoutes {
             paveColumn(paving, first, second, p);
             if (random.nextInt(5) != 0) paveColumn(paving, first, second, p.offset(alongX ? 0 : -1, 0, alongX ? -1 : 0));
             if (random.nextInt(5) != 0) paveColumn(paving, first, second, p.offset(alongX ? 0 : 1, 0, alongX ? 1 : 0));
+            // Use a separate coordinate hash so adding markers preserves the original paving.
+            if (i < 20 || i > course.size() - 20 || footprint(first.bounds(), p) || footprint(second.bounds(), p)) continue;
+            var side = alongX ? Direction.NORTH : Direction.WEST;
+            if (((Mth.getSeed(p) ^ seed) & 1) == 0) side = side.getOpposite();
+            if (i >= nextCairn && visible && stretch - i <= 10 && addMarker(markers, p, side, true)) {
+                nextCairn = i + 100;
+            } else if (i >= nextWall && addMarker(markers, p, side, false)) {
+                nextWall = i + 80;
+            }
         }
         if (paving.size() < 4) return null;
         var chunks = new HashMap<Long, List<BlockPos>>();
         paving.forEach((chunk, columns) -> chunks.put(chunk, List.copyOf(columns)));
-        return new Route(first, second, seed, Map.copyOf(chunks));
+        markers.replaceAll((chunk, details) -> List.copyOf(details));
+        return new Route(first, second, seed, Map.copyOf(chunks), Map.copyOf(markers));
+    }
+
+    private static boolean addMarker(Map<Long, List<Marker>> markers, BlockPos trail, Direction side, boolean cairn) {
+        var chunk = new ChunkPos(trail);
+        var base = trail.relative(side, 2);
+        var along = side.getClockWise();
+        if (!new ChunkPos(base.relative(along)).equals(chunk)
+                || !new ChunkPos(base.relative(along.getOpposite())).equals(chunk)) return false;
+        markers.computeIfAbsent(chunk.toLong(), ignored -> new ArrayList<>()).add(new Marker(trail, side, cairn));
+        return true;
     }
 
     private boolean dryLink(BlockPos from, BlockPos to) {
@@ -265,5 +346,7 @@ public final class AncientRoutes {
 
     private record Candidate(StructureSet set, ChunkPos pos) {}
     public record Anchor(ChunkPos chunk, Holder<Structure> structure, BoundingBox bounds) {}
-    public record Route(Anchor first, Anchor second, long seed, Map<Long, List<BlockPos>> paving) {}
+    public record Marker(BlockPos trail, Direction side, boolean cairn) {}
+    public record Route(Anchor first, Anchor second, long seed, Map<Long, List<BlockPos>> paving,
+                        Map<Long, List<Marker>> markers) {}
 }
