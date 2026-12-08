@@ -65,6 +65,7 @@ public final class ContinentalOutpostPlacement extends RandomSpreadStructurePlac
         if (!sample.continent().equals(continent) || sample.mainlandDistance() < -32) return false;
 
         var manor = manors.siteAt(chunkX, chunkZ);
+        // An unsuitable continent can omit the regional hub and its ring together.
         if (manor.isEmpty()) return false;
 
         double dx = x - manor.get().getMiddleBlockX();

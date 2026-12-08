@@ -51,7 +51,7 @@ final class ContinentalValidation {
             verifyMountainHeights(model, generator, state, seed);
             verifyRiverWater(model, generator, state);
             var normalSurface = surface(generator, state);
-            verifyIllagerRegion(registries, generator, state, templates, seed);
+            verifyIllagerRegion(registries, generator, state, templates, seed, fullSurvey);
             for (int z = -16000; z <= 16000; z += 256)
                 require(model.sample(model.settings().spacingX() / 2, z).mainlandDistance() < -model.settings().oceanGap() * 0.3,
                         "Neighboring major continents merged across their ocean corridor");
@@ -152,7 +152,7 @@ final class ContinentalValidation {
     }
 
     private static void verifyIllagerRegion(RegistryAccess registries, NoiseBasedChunkGenerator generator, RandomState state,
-                                            StructureTemplateManager templates, long seed) {
+                                            StructureTemplateManager templates, long seed, boolean fullSurvey) {
         var sets = registries.lookupOrThrow(Registries.STRUCTURE_SET);
         var placementState = ChunkGeneratorStructureState.createForNormal(state, seed, generator.getBiomeSource(), sets);
         var heights = LevelHeightAccessor.create(-64, 384);
@@ -164,6 +164,15 @@ final class ContinentalValidation {
                 .findFirst().orElseThrow();
         var site = placement.siteAt(0, 0);
         MinecraftRedux.LOGGER.info("Continental manor seed={}: {}", seed, site);
+        if (fullSurvey) {
+            var missingManors = new java.util.ArrayList<ChunkPos>();
+            for (int cellX = -1; cellX <= 1; cellX++) for (int cellZ = -1; cellZ <= 1; cellZ++) {
+                var surveyed = placement.siteAt(cellX * placement.spacingX(), cellZ * placement.spacingZ());
+                if (surveyed.isEmpty()) missingManors.add(new ChunkPos(cellX, cellZ));
+            }
+            MinecraftRedux.LOGGER.info("Continental illager survey seed={}: {}/9 cells omit the Manor and its outpost ring: {}",
+                    seed, missingManors.size(), missingManors);
+        }
         if (site.isPresent()) {
             var pos = site.get();
             var villages = sets.getOrThrow(ResourceKey.create(Registries.STRUCTURE_SET,
