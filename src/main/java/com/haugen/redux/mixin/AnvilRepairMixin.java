@@ -1,9 +1,10 @@
 package com.haugen.redux.mixin;
 
 import com.haugen.redux.screen.AnvilRepairMenuAccess;
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -15,6 +16,7 @@ import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import org.spongepowered.asm.mixin.Final;
@@ -24,15 +26,14 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(AnvilMenu.class)
 public abstract class AnvilRepairMixin implements AnvilRepairMenuAccess {
     @Shadow @Final private DataSlot cost;
-    @Shadow private int repairItemCountCost;
 
     @Unique private Container redux$feeContainer;
     @Unique private int redux$feeSlotIndex = -1;
-    @Unique private boolean redux$takeRepairFee;
 
     @ModifyExpressionValue(method = "createResult", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/item/enchantment/EnchantmentHelper;getEnchantmentsForCrafting(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/item/enchantment/ItemEnchantments;",
@@ -68,63 +69,56 @@ public abstract class AnvilRepairMixin implements AnvilRepairMenuAccess {
                         return 1;
                     }
                 });
-        menu.slots.remove(feeSlot);
-        menu.slots.add(3, feeSlot);
-        for (int index = 0; index < menu.slots.size(); index++) {
-            menu.slots.get(index).index = index;
-        }
-        this.redux$feeSlotIndex = 3;
+        this.redux$feeSlotIndex = feeSlot.index;
     }
 
-    @WrapMethod(method = "createResult")
-    private void redux$applyRepairPolicy(Operation<Void> original) {
-        original.call();
-        if (this.repairItemCountCost <= 0) return;
+    @WrapOperation(method = "createResult", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/item/ItemStack;getOrDefault(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Ljava/lang/Object;"))
+    private Object redux$ignorePriorWork(ItemStack stack, DataComponentType<?> component, Object fallback, Operation<Object> original) {
+        return component == DataComponents.REPAIR_COST ? 0 : original.call(stack, component, fallback);
+    }
 
+    @ModifyExpressionValue(method = "createResult", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/inventory/DataSlot;get()I"))
+    private int redux$ignoreVanillaCostLimit(int ignored) {
+        // Both reads inside createResult are for the old level cap.
+        return 0;
+    }
+
+    @Inject(method = "createResult", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/inventory/AnvilMenu;broadcastChanges()V"))
+    private void redux$setMaterialPrice(CallbackInfo ci) {
         AnvilMenu menu = (AnvilMenu) (Object) this;
-        ItemStack firstInput = menu.getSlot(AnvilMenu.INPUT_SLOT).getItem();
-        ItemStack secondInput = menu.getSlot(AnvilMenu.ADDITIONAL_SLOT).getItem();
-        int firstRepairCost = firstInput.getOrDefault(DataComponents.REPAIR_COST, 0);
-        int secondRepairCost = secondInput.getOrDefault(DataComponents.REPAIR_COST, 0);
-        if (firstRepairCost > 0 || secondRepairCost > 0) {
-            firstInput.set(DataComponents.REPAIR_COST, 0);
-            secondInput.set(DataComponents.REPAIR_COST, 0);
-            try {
-                original.call();
-            } finally {
-                redux$restoreRepairCost(firstInput, firstRepairCost);
-                redux$restoreRepairCost(secondInput, secondRepairCost);
-            }
-        }
-
-        if (this.repairItemCountCost <= 0) return;
-        Slot resultSlot = menu.getSlot(AnvilMenu.RESULT_SLOT);
-        ItemStack result = resultSlot.getItem();
+        Slot output = menu.getSlot(AnvilMenu.RESULT_SLOT);
+        ItemStack result = output.getItem();
         if (!result.isEmpty()) {
             result.remove(DataComponents.REPAIR_COST);
-            if (!this.redux$feeContainer.getItem(0).is(Items.IRON_INGOT)) {
-                resultSlot.set(ItemStack.EMPTY);
+            ItemStack input = menu.getSlot(AnvilMenu.INPUT_SLOT).getItem();
+            boolean enchantmentsChanged = !EnchantmentHelper.getEnchantmentsForCrafting(result)
+                    .equals(EnchantmentHelper.getEnchantmentsForCrafting(input));
+            boolean unusedBook = menu.getSlot(AnvilMenu.ADDITIONAL_SLOT).getItem().has(DataComponents.STORED_ENCHANTMENTS)
+                    && !enchantmentsChanged;
+            if (unusedBook || result.getCount() > 1 && enchantmentsChanged) {
+                output.set(ItemStack.EMPTY);
+            } else {
+                ItemStack comparison = input.copy();
+                comparison.remove(DataComponents.REPAIR_COST);
+                if (ItemStack.isSameItemSameComponents(comparison, result)) output.set(ItemStack.EMPTY);
             }
         }
-        this.cost.set(0);
-        menu.broadcastChanges();
+        this.cost.set(output.hasItem() ? 1 : 0);
     }
 
-    @Inject(method = "onTake", at = @At("HEAD"))
-    private void redux$rememberRepairFee(Player player, ItemStack stack, CallbackInfo ci) {
-        this.redux$takeRepairFee = this.repairItemCountCost > 0;
+    @Inject(method = "mayPickup", at = @At("HEAD"), cancellable = true)
+    private void redux$requireIron(Player player, boolean hasResult, CallbackInfoReturnable<Boolean> callback) {
+        callback.setReturnValue(hasResult && this.cost.get() > 0
+                && (player.hasInfiniteMaterials() || this.redux$feeContainer.getItem(0).is(Items.IRON_INGOT)));
     }
 
-    @Inject(method = "onTake", at = @At("RETURN"))
-    private void redux$consumeRepairFee(Player player, ItemStack stack, CallbackInfo ci) {
-        if (!this.redux$takeRepairFee) return;
-        ItemStack fee = this.redux$feeContainer.getItem(0);
-        if (fee.is(Items.IRON_INGOT)) {
-            fee.shrink(1);
-            if (fee.isEmpty()) this.redux$feeContainer.setItem(0, ItemStack.EMPTY);
-            else this.redux$feeContainer.setChanged();
-        }
-        this.redux$takeRepairFee = false;
+    @WrapOperation(method = "onTake", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/entity/player/Player;giveExperienceLevels(I)V"))
+    private void redux$chargeIron(Player player, int ignoredLevels, Operation<Void> original) {
+        if (!player.level().isClientSide()) this.redux$feeContainer.removeItemNoUpdate(0);
     }
 
     @Override
@@ -139,9 +133,4 @@ public abstract class AnvilRepairMixin implements AnvilRepairMenuAccess {
         return this.redux$feeSlotIndex;
     }
 
-    @Unique
-    private static void redux$restoreRepairCost(ItemStack stack, int repairCost) {
-        if (repairCost == 0) stack.remove(DataComponents.REPAIR_COST);
-        else stack.set(DataComponents.REPAIR_COST, repairCost);
-    }
 }
