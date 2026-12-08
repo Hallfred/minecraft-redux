@@ -197,6 +197,10 @@ public class ReduxRecipeProvider extends FabricRecipeProvider {
                 .save(output, MinecraftRedux.id("dogwhistle"));
 
         var cloth = ReduxItems.CLOTH.get();
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ReduxItems.GLIDER.get())
+                .pattern("CCC").pattern("SIS").pattern(" S ")
+                .define('C', cloth).define('S', Items.STICK).define('I', Items.COPPER_INGOT)
+                .unlockedBy("has_cloth", has(cloth)).save(output, MinecraftRedux.id("glider"));
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, cloth)
                 .requires(Items.STRING).requires(Items.STRING).requires(Items.STRING).requires(Items.STRING)
                 .unlockedBy("has_string", has(Items.STRING))

@@ -121,6 +121,8 @@ public class ReduxModelProvider extends FabricModelProvider {
         gen.output.accept(MinecraftRedux.id("item/padded_shield"), () -> paddedShieldModel);
         ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(ReduxItems.DOGWHISTLE.get()),
                 TextureMapping.layer0(ResourceLocation.withDefaultNamespace("item/goat_horn")), gen.output);
+        ModelTemplates.FLAT_HANDHELD_ITEM.create(ModelLocationUtils.getModelLocation(ReduxItems.GLIDER.get()),
+                TextureMapping.layer0(ResourceLocation.withDefaultNamespace("item/elytra")), gen.output);
         ModelTemplates.FLAT_HANDHELD_ITEM.create(ModelLocationUtils.getModelLocation(com.haugen.redux.content.steel.SteelContent.MATTOCK),
                 TextureMapping.layer0(MinecraftRedux.id("item/steel/steel_mattock")), gen.output);
         ModelTemplates.FLAT_HANDHELD_ITEM.create(ModelLocationUtils.getModelLocation(com.haugen.redux.content.steel.SteelContent.SCYTHE),

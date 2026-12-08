@@ -22,6 +22,7 @@ public final class ReduxItemGroups {
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
                 .register(entries -> {
                     entries.accept(ReduxItems.DOGWHISTLE.get());
+                    entries.accept(ReduxItems.GLIDER.get());
                     entries.addAfter(Items.COMPASS, ReduxItems.DEPTHMETER.get());
                 });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS)
