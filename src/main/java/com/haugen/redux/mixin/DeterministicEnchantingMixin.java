@@ -9,6 +9,8 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
@@ -49,6 +51,8 @@ public abstract class DeterministicEnchantingMixin extends AbstractContainerMenu
 
     @Unique private Container redux$catalystContainer;
     @Unique private int redux$catalystSlot = -1;
+    @Unique private int redux$lastShelfCount = -1;
+    @Unique private boolean redux$offersDirty = true;
 
     protected DeterministicEnchantingMixin(MenuType<?> type, int containerId) {
         super(type, containerId);
@@ -77,18 +81,30 @@ public abstract class DeterministicEnchantingMixin extends AbstractContainerMenu
     @Inject(method = "slotsChanged", at = @At("HEAD"), cancellable = true)
     private void redux$updateOffers(Container container, CallbackInfo ci) {
         if (container != this.enchantSlots) return;
+        this.redux$offersDirty = true;
         ci.cancel();
+        this.broadcastChanges();
+    }
+
+    @Override
+    public void broadcastChanges() {
         this.access.execute((level, pos) -> {
             var item = this.enchantSlots.getItem(0);
             var medium = this.enchantSlots.getItem(1);
             var catalyst = this.redux$getCatalyst();
+            boolean hasInputs = EnchantingCatalysts.mayEnchant(item) && item.getCount() == 1
+                    && !catalyst.isEmpty() && EnchantingCatalysts.isMedium(medium);
+            int shelves = hasInputs ? redux$bookshelves(level, pos) : -1;
+            if (!this.redux$offersDirty && shelves == this.redux$lastShelfCount) return;
+
+            this.redux$lastShelfCount = shelves;
+            this.redux$offersDirty = false;
             Arrays.fill(this.costs, 0);
             Arrays.fill(this.enchantClue, -1);
             Arrays.fill(this.levelClue, -1);
-            if (!item.isEmpty() && !catalyst.isEmpty() && EnchantingCatalysts.isMedium(medium)) {
+            if (hasInputs) {
                 this.enchantmentSeed.set(31 * BuiltInRegistries.ITEM.getId(item.getItem())
                         + BuiltInRegistries.ITEM.getId(catalyst.getItem()));
-                int shelves = redux$bookshelves(level, pos);
                 var registry = level.registryAccess().registryOrThrow(Registries.ENCHANTMENT);
                 for (int row = 0; row < this.costs.length; row++) {
                     var offer = EnchantingCatalysts.getOffer(level.registryAccess(), item, catalyst, medium, row, shelves);
@@ -99,8 +115,8 @@ public abstract class DeterministicEnchantingMixin extends AbstractContainerMenu
                     this.levelClue[row] = enchantment.level;
                 }
             }
-            ((EnchantmentMenu) (Object) this).broadcastChanges();
         });
+        super.broadcastChanges();
     }
 
     @Inject(method = "clickMenuButton", at = @At("HEAD"), cancellable = true)
@@ -139,6 +155,8 @@ public abstract class DeterministicEnchantingMixin extends AbstractContainerMenu
         this.enchantSlots.setItem(0, output);
         player.awardStat(Stats.ENCHANT_ITEM);
         if (player instanceof ServerPlayer serverPlayer) CriteriaTriggers.ENCHANTED_ITEM.trigger(serverPlayer, output, 1);
+        this.access.execute((level, pos) -> level.playSound(null, pos, SoundEvents.ENCHANTMENT_TABLE_USE,
+                SoundSource.BLOCKS, 1.0F, level.random.nextFloat() * 0.1F + 0.9F));
         cir.setReturnValue(true);
     }
 

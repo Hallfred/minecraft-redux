@@ -21,13 +21,10 @@
               "function": "minecraft:set_damage"
             },
             {
-              "function": "minecraft:enchant_with_levels",
-              "levels": {
-                "type": "minecraft:uniform",
-                "max": 10,
-                "min": -5
-              },
-              "options": "#minecraft:on_random_loot"
+              "function": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:unbreaking": 1
+              }
             }
           ]
         },
@@ -45,13 +42,10 @@
               "function": "minecraft:set_damage"
             },
             {
-              "function": "minecraft:enchant_with_levels",
-              "levels": {
-                "type": "minecraft:uniform",
-                "max": 10,
-                "min": -5
-              },
-              "options": "#minecraft:on_random_loot"
+              "function": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:unbreaking": 1
+              }
             }
           ]
         },
