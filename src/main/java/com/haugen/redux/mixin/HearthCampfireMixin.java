@@ -5,6 +5,8 @@ import com.haugen.redux.registry.ReduxItems;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
@@ -39,6 +41,12 @@ public abstract class HearthCampfireMixin {
             cir.setReturnValue(false);
     }
 
+    @Inject(method = "cookTick", at = @At("HEAD"))
+    private static void redux$checkHearth(Level level, BlockPos pos, BlockState state, CampfireBlockEntity campfire,
+                                         CallbackInfo ci, @Share("validHearth") LocalBooleanRef validHearth) {
+        validHearth.set(Hearth.isValid(level, pos));
+    }
+
     @WrapOperation(
             method = "cookTick",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;isEmpty()Z")
@@ -46,10 +54,9 @@ public abstract class HearthCampfireMixin {
     private static boolean redux$pauseHearthCooking(
             ItemStack stack,
             Operation<Boolean> original,
-            @Local(argsOnly = true) Level level,
-            @Local(argsOnly = true) BlockPos pos
+            @Share("validHearth") LocalBooleanRef validHearth
     ) {
-        return (redux$requiresHearth(stack) && !Hearth.isValid(level, pos)) || original.call(stack);
+        return original.call(stack) || !validHearth.get() && redux$requiresHearth(stack);
     }
 
     @Unique
@@ -63,15 +70,16 @@ public abstract class HearthCampfireMixin {
                                      Operation<Void> original, @Local(argsOnly = true) CampfireBlockEntity campfire,
                                      @Local(ordinal = 0) int slot) {
         original.call(level, x, y, z, result);
-        if (result.is(Items.CHARCOAL) && campfire.getItems().get(slot).is(ItemTags.LOGS_THAT_BURN)
-                && Hearth.isValid(level, campfire.getBlockPos())) {
+        // A log can only reach this point after the Hearth check in the cooking loop.
+        if (result.is(Items.CHARCOAL) && campfire.getItems().get(slot).is(ItemTags.LOGS_THAT_BURN)) {
             Containers.dropItemStack(level, x, y, z, new ItemStack(ReduxItems.ASH.get()));
         }
     }
 
     @Inject(method = "cookTick", at = @At("TAIL"))
-    private static void redux$ageHearth(Level level, BlockPos pos, BlockState state, CampfireBlockEntity campfire, CallbackInfo ci) {
-        if (level.isClientSide || !Hearth.isValid(level, pos)) return;
+    private static void redux$ageHearth(Level level, BlockPos pos, BlockState state, CampfireBlockEntity campfire,
+                                       CallbackInfo ci, @Share("validHearth") LocalBooleanRef validHearth) {
+        if (level.isClientSide || !validHearth.get()) return;
 
         HearthCampfireMixin hearth = (HearthCampfireMixin) (Object) campfire;
         if (hearth.redux$hearthAgeTicks < PROTOTYPE_MATURATION_TICKS) {

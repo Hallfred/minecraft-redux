@@ -16,6 +16,7 @@
     "AdvancementPlayerTravelMixin",
     "AdvancementCampfireMixin",
     "HearthCampfireMixin",
+    "CampfireFlintMixin",
     "AbstractContainerMenuInvoker",
     "AnvilRepairMixin",
     "TarnishedCraftingRepairMixin",
