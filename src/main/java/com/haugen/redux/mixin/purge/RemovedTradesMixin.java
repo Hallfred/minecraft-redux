@@ -2,6 +2,8 @@ package com.haugen.redux.mixin.purge;
 
 import com.haugen.redux.content.removal.ReduxContentRemovalPolicy;
 import net.minecraft.world.entity.npc.AbstractVillager;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.trading.MerchantOffers;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -14,6 +16,8 @@ public abstract class RemovedTradesMixin {
     private void redux$removeUnavailableTrades(CallbackInfoReturnable<MerchantOffers> callback) {
         var policy = ReduxContentRemovalPolicy.INSTANCE;
         callback.getReturnValue().removeIf(offer -> policy.removesItem(offer.getResult())
-                || policy.removesItem(offer.getBaseCostA()) || policy.removesItem(offer.getCostB()));
+                || policy.removesItem(offer.getBaseCostA()) || policy.removesItem(offer.getCostB())
+                || EnchantmentHelper.getEnchantmentsForCrafting(offer.getResult()).keySet().stream()
+                        .anyMatch(holder -> holder.is(Enchantments.MENDING)));
     }
 }

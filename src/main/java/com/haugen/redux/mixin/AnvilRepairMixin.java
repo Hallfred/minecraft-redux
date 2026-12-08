@@ -3,6 +3,7 @@ package com.haugen.redux.mixin;
 import com.haugen.redux.screen.AnvilRepairMenuAccess;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -14,6 +15,8 @@ import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -30,6 +33,16 @@ public abstract class AnvilRepairMixin implements AnvilRepairMenuAccess {
     @Unique private Container redux$feeContainer;
     @Unique private int redux$feeSlotIndex = -1;
     @Unique private boolean redux$takeRepairFee;
+
+    @ModifyExpressionValue(method = "createResult", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/item/enchantment/EnchantmentHelper;getEnchantmentsForCrafting(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/item/enchantment/ItemEnchantments;",
+            ordinal = 1))
+    private ItemEnchantments redux$excludeMendingTransfer(ItemEnchantments additions) {
+        if (additions.keySet().stream().noneMatch(holder -> holder.is(Enchantments.MENDING))) return additions;
+        var filtered = new ItemEnchantments.Mutable(additions);
+        filtered.removeIf(holder -> holder.is(Enchantments.MENDING));
+        return filtered.toImmutable();
+    }
 
     @Inject(method = "<init>(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/inventory/ContainerLevelAccess;)V",
             at = @At("RETURN"))

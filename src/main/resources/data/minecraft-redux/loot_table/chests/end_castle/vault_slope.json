@@ -43,7 +43,6 @@
               "levels": 20,
               "options": [
                 "minecraft:unbreaking",
-                "minecraft:mending",
                 "minecraft:protection",
                 "minecraft:feather_falling"
               ]
@@ -69,7 +68,6 @@
               "levels": 20,
               "options": [
                 "minecraft:unbreaking",
-                "minecraft:mending",
                 "minecraft:protection",
                 "minecraft:feather_falling"
               ]
@@ -85,7 +83,6 @@
               "levels": 20,
               "options": [
                 "minecraft:unbreaking",
-                "minecraft:mending",
                 "minecraft:protection",
                 "minecraft:feather_falling"
               ]
@@ -101,7 +98,6 @@
               "levels": 20,
               "options": [
                 "minecraft:unbreaking",
-                "minecraft:mending",
                 "minecraft:protection",
                 "minecraft:feather_falling"
               ]
@@ -117,7 +113,6 @@
               "levels": 20,
               "options": [
                 "minecraft:unbreaking",
-                "minecraft:mending",
                 "minecraft:protection",
                 "minecraft:feather_falling"
               ]
@@ -134,7 +129,6 @@
               "levels": 30,
               "options": [
                 "minecraft:unbreaking",
-                "minecraft:mending",
                 "minecraft:protection",
                 "minecraft:feather_falling"
               ]
@@ -150,7 +144,6 @@
               "levels": 30,
               "options": [
                 "minecraft:unbreaking",
-                "minecraft:mending",
                 "minecraft:protection",
                 "minecraft:feather_falling"
               ]
@@ -175,7 +168,6 @@
               "levels": 30,
               "options": [
                 "minecraft:unbreaking",
-                "minecraft:mending",
                 "minecraft:protection",
                 "minecraft:feather_falling"
               ]
@@ -191,7 +183,6 @@
               "levels": 30,
               "options": [
                 "minecraft:unbreaking",
-                "minecraft:mending",
                 "minecraft:protection",
                 "minecraft:feather_falling"
               ]
@@ -207,7 +198,6 @@
               "levels": 30,
               "options": [
                 "minecraft:unbreaking",
-                "minecraft:mending",
                 "minecraft:protection",
                 "minecraft:feather_falling"
               ]
@@ -223,7 +213,6 @@
               "levels": 30,
               "options": [
                 "minecraft:unbreaking",
-                "minecraft:mending",
                 "minecraft:protection",
                 "minecraft:feather_falling"
               ]
@@ -239,7 +228,6 @@
               "levels": 30,
               "options": [
                 "minecraft:unbreaking",
-                "minecraft:mending",
                 "minecraft:protection",
                 "minecraft:feather_falling"
               ]
@@ -255,7 +243,6 @@
               "levels": 30,
               "options": [
                 "minecraft:unbreaking",
-                "minecraft:mending",
                 "minecraft:protection",
                 "minecraft:feather_falling"
               ]
@@ -333,8 +320,7 @@
             {
               "function": "minecraft:enchant_randomly",
               "options": [
-                "minecraft:unbreaking",
-                "minecraft:mending"
+                "minecraft:unbreaking"
               ]
             }
           ],

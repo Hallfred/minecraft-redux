@@ -204,7 +204,6 @@
               "levels": 30,
               "options": [
                 "minecraft:unbreaking",
-                "minecraft:mending",
                 "minecraft:protection",
                 "minecraft:feather_falling"
               ]
@@ -220,7 +219,6 @@
               "levels": 30,
               "options": [
                 "minecraft:unbreaking",
-                "minecraft:mending",
                 "minecraft:protection",
                 "minecraft:feather_falling"
               ]
@@ -236,7 +234,6 @@
               "levels": 30,
               "options": [
                 "minecraft:unbreaking",
-                "minecraft:mending",
                 "minecraft:protection",
                 "minecraft:feather_falling"
               ]
@@ -252,7 +249,6 @@
               "levels": 30,
               "options": [
                 "minecraft:unbreaking",
-                "minecraft:mending",
                 "minecraft:protection",
                 "minecraft:feather_falling"
               ]
@@ -268,7 +264,6 @@
               "levels": 30,
               "options": [
                 "minecraft:unbreaking",
-                "minecraft:mending",
                 "minecraft:protection",
                 "minecraft:feather_falling"
               ]
@@ -284,7 +279,6 @@
               "levels": 30,
               "options": [
                 "minecraft:unbreaking",
-                "minecraft:mending",
                 "minecraft:protection",
                 "minecraft:feather_falling"
               ]
@@ -301,7 +295,6 @@
               "levels": 30,
               "options": [
                 "minecraft:unbreaking",
-                "minecraft:mending",
                 "minecraft:protection",
                 "minecraft:feather_falling"
               ]
@@ -316,7 +309,6 @@
               "levels": 20,
               "options": [
                 "minecraft:unbreaking",
-                "minecraft:mending",
                 "minecraft:protection",
                 "minecraft:feather_falling"
               ]

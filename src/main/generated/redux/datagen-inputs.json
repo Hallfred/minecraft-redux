@@ -3,6 +3,6 @@
   "buildSrc/build.gradle": "b83a61993c6c906bd6b173abdecda011213ac9789950b70f85d88526d0b947af",
   "scripts/generate-advancements.mjs": "649bc28aafbc6bbdb5f8fcabc867851130da5fac623d92428df95a9c17b3e435",
   "src/client/java/com/haugen/redux/datagen": "09a8c0e3335bb0a83f0473f0bd6ec5104c553df4c402c3ddb11a258b1530248e",
-  "src/main/java": "fa3b3f31823fe24409be023c6740afb182cb39f31e02a968c7b7179c3b9b38bf",
-  "src/main/resources": "d3f3ade53252f8dbabaa32c0d96c17adbd098ea2bd6ebf163cb9b751ae4dd966"
+  "src/main/java": "0e05b07c25cec1852b55af745a1a21495d99d9cc525b5f98bdacf78c5b635b53",
+  "src/main/resources": "951327d7e3dfd3174fbe2880b83da8303e50a5b97dfa2f4b204c0d3f7180640b"
 }

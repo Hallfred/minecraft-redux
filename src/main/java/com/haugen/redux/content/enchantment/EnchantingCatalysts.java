@@ -25,8 +25,7 @@ public final class EnchantingCatalysts {
             Items.PUFFERFISH, Enchantments.RESPIRATION,
             Items.GLOWSTONE_DUST, Enchantments.FORTUNE,
             Items.SLIME_BALL, Enchantments.SILK_TOUCH,
-            Items.PHANTOM_MEMBRANE, Enchantments.UNBREAKING,
-            Items.GHAST_TEAR, Enchantments.MENDING
+            Items.OBSIDIAN, Enchantments.UNBREAKING
     );
 
     private EnchantingCatalysts() {

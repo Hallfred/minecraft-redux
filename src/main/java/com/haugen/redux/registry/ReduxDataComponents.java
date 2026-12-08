@@ -10,7 +10,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.codec.ByteBufCodecs;
 
 public final class ReduxDataComponents {
-    public static final DataComponentType<Integer> MENDING_REPAIR_TICKS = Registry.register(
+    // Kept for decoding stacks saved while passive repair was available.
+    private static final DataComponentType<Integer> MENDING_REPAIR_TICKS = Registry.register(
             BuiltInRegistries.DATA_COMPONENT_TYPE,
             MinecraftRedux.id("mending_repair_ticks"),
             DataComponentType.<Integer>builder()

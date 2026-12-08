@@ -3,6 +3,9 @@ package com.haugen.redux.mixin.purge;
 import com.haugen.redux.content.removal.ReduxContentRemovalPolicy;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import org.spongepowered.asm.mixin.Mixin;
@@ -19,6 +22,15 @@ public abstract class RemovedLootItemsMixin {
         boolean chestLoot = ((LootTable) (Object) this).getParamSet() == LootContextParamSets.CHEST;
         return stack -> {
             if (!ReduxContentRemovalPolicy.INSTANCE.removesItem(stack) && !(chestLoot && stack.is(Items.DIAMOND))) {
+                if (EnchantmentHelper.getEnchantmentsForCrafting(stack).keySet().stream()
+                        .anyMatch(holder -> holder.is(Enchantments.MENDING))) {
+                    var remaining = EnchantmentHelper.updateEnchantments(stack,
+                            mutable -> mutable.removeIf(holder -> holder.is(Enchantments.MENDING)));
+                    if (remaining.isEmpty() && stack.is(Items.ENCHANTED_BOOK)) {
+                        stack.remove(DataComponents.STORED_ENCHANTMENTS);
+                        stack = stack.transmuteCopy(Items.BOOK);
+                    }
+                }
                 output.accept(stack);
             }
         };

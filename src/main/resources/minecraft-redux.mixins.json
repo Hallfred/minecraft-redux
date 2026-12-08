@@ -24,7 +24,6 @@
     "SilverSwordDamageMixin",
     "ZombieArmorPiercingMixin",
     "ShieldDamageMixin",
-    "MendingExperienceOrbMixin",
     "SteelBlastingMixin",
     "SinglePoolElementAccessor",
     "StructureChorusCompatibilityMixin",

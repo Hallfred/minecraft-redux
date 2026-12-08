@@ -32,7 +32,6 @@
               "levels": 10,
               "options": [
                 "minecraft:unbreaking",
-                "minecraft:mending",
                 "minecraft:protection",
                 "minecraft:feather_falling"
               ]
