@@ -122,6 +122,14 @@ public class ReduxModelProvider extends FabricModelProvider {
                 TextureMapping.layer0(ResourceLocation.withDefaultNamespace("item/netherite_upgrade_smithing_template")), gen.output);
         var paddedShieldModel = new com.google.gson.JsonObject();
         paddedShieldModel.addProperty("parent", "minecraft:item/shield");
+        var blocking = new com.google.gson.JsonObject();
+        var predicate = new com.google.gson.JsonObject();
+        predicate.addProperty("blocking", 1);
+        blocking.add("predicate", predicate);
+        blocking.addProperty("model", "minecraft:item/shield_blocking");
+        var overrides = new com.google.gson.JsonArray();
+        overrides.add(blocking);
+        paddedShieldModel.add("overrides", overrides);
         gen.output.accept(MinecraftRedux.id("item/padded_shield"), () -> paddedShieldModel);
         ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(ReduxItems.DOGWHISTLE.get()),
                 TextureMapping.layer0(ResourceLocation.withDefaultNamespace("item/goat_horn")), gen.output);

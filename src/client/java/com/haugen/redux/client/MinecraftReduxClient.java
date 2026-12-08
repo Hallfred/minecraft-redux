@@ -38,6 +38,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.GrassColor;
 import net.minecraft.world.level.Level;
@@ -60,6 +61,9 @@ public class MinecraftReduxClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        ItemProperties.register(ReduxItems.PADDED_SHIELD.get(), ResourceLocation.withDefaultNamespace("blocking"),
+                (stack, level, holder, seed) ->
+                        holder != null && holder.isUsingItem() && holder.getUseItem() == stack ? 1.0F : 0.0F);
         ItemProperties.register(ReduxItems.DEPTHMETER.get(), MinecraftRedux.id("depth"),
                 (stack, level, holder, seed) -> {
                     if (holder == null || holder.level().dimension() != Level.OVERWORLD) return 0.0F;

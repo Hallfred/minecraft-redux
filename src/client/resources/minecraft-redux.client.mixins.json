@@ -18,6 +18,7 @@
     "AnvilMaterialScreenMixin",
     "ExperienceHudMixin",
     "TarnishedItemColorMixin",
+    "PaddedShieldRendererMixin",
     "SpearItemModelMixin",
     "SpearMovementMixin",
     "GoatRendererMixin",
