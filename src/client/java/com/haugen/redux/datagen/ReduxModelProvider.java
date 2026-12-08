@@ -123,6 +123,8 @@ public class ReduxModelProvider extends FabricModelProvider {
                 TextureMapping.layer0(ResourceLocation.withDefaultNamespace("item/goat_horn")), gen.output);
         ModelTemplates.FLAT_HANDHELD_ITEM.create(ModelLocationUtils.getModelLocation(com.haugen.redux.content.steel.SteelContent.MATTOCK),
                 TextureMapping.layer0(MinecraftRedux.id("item/steel/steel_mattock")), gen.output);
+        ModelTemplates.FLAT_HANDHELD_ITEM.create(ModelLocationUtils.getModelLocation(com.haugen.redux.content.steel.SteelContent.SCYTHE),
+                TextureMapping.layer0(MinecraftRedux.id("item/steel/steel_mattock")), gen.output);
         compoundBowModels(gen);
         for (var item : List.of(com.haugen.redux.content.steel.SteelContent.INGOT,
                 com.haugen.redux.content.steel.SteelContent.NUGGET,

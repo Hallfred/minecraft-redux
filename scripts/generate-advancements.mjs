@@ -58,7 +58,7 @@ add('silver_lining','Silver Lining','hot_topic','Obtain a Silver Ingot',ns+'silv
 add('monsters_bane',"Monster's Bane",'silver_lining','Kill an undead creature with a Silver Sword',ns+'silver_sword',-12,0,kill('#minecraft:undead',{player:{equipment:{mainhand:{items:[ns+'silver_sword']}}},killing_blow:{is_direct:true}}));
 add('steel_yourself','Steel Yourself','acquire_hardware','Produce a Steel Ingot',ns+'steel_ingot',-12,4,impossible());
 add('tools_of_the_trade','Tools of the Trade','steel_yourself','Craft any specialized Steel tool',ns+'steel_mattock',-14,4,{mattock:craft(ns+'steel_mattock'),bow:craft(ns+'compound_bow'),shears:craft('shears')});
-add('jack_of_all_trades','Jack of All Trades','tools_of_the_trade','Craft a Mattock, Compound Bow, Scythe, and Snow Shovel',ns+'compound_bow',-16,4,{mattock:craft(ns+'steel_mattock'),bow:craft(ns+'compound_bow'),scythe:impossible(),snow_shovel:impossible()},'challenge',true,true);
+add('jack_of_all_trades','Jack of All Trades','tools_of_the_trade','Craft a Mattock, Compound Bow, and Scythe',ns+'compound_bow',-16,4,{mattock:craft(ns+'steel_mattock'),bow:craft(ns+'compound_bow'),scythe:craft(ns+'scythe')},'challenge',true);
 add('on_a_rail','On a Rail','getting_serious','Travel at least 1,000 blocks from your starting point in one Minecart ride','rail',-10,6,impossible(),'challenge');
 add('digging_deeper','Digging Deeper','getting_serious','Descend below Y=-40','deepslate',-8,8,location({position:{y:{max:-40.00001}}}));
 add('diamonds','DIAMONDS!','digging_deeper','Obtain a Diamond','diamond',-10,8,inventory('diamond'),'goal');

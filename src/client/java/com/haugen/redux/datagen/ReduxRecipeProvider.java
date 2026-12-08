@@ -228,6 +228,10 @@ public class ReduxRecipeProvider extends FabricRecipeProvider {
                 .save(output, MinecraftRedux.id("iron_ingot_from_blasting_basalt_iron_ore"));
         var steel = com.haugen.redux.content.steel.SteelContent.INGOT;
         var nugget = com.haugen.redux.content.steel.SteelContent.NUGGET;
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, com.haugen.redux.content.steel.SteelContent.SCYTHE)
+                .pattern("III").pattern("  S").pattern(" S ")
+                .define('I', steel).define('S', Items.STICK)
+                .unlockedBy("has_steel_ingot", has(steel)).save(output, MinecraftRedux.id("scythe"));
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, com.haugen.redux.content.steel.SteelContent.MATTOCK)
                 .pattern("III").pattern("IS ").pattern(" S ")
                 .define('I', steel).define('S', Items.STICK)

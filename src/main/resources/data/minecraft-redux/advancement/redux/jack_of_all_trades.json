@@ -8,7 +8,7 @@
       "text": "Jack of All Trades"
     },
     "description": {
-      "text": "Craft a Mattock, Compound Bow, Scythe, and Snow Shovel (Coming soon)"
+      "text": "Craft a Mattock, Compound Bow, and Scythe"
     },
     "frame": "challenge",
     "show_toast": true,
@@ -29,12 +29,10 @@
       }
     },
     "scythe": {
-      "trigger": "minecraft:impossible",
-      "conditions": {}
-    },
-    "snow_shovel": {
-      "trigger": "minecraft:impossible",
-      "conditions": {}
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft-redux:scythe"
+      }
     }
   },
   "requirements": [
@@ -46,9 +44,6 @@
     ],
     [
       "scythe"
-    ],
-    [
-      "snow_shovel"
     ]
   ],
   "redux_position": [
