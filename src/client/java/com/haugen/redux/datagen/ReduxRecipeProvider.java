@@ -73,6 +73,12 @@ public class ReduxRecipeProvider extends FabricRecipeProvider {
                 .unlockedBy("has_flint", has(Items.FLINT))
                 .save(output, ResourceLocation.withDefaultNamespace("stone_hoe"));
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, Items.STONE_SHOVEL)
+                .pattern("F").pattern("S").pattern("S")
+                .define('F', Items.FLINT).define('S', Items.STICK)
+                .unlockedBy("has_flint", has(Items.FLINT))
+                .save(output, ResourceLocation.withDefaultNamespace("stone_shovel"));
+
         var blackBronze = BlackBronzeContent.INGOT;
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, blackBronze, 4)
                 .requires(Items.COPPER_INGOT, 3).requires(Items.GOLD_INGOT)
