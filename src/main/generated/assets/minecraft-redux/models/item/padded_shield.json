@@ -2,10 +2,10 @@
   "parent": "minecraft:item/shield",
   "overrides": [
     {
+      "model": "minecraft:item/shield_blocking",
       "predicate": {
         "blocking": 1
-      },
-      "model": "minecraft:item/shield_blocking"
+      }
     }
   ]
 }
