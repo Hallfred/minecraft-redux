@@ -6,6 +6,7 @@ import com.haugen.redux.content.drop.DropMobs;
 import com.haugen.redux.content.dye.DyeContent;
 import com.haugen.redux.content.ocean.AlligatorSpawning;
 import com.haugen.redux.content.ocean.NautilusContent;
+import com.haugen.redux.content.enchantment.Leeching;
 import com.haugen.redux.content.sightings.HerobrineSightings;
 import com.haugen.redux.content.spear.SpearContent;
 import com.haugen.redux.content.stone.StoneContent;
@@ -79,5 +80,6 @@ public class MinecraftRedux implements ModInitializer {
         com.haugen.redux.content.food.FoodContent.register();
         com.haugen.redux.content.food.FishingContent.register();
         VillageDefense.register();
+        Leeching.register();
     }
 }

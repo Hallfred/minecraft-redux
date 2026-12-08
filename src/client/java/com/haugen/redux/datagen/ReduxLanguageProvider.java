@@ -131,6 +131,7 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("subtitles.minecraft-redux.entity.zombie_nautilus.swim", "Zombie Nautilus swims");
         translationBuilder.add("block.minecraft-redux.dried_ghast", "Dried Ghast");
         translationBuilder.add("enchantment.minecraft-redux.lunge", "Lunge");
+        translationBuilder.add("enchantment.minecraft-redux.leeching", "Leeching");
         translationBuilder.add("item.minecraft-redux.diamond_spear", "Diamond Spear");
         translationBuilder.add("item.minecraft-redux.golden_spear", "Golden Spear");
         translationBuilder.add("item.minecraft-redux.iron_spear", "Iron Spear");

@@ -182,6 +182,7 @@
   "effect.minecraft-redux.reach": "Reach",
   "effect.minecraft-redux.reach.description": "Increases the range of block interactions.",
   "effect.minecraft-redux.siphoning": "Siphoning",
+  "enchantment.minecraft-redux.leeching": "Leeching",
   "enchantment.minecraft-redux.lunge": "Lunge",
   "entity.minecraft-redux.alligator": "Alligator",
   "entity.minecraft-redux.barnacle": "Barnacle",

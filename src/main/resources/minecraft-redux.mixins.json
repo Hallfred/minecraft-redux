@@ -29,6 +29,8 @@
     "ExperienceOrbRemovalMixin",
     "PlayerExperienceMixin",
     "SiphoningMilkMixin",
+    "LeechingSpawnerMixin",
+    "LeechingTrialSpawnerMixin",
     "SilverSwordDamageMixin",
     "ZombieArmorPiercingMixin",
     "ShieldDamageMixin",
