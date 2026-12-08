@@ -15,6 +15,8 @@ import net.minecraft.world.item.alchemy.Potion;
  */
 public final class ReduxPotions {
     public static final ResourcefulRegistry<Potion> POTIONS = ResourcefulRegistries.create(BuiltInRegistries.POTION, MinecraftRedux.MOD_ID);
+    public static final HolderRegistryEntry<Potion> RESTORATION = POTIONS.registerHolder("restoration",
+            () -> new Potion("restoration", new MobEffectInstance(ReduxStatusEffects.RESTORATION.holder(), 1)));
 
 
     public static final HolderRegistryEntry<Potion> REACHING = POTIONS.registerHolder("reaching", () -> new Potion("reaching", new MobEffectInstance(VersionedRegistryHolder.get(ReduxStatusEffects.REACH), 3600 * 20)));

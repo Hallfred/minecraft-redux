@@ -124,6 +124,11 @@ final class ReduxMobTranslations {
         builder.add("entity.minecraft-redux.penguin", "Penguin");
         builder.add("effect.minecraft-redux.glide", "Glide");
         builder.add("effect.minecraft-redux.siphoning", "Siphoning");
+        builder.add("effect.minecraft-redux.restoration", "Restoration");
+        builder.add("item.minecraft.potion.effect.restoration", "Potion of Restoration");
+        builder.add("item.minecraft.splash_potion.effect.restoration", "Splash Potion of Restoration");
+        builder.add("item.minecraft.lingering_potion.effect.restoration", "Lingering Potion of Restoration");
+        builder.add("item.minecraft.tipped_arrow.effect.restoration", "Arrow of Restoration");
         builder.add("effect.minecraft-redux.glide.description", "Makes all blocks as slippery as ice.");
         builder.add("effect.minecraft-redux.penguins_glide", "Penguin's Glide");
         builder.add("effect.minecraft-redux.penguins_glide.description", "Increases the speed of boats.");

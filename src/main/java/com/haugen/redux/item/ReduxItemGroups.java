@@ -83,6 +83,7 @@ public final class ReduxItemGroups {
                     ReduxItems.PENGUIN_FEATHER,
                     ReduxItems.CRAB_CLAW,
                     ReduxItems.CLOTH,
+                    ReduxItems.WHITE_ROOT,
                     ReduxItems.ENDER_QUARTZ,
                     ReduxItems.ASH,
                     ReduxItems.ALLIGATOR_SCUTE,

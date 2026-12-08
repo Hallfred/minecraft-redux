@@ -104,6 +104,8 @@ public class ReduxModelProvider extends FabricModelProvider {
             ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(item),
                     TextureMapping.layer0(MinecraftRedux.id("item/titanium/" + name)), gen.output);
         }
+        ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(ReduxItems.WHITE_ROOT.get()),
+                TextureMapping.layer0(ResourceLocation.withDefaultNamespace("block/hanging_roots")), gen.output);
         ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(ReduxItems.ENDER_QUARTZ.get()),
                 TextureMapping.layer0(ResourceLocation.withDefaultNamespace("item/quartz")), gen.output);
         ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(ReduxItems.CLOTH.get()),

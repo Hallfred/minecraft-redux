@@ -10,6 +10,7 @@ import net.minecraft.world.item.alchemy.Potions;
  */
 public final class ReduxRecipes {
     public static void registerBrewingRecipes(RegisterBrewingRecipesEvent event) {
+        event.registrator().accept(Potions.AWKWARD, ReduxItems.WHITE_ROOT.get(), ReduxPotions.RESTORATION.holder());
         event.registrator().accept(Potions.AWKWARD, ReduxItems.CRAB_CLAW.get(), VersionedRegistryHolder.get(ReduxPotions.REACHING));
         event.registrator().accept(VersionedRegistryHolder.get(ReduxPotions.REACHING), Items.REDSTONE, VersionedRegistryHolder.get(ReduxPotions.LONG_REACHING));
         event.registrator().accept(VersionedRegistryHolder.get(ReduxPotions.REACHING), Items.GLOWSTONE_DUST, VersionedRegistryHolder.get(ReduxPotions.STRONG_REACHING));
