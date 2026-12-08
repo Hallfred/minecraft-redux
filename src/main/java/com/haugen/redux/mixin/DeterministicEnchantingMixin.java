@@ -1,23 +1,34 @@
 package com.haugen.redux.mixin;
 
 import com.haugen.redux.content.enchantment.EnchantingCatalysts;
+import net.minecraft.advancements.CriteriaTriggers;
 import java.util.Arrays;
-import java.util.List;
-import net.minecraft.core.RegistryAccess;
+import java.util.Optional;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.stats.Stats;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.EnchantmentMenu;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.EnchantingTableBlock;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -28,7 +39,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(EnchantmentMenu.class)
-public abstract class DeterministicEnchantingMixin {
+public abstract class DeterministicEnchantingMixin extends AbstractContainerMenu {
     @Shadow @Final private Container enchantSlots;
     @Shadow @Final private ContainerLevelAccess access;
     @Shadow @Final private DataSlot enchantmentSeed;
@@ -38,7 +49,10 @@ public abstract class DeterministicEnchantingMixin {
 
     @Unique private Container redux$catalystContainer;
     @Unique private int redux$catalystSlot = -1;
-    @Unique private int redux$enchantmentPower;
+
+    protected DeterministicEnchantingMixin(MenuType<?> type, int containerId) {
+        super(type, containerId);
+    }
 
     @Inject(method = "<init>(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/inventory/ContainerLevelAccess;)V", at = @At("RETURN"))
     private void redux$addCatalystSlot(int containerId, Inventory inventory, ContainerLevelAccess access,
@@ -60,110 +74,87 @@ public abstract class DeterministicEnchantingMixin {
         }).index;
     }
 
-    @Inject(method = "slotsChanged", at = @At("HEAD"))
-    private void redux$seedOffers(Container container, CallbackInfo ci) {
-        if (container != this.enchantSlots) return;
-        ItemStack item = this.enchantSlots.getItem(0);
-        ItemStack catalyst = this.redux$getCatalyst();
-        if (item.isEmpty() || catalyst.isEmpty()) return;
-
-        int seed = 31 * BuiltInRegistries.ITEM.getId(item.getItem())
-                + BuiltInRegistries.ITEM.getId(catalyst.getItem());
-        seed = 31 * seed + item.getDamageValue();
-        seed = 31 * seed + item.getEnchantments().hashCode();
-        this.enchantmentSeed.set(seed);
-    }
-
-    @Inject(method = "slotsChanged", at = @At("RETURN"))
+    @Inject(method = "slotsChanged", at = @At("HEAD"), cancellable = true)
     private void redux$updateOffers(Container container, CallbackInfo ci) {
         if (container != this.enchantSlots) return;
-        ItemStack item = this.enchantSlots.getItem(0);
-        ItemStack catalyst = this.redux$getCatalyst();
-        if (item.isEmpty() || catalyst.isEmpty()) {
-            this.redux$clearOffers();
-            return;
-        }
-
-        this.redux$enchantmentPower = this.costs[2];
+        ci.cancel();
         this.access.execute((level, pos) -> {
-            RegistryAccess registryAccess = level.registryAccess();
-            for (int offer = 0; offer < this.costs.length; offer++) {
-                if (this.costs[offer] <= 0) {
-                    this.enchantClue[offer] = -1;
-                    this.levelClue[offer] = -1;
-                    continue;
-                }
-                var result = EnchantingCatalysts.getOffer(registryAccess, item, catalyst, offer,
-                        this.redux$enchantmentPower);
-                if (result.isEmpty()) {
-                    this.costs[offer] = 0;
-                    this.enchantClue[offer] = -1;
-                    this.levelClue[offer] = -1;
-                } else {
-                    EnchantmentInstance enchantment = result.get();
-                    this.enchantClue[offer] = registryAccess.registryOrThrow(Registries.ENCHANTMENT)
-                            .getId(enchantment.enchantment.value());
-                    this.levelClue[offer] = enchantment.level;
+            var item = this.enchantSlots.getItem(0);
+            var medium = this.enchantSlots.getItem(1);
+            var catalyst = this.redux$getCatalyst();
+            Arrays.fill(this.costs, 0);
+            Arrays.fill(this.enchantClue, -1);
+            Arrays.fill(this.levelClue, -1);
+            if (!item.isEmpty() && !catalyst.isEmpty() && EnchantingCatalysts.isMedium(medium)) {
+                this.enchantmentSeed.set(31 * BuiltInRegistries.ITEM.getId(item.getItem())
+                        + BuiltInRegistries.ITEM.getId(catalyst.getItem()));
+                int shelves = redux$bookshelves(level, pos);
+                var registry = level.registryAccess().registryOrThrow(Registries.ENCHANTMENT);
+                for (int row = 0; row < this.costs.length; row++) {
+                    var offer = EnchantingCatalysts.getOffer(level.registryAccess(), item, catalyst, medium, row, shelves);
+                    if (offer.isEmpty()) continue;
+                    var enchantment = offer.get();
+                    this.costs[row] = enchantment.level;
+                    this.enchantClue[row] = registry.getId(enchantment.enchantment.value());
+                    this.levelClue[row] = enchantment.level;
                 }
             }
+            ((EnchantmentMenu) (Object) this).broadcastChanges();
         });
     }
 
-    @Inject(method = "getEnchantmentList", at = @At("HEAD"), cancellable = true)
-    private void redux$makeOfferDeterministic(RegistryAccess registryAccess, ItemStack item, int offer, int power,
-                                               CallbackInfoReturnable<List<EnchantmentInstance>> cir) {
-        var result = EnchantingCatalysts.getOffer(registryAccess, item, this.redux$getCatalyst(), offer,
-                this.redux$enchantmentPower);
-        cir.setReturnValue(result.<List<EnchantmentInstance>>map(List::of).orElseGet(List::of));
-    }
-
     @Inject(method = "clickMenuButton", at = @At("HEAD"), cancellable = true)
-    private void redux$applyDeterministicOffer(Player player, int offer, CallbackInfoReturnable<Boolean> cir) {
-        if (offer < 0 || offer > 2) return;
+    private void redux$applyDeterministicOffer(Player player, int row, CallbackInfoReturnable<Boolean> cir) {
+        var menu = (EnchantmentMenu) (Object) this;
+        if (row < 0 || row >= this.costs.length || this.costs[row] <= 0) {
+            cir.setReturnValue(false);
+            return;
+        }
         if (player.level().isClientSide()) {
             cir.setReturnValue(true);
             return;
         }
 
-        ItemStack item = this.enchantSlots.getItem(0);
-        ItemStack lapis = this.enchantSlots.getItem(1);
-        ItemStack catalyst = this.redux$getCatalyst();
-        if (this.costs[offer] <= 0 || lapis.isEmpty() || item.isEmpty() || catalyst.isEmpty()) {
+        var item = this.enchantSlots.getItem(0);
+        var medium = this.enchantSlots.getItem(1);
+        var catalyst = this.redux$getCatalyst();
+        Optional<EnchantmentInstance> result = this.access.evaluate((level, pos) ->
+                EnchantingCatalysts.getOffer(level.registryAccess(), item, catalyst, medium, row, redux$bookshelves(level, pos)),
+                Optional.empty());
+        var registry = player.registryAccess().registryOrThrow(Registries.ENCHANTMENT);
+        if (!menu.stillValid(player) || result.isEmpty() || result.get().level != this.levelClue[row]
+                || registry.getId(result.get().enchantment.value()) != this.enchantClue[row]) {
+            menu.slotsChanged(this.enchantSlots);
             cir.setReturnValue(false);
             return;
         }
 
-        var result = EnchantingCatalysts.getOffer(player.registryAccess(), item, catalyst, offer,
-                this.redux$enchantmentPower);
-        if (result.isEmpty()) {
-            cir.setReturnValue(false);
-            return;
-        }
-
-        EnchantmentInstance enchantment = result.get();
-        ItemStack enchantedItem = item;
-        if (item.is(Items.BOOK)) {
-            ItemStack enchantedBook = net.minecraft.world.item.EnchantedBookItem.createForEnchantment(enchantment);
-            enchantedItem = enchantedBook;
-            item.shrink(1);
-            if (item.isEmpty()) {
-                this.enchantSlots.setItem(0, enchantedBook);
-            } else {
-                this.enchantSlots.setChanged();
-                player.getInventory().placeItemBackInInventory(enchantedBook);
-            }
-        } else {
-            item.enchant(enchantment.enchantment, enchantment.level);
-            this.enchantSlots.setChanged();
-        }
-
-        lapis.shrink(1);
-        this.enchantSlots.setChanged();
+        var enchantment = result.get();
+        var output = item.is(Items.BOOK) ? item.transmuteCopy(Items.ENCHANTED_BOOK) : item.copy();
+        var enchantments = new ItemEnchantments.Mutable(EnchantmentHelper.getEnchantmentsForCrafting(item));
+        enchantments.set(enchantment.enchantment, enchantment.level);
+        EnchantmentHelper.setEnchantments(output, enchantments.toImmutable());
+        medium.shrink(1);
         catalyst.shrink(1);
-        this.redux$catalystContainer.setChanged();
+        this.enchantSlots.setItem(0, output);
         player.awardStat(Stats.ENCHANT_ITEM);
-        ((EnchantmentMenu) (Object) this).broadcastChanges();
+        if (player instanceof ServerPlayer serverPlayer) CriteriaTriggers.ENCHANTED_ITEM.trigger(serverPlayer, output, 1);
         cir.setReturnValue(true);
+    }
+
+    @Unique
+    private static int redux$bookshelves(Level level, BlockPos pos) {
+        int shelves = 0;
+        for (var offset : EnchantingTableBlock.BOOKSHELF_OFFSETS) {
+            if (EnchantingTableBlock.isValidBookShelf(level, pos, offset)) shelves++;
+        }
+        return Math.min(shelves, 15);
+    }
+
+    @WrapOperation(method = "quickMoveStack", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/item/ItemStack;is(Lnet/minecraft/world/item/Item;)Z"))
+    private boolean redux$quickMoveMedium(ItemStack stack, Item lapis, Operation<Boolean> original) {
+        return EnchantingCatalysts.isMedium(stack);
     }
 
     @Inject(method = "quickMoveStack", at = @At("HEAD"), cancellable = true)
@@ -201,8 +192,7 @@ public abstract class DeterministicEnchantingMixin {
     @Inject(method = "removed", at = @At("HEAD"))
     private void redux$returnCatalyst(Player player, CallbackInfo ci) {
         if (player.level().isClientSide() || this.redux$catalystContainer == null) return;
-        ItemStack catalyst = this.redux$catalystContainer.removeItemNoUpdate(0);
-        if (!catalyst.isEmpty()) player.getInventory().placeItemBackInInventory(catalyst);
+        this.clearContainer(player, this.redux$catalystContainer);
     }
 
     @Unique
@@ -210,11 +200,4 @@ public abstract class DeterministicEnchantingMixin {
         return this.redux$catalystContainer == null ? ItemStack.EMPTY : this.redux$catalystContainer.getItem(0);
     }
 
-    @Unique
-    private void redux$clearOffers() {
-        this.redux$enchantmentPower = 0;
-        Arrays.fill(this.costs, 0);
-        Arrays.fill(this.enchantClue, -1);
-        Arrays.fill(this.levelClue, -1);
-    }
 }

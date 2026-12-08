@@ -57,6 +57,7 @@ public class ReduxLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(TitaniumContent.LEGGINGS, "Titanium Leggings");
         translationBuilder.add(TitaniumContent.BOOTS, "Titanium Boots");
         translationBuilder.add(ReduxItems.CLOTH.get(), "Cloth");
+        translationBuilder.add(ReduxItems.ENDER_QUARTZ.get(), "Ender Quartz");
         translationBuilder.add(ReduxItems.ASH.get(), "Ash");
         translationBuilder.add(ReduxItems.DEPTHMETER.get(), "Depthmeter");
         translationBuilder.add(ReduxItems.RAW_SILVER.get(), "Raw Silver");

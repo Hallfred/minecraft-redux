@@ -1,9 +1,13 @@
 package com.haugen.redux.mixin;
 
+import com.haugen.redux.content.enchantment.EnchantingCatalysts;
 import com.haugen.redux.screen.AnvilRepairMenuAccess;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.sugar.Local;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.Container;
@@ -17,6 +21,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import org.spongepowered.asm.mixin.Final;
@@ -39,10 +44,20 @@ public abstract class AnvilRepairMixin implements AnvilRepairMenuAccess {
             target = "Lnet/minecraft/world/item/enchantment/EnchantmentHelper;getEnchantmentsForCrafting(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/item/enchantment/ItemEnchantments;",
             ordinal = 1))
     private ItemEnchantments redux$excludeMendingTransfer(ItemEnchantments additions) {
+        AnvilMenu menu = (AnvilMenu) (Object) this;
+        if (!EnchantingCatalysts.mayEnchant(menu.getSlot(AnvilMenu.INPUT_SLOT).getItem())) return ItemEnchantments.EMPTY;
         if (additions.keySet().stream().noneMatch(holder -> holder.is(Enchantments.MENDING))) return additions;
         var filtered = new ItemEnchantments.Mutable(additions);
         filtered.removeIf(holder -> holder.is(Enchantments.MENDING));
         return filtered.toImmutable();
+    }
+
+    @WrapOperation(method = "createResult", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/item/enchantment/Enchantment;getMaxLevel()I"))
+    private int redux$allowQuartzTransfers(Enchantment enchantment, Operation<Integer> original,
+            @Local ItemEnchantments.Mutable current, @Local Object2IntMap.Entry<Holder<Enchantment>> donor) {
+        int highestInput = Math.max(current.getLevel(donor.getKey()), donor.getIntValue());
+        return Math.max(original.call(enchantment), Math.min(highestInput, EnchantingCatalysts.extendedCap(donor.getKey())));
     }
 
     @Inject(method = "<init>(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/inventory/ContainerLevelAccess;)V",

@@ -21,6 +21,7 @@
     "ElytraRepairMixin",
     "ItemCombinerMenuFeeMixin",
     "DeterministicEnchantingMixin",
+    "EnchantingMediumSlotMixin",
     "SilverSwordDamageMixin",
     "ZombieArmorPiercingMixin",
     "ShieldDamageMixin",

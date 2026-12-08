@@ -60,6 +60,7 @@ public final class ReduxWorldgenValidation {
 			bindTags(resources, registries.registryOrThrow(Registries.BIOME), "tags/worldgen/biome");
 			bindTags(resources, registries.registryOrThrow(Registries.STRUCTURE), "tags/worldgen/structure");
 			ReduxContentValidation.verify(resources, registries);
+			verifyEnchantingMedia(registries);
 			var storage = net.minecraft.world.level.storage.LevelStorageSource.createDefault(reports.resolve("template-validation"));
 			try (var access = storage.createAccess("structures")) {
 				var templates = new net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager(resources,
@@ -75,6 +76,21 @@ public final class ReduxWorldgenValidation {
 			for (long seed : new long[]{1, 8675309, -2026}) {
 				verifyColumns(registries, NoiseGeneratorSettings.OVERWORLD, seed);
 			}
+		}
+	}
+
+	private static void verifyEnchantingMedia(RegistryAccess registries) {
+		var book = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BOOK);
+		var obsidian = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.OBSIDIAN);
+		var rabbitFoot = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.RABBIT_FOOT);
+		var lapis = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.LAPIS_LAZULI);
+		var quartz = new net.minecraft.world.item.ItemStack(com.haugen.redux.registry.ReduxItems.ENDER_QUARTZ.get());
+		var lapisOffer = com.haugen.redux.content.enchantment.EnchantingCatalysts.getOffer(registries, book, obsidian, lapis, 2, 15);
+		var quartzOffer = com.haugen.redux.content.enchantment.EnchantingCatalysts.getOffer(registries, book, obsidian, quartz, 2, 15);
+		if (lapisOffer.orElseThrow().level != 3 || quartzOffer.orElseThrow().level != 5
+				|| com.haugen.redux.content.enchantment.EnchantingCatalysts.getOffer(registries, book, obsidian, quartz, 2, 14).isPresent()
+				|| com.haugen.redux.content.enchantment.EnchantingCatalysts.getOffer(registries, book, rabbitFoot, quartz, 2, 15).isPresent()) {
+			throw new IllegalStateException("Unexpected lapis or Ender Quartz offer");
 		}
 	}
 

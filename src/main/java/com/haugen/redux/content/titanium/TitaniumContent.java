@@ -27,7 +27,7 @@ public final class TitaniumContent {
         public float getSpeed() { return Tiers.DIAMOND.getSpeed(); }
         public float getAttackDamageBonus() { return Tiers.DIAMOND.getAttackDamageBonus(); }
         public TagKey<Block> getIncorrectBlocksForDrops() { return BlockTags.INCORRECT_FOR_DIAMOND_TOOL; }
-        public int getEnchantmentValue() { return 15; }
+        public int getEnchantmentValue() { return 0; }
         public Ingredient getRepairIngredient() { return Ingredient.of(INGOT); }
     };
 
