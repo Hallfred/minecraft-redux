@@ -23,6 +23,10 @@ public final class ReduxDataComponents {
             BuiltInRegistries.DATA_COMPONENT_TYPE, MinecraftRedux.id("village_property"),
             DataComponentType.<UUID>builder().persistent(UUIDUtil.CODEC)
                     .networkSynchronized(UUIDUtil.STREAM_CODEC).build());
+    public static final DataComponentType<Boolean> TARNISHED = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE, MinecraftRedux.id("tarnished"),
+            DataComponentType.<Boolean>builder().persistent(Codec.BOOL)
+                    .networkSynchronized(ByteBufCodecs.BOOL).build());
 
     private ReduxDataComponents() {
     }

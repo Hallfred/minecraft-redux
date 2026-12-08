@@ -1,6 +1,8 @@
 package com.haugen.redux.mixin;
 
 import com.haugen.redux.content.enchantment.EnchantingCatalysts;
+import com.haugen.redux.item.TarnishedEquipment;
+import com.haugen.redux.registry.ReduxDataComponents;
 import com.haugen.redux.screen.AnvilRepairMenuAccess;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -10,6 +12,8 @@ import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.StringUtil;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -24,6 +28,7 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -36,9 +41,33 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(AnvilMenu.class)
 public abstract class AnvilRepairMixin implements AnvilRepairMenuAccess {
     @Shadow @Final private DataSlot cost;
+    @Shadow private int repairItemCountCost;
+    @Shadow @Nullable private String itemName;
 
     @Unique private Container redux$feeContainer;
     @Unique private int redux$feeSlotIndex = -1;
+
+    @Inject(method = "createResult", at = @At("HEAD"), cancellable = true)
+    private void redux$restoreTarnishedEquipment(CallbackInfo ci) {
+        AnvilMenu menu = (AnvilMenu) (Object) this;
+        ItemStack input = menu.getSlot(AnvilMenu.INPUT_SLOT).getItem();
+        ItemStack material = menu.getSlot(AnvilMenu.ADDITIONAL_SLOT).getItem();
+        if (input.getCount() != 1 || !TarnishedEquipment.isTarnished(input) || material.isEmpty()
+                || !input.getItem().isValidRepairItem(input, material)) return;
+
+        ItemStack restored = input.copy();
+        restored.remove(ReduxDataComponents.TARNISHED);
+        restored.remove(DataComponents.REPAIR_COST);
+        if (this.itemName != null && !this.itemName.equals(input.getHoverName().getString())) {
+            if (StringUtil.isBlank(this.itemName)) restored.remove(DataComponents.CUSTOM_NAME);
+            else restored.set(DataComponents.CUSTOM_NAME, Component.literal(this.itemName));
+        }
+        this.repairItemCountCost = 1;
+        this.cost.set(1);
+        menu.getSlot(AnvilMenu.RESULT_SLOT).set(restored);
+        menu.broadcastChanges();
+        ci.cancel();
+    }
 
     @ModifyExpressionValue(method = "createResult", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/item/enchantment/EnchantmentHelper;getEnchantmentsForCrafting(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/item/enchantment/ItemEnchantments;",
@@ -109,9 +138,11 @@ public abstract class AnvilRepairMixin implements AnvilRepairMenuAccess {
         if (!result.isEmpty()) {
             result.remove(DataComponents.REPAIR_COST);
             ItemStack input = menu.getSlot(AnvilMenu.INPUT_SLOT).getItem();
+            ItemStack additional = menu.getSlot(AnvilMenu.ADDITIONAL_SLOT).getItem();
+            if (input.is(additional.getItem())) TarnishedEquipment.carryTarnish(result, input, additional);
             boolean enchantmentsChanged = !EnchantmentHelper.getEnchantmentsForCrafting(result)
                     .equals(EnchantmentHelper.getEnchantmentsForCrafting(input));
-            boolean unusedBook = menu.getSlot(AnvilMenu.ADDITIONAL_SLOT).getItem().has(DataComponents.STORED_ENCHANTMENTS)
+            boolean unusedBook = additional.has(DataComponents.STORED_ENCHANTMENTS)
                     && !enchantmentsChanged;
             if (unusedBook || result.getCount() > 1 && enchantmentsChanged) {
                 output.set(ItemStack.EMPTY);

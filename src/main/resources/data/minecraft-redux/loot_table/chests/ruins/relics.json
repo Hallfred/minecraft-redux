@@ -75,6 +75,23 @@
         },
         {
           "type": "minecraft:item",
+          "name": "minecraft:golden_sword",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft-redux:tarnished": true
+              }
+            },
+            {
+              "function": "minecraft:set_damage",
+              "damage": 0.45
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:diamond",
           "weight": 1
         }

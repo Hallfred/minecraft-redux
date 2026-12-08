@@ -17,6 +17,7 @@
     "DeterministicEnchantingScreenMixin",
     "AnvilMaterialScreenMixin",
     "ExperienceHudMixin",
+    "TarnishedItemColorMixin",
     "SpearItemModelMixin",
     "SpearMovementMixin",
     "GoatRendererMixin",
