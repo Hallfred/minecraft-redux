@@ -18,7 +18,6 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -105,15 +104,6 @@ public final class CreakingHeartBlock extends RotatedPillarBlock implements Enti
     @Override
     protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
         return level.getBlockEntity(pos) instanceof Heart heart ? heart.signal : 0;
-    }
-
-    @Override
-    public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state, BlockEntity blockEntity,
-                              ItemStack tool) {
-        super.playerDestroy(level, player, pos, state, blockEntity, tool);
-        if (level instanceof ServerLevel server && state.getValue(NATURAL)) {
-            popExperience(server, pos, 20 + server.random.nextInt(5));
-        }
     }
 
     public static final class Heart extends BlockEntity {

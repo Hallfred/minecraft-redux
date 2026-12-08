@@ -450,11 +450,6 @@ public class CrabEntity extends Animal implements FlyingAnimal, AnimatedEntity {
         this.setHasEgg(true);
         this.resetLove();
         mate.resetLove();
-        RandomSource random = this.getRandom();
-
-        if (VersionedGameRulesProvider.getBoolean(this, VersionedGameRulesProvider.MOB_DROPS)) {
-            this.level().addFreshEntity(new ExperienceOrb(this.level(), this.getX(), this.getY(), this.getZ(), random.nextInt(7) + 1));
-        }
     }
 
     @Nullable

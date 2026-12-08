@@ -1,5 +1,7 @@
 {
   "entities": [
+    "minecraft:experience_orb",
+    "minecraft:experience_bottle",
     "minecraft:glow_squid",
     "minecraft:glow_item_frame",
     "minecraft:endermite",
@@ -125,6 +127,7 @@
     "minecraft:deepslate_copper_ore"
   ],
   "items": [
+    "minecraft:experience_bottle",
     "minecraft:glow_ink_sac",
     "minecraft:glow_item_frame",
     "minecraft:acacia_boat",

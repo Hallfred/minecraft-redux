@@ -16,6 +16,7 @@
     "SpearInputMixin",
     "DeterministicEnchantingScreenMixin",
     "AnvilMaterialScreenMixin",
+    "ExperienceHudMixin",
     "SpearItemModelMixin",
     "SpearMovementMixin",
     "GoatRendererMixin",

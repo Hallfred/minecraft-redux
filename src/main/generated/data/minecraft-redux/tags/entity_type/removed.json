@@ -10,6 +10,14 @@
       "required": false
     },
     {
+      "id": "minecraft:experience_bottle",
+      "required": false
+    },
+    {
+      "id": "minecraft:experience_orb",
+      "required": false
+    },
+    {
       "id": "minecraft:glow_item_frame",
       "required": false
     },

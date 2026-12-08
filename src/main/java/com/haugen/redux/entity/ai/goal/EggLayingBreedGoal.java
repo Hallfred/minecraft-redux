@@ -4,11 +4,8 @@ import com.haugen.redux.entity.base.EggLayingAnimal;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.ai.goal.BreedGoal;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.level.GameRules;
 
 public class EggLayingBreedGoal<T extends Animal & EggLayingAnimal> extends BreedGoal {
     private final T animal;
@@ -40,9 +37,5 @@ public class EggLayingBreedGoal<T extends Animal & EggLayingAnimal> extends Bree
         this.animal.setHasEgg(true);
         this.animal.resetLove();
         this.partner.resetLove();
-        RandomSource randomSource = this.animal.getRandom();
-        if (this.level.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
-            this.level.addFreshEntity(new ExperienceOrb(this.level, this.animal.getX(), this.animal.getY(), this.animal.getZ(), randomSource.nextInt(7) + 1));
-        }
     }
 }

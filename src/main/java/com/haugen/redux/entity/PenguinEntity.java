@@ -1,6 +1,5 @@
 package com.haugen.redux.entity;
 
-import com.haugen.redux.compat.version.VersionedGameRulesProvider;
 import com.haugen.redux.compat.version.VersionedNbt;
 import com.haugen.redux.compat.version.VersionedProfilerProvider;
 import com.haugen.redux.entity.ai.brain.PenguinBrain;
@@ -307,11 +306,6 @@ public final class PenguinEntity extends Animal {
         this.setHasEgg(true);
         this.resetLove();
         mate.resetLove();
-        RandomSource random = this.getRandom();
-
-        if (VersionedGameRulesProvider.getBoolean(this, VersionedGameRulesProvider.MOB_DROPS)) {
-            this.level().addFreshEntity(new ExperienceOrb(this.level(), this.getX(), this.getY(), this.getZ(), random.nextInt(7) + 1));
-        }
     }
 
     @Override
