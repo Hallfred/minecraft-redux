@@ -63,6 +63,7 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         ANCIENT_OAK(Stage.VEGETATION);
         public final Stage stage;
         Component(Stage stage) { this.stage = stage; }
+        public boolean singleCenter() { return stage == Stage.POOLS || this == ANCIENT_OAK; }
         @Override public String getSerializedName() { return name().toLowerCase(java.util.Locale.ROOT); }
         public static final Codec<Component> CODEC = StringRepresentable.fromEnum(Component::values);
     }
@@ -86,15 +87,17 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
                 && context.chunkGenerator() instanceof net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator
                 && !LandscapeTerrain.active()) return true;
         RandomSource random = context.random();
-        int x0 = context.origin().getX() & ~15, z0 = context.origin().getZ() & ~15;
+        if (component.stage == Stage.VEGETATION && !component.singleCenter()) {
+            var pos = context.origin();
+            if (pos.getY() >= config.maxHeight() || StructureClearance.blocksOrigin(level, pos)
+                    || random.nextFloat() >= config.chance()) return false;
+            decorate(level, pos, component, random, new LandscapeNoise(level.getSeed()), context.chunkGenerator());
+            return true;
+        }
         LandscapeNoise noise = new LandscapeNoise(level.getSeed());
         var allowed = SurfaceFeatureBiomes.matching(context);
-        var edge = component == Component.WETLAND_CHANNELS ? SurfaceFeatureBiomes.family(context) : allowed;
-        int blendRadius = LandscapeHeight.blendRadius(component);
-        java.util.function.ToDoubleFunction<BlockPos> edgeWeight = blendRadius == 0 ? pos -> 1
-                : edge.edgeWeights(x0, z0, context.origin().getY(), blendRadius);
-        if (component.stage == Stage.POOLS || component == Component.ANCIENT_OAK) {
-            BlockPos center = groundSurface(level, x0 + 4 + random.nextInt(8), z0 + 4 + random.nextInt(8));
+        if (component.singleCenter()) {
+            BlockPos center = context.origin();
             if (StructureClearance.blocksOrigin(level, center) || !allowed.test(center) || random.nextFloat() >= config.chance()) return false;
             switch (component) {
                 case LIMESTONE_SPRING, GEOTHERMAL_SPRING -> spring(level, center, component == Component.GEOTHERMAL_SPRING, noise, allowed);
@@ -113,19 +116,19 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
             }
             return true;
         }
+        int x0 = context.origin().getX() & ~15, z0 = context.origin().getZ() & ~15;
+        var edge = component == Component.WETLAND_CHANNELS ? SurfaceFeatureBiomes.family(context) : allowed;
+        int blendRadius = LandscapeHeight.blendRadius(component);
+        java.util.function.ToDoubleFunction<BlockPos> edgeWeight = blendRadius == 0 ? pos -> 1
+                : edge.edgeWeights(x0, z0, context.origin().getY(), blendRadius);
         for (int x = x0; x < x0 + 16; x++) for (int z = z0; z < z0 + 16; z++) {
-            // Channels and hills change the surface without updating the pre-feature
-            // heightmap. Their soil and flooding passes must follow the carved floor.
-            BlockPos pos = component.stage == Stage.TERRAIN
-                    && component != Component.PEAT_SOIL && component != Component.WETLAND_MUD
+            // Soil follows the carved floor even before worldgen heightmaps are rebuilt.
+            BlockPos pos = component != Component.PEAT_SOIL && component != Component.WETLAND_MUD
                     ? level.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR_WG, new BlockPos(x, 0, z))
                     : groundSurface(level, x, z);
             if (!allowed.test(pos) || StructureClearance.blocksOrigin(level, pos)) continue;
-            if (component.stage == Stage.TERRAIN) {
-                double supportWeight = StructureClearance.landformWeight(level, pos);
-                if (supportWeight > 0) terrain(level, pos, config, noise, edgeWeight.applyAsDouble(pos) * supportWeight);
-            } else if (pos.getY() < config.maxHeight() && random.nextFloat() < config.chance())
-                decorate(level, pos, component, random, noise, context.chunkGenerator());
+            double supportWeight = StructureClearance.landformWeight(level, pos);
+            if (supportWeight > 0) terrain(level, pos, config, noise, edgeWeight.applyAsDouble(pos) * supportWeight);
         }
         return true;
     }
@@ -294,7 +297,7 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         }
     }
 
-    static BlockPos groundSurface(WorldGenLevel level, int x, int z) {
+    public static BlockPos groundSurface(WorldGenLevel level, int x, int z) {
         // Decoration must use the updated terrain, not the pre-feature worldgen heightmap.
         BlockPos pos = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
         while (pos.getY() > level.getMinBuildHeight()) {

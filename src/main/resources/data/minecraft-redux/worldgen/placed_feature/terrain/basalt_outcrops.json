@@ -1,4 +1,8 @@
 {
   "feature": "minecraft-redux:terrain/basalt_outcrops",
-  "placement": []
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
 }

@@ -1,4 +1,8 @@
 {
   "feature": "minecraft-redux:terrain/wetland_channels",
-  "placement": []
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
 }

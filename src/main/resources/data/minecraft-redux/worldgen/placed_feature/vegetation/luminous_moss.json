@@ -1,4 +1,11 @@
 {
   "feature": "minecraft-redux:vegetation/luminous_moss",
-  "placement": []
+  "placement": [
+    {
+      "type": "minecraft-redux:landscape_surface"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
 }

@@ -1,12 +1,13 @@
 package com.haugen.redux.worldgen;
 
+import static com.haugen.redux.worldgen.LandscapeBiomes.Surface.lowerQuart;
+
 import java.util.HashMap;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.ToDoubleFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.QuartPos;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 
@@ -61,10 +62,6 @@ final class SurfaceFeatureBiomes implements Predicate<BlockPos> {
                 distance[z * size + x] = test(new BlockPos(left + x, y, top + z)) ? radius + 1 : 0;
         }
         return blend(distance, size, x0, z0, radius);
-    }
-
-    private static int lowerQuart(int block) {
-        return QuartPos.fromBlock(block - 2);
     }
 
     private static ToDoubleFunction<BlockPos> blend(double[] distance, int size, int x0, int z0, int radius) {

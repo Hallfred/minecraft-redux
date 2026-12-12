@@ -11,6 +11,11 @@ public final class ReduxPlacementModifiers {
     public static final PlacementModifierType<NearSurfaceWaterFilter> NEAR_SURFACE_WATER = register(
             "near_surface_water", NearSurfaceWaterFilter.CODEC);
 
+    public static final PlacementModifierType<DiskLayersPlacement> DISK_LAYERS = register(
+            "disk_layers", DiskLayersPlacement.CODEC);
+    public static final PlacementModifierType<LandscapeSurfacePlacement> LANDSCAPE_SURFACE = register(
+            "landscape_surface", LandscapeSurfacePlacement.CODEC);
+
     private ReduxPlacementModifiers() {
     }
 

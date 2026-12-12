@@ -66,7 +66,20 @@ trees or plants. Their ecological boundaries use a stable surface climate projec
 two-dimensional distance field, rather than sampling cave biomes at the changing ground
 height or blending along four rays. This prevents tall walls at narrow biome boundaries and
 vegetation suspended over later terrain cuts. Heightmaps are rebuilt before decoration.
+Each noise generator caches up to 512 terrain plans keyed by the ordered list of
+surface biomes in the chunk. Keep all terrain feature ordering in biome generation
+steps. The surface pass executes the configured features directly and ignores
+placement modifiers. Terrain entries use only the vanilla biome filter for decoration.
+
 Decoration and pools use the actual corrected biome, including deliberate rare cave discoveries.
+For landscape decoration, place `minecraft-redux:landscape_surface` before
+`minecraft:biome`. It yields one ground position per column in X-major order.
+Set `center` to `true` for pools and ancient oaks to draw one position in the central
+8×8 area. Terracotta disks use `minecraft-redux:disk_layers` after any horizontal
+offset and before the biome filter. The inclusive `min_y` and `max_y` delimit disk
+centers at the given `spacing`. Use this modifier only for disks replacing solid
+terrain because layers above the highest occupied section can be skipped.
+
 Decoration features shared by biomes need a consistent order across the Continental
 palette. The oasis tree feature is appended through the same Fabric biome modification
 in Desert and Sandstone Valley. Mixing an early biome-file entry with a

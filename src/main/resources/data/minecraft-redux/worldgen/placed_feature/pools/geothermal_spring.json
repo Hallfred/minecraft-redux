@@ -1,4 +1,12 @@
 {
   "feature": "minecraft-redux:pools/geothermal_spring",
-  "placement": []
+  "placement": [
+    {
+      "type": "minecraft-redux:landscape_surface",
+      "center": true
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
 }

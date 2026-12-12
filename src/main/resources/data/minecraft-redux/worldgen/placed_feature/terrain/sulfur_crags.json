@@ -1,4 +1,8 @@
 {
   "feature": "minecraft-redux:terrain/sulfur_crags",
-  "placement": []
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
 }

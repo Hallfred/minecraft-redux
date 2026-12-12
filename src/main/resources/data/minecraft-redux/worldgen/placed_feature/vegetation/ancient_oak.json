@@ -1,4 +1,12 @@
 {
   "feature": "minecraft-redux:vegetation/ancient_oak",
-  "placement": []
+  "placement": [
+    {
+      "type": "minecraft-redux:landscape_surface",
+      "center": true
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
 }

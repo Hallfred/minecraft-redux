@@ -1,4 +1,8 @@
 {
   "feature": "minecraft-redux:terrain/dunes",
-  "placement": []
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
 }

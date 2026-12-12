@@ -1,4 +1,8 @@
 {
   "feature": "minecraft-redux:terrain/peat_soil",
-  "placement": []
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
 }

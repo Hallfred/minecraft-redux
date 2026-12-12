@@ -1,4 +1,8 @@
 {
   "feature": "minecraft-redux:terrain/wetland_mud",
-  "placement": []
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
 }

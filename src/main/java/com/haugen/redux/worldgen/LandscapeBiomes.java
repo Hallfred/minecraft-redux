@@ -2,6 +2,7 @@ package com.haugen.redux.worldgen;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.QuartPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeManager;
@@ -46,7 +47,25 @@ public final class LandscapeBiomes {
 
     /** The underlying quart lookup ignores Y, while the seeded zoom always runs at Y=0. */
     record Surface(BiomeManager manager) implements Function<BlockPos, Holder<Biome>> {
-        @Override public Holder<Biome> apply(BlockPos pos) { return manager.getBiome(pos.atY(0)); }
+        @Override public Holder<Biome> apply(BlockPos pos) {
+            return manager.getBiome(pos.getY() == 0 ? pos : pos.atY(0));
+        }
+
+        static int lowerQuart(int block) {
+            return QuartPos.fromBlock(block - 2);
+        }
+
+        // A single matching quart is insufficient near boundaries. Inspect every possible
+        // zoom corner before skipping the block-by-block scan.
+        Holder<Biome> uniformBiome(int x, int z) {
+            int minX = lowerQuart(x), minZ = lowerQuart(z);
+            int maxX = lowerQuart(x + 15) + 1, maxZ = lowerQuart(z + 15) + 1;
+            var first = manager.getNoiseBiomeAtQuart(minX, 0, minZ);
+            for (int qx = minX; qx <= maxX; qx++) for (int qz = minZ; qz <= maxZ; qz++) {
+                if (manager.getNoiseBiomeAtQuart(qx, 0, qz) != first) return null;
+            }
+            return first;
+        }
     }
 
     /** Surface ecology must not turn into a cave biome as a terrain pass lowers the ground. */

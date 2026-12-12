@@ -1,0 +1,19 @@
+{
+  "feature": "minecraft-redux:alternate_terracotta",
+  "placement": [
+    {
+      "type": "minecraft:random_offset",
+      "xz_spread": 8,
+      "y_spread": 0
+    },
+    {
+      "type": "minecraft-redux:disk_layers",
+      "min_y": 44,
+      "max_y": 252,
+      "spacing": 8
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

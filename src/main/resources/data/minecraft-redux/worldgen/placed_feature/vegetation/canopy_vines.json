@@ -1,4 +1,11 @@
 {
   "feature": "minecraft-redux:vegetation/canopy_vines",
-  "placement": []
+  "placement": [
+    {
+      "type": "minecraft-redux:landscape_surface"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
 }

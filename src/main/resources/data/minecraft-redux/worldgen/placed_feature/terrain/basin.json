@@ -1,4 +1,8 @@
 {
   "feature": "minecraft-redux:terrain/basin",
-  "placement": []
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
 }

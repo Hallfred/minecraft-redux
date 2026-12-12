@@ -1,6 +1,11 @@
 {
   "feature": "minecraft-redux:vegetation/lichen_carpet",
   "placement": [
-    { "type": "minecraft:biome" }
+    {
+      "type": "minecraft-redux:landscape_surface"
+    },
+    {
+      "type": "minecraft:biome"
+    }
   ]
 }

@@ -1,4 +1,8 @@
 {
   "feature": "minecraft-redux:terrain/podzol_soil",
-  "placement": []
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
 }

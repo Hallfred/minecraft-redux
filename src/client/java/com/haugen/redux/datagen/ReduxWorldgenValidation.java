@@ -1,6 +1,11 @@
 package com.haugen.redux.datagen;
 
 import com.haugen.redux.MinecraftRedux;
+import com.haugen.redux.worldgen.LandscapeFeature;
+import com.haugen.redux.worldgen.placement.DiskLayersPlacement;
+import com.haugen.redux.worldgen.placement.LandscapeSurfacePlacement;
+import net.minecraft.world.level.levelgen.feature.configurations.DiskConfiguration;
+import net.minecraft.world.level.levelgen.placement.BiomeFilter;
 import com.google.gson.JsonParser;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonPrimitive;
@@ -103,10 +108,34 @@ public final class ReduxWorldgenValidation {
 
 	private static void verifyPlacementSpread(RegistryAccess registries) {
 		var features = registries.registryOrThrow(Registries.PLACED_FEATURE);
+		// Only top-level biome features have a placement context for a vanilla biome check.
+		// Walk bound tags as well as direct references, including overrides of vanilla biomes.
+		for (var biome : registries.registryOrThrow(Registries.BIOME).entrySet()) {
+			for (var step : biome.getValue().getGenerationSettings().features()) for (var holder : step) {
+				var id = features.getKey(holder.value());
+				if (id != null && id.getNamespace().equals(MinecraftRedux.MOD_ID)
+						&& !holder.value().placement().contains(BiomeFilter.biome()))
+					throw new IllegalStateException("Missing biome filter on " + id + " in " + biome.getKey().location());
+			}
+		}
 		for (var entry : features.entrySet()) {
+			var placement = entry.getValue().placement();
+			var config = entry.getValue().feature().value().config();
+			if (config instanceof LandscapeFeature.Config landscape) {
+				var component = landscape.component();
+				// Terrain runs the configured feature directly. Decoration filters each resolved surface position.
+				boolean valid = component.stage == LandscapeFeature.Stage.TERRAIN
+						? placement.equals(List.of(BiomeFilter.biome()))
+						: placement.size() == 2 && placement.getFirst() instanceof LandscapeSurfacePlacement surface
+								&& surface.center() == component.singleCenter() && placement.getLast() == BiomeFilter.biome();
+				if (!valid) throw new IllegalStateException("Invalid landscape placement for " + entry.getKey().location());
+			}
 			boolean layerSpread = false;
 			int squareSpreads = 0;
-			for (var modifier : entry.getValue().placement()) {
+			for (var modifier : placement) {
+				if (modifier instanceof DiskLayersPlacement && (!(config instanceof DiskConfiguration)
+						|| placement.getLast() != BiomeFilter.biome()))
+					throw new IllegalStateException("Disk layers require a disk and a final biome filter in " + entry.getKey().location());
 				layerSpread |= modifier.type() == net.minecraft.world.level.levelgen.placement.PlacementModifierType.COUNT_ON_EVERY_LAYER;
 				if (modifier.type() == net.minecraft.world.level.levelgen.placement.PlacementModifierType.IN_SQUARE) squareSpreads++;
 			}

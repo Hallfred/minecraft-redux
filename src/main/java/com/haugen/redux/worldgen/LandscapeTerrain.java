@@ -1,5 +1,11 @@
 package com.haugen.redux.worldgen;
 
+import com.google.common.cache.CacheBuilder;
+import com.google.common.cache.CacheLoader;
+import com.google.common.cache.LoadingCache;
+import it.unimi.dsi.fastutil.objects.ObjectArraySet;
+import java.util.List;
+import java.util.function.Function;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -15,9 +21,19 @@ import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 
 /** Complete chunk-local landforms before any neighboring chunk can place vegetation here. */
 public final class LandscapeTerrain {
+    // Biome encounter order breaks ties in FeatureSorter. Only immutable lists cross workers.
+    private final NoiseBasedChunkGenerator generator;
+    private final LoadingCache<List<Holder<Biome>>, List<ConfiguredFeature<?, ?>>> plans =
+            CacheBuilder.newBuilder().maximumSize(512).build(CacheLoader.from(this::compile));
+
+    public LandscapeTerrain(NoiseBasedChunkGenerator generator) {
+        this.generator = generator;
+    }
+
     private static final ThreadLocal<Boolean> ACTIVE = ThreadLocal.withInitial(() -> false);
     public static boolean active() { return ACTIVE.get(); }
 
@@ -60,25 +76,33 @@ public final class LandscapeTerrain {
         return fluid.isSource() && fluid.is(FluidTags.WATER);
     }
 
-    public static void build(WorldGenRegion world, StructureManager structures, NoiseBasedChunkGenerator generator, ChunkAccess chunk) {
+    private List<ConfiguredFeature<?, ?>> compile(List<Holder<Biome>> biomes) {
+        boolean needed = biomes.stream().flatMap(biome -> generator.getBiomeGenerationSettings(biome).features().stream())
+                .flatMap(net.minecraft.core.HolderSet::stream)
+                .anyMatch(placed -> terrain(placed.value().feature().value().config()));
+        if (!needed) return List.of();
+
+        // Non-terrain features can impose ordering dependencies between landforms.
+        var steps = FeatureSorter.buildFeaturesPerStep(biomes,
+                biome -> generator.getBiomeGenerationSettings(biome).features(), true);
+        var ordered = new java.util.ArrayList<ConfiguredFeature<?, ?>>();
+        for (var step : steps) for (var placed : step.features()) {
+            var feature = placed.feature().value();
+            if (terrain(feature.config())) ordered.add(feature);
+        }
+        return List.copyOf(ordered);
+    }
+
+    public void build(WorldGenRegion world, StructureManager structures, ChunkAccess chunk) {
         try (var biomes = LandscapeBiomes.begin(world, generator)) {
             var query = LandscapeBiomes.surfaceQuery(world, generator);
-            var selected = new java.util.LinkedHashSet<Holder<Biome>>();
             var origin = chunk.getPos().getWorldPosition();
-            for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) selected.add(query.apply(origin.offset(x, 0, z)));
-            boolean needed = selected.stream().flatMap(biome -> biome.value().getGenerationSettings().features().stream())
-                    .flatMap(net.minecraft.core.HolderSet::stream).anyMatch(placed -> terrain(placed.value().feature().value().config()));
-            if (!needed) return;
-            // Preserve the same cross-biome feature order as decoration, including channels before soil.
-            var steps = FeatureSorter.buildFeaturesPerStep(java.util.List.copyOf(selected),
-                    biome -> generator.getBiomeGenerationSettings(biome).features(), true);
+            var plan = plans.getUnchecked(selectBiomes(query, origin));
+            if (plan.isEmpty()) return;
             ACTIVE.set(true);
             try (var clearance = StructureClearance.begin(world, chunk.getPos(), structures)) {
-                for (var step : steps) for (var placed : step.features()) {
-                    var feature = placed.feature().value();
-                    if (!terrain(feature.config())) continue;
-                    feature.place(world, generator, RandomSource.create(world.getSeed() ^ chunk.getPos().toLong()), origin);
-                }
+                long seed = world.getSeed() ^ chunk.getPos().toLong();
+                for (var feature : plan) feature.place(world, generator, RandomSource.create(seed), origin);
                 Heightmap.primeHeightmaps(chunk, java.util.Set.of(Heightmap.Types.OCEAN_FLOOR_WG, Heightmap.Types.WORLD_SURFACE_WG,
                         Heightmap.Types.OCEAN_FLOOR, Heightmap.Types.WORLD_SURFACE, Heightmap.Types.MOTION_BLOCKING,
                         Heightmap.Types.MOTION_BLOCKING_NO_LEAVES));
@@ -86,8 +110,20 @@ public final class LandscapeTerrain {
         }
     }
 
+    private static List<Holder<Biome>> selectBiomes(Function<BlockPos, Holder<Biome>> query, BlockPos origin) {
+        if (query instanceof LandscapeBiomes.Surface surface) {
+            var uniform = surface.uniformBiome(origin.getX(), origin.getZ());
+            if (uniform != null) return List.of(uniform);
+        }
+        var selected = new ObjectArraySet<Holder<Biome>>(4);
+        var cursor = new BlockPos.MutableBlockPos();
+        for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) {
+            selected.add(query.apply(cursor.setWithOffset(origin, x, 0, z)));
+        }
+        return List.copyOf(selected);
+    }
+
     private static boolean terrain(Object config) {
         return config instanceof LandscapeFeature.Config landscape && landscape.component().stage == LandscapeFeature.Stage.TERRAIN;
     }
-    private LandscapeTerrain() {}
 }

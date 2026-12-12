@@ -1,4 +1,8 @@
 {
   "feature": "minecraft-redux:terrain/patchy_grass_soil",
-  "placement": []
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
 }
