@@ -32,12 +32,11 @@ public final class LandscapeTerrain {
             var surface = origin.offset(x, waterline, z);
             // Work after adjacent chunks finish carving and before any ponds or plants are placed.
             // Repair only carved air touching a surface-water column, leaving deeper cave mouths open.
-            boolean waterAbove = source(world, surface) || source(world, surface.above());
             for (int y = waterline - 3; y <= waterline + 1; y++) {
                 if (!carves.get(x, y, z)) continue;
                 var pos = surface.atY(y);
                 if (!chunk.getBlockState(pos).isAir()) continue;
-                boolean leaks = waterAbove && source(world, pos.above());
+                boolean leaks = source(world, pos.above()) && (source(world, surface) || source(world, surface.above()));
                 for (Direction side : Direction.Plane.HORIZONTAL) {
                     if (leaks) break;
                     leaks = source(world, pos.relative(side))
@@ -62,8 +61,7 @@ public final class LandscapeTerrain {
     }
 
     public static void build(WorldGenRegion world, StructureManager structures, NoiseBasedChunkGenerator generator, ChunkAccess chunk) {
-        try (var biomes = LandscapeBiomes.begin(world, generator);
-             var clearance = StructureClearance.begin(world, chunk.getPos(), structures)) {
+        try (var biomes = LandscapeBiomes.begin(world, generator)) {
             var query = LandscapeBiomes.surfaceQuery(world, generator);
             var selected = new java.util.LinkedHashSet<Holder<Biome>>();
             var origin = chunk.getPos().getWorldPosition();
@@ -75,7 +73,7 @@ public final class LandscapeTerrain {
             var steps = FeatureSorter.buildFeaturesPerStep(java.util.List.copyOf(selected),
                     biome -> generator.getBiomeGenerationSettings(biome).features(), true);
             ACTIVE.set(true);
-            try {
+            try (var clearance = StructureClearance.begin(world, chunk.getPos(), structures)) {
                 for (var step : steps) for (var placed : step.features()) {
                     var feature = placed.feature().value();
                     if (!terrain(feature.config())) continue;

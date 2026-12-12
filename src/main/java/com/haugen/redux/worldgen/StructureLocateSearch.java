@@ -43,7 +43,6 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.structure.Structure;
-import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.placement.ConcentricRingsStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
@@ -156,8 +155,9 @@ public final class StructureLocateSearch {
                                CompletableFuture<ChunkResult<ChunkAccess>> future, ChunkTicket lease) {}
         private Pending pending;
         private CompletableFuture<Optional<ChunkPos>> regionalCandidate;
-        private Pair<BlockPos, Holder<Structure>> best;
-        private StructureStart bestStart;
+        private record Match(Group group, ChunkPos chunk, Pair<BlockPos, Holder<Structure>> location) {}
+        private Match best;
+        private boolean claiming;
 
         private Search(ServerLevel level, HolderSet<Structure> structures, BlockPos origin, int radius, boolean skipKnown) {
             this.level = level;
@@ -210,6 +210,10 @@ public final class StructureLocateSearch {
 
         private void checkStart() {
             var chunk = pending.future().getNow(null).orElseThrow(() -> new IllegalStateException("Structure search chunk unloaded"));
+            if (claiming) {
+                claim(chunk);
+                return;
+            }
             var holder = pending.holders().next();
             var start = chunk.getStartForStructure(holder.value());
             if (start == null || !start.isValid() || skipKnown && !start.canBeReferenced()) {
@@ -217,9 +221,8 @@ public final class StructureLocateSearch {
                 return;
             }
             var found = Pair.of(pending.group().placement.getLocatePos(start.getChunkPos()), holder);
-            if (best == null || origin.distSqr(found.getFirst()) < origin.distSqr(best.getFirst())) {
-                best = found;
-                bestStart = start;
+            if (best == null || origin.distSqr(found.getFirst()) < origin.distSqr(best.location().getFirst())) {
+                best = new Match(pending.group(), chunk.getPos(), found);
             }
             if (ringGroup < rings.size()) {
                 ringGroup++;
@@ -252,7 +255,13 @@ public final class StructureLocateSearch {
                 return true;
             }
             if (spread.isEmpty() || distance > radius || spreadGroup == spread.size() && foundOnRing) {
-                complete();
+                if (skipKnown && best != null) {
+                    // The winning chunk may have unloaded while we searched the other groups.
+                    claiming = true;
+                    request(best.group(), best.chunk());
+                    return true;
+                }
+                result.complete(best == null ? null : best.location());
                 return false;
             }
             if (spreadGroup == spread.size()) {
@@ -303,10 +312,23 @@ public final class StructureLocateSearch {
             }
         }
 
-        private void complete() {
-            if (skipKnown && bestStart != null) level.structureManager().addReference(bestStart);
+        private void claim(ChunkAccess chunk) {
+            // Recheck and consume the reference in one server-thread turn, with the ticket held.
+            var start = chunk.getStartForStructure(best.location().getSecond().value());
+            if (start != null && start.isValid() && start.canBeReferenced()) {
+                level.structureManager().addReference(start);
+                chunk.setUnsaved(true);
+                release();
+                result.complete(best.location());
+                return;
+            }
+            // Another map won. Revisit all groups without extending the original deadline.
             release();
-            result.complete(best);
+            best = null;
+            claiming = foundOnRing = false;
+            ringGroup = spreadGroup = distance = 0;
+            ringCandidates = null;
+            spreadCandidates = null;
         }
 
         private void release() {

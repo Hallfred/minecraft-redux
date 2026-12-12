@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 
 import java.util.function.Function;
@@ -43,6 +44,11 @@ public final class LandscapeBiomes {
         return pass.query;
     }
 
+    /** The underlying quart lookup ignores Y, while the seeded zoom always runs at Y=0. */
+    record Surface(BiomeManager manager) implements Function<BlockPos, Holder<Biome>> {
+        @Override public Holder<Biome> apply(BlockPos pos) { return manager.getBiome(pos.atY(0)); }
+    }
+
     /** Surface ecology must not turn into a cave biome as a terrain pass lowers the ground. */
     public static Function<BlockPos, Holder<Biome>> surfaceQuery(WorldGenLevel world, ChunkGenerator generator) {
         if (!(generator.getBiomeSource() instanceof net.minecraft.world.level.biome.MultiNoiseBiomeSource source)) return query(world, generator);
@@ -50,13 +56,17 @@ public final class LandscapeBiomes {
         if (pass != null && pass.world == world && pass.generator == generator && pass.surfaceQuery != null) return pass.surfaceQuery;
         var sampler = world.getLevel().getChunkSource().randomState().sampler();
         var continental = com.haugen.redux.worldgen.continent.ContinentalClimate.seed(sampler);
+        var surface = continental == null ? null : continental.surface(source);
         var manager = world.getBiomeManager().withDifferentSource(new CachedNoiseBiomeSource((x, y, z) -> {
-            if (continental != null) return continental.surface(source).surfaceBiome(x, z);
+            if (surface != null) return surface.surfaceBiome(x, z);
             var climate = sampler.sample(x, 0, z);
             return source.getNoiseBiome(new net.minecraft.world.level.biome.Climate.TargetPoint(climate.temperature(), climate.humidity(),
                     climate.continentalness(), climate.erosion(), 0, climate.weirdness()));
         }));
-        Function<BlockPos, Holder<Biome>> result = pos -> manager.getBiome(pos.atY(0));
+        // Only prefetch neighboring quarts for our deterministic surface palette. Other
+        // multi-noise sources keep their original lookup order, including climate ties.
+        Function<BlockPos, Holder<Biome>> result = surface == null
+                ? pos -> manager.getBiome(pos.atY(0)) : new Surface(manager);
         if (pass != null && pass.world == world && pass.generator == generator) pass.surfaceQuery = result;
         return result;
     }
@@ -65,7 +75,7 @@ public final class LandscapeBiomes {
         var source = generator.getBiomeSource();
         if (source instanceof net.minecraft.world.level.biome.FixedBiomeSource) {
             var biome = source.possibleBiomes().iterator().next();
-            return world.getBiomeManager().withDifferentSource((x, y, z) -> biome)::getBiome;
+            return pos -> biome;
         }
         var sampler = world.getLevel().getChunkSource().randomState().sampler();
         // Preserve vanilla's seeded biome zoom, without requesting BIOMES status on distant chunks.

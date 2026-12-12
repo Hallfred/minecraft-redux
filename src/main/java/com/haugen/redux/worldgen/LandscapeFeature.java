@@ -88,11 +88,11 @@ public final class LandscapeFeature extends Feature<LandscapeFeature.Config> {
         RandomSource random = context.random();
         int x0 = context.origin().getX() & ~15, z0 = context.origin().getZ() & ~15;
         LandscapeNoise noise = new LandscapeNoise(level.getSeed());
-        Predicate<BlockPos> allowed = SurfaceFeatureBiomes.matching(context);
-        Predicate<BlockPos> edge = component == Component.WETLAND_CHANNELS ? SurfaceFeatureBiomes.family(context) : allowed;
+        var allowed = SurfaceFeatureBiomes.matching(context);
+        var edge = component == Component.WETLAND_CHANNELS ? SurfaceFeatureBiomes.family(context) : allowed;
         int blendRadius = LandscapeHeight.blendRadius(component);
         java.util.function.ToDoubleFunction<BlockPos> edgeWeight = blendRadius == 0 ? pos -> 1
-                : SurfaceFeatureBiomes.edgeWeights(edge, x0, z0, context.origin().getY(), blendRadius);
+                : edge.edgeWeights(x0, z0, context.origin().getY(), blendRadius);
         if (component.stage == Stage.POOLS || component == Component.ANCIENT_OAK) {
             BlockPos center = groundSurface(level, x0 + 4 + random.nextInt(8), z0 + 4 + random.nextInt(8));
             if (StructureClearance.blocksOrigin(level, center) || !allowed.test(center) || random.nextFloat() >= config.chance()) return false;

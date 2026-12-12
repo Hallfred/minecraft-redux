@@ -11,8 +11,9 @@ final class LandscapeNoise {
     private final SimplexNoise broad;
     private final SimplexNoise detail;
     private final long seed;
-    // Per-placement cache: never shared across generation workers or world seeds.
-    private final it.unimi.dsi.fastutil.longs.Long2ObjectMap<double[]> warps = new it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap<>();
+    // Terrain evaluates several channels consecutively at one column. Keep only that warp,
+    // even when this instance lives for the entire lifetime of a climate worker.
+    private double lastX = Double.NaN, lastZ, warpX, warpZ;
 
     LandscapeNoise(long seed) {
         this.seed = seed;
@@ -26,24 +27,16 @@ final class LandscapeNoise {
         detail = noise.detail();
     }
     double field(double x, double z, double scale, int channel) {
-        double[] warp;
-        if (x == (int)x && z == (int)z) {
-            long key = net.minecraft.world.level.ChunkPos.asLong((int)x, (int)z);
-            warp = warps.get(key);
-            if (warp == null) {
-                warp = warp(x, z);
-                if (warps.size() < 4096) warps.put(key, warp);
-            }
-        } else warp = warp(x, z);
-        double warpX = warp[0], warpZ = warp[1];
+        if (x != lastX || z != lastZ) {
+            warpX = broad.getValue(x / 180.0 + 31, z / 180.0) * 12;
+            warpZ = broad.getValue(x / 180.0, z / 180.0 - 47) * 12;
+            lastX = x;
+            lastZ = z;
+        }
         double u = (x + warpX) / scale + channel * 37.13;
         double v = (z + warpZ) / scale - channel * 19.71;
         return (broad.getValue(u, v) + 0.35 * detail.getValue(u * 2, v * 2)
                 + 0.12 * detail.getValue(u * 4, v * 4)) / 1.47;
-    }
-    private double[] warp(double x, double z) {
-        return new double[]{broad.getValue(x / 180.0 + 31, z / 180.0) * 12,
-                broad.getValue(x / 180.0, z / 180.0 - 47) * 12};
     }
     double unit(double x, double z, double scale, int channel) {
         return clamp(0.5 + field(x, z, scale, channel) * 0.9, 0, 1);

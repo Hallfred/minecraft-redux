@@ -39,7 +39,7 @@ public final class SurfaceClimate {
     private final LevelHeightAccessor heightAccessor;
     private final LoadingCache<Long, int[]> noiseHeights;
     private final ThreadLocal<Cache> caches;
-    private final BiomeManager surfaceManager;
+    private final LandscapeBiomes.Surface surfaceQuery;
     private final Map<Holder<Biome>, List<LandscapeFeature.Config>> terrainByBiome = new ConcurrentHashMap<>();
 
     public SurfaceClimate(MultiNoiseBiomeSource source, RandomState state, NoiseGeneratorSettings settings, ContinentalClimate.Seed seed) {
@@ -55,7 +55,8 @@ public final class SurfaceClimate {
                 hasSurfacePalette ? seed.model.settings().surfaceBiomeSmoothing() : 0, this::noiseHeight, settings.seaLevel());
         long worldSeed = seed.seed;
         caches = ThreadLocal.withInitial(() -> new Cache(worldSeed));
-        surfaceManager = new BiomeManager((x, y, z) -> surfaceBiome(x, z), BiomeManager.obfuscateSeed(worldSeed));
+        surfaceQuery = new LandscapeBiomes.Surface(new BiomeManager(
+                (x, y, z) -> surfaceBiome(x, z), BiomeManager.obfuscateSeed(worldSeed)));
         heightAccessor = LevelHeightAccessor.create(settings.noiseSettings().minY(), settings.noiseSettings().height());
         // Batch sixteen quart columns through one vanilla noise interpolator. Share immutable results across workers.
         noiseHeights = CacheBuilder.newBuilder().maximumSize(512).build(new CacheLoader<>() {
@@ -130,14 +131,15 @@ public final class SurfaceClimate {
         if (height != Integer.MIN_VALUE) return height;
         int x = quartX * 4, z = quartZ * 4;
         height = noiseHeight(quartX, quartZ);
-        var biome = surfaceManager.getBiome(new BlockPos(x, 0, z));
+        var pos = new BlockPos(x, 0, z);
+        var biome = surfaceQuery.apply(pos);
         var components = terrain(biome);
         if (!components.isEmpty()) {
             long chunk = ChunkPos.asLong(x >> 4, z >> 4);
             var plan = cache.plans.computeIfAbsent(chunk, ignored -> new Plan(x & ~15, z & ~15));
             for (var config : components) {
                 height = LandscapeHeight.target(config, x, z, height, settings.seaLevel(), cache.noise,
-                        plan.edge(config, surfaceManager::getBiome, this::terrain).applyAsDouble(new BlockPos(x, 0, z)));
+                        plan.edge(config, surfaceQuery, this::terrain).applyAsDouble(pos));
                 height = Math.clamp(height, heightAccessor.getMinBuildHeight() + 4, heightAccessor.getMaxBuildHeight() - 2);
             }
         }
@@ -242,10 +244,9 @@ public final class SurfaceClimate {
             return edges.computeIfAbsent(config, current -> {
                 int radius = LandscapeHeight.blendRadius(current.component());
                 if (radius == 0) return pos -> 1;
-                Map<Holder<Biome>, Boolean> matches = new HashMap<>();
-                return SurfaceFeatureBiomes.edgeWeights(pos -> matches.computeIfAbsent(surfaceQuery.apply(pos), biome ->
+                return new SurfaceFeatureBiomes(surfaceQuery, biome ->
                         terrain.apply(biome).stream().anyMatch(other -> current.component() == LandscapeFeature.Component.WETLAND_CHANNELS
-                                ? other.component() == current.component() : other.equals(current))), x, z, 0, radius);
+                                ? other.component() == current.component() : other.equals(current))).edgeWeights(x, z, 0, radius);
             });
         }
     }

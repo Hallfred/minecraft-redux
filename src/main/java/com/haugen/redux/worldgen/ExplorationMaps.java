@@ -24,6 +24,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.MapItem;
+import net.minecraft.world.item.component.MapDecorations;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -83,17 +84,26 @@ public final class ExplorationMaps {
         var store = store(serverLevel.getServer());
         var request = store.requests.get(id.id());
         if (request == null) return;
-        if (request.done) {
-            if (request.target != null) {
-                var decoration = level.registryAccess().registryOrThrow(Registries.MAP_DECORATION_TYPE)
-                        .getHolder(ResourceKey.create(Registries.MAP_DECORATION_TYPE, request.decoration));
-                decoration.ifPresent(holder -> MapItemSavedData.addTargetDecoration(stack, request.target, "+", holder));
-            }
-        } else {
+        if (!request.done) {
             var originLevel = serverLevel.dimension().equals(request.dimension) ? serverLevel
                     : serverLevel.getServer().getLevel(request.dimension);
             if (originLevel != null) store.queue(originLevel, id.id(), request);
+            return;
         }
+        if (request.target == null) return;
+        var decoration = level.registryAccess().registryOrThrow(Registries.MAP_DECORATION_TYPE)
+                .getHolder(ResourceKey.create(Registries.MAP_DECORATION_TYPE, request.decoration));
+        decoration.ifPresent(holder -> ensureMarker(stack, request.target, holder));
+    }
+
+    // getSavedData runs repeatedly for each copy of the map. Only rebuild stale components.
+    private static void ensureMarker(ItemStack stack, BlockPos target, Holder<MapDecorationType> type) {
+        var marker = stack.getOrDefault(DataComponents.MAP_DECORATIONS, MapDecorations.EMPTY).decorations().get("+");
+        var color = stack.get(DataComponents.MAP_COLOR);
+        if (marker != null && marker.type().equals(type) && marker.x() == target.getX()
+                && marker.z() == target.getZ() && marker.rotation() == 180.0F
+                && (!type.value().hasMapColor() || color != null && color.rgb() == type.value().mapColor())) return;
+        MapItemSavedData.addTargetDecoration(stack, target, "+", type);
     }
 
     private static Store store(MinecraftServer server) {
